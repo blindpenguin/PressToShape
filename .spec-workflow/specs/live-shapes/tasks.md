@@ -179,7 +179,7 @@ Notes for every task:
   - _Requirements: All_
   - _Prompt: Implement the task for spec live-shapes, first run spec-workflow-guide to get the workflow guide then implement the task: Role: QA engineer | Task: Write the headless test and the manual check report | Restrictions: Be honest in the report about what was not checked, never claim a tablet check | Success: Test passes, report written | Instructions: set this task to [-] in tasks.md before starting, log it with log-implementation when finished, then set it to [x]_
 
-- [-] 21. Documentation, steering entry and code index
+- [x] 21. Documentation, steering entry and code index
   - Files: `.spec-workflow/steering/tech.md`, `docs/feature-gap.md`, `docs/index/` (generated)
   - Add decision 21 to `tech.md` (live shape as a flagged group, result memoized per instance, background service) through the steering approval flow, and say so before editing. Update `docs/feature-gap.md` where it lists live booleans. Regenerate the code index and run its `check`. Then run `dotnet build`, `dotnet test` and `dotnet format --verify-no-changes` and report failures honestly
   - Purpose: keeps the project's records true
