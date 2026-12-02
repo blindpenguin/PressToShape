@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `public static class BooleanEngine`
 
-Source: `src/PressToShape.Core/PathOperations/BooleanEngine.cs:18-95`
+Source: `src/PressToShape.Core/PathOperations/BooleanEngine.cs:18-113`
 
 Combines the outlines of shapes with a boolean operation. The curves are flattened, the polygons are clipped with the Clipper2 package, and the result is turned back into nodes (see PressToShape.Core.PathOperations.CurveFitting), keeping unchanged pieces of the original curves. This is the only class that uses Clipper2, and its interface is plain geometry, so other features can use it as well. The same input always gives the same result.
 
@@ -15,6 +15,7 @@ Combines the outlines of shapes with a boolean operation. The curves are flatten
 - `public int BackgroundNodeLimit` - The total node count of the operands above which a caller should run the operation off the UI thread. From the benchmark PathOperationBenchmarks (spec boolean-operations, task 19): a union of two wavy outlines took 72 ms at 40,000 nodes in total and 1,030 ms at 200,000, so it reaches about 200 ms, the budget of the requirements, at about 70,000.
 - `public double Tolerance` - How far the flattened polygons may be from the curves, in document units.
 - `public IReadOnlyList<DocumentSubPath> Compute(PathOperationType type, IReadOnlyList<Outline> operands, CancellationToken cancellationToken = default(CancellationToken))` - Combines the operands from the bottom one up: the result so far is combined with the next operand, so a difference cuts every upper operand out of the bottom one, and an exclusion keeps the areas that an odd number of operands cover.
+- `public IReadOnlyList<DocumentSubPath> Compute(IReadOnlyList<(PathOperationType Operation, Outline Outline)> operands, CancellationToken cancellationToken = default(CancellationToken))` - Combines the operands from the bottom one up, each with its own operation: the result so far is combined with the next operand using that operand's operation. The operation of the first operand is ignored, because it is where the result starts. The same input always gives the same result.
 
 ## CurveFitting (class)
 

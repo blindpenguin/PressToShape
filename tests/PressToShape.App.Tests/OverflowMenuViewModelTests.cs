@@ -129,9 +129,9 @@ public class OverflowMenuViewModelTests
         var path = Find(Create(commands), "Path");
 
         Assert.Equal(
-            ["Convert Object to Path", "Convert Text to Path", "-", "Combine", "Break Apart", "-", "Union", "Difference", "Intersection", "Exclusion", "-", "Reverse Direction"],
+            ["Convert Object to Path", "Convert Text to Path", "-", "Combine", "Break Apart", "-", "Union", "Difference", "Intersection", "Exclusion", "-", "Live Shape", "-", "Reverse Direction"],
             path.Children.Select(c => c.IsSeparator ? "-" : c.PlainHeader));
-        foreach (var item in path.Children.Where(c => !c.IsSeparator))
+        foreach (var item in path.Children.Where(c => !c.IsSeparator && c.Children.Count == 0))
         {
             item.Command!.Execute(null);
         }

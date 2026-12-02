@@ -33,7 +33,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
         RecentFiles recent,
         ICommand undo,
         ICommand redo,
-        ICommand? preferences = null)
+        ICommand? preferences = null,
+        LiveShapeMenuCommands? liveShapes = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -45,6 +46,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(objects);
         ArgumentNullException.ThrowIfNull(layers);
         ArgumentNullException.ThrowIfNull(paths);
+        liveShapes ??= LiveShapeMenuCommands.Disabled;
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
@@ -176,6 +178,21 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("_Difference"), command: paths.Difference),
                 Item(N("_Intersection"), command: paths.Intersection),
                 Item(N("E_xclusion"), command: paths.Exclusion),
+                Separator(),
+                Submenu(N("_Live Shape"),
+                    Submenu(N("_Make"),
+                        Item(N("_Union"), command: liveShapes.MakeUnion),
+                        Item(N("_Difference"), command: liveShapes.MakeDifference),
+                        Item(N("_Intersection"), command: liveShapes.MakeIntersection),
+                        Item(N("E_xclusion"), command: liveShapes.MakeExclusion)),
+                    Submenu(N("_Add to"),
+                        Item(N("_Union"), command: liveShapes.AddUnion),
+                        Item(N("_Difference"), command: liveShapes.AddDifference),
+                        Item(N("_Intersection"), command: liveShapes.AddIntersection),
+                        Item(N("E_xclusion"), command: liveShapes.AddExclusion)),
+                    Item(N("_Remove"), command: liveShapes.Remove),
+                    Item(N("_Expand"), command: liveShapes.Expand),
+                    Item(N("Re_lease"), command: liveShapes.Release)),
                 Separator(),
                 Item(N("_Reverse Direction"), command: paths.ReverseDirection),
                 Item(N("Si_mplify"))),

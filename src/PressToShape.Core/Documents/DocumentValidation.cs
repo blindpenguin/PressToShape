@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -11,7 +12,8 @@ internal static class DocumentValidation
     /// <summary>
     /// Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique
     /// over the whole tree, groups nested at most <see cref="ShapeTree.MaxDepth"/> levels, and every group with the box and the
-    /// rotation that follow from its children.
+    /// rotation that follow from its children. The children of a live group are rectangles, ellipses and closed paths, at most
+    /// <see cref="GroupShape.MaxLiveChildren"/> of them with at most <see cref="GroupShape.MaxLiveNodes"/> nodes in all.
     /// </summary>
     /// <exception cref="ArgumentException">A rule is broken.</exception>
     public static ImmutableArray<Layer> Validated(ImmutableArray<Layer> layers)
@@ -73,6 +75,48 @@ internal static class DocumentValidation
         return guides;
     }
 
+    private static void ValidateLiveChildren(GroupShape live)
+    {
+        if (LiveChildrenProblem(live) is { } problem)
+        {
+            throw new ArgumentException(problem, nameof(Document.Layers));
+        }
+    }
+
+    /// <summary>
+    /// Why the children of a live group are not allowed, or <c>null</c> if they are: rectangles, ellipses and closed paths only, at most
+    /// <see cref="GroupShape.MaxLiveChildren"/> of them with at most <see cref="GroupShape.MaxLiveNodes"/> nodes in all (a rectangle counts
+    /// as 8, an ellipse as 4). The commands use it to refuse before they build a group that the document would not accept.
+    /// </summary>
+    public static string? LiveChildrenProblem(GroupShape live)
+    {
+        if (live.Children.Length > GroupShape.MaxLiveChildren)
+        {
+            return $"Live shape {live.Id} has more than {GroupShape.MaxLiveChildren} children.";
+        }
+
+        var nodes = 0;
+        foreach (var child in live.Children)
+        {
+            switch (child)
+            {
+                case RectangleShape:
+                    nodes += 8;
+                    break;
+                case EllipseShape:
+                    nodes += 4;
+                    break;
+                case PathShape path when path.SubPaths.All(subPath => subPath.IsClosed):
+                    nodes += path.NodeCount;
+                    break;
+                default:
+                    return $"Live shape {live.Id} has a child that is not a rectangle, an ellipse or a closed path.";
+            }
+        }
+
+        return nodes > GroupShape.MaxLiveNodes ? $"Live shape {live.Id} has more than {GroupShape.MaxLiveNodes} nodes in its children." : null;
+    }
+
     private static string MixedMessage(Guid id) => $"Id {id} is used by a layer and by a shape.";
 
     private static void ValidateShapes(ImmutableArray<Shape> shapes, HashSet<Guid> shapeIds, HashSet<Guid> layerIds, int depth)
@@ -109,6 +153,11 @@ internal static class DocumentValidation
             if (derived.Bounds != group.Bounds || group.Rotation != 0)
             {
                 throw new ArgumentException($"The box of group {group.Id} does not follow from its children.", nameof(Document.Layers));
+            }
+
+            if (group.IsLive)
+            {
+                ValidateLiveChildren(group);
             }
 
             ValidateShapes(group.Children, shapeIds, layerIds, depth + 1);

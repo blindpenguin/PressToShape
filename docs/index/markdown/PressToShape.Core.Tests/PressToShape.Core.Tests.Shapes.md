@@ -164,6 +164,40 @@ _(no documentation)_
 - `public void MovedCopy_Group_GivesNewIdsAndMovesAllLeaves()` - _(no documentation)_
 - `public void Leaves_PlainShapeAndNestedGroups_ReturnTheNonGroupShapes()` - _(no documentation)_
 
+## LiveShapeGeometryTests (class)
+
+`public class LiveShapeGeometryTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/LiveShapeGeometryTests.cs:12-311`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToPath_AddAndSubtract_GivesTheCutShape()` - _(no documentation)_
+- `public void ToPath_ThreeOtherModes_FollowTheirOperation()` - _(no documentation)_
+- `public void ToPath_BottomOperation_IsIgnored()` - _(no documentation)_
+- `public void ToPath_HiddenChild_IsLeftOut()` - _(no documentation)_
+- `public void ToPath_HiddenBottomChild_LetsTheNextVisibleChildStartTheResult()` - _(no documentation)_
+- `public void ToPath_OneVisibleChild_IsThatChildsOutline()` - _(no documentation)_
+- `public void ToPath_Result_HasEvenOddNoRotationAndTheAppearanceOfTheLiveShape()` - _(no documentation)_
+- `public void ToPath_RotatedChild_IsUsedWithTheRotationApplied()` - _(no documentation)_
+- `public void Compute_EverythingCutAway_IsEmpty()` - _(no documentation)_
+- `public void Compute_NoVisibleChild_IsEmpty()` - _(no documentation)_
+- `public void Compute_ChildWithoutFiniteNumbers_IsInvalidAndDoesNotThrow()` - _(no documentation)_
+- `public void Compute_SameInstanceTwice_GivesTheSameObject()` - _(no documentation)_
+- `public void Compute_EqualButDifferentInstances_GiveEqualResults()` - _(no documentation)_
+- `public void Compute_ChangedChild_GivesANewResult()` - _(no documentation)_
+- `public void Compute_NormalGroup_Throws()` - _(no documentation)_
+- `public void Contains_PointInAHole_IsFalse()` - _(no documentation)_
+- `public void Contains_PointOnlyOnACutChildOutsideTheResult_IsFalse()` - _(no documentation)_
+- `public void IsLarge_AndNodeCount_CountVisibleChildrenOnly()` - _(no documentation)_
+- `public void Compute_LargeShapeWithoutResult_IsNullUntilComputedNow()` - _(no documentation)_
+- `public void Contains_LargeShapeWithoutResult_UsesTheChildren()` - _(no documentation)_
+- `public void Prime_PutsInAResultAndIsNotOverwritten()` - _(no documentation)_
+- `public void ComputeNow_CancelledToken_ThrowsAndRemembersNothing()` - _(no documentation)_
+- `public void Compute_SameInputTwice_IsDeterministic()` - _(no documentation)_
+
 ## NodeTypesTests (class)
 
 `public class NodeTypesTests`

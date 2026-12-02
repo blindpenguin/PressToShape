@@ -73,6 +73,7 @@ public class HistoryViewModelTests
             "Change corner radius", "Add layer", "Delete layer", "Rename layer", "Reorder layer", "Duplicate layer", "Merge layers", "Move to layer",
             "Union", "Difference", "Intersection", "Exclusion", "Combine", "Break apart", "Convert to path", "Reverse direction",
             "Create guide", "Move guide", "Delete guide", "Create text", "Edit text", "Format text", "Convert text to path",
+            "Make live shape", "Add to live shape", "Remove from live shape", "Expand live shape", "Release live shape", "Change live shape mode",
         };
         Assert.Equal(expected, Names(history));
         Assert.Equal(Enum.GetValues<HistoryStepType>().Length + 1, expected.Length);

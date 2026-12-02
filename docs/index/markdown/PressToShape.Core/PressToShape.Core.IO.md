@@ -65,7 +65,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:207-237`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:218-248`
 
 _(no documentation)_
 
@@ -137,7 +137,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:63-192`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:63-203`
 
 _(no documentation)_
 
@@ -162,6 +162,8 @@ _(no documentation)_
 - `public List<SubPathDto?>? SubPaths { get; set; }` - _(no documentation)_
 - `public bool? Closed { get; set; }` - _(no documentation)_
 - `public string? FillRule { get; set; }` - _(no documentation)_
+- `public bool? Live { get; set; }` - _(no documentation)_
+- `public string? Op { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Children { get; set; }` - _(no documentation)_
 - `public string? Text { get; set; }` - _(no documentation)_
 - `public bool? Area { get; set; }` - _(no documentation)_
@@ -177,7 +179,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:195-204`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:206-215`
 
 _(no documentation)_
 
@@ -192,7 +194,7 @@ _(no documentation)_
 
 Source: `src/PressToShape.Core/IO/SvgExport.Text.cs:6-63`
 
-Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
+Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
 
 **Members**
 

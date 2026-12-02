@@ -454,6 +454,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
             var locked = lockedAbove || shape.IsLocked;
             var type = shape switch
             {
+                GroupShape { IsLive: true } => ObjectRowType.LiveShape,
                 GroupShape => ObjectRowType.Group,
                 EllipseShape => ObjectRowType.Ellipse,
                 PathShape => ObjectRowType.Path,
@@ -475,6 +476,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         ObjectRowType.Path => Localizer.T(N("Path")),
         ObjectRowType.Text => Localizer.T(N("Text")),
         ObjectRowType.Group => Localizer.TC("object name", "Group"),
+        ObjectRowType.LiveShape => Localizer.T(N("Live shape")),
         _ => Localizer.T(N("Rectangle")),
     };
 }

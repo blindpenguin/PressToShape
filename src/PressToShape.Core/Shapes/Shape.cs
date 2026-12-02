@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.PathOperations;
 
 namespace PressToShape.Core.Shapes;
 
@@ -19,6 +20,7 @@ public abstract record Shape
     private readonly Appearance _appearance = Appearance.Default;
     private readonly double _rotation;
     private readonly string _name = string.Empty;
+    private readonly PathOperationType _liveOperation = PathOperationType.Union;
 
     // Private protected, so only shape types inside Core exist.
     private protected Shape()
@@ -92,7 +94,20 @@ public abstract record Shape
     /// <summary>Whether the object is locked. Tools decide what a lock means, the model still reports hits.</summary>
     public bool IsLocked { get; init; }
 
-    /// <summary>The shape itself if it is not a group, otherwise all shapes below the group that are not groups, bottom first.</summary>
+    /// <summary>
+    /// How this shape is combined with the shapes below it when it is a child of a live group (see <see cref="GroupShape.IsLive"/>):
+    /// Union adds it, Difference cuts it out, Intersection keeps only the overlap and Exclusion removes the overlap. It has no effect on
+    /// the bottom child, nor outside a live group. The default is Union.
+    /// </summary>
+    public PathOperationType LiveOperation
+    {
+        get => _liveOperation;
+        init => _liveOperation = Enum.IsDefined(value)
+            ? value
+            : throw new ArgumentOutOfRangeException(nameof(LiveOperation), value, "The operation is not defined.");
+    }
+
+    /// <summary>The shape itself if it is not a group or is a live group (see <see cref="GroupShape.IsLive"/>), otherwise all shapes below the group that are not groups, bottom first.</summary>
     public IReadOnlyList<Shape> Leaves() => ShapeTree.Leaves(this);
 
     /// <summary>

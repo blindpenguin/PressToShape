@@ -2,6 +2,29 @@
 
 Project: PressToShape.Core.Tests
 
+## BooleanEngineLiveFoldTests (class)
+
+`public class BooleanEngineLiveFoldTests`
+
+Source: `tests/PressToShape.Core.Tests/PathOperations/BooleanEngineLiveFoldTests.cs:12-164`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Compute_AddThenSubtract_JoinsAndCuts()` - _(no documentation)_
+- `public void Compute_SubtractThenAdd_OrderMatters()` - _(no documentation)_
+- `public void Compute_Intersect_KeepsOnlyTheOverlapWithTheResultSoFar()` - _(no documentation)_
+- `public void Compute_Exclude_RemovesTheOverlap()` - _(no documentation)_
+- `public void Compute_OperationOfTheFirstOperand_IsIgnored()` - _(no documentation)_
+- `public void Compute_SameOperationForAll_EqualsTheOldOverload(PathOperationType type)` - _(no documentation)_
+- `public void Compute_SubtractEverything_GivesAnEmptyResult()` - _(no documentation)_
+- `public void Compute_AddAfterAnEmptyResult_StartsAgainWithTheOperand()` - _(no documentation)_
+- `public void Compute_IntersectAfterAnEmptyResult_StaysEmpty()` - _(no documentation)_
+- `public void Compute_SameInputTwice_GivesTheSameResult()` - _(no documentation)_
+- `public void Compute_CancelledToken_Throws()` - _(no documentation)_
+- `public void Compute_FewerThanTwoOperands_Throws()` - _(no documentation)_
+
 ## BooleanEngineTests (class)
 
 `public class BooleanEngineTests`

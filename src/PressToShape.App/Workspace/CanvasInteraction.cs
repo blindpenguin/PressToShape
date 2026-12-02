@@ -350,7 +350,7 @@ internal sealed partial class CanvasInteraction
     // The topmost visible shape gives its fill, or its stroke if it has no fill. The shape's own opacity does not count.
     private void PickColorAt(double x, double y)
     {
-        var appearance = _state.Document.HitTest(x, y).FirstOrDefault()?.Appearance;
+        var appearance = _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault()?.Appearance;
         _state.CompleteColorPick(appearance?.Fill ?? appearance?.Stroke);
     }
 

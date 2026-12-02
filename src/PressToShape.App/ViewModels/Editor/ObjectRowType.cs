@@ -15,6 +15,9 @@ internal enum ObjectRowType
     /// <summary>A group, which has rows of its own below it.</summary>
     Group,
 
+    /// <summary>A live shape, which has rows for its children below it.</summary>
+    LiveShape,
+
     /// <summary>A path.</summary>
     Path,
 

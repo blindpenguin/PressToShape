@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using PressToShape.Core.Documents;
+using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.IO;
@@ -29,6 +30,10 @@ public static partial class ProjectFile
     private const string GroupType = "group";
     private const string PathType = "path";
     private const string TextType = "text";
+    private const string UnionName = "union";
+    private const string DifferenceName = "difference";
+    private const string IntersectionName = "intersection";
+    private const string ExclusionName = "exclusion";
     private const string HorizontalGuide = "horizontal";
     private const string VerticalGuide = "vertical";
 
@@ -123,7 +128,7 @@ public static partial class ProjectFile
             var shapes = ImmutableArray.CreateBuilder<Shape>();
             foreach (var shapeDto in layerDto.Shapes)
             {
-                var shape = BuildShape(shapeDto, 0, out var failure);
+                var shape = BuildShape(shapeDto, 0, inLiveShape: false, out var failure);
                 if (shape is null)
                 {
                     return failure!;
@@ -193,7 +198,7 @@ public static partial class ProjectFile
         return guides.ToImmutable();
     }
 
-    private static Shape? BuildShape(ShapeDto? dto, int groupDepth, out ProjectFileResult? failure)
+    private static Shape? BuildShape(ShapeDto? dto, int groupDepth, bool inLiveShape, out ProjectFileResult? failure)
     {
         failure = null;
         if (dto is null || dto.Type is null)
@@ -208,7 +213,26 @@ public static partial class ProjectFile
             return null;
         }
 
-        return dto.Type == GroupType ? BuildGroup(dto, id, groupDepth, out failure) : BuildPlainShape(dto, id, out failure);
+        if (dto.Live is not null && dto.Type != GroupType)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a group can be live.");
+            return null;
+        }
+
+        if (dto.Op is not null && !inLiveShape)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a child of a live shape has an operation.");
+            return null;
+        }
+
+        if (!TryReadOperation(dto.Op, out var operation))
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Unknown operation of a live shape child: " + dto.Op);
+            return null;
+        }
+
+        var shape = dto.Type == GroupType ? BuildGroup(dto, id, groupDepth, out failure) : BuildPlainShape(dto, id, out failure);
+        return shape is null || operation == PathOperationType.Union ? shape : shape with { LiveOperation = operation };
     }
 
     private static GroupShape? BuildGroup(ShapeDto dto, Guid id, int groupDepth, out ProjectFileResult? failure)
@@ -232,10 +256,26 @@ public static partial class ProjectFile
             return null;
         }
 
+        var live = dto.Live == true;
+        var appearance = Appearance.Default;
+        if (live)
+        {
+            if (dto.Children.Count > GroupShape.MaxLiveChildren)
+            {
+                failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, $"A live shape has more than {GroupShape.MaxLiveChildren} children.");
+                return null;
+            }
+
+            if (!TryReadAppearance(dto, out appearance, out failure))
+            {
+                return null;
+            }
+        }
+
         var children = ImmutableArray.CreateBuilder<Shape>(dto.Children.Count);
         foreach (var childDto in dto.Children)
         {
-            var child = BuildShape(childDto, groupDepth + 1, out failure);
+            var child = BuildShape(childDto, groupDepth + 1, live, out failure);
             if (child is null)
             {
                 return null;
@@ -244,26 +284,52 @@ public static partial class ProjectFile
             children.Add(child);
         }
 
-        // The box of a group follows from its children, so the file has none.
-        return new GroupShape { Id = id, Children = children.MoveToImmutable(), Name = dto.Name ?? string.Empty, IsVisible = dto.Visible ?? true, IsLocked = dto.Locked ?? false };
+        // The box of a group follows from its children, so the file has none. Only a live group has an appearance.
+        var group = new GroupShape { Id = id, Children = children.MoveToImmutable(), Name = dto.Name ?? string.Empty, IsVisible = dto.Visible ?? true, IsLocked = dto.Locked ?? false, IsLive = live, Appearance = appearance };
+        if (live && DocumentValidation.LiveChildrenProblem(group) is { } problem)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, problem);
+            return null;
+        }
+
+        return group;
     }
 
-    private static Shape? BuildPlainShape(ShapeDto dto, Guid id, out ProjectFileResult? failure)
+    // Fill, stroke, stroke width and opacity of a shape or a live group.
+    private static bool TryReadAppearance(ShapeDto dto, out Appearance appearance, out ProjectFileResult? failure)
     {
+        appearance = Appearance.Default;
         failure = null;
-        if (dto.X is null || dto.Y is null || dto.Width is null || dto.Height is null || dto.StrokeWidth is null || dto.Opacity is null)
+        if (dto.StrokeWidth is null || dto.Opacity is null)
         {
             failure = ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "A shape misses an entry.");
-            return null;
+            return false;
         }
 
         if (!TryParseColor(dto.Fill, out var fill) || !TryParseColor(dto.Stroke, out var stroke))
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has an invalid color.");
+            return false;
+        }
+
+        appearance = new Appearance { Fill = fill, Stroke = stroke, StrokeWidth = dto.StrokeWidth.Value, Opacity = dto.Opacity.Value };
+        return true;
+    }
+
+    private static Shape? BuildPlainShape(ShapeDto dto, Guid id, out ProjectFileResult? failure)
+    {
+        failure = null;
+        if (dto.X is null || dto.Y is null || dto.Width is null || dto.Height is null)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "A shape misses an entry.");
             return null;
         }
 
-        var appearance = new Appearance { Fill = fill, Stroke = stroke, StrokeWidth = dto.StrokeWidth.Value, Opacity = dto.Opacity.Value };
+        if (!TryReadAppearance(dto, out var appearance, out failure))
+        {
+            return null;
+        }
+
         var name = dto.Name ?? string.Empty;
         var visible = dto.Visible ?? true;
         var locked = dto.Locked ?? false;
@@ -295,10 +361,10 @@ public static partial class ProjectFile
         Name = ReplaceLoneSurrogates(layer.Name),
         Visible = layer.IsVisible,
         Locked = layer.IsLocked,
-        Shapes = new List<ShapeDto?>(layer.Shapes.Select(ToDto)),
+        Shapes = new List<ShapeDto?>(layer.Shapes.Select(shape => ToDto(shape, inLiveShape: false))),
     };
 
-    private static ShapeDto ToDto(Shape shape)
+    private static ShapeDto ToDto(Shape shape, bool inLiveShape)
     {
         var dto = new ShapeDto
         {
@@ -306,12 +372,19 @@ public static partial class ProjectFile
             Name = shape.Name.Length == 0 ? null : ReplaceLoneSurrogates(shape.Name),
             Visible = shape.IsVisible ? null : false,
             Locked = shape.IsLocked ? true : null,
+            Op = inLiveShape ? OperationToText(shape.LiveOperation) : null,
         };
 
         if (shape is GroupShape group)
         {
             dto.Type = GroupType;
-            dto.Children = new List<ShapeDto?>(group.Children.Select(ToDto));
+            dto.Children = new List<ShapeDto?>(group.Children.Select(child => ToDto(child, group.IsLive)));
+            if (group.IsLive)
+            {
+                dto.Live = true;
+                AddAppearance(dto, group.Appearance);
+            }
+
             return dto;
         }
 
@@ -327,10 +400,7 @@ public static partial class ProjectFile
         dto.Y = shape.Y;
         dto.Width = shape.Width;
         dto.Height = shape.Height;
-        dto.Fill = ToText(shape.Appearance.Fill);
-        dto.Stroke = ToText(shape.Appearance.Stroke);
-        dto.StrokeWidth = shape.Appearance.StrokeWidth;
-        dto.Opacity = shape.Appearance.Opacity;
+        AddAppearance(dto, shape.Appearance);
         dto.Rotation = shape.Rotation == 0 ? null : shape.Rotation;
         if (shape is RectangleShape { Radii.IsZero: false } rectangle)
         {
@@ -349,6 +419,45 @@ public static partial class ProjectFile
         }
 
         return dto;
+    }
+
+    private static void AddAppearance(ShapeDto dto, Appearance appearance)
+    {
+        dto.Fill = ToText(appearance.Fill);
+        dto.Stroke = ToText(appearance.Stroke);
+        dto.StrokeWidth = appearance.StrokeWidth;
+        dto.Opacity = appearance.Opacity;
+    }
+
+    // Union is the default and is not written.
+    private static string? OperationToText(PathOperationType operation) => operation switch
+    {
+        PathOperationType.Difference => DifferenceName,
+        PathOperationType.Intersection => IntersectionName,
+        PathOperationType.Exclusion => ExclusionName,
+        _ => null,
+    };
+
+    private static bool TryReadOperation(string? text, out PathOperationType operation)
+    {
+        operation = PathOperationType.Union;
+        switch (text)
+        {
+            case null:
+            case UnionName:
+                return true;
+            case DifferenceName:
+                operation = PathOperationType.Difference;
+                return true;
+            case IntersectionName:
+                operation = PathOperationType.Intersection;
+                return true;
+            case ExclusionName:
+                operation = PathOperationType.Exclusion;
+                return true;
+            default:
+                return false;
+        }
     }
 
     // Missing radii mean square corners. A value above the limit of the rectangle is fine, it is limited when it is used.

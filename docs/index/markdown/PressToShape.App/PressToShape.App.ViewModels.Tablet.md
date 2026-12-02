@@ -27,13 +27,13 @@ Shows message dialogs inside the layout, for a platform without windows. The lay
 
 `internal sealed class OverflowMenuViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:17-82`
+Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:17-104`
 
 The "..." menu of the tablet toolbar: the file actions, the edit actions, group, arrange, the path operations, lock and hide, the preferences and the language. It uses the same texts as the desktop menus (so the translations are shared) and the same commands, shown without Alt keys and shortcut texts through PressToShape.App.ViewModels.Desktop.MenuItemViewModel.PlainHeader. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). An item without a command, or whose command cannot run, is disabled.
 
 **Members**
 
-- `public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null)` - _(no documentation)_
+- `public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null)` - _(no documentation)_
 - `public IReadOnlyList<MenuItemViewModel> Items { get; }` - The items in the order they are shown, with separators between the groups.
 
 **Relationships**
@@ -41,6 +41,7 @@ The "..." menu of the tablet toolbar: the file actions, the edit actions, group,
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.EditMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.FileMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.LiveShapeMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`

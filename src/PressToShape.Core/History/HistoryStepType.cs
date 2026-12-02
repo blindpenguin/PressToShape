@@ -215,4 +215,21 @@ public enum HistoryStepType
 
     /// <summary>Texts were converted to paths.</summary>
     ConvertTextToPath,
+    /// <summary>Shapes were made into a live shape.</summary>
+    MakeLiveShape,
+
+    /// <summary>Shapes were added to a live shape.</summary>
+    AddToLiveShape,
+
+    /// <summary>A child was taken out of a live shape.</summary>
+    RemoveFromLiveShape,
+
+    /// <summary>A live shape was turned into a plain path.</summary>
+    ExpandLiveShape,
+
+    /// <summary>A live shape was released into its children.</summary>
+    ReleaseLiveShape,
+
+    /// <summary>The operation of a child of a live shape was changed.</summary>
+    ChangeLiveOperation,
 }

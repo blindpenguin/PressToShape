@@ -84,6 +84,12 @@ internal static class HistoryStepNames
         HistoryStepType.EditText => N("Edit text"),
         HistoryStepType.FormatText => N("Format text"),
         HistoryStepType.ConvertTextToPath => N("Convert text to path"),
+        HistoryStepType.MakeLiveShape => N("Make live shape"),
+        HistoryStepType.AddToLiveShape => N("Add to live shape"),
+        HistoryStepType.RemoveFromLiveShape => N("Remove from live shape"),
+        HistoryStepType.ExpandLiveShape => N("Expand live shape"),
+        HistoryStepType.ReleaseLiveShape => N("Release live shape"),
+        HistoryStepType.ChangeLiveOperation => N("Change live shape mode"),
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown history step type."),
     };
 }

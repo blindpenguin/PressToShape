@@ -372,16 +372,20 @@ public sealed record Document
     /// <summary>
     /// Returns the shapes whose geometry contains the point, topmost first. A group is never returned, its shapes are. Shapes of hidden
     /// layers, hidden shapes and the shapes of hidden groups are skipped. Locked shapes and the shapes of locked layers and groups are
-    /// included, tools decide what to do with them. The stroke width is ignored.
+    /// included, tools decide what to do with them. The stroke width is ignored. A live shape is hit only where its result is, so a hole
+    /// in it lets the click through (see <see cref="ShapeTree.HitTest"/>). Its children are returned, so the click maps to the live shape.
     /// </summary>
-    public IReadOnlyList<Shape> HitTest(double x, double y)
+    /// <param name="x">Document x.</param>
+    /// <param name="y">Document y.</param>
+    /// <param name="enteredGroupId">The group that was entered, or null. If it is a live shape, all its visible children under the point are returned, also the ones that are cut out of the result.</param>
+    public IReadOnlyList<Shape> HitTest(double x, double y, Guid? enteredGroupId = null)
     {
         var hits = new List<Shape>();
         for (var i = Layers.Length - 1; i >= 0; i--)
         {
             if (Layers[i].IsVisible)
             {
-                ShapeTree.HitTest(Layers[i].Shapes, x, y, hits);
+                ShapeTree.HitTest(Layers[i].Shapes, x, y, hits, enteredGroupId);
             }
         }
 

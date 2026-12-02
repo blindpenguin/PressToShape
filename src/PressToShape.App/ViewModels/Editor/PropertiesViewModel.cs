@@ -38,6 +38,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     /// <param name="paths">The commands behind the buttons of the Path Operations section. The shell passes the ones it shares with the menus. Without them the buttons cannot run.</param>
     /// <param name="textMeasurer">Measures texts, so a point text follows a change of its font. Without one its box stays as it is.</param>
     /// <param name="fonts">The font families to choose from. Without one the font list is empty.</param>
+    /// <param name="liveShapes">The editor behind the mode buttons of a child of a live shape. Without one they cannot run.</param>
     public PropertiesViewModel(
         EditorState state,
         SelectionEditor editor,
@@ -45,9 +46,11 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         ObjectEditor? objects = null,
         PathMenuCommands? paths = null,
         ITextMeasurer? textMeasurer = null,
-        IFontCatalog? fonts = null)
+        IFontCatalog? fonts = null,
+        LiveShapeEditor? liveShapes = null)
         : base(localizer)
     {
+        _liveShapes = liveShapes;
         _textMeasurer = textMeasurer;
         _fonts = fonts;
         _state = state ?? throw new ArgumentNullException(nameof(state));
@@ -140,7 +143,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     public bool ShowTransform => Sections.HasFlag(PropertiesSection.Transform);
 
-    public bool ShowAppearance => Sections.HasFlag(PropertiesSection.Appearance);
+    public bool ShowAppearance => Sections.HasFlag(PropertiesSection.Appearance) && !HasLiveChildSelected;
 
     public bool ShowPath => Sections != PropertiesSection.None && (Sections.HasFlag(PropertiesSection.Path) || HasPathSelected);
 
@@ -181,6 +184,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     [ObservableProperty] public partial bool IsAppearanceExpanded { get; set; } = true;
 
     [ObservableProperty] public partial bool IsPathExpanded { get; set; }
+
+    [ObservableProperty] public partial bool IsLiveShapeExpanded { get; set; } = true;
 
     [ObservableProperty] public partial bool IsAlignExpanded { get; set; } = true;
 
@@ -330,6 +335,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     private void RefreshValues()
     {
+        RefreshLiveShapeValues();
         RefreshPathValues();
         RefreshNodeValues();
         RefreshCornerValues();
@@ -391,6 +397,11 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             case nameof(EditorState.SelectedNodes):
                 RefreshNodeValues();
                 break;
+            case nameof(EditorState.IsDragInProgress):
+                // The mode can only be changed between drags, and the press that starts a drag selects the child first.
+                OnPropertyChanged(nameof(LiveModeEnabled));
+                NotifyLiveModeCommands();
+                break;
             case nameof(EditorState.HasSelection):
                 OnPropertyChanged(nameof(HasSelection));
                 OnPropertyChanged(nameof(ShowNothingSelectedHint));
@@ -398,6 +409,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             case nameof(EditorState.ActiveTool):
                 OnPropertyChanged(nameof(ShowTransform));
                 OnPropertyChanged(nameof(ShowAppearance));
+                RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowCorners));
                 OnPropertyChanged(nameof(ShowText));

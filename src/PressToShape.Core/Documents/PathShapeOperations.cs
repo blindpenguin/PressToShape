@@ -163,12 +163,12 @@ public static class PathShapeOperations
         return replacements.Count == 0 ? document : document.UpdateShapes(replacements);
     }
 
-    private sealed record Operand(ShapeTree.Found Found, Outline Outline);
+    internal sealed record Operand(ShapeTree.Found Found, Outline Outline);
 
     // The operands from the lowest to the highest, or null if the shapes cannot be used.
-    private static List<Operand>? Operands(Document document, IReadOnlyList<Guid> ids, bool allowOpen)
+    internal static List<Operand>? Operands(Document document, IReadOnlyList<Guid> ids, bool allowOpen, int minimum = 2)
     {
-        if (ids.Count < 2 || ids.Distinct().Count() != ids.Count)
+        if (ids.Count < minimum || ids.Distinct().Count() != ids.Count)
         {
             return null;
         }
@@ -196,7 +196,7 @@ public static class PathShapeOperations
     }
 
     // Visible and not locked, counting the layer and the groups around the shape. A group is never usable.
-    private static bool IsUsable(Document document, ShapeTree.Found found)
+    internal static bool IsUsable(Document document, ShapeTree.Found found)
     {
         var (visible, locked) = ShapeTree.EffectiveState(found);
         var layer = document.Layers[found.LayerIndex];
@@ -246,7 +246,7 @@ public static class PathShapeOperations
     }
 
     // The shape is replaced by the shapes, at its place among its siblings.
-    private static Document ReplaceInPlace(Document document, ShapeTree.Found found, IReadOnlyList<Shape> replacements)
+    internal static Document ReplaceInPlace(Document document, ShapeTree.Found found, IReadOnlyList<Shape> replacements)
     {
         var layer = document.Layers[found.LayerIndex];
         var siblings = found.Parent is null ? layer.Shapes : found.Parent.Children;

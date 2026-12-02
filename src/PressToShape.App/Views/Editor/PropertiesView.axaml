@@ -179,6 +179,25 @@
                     </Grid>
                 </controls:CollapsibleSection>
 
+                <controls:CollapsibleSection Header="{loc:T 'Live Shape'}" IsExpanded="{Binding IsLiveShapeExpanded}" IsVisible="{Binding ShowLiveShape}">
+                    <StackPanel Margin="12,4,12,12" Spacing="8">
+                        <StackPanel Spacing="8" IsVisible="{Binding ShowLiveMode}">
+                            <TextBlock Classes="label" Text="{loc:T 'Mode'}" />
+                            <WrapPanel ItemSpacing="4" LineSpacing="4" IsEnabled="{Binding LiveModeEnabled}">
+                                <Button Classes="choice" Classes.selected="{Binding IsLiveModeAdd}" Command="{Binding SetLiveModeAddCommand}"
+                                        Content="{loc:T 'Add'}" AutomationProperties.Name="{loc:T 'Add'}" />
+                                <Button Classes="choice" Classes.selected="{Binding IsLiveModeSubtract}" Command="{Binding SetLiveModeSubtractCommand}"
+                                        Content="{loc:T 'Subtract'}" AutomationProperties.Name="{loc:T 'Subtract'}" />
+                                <Button Classes="choice" Classes.selected="{Binding IsLiveModeIntersect}" Command="{Binding SetLiveModeIntersectCommand}"
+                                        Content="{loc:T 'Intersect'}" AutomationProperties.Name="{loc:T 'Intersect'}" />
+                                <Button Classes="choice" Classes.selected="{Binding IsLiveModeExclude}" Command="{Binding SetLiveModeExcludeCommand}"
+                                        Content="{loc:T 'Exclude'}" AutomationProperties.Name="{loc:T 'Exclude'}" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <TextBlock Classes="label" Text="{loc:T 'The result is empty.'}" TextWrapping="Wrap" IsVisible="{Binding ShowLiveEmptyHint}" />
+                    </StackPanel>
+                </controls:CollapsibleSection>
+
                 <controls:CollapsibleSection Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
                         <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Fill'}" />

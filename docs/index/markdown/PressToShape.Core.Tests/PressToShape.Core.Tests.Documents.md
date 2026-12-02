@@ -362,6 +362,147 @@ _(no documentation)_
 - `public void With_Shapes_KeepsGivenShapesInOrder()` - _(no documentation)_
 - `public void ShapeLocation_LayerAndShape_AreKept()` - _(no documentation)_
 
+## LiveGroupModelTests (class)
+
+`public class LiveGroupModelTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/LiveGroupModelTests.cs:10-169`
+
+_(no documentation)_
+
+**Members**
+
+- `public void LiveOperation_Default_IsUnion()` - _(no documentation)_
+- `public void LiveOperation_UndefinedValue_Throws()` - _(no documentation)_
+- `public void IsLive_Default_IsFalse()` - _(no documentation)_
+- `public void Leaves_LiveGroup_IsOneLeaf()` - _(no documentation)_
+- `public void Leaves_NormalGroupAroundLiveGroup_GivesTheLiveGroup()` - _(no documentation)_
+- `public void Box_LiveGroup_IsTheUnionOfTheChildren()` - _(no documentation)_
+- `public void With_Children_KeepsIsLiveAndTheAppearance()` - _(no documentation)_
+- `public void Translate_LiveGroup_KeepsFlagAndOperations()` - _(no documentation)_
+- `public void Reidentify_LiveGroup_KeepsFlagOperationsAndGivesNewIds()` - _(no documentation)_
+- `public void MovedCopy_LiveGroup_KeepsFlagAndOperations()` - _(no documentation)_
+- `public void Replace_ChildOfLiveGroup_KeepsFlagAndAppearance()` - _(no documentation)_
+- `public void RemoveShapes_LastChildOfLiveGroup_RemovesTheLiveGroup()` - _(no documentation)_
+- `public void RemoveShapes_OneOfTwoChildren_KeepsTheLiveGroup()` - _(no documentation)_
+- `public void Leaves_SelectionOfLiveGroup_DoesNotReachTheChildren()` - _(no documentation)_
+
+## LiveGroupValidationTests (class)
+
+`public class LiveGroupValidationTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/LiveGroupValidationTests.cs:10-113`
+
+_(no documentation)_
+
+**Members**
+
+- `public void AddShapes_LiveGroupWithRectangleEllipseAndClosedPath_IsAccepted()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithOpenPath_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithOneOpenSubPathAmongClosedOnes_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithGroupChild_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithLiveGroupChild_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithTextChild_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupInsideNormalGroup_IsAccepted()` - _(no documentation)_
+- `public void AddShapes_NormalGroupWithTextAndOpenPath_IsStillAccepted()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithTooManyChildren_Throws()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithMaxChildren_IsAccepted()` - _(no documentation)_
+- `public void AddShapes_LiveGroupWithTooManyNodes_Throws()` - _(no documentation)_
+
+## LiveShapeEditTests (class)
+
+`public class LiveShapeEditTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeEditTests.cs:12-359`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Remove_MiddleChild_GoesAboveTheLiveShapeWithUnionAndItsOwnLook()` - _(no documentation)_
+- `public void Remove_BottomChild_TheNextOneBecomesTheStart()` - _(no documentation)_
+- `public void Remove_LastChild_RemovesTheLiveShape()` - _(no documentation)_
+- `public void Remove_LiveShapeInsideAGroup_ChildGoesIntoThatGroup()` - _(no documentation)_
+- `public void Remove_RefusedCases_AreInvalid()` - _(no documentation)_
+- `public void Remove_HiddenChild_IsAllowed()` - _(no documentation)_
+- `public void Expand_ReplacesTheLiveShapeWithItsResultPathInPlace()` - _(no documentation)_
+- `public void Expand_EqualsTheDestructiveBooleanForTheSameShapes()` - _(no documentation)_
+- `public void Expand_EmptyResult_FailsWithEmptyAndLeavesTheDocument()` - _(no documentation)_
+- `public void Expand_NotLiveLockedOrHidden_IsInvalid()` - _(no documentation)_
+- `public void Expand_CancelledToken_Throws()` - _(no documentation)_
+- `public void Expand_LiveShapeInsideAGroup_StaysInTheGroup()` - _(no documentation)_
+- `public void Release_GivesTheChildrenBackInOrderAtTheSamePlace()` - _(no documentation)_
+- `public void Release_AfterMake_GivesBackTheSameShapes()` - _(no documentation)_
+- `public void Release_LiveShapeInsideAGroup_ChildrenGoIntoThatGroup()` - _(no documentation)_
+- `public void Release_NotLiveLockedOrHidden_IsInvalid()` - _(no documentation)_
+- `public void SetOperation_Child_ChangesItsOperationAndTheResult()` - _(no documentation)_
+- `public void SetOperation_BottomChild_IsStoredButHasNoEffect()` - _(no documentation)_
+- `public void SetOperation_SameOperation_GivesTheSameDocument()` - _(no documentation)_
+- `public void SetOperation_RefusedCases_AreInvalid()` - _(no documentation)_
+- `public void HasAcceptableChildren_NormalLiveShape_IsTrue()` - _(no documentation)_
+- `public void HasAcceptableChildren_TooManyChildrenOrAGroupChild_IsFalse()` - _(no documentation)_
+- `public void HasAcceptableChildren_Null_Throws()` - _(no documentation)_
+
+## LiveShapeHitTestTests (class)
+
+`public class LiveShapeHitTestTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeHitTestTests.cs:10-129`
+
+_(no documentation)_
+
+**Members**
+
+- `public void HitTest_HoleOfALiveShape_LetsTheClickThrough()` - _(no documentation)_
+- `public void HitTest_ResultOfALiveShape_ReturnsTheChildrenUnderThePoint()` - _(no documentation)_
+- `public void HitTest_PointOutsideTheResult_HitsNothing()` - _(no documentation)_
+- `public void HitTest_EnteredLiveShape_ReturnsACutterThatLiesInAHole()` - _(no documentation)_
+- `public void HitTest_AnotherGroupEntered_LiveShapeStillFollowsItsResult()` - _(no documentation)_
+- `public void HitTest_LiveShapeInsideAnEnteredNormalGroup_FollowsItsResult()` - _(no documentation)_
+- `public void HitTest_HiddenLiveShape_IsSkipped()` - _(no documentation)_
+- `public void HitTest_HiddenChild_IsNotReturned()` - _(no documentation)_
+- `public void HitTest_NormalGroup_IsUnchanged()` - _(no documentation)_
+- `public void HitTest_WithoutTheEnteredGroupParameter_BehavesLikeNull()` - _(no documentation)_
+
+## LiveShapeMakeAddTests (class)
+
+`public class LiveShapeMakeAddTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeMakeAddTests.cs:12-430`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Make_TwoRectangles_ReplacesThemWithOneLiveShape()` - _(no documentation)_
+- `public void Make_SetsTheOperations_BottomIsUnionOthersTheChosenOne()` - _(no documentation)_
+- `public void Make_ResultIsTheSameAsTheDestructiveOperation(PathOperationType operation)` - _(no documentation)_
+- `public void Make_OperandsGivenInAnyOrder_BottomChildIsTheLowestInTheDocument()` - _(no documentation)_
+- `public void Make_LiveShapeTakesThePlaceOfTheBottomOperandInTheStack()` - _(no documentation)_
+- `public void Make_StartsWithTheAppearanceOfTheBottomOperandAndKeepsTheChildrensOwn()` - _(no documentation)_
+- `public void Make_OperandsInDifferentLayers_LiveShapeIsInTheLayerOfTheBottomOperand()` - _(no documentation)_
+- `public void Make_BottomOperandInAGroup_LiveShapeStaysInThatGroup()` - _(no documentation)_
+- `public void Make_RotatedChild_KeepsItsRotation()` - _(no documentation)_
+- `public void Make_DoesNotChangeTheInputDocument()` - _(no documentation)_
+- `public void Make_FewerThanTwoOrRepeatedIds_IsInvalid()` - _(no documentation)_
+- `public void Make_UnknownId_IsInvalid()` - _(no documentation)_
+- `public void Make_GroupTextOpenPathOrLiveShape_IsInvalid()` - _(no documentation)_
+- `public void Make_ClosedPathOperand_IsAccepted()` - _(no documentation)_
+- `public void Make_LockedHiddenOrOperandOfALockedGroup_IsInvalid()` - _(no documentation)_
+- `public void Make_ChildOfALiveShape_IsInvalid()` - _(no documentation)_
+- `public void Make_UndefinedOperation_Throws()` - _(no documentation)_
+- `public void Make_Undo_RestoresTheOperandsAndTheirOrder()` - _(no documentation)_
+- `public void Add_Shapes_AreAppendedAsTopChildrenInStackingOrder()` - _(no documentation)_
+- `public void Add_SingleShape_IsEnough()` - _(no documentation)_
+- `public void Add_KeepsTheLiveShapeInPlaceAndItsAppearance()` - _(no documentation)_
+- `public void Add_ShapeFromAGroup_LeavesTheGroup()` - _(no documentation)_
+- `public void Add_LiveShapeInsideAGroup_UpdatesTheGroupBox()` - _(no documentation)_
+- `public void Add_RefusedCases_AreInvalid()` - _(no documentation)_
+- `public void Add_LockedOrHiddenLiveShapeOrShape_IsInvalid()` - _(no documentation)_
+- `public void Add_TooManyChildren_IsInvalid()` - _(no documentation)_
+- `public void Add_DoesNotChangeTheInputDocument()` - _(no documentation)_
+- `public void Add_AddedShapeChangesTheResult()` - _(no documentation)_
+
 ## PathShapeOperationsBooleanTests (class)
 
 `public class PathShapeOperationsBooleanTests`

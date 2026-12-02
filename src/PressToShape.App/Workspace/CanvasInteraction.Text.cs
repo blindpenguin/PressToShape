@@ -18,7 +18,7 @@ internal sealed partial class CanvasInteraction
     private void PressWithTextTool(double x, double y)
     {
         var document = _state.Document;
-        if (document.HitTest(x, y).FirstOrDefault() is TextShape hit)
+        if (document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault() is TextShape hit)
         {
             if (document.FindShape(hit.Id) is { IsEffectivelyLocked: false })
             {

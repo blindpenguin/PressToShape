@@ -22,11 +22,11 @@ Turns a shortcut text such as "Ctrl+Shift+S" into a Avalonia.Input.KeyGesture so
 `T:PressToShape.App.Views.Editor.CoreColorBrushConverter` at src/PressToShape.App/Views/Editor/CoreColorConverter.cs:28, implements `IValueConverter`.
 Turns the Core color of a shape into a brush, for swatches. It does not convert back.
 
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:204
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:213
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:244
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:253
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:300
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:223
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:232
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:263
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:272
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:319
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36
 

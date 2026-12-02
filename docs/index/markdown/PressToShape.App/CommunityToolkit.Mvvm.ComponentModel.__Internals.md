@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-373` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-377` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -45,6 +45,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsTransformExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsTransformExpanded" generated properties.
 - `public PropertyChangedEventArgs IsAppearanceExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsAppearanceExpanded" generated properties.
 - `public PropertyChangedEventArgs IsPathExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPathExpanded" generated properties.
+- `public PropertyChangedEventArgs IsLiveShapeExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsLiveShapeExpanded" generated properties.
 - `public PropertyChangedEventArgs IsAlignExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsAlignExpanded" generated properties.
 - `public PropertyChangedEventArgs IsQuickActionsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsQuickActionsExpanded" generated properties.
 - `public PropertyChangedEventArgs IsPathOperationsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPathOperationsExpanded" generated properties.
@@ -106,7 +107,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-373` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-377` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -145,6 +146,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsTransformExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsTransformExpanded" generated properties.
 - `public PropertyChangingEventArgs IsAppearanceExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsAppearanceExpanded" generated properties.
 - `public PropertyChangingEventArgs IsPathExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPathExpanded" generated properties.
+- `public PropertyChangingEventArgs IsLiveShapeExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsLiveShapeExpanded" generated properties.
 - `public PropertyChangingEventArgs IsAlignExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsAlignExpanded" generated properties.
 - `public PropertyChangingEventArgs IsQuickActionsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsQuickActionsExpanded" generated properties.
 - `public PropertyChangingEventArgs IsPathOperationsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPathOperationsExpanded" generated properties.

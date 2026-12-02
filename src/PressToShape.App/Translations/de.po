@@ -928,6 +928,48 @@ msgstr "Von der Operation blieb nichts übrig, deshalb wurde nichts geändert."
 msgid "The operation could not be done."
 msgstr "Die Operation konnte nicht ausgeführt werden."
 
+msgid "A live shape could not be computed. The last result stays."
+msgstr "Eine Live-Form konnte nicht berechnet werden. Das letzte Ergebnis bleibt."
+
+msgid "_Live Shape"
+msgstr "_Live-Form"
+
+msgid "_Add to"
+msgstr "_Hinzufügen zu"
+
+msgid "_Remove"
+msgstr "E_ntfernen"
+
+msgid "_Expand"
+msgstr "In Pfad _umwandeln"
+
+msgid "Re_lease"
+msgstr "_Auflösen"
+
+msgid "Live Shape"
+msgstr "Live-Form"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Subtract"
+msgstr "Abziehen"
+
+msgid "Intersect"
+msgstr "Schneiden"
+
+msgid "Exclude"
+msgstr "Ausschließen"
+
+msgid "The result is empty."
+msgstr "Das Ergebnis ist leer."
+
+msgid "Live shape"
+msgstr "Live-Form"
+
 msgid "Working…"
 msgstr "Arbeite…"
 
@@ -1047,6 +1089,24 @@ msgstr "Text formatieren"
 
 msgid "Convert text to path"
 msgstr "Text in Pfad umwandeln"
+
+msgid "Make live shape"
+msgstr "Live-Form erstellen"
+
+msgid "Add to live shape"
+msgstr "Zur Live-Form hinzufügen"
+
+msgid "Remove from live shape"
+msgstr "Aus Live-Form entfernen"
+
+msgid "Expand live shape"
+msgstr "Live-Form in Pfad umwandeln"
+
+msgid "Release live shape"
+msgstr "Live-Form auflösen"
+
+msgid "Change live shape mode"
+msgstr "Modus der Live-Form ändern"
 
 msgid "{0} (not installed)"
 msgstr "{0} (nicht installiert)"

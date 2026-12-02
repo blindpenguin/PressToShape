@@ -86,6 +86,7 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - Injected into `PressToShape.App.Tests.CanvasInteractionContextMenuTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGroupTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGuideSnapTests.Scene`
+- Injected into `PressToShape.App.Tests.CanvasInteractionLiveShapeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartLabelTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSpacingTests.Scene`
@@ -128,13 +129,13 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 `internal static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.cs:13-144`
+Source: `src/PressToShape.App/Workspace/CanvasScene.cs:13-155`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
 **Members**
 
-- `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
+- `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
 - `public ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)` - Converts one shape, for example a shape that is still being drawn and is not in a document.
 
 ## ColorPickTarget (enum)
@@ -292,11 +293,12 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void ClearGuideSelection()` - Clears the guide selection.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
+- `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
-- `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
+- `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
@@ -352,6 +354,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Tests.CanvasInteractionContextMenuTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGroupTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGuideSnapTests.Scene`
+- Injected into `PressToShape.App.Tests.CanvasInteractionLiveShapeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartLabelTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSpacingTests.Scene`
@@ -361,6 +364,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Tests.LayerEditorTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelLayerTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
@@ -378,6 +382,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DocumentSession`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
+- Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.NodeEditor`
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
@@ -464,7 +469,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-89`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-95`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -554,6 +559,102 @@ Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving 
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayerMenuCommands`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
+
+## LiveChildOutline (record)
+
+`internal sealed record LiveChildOutline : IEquatable<LiveChildOutline>`
+
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:24-24`
+
+The outline of one child of a live shape, in screen pixels, with its role. The shape has no fill and no stroke, only its geometry counts.
+
+**Members**
+
+- `public LiveChildOutline(LiveChildRole Role, ScreenShape Shape)` - The outline of one child of a live shape, in screen pixels, with its role. The shape has no fill and no stroke, only its geometry counts.
+- `public LiveChildRole Role { get; init; }` - _(no documentation)_
+- `public ScreenShape Shape { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenShape`
+
+## LiveChildOutlines (class)
+
+`internal static class LiveChildOutlines`
+
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-95`
+
+The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. Nothing of this is part of the document or an export.
+
+**Members**
+
+- `public IReadOnlyList<LiveChildOutline> Build(Document document, IEnumerable<Guid> selectedIds, Guid? enteredGroupId, double zoomPercent, double originX, double originY)` - Lists the outlines of the visible children, bottom first.
+
+## LiveChildRole (enum)
+
+`internal enum LiveChildRole`
+
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:11-21`
+
+What a child does in its live shape, which decides how its outline is drawn.
+
+**Members**
+
+- `public Bottom` - The lowest visible child. The others are combined onto it, so its own operation does not count.
+- `public Add` - A child that is added (union).
+- `public Cut` - A child that cuts: it is subtracted, intersected or excluded.
+
+## LiveShapeEditor (class)
+
+`internal sealed class LiveShapeEditor`
+
+Source: `src/PressToShape.App/Workspace/LiveShapeEditor.cs:20-291`
+
+The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive) for the selection: make one, add to it, take children out, expand it into a path, release it into its children and change the mode of a child. Each success is one history step and sets the selection. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
+
+**Members**
+
+- `public LiveShapeEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null, Func<Func<PathOperationResult>, Task<PathOperationResult>>? background = null)` - _(no documentation)_
+- `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.LiveShapeEditor.IsBusy changes.
+- `public bool IsBusy { get; private set; }` - Whether Expand is computing a large live shape off the UI thread. The editor state counts that as a drag in progress, which keeps undo, redo and the commands that edit from running meanwhile.
+- `public bool CanMake { get; }` - Whether the selection is two or more rectangles, ellipses or closed paths that can become the children of a new live shape.
+- `public bool CanAdd { get; }` - Whether the selection is one live shape and one or more shapes that can become its children.
+- `public bool CanRemove { get; }` - Whether every selected shape is a child of a live shape that can be taken out.
+- `public bool CanExpand { get; }` - Whether one live shape that is shown and not locked is selected.
+- `public bool CanRelease { get; }` - Whether one live shape that is shown and not locked is selected.
+- `public bool CanSetOperation { get; }` - Whether a selected shape is a child of a live shape that is shown and not locked, so its mode can change.
+- `public Task MakeAsync(PathOperationType operation)` - Replaces the selected shapes with a live shape. The bottom one is the bottom child, the others get the operation.
+- `public Task AddAsync(PathOperationType operation)` - Moves the selected shapes into the selected live shape as its top children with the operation.
+- `public Task RemoveAsync()` - Moves the selected children out of their live shapes, directly above them. The shapes stay selected.
+- `public Task ExpandAsync()` - Replaces the selected live shape by one path with its result. A large result is computed off the UI thread.
+- `public Task ReleaseAsync()` - Replaces the selected live shape by its children as separate shapes, which become the selection.
+- `public Task SetOperationAsync(PathOperationType operation)` - Sets the mode of the selected children of live shapes, as one step. The selection stays.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
+## LiveShapeResults (class)
+
+`internal sealed class LiveShapeResults`
+
+Source: `src/PressToShape.App/Workspace/LiveShapeResults.cs:16-180`
+
+What the canvas draws for live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive). A small live shape is computed on the spot. A large one (see PressToShape.Core.Shapes.LiveShapeGeometry.IsLarge) is computed off the UI thread: until the new result is ready the last good one is still shown, and a newer change cancels the run of an older one. A result that cannot be computed keeps the last good one too, and is reported once. All members must be called on the UI thread. The events are raised on it as well.
+
+**Members**
+
+- `public LiveShapeResults(Func<Func<LiveResult>, Task<LiveResult>>? background = null)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised when a background run has finished, so a live shape has a new result and the canvas must be drawn again.
+- `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.LiveShapeResults.IsBusy changes.
+- `public EventHandler<Guid>? Failed` - Raised once with the id of a live shape whose result cannot be computed (a number is not finite or the computation failed), until the shape works again. The last good result stays on the canvas.
+- `public bool IsBusy { get; }` - Whether at least one live shape is being computed off the UI thread.
+- `public PathShape? PathFor(GroupShape live)` - The path to draw for the live shape, or null if there is none: the result is empty, or a large shape has no result yet and no earlier one. A large shape without a result starts a background run and gives the last good path of the same shape meanwhile.
+- `public void Retain(IReadOnlySet<Guid> liveIds)` - Forgets everything about the live shapes that are not in the set (they are gone from the document) and cancels their runs.
 
 ## LongPressTracker (class)
 
@@ -716,7 +817,7 @@ A path with selected nodes: the editable path (a rectangle or ellipse already co
 
 `internal sealed class ObjectEditor`
 
-Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:14-169`
+Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:14-171`
 
 Edits of the structure of the drawing: group and ungroup, arrange, lock and hide single objects, and names. Each change of the document is one history step. A command that would change nothing records no step, and its Can... property is false.
 
@@ -724,7 +825,7 @@ Edits of the structure of the drawing: group and ungroup, arrange, lock and hide
 
 - `public ObjectEditor(EditorState state, Func<Guid>? idSource = null)` - _(no documentation)_
 - `public bool CanGroup { get; }` - Whether at least two shapes with the same layer and the same group are selected.
-- `public bool CanUngroup { get; }` - Whether a group is selected.
+- `public bool CanUngroup { get; }` - Whether a group is selected. A live shape is not ungrouped: Release is its command.
 - `public bool CanHideSelection { get; }` - Whether the selection has something to hide.
 - `public bool CanLockSelection { get; }` - Whether the selection has something to lock.
 - `public bool CanShowAll { get; }` - Whether any shape or group of the document, nested ones included, is hidden.
@@ -747,6 +848,7 @@ Edits of the structure of the drawing: group and ungroup, arrange, lock and hide
 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.Tests.LayersViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
@@ -1360,6 +1462,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
+- Injected into `PressToShape.App.Workspace.LiveChildOutline`
 
 ## ScreenShapeType (enum)
 
@@ -1495,7 +1598,7 @@ A rectangle in document units. Used for the selection box that is dragged on emp
 
 `internal sealed class SelectionEditor`
 
-Source: `src/PressToShape.App/Workspace/SelectionEditor.cs:14-217`
+Source: `src/PressToShape.App/Workspace/SelectionEditor.cs:14-226`
 
 Edits that work on the selected shapes and do not need the mouse: select all, deselect, copy, cut, paste, duplicate (and, in the same class, nudging and property edits). Every change of the document is one history step.
 

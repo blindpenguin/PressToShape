@@ -7,12 +7,30 @@ namespace PressToShape.Core.Shapes;
 /// <summary>
 /// A group of shapes that is selected, moved and styled as one. Children keep their own document coordinates, so a group has no
 /// transform. Its box is the union of the rotated bounds of its children, always upright (<see cref="Shape.Rotation"/> is 0), and
-/// follows <see cref="Children"/> by itself. Do not set the box, the rotation or the appearance of a group: change its children.
+/// follows <see cref="Children"/> by itself. Do not set the box or the rotation of a group: change its children. Do not set the
+/// appearance of a normal group either (a live group has its own, see <see cref="IsLive"/>).
 /// Immutable: change it with <c>with</c>.
 /// </summary>
 public sealed record GroupShape : Shape
 {
+    /// <summary>The most children a live group may have.</summary>
+    public const int MaxLiveChildren = 1_000;
+
+    /// <summary>
+    /// The most nodes the children of a live group may have in all (a rectangle counts as 8 and an ellipse as 4, the most they have as
+    /// paths), so a hostile file cannot make the result computation exhaust memory.
+    /// </summary>
+    public const int MaxLiveNodes = 100_000;
+
     private ImmutableArray<Shape> _children = ImmutableArray<Shape>.Empty;
+
+    /// <summary>
+    /// Whether this is a live shape: the visible children are combined from the bottom up, each with its
+    /// <see cref="Shape.LiveOperation"/>, and the result is what is drawn, hit and exported, with the <see cref="Shape.Appearance"/> of the
+    /// group itself. The children keep their own appearance, which is ignored. The children of a live group are rectangles, ellipses and
+    /// closed paths. A live group is one leaf for <see cref="Shape.Leaves"/>.
+    /// </summary>
+    public bool IsLive { get; init; }
 
     /// <summary>The children in stacking order, bottom first. At least one, none null, nested groups allowed.</summary>
     public required ImmutableArray<Shape> Children

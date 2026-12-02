@@ -38,6 +38,57 @@ _(no documentation)_
 - `public void ToUtf8_LayersInChangedOrder_ExportsVisibleLayersInStackingOrder()` - _(no documentation)_
 - `public void ToUtf8_AfterMoveLayerAbove_FollowsTheNewOrder()` - _(no documentation)_
 
+## LiveShapeFileTests (class)
+
+`public class LiveShapeFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/LiveShapeFileTests.cs:12-279`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WriteThenRead_LiveShapeWithAllOperations_KeepsEverything()` - _(no documentation)_
+- `public void WriteThenRead_ChildrenKeepTheirOwnAppearance()` - _(no documentation)_
+- `public void WriteThenRead_ResultOfTheLiveShape_IsTheSame()` - _(no documentation)_
+- `public void WriteThenRead_LiveShapeInsideAGroup_Works()` - _(no documentation)_
+- `public void Write_UnionChildren_HaveNoOpAndNormalGroupHasNoLiveEntry()` - _(no documentation)_
+- `public void Write_NormalGroup_IsUnchangedAndWritesNoLiveOrOperations()` - _(no documentation)_
+- `public void Write_DocumentWithoutLiveShapes_HasNoNewEntries()` - _(no documentation)_
+- `public void Read_OldGroupFile_LoadsAsNormalGroup()` - _(no documentation)_
+- `public void Read_LiveFalse_IsANormalGroup()` - _(no documentation)_
+- `public void Read_HandWrittenLiveShape_Loads()` - _(no documentation)_
+- `public void Read_ExplicitUnionOperation_IsAccepted()` - _(no documentation)_
+- `public void Read_UnknownOperation_FailsWithInvalidValue(string extra)` - _(no documentation)_
+- `public void Read_OperationOutsideALiveShape_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveEntryOnAShapeThatIsNotAGroup_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveShapeWithoutAppearance_FailsWithNotProjectFile()` - _(no documentation)_
+- `public void Read_LiveShapeWithBadColor_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveShapeWithNoChildren_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveShapeWithForbiddenChildren_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveShapeWithTooManyChildren_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_LiveShapeWithMaxChildren_Loads()` - _(no documentation)_
+- `public void Read_LiveShapeWithTooManyNodesInItsChildren_FailsWithInvalidValue()` - _(no documentation)_
+- `public void Read_DuplicateIdBetweenLiveShapeAndChild_FailsWithInvalidValue()` - _(no documentation)_
+
+## LiveShapeSvgExportTests (class)
+
+`public class LiveShapeSvgExportTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/LiveShapeSvgExportTests.cs:12-99`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToUtf8_Ring_IsOnePathWithTwoSubPathsAndTheLiveShapesAppearance()` - _(no documentation)_
+- `public void ToUtf8_LiveShape_WritesNothingOfItsChildren()` - _(no documentation)_
+- `public void ToUtf8_EmptyResult_WritesNoElement()` - _(no documentation)_
+- `public void ToUtf8_HiddenLiveShape_IsLeftOut()` - _(no documentation)_
+- `public void ToUtf8_HiddenChild_IsNotPartOfThePath()` - _(no documentation)_
+- `public void ToUtf8_LiveShapeInsideAGroup_IsAPathInsideThatGroup()` - _(no documentation)_
+- `public void ToUtf8_NormalGroup_IsStillAGroupWithItsChildren()` - _(no documentation)_
+
 ## ProjectFileGroupTests (class)
 
 `public class ProjectFileGroupTests`

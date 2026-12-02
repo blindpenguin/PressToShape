@@ -30,6 +30,8 @@
             <SolidColorBrush x:Key="ArtboardFillBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="ArtboardBorderBrush">#3A3A45</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionOutlineBrush">#8264E6</SolidColorBrush>
+            <SolidColorBrush x:Key="LiveOutlineAdd">#3FB6A8</SolidColorBrush>
+            <SolidColorBrush x:Key="LiveOutlineCut">#F0803C</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionHandleFillBrush">#FFFFFF</SolidColorBrush>
 
             <!-- Borders -->
@@ -101,6 +103,8 @@
             <SolidColorBrush x:Key="ArtboardFillBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="ArtboardBorderBrush">#B8B8C4</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionOutlineBrush">#5B3FC2</SolidColorBrush>
+            <SolidColorBrush x:Key="LiveOutlineAdd">#0F8577</SolidColorBrush>
+            <SolidColorBrush x:Key="LiveOutlineCut">#C2570F</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionHandleFillBrush">#FFFFFF</SolidColorBrush>
 
             <!-- Borders -->
@@ -209,6 +213,10 @@
 
     <!-- The opacity of the shapes that are outside the group that was entered. The group and its shapes keep full strength. -->
     <x:Double x:Key="EnteredGroupDimOpacity">0.35</x:Double>
+
+    <!-- The outlines of the children of a live shape: their thickness, and the length of a dash and its gap (in multiples of the thickness) for the children that cut. -->
+    <x:Double x:Key="LiveOutlineThickness">1</x:Double>
+    <x:Double x:Key="LiveOutlineDash">4</x:Double>
 
     <!-- The most height a menu that opens from the toolbar may have. A longer menu scrolls (the overflow menu and the zoom list do not fit the screen at 48 dp per row). -->
     <x:Double x:Key="FlyoutMaxHeight">520</x:Double>

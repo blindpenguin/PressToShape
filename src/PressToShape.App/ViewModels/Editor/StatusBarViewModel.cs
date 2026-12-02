@@ -30,6 +30,11 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
         GridSpacingField.SetValue(_state.Snapping.GridSpacing);
         _state.Snapping.Changed += OnSnappingChanged;
         _pathEditing = pathEditing;
+        _state.LiveResults.BusyChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(IsBusy));
+            OnPropertyChanged(nameof(BusyText));
+        };
         if (_pathEditing is not null)
         {
             _pathEditing.BusyChanged += (_, _) =>
@@ -40,8 +45,8 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
         }
     }
 
-    /// <summary>Whether a path operation is running in the background.</summary>
-    public bool IsBusy => _pathEditing?.IsBusy == true;
+    /// <summary>Whether a path operation or the result of a live shape is being computed in the background.</summary>
+    public bool IsBusy => _pathEditing?.IsBusy == true || _state.LiveResults.IsBusy;
 
     /// <summary>The translated text shown while <see cref="IsBusy"/>.</summary>
     public string BusyText => Localizer.T("Working…");

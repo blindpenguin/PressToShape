@@ -18,37 +18,43 @@ none found
 
 ## DocumentCanvasControl
 
-`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Text.cs:10, base `Control`.
+`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Live.cs:7, base `Control`.
 Draws the shapes of a document. It only draws: PressToShape.App.Workspace.CanvasScene decides what is drawn and where. Shape colors are document data, so this control uses no theme brushes. It does not handle pointer input.
 
 **Properties**
 
-- `DimOpacity` (Styled, `double`, default 0.35) at line 75
+- `DimOpacity` (Styled, `double`, default 0.35) at line 99
 - `Document` (Styled, `Document?`, default not set) at line 19
 - `Draft` (Styled, `ScreenShape?`, default not set) at line 35
-- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 71
-- `GridBrush` (Styled, `IBrush?`, default not set) at line 87
-- `GridSpacing` (Styled, `double`, default 10) at line 83
-- `GuideBrush` (Styled, `IBrush?`, default not set) at line 95
-- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 67
+- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 95
+- `GridBrush` (Styled, `IBrush?`, default not set) at line 111
+- `GridSpacing` (Styled, `double`, default 10) at line 107
+- `GuideBrush` (Styled, `IBrush?`, default not set) at line 119
+- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 91
 - `HiddenShapeId` (Styled, `Guid?`, default not set) at line 51
+- `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 67
+- `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 71
+- `LiveOutlineDash` (Styled, `double`, default 4) at line 79
+- `LiveOutlineThickness` (Styled, `double`, default 1) at line 75
+- `LiveOutlines` (Styled, `IReadOnlyList<LiveChildOutline>?`, default not set) at line 63
+- `LiveResults` (Styled, `LiveShapeResults?`, default not set) at line 59
 - `NodeOverlay` (Styled, `ScreenNodeOverlay?`, default not set) at line 47
 - `OriginX` (Styled, `double`, default not set) at line 27
 - `OriginY` (Styled, `double`, default not set) at line 31
 - `Overlay` (Styled, `SelectionOverlay?`, default not set) at line 39
 - `PenOverlay` (Styled, `ScreenPenOverlay?`, default not set) at line 43
-- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 115
-- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 107
-- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 111
-- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 99
-- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 59
-- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 63
-- `ShowGrid` (Styled, `bool`, default not set) at line 79
-- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 119
-- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 127
-- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 123
-- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 103
-- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 91
+- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 139
+- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 131
+- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 135
+- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 123
+- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 83
+- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 87
+- `ShowGrid` (Styled, `bool`, default not set) at line 103
+- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 143
+- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 151
+- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 147
+- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 127
+- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 115
 - `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 55
 - `ZoomPercent` (Styled, `double`, default 100) at line 23
 

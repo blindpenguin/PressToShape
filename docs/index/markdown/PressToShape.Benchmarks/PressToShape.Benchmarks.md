@@ -2,6 +2,21 @@
 
 Project: PressToShape.Benchmarks
 
+## LiveShapeBenchmarks (class)
+
+`public class LiveShapeBenchmarks`
+
+Source: `tests/PressToShape.Benchmarks/LiveShapeBenchmarks.cs:17-89`
+
+How long the result of a live shape takes: four overlapping wavy outlines with the same number of curved nodes each, combined in the four modes (the first is the bottom, then Add, Subtract, Exclude). The 200 node case is the budget of the requirements (under 200 ms for a live shape of normal size); the larger sizes show whether PressToShape.Core.PathOperations.BooleanEngine.BackgroundNodeLimit also fits a fold of more than two operands. Total nodes are four times the parameter. The result of a live shape is remembered for one instance, so every run computes a new shape.
+
+**Members**
+
+- `public int NodesPerChild { get; set; }` - _(no documentation)_
+- `public void Setup()` - _(no documentation)_
+- `public int Result()` - _(no documentation)_
+- `public int FoldOnly()` - _(no documentation)_
+
 ## PathOperationBenchmarks (class)
 
 `public class PathOperationBenchmarks`

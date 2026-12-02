@@ -145,12 +145,15 @@ How the inside of a path is decided where it crosses itself.
 
 `public sealed record GroupShape : Shape, IEquatable<GroupShape>`
 
-Source: `src/PressToShape.Core/Shapes/GroupShape.cs:13-77`
+Source: `src/PressToShape.Core/Shapes/GroupShape.cs:14-95`
 
-A group of shapes that is selected, moved and styled as one. Children keep their own document coordinates, so a group has no transform. Its box is the union of the rotated bounds of its children, always upright (PressToShape.Core.Shapes.Shape.Rotation is 0), and follows PressToShape.Core.Shapes.GroupShape.Children by itself. Do not set the box, the rotation or the appearance of a group: change its children. Immutable: change it with with.
+A group of shapes that is selected, moved and styled as one. Children keep their own document coordinates, so a group has no transform. Its box is the union of the rotated bounds of its children, always upright (PressToShape.Core.Shapes.Shape.Rotation is 0), and follows PressToShape.Core.Shapes.GroupShape.Children by itself. Do not set the box or the rotation of a group: change its children. Do not set the appearance of a normal group either (a live group has its own, see PressToShape.Core.Shapes.GroupShape.IsLive). Immutable: change it with with.
 
 **Members**
 
+- `public int MaxLiveChildren` - The most children a live group may have.
+- `public int MaxLiveNodes` - The most nodes the children of a live group may have in all (a rectangle counts as 8 and an ellipse as 4, the most they have as paths), so a hostile file cannot make the result computation exhaust memory.
+- `public bool IsLive { get; init; }` - Whether this is a live shape: the visible children are combined from the bottom up, each with its PressToShape.Core.Shapes.Shape.LiveOperation, and the result is what is drawn, hit and exported, with the PressToShape.Core.Shapes.Shape.Appearance of the group itself. The children keep their own appearance, which is ignored. The children of a live group are rectangles, ellipses and closed paths. A live group is one leaf for PressToShape.Core.Shapes.Shape.Leaves.
 - `public ImmutableArray<Shape> Children { get; init; }` - The children in stacking order, bottom first. At least one, none null, nested groups allowed.
 - `protected bool ContainsLocal(double x, double y)` - Whether the point lies on a visible child. A hidden child is not hit.
 
@@ -159,6 +162,10 @@ A group of shapes that is selected, moved and styled as one. Children keep their
 - Inherits `PressToShape.Core.Shapes.Shape`
 - Injected into `PressToShape.App.Tests.CanvasInteractionContextMenuTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGroupTests.Scene`
+- Injected into `PressToShape.App.Tests.CanvasInteractionLiveShapeTests.Scene`
+- Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
+- Injected into `PressToShape.App.Tests.PropertiesViewModelLiveShapeTests.Fixture`
+- Injected into `PressToShape.App.Workspace.LiveShapeResults.Run`
 - Injected into `PressToShape.Core.Documents.ShapeLocation`
 - Injected into `PressToShape.Core.Tests.Documents.LayerOperationsTests.Fixture`
 
@@ -219,6 +226,45 @@ One laid-out line of a text.
 - `public double Baseline { get; init; }` - Baseline of the line, relative to the top edge of the text's box, in document units.
 - `public string Text { get; init; }` - The characters of the line, without the line break.
 - `public double X { get; init; }` - Start of the line, relative to the left edge of the text's box, in document units. It follows the alignment.
+
+## LiveResult (class)
+
+`public sealed class LiveResult`
+
+Source: `src/PressToShape.Core/Shapes/LiveResult.cs:10-37`
+
+What a live shape (see PressToShape.Core.Shapes.GroupShape.IsLive) looks like: the outline made from its visible children, or the reason there is none. Made by PressToShape.Core.Shapes.LiveShapeGeometry. Immutable.
+
+**Members**
+
+- `public IReadOnlyList<DocumentSubPath> SubPaths { get; }` - The closed sub-paths of the result in document coordinates. Empty if there is no result.
+- `public PathShape? Path { get; }` - The result as one path with the even-odd fill rule, no rotation, and the id, name, flags and appearance of the live shape, or null if there is no result.
+- `public PathOperationFailure? Failure { get; }` - PressToShape.Core.Documents.PathOperationFailure.Empty if the children cover no area, PressToShape.Core.Documents.PathOperationFailure.Invalid if the result could not be computed (a number is not finite or the engine failed), or null if there is a result.
+- `internal LiveResult Success(IReadOnlyList<DocumentSubPath> subPaths, PathShape path)` - _(no documentation)_
+- `internal LiveResult Failed(PathOperationFailure failure)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.PathShape`
+
+## LiveShapeGeometry (class)
+
+`public static class LiveShapeGeometry`
+
+Source: `src/PressToShape.Core/Shapes/LiveShapeGeometry.cs:20-192`
+
+The shape of a live shape (see PressToShape.Core.Shapes.GroupShape.IsLive): its visible children are combined from the bottom up, each with its PressToShape.Core.Shapes.Shape.LiveOperation (the bottom one is where the result starts), using PressToShape.Core.PathOperations.BooleanEngine. A live group is immutable, so its result never changes, and it is remembered for as long as the group instance lives. The memo is static state on purpose: PressToShape.Core.Documents.Document.HitTest, the project file and the SVG export are static code that must reach the result of a shape instance, and the memo only caches a pure function of an immutable value, which the garbage collector clears with the instance. A live shape with more nodes than PressToShape.Core.PathOperations.BooleanEngine.BackgroundNodeLimit is not computed by PressToShape.Core.Shapes.LiveShapeGeometry.Compute and the other readers: they find the result only after PressToShape.Core.Shapes.LiveShapeGeometry.ComputeNow or PressToShape.Core.Shapes.LiveShapeGeometry.Prime put it in, so a caller can compute it off the UI thread.
+
+**Members**
+
+- `public LiveResult? Compute(GroupShape live)` - The result of the live shape, or null if the shape is too large to compute here and no result was put in yet (see PressToShape.Core.Shapes.LiveShapeGeometry.IsLarge). A small shape is computed on the first call and remembered. The same instance always gives the same object.
+- `public LiveResult ComputeNow(GroupShape live, CancellationToken cancellationToken = default(CancellationToken))` - Computes the result whatever the size, remembers it and returns it. Meant for a background thread. If another thread was faster, its result is returned, so the memo never changes.
+- `public bool TryGetCached(GroupShape live, out LiveResult result)` - Gives the remembered result of the live shape, if there is one.
+- `public void Prime(GroupShape live, LiveResult result)` - Remembers a result that was computed elsewhere, for example by PressToShape.Core.Shapes.LiveShapeGeometry.ComputeNow on a background thread. Does nothing if the shape already has one.
+- `public PathShape? ToPath(GroupShape live)` - The result as one path (see PressToShape.Core.Shapes.LiveResult.Path), or null if the result is empty, could not be computed, or is not there yet for a large shape (see PressToShape.Core.Shapes.LiveShapeGeometry.Compute).
+- `public bool Contains(GroupShape live, double x, double y)` - Whether the point lies on the live shape: inside its result. For a large shape without a result yet it is whether a visible child lies there. A hole in the result, or a point where only a cut-out child lies, is not on it.
+- `public bool IsLarge(GroupShape live)` - Whether the visible children have more nodes than PressToShape.Core.PathOperations.BooleanEngine.BackgroundNodeLimit, so the result should be computed off the UI thread.
+- `public int NodeCount(GroupShape live)` - The nodes of the visible children (a rectangle counts as 8 and an ellipse as 4, the most they have as paths).
 
 ## NodeHandleSide (enum)
 
@@ -401,6 +447,7 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - Inherits `PressToShape.Core.Shapes.Shape`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
 - Injected into `PressToShape.App.Workspace.NodeTarget`
+- Injected into `PressToShape.Core.Shapes.LiveResult`
 - Injected into `PressToShape.Core.Shapes.PathBuffer`
 
 ## RectangleShape (record)
@@ -423,6 +470,7 @@ An axis-aligned rectangle, with square or rounded corners.
 - Injected into `PressToShape.App.Tests.CanvasInteractionContextMenuTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGroupTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionGuideSnapTests.Scene`
+- Injected into `PressToShape.App.Tests.CanvasInteractionLiveShapeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartLabelTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSmartSpacingTests.Scene`
@@ -430,6 +478,7 @@ An axis-aligned rectangle, with square or rounded corners.
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapResizeTests.Scene`
 - Injected into `PressToShape.App.Tests.LayerEditorTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelLayerTests.Fixture`
+- Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
 
 ## RoundedCorner (record)
 
@@ -463,7 +512,7 @@ The outline of a rectangle with rounded corners, in the frame before any rotatio
 
 `public abstract record Shape : IEquatable<Shape>`
 
-Source: `src/PressToShape.Core/Shapes/Shape.cs:12-188`
+Source: `src/PressToShape.Core/Shapes/Shape.cs:13-203`
 
 A drawable shape with a position, a size and an appearance. Immutable: change it with with. Values are validated on creation and on with.
 
@@ -480,7 +529,8 @@ A drawable shape with a position, a size and an appearance. Immutable: change it
 - `public string Name { get; init; }` - The name the user gave the object. Not null. Empty means the object has no name of its own, and the app shows a default text.
 - `public bool IsVisible { get; init; }` - Whether the object is shown. A hidden object is not drawn, not hit and not exported, and neither are the objects inside a hidden group.
 - `public bool IsLocked { get; init; }` - Whether the object is locked. Tools decide what a lock means, the model still reports hits.
-- `public IReadOnlyList<Shape> Leaves()` - The shape itself if it is not a group, otherwise all shapes below the group that are not groups, bottom first.
+- `public PathOperationType LiveOperation { get; init; }` - How this shape is combined with the shapes below it when it is a child of a live group (see PressToShape.Core.Shapes.GroupShape.IsLive): Union adds it, Difference cuts it out, Intersection keeps only the overlap and Exclusion removes the overlap. It has no effect on the bottom child, nor outside a live group. The default is Union.
+- `public IReadOnlyList<Shape> Leaves()` - The shape itself if it is not a group or is a live group (see PressToShape.Core.Shapes.GroupShape.IsLive), otherwise all shapes below the group that are not groups, bottom first.
 - `public Shape MovedCopy(Func<Guid> newId, double dx, double dy)` - A copy of the shape, and of everything below it if it is a group, each with a new id from newId and moved by the distance. For a group the children get their ids first, then the group.
 - `public Bounds Bounds { get; }` - The unturned box of the shape. The stroke width and the rotation are not included.
 - `public double CenterX { get; }` - Horizontal center of the box. The shape turns around it.

@@ -12,6 +12,7 @@ namespace PressToShape.Core.IO;
 /// <summary>
 /// Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group
 /// (marked as an Inkscape layer), every shape a <c>rect</c>, <c>ellipse</c> or <c>path</c> and every group a <c>g</c> around its children.
+/// A live shape is one <c>path</c> with its result.
 /// Hidden shapes and the shapes below hidden groups are left out. There is no background and
 /// the output holds no scripts, links or external references.
 /// </summary>
@@ -86,6 +87,18 @@ public static partial class SvgExport
         if (!shape.IsVisible)
         {
             return;
+        }
+
+        // A live shape is its result as one path, with its own appearance. Nothing of its children is written, and nothing at all if the
+        // result is empty or cannot be computed. A large one is computed here, so the export waits for it.
+        if (shape is GroupShape { IsLive: true } live)
+        {
+            if (LiveShapeGeometry.ComputeNow(live).Path is not { } result)
+            {
+                return;
+            }
+
+            shape = result;
         }
 
         switch (shape)

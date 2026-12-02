@@ -6,6 +6,7 @@ Class: `PressToShape.App.Views.Desktop.DesktopShellView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:29)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:34)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:1)
 
 ## Bindings

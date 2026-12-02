@@ -36,8 +36,11 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is a layer header.</summary>
     public bool IsLayer => Type == ObjectRowType.Layer;
 
-    /// <summary>Whether the row is a group, so it can be opened and closed.</summary>
+    /// <summary>Whether the row is a normal group, so it can be opened and closed.</summary>
     public bool IsGroup => Type == ObjectRowType.Group;
+
+    /// <summary>Whether the row is a live shape, which can be opened and closed like a group.</summary>
+    public bool IsLiveShape => Type == ObjectRowType.LiveShape;
 
     /// <summary>Whether the row is a rectangle.</summary>
     public bool IsRectangle => Type == ObjectRowType.Rectangle;
@@ -52,7 +55,7 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     public bool IsText => Type == ObjectRowType.Text;
 
     /// <summary>Whether the row has an expander: layers and groups.</summary>
-    public bool HasChildren => IsLayer || IsGroup;
+    public bool HasChildren => IsLayer || IsGroup || IsLiveShape;
 
     /// <summary>Whether the row can be renamed in the list. Every row can: layers, groups and shapes.</summary>
     public bool CanRename => true;

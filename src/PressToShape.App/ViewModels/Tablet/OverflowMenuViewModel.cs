@@ -16,13 +16,14 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed class OverflowMenuViewModel : ViewModelBase
 {
-    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null)
+    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
         ArgumentNullException.ThrowIfNull(edit);
         ArgumentNullException.ThrowIfNull(objects);
         ArgumentNullException.ThrowIfNull(paths);
+        liveShapes ??= LiveShapeMenuCommands.Disabled;
 
         MenuItemViewModel Item(string header, ICommand? command) => MenuItemViewModel.Item(localizer, header, null, command);
 
@@ -65,6 +66,27 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                 Item(N("_Difference"), paths.Difference),
                 Item(N("_Intersection"), paths.Intersection),
                 Item(N("E_xclusion"), paths.Exclusion),
+                MenuItemViewModel.Separator(localizer),
+                MenuItemViewModel.Submenu(
+                    localizer,
+                    N("_Live Shape"),
+                    MenuItemViewModel.Submenu(
+                        localizer,
+                        N("_Make"),
+                        Item(N("_Union"), liveShapes.MakeUnion),
+                        Item(N("_Difference"), liveShapes.MakeDifference),
+                        Item(N("_Intersection"), liveShapes.MakeIntersection),
+                        Item(N("E_xclusion"), liveShapes.MakeExclusion)),
+                    MenuItemViewModel.Submenu(
+                        localizer,
+                        N("_Add to"),
+                        Item(N("_Union"), liveShapes.AddUnion),
+                        Item(N("_Difference"), liveShapes.AddDifference),
+                        Item(N("_Intersection"), liveShapes.AddIntersection),
+                        Item(N("E_xclusion"), liveShapes.AddExclusion)),
+                    Item(N("_Remove"), liveShapes.Remove),
+                    Item(N("_Expand"), liveShapes.Expand),
+                    Item(N("Re_lease"), liveShapes.Release)),
                 MenuItemViewModel.Separator(localizer),
                 Item(N("_Reverse Direction"), paths.ReverseDirection)),
             Item(N("_Lock"), objects.Lock),

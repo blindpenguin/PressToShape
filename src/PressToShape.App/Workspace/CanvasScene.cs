@@ -24,7 +24,8 @@ internal static class CanvasScene
     /// <param name="enteredGroupId">The group that was entered. Shapes that are not inside it are marked as dimmed. <c>null</c> dims nothing.</param>
     /// <param name="hiddenShapeId">A shape that is left out because a draft takes its place, for example a path that is being continued, or a text that is being edited. <c>null</c> leaves nothing out.</param>
     /// <param name="measurer">Lays out the texts. Without one, texts have no lines and nothing of them is drawn.</param>
-    public static IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null)
+    /// <param name="liveResults">Gives the path of each live shape, which is drawn as one shape without its children. Without it the result is computed on the spot.</param>
+    public static IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)
     {
         ArgumentNullException.ThrowIfNull(document);
 
@@ -33,7 +34,7 @@ internal static class CanvasScene
         {
             if (layer.IsVisible)
             {
-                AddShapes(layer.Shapes, shapes, zoomPercent, originX, originY, dimmed: enteredGroupId is not null, enteredGroupId, hiddenShapeId, measurer);
+                AddShapes(layer.Shapes, shapes, zoomPercent, originX, originY, dimmed: enteredGroupId is not null, enteredGroupId, hiddenShapeId, measurer, liveResults);
             }
         }
 
@@ -49,7 +50,8 @@ internal static class CanvasScene
         bool dimmed,
         Guid? enteredGroupId,
         Guid? hiddenShapeId,
-        ITextMeasurer? measurer)
+        ITextMeasurer? measurer,
+        LiveShapeResults? liveResults)
     {
         foreach (var shape in source)
         {
@@ -58,10 +60,19 @@ internal static class CanvasScene
                 continue;
             }
 
-            if (shape is GroupShape group)
+            if (shape is GroupShape { IsLive: true } live)
+            {
+                // The children are not drawn: the result path stands for the live shape. A large shape that is still computed shows its last result.
+                var path = liveResults is not null ? liveResults.PathFor(live) : LiveShapeGeometry.Compute(live)?.Path;
+                if (path is not null)
+                {
+                    target.Add(BuildShape(path, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed && live.Id != enteredGroupId });
+                }
+            }
+            else if (shape is GroupShape group)
             {
                 // Inside the entered group nothing is dimmed, also not in the groups below it.
-                AddShapes(group.Children, target, zoomPercent, originX, originY, dimmed && group.Id != enteredGroupId, enteredGroupId, hiddenShapeId, measurer);
+                AddShapes(group.Children, target, zoomPercent, originX, originY, dimmed && group.Id != enteredGroupId, enteredGroupId, hiddenShapeId, measurer, liveResults);
             }
             else
             {

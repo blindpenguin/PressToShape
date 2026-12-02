@@ -19,7 +19,7 @@ A titled section whose whole header row toggles the content. Used by the inspect
 
 `internal partial sealed class DocumentCanvasControl : Control`
 
-Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Text.cs:10-88`
+Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Live.cs:7-63`
 
 Draws the shapes of a document. It only draws: PressToShape.App.Workspace.CanvasScene decides what is drawn and where. Shape colors are document data, so this control uses no theme brushes. It does not handle pointer input.
 
@@ -35,6 +35,12 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 - `public StyledProperty<ScreenNodeOverlay?> NodeOverlayProperty` - The nodes and handles of the selected shapes for Direct Select and the Node tool, in screen space. They are drawn over the shapes.
 - `public StyledProperty<Guid?> HiddenShapeIdProperty` - A shape that is not drawn because the draft takes its place (a path that is being continued). null hides nothing.
 - `public StyledProperty<ITextMeasurer?> TextMeasurerProperty` - Lays out the texts of the document. Without one, texts are not drawn.
+- `public StyledProperty<LiveShapeResults?> LiveResultsProperty` - Gives the result of each live shape. Without it the results are computed while drawing.
+- `public StyledProperty<IReadOnlyList<LiveChildOutline>?> LiveOutlinesProperty` - The outlines of the children of live shapes, drawn above the shapes.
+- `public StyledProperty<IBrush?> LiveAddBrushProperty` - The brush of the outline of the bottom child and of the added children of a live shape. It comes from the theme.
+- `public StyledProperty<IBrush?> LiveCutBrushProperty` - The brush of the outline of the children of a live shape that cut. It comes from the theme.
+- `public StyledProperty<double> LiveOutlineThicknessProperty` - The thickness of the outlines of live shape children. It comes from the theme.
+- `public StyledProperty<double> LiveOutlineDashProperty` - The length of a dash and of its gap for the outlines that cut, as multiples of the thickness. It comes from the theme.
 - `public StyledProperty<IBrush?> SelectionBrushProperty` - The brush of the selection outlines, handle outlines and the selection box. It comes from the theme.
 - `public StyledProperty<IBrush?> SelectionHandleFillBrushProperty` - The fill of the handles. It comes from the theme.
 - `public StyledProperty<double> HandleSizeProperty` - The side of a selection handle in screen pixels. It comes from the theme, so a layout for touch can draw larger handles.
@@ -54,6 +60,13 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 - `public StyledProperty<IBrush?> SmartGuideTextBrushProperty` - The brush of the numbers of the smart guide markers. It comes from the theme.
 - `public StyledProperty<IBrush?> SmartGuideLabelBackgroundBrushProperty` - The background of the numbers of the smart guide markers. It comes from the theme.
 - `public DocumentCanvasControl()` - _(no documentation)_
+- `public IReadOnlyList<LiveChildOutline>? LiveOutlines { get; set; }` - _(no documentation)_
+- `public IBrush? LiveAddBrush { get; set; }` - _(no documentation)_
+- `public IBrush? LiveCutBrush { get; set; }` - _(no documentation)_
+- `public double LiveOutlineThickness { get; set; }` - _(no documentation)_
+- `public double LiveOutlineDash { get; set; }` - _(no documentation)_
+- `public LiveShapeResults? LiveResults { get; set; }` - _(no documentation)_
+- `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
 - `public Document? Document { get; set; }` - _(no documentation)_
 - `public double ZoomPercent { get; set; }` - _(no documentation)_
 - `public double OriginX { get; set; }` - _(no documentation)_

@@ -46,6 +46,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Editor = new SelectionEditor(State);
         Objects = new ObjectEditor(State);
         PathEditing = new PathEditor(State, services.Messages, localizer, textOutliner: TextOutliner);
+        LiveShapes = new LiveShapeEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
         Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer);
@@ -59,7 +60,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ConvertShapesToPathsCommand,
             ReversePathDirectionCommand,
             ConvertTextToPathCommand);
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog());
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -89,11 +90,26 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             HideCommand,
             ShowAllCommand);
 
+        LiveShapeCommands = new LiveShapeMenuCommands(
+            MakeLiveUnionCommand,
+            MakeLiveDifferenceCommand,
+            MakeLiveIntersectionCommand,
+            MakeLiveExclusionCommand,
+            AddLiveUnionCommand,
+            AddLiveDifferenceCommand,
+            AddLiveIntersectionCommand,
+            AddLiveExclusionCommand,
+            RemoveFromLiveShapeCommand,
+            ExpandLiveShapeCommand,
+            ReleaseLiveShapeCommand);
+
         LayerCommands = new LayerMenuCommands(LayerEditing);
 
         ring.Content = RingMenuContent.Create(ObjectCommands, EditCommands);
 
         PathEditing.BusyChanged += (_, _) => NotifyObjectCommands();
+        LiveShapes.BusyChanged += (_, _) => NotifyObjectCommands();
+        State.LiveResults.Failed += (_, _) => _ = ShowLiveShapeFailureAsync();
         Canvas.PropertyChanged += OnCanvasPropertyChanged;
         _session.PropertyChanged += (_, _) => NotifyDocumentNameChanged();
         State.PropertyChanged += OnStateHistoryAvailabilityChanged;
@@ -125,6 +141,11 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     /// <summary>The commands of the boolean, Combine and Break Apart items of the Path menu.</summary>
     public PathMenuCommands PathCommands { get; }
+
+    /// <summary>The commands on live shapes, for the Path menu.</summary>
+    public LiveShapeMenuCommands LiveShapeCommands { get; }
+
+    internal LiveShapeEditor LiveShapes { get; }
 
     /// <summary>The commands of the Layer menu.</summary>
     public LayerMenuCommands LayerCommands { get; }
@@ -266,6 +287,17 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         ConvertShapesToPathsCommand.NotifyCanExecuteChanged();
         ReversePathDirectionCommand.NotifyCanExecuteChanged();
         ConvertTextToPathCommand.NotifyCanExecuteChanged();
+        MakeLiveUnionCommand.NotifyCanExecuteChanged();
+        MakeLiveDifferenceCommand.NotifyCanExecuteChanged();
+        MakeLiveIntersectionCommand.NotifyCanExecuteChanged();
+        MakeLiveExclusionCommand.NotifyCanExecuteChanged();
+        AddLiveUnionCommand.NotifyCanExecuteChanged();
+        AddLiveDifferenceCommand.NotifyCanExecuteChanged();
+        AddLiveIntersectionCommand.NotifyCanExecuteChanged();
+        AddLiveExclusionCommand.NotifyCanExecuteChanged();
+        RemoveFromLiveShapeCommand.NotifyCanExecuteChanged();
+        ExpandLiveShapeCommand.NotifyCanExecuteChanged();
+        ReleaseLiveShapeCommand.NotifyCanExecuteChanged();
     }
 
     private void NotifyPasteCommands()
@@ -367,6 +399,50 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanReverse))]
     private void ReversePathDirection() => PathEditing.ReverseDirection();
 
+    // The live shape commands of the Path menu.
+    [RelayCommand(CanExecute = nameof(CanMakeLive))]
+    private Task MakeLiveUnion() => LiveShapes.MakeAsync(PathOperationType.Union);
+
+    [RelayCommand(CanExecute = nameof(CanMakeLive))]
+    private Task MakeLiveDifference() => LiveShapes.MakeAsync(PathOperationType.Difference);
+
+    [RelayCommand(CanExecute = nameof(CanMakeLive))]
+    private Task MakeLiveIntersection() => LiveShapes.MakeAsync(PathOperationType.Intersection);
+
+    [RelayCommand(CanExecute = nameof(CanMakeLive))]
+    private Task MakeLiveExclusion() => LiveShapes.MakeAsync(PathOperationType.Exclusion);
+
+    [RelayCommand(CanExecute = nameof(CanAddLive))]
+    private Task AddLiveUnion() => LiveShapes.AddAsync(PathOperationType.Union);
+
+    [RelayCommand(CanExecute = nameof(CanAddLive))]
+    private Task AddLiveDifference() => LiveShapes.AddAsync(PathOperationType.Difference);
+
+    [RelayCommand(CanExecute = nameof(CanAddLive))]
+    private Task AddLiveIntersection() => LiveShapes.AddAsync(PathOperationType.Intersection);
+
+    [RelayCommand(CanExecute = nameof(CanAddLive))]
+    private Task AddLiveExclusion() => LiveShapes.AddAsync(PathOperationType.Exclusion);
+
+    [RelayCommand(CanExecute = nameof(CanRemoveFromLive))]
+    private Task RemoveFromLiveShape() => LiveShapes.RemoveAsync();
+
+    [RelayCommand(CanExecute = nameof(CanExpandLive))]
+    private Task ExpandLiveShape() => LiveShapes.ExpandAsync();
+
+    [RelayCommand(CanExecute = nameof(CanReleaseLive))]
+    private Task ReleaseLiveShape() => LiveShapes.ReleaseAsync();
+
+    private bool CanMakeLive() => LiveShapes.CanMake;
+
+    private bool CanAddLive() => LiveShapes.CanAdd;
+
+    private bool CanRemoveFromLive() => LiveShapes.CanRemove;
+
+    private bool CanExpandLive() => LiveShapes.CanExpand;
+
+    private bool CanReleaseLive() => LiveShapes.CanRelease;
+
     [RelayCommand(CanExecute = nameof(CanConvertText))]
     private void ConvertTextToPath() => PathEditing.ConvertTextToPath();
 
@@ -375,6 +451,18 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private bool CanConvert() => PathEditing.CanConvert;
 
     private bool CanReverse() => PathEditing.CanReverse;
+
+    // The result is asked for while the canvas draws, so the message waits until the drawing is over.
+    private async Task ShowLiveShapeFailureAsync()
+    {
+        await Task.Yield();
+        if (_messages is null)
+        {
+            return;
+        }
+
+        await _messages.ShowErrorAsync(_localizer.T("A live shape could not be computed. The last result stays.")).ConfigureAwait(true);
+    }
 
     private bool CanBoolean() => PathEditing.CanBoolean;
 

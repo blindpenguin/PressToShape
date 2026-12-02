@@ -43,6 +43,23 @@ public static class BooleanEngine
     public static IReadOnlyList<DocumentSubPath> Compute(PathOperationType type, IReadOnlyList<Outline> operands, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(operands);
+
+        return Compute([.. operands.Select(outline => (type, outline))], cancellationToken);
+    }
+
+    /// <summary>
+    /// Combines the operands from the bottom one up, each with its own operation: the result so far is combined with the next operand
+    /// using that operand's operation. The operation of the first operand is ignored, because it is where the result starts. The same
+    /// input always gives the same result.
+    /// </summary>
+    /// <param name="operands">The operations and outlines, bottom first, at least two.</param>
+    /// <param name="cancellationToken">Checked between the operands.</param>
+    /// <returns>The sub-paths of the result in document coordinates, all closed. Empty if the result covers no area.</returns>
+    /// <exception cref="ArgumentException">There are fewer than two operands, or a number is not finite.</exception>
+    /// <exception cref="OperationCanceledException">The token was cancelled.</exception>
+    public static IReadOnlyList<DocumentSubPath> Compute(IReadOnlyList<(PathOperationType Operation, Outline Outline)> operands, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(operands);
         if (operands.Count < 2)
         {
             throw new ArgumentException("A boolean operation needs at least two operands.", nameof(operands));
@@ -53,8 +70,9 @@ public static class BooleanEngine
         for (var i = 0; i < operands.Count; i++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var polygons = Normalized(Flatten(operands[i], i, sources), operands[i].FillRule);
-            result = result is null ? polygons : Combine(type, result, polygons);
+            var (operation, outline) = operands[i];
+            var polygons = Normalized(Flatten(outline, i, sources), outline.FillRule);
+            result = result is null ? polygons : Combine(operation, result, polygons);
         }
 
         cancellationToken.ThrowIfCancellationRequested();

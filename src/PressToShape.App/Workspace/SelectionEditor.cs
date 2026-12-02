@@ -106,9 +106,18 @@ internal sealed class SelectionEditor
         var copies = originals
             .Select(shape => (ContainerId: containerOf[shape.Id], Copy: Moved(shape, ShapeClipboard.PasteStep)))
             .ToList();
-        _state.Edit(
-            HistoryStepType.DuplicateShapes,
-            document => copies.GroupBy(c => c.ContainerId).Aggregate(document, (d, group) => d.AddShapes(group.Key, group.Select(c => c.Copy))));
+        // A copy of a child stays in its live shape as one more operand. The shape must still be one that a document and a file accept.
+        foreach (var group in copies.GroupBy(c => c.ContainerId))
+        {
+            if (_state.Document.FindShape(group.Key)?.Shape is GroupShape { IsLive: true } live
+                && !LiveShapeOperations.HasAcceptableChildren(live with { Children = [.. live.Children, .. group.Select(c => c.Copy)] }))
+            {
+                return;
+            }
+        }
+
+        var duplicated = copies.GroupBy(c => c.ContainerId).Aggregate(_state.Document, (d, group) => d.AddShapes(group.Key, group.Select(c => c.Copy)));
+        _state.Edit(HistoryStepType.DuplicateShapes, _ => duplicated);
         _state.SetSelection(copies.Select(c => c.Copy.Id));
     }
 

@@ -592,6 +592,22 @@ _(no documentation)_
 - `public void PenToolWithoutAPath_CanMoveAGuide()` - _(no documentation)_
 - `public void ThePositionIsNotSnapped()` - _(no documentation)_
 
+## CanvasInteractionLiveShapeTests (class)
+
+`public class CanvasInteractionLiveShapeTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionLiveShapeTests.cs:11-86`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Click_OnTheResult_SelectsTheLiveShape()` - _(no documentation)_
+- `public void Click_InAHole_SelectsWhatIsBelow()` - _(no documentation)_
+- `public void DoubleClick_OnTheResult_EntersTheLiveShapeAndSelectsTheChildUnderThePointer()` - _(no documentation)_
+- `public void Click_InTheHoleWhileEntered_SelectsTheCutter()` - _(no documentation)_
+- `public void Click_BesideTheEnteredLiveShape_LeavesIt()` - _(no documentation)_
+
 ## CanvasInteractionNodeDragTests (class)
 
 `public class CanvasInteractionNodeDragTests`
@@ -1215,6 +1231,24 @@ _(no documentation)_
 - `public void Build_EnteredNestedGroup_DimsSiblingsOfItsParentsToo()` - _(no documentation)_
 - `public void Build_EnteredOuterGroup_DimsNothingInsideIt()` - _(no documentation)_
 - `public void Build_RotatedLeafInGroup_KeepsItsRotationAndPosition()` - _(no documentation)_
+
+## CanvasSceneLiveShapeTests (class)
+
+`public class CanvasSceneLiveShapeTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasSceneLiveShapeTests.cs:12-103`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_LiveShape_IsOneEvenOddPathWithTheLiveShapesFill()` - _(no documentation)_
+- `public void Build_LiveShapeWithEmptyResult_DrawsNothing()` - _(no documentation)_
+- `public void Build_HiddenLiveShape_DrawsNothing()` - _(no documentation)_
+- `public void Build_LiveShapeWithResults_UsesTheService()` - _(no documentation)_
+- `public void Build_LiveShapeOutsideTheEnteredGroup_IsDimmed()` - _(no documentation)_
+- `public void Build_LiveShapeInsideAGroup_IsDrawnAmongItsSiblings()` - _(no documentation)_
+- `public void State_DocumentWithoutTheLiveShape_ForgetsItsResult()` - _(no documentation)_
 
 ## CanvasScenePathTests (class)
 
@@ -2458,7 +2492,7 @@ The application of the headless UI tests: the real theme and control styles, but
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-243`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-244`
 
 _(no documentation)_
 
@@ -2732,6 +2766,136 @@ _(no documentation)_
 - `public void Inspector_ShowsTheLayersTabThroughTheViewLocator()` - _(no documentation)_
 - `public void TabletPanel_ShowsTheLayersListForTheLayersTab()` - _(no documentation)_
 
+## LiveChildOutlinesTests (class)
+
+`public class LiveChildOutlinesTests`
+
+Source: `tests/PressToShape.App.Tests/LiveChildOutlinesTests.cs:11-120`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_NothingSelected_HasNoOutlinesForAShapeWithAResult()` - _(no documentation)_
+- `public void Build_SelectedLiveShape_ListsEveryChildWithItsRole()` - _(no documentation)_
+- `public void Build_EnteredLiveShape_ListsTheChildren()` - _(no documentation)_
+- `public void Build_SelectedChild_ListsTheChildrenOfItsLiveShape()` - _(no documentation)_
+- `public void Build_EmptyResult_ShowsTheOutlinesWithoutASelection()` - _(no documentation)_
+- `public void Build_HiddenChild_IsLeftOutAndTheNextVisibleOneIsTheBottom()` - _(no documentation)_
+- `public void Build_HiddenLiveShape_HasNoOutlines()` - _(no documentation)_
+- `public void Build_OtherLiveShape_IsNotShown()` - _(no documentation)_
+- `public void Build_LiveShapeInsideAGroup_IsFound()` - _(no documentation)_
+- `public void Build_Outline_IsScreenGeometryWithoutFillOrStroke()` - _(no documentation)_
+
+## LiveShapeCanvasTests (class)
+
+`public class LiveShapeCanvasTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:21-113`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MakeLiveShape_WithTheMenuCommand_TheCanvasGetsItsResultAndTheOutlinesWhenSelected()` - _(no documentation)_
+- `public void ChangingTheModeOfAChild_UndoAndRedo_TheCanvasFollows()` - _(no documentation)_
+
+## LiveShapeEditorTests (class)
+
+`public class LiveShapeEditorTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeEditorTests.cs:14-319`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CanMake_TwoRectangles_True()` - _(no documentation)_
+- `public void CanMake_OneShapeNothingOrAGroup_False()` - _(no documentation)_
+- `public void CanMake_ADragIsInProgress_False()` - _(no documentation)_
+- `public Task Make_TwoShapes_IsOneStepAndSelectsTheLiveShape()` - _(no documentation)_
+- `public Task Make_Undo_RestoresTheObjectsTheirOrderAndTheSelection()` - _(no documentation)_
+- `public Task Release_Undo_RestoresTheLiveShapeAndItsSelection()` - _(no documentation)_
+- `public Task Release_SelectedLiveShape_GivesTheChildrenAsSelection()` - _(no documentation)_
+- `public Task Expand_SelectedLiveShape_BecomesAPathAndStaysSelected()` - _(no documentation)_
+- `public Task Expand_EmptyResult_ChangesNothingAndShowsAMessage()` - _(no documentation)_
+- `public Task Add_LiveShapeAndAShape_AddsItAsTopChildAndSelectsTheLiveShape()` - _(no documentation)_
+- `public Task CanAdd_TwoLiveShapesSelected_False()` - _(no documentation)_
+- `public Task Remove_SelectedChild_MovesItAboveTheLiveShapeAndKeepsItSelected()` - _(no documentation)_
+- `public Task Remove_Undo_PutsTheChildBack()` - _(no documentation)_
+- `public Task CanRemove_ALiveShapeOrAPlainShape_False()` - _(no documentation)_
+- `public Task SetOperation_SelectedChild_ChangesItAsOneStepAndKeepsTheSelection()` - _(no documentation)_
+- `public Task SetOperation_SameOperation_RecordsNoStep()` - _(no documentation)_
+- `public Task CanSetOperation_LiveShapeItselfSelected_False()` - _(no documentation)_
+- `public Task Commands_LockedLiveShape_CannotRun()` - _(no documentation)_
+- `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## LiveShapeLayersTests (class)
+
+`public class LiveShapeLayersTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeLayersTests.cs:12-198`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Row_LiveShapeWithoutName_IsCalledLiveShapeAndHasItsOwnType()` - _(no documentation)_
+- `public void Row_LiveShapeWithAName_KeepsIt()` - _(no documentation)_
+- `public void Rows_LiveShapeOpened_ListsItsChildrenBelowIt()` - _(no documentation)_
+- `public void CanReorder_PlainShapeOntoAChildOfALiveShape_IsRefused()` - _(no documentation)_
+- `public void Reorder_ChildrenOfALiveShape_ChangesTheirOrder()` - _(no documentation)_
+- `public void CanUngroup_LiveShape_IsFalse()` - _(no documentation)_
+- `public void Ungroup_LiveShapeAndAGroupSelected_OnlyTheGroupIsUngrouped()` - _(no documentation)_
+- `public void CanGroup_ChildrenOfALiveShape_IsFalse()` - _(no documentation)_
+- `public void CanGroup_LiveShapeAndAPlainShape_IsTrueAndTheLiveShapeBecomesAMember()` - _(no documentation)_
+- `public void MoveSelectionToAnotherLayer_ChildOfALiveShape_LeavesItAndTheLiveShapeKeepsTheRest()` - _(no documentation)_
+- `public void Duplicate_ChildOfALiveShape_AddsTheCopyToTheLiveShape()` - _(no documentation)_
+- `public void Duplicate_ChildOfAFullLiveShape_ChangesNothing()` - _(no documentation)_
+- `public void Paste_WithALiveShapeEntered_GoesToTheActiveLayerNotIntoTheLiveShape()` - _(no documentation)_
+
+## LiveShapeMenuTests (class)
+
+`public class LiveShapeMenuTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:14-106`
+
+_(no documentation)_
+
+**Members**
+
+- `public void DesktopPathMenu_HasTheLiveShapeSubmenuWithAllCommands()` - _(no documentation)_
+- `public void DesktopLiveShapeItems_NothingSelected_AreDisabledButShown()` - _(no documentation)_
+- `public Task DesktopLiveShapeItems_TwoSquaresSelected_MakeIsEnabledAndMakesTheLiveShape()` - _(no documentation)_
+- `public void TabletPathSubmenu_HasTheSameLiveShapeSubmenu()` - _(no documentation)_
+- `public void MenusWithoutLiveShapeCommands_ShowDisabledItems()` - _(no documentation)_
+
+## LiveShapeResultsTests (class)
+
+`public class LiveShapeResultsTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeResultsTests.cs:11-304`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PathFor_SmallShape_GivesThePathAtOnceAndStartsNoRun()` - _(no documentation)_
+- `public void PathFor_EmptyResult_IsNull()` - _(no documentation)_
+- `public void PathFor_LargeShape_StartsOneRunAndIsBusyAndGivesNullWithoutAnEarlierResult()` - _(no documentation)_
+- `public void PathFor_LargeShapeAfterTheRunEnds_GivesThePathAndRaisesChanged()` - _(no documentation)_
+- `public void PathFor_NewerChangeWhileComputing_KeepsTheLastGoodPathAndCancelsTheOldRun()` - _(no documentation)_
+- `public void PathFor_ThirdChangeWhileSecondRuns_CancelsTheSecondAndItsResultIsNotShown()` - _(no documentation)_
+- `public void PathFor_RunsOfTwoShapes_AreIndependent()` - _(no documentation)_
+- `public void PathFor_ShapeBecomesSmallWhileARunIsGoing_CancelsTheRun()` - _(no documentation)_
+- `public void PathFor_ResultThatCannotBeComputed_KeepsTheLastGoodPathAndReportsOnce()` - _(no documentation)_
+- `public void PathFor_ShapeWorksAgainAfterAFailure_ReportsAgainOnTheNextFailure()` - _(no documentation)_
+- `public void PathFor_BadShapeWithoutAnEarlierResult_IsNullAndReported()` - _(no documentation)_
+- `public void PathFor_EmptyResultAfterAGoodOne_DropsTheOldPath()` - _(no documentation)_
+- `public void Run_ThatFails_IsReportedAndNotBusy()` - _(no documentation)_
+- `public void Retain_ShapeThatIsGone_CancelsItsRunAndForgetsItsPath()` - _(no documentation)_
+- `public void Retain_ShapeThatStays_KeepsItsRun()` - _(no documentation)_
+
 ## LocalFileStoreTests (class)
 
 `public sealed class LocalFileStoreTests : IDisposable`
@@ -2898,7 +3062,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-753`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-755`
 
 _(no documentation)_
 
@@ -3696,6 +3860,28 @@ _(no documentation)_
 - `public void ShowCorners_RectangleThatGetsLocked_IsHiddenBecauseALockedShapeIsNotSelected()` - _(no documentation)_
 - `public void CommitPendingEdits_TypedRadius_IsApplied()` - _(no documentation)_
 - `public void ChangingTheRadius_DoesNotChangeThePositionOrSizeOrSelection()` - _(no documentation)_
+
+## PropertiesViewModelLiveShapeTests (class)
+
+`public class PropertiesViewModelLiveShapeTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelLiveShapeTests.cs:14-194`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SelectedLiveShape_ShowsItsAppearanceAndNoMode()` - _(no documentation)_
+- `public void SelectedChild_ShowsTheModeAndHidesTheAppearance()` - _(no documentation)_
+- `public void SelectedBottomChild_ShowsTheModeDisabled()` - _(no documentation)_
+- `public void FirstChildHidden_TheNextVisibleChildIsTheBottomOne()` - _(no documentation)_
+- `public Task SetLiveModeCommand_ChangesTheChildAsOneStepAndKeepsTheSelection()` - _(no documentation)_
+- `public void SelectedLiveShapeWithEmptyResult_ShowsTheHint()` - _(no documentation)_
+- `public void SelectedLiveShapeWithAResult_ShowsNoHint()` - _(no documentation)_
+- `public void HintFollowsAnEditThatMakesTheResultEmpty()` - _(no documentation)_
+- `public void NothingSelected_ShowsNoLiveShapeSection()` - _(no documentation)_
+- `public void PlainShape_ShowsNoLiveShapeSection()` - _(no documentation)_
+- `public void ModeIsEnabledAgainWhenADragEnds()` - _(no documentation)_
 
 ## PropertiesViewModelNodeTests (class)
 

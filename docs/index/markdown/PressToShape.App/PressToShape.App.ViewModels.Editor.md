@@ -35,11 +35,13 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
+- `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
 - `public Document Document { get; }` - The document the canvas draws.
 - `public ScreenShape? Draft { get; }` - The shape that is being drawn, in screen space, or null.
 - `public SelectionOverlay Overlay { get; }` - Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.
-- `public Guid? EnteredGroupId { get; }` - The group that was entered, or null. The canvas dims everything outside it.
+- `internal IReadOnlyList<LiveChildOutline> LiveOutlines { get; }` - The group that was entered, or null. The canvas dims everything outside it.
+- `public Guid? EnteredGroupId { get; }` - _(no documentation)_
 - `public ScreenPenOverlay? PenOverlay { get; }` - The nodes and handles of the path that the Pen is drawing, in screen pixels. null when the Pen is not drawing.
 - `public ScreenNodeOverlay? NodeOverlay { get; }` - The nodes and handles of the selected shapes for Direct Select and the Node tool, in screen pixels. null for other tools or when there is nothing to show.
 - `public Guid? HiddenShapeId { get; }` - The shape that the canvas leaves out because something else shows it: the path that the Pen is continuing (the draft shows it), or the text that is being edited (the editor shows it). null when none is.
@@ -175,6 +177,10 @@ What every layout shell needs. Creates the shared PressToShape.App.Workspace.Edi
 
 **Members**
 
+- `public IAsyncRelayCommand AddLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference.
+- `public IAsyncRelayCommand AddLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion.
+- `public IAsyncRelayCommand AddLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection.
+- `public IAsyncRelayCommand AddLiveUnionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveUnion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveUnion.
 - `public IAsyncRelayCommand BreakApartPathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.BreakApartPath`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.BreakApartPath.
 - `public IRelayCommand BringForwardCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.BringForward`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.BringForward.
 - `public IRelayCommand BringToFrontCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.BringToFront`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.BringToFront.
@@ -188,17 +194,24 @@ What every layout shell needs. Creates the shared PressToShape.App.Workspace.Edi
 - `public IAsyncRelayCommand DifferenceShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.DifferenceShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.DifferenceShapes.
 - `public IRelayCommand DuplicateCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Duplicate`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Duplicate.
 - `public IAsyncRelayCommand ExcludeShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes.
+- `public IAsyncRelayCommand ExpandLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape.
 - `public IAsyncRelayCommand ExportSvgCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync.
 - `public IRelayCommand GroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
+- `public IAsyncRelayCommand MakeLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveDifference.
+- `public IAsyncRelayCommand MakeLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveExclusion.
+- `public IAsyncRelayCommand MakeLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveIntersection.
+- `public IAsyncRelayCommand MakeLiveUnionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync.
 - `public IAsyncRelayCommand OpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync.
 - `public IAsyncRelayCommand OpenSettingsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync.
 - `public IRelayCommand PasteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Paste`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Paste.
 - `public IRelayCommand PasteInPlaceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlace`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlace.
 - `public IRelayCommand RedoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo.
+- `public IAsyncRelayCommand ReleaseLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape.
+- `public IAsyncRelayCommand RemoveFromLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromLiveShape.
 - `public IRelayCommand ReversePathDirectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReversePathDirection`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReversePathDirection.
 - `public IAsyncRelayCommand SaveAsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsAsync.
 - `public IAsyncRelayCommand SaveCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsync.
@@ -222,6 +235,8 @@ What every layout shell needs. Creates the shared PressToShape.App.Workspace.Edi
 - `public PathEditor PathEditing { get; }` - The path operations (boolean operations, Combine, Break Apart) on the selection. One instance, shared by the menus.
 - `public LayerEditor LayerEditing { get; }` - The editor for the layers. The Layers panel and the Layer menu share it.
 - `public PathMenuCommands PathCommands { get; }` - The commands of the boolean, Combine and Break Apart items of the Path menu.
+- `public LiveShapeMenuCommands LiveShapeCommands { get; }` - The commands on live shapes, for the Path menu.
+- `internal LiveShapeEditor LiveShapes { get; }` - _(no documentation)_
 - `public LayerMenuCommands LayerCommands { get; }` - The commands of the Layer menu.
 - `public CanvasAreaViewModel Canvas { get; }` - _(no documentation)_
 - `public InspectorViewModel Inspector { get; }` - _(no documentation)_
@@ -351,13 +366,13 @@ State of the History tab: the start state and one row per step, oldest first. Th
 
 `internal partial sealed class InspectorViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:12-59`
+Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:12-60`
 
 State of the inspector: the selected tab and the view models of its tabs.
 
 **Members**
 
-- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null)` - _(no documentation)_
+- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null)` - _(no documentation)_
 - `public PropertiesViewModel Properties { get; }` - _(no documentation)_
 - `public LayersViewModel Layers { get; }` - _(no documentation)_
 - `public PlaceholderPanelViewModel Assets { get; }` - _(no documentation)_
@@ -373,6 +388,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.LayerEditor`
+- Depends on (constructor) `PressToShape.App.Workspace.LiveShapeEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.ObjectEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
@@ -409,7 +425,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:22-480`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:22-482`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -441,7 +457,37 @@ State of the Layers tab: the layers of the document as header rows, and below ea
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.Tests.LayersViewModelLayerTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.ObjectRowViewModel`
+
+## LiveShapeMenuCommands (record)
+
+`internal sealed record LiveShapeMenuCommands : IEquatable<LiveShapeMenuCommands>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/LiveShapeMenuCommands.cs:7-28`
+
+What the items of the Live Shape submenu do. A command is disabled while it cannot run.
+
+**Members**
+
+- `public LiveShapeMenuCommands(ICommand MakeUnion, ICommand MakeDifference, ICommand MakeIntersection, ICommand MakeExclusion, ICommand AddUnion, ICommand AddDifference, ICommand AddIntersection, ICommand AddExclusion, ICommand Remove, ICommand Expand, ICommand Release)` - What the items of the Live Shape submenu do. A command is disabled while it cannot run.
+- `public ICommand MakeUnion { get; init; }` - _(no documentation)_
+- `public ICommand MakeDifference { get; init; }` - _(no documentation)_
+- `public ICommand MakeIntersection { get; init; }` - _(no documentation)_
+- `public ICommand MakeExclusion { get; init; }` - _(no documentation)_
+- `public ICommand AddUnion { get; init; }` - _(no documentation)_
+- `public ICommand AddDifference { get; init; }` - _(no documentation)_
+- `public ICommand AddIntersection { get; init; }` - _(no documentation)_
+- `public ICommand AddExclusion { get; init; }` - _(no documentation)_
+- `public ICommand Remove { get; init; }` - _(no documentation)_
+- `public ICommand Expand { get; init; }` - _(no documentation)_
+- `public ICommand Release { get; init; }` - _(no documentation)_
+- `public LiveShapeMenuCommands Disabled { get; }` - Eleven commands that can never run, for a menu that has no real ones (a test, or a caller that does not offer live shapes).
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 
 ## NumberFieldViewModel (class)
 
@@ -514,7 +560,7 @@ What the Group, Arrange, Lock and Hide items of the Object menu do. A command is
 
 `internal enum ObjectRowType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-23`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-26`
 
 What a row of the object list stands for. It decides the icon and the default name.
 
@@ -524,6 +570,7 @@ What a row of the object list stands for. It decides the icon and the default na
 - `public Rectangle` - A rectangle.
 - `public Ellipse` - An ellipse.
 - `public Group` - A group, which has rows of its own below it.
+- `public LiveShape` - A live shape, which has rows for its children below it.
 - `public Path` - A path.
 - `public Text` - A text.
 
@@ -531,7 +578,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-143`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-146`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -549,7 +596,8 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public int Depth { get; }` - How deep the row is: 0 for a layer, 1 for what is on the top level of a layer, 2 below a group, and so on.
 - `public Guid ParentId { get; }` - The id of the layer or group that holds this row. The layer's own row has its own id here.
 - `public bool IsLayer { get; }` - Whether the row is a layer header.
-- `public bool IsGroup { get; }` - Whether the row is a group, so it can be opened and closed.
+- `public bool IsGroup { get; }` - Whether the row is a normal group, so it can be opened and closed.
+- `public bool IsLiveShape { get; }` - Whether the row is a live shape, which can be opened and closed like a group.
 - `public bool IsRectangle { get; }` - Whether the row is a rectangle.
 - `public bool IsEllipse { get; }` - Whether the row is an ellipse.
 - `public bool IsPath { get; }` - Whether the row is a path.
@@ -670,6 +718,10 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public IRelayCommand MakeSegmentStraightCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentStraight`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentStraight.
 - `public IRelayCommand OpenPathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.OpenPath`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.OpenPath.
 - `public IRelayCommand ResetTransformCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ResetTransform`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.ResetTransform.
+- `public IAsyncRelayCommand SetLiveModeAddCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeAdd`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeAdd.
+- `public IAsyncRelayCommand SetLiveModeExcludeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeExclude`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeExclude.
+- `public IAsyncRelayCommand SetLiveModeIntersectCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeIntersect`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeIntersect.
+- `public IAsyncRelayCommand SetLiveModeSubtractCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeSubtract`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeSubtract.
 - `public IRelayCommand<TextAlignType> SetTextAlignmentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment(PressToShape.Core.Shapes.TextAlignType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup.
 - `public IRelayCommand UseEvenOddFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill.
@@ -680,26 +732,34 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopLeftRadius { get; }` - The radius of the top left corner.
+- `public bool ShowLiveMode { get; }` - Whether exactly one shape is selected and it is a child of a live shape: its mode can be shown.
 - `public bool IsPathOpen { get; }` - Whether every sub-path of every selected path is open.
 - `public NumberFieldViewModel NodeY { get; }` - The Y of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopRightRadius { get; }` - The radius of the top right corner.
+- `public bool ShowLiveEmptyHint { get; }` - Whether one live shape is selected whose result is empty, so the hint is shown.
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
+- `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
+- `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
+- `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
+- `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
 - `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
-- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null)` - _(no documentation)_
 - `public bool IsNodeSymmetric { get; }` - Whether every selected node is symmetric.
+- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null)` - _(no documentation)_
+- `public bool IsLiveModeIntersect { get; }` - Whether the selected child intersects.
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
+- `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
 - `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
 - `public bool IsTextExpanded { get; set; }` - _(no documentation)_
 - `public ObservableCollection<FontFamilyItem> FontFamilies { get; }` - The fonts to choose from. A font of the selected texts that is not installed is added to the end of the list. Made when it is first asked for, because asking the system for its fonts needs the running application. It is always the same collection, changed in place: the box that shows it fails if the list is swapped while the user chooses an entry.
@@ -712,12 +772,12 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public NumberFieldViewModel X { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Y { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Width { get; }` - _(no documentation)_
-- `public NumberFieldViewModel Height { get; }` - _(no documentation)_
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
-- `public NumberFieldViewModel Rotation { get; }` - The rotation in degrees. Disabled for several shapes.
+- `public NumberFieldViewModel Height { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_
-- `public NumberFieldViewModel StrokeWidth { get; }` - _(no documentation)_
 - `public bool IsAlignedRight { get; }` - _(no documentation)_
+- `public NumberFieldViewModel Rotation { get; }` - The rotation in degrees. Disabled for several shapes.
+- `public NumberFieldViewModel StrokeWidth { get; }` - _(no documentation)_
 - `public NumberFieldViewModel OpacityPercent { get; }` - The opacity from 0 to 100.
 - `public ColorFieldViewModel Fill { get; }` - _(no documentation)_
 - `public ColorFieldViewModel Stroke { get; }` - _(no documentation)_
@@ -741,6 +801,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsTransformExpanded { get; set; }` - _(no documentation)_
 - `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathExpanded { get; set; }` - _(no documentation)_
+- `public bool IsLiveShapeExpanded { get; set; }` - _(no documentation)_
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
@@ -756,6 +817,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.LiveShapeEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.ObjectEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
@@ -940,7 +1002,7 @@ The page of the settings window for the Snapping category. It only gives its vie
 
 `internal partial sealed class StatusBarViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:12-145`
+Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:12-150`
 
 Status bar of both layouts: selection summary and the busy text on the left, zoom controls on the right.
 
@@ -948,7 +1010,7 @@ Status bar of both layouts: selection summary and the busy text on the left, zoo
 
 - `public IRelayCommand ActivateHandToolCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.StatusBarViewModel.ActivateHandTool`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.StatusBarViewModel.ActivateHandTool.
 - `public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null)` - _(no documentation)_
-- `public bool IsBusy { get; }` - Whether a path operation is running in the background.
+- `public bool IsBusy { get; }` - Whether a path operation or the result of a live shape is being computed in the background.
 - `public string BusyText { get; }` - The translated text shown while PressToShape.App.ViewModels.Editor.StatusBarViewModel.IsBusy.
 - `public bool ShowGrid { get; set; }` - Whether the grid is shown. Setting it changes the user setting, so the menu and the other status bar follow.
 - `public bool SnapToGrid { get; set; }` - Whether points snap to the grid lines.

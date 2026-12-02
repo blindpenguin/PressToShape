@@ -140,7 +140,18 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? FillRule { get; set; }
 
-    // Only for a group: its children, bottom first. A group has no box, no rotation and no appearance of its own in the file.
+    // Only for a live group: true. Written only for a live group, and missing means a normal group. A live group has fill, stroke,
+    // strokeWidth and opacity of its own, a normal group has none.
+    [JsonPropertyName("live")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Live { get; set; }
+
+    // Only for a child of a live group: "difference", "intersection" or "exclusion". Written only when it is not union, and missing means union.
+    [JsonPropertyName("op")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Op { get; set; }
+
+    // Only for a group: its children, bottom first. A group has no box and no rotation in the file, and an appearance only if it is live.
     [JsonPropertyName("children")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<ShapeDto?>? Children { get; set; }

@@ -23,127 +23,133 @@ No `x:Class`.
 - line 30: `ArtboardFillBrush` (SolidColorBrush), theme Dark
 - line 31: `ArtboardBorderBrush` (SolidColorBrush), theme Dark
 - line 32: `SelectionOutlineBrush` (SolidColorBrush), theme Dark
-- line 33: `SelectionHandleFillBrush` (SolidColorBrush), theme Dark
-- line 36: `BorderSubtleBrush` (SolidColorBrush), theme Dark
-- line 37: `BorderStrongBrush` (SolidColorBrush), theme Dark
-- line 40: `TextPrimaryBrush` (SolidColorBrush), theme Dark
-- line 41: `TextSecondaryBrush` (SolidColorBrush), theme Dark
-- line 42: `TextDisabledBrush` (SolidColorBrush), theme Dark
-- line 45: `ControlBackgroundBrush` (SolidColorBrush), theme Dark
-- line 46: `ControlHoverBrush` (SolidColorBrush), theme Dark
-- line 47: `ControlPressedBrush` (SolidColorBrush), theme Dark
-- line 50: `RulerBackgroundBrush` (SolidColorBrush), theme Dark
-- line 51: `RulerTickBrush` (SolidColorBrush), theme Dark
-- line 52: `RulerTextBrush` (SolidColorBrush), theme Dark
-- line 55: `GridLineBrush` (SolidColorBrush), theme Dark
-- line 56: `SnapGuideBrush` (SolidColorBrush), theme Dark
-- line 59: `RulerGuideBrush` (SolidColorBrush), theme Dark
-- line 60: `RulerGuideSelectedBrush` (SolidColorBrush), theme Dark
-- line 61: `RulerGuideActiveBrush` (SolidColorBrush), theme Dark
-- line 62: `SmartGuideBrush` (SolidColorBrush), theme Dark
-- line 63: `SmartGuideTextBrush` (SolidColorBrush), theme Dark
-- line 64: `SmartGuideLabelBackgroundBrush` (SolidColorBrush), theme Dark
-- line 67: `ScrimBrush` (SolidColorBrush), theme Dark
-- line 70: `ErrorTextBrush` (SolidColorBrush), theme Dark
-- line 73: `RingWedgeBrush` (SolidColorBrush), theme Dark
-- line 74: `RingWedgeHoverBrush` (SolidColorBrush), theme Dark
-- line 75: `RingWedgeFocusBrush` (SolidColorBrush), theme Dark
-- line 76: `RingWedgeOutlineBrush` (SolidColorBrush), theme Dark
-- line 77: `RingCenterBrush` (SolidColorBrush), theme Dark
-- line 78: `RingIconBrush` (SolidColorBrush), theme Dark
-- line 79: `RingIconUnavailableBrush` (SolidColorBrush), theme Dark
-- line 84: `SystemAccentColor` (Color), theme Light
-- line 85: `SystemAccentColorLight1` (Color), theme Light
-- line 86: `SystemAccentColorLight2` (Color), theme Light
-- line 87: `SystemAccentColorLight3` (Color), theme Light
-- line 88: `SystemAccentColorDark1` (Color), theme Light
-- line 89: `SystemAccentColorDark2` (Color), theme Light
-- line 90: `SystemAccentColorDark3` (Color), theme Light
-- line 91: `AppAccentBrush` (SolidColorBrush), theme Light
-- line 92: `AppAccentForegroundBrush` (SolidColorBrush), theme Light
-- line 93: `SelectedItemBrush` (SolidColorBrush), theme Light
-- line 96: `WindowBackgroundBrush` (SolidColorBrush), theme Light
-- line 97: `PanelBackgroundBrush` (SolidColorBrush), theme Light
-- line 98: `ToolbarBackgroundBrush` (SolidColorBrush), theme Light
-- line 99: `ToolColumnBackgroundBrush` (SolidColorBrush), theme Light
-- line 100: `CanvasBackgroundBrush` (SolidColorBrush), theme Light
-- line 101: `ArtboardFillBrush` (SolidColorBrush), theme Light
-- line 102: `ArtboardBorderBrush` (SolidColorBrush), theme Light
-- line 103: `SelectionOutlineBrush` (SolidColorBrush), theme Light
-- line 104: `SelectionHandleFillBrush` (SolidColorBrush), theme Light
-- line 107: `BorderSubtleBrush` (SolidColorBrush), theme Light
-- line 108: `BorderStrongBrush` (SolidColorBrush), theme Light
-- line 111: `TextPrimaryBrush` (SolidColorBrush), theme Light
-- line 112: `TextSecondaryBrush` (SolidColorBrush), theme Light
-- line 113: `TextDisabledBrush` (SolidColorBrush), theme Light
-- line 116: `ControlBackgroundBrush` (SolidColorBrush), theme Light
-- line 117: `ControlHoverBrush` (SolidColorBrush), theme Light
-- line 118: `ControlPressedBrush` (SolidColorBrush), theme Light
-- line 121: `RulerBackgroundBrush` (SolidColorBrush), theme Light
-- line 122: `RulerTickBrush` (SolidColorBrush), theme Light
-- line 123: `RulerTextBrush` (SolidColorBrush), theme Light
-- line 126: `GridLineBrush` (SolidColorBrush), theme Light
-- line 127: `SnapGuideBrush` (SolidColorBrush), theme Light
-- line 130: `RulerGuideBrush` (SolidColorBrush), theme Light
-- line 131: `RulerGuideSelectedBrush` (SolidColorBrush), theme Light
-- line 132: `RulerGuideActiveBrush` (SolidColorBrush), theme Light
-- line 133: `SmartGuideBrush` (SolidColorBrush), theme Light
-- line 134: `SmartGuideTextBrush` (SolidColorBrush), theme Light
-- line 135: `SmartGuideLabelBackgroundBrush` (SolidColorBrush), theme Light
-- line 138: `ScrimBrush` (SolidColorBrush), theme Light
-- line 141: `ErrorTextBrush` (SolidColorBrush), theme Light
-- line 144: `RingWedgeBrush` (SolidColorBrush), theme Light
-- line 145: `RingWedgeHoverBrush` (SolidColorBrush), theme Light
-- line 146: `RingWedgeFocusBrush` (SolidColorBrush), theme Light
-- line 147: `RingWedgeOutlineBrush` (SolidColorBrush), theme Light
-- line 148: `RingCenterBrush` (SolidColorBrush), theme Light
-- line 149: `RingIconBrush` (SolidColorBrush), theme Light
-- line 150: `RingIconUnavailableBrush` (SolidColorBrush), theme Light
-- line 156: `ToolButtonSize` (x:Double)
-- line 157: `ToolbarButtonSize` (x:Double)
-- line 158: `ToolbarHeight` (x:Double)
-- line 159: `StatusBarHeight` (x:Double)
-- line 160: `RulerSize` (x:Double)
-- line 161: `FieldHeight` (x:Double)
-- line 162: `PanelSpacing` (x:Double)
-- line 163: `SettingsCategoryListWidth` (x:Double)
-- line 164: `SettingsFieldWidth` (x:Double)
-- line 165: `SettingsPagePadding` (Thickness)
-- line 166: `SettingsRowSpacing` (x:Double)
-- line 167: `UiFontSize` (x:Double)
-- line 168: `SectionHeaderFontSize` (x:Double)
-- line 169: `ControlCornerRadius` (CornerRadius)
-- line 170: `PanelPadding` (Thickness)
-- line 173: `ToolIconSize` (x:Double)
-- line 174: `ToolButtonMargin` (Thickness)
-- line 175: `ToolColumnPadding` (Thickness)
-- line 176: `SwatchAreaWidth` (x:Double)
-- line 177: `SwatchAreaHeight` (x:Double)
-- line 178: `SwatchAreaMargin` (Thickness)
-- line 179: `SwatchSize` (x:Double)
-- line 180: `SwatchButtonSize` (x:Double)
-- line 181: `SwatchIconSize` (x:Double)
-- line 184: `ToolGroupMarkSize` (x:Double)
-- line 186: `ColorSwatchRingSize` (x:Double)
-- line 187: `ColorSwatchFillSize` (x:Double)
-- line 188: `ToolFlyoutItemHeight` (x:Double)
-- line 191: `PanelIconSize` (x:Double)
-- line 192: `PropertySwatchWidth` (x:Double)
-- line 193: `PropertySwatchHeight` (x:Double)
-- line 194: `SmallSwatchSize` (x:Double)
-- line 195: `SwatchButtonMinSize` (x:Double)
-- line 198: `LayerRowMinHeight` (x:Double)
-- line 199: `HistoryRowMinHeight` (x:Double)
-- line 200: `RowButtonSize` (x:Double)
-- line 201: `RowIconSize` (x:Double)
-- line 204: `RowIndentSize` (x:Double)
-- line 207: `SelectionHandleSize` (x:Double)
-- line 208: `TouchHandleGrabSize` (x:Double)
-- line 211: `EnteredGroupDimOpacity` (x:Double)
-- line 214: `FlyoutMaxHeight` (x:Double)
-- line 217: `RingOuterRadius` (x:Double)
-- line 218: `RingInnerRadius` (x:Double)
-- line 219: `RingIconSize` (x:Double)
-- line 221: `TabletPanelWidth` (x:Double)
-- line 224: `TouchTargetSize` (x:Double)
-- line 231: `TouchSizes` (ResourceDictionary)
+- line 33: `LiveOutlineAdd` (SolidColorBrush), theme Dark
+- line 34: `LiveOutlineCut` (SolidColorBrush), theme Dark
+- line 35: `SelectionHandleFillBrush` (SolidColorBrush), theme Dark
+- line 38: `BorderSubtleBrush` (SolidColorBrush), theme Dark
+- line 39: `BorderStrongBrush` (SolidColorBrush), theme Dark
+- line 42: `TextPrimaryBrush` (SolidColorBrush), theme Dark
+- line 43: `TextSecondaryBrush` (SolidColorBrush), theme Dark
+- line 44: `TextDisabledBrush` (SolidColorBrush), theme Dark
+- line 47: `ControlBackgroundBrush` (SolidColorBrush), theme Dark
+- line 48: `ControlHoverBrush` (SolidColorBrush), theme Dark
+- line 49: `ControlPressedBrush` (SolidColorBrush), theme Dark
+- line 52: `RulerBackgroundBrush` (SolidColorBrush), theme Dark
+- line 53: `RulerTickBrush` (SolidColorBrush), theme Dark
+- line 54: `RulerTextBrush` (SolidColorBrush), theme Dark
+- line 57: `GridLineBrush` (SolidColorBrush), theme Dark
+- line 58: `SnapGuideBrush` (SolidColorBrush), theme Dark
+- line 61: `RulerGuideBrush` (SolidColorBrush), theme Dark
+- line 62: `RulerGuideSelectedBrush` (SolidColorBrush), theme Dark
+- line 63: `RulerGuideActiveBrush` (SolidColorBrush), theme Dark
+- line 64: `SmartGuideBrush` (SolidColorBrush), theme Dark
+- line 65: `SmartGuideTextBrush` (SolidColorBrush), theme Dark
+- line 66: `SmartGuideLabelBackgroundBrush` (SolidColorBrush), theme Dark
+- line 69: `ScrimBrush` (SolidColorBrush), theme Dark
+- line 72: `ErrorTextBrush` (SolidColorBrush), theme Dark
+- line 75: `RingWedgeBrush` (SolidColorBrush), theme Dark
+- line 76: `RingWedgeHoverBrush` (SolidColorBrush), theme Dark
+- line 77: `RingWedgeFocusBrush` (SolidColorBrush), theme Dark
+- line 78: `RingWedgeOutlineBrush` (SolidColorBrush), theme Dark
+- line 79: `RingCenterBrush` (SolidColorBrush), theme Dark
+- line 80: `RingIconBrush` (SolidColorBrush), theme Dark
+- line 81: `RingIconUnavailableBrush` (SolidColorBrush), theme Dark
+- line 86: `SystemAccentColor` (Color), theme Light
+- line 87: `SystemAccentColorLight1` (Color), theme Light
+- line 88: `SystemAccentColorLight2` (Color), theme Light
+- line 89: `SystemAccentColorLight3` (Color), theme Light
+- line 90: `SystemAccentColorDark1` (Color), theme Light
+- line 91: `SystemAccentColorDark2` (Color), theme Light
+- line 92: `SystemAccentColorDark3` (Color), theme Light
+- line 93: `AppAccentBrush` (SolidColorBrush), theme Light
+- line 94: `AppAccentForegroundBrush` (SolidColorBrush), theme Light
+- line 95: `SelectedItemBrush` (SolidColorBrush), theme Light
+- line 98: `WindowBackgroundBrush` (SolidColorBrush), theme Light
+- line 99: `PanelBackgroundBrush` (SolidColorBrush), theme Light
+- line 100: `ToolbarBackgroundBrush` (SolidColorBrush), theme Light
+- line 101: `ToolColumnBackgroundBrush` (SolidColorBrush), theme Light
+- line 102: `CanvasBackgroundBrush` (SolidColorBrush), theme Light
+- line 103: `ArtboardFillBrush` (SolidColorBrush), theme Light
+- line 104: `ArtboardBorderBrush` (SolidColorBrush), theme Light
+- line 105: `SelectionOutlineBrush` (SolidColorBrush), theme Light
+- line 106: `LiveOutlineAdd` (SolidColorBrush), theme Light
+- line 107: `LiveOutlineCut` (SolidColorBrush), theme Light
+- line 108: `SelectionHandleFillBrush` (SolidColorBrush), theme Light
+- line 111: `BorderSubtleBrush` (SolidColorBrush), theme Light
+- line 112: `BorderStrongBrush` (SolidColorBrush), theme Light
+- line 115: `TextPrimaryBrush` (SolidColorBrush), theme Light
+- line 116: `TextSecondaryBrush` (SolidColorBrush), theme Light
+- line 117: `TextDisabledBrush` (SolidColorBrush), theme Light
+- line 120: `ControlBackgroundBrush` (SolidColorBrush), theme Light
+- line 121: `ControlHoverBrush` (SolidColorBrush), theme Light
+- line 122: `ControlPressedBrush` (SolidColorBrush), theme Light
+- line 125: `RulerBackgroundBrush` (SolidColorBrush), theme Light
+- line 126: `RulerTickBrush` (SolidColorBrush), theme Light
+- line 127: `RulerTextBrush` (SolidColorBrush), theme Light
+- line 130: `GridLineBrush` (SolidColorBrush), theme Light
+- line 131: `SnapGuideBrush` (SolidColorBrush), theme Light
+- line 134: `RulerGuideBrush` (SolidColorBrush), theme Light
+- line 135: `RulerGuideSelectedBrush` (SolidColorBrush), theme Light
+- line 136: `RulerGuideActiveBrush` (SolidColorBrush), theme Light
+- line 137: `SmartGuideBrush` (SolidColorBrush), theme Light
+- line 138: `SmartGuideTextBrush` (SolidColorBrush), theme Light
+- line 139: `SmartGuideLabelBackgroundBrush` (SolidColorBrush), theme Light
+- line 142: `ScrimBrush` (SolidColorBrush), theme Light
+- line 145: `ErrorTextBrush` (SolidColorBrush), theme Light
+- line 148: `RingWedgeBrush` (SolidColorBrush), theme Light
+- line 149: `RingWedgeHoverBrush` (SolidColorBrush), theme Light
+- line 150: `RingWedgeFocusBrush` (SolidColorBrush), theme Light
+- line 151: `RingWedgeOutlineBrush` (SolidColorBrush), theme Light
+- line 152: `RingCenterBrush` (SolidColorBrush), theme Light
+- line 153: `RingIconBrush` (SolidColorBrush), theme Light
+- line 154: `RingIconUnavailableBrush` (SolidColorBrush), theme Light
+- line 160: `ToolButtonSize` (x:Double)
+- line 161: `ToolbarButtonSize` (x:Double)
+- line 162: `ToolbarHeight` (x:Double)
+- line 163: `StatusBarHeight` (x:Double)
+- line 164: `RulerSize` (x:Double)
+- line 165: `FieldHeight` (x:Double)
+- line 166: `PanelSpacing` (x:Double)
+- line 167: `SettingsCategoryListWidth` (x:Double)
+- line 168: `SettingsFieldWidth` (x:Double)
+- line 169: `SettingsPagePadding` (Thickness)
+- line 170: `SettingsRowSpacing` (x:Double)
+- line 171: `UiFontSize` (x:Double)
+- line 172: `SectionHeaderFontSize` (x:Double)
+- line 173: `ControlCornerRadius` (CornerRadius)
+- line 174: `PanelPadding` (Thickness)
+- line 177: `ToolIconSize` (x:Double)
+- line 178: `ToolButtonMargin` (Thickness)
+- line 179: `ToolColumnPadding` (Thickness)
+- line 180: `SwatchAreaWidth` (x:Double)
+- line 181: `SwatchAreaHeight` (x:Double)
+- line 182: `SwatchAreaMargin` (Thickness)
+- line 183: `SwatchSize` (x:Double)
+- line 184: `SwatchButtonSize` (x:Double)
+- line 185: `SwatchIconSize` (x:Double)
+- line 188: `ToolGroupMarkSize` (x:Double)
+- line 190: `ColorSwatchRingSize` (x:Double)
+- line 191: `ColorSwatchFillSize` (x:Double)
+- line 192: `ToolFlyoutItemHeight` (x:Double)
+- line 195: `PanelIconSize` (x:Double)
+- line 196: `PropertySwatchWidth` (x:Double)
+- line 197: `PropertySwatchHeight` (x:Double)
+- line 198: `SmallSwatchSize` (x:Double)
+- line 199: `SwatchButtonMinSize` (x:Double)
+- line 202: `LayerRowMinHeight` (x:Double)
+- line 203: `HistoryRowMinHeight` (x:Double)
+- line 204: `RowButtonSize` (x:Double)
+- line 205: `RowIconSize` (x:Double)
+- line 208: `RowIndentSize` (x:Double)
+- line 211: `SelectionHandleSize` (x:Double)
+- line 212: `TouchHandleGrabSize` (x:Double)
+- line 215: `EnteredGroupDimOpacity` (x:Double)
+- line 218: `LiveOutlineThickness` (x:Double)
+- line 219: `LiveOutlineDash` (x:Double)
+- line 222: `FlyoutMaxHeight` (x:Double)
+- line 225: `RingOuterRadius` (x:Double)
+- line 226: `RingInnerRadius` (x:Double)
+- line 227: `RingIconSize` (x:Double)
+- line 229: `TabletPanelWidth` (x:Double)
+- line 232: `TouchTargetSize` (x:Double)
+- line 239: `TouchSizes` (ResourceDictionary)

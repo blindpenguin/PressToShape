@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.App.Localization;
@@ -71,6 +72,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Lays out the texts the canvas draws, or <c>null</c> when the canvas was made without one (texts are then not drawn).</summary>
     public ITextMeasurer? TextMeasurer { get; }
 
+    /// <summary>The results of the live shapes, which the canvas draws.</summary>
+    internal LiveShapeResults LiveResults => _state.LiveResults;
+
     /// <summary>The ring context menu, or <c>null</c> when the canvas was made without one.</summary>
     public RingMenuViewModel? Ring { get; }
 
@@ -85,6 +89,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId);
 
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
+    /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>
+    internal IReadOnlyList<LiveChildOutline> LiveOutlines =>
+        LiveChildOutlines.Build(_state.Document, _state.SelectedShapeIds, _state.EnteredGroupId, ZoomPercent, OriginX, OriginY);
+
     public Guid? EnteredGroupId => _state.EnteredGroupId;
 
     /// <summary>The nodes and handles of the path that the Pen is drawing, in screen pixels. <c>null</c> when the Pen is not drawing.</summary>
@@ -738,6 +746,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(Draft));
         OnPropertyChanged(nameof(Overlay));
+        OnPropertyChanged(nameof(LiveOutlines));
         OnPropertyChanged(nameof(PenOverlay));
         OnPropertyChanged(nameof(NodeOverlay));
         OnPropertyChanged(nameof(SnapGuidesOnScreen));

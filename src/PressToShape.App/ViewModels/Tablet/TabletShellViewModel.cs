@@ -26,7 +26,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         Dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
         SettingsHost = settingsHost ?? new SettingsDialogHost();
 
-        OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand);
+        OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands);
         Panel = new TabletPanelViewModel(Inspector, localizer);
         Column = new TabletToolColumnViewModel(Toolbox, State, localizer, new TabletColorSwatchViewModel(Inspector.Properties, Panel, localizer));
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, OverflowMenu, Panel);

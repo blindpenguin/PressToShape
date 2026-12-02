@@ -184,5 +184,5 @@ internal sealed partial class CanvasInteraction
 
     // The topmost shape under the position that can be selected, taken as it is: a shape inside a group counts, the group is not entered.
     private Shape? LeafAt(double x, double y) =>
-        _state.Document.HitTest(x, y).FirstOrDefault(hit => SelectionQueries.IsSelectable(_state.Document, hit.Id));
+        _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault(hit => SelectionQueries.IsSelectable(_state.Document, hit.Id));
 }

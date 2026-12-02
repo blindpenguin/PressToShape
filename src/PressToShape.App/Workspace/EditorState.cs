@@ -39,6 +39,9 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.</summary>
     public event EventHandler? HistoryChanged;
 
+    /// <summary>The results of the live shapes of the document, for the canvas. Not part of the document.</summary>
+    internal LiveShapeResults LiveResults { get; } = new();
+
     /// <summary>The undo history of the current document.</summary>
     public DocumentHistory History { get; }
 
@@ -242,7 +245,12 @@ internal sealed partial class EditorState : ObservableObject
             or HistoryStepType.Intersection
             or HistoryStepType.Exclusion
             or HistoryStepType.Combine
-            or HistoryStepType.BreakApart;
+            or HistoryStepType.BreakApart
+            or HistoryStepType.MakeLiveShape
+            or HistoryStepType.AddToLiveShape
+            or HistoryStepType.RemoveFromLiveShape
+            or HistoryStepType.ExpandLiveShape
+            or HistoryStepType.ReleaseLiveShape;
 
     private void RaiseHistoryChanged()
     {
@@ -426,6 +434,7 @@ internal sealed partial class EditorState : ObservableObject
         }
 
         LeaveEnteredGroupIfGone(value);
+        LiveResults.Retain(LiveShapeIds(value));
 
         if (value.Layers.All(l => l.Id != ActiveLayerId))
         {
@@ -439,6 +448,35 @@ internal sealed partial class EditorState : ObservableObject
 
         // A different artboard size changes how far the view may move.
         SetPan(PanX, PanY);
+    }
+
+    private static HashSet<Guid> LiveShapeIds(Document document)
+    {
+        var ids = new HashSet<Guid>();
+        void Visit(IEnumerable<Shape> shapes)
+        {
+            foreach (var shape in shapes)
+            {
+                if (shape is GroupShape group)
+                {
+                    if (group.IsLive)
+                    {
+                        ids.Add(group.Id);
+                    }
+                    else
+                    {
+                        Visit(group.Children);
+                    }
+                }
+            }
+        }
+
+        foreach (var layer in document.Layers)
+        {
+            Visit(layer.Shapes);
+        }
+
+        return ids;
     }
 
     // The active layer is gone. The layer that was below it takes over, so Undo of "Add layer" and the deletion of a layer land on the

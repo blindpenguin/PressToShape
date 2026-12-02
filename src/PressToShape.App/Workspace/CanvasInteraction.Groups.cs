@@ -56,7 +56,7 @@ internal sealed partial class CanvasInteraction
     // or as the child of the entered group. Hits that cannot be selected (hidden, locked, outside the entered group) let the click go through.
     private Shape? SelectableTargetAt(Document document, double x, double y)
     {
-        foreach (var hit in document.HitTest(x, y))
+        foreach (var hit in document.HitTest(x, y, _state.EnteredGroupId))
         {
             if (SelectionQueries.IsSelectable(document, hit.Id)
                 && SelectionQueries.TargetFor(document, hit, _state.EnteredGroupId) is { } target

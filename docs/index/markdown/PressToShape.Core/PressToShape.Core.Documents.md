@@ -34,7 +34,7 @@ How PressToShape.Core.Documents.Document.Arrange changes the stacking order of s
 
 `public sealed record Document : IEquatable<Document>`
 
-Source: `src/PressToShape.Core/Documents/Document.cs:13-460`
+Source: `src/PressToShape.Core/Documents/Document.cs:13-464`
 
 A drawing: an artboard and a stack of layers. Immutable: every edit method returns a new document and leaves this one unchanged. Unchanged layers are shared between the two. A document always has at least one layer.
 
@@ -69,7 +69,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 - `public Document RemoveShapes(IReadOnlySet<Guid> shapeIds)` - Returns a document without the shapes with these ids, wherever they are. A group that loses its last child goes with it. One pass over the document.
 - `public Document RemoveShape(Guid shapeId)` - Returns a document without the shape.
 - `public ShapeLocation? FindShape(Guid shapeId)` - Finds a shape or group, wherever it is, with its layer and its closest group. Returns null if no shape has this id.
-- `public IReadOnlyList<Shape> HitTest(double x, double y)` - Returns the shapes whose geometry contains the point, topmost first. A group is never returned, its shapes are. Shapes of hidden layers, hidden shapes and the shapes of hidden groups are skipped. Locked shapes and the shapes of locked layers and groups are included, tools decide what to do with them. The stroke width is ignored.
+- `public IReadOnlyList<Shape> HitTest(double x, double y, Guid? enteredGroupId = null)` - Returns the shapes whose geometry contains the point, topmost first. A group is never returned, its shapes are. Shapes of hidden layers, hidden shapes and the shapes of hidden groups are skipped. Locked shapes and the shapes of locked layers and groups are included, tools decide what to do with them. The stroke width is ignored. A live shape is hit only where its result is, so a hole in it lets the click through (see PressToShape.Core.Documents.ShapeTree.HitTest). Its children are returned, so the click maps to the live shape.
 - `public Document Group(IReadOnlyList<Guid> ids, Guid groupId)` - Returns a document in which the shapes are replaced by one new group with the id groupId. The group takes the stack position of the topmost shape, and the shapes keep their order.
 - `public Document Ungroup(IReadOnlySet<Guid> groupIds)` - Returns a document in which each group is replaced by its children, in place, one level. The group's own name and flags are dropped.
 - `public Document Arrange(IReadOnlySet<Guid> ids, ArrangeType type)` - Returns a document in which the shapes are moved in the stacking order of their siblings (the shapes of the same layer or group). Shapes with different parents are arranged each among their own siblings, and the moved shapes keep their order. No shape changes its parent. Returns this document if nothing changes.
@@ -92,14 +92,15 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 `internal static class DocumentValidation`
 
-Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:9-117`
+Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-166`
 
 The rules a document's layers must follow. A broken value never becomes a document.
 
 **Members**
 
-- `public ImmutableArray<Layer> Validated(ImmutableArray<Layer> layers)` - Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique over the whole tree, groups nested at most PressToShape.Core.Documents.ShapeTree.MaxDepth levels, and every group with the box and the rotation that follow from its children.
+- `public ImmutableArray<Layer> Validated(ImmutableArray<Layer> layers)` - Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique over the whole tree, groups nested at most PressToShape.Core.Documents.ShapeTree.MaxDepth levels, and every group with the box and the rotation that follow from its children. The children of a live group are rectangles, ellipses and closed paths, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all.
 - `public ImmutableArray<Guide> ValidatedGuides(ImmutableArray<Guide> guides)` - Returns the guides if they are valid: none null and the ids unique. A default array means no guides.
+- `public string? LiveChildrenProblem(GroupShape live)` - Why the children of a live group are not allowed, or null if they are: rectangles, ellipses and closed paths only, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all (a rectangle counts as 8, an ellipse as 4). The commands use it to refuse before they build a group that the document would not accept.
 
 ## FlagOperations (class)
 
@@ -200,6 +201,24 @@ Changes to the list of layers of a document: insert and reorder. Layers are list
 - `public Document MergeDown(Document document, Guid layerId)` - Moves the shapes of the layer onto the top of the layer below and removes the layer. The lower layer keeps its id, name and flags.
 - `public Document MoveShapesToLayer(Document document, IReadOnlySet<Guid> ids, Guid layerId)` - Moves the shapes onto the top of the layer. Shapes inside groups leave their group, and a group that loses its last child goes with it. The shapes keep their order in the document: lower layers first, then stack order. A shape and its own group move together.
 
+## LiveShapeOperations (class)
+
+`public static class LiveShapeOperations`
+
+Source: `src/PressToShape.Core/Documents/LiveShapeOperations.cs:16-233`
+
+The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive): making one from shapes, adding shapes to it, taking a child out, turning it into a plain path or back into its children, and changing the operation of a child. Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
+
+**Members**
+
+- `public bool HasAcceptableChildren(GroupShape live)` - Whether the children of a live shape are ones a document and a file accept: only rectangles, ellipses and closed paths, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all.
+- `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, PathOperationType operation, Guid newId)` - Replaces the shapes with one live shape. The shapes are rectangles, ellipses and closed paths that are visible and not locked, and not children of a live shape (a group, text, an open path, a live shape, or a hidden or locked shape makes the command PressToShape.Core.Documents.PathOperationFailure.Invalid), at least two. They become the children from the lowest in the document upward: the lowest one with the operation Union (it is where the result starts), the others with operation. They keep their own appearance. The live shape takes the place of the lowest one (same layer and group, same place in the stack) and starts with its fill, stroke and opacity. It has no name of its own.
+- `public PathOperationResult Add(Document document, Guid liveId, IReadOnlyList<Guid> ids, PathOperationType operation)` - Moves shapes into a live shape as its top children, in their stacking order, each with operation. The shapes follow the rules of PressToShape.Core.Documents.LiveShapeOperations.Make (at least one), and the live shape must be visible and not locked, also through its layer and groups. A shape that is a child of a live shape already, or the live shape itself, makes the command PressToShape.Core.Documents.PathOperationFailure.Invalid.
+- `public PathOperationResult Remove(Document document, Guid childId)` - Takes a child out of its live shape. It goes to the same parent as the live shape, directly above it, with its own appearance and position unchanged and the operation Union. If it was the last child the live shape goes. A child that is locked (also through its layer or groups), or a live shape that is locked or hidden, or a shape that is not the child of a live shape, makes the command PressToShape.Core.Documents.PathOperationFailure.Invalid.
+- `public PathOperationResult Expand(Document document, Guid liveId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces a live shape with the path of its result, in the same place, with the id, name, flags, fill, stroke and opacity of the live shape (see PressToShape.Core.Shapes.LiveShapeGeometry.ToPath). The result is computed here whatever its size, which can take a while for a large shape. If it is empty the failure is PressToShape.Core.Documents.PathOperationFailure.Empty. A shape that is not live, or a live shape that is locked or hidden, or not computable, is PressToShape.Core.Documents.PathOperationFailure.Invalid.
+- `public PathOperationResult Release(Document document, Guid liveId)` - Replaces a live shape with its children as ordinary shapes, in their stacking order at the same place. Each keeps its own appearance and gets the operation Union. A shape that is not live, or a live shape that is locked or hidden, is PressToShape.Core.Documents.PathOperationFailure.Invalid.
+- `public PathOperationResult SetOperation(Document document, Guid childId, PathOperationType operation)` - Changes the operation of a child of a live shape. The bottom child accepts it too, but it has no effect there. A shape that is not the child of a live shape, or a live shape that is locked or hidden, is PressToShape.Core.Documents.PathOperationFailure.Invalid. Setting the operation that the child has gives the same document.
+
 ## PathOperationFailure (enum)
 
 `public enum PathOperationFailure`
@@ -251,6 +270,28 @@ The path operations on a document: the boolean operations, Combine, Break Apart,
 - `public Document ConvertToPaths(Document document, IEnumerable<Guid> selectedIds)` - Replaces the rectangles and ellipses found by PressToShape.Core.Documents.PathShapeOperations.ConvertibleShapeIds with the paths they would become (PressToShape.Core.Shapes.ShapeConversion.ToPath). They keep id, name, flags, box, rotation, appearance and place in the stack, so they look the same. Returns the same document if there is nothing to convert.
 - `public IReadOnlyList<Guid> ReversibleShapeIds(Document document, IEnumerable<Guid> selectedIds)` - The ids of the shapes that PressToShape.Core.Documents.PathShapeOperations.ReverseDirections would change: the paths among the selected shapes and among the shapes inside selected groups (at any depth), each once, that are shown and not locked. Ids that are not shapes of the document are ignored.
 - `public Document ReverseDirections(Document document, IEnumerable<Guid> selectedIds)` - Reverses the paths found by PressToShape.Core.Documents.PathShapeOperations.ReversibleShapeIds (see PressToShape.Core.Shapes.PathReversal.Reverse). Returns the same document if there is nothing to reverse.
+- `internal List<Operand>? Operands(Document document, IReadOnlyList<Guid> ids, bool allowOpen, int minimum = 2)` - _(no documentation)_
+- `internal bool IsUsable(Document document, Found found)` - _(no documentation)_
+- `internal Document ReplaceInPlace(Document document, Found found, IReadOnlyList<Shape> replacements)` - _(no documentation)_
+
+### PathShapeOperations.Operand (record)
+
+`internal sealed record PathShapeOperations.Operand : IEquatable<Operand>`
+
+Source: `src/PressToShape.Core/Documents/PathShapeOperations.cs:166-166`
+
+_(no documentation)_
+
+**Members**
+
+- `public Operand(Found Found, Outline Outline)` - _(no documentation)_
+- `public Found Found { get; init; }` - _(no documentation)_
+- `public Outline Outline { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Documents.ShapeTree.Found`
+- Depends on (constructor) `PressToShape.Core.PathOperations.Outline`
 
 ## ShapeLocation (record)
 
@@ -279,19 +320,19 @@ The result of looking up a shape or group: the shape, the layer that holds it an
 
 `internal static class ShapeTree`
 
-Source: `src/PressToShape.Core/Documents/ShapeTree.cs:14-348`
+Source: `src/PressToShape.Core/Documents/ShapeTree.cs:14-380`
 
 The one place that walks nested shapes. All results are new values, the input is never changed. A group's box follows its children by itself (see PressToShape.Core.Shapes.GroupShape), so every method that changes children also updates the boxes of all ancestors. Every walk stops with an System.InvalidOperationException when groups are nested deeper than PressToShape.Core.Documents.ShapeTree.MaxDepth.
 
 **Members**
 
 - `public int MaxDepth` - The deepest nesting of groups that the model accepts.
-- `public IReadOnlyList<Shape> Leaves(Shape shape)` - The shape itself if it is not a group, otherwise all non-group shapes below it, bottom first.
+- `public IReadOnlyList<Shape> Leaves(Shape shape)` - The shape itself if it is not a group or is a live group, otherwise all non-group shapes below it, bottom first.
 - `public Found? Find(ImmutableArray<Layer> layers, Guid id)` - Finds a shape (or group) by id in the layers. Returns null if no shape has this id.
 - `public ImmutableArray<Shape> Replace(ImmutableArray<Shape> shapes, IReadOnlyDictionary<Guid, Shape> replacements, ref int replaced)` - Replaces every shape whose id is a key of replacements, anywhere in the list. Ancestors are rebuilt, so their boxes are right. Shapes inside a replaced shape are not visited. Counts the replaced shapes in replaced.
 - `public ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change)` - Applies change to every shape and group in the list, children before the group around them. A change that returns its input leaves it alone. Returns the same array if nothing changes.
 - `public ImmutableArray<Shape> Remove(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched)` - Removes the shapes with these ids, anywhere in the list. A group that loses its last child is removed too, and the boxes of the other ancestors are updated. Counts in matched how many of the ids were found, descendants of a removed group included.
-- `public void HitTest(ImmutableArray<Shape> shapes, double x, double y, List<Shape> hits)` - Adds the shapes at the point to hits, topmost first. Groups are entered, never returned. Hidden shapes and hidden groups are skipped.
+- `public void HitTest(ImmutableArray<Shape> shapes, double x, double y, List<Shape> hits, Guid? enteredGroupId = null)` - Adds the shapes at the point to hits, topmost first. Groups are entered, never returned. Hidden shapes and hidden groups are skipped. A live group (see PressToShape.Core.Shapes.GroupShape.IsLive) is entered only where its result is, so a hole in it lets the click through, unless it is the entered group: then every visible child under the point is returned, also a cut-out one.
 - `public Shape Reidentify(Shape shape, Func<Guid> newId)` - A copy of the shape and everything below it, each with a new id from newId.
 - `public Shape Translate(Shape shape, double dx, double dy)` - A copy of the shape moved by the distance. A group moves all its leaves.
 - `public int Depth(Shape shape)` - The number of group levels below and including this shape: 0 for a plain shape, 1 for a group of plain shapes.

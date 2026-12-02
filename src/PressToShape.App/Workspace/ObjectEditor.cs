@@ -36,13 +36,15 @@ internal sealed class ObjectEditor
             }
 
             var first = _state.Document.FindShape(ids[0]);
-            return first is not null && ids.Skip(1).All(id =>
+
+            // A live shape holds only its operands. A group inside it would be one it cannot fold.
+            return first is not null && first.Parent?.IsLive != true && ids.Skip(1).All(id =>
                 _state.Document.FindShape(id) is { } location && location.Layer.Id == first.Layer.Id && location.Parent?.Id == first.Parent?.Id);
         }
     }
 
-    /// <summary>Whether a group is selected.</summary>
-    public bool CanUngroup => SelectedShapes().Any(shape => shape is GroupShape);
+    /// <summary>Whether a group is selected. A live shape is not ungrouped: Release is its command.</summary>
+    public bool CanUngroup => SelectedShapes().Any(shape => shape is GroupShape { IsLive: false });
 
     /// <summary>Whether the selection has something to hide.</summary>
     public bool CanHideSelection => SelectedShapes().Any(shape => shape.IsVisible);
@@ -91,8 +93,8 @@ internal sealed class ObjectEditor
         }
 
         var selected = SelectedShapes();
-        var groups = selected.OfType<GroupShape>().Select(group => group.Id).ToHashSet();
-        var after = selected.SelectMany(shape => shape is GroupShape group ? group.Children.Select(child => child.Id) : [shape.Id]).ToList();
+        var groups = selected.OfType<GroupShape>().Where(group => !group.IsLive).Select(group => group.Id).ToHashSet();
+        var after = selected.SelectMany(shape => shape is GroupShape { IsLive: false } group ? group.Children.Select(child => child.Id) : [shape.Id]).ToList();
         _state.Edit(HistoryStepType.UngroupShapes, document => document.Ungroup(groups));
         _state.SetSelection(after);
     }

@@ -55,6 +55,30 @@ internal sealed partial class DocumentCanvasControl : Control
     public static readonly StyledProperty<PressToShape.Core.Shapes.ITextMeasurer?> TextMeasurerProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, PressToShape.Core.Shapes.ITextMeasurer?>(nameof(TextMeasurer));
 
+    /// <summary>Gives the result of each live shape. Without it the results are computed while drawing.</summary>
+    public static readonly StyledProperty<LiveShapeResults?> LiveResultsProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, LiveShapeResults?>(nameof(LiveResults));
+
+    /// <summary>The outlines of the children of live shapes, drawn above the shapes.</summary>
+    public static readonly StyledProperty<IReadOnlyList<LiveChildOutline>?> LiveOutlinesProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, IReadOnlyList<LiveChildOutline>?>(nameof(LiveOutlines));
+
+    /// <summary>The brush of the outline of the bottom child and of the added children of a live shape. It comes from the theme.</summary>
+    public static readonly StyledProperty<IBrush?> LiveAddBrushProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(LiveAddBrush));
+
+    /// <summary>The brush of the outline of the children of a live shape that cut. It comes from the theme.</summary>
+    public static readonly StyledProperty<IBrush?> LiveCutBrushProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(LiveCutBrush));
+
+    /// <summary>The thickness of the outlines of live shape children. It comes from the theme.</summary>
+    public static readonly StyledProperty<double> LiveOutlineThicknessProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, double>(nameof(LiveOutlineThickness), defaultValue: 1);
+
+    /// <summary>The length of a dash and of its gap for the outlines that cut, as multiples of the thickness. It comes from the theme.</summary>
+    public static readonly StyledProperty<double> LiveOutlineDashProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, double>(nameof(LiveOutlineDash), defaultValue: 4);
+
     /// <summary>The brush of the selection outlines, handle outlines and the selection box. It comes from the theme.</summary>
     public static readonly StyledProperty<IBrush?> SelectionBrushProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(SelectionBrush));
@@ -156,6 +180,12 @@ internal sealed partial class DocumentCanvasControl : Control
             NodeOverlayProperty,
             HiddenShapeIdProperty,
             TextMeasurerProperty,
+            LiveResultsProperty,
+            LiveOutlinesProperty,
+            LiveAddBrushProperty,
+            LiveCutBrushProperty,
+            LiveOutlineThicknessProperty,
+            LiveOutlineDashProperty,
             SelectionBrushProperty,
             SelectionHandleFillBrushProperty,
             HandleSizeProperty,
@@ -180,6 +210,62 @@ internal sealed partial class DocumentCanvasControl : Control
     {
         IsHitTestVisible = false;
     }
+
+    public IReadOnlyList<LiveChildOutline>? LiveOutlines
+    {
+        get => GetValue(LiveOutlinesProperty);
+        set => SetValue(LiveOutlinesProperty, value);
+    }
+
+    public IBrush? LiveAddBrush
+    {
+        get => GetValue(LiveAddBrushProperty);
+        set => SetValue(LiveAddBrushProperty, value);
+    }
+
+    public IBrush? LiveCutBrush
+    {
+        get => GetValue(LiveCutBrushProperty);
+        set => SetValue(LiveCutBrushProperty, value);
+    }
+
+    public double LiveOutlineThickness
+    {
+        get => GetValue(LiveOutlineThicknessProperty);
+        set => SetValue(LiveOutlineThicknessProperty, value);
+    }
+
+    public double LiveOutlineDash
+    {
+        get => GetValue(LiveOutlineDashProperty);
+        set => SetValue(LiveOutlineDashProperty, value);
+    }
+
+    public LiveShapeResults? LiveResults
+    {
+        get => GetValue(LiveResultsProperty);
+        set => SetValue(LiveResultsProperty, value);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == LiveResultsProperty)
+        {
+            // A finished background computation changes the result without a change of the document.
+            if (change.OldValue is LiveShapeResults old)
+            {
+                old.Changed -= OnLiveResultsChanged;
+            }
+
+            if (change.NewValue is LiveShapeResults current)
+            {
+                current.Changed += OnLiveResultsChanged;
+            }
+        }
+    }
+
+    private void OnLiveResultsChanged(object? sender, System.EventArgs e) => InvalidateVisual();
 
     public Document? Document
     {
@@ -359,7 +445,7 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawGrid(context);
 
         var dim = double.IsFinite(DimOpacity) ? System.Math.Clamp(DimOpacity, 0, 1) : 1;
-        foreach (var shape in CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer))
+        foreach (var shape in CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults))
         {
             if (shape.IsDimmed)
             {
@@ -378,6 +464,8 @@ internal sealed partial class DocumentCanvasControl : Control
         {
             DrawWithOpacity(context, draft);
         }
+
+        DrawLiveOutlines(context);
 
         if (Overlay is { } overlay && SelectionBrush is { } brush)
         {

@@ -169,10 +169,12 @@ public class MenuBarViewModelTests
 
         foreach (var (header, command) in items)
         {
-            Assert.False(Find(f, header).IsEnabled);
+            // The Live Shape submenu has items with the same names, so only the direct items of the Path menu count.
+            var item = Find(f, "Path").Children.Single(i => Clean(i.Header) == header);
+            Assert.False(item.IsEnabled);
             f.PathCommandsByName[command].Set(true);
-            Assert.True(Find(f, header).IsEnabled);
-            Find(f, header).Command!.Execute(null);
+            Assert.True(item.IsEnabled);
+            item.Command!.Execute(null);
             Assert.Equal(1, f.PathCommandsByName[command].Executions);
         }
     }

@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-218`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-235`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -112,3 +112,9 @@ What a step of the history did. The app turns each value into a translated name.
 - `public EditText` - The content of a text was edited.
 - `public FormatText` - The font, size, style, alignment or spacing of texts was changed.
 - `public ConvertTextToPath` - Texts were converted to paths.
+- `public MakeLiveShape` - Shapes were made into a live shape.
+- `public AddToLiveShape` - Shapes were added to a live shape.
+- `public RemoveFromLiveShape` - A child was taken out of a live shape.
+- `public ExpandLiveShape` - A live shape was turned into a plain path.
+- `public ReleaseLiveShape` - A live shape was released into its children.
+- `public ChangeLiveOperation` - The operation of a child of a live shape was changed.
