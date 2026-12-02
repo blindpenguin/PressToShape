@@ -1194,3 +1194,126 @@ msgstr "Zeilenabstand"
 
 msgid "Letter spacing"
 msgstr "Zeichenabstand"
+
+msgid "Paper"
+msgstr "Papier"
+
+msgid "A4"
+msgstr "A4"
+
+msgid "A5"
+msgstr "A5"
+
+msgid "A3"
+msgstr "A3"
+
+msgid "Letter"
+msgstr "Letter"
+
+msgid "Screen"
+msgstr "Bildschirm"
+
+msgid "HD"
+msgstr "HD"
+
+msgid "Full HD"
+msgstr "Full HD"
+
+msgid "4K"
+msgstr "4K"
+
+msgid "Square"
+msgstr "Quadrat"
+
+msgid "Square 1024"
+msgstr "Quadrat 1024"
+
+msgid "Square 512"
+msgstr "Quadrat 512"
+
+msgid "Square 64"
+msgstr "Quadrat 64"
+
+msgid "Device"
+msgstr "Gerät"
+
+msgid "Phone"
+msgstr "Smartphone"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Enter a size from {0} to {1} px."
+msgstr "Gib eine Größe von {0} bis {1} px ein."
+
+msgid "New document"
+msgstr "Neues Dokument"
+
+msgid "Open file…"
+msgstr "Datei öffnen…"
+
+msgid "Recent files"
+msgstr "Zuletzt verwendet"
+
+msgid "No recent files yet."
+msgstr "Noch keine zuletzt verwendeten Dateien."
+
+msgid "Custom size"
+msgstr "Eigene Größe"
+
+msgid "Unit"
+msgstr "Einheit"
+
+msgid "Portrait"
+msgstr "Hochformat"
+
+msgid "Landscape"
+msgstr "Querformat"
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Preset categories"
+msgstr "Kategorien der Vorlagen"
+
+msgid "Presets"
+msgstr "Vorlagen"
+
+msgid "A0"
+msgstr "A0"
+
+msgid "A1"
+msgstr "A1"
+
+msgid "A2"
+msgstr "A2"
+
+msgid "A6"
+msgstr "A6"
+
+msgid "A7"
+msgstr "A7"
+
+msgid "A8"
+msgstr "A8"
+
+msgid "B4"
+msgstr "B4"
+
+msgid "B5"
+msgstr "B5"
+
+msgid "B6"
+msgstr "B6"
+
+msgid "DL"
+msgstr "DL"
+
+msgid "C5"
+msgstr "C5"
+
+msgid "C6"
+msgstr "C6"
+
+msgid "SRA3"
+msgstr "SRA3"

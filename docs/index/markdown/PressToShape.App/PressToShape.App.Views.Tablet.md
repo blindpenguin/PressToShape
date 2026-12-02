@@ -15,6 +15,19 @@ The small fill and stroke swatch of the tablet tool column. All behavior is in P
 - `public TabletColorSwatchView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## TabletNewDocumentView (class)
+
+`public partial class TabletNewDocumentView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/TabletNewDocumentView.axaml.cs:6-12`
+
+The new document dialog for the tablet layout.
+
+**Members**
+
+- `public TabletNewDocumentView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## TabletPanelView (class)
 
 `public partial class TabletPanelView : UserControl`
@@ -45,7 +58,7 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:19-139`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:19-150`
 
 The root of the tablet layout. The code-behind has three view-only jobs that need the platform or the pointer: it hands the Back button to the view model (after closing an open menu of the toolbar or the status bar, which only the view knows about), it closes the panel when the canvas is touched, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 

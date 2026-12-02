@@ -167,6 +167,9 @@
     <x:Double x:Key="SettingsCategoryListWidth">200</x:Double>
     <x:Double x:Key="SettingsFieldWidth">160</x:Double>
     <Thickness x:Key="SettingsPagePadding">20</Thickness>
+    <x:Double x:Key="NewDocumentOpenColumnWidth">240</x:Double>
+    <x:Double x:Key="NewDocumentUnitWidth">80</x:Double>
+    <x:Double x:Key="NewDocumentPresetListHeight">200</x:Double>
     <x:Double x:Key="SettingsRowSpacing">12</x:Double>
     <x:Double x:Key="UiFontSize">13</x:Double>
     <x:Double x:Key="SectionHeaderFontSize">14</x:Double>

@@ -4,6 +4,7 @@ using System.Security;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.Core.Documents;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
@@ -30,6 +31,8 @@ internal sealed class DocumentFileService
     private readonly ILocalizer _localizer;
     private readonly ITextMeasurer _measurer;
     private readonly Action _fitToWindow;
+    private readonly INewDocumentDialogs? _newDocumentDialogs;
+    private bool _newDialogOpen;
 
     public DocumentFileService(
         EditorState state,
@@ -40,7 +43,8 @@ internal sealed class DocumentFileService
         IMessageDialogs messages,
         ILocalizer localizer,
         ITextMeasurer measurer,
-        Action fitToWindow)
+        Action fitToWindow,
+        INewDocumentDialogs? newDocumentDialogs = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _session = session ?? throw new ArgumentNullException(nameof(session));
@@ -51,6 +55,7 @@ internal sealed class DocumentFileService
         _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
         _measurer = measurer ?? throw new ArgumentNullException(nameof(measurer));
         _fitToWindow = fitToWindow ?? throw new ArgumentNullException(nameof(fitToWindow));
+        _newDocumentDialogs = newDocumentDialogs;
     }
 
     /// <summary>
@@ -73,21 +78,79 @@ internal sealed class DocumentFileService
         };
     }
 
-    /// <summary>Replaces the document by an empty one with a single layer, after the unsaved-changes question.</summary>
+    /// <summary>
+    /// The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an
+    /// empty one of the default size. Does nothing while the dialog is already open.
+    /// </summary>
     public async Task NewAsync()
     {
-        if (!await ConfirmDiscardAsync())
+        if (_newDialogOpen || !await ConfirmDiscardAsync())
         {
             return;
         }
 
+        if (_newDocumentDialogs is null)
+        {
+            ReplaceWithNewDocument(null);
+            return;
+        }
+
+        await ShowNewDocumentDialogAsync();
+    }
+
+    /// <summary>
+    /// Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up).
+    /// A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog
+    /// service or while the dialog is open.
+    /// </summary>
+    public async Task ShowNewDocumentDialogAsync()
+    {
+        if (_newDocumentDialogs is null || _newDialogOpen)
+        {
+            return;
+        }
+
+        _newDialogOpen = true;
+        try
+        {
+            var viewModel = new NewDocumentViewModel(_localizer, _recent, OpenPickedWithoutAskingAsync, OpenPathWithoutAskingAsync);
+            await _newDocumentDialogs.ShowAsync(viewModel);
+            if (viewModel.Outcome == NewDocumentOutcome.Created)
+            {
+                ReplaceWithNewDocument((viewModel.CreatedWidth, viewModel.CreatedHeight));
+            }
+        }
+        finally
+        {
+            _newDialogOpen = false;
+        }
+    }
+
+    // An empty document with a single layer, of the default size when no size is given.
+    private void ReplaceWithNewDocument((double Width, double Height)? size)
+    {
         var previous = _session.Path;
         var document = Document.Create(_localizer.T("Layer 1"));
+        if (size is { } chosen)
+        {
+            document = document.WithArtboardSize(chosen.Width, chosen.Height);
+        }
+
         _state.ReplaceDocument(document);
         _session.Reset(null, document);
         ReleaseUnlessCurrent(previous);
         _fitToWindow();
     }
+
+    // The new document dialog asks for a file after the question about unsaved changes was answered, so these do not ask again.
+    private async Task<bool> OpenPickedWithoutAskingAsync()
+    {
+        var chosen = await PickAsync(_dialogs.PickProjectToOpenAsync);
+        return chosen is not null && await OpenFileAsync(chosen);
+    }
+
+    private Task<bool> OpenPathWithoutAskingAsync(string path) =>
+        string.IsNullOrWhiteSpace(path) ? Task.FromResult(false) : OpenFileAsync(path);
 
     /// <summary>Asks for a project file and opens it, after the unsaved-changes question.</summary>
     public async Task OpenAsync()
@@ -155,11 +218,12 @@ internal sealed class DocumentFileService
     }
 
     // Opening replaces the document's file, so the previous file is released. If opening fails, the picked file is released instead.
-    private async Task OpenFileAsync(string path)
+    private async Task<bool> OpenFileAsync(string path)
     {
         var previous = _session.Path;
         var opened = await TryOpenFileAsync(path);
         ReleaseUnlessCurrent(opened ? previous : path);
+        return opened;
     }
 
     // Nothing changes unless the whole file was read and is valid.

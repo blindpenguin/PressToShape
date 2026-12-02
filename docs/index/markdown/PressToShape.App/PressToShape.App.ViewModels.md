@@ -23,6 +23,9 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Desktop.ToolbarButtonViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.HistoryItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.LayersViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.NewDocumentPresetGroupViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.PlaceholderPanelViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
@@ -99,6 +102,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
+- Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`

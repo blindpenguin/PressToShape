@@ -29,12 +29,23 @@ public partial class TabletShellView : UserControl
         // The touch sizes are a dictionary in Theme.axaml, copied into this root's resources. The class "touch" is set in the XAML.
         TouchSizes.ApplyTo(this);
 
+        Loaded += OnLoaded;
+
         // A touch on the canvas closes the panel. The tunnel handler only watches: the event is not marked handled, so the touch also reaches the canvas.
         CanvasArea.AddHandler(PointerPressedEvent, OnCanvasPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
 
         // A menu or a flyout that closed a moment ago was closed by the Escape half of a Back key press, see BackRequestGuard.
         ToolbarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
         StatusBarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
+    }
+
+    // The new document dialog is shown once the layout is there. A failure is reported by the view model, so nothing escapes this handler.
+    private async void OnLoaded(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is TabletShellViewModel shell)
+        {
+            await shell.TryStartAsync();
+        }
     }
 
     protected override void OnDataContextChanged(EventArgs e)

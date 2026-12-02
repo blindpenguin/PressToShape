@@ -9,7 +9,8 @@ namespace PressToShape.App.Workspace;
 /// <summary>
 /// The list of recently used files, most recent first, kept in the settings file. It holds each path once and at most
 /// <see cref="MaxCount"/> paths. The stored value is untrusted: anything that is not a list of paths is ignored.
-/// A list that does not persist stays empty: the paths of a platform whose file references do not survive a restart are of no use later.
+/// A list that does not persist lives in memory only: it starts empty and is never written, because the paths of a platform whose file
+/// references do not survive a restart are of no use later, but they are of use while the app runs.
 /// </summary>
 internal sealed class RecentFiles
 {
@@ -21,7 +22,7 @@ internal sealed class RecentFiles
     private readonly List<string> _paths;
 
     /// <param name="store">The settings file.</param>
-    /// <param name="persist">Whether the list is kept in the settings. When false, <see cref="Add"/> and <see cref="Remove"/> do nothing and the list stays empty.</param>
+    /// <param name="persist">Whether the list is kept in the settings. When false, the list starts empty, lives in memory and nothing is read from or written to the settings.</param>
     public RecentFiles(ISettingsStore store, bool persist = true)
     {
         _store = store ?? throw new ArgumentNullException(nameof(store));
@@ -38,7 +39,7 @@ internal sealed class RecentFiles
     /// <summary>Puts a path at the top. An existing entry for the same path moves up. Blank paths are ignored.</summary>
     public void Add(string path)
     {
-        if (!_persist || string.IsNullOrWhiteSpace(path) || (_paths.Count > 0 && _paths[0] == path))
+        if (string.IsNullOrWhiteSpace(path) || (_paths.Count > 0 && _paths[0] == path))
         {
             return;
         }
@@ -64,6 +65,12 @@ internal sealed class RecentFiles
 
     private void Persist()
     {
+        if (!_persist)
+        {
+            Changed?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+
         // Load first, so the language and settings this version does not know about are kept.
         var settings = _store.Load();
         settings.RecentFiles = JsonSerializer.SerializeToElement(_paths);

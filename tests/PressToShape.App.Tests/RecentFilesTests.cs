@@ -46,7 +46,7 @@ public sealed class RecentFilesTests : IDisposable
     private static MemoryStore StoreWith(string json) => new() { Current = JsonSerializer.Deserialize<AppSettings>(json)! };
 
     [Fact]
-    public void WithoutPersisting_AddAndRemove_DoNothing()
+    public void WithoutPersisting_AddAndRemove_ChangeTheListInMemoryOnly()
     {
         var store = new MemoryStore();
         var recent = new RecentFiles(store, persist: false);
@@ -54,12 +54,28 @@ public sealed class RecentFilesTests : IDisposable
         recent.Changed += (_, _) => raised++;
 
         recent.Add("/a.p2s");
-        recent.Remove("/a.p2s");
+        recent.Add("/b.p2s");
+        recent.Add("/a.p2s");
+        recent.Remove("/b.p2s");
 
-        Assert.Empty(recent.Paths);
+        Assert.Equal(["/a.p2s"], recent.Paths);
+        Assert.Equal(4, raised);
         Assert.Equal(0, store.SaveCount);
-        Assert.Equal(0, raised);
         Assert.Null(store.Current.RecentFiles);
+    }
+
+    [Fact]
+    public void WithoutPersisting_MoreThanTheLimit_KeepsTheNewestTen()
+    {
+        var recent = new RecentFiles(new MemoryStore(), persist: false);
+
+        for (var i = 0; i < 12; i++)
+        {
+            recent.Add($"/f{i}.p2s");
+        }
+
+        Assert.Equal(RecentFiles.MaxCount, recent.Paths.Count);
+        Assert.Equal("/f11.p2s", recent.Paths[0]);
     }
 
     [Fact]
@@ -70,7 +86,7 @@ public sealed class RecentFilesTests : IDisposable
 
         recent.Add("/new.p2s");
 
-        Assert.Empty(recent.Paths);
+        Assert.Equal(["/new.p2s"], recent.Paths);
         Assert.Equal(0, store.SaveCount);
         Assert.Equal("/old.p2s", Assert.Single(store.Current.RecentFiles!.Value.EnumerateArray()).GetString());
     }

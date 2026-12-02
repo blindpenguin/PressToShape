@@ -125,6 +125,8 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 |---|---|---|
 | Undo, redo, named history panel | Done | MVP |
 | New, open, save, save as, recent files | Done | MVP |
+| New document dialog (start screen) | Done: shown at start and for New; presets (paper, screen, square, device), custom size in px, mm or in, portrait or landscape, Open file… and the recent files | Unplanned |
+| Recent files that survive a restart on Android | Missing: the list lives in memory while the app runs, because picker file references do not survive a restart (would need persistable URI permissions) | Unplanned |
 | Unsaved-changes prompt | Done | MVP |
 | Export as SVG | Done (rectangles, ellipses, paths including compound paths, and groups) | MVP |
 | Autosave and crash recovery | Missing | Unplanned (principle 5: "no lost work") |

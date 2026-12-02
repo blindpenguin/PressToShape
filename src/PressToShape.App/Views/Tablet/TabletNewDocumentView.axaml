@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:editor="using:PressToShape.App.Views.Editor"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="PressToShape.App.Views.Tablet.TabletNewDocumentView"
+             x:DataType="vm:NewDocumentViewModel">
+
+    <!-- The new document dialog fills the layout, under a title bar. Its two columns scroll on their own, so the fields stay reachable with the on-screen keyboard. -->
+    <Grid Background="{DynamicResource WindowBackgroundBrush}" RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0" Background="{DynamicResource ToolbarBackgroundBrush}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                Height="{DynamicResource ToolbarHeight}">
+            <TextBlock Classes="section-header" Margin="{DynamicResource PanelPadding}" Text="{loc:T 'New document'}" />
+        </Border>
+
+        <editor:NewDocumentView Grid.Row="1" />
+
+    </Grid>
+
+</UserControl>

@@ -41,7 +41,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
-        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow);
+        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs);
         Toolbox = new ToolboxViewModel(State, localizer);
         Editor = new SelectionEditor(State);
         Objects = new ObjectEditor(State);

@@ -185,7 +185,7 @@ What the clipboard, delete and selection items of the Edit menu do. Undo and Red
 
 `internal abstract partial class EditorShellViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Guard.cs:7-48`
+Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Guard.cs:7-69`
 
 What every layout shell needs. Creates the shared PressToShape.App.Workspace.EditorState and the view model of every region that the layouts share (tool column, canvas, inspector), and owns the file, edit, undo and redo commands, so the regions of a layout always agree. The desktop and the tablet layout derive from it and add their own regions.
 
@@ -249,9 +249,10 @@ What every layout shell needs. Creates the shared PressToShape.App.Workspace.Edi
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
+- `public Task TryStartAsync()` - Shows the new document dialog once, when the layout is shown. A dialog that is closed without a choice leaves the blank start document. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true)` - _(no documentation)_
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
-- `protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true)` - _(no documentation)_
 - `public EditorState State { get; }` - _(no documentation)_
 - `internal ITextMeasurer TextMeasurer { get; }` - Measures texts. The canvas and the SVG export use it, so they all lay a text out the same way.
 - `internal ITextOutliner TextOutliner { get; }` - Gives the glyph contours of texts for "Convert Text to Path".
@@ -516,6 +517,126 @@ What the items of the Live Shape submenu do. A command is disabled while it cann
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+
+## NewDocumentOutcome (enum)
+
+`internal enum NewDocumentOutcome`
+
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentOutcome.cs:4-14`
+
+How the new document dialog ended.
+
+**Members**
+
+- `public Cancelled` - The user closed the dialog without a choice.
+- `public Created` - The user chose a size. The size is in PressToShape.App.ViewModels.Editor.NewDocumentViewModel.CreatedWidth and PressToShape.App.ViewModels.Editor.NewDocumentViewModel.CreatedHeight.
+- `public Opened` - A file was opened from the dialog. The document is already loaded.
+
+## NewDocumentPresetGroupViewModel (class)
+
+`internal sealed class NewDocumentPresetGroupViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:31-45`
+
+A titled group of presets.
+
+**Members**
+
+- `public NewDocumentPresetGroupViewModel(PresetGroup group, ILocalizer localizer)` - _(no documentation)_
+- `public string Name { get; }` - _(no documentation)_
+- `public IReadOnlyList<NewDocumentPresetViewModel> Presets { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.PresetGroup`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## NewDocumentPresetViewModel (class)
+
+`internal partial sealed class NewDocumentPresetViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:11-28`
+
+One preset of the new document dialog: its translated name, its size in px and whether it is the chosen one.
+
+**Members**
+
+- `public NewDocumentPresetViewModel(DocumentPreset preset, ILocalizer localizer)` - _(no documentation)_
+- `public DocumentPreset Preset { get; }` - _(no documentation)_
+- `public string Name { get; }` - _(no documentation)_
+- `public string SizeText { get; }` - The size as plain numbers, for example "794 × 1123". It is not translated.
+- `public bool IsSelected { get; set; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.DocumentPreset`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## NewDocumentRecentEntry (record)
+
+`internal sealed record NewDocumentRecentEntry : IEquatable<NewDocumentRecentEntry>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:48-55`
+
+A recent file in the list of the dialog.
+
+**Members**
+
+- `public NewDocumentRecentEntry(string Name, string Path, string? Folder)` - A recent file in the list of the dialog.
+- `public string? Folder { get; init; }` - _(no documentation)_
+- `public string Name { get; init; }` - _(no documentation)_
+- `public string Path { get; init; }` - _(no documentation)_
+- `public NewDocumentRecentEntry From(string path)` - _(no documentation)_
+
+## NewDocumentViewModel (class)
+
+`internal partial sealed class NewDocumentViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-326`
+
+The content of the new document dialog: the presets, the custom size with its unit and orientation, the recent files and the Open button. The dialog ends with an PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome. Opening a file is done by the callbacks of the creator, because that needs the file service.
+
+**Members**
+
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Cancel.
+- `public IRelayCommand CreateCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Create`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Create.
+- `public IRelayCommand<NewDocumentPresetViewModel?> CreateFromPresetCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.CreateFromPreset(PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.CreateFromPreset.
+- `public IAsyncRelayCommand OpenFileCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OpenFileAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OpenFileAsync.
+- `public IAsyncRelayCommand<string?> OpenRecentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OpenRecentAsync(System.String)`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OpenRecentAsync.
+- `public IRelayCommand<NewDocumentPresetViewModel?> SelectPresetCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.SelectPreset(PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.SelectPreset.
+- `public IRelayCommand<bool> SetOrientationCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.SetOrientation(System.Boolean)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.NewDocumentViewModel.SetOrientation.
+- `public NewDocumentViewModel(ILocalizer localizer, RecentFiles recent, Func<Task<bool>> openFile, Func<string, Task<bool>> openRecent)` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised once, when the dialog should close. PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome says why.
+- `public NewDocumentOutcome Outcome { get; private set; }` - How the dialog ended. PressToShape.App.ViewModels.Editor.NewDocumentOutcome.Cancelled until a choice is made.
+- `public double CreatedWidth { get; private set; }` - The chosen width in px. Valid when PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome is PressToShape.App.ViewModels.Editor.NewDocumentOutcome.Created.
+- `public double CreatedHeight { get; private set; }` - The chosen height in px. Valid when PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome is PressToShape.App.ViewModels.Editor.NewDocumentOutcome.Created.
+- `public IReadOnlyList<NewDocumentPresetGroupViewModel> Groups { get; }` - _(no documentation)_
+- `public NewDocumentPresetGroupViewModel SelectedGroup { get; set; }` - _(no documentation)_
+- `public IReadOnlyList<string> UnitNames { get; }` - The unit names for the unit box. Units are not translated.
+- `public IReadOnlyList<NewDocumentRecentEntry> RecentEntries { get; private set; }` - _(no documentation)_
+- `public bool HasRecent { get; }` - _(no documentation)_
+- `public bool HasNoRecent { get; }` - _(no documentation)_
+- `public NewDocumentPresetViewModel? SelectedPreset { get; private set; }` - The chosen preset, or null for a custom size.
+- `public string WidthText { get; set; }` - _(no documentation)_
+- `public string HeightText { get; set; }` - _(no documentation)_
+- `public int SelectedUnitIndex { get; set; }` - _(no documentation)_
+- `public bool IsBusy { get; private set; }` - _(no documentation)_
+- `public SizeUnit SelectedUnit { get; }` - _(no documentation)_
+- `public bool IsLandscape { get; }` - Whether the width is greater than the height. Neither orientation is marked for equal or invalid values.
+- `public bool IsPortrait { get; }` - _(no documentation)_
+- `public string? WidthError { get; }` - _(no documentation)_
+- `public string? HeightError { get; }` - _(no documentation)_
+- `public bool HasWidthError { get; }` - _(no documentation)_
+- `public bool HasHeightError { get; }` - _(no documentation)_
+- `public bool CanCreate { get; }` - Whether both values are valid sizes.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.RecentFiles`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
 ## NumberFieldViewModel (class)
 

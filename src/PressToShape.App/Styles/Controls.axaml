@@ -218,6 +218,42 @@
         <Setter Property="VerticalContentAlignment" Value="Top" />
         <Setter Property="Padding" Value="8,5,0,0" />
     </Style>
+    <!-- A choice button of the new document dialog (preset, orientation): accent background while it is the chosen one. -->
+    <Style Selector="Button.choice">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="88" />
+    </Style>
+    <Style Selector="Button.choice.selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.choice.selected TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.choice TextBlock.size">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Button.choice.selected TextBlock.size">
+        <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+    </Style>
+    <!-- The category tabs and the preset list of the new document dialog. The size of a preset is shown in the secondary color. -->
+    <Style Selector="ListBox.tabs ListBoxItem">
+        <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="ListBox.presets">
+        <Setter Property="MinHeight" Value="{DynamicResource NewDocumentPresetListHeight}" />
+        <Setter Property="MaxHeight" Value="{DynamicResource NewDocumentPresetListHeight}" />
+    </Style>
+    <Style Selector="ListBox.presets TextBlock.size">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="ListBox.presets ListBoxItem:selected TextBlock.size">
+        <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.recentFile">
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
     <Style Selector="TextBlock.error">
         <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
         <Setter Property="FontSize" Value="{DynamicResource UiFontSize}" />

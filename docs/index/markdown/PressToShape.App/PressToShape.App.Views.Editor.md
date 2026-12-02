@@ -136,6 +136,20 @@ The Layers tab. The view only turns pointer input into calls of the view model: 
 - `public LayersView()` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 
+## NewDocumentView (class)
+
+`public partial class NewDocumentView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/NewDocumentView.axaml.cs:9-33`
+
+_(no documentation)_
+
+**Members**
+
+- `public NewDocumentView()` - _(no documentation)_
+- `internal ListBox PresetList` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## ObjectIndentConverter (class)
 
 `internal sealed class ObjectIndentConverter : IValueConverter`

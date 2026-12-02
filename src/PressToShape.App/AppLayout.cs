@@ -35,7 +35,8 @@ internal static class AppLayout
                 new LocalFileStore(),
                 new AvaloniaFileDialogs(() => desktop.MainWindow, localizer),
                 new AvaloniaMessageDialogs(() => desktop.MainWindow, localizer),
-                SettingsDialogs: new AvaloniaSettingsDialogs(() => desktop.MainWindow));
+                SettingsDialogs: new AvaloniaSettingsDialogs(() => desktop.MainWindow),
+                NewDocumentDialogs: new AvaloniaNewDocumentDialogs(() => desktop.MainWindow));
             desktop.MainWindow = new MainWindow
             {
                 DataContext = new DesktopShellViewModel(new DesktopAppShutdown(), localizer, services),
@@ -58,12 +59,13 @@ internal static class AppLayout
     }
 
     // The files of Android come from the system picker and have no path, so they are kept in a registry and read through it. Their references
-    // do not survive a restart, so no recent files are kept. The dialogs are shown inside the layout, because there are no windows.
+    // do not survive a restart, so the recent files live in memory only while the app runs. The dialogs are shown inside the layout, because there are no windows.
     internal static TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested)
     {
         var registry = new StorageFileRegistry();
         var dialogs = new MessageDialogHost();
         var settingsHost = new SettingsDialogHost();
+        var newDocumentHost = new NewDocumentDialogHost();
         var view = new TabletShellView();
         var services = new FileServices(
             settings,
@@ -71,8 +73,9 @@ internal static class AppLayout
             new AvaloniaFileDialogs(() => TopLevel.GetTopLevel(view), localizer, registry),
             new OverlayMessageDialogs(dialogs, localizer),
             RemembersRecentFiles: false,
-            SettingsDialogs: new OverlaySettingsDialogs(settingsHost));
-        view.DataContext = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, settingsHost);
+            SettingsDialogs: new OverlaySettingsDialogs(settingsHost),
+            NewDocumentDialogs: new OverlayNewDocumentDialogs(newDocumentHost));
+        view.DataContext = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, settingsHost, newDocumentHost);
         return view;
     }
 }

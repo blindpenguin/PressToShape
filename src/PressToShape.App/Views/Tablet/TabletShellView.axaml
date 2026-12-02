@@ -38,6 +38,11 @@
                 <tablet:TabletSettingsView DataContext="{Binding SettingsHost.Current}" />
             </Panel>
 
+            <!-- The new document dialog fills the layout like the settings, and is above them. -->
+            <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding NewDocumentHost.IsOpen}">
+                <tablet:TabletNewDocumentView DataContext="{Binding NewDocumentHost.Current}" />
+            </Panel>
+
         </Grid>
 
         <!-- A message dialog over everything else. The dimmed background takes the touches, so nothing below can be used while a dialog is open. -->

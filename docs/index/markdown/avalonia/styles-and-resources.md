@@ -12,7 +12,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Controls.axaml
 
-- 2 resources, 48 styles
+- 2 resources, 58 styles
 - style `^:pointerover /template/ Border#PART_LayoutRoot` at line 37, 1 setters
 - style `^:pointerover` at line 40, 1 setters
 - style `^:selected` at line 43, 1 setters
@@ -45,26 +45,36 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `TextBlock.secondary` at line 207, 1 setters
 - style `Button.dialogButton` at line 211, 3 setters
 - style `CheckBox.setting` at line 217, 2 setters
-- style `TextBlock.error` at line 221, 3 setters
-- style `TextBlock.unit` at line 228, 3 setters
-- style `TextBox.field` at line 233, 8 setters
-- style `TextBox.textEditor` at line 248, 6 setters
-- style `TextBox.textEditor /template/ Border#PART_BorderElement, TextBox.textEditor:pointerover /template/ Border#PART_BorderElement, TextBox.textEditor:focus /template/ Border#PART_BorderElement` at line 256, 2 setters
-- style `Border.textEditorFrame` at line 260, 2 setters
-- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider` at line 269, 1 setters
-- style `.touch TextBox.textEditor` at line 272, 1 setters
-- style `Path.ringWedge` at line 280, 3 setters
-- style `Path.ringWedge.hovered` at line 285, 1 setters
-- style `Path.ringWedge.focused` at line 288, 3 setters
-- style `Path.ringWedge.unavailable.hovered` at line 293, 1 setters
-- style `materialIcons|MaterialIcon.ringIcon` at line 296, 3 setters
-- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 301, 1 setters
-- style `Ellipse.ringCenter` at line 304, 3 setters
-- style `TextBlock.ringCenterText` at line 309, 4 setters
+- style `Button.choice` at line 222, 3 setters
+- style `Button.choice.selected /template/ ContentPresenter#PART_ContentPresenter` at line 227, 2 setters
+- style `Button.choice.selected TextBlock` at line 231, 1 setters
+- style `Button.choice TextBlock.size` at line 234, 1 setters
+- style `Button.choice.selected TextBlock.size` at line 237, 1 setters
+- style `ListBox.tabs ListBoxItem` at line 241, 1 setters
+- style `ListBox.presets` at line 244, 2 setters
+- style `ListBox.presets TextBlock.size` at line 248, 1 setters
+- style `ListBox.presets ListBoxItem:selected TextBlock.size` at line 251, 1 setters
+- style `Button.recentFile` at line 254, 1 setters
+- style `TextBlock.error` at line 257, 3 setters
+- style `TextBlock.unit` at line 264, 3 setters
+- style `TextBox.field` at line 269, 8 setters
+- style `TextBox.textEditor` at line 284, 6 setters
+- style `TextBox.textEditor /template/ Border#PART_BorderElement, TextBox.textEditor:pointerover /template/ Border#PART_BorderElement, TextBox.textEditor:focus /template/ Border#PART_BorderElement` at line 292, 2 setters
+- style `Border.textEditorFrame` at line 296, 2 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider` at line 305, 1 setters
+- style `.touch TextBox.textEditor` at line 308, 1 setters
+- style `Path.ringWedge` at line 316, 3 setters
+- style `Path.ringWedge.hovered` at line 321, 1 setters
+- style `Path.ringWedge.focused` at line 324, 3 setters
+- style `Path.ringWedge.unavailable.hovered` at line 329, 1 setters
+- style `materialIcons|MaterialIcon.ringIcon` at line 332, 3 setters
+- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 337, 1 setters
+- style `Ellipse.ringCenter` at line 340, 3 setters
+- style `TextBlock.ringCenterText` at line 345, 4 setters
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 148 resources, 0 styles, variants Dark, Light
+- 151 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -103,6 +113,11 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Border.objectRow.activeLayer TextBlock` at line 39, 1 setters
 - style `Border.objectRow.drop` at line 42, 1 setters
 - style `Border.objectRow.inactive TextBlock` at line 45, 1 setters
+
+### src/PressToShape.App/Views/Editor/NewDocumentView.axaml
+
+- 0 resources, 1 styles
+- style `ListBoxItem` at line 67, 1 setters
 
 ### src/PressToShape.App/Views/Editor/PropertiesView.axaml
 
@@ -168,9 +183,9 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:92
 - `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:126
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:127
-- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:208
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:212
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:239
+- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:211
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:215
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:242
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

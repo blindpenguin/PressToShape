@@ -60,6 +60,23 @@ Shows the questions and messages as modal dialogs over the main window.
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Implements `PressToShape.App.Services.IMessageDialogs`
 
+## AvaloniaNewDocumentDialogs (class)
+
+`internal sealed class AvaloniaNewDocumentDialogs : INewDocumentDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaNewDocumentDialogs.cs:10-32`
+
+Shows the new document dialog as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaNewDocumentDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(NewDocumentViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.INewDocumentDialogs`
+
 ## AvaloniaSettingsDialogs (class)
 
 `internal sealed class AvaloniaSettingsDialogs : ISettingsDialogs`
@@ -160,19 +177,20 @@ Closes the application when it runs with a classic desktop lifetime. Does nothin
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:12-21`
+Source: `src/PressToShape.App/Services/FileServices.cs:13-23`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
 - `public IMessageDialogs Messages { get; init; }` - _(no documentation)_
-- `public bool RemembersRecentFiles { get; init; }` - Whether the recently used files are kept in the settings. Off where a file reference does not survive a restart (Android).
+- `public bool RemembersRecentFiles { get; init; }` - Whether the recently used files are kept in the settings. Off where a file reference does not survive a restart (Android): the list then lives in memory while the app runs.
 - `public ISettingsDialogs? SettingsDialogs { get; init; }` - Shows the settings window. null where there is none: "Preferences…" is then disabled.
+- `public INewDocumentDialogs? NewDocumentDialogs { get; init; }` - Shows the new document dialog. null where there is none: New then creates a document of the default size.
 - `public ITextMeasurer? TextMeasurer { get; init; }` - Measures texts. null uses Avalonia's text engine, tests pass a fake.
 - `public ITextOutliner? TextOutliner { get; init; }` - Gives the glyph contours of texts. null uses Avalonia's fonts, tests pass a fake.
 - `public IFontCatalog? FontCatalog { get; init; }` - The font families to choose from. null uses the fonts of the system, tests pass a fake.
@@ -183,6 +201,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.INewDocumentDialogs`
 - Depends on (constructor) `PressToShape.App.Services.ISettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
@@ -236,9 +255,11 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.MenuBarSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarViewModelTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarViewModelTransformTests.NoShutdown`
+- Implemented by `PressToShape.App.Tests.NewDocumentDialogHostTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.ObjectCommandsTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.SelectionAndPropertiesIntegrationTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.SettingsDialogHostTests.FakeShutdown`
+- Implemented by `PressToShape.App.Tests.StartDialogTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.TabletShellViewModelTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.TabletStatusBarViewTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.TabletViewsTests.NoShutdown`
@@ -335,6 +356,27 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 
+## INewDocumentDialogs (interface)
+
+`internal interface INewDocumentDialogs`
+
+Source: `src/PressToShape.App/Services/INewDocumentDialogs.cs:7-14`
+
+Shows the new document dialog: a modal window on the desktop, an overlay inside the layout where there are no windows.
+
+**Members**
+
+- `public Task ShowAsync(NewDocumentViewModel viewModel)` - Shows the dialog and returns when it is closed. The result is in PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome. A dialog that cannot be shown or is closed in any other way counts as PressToShape.App.ViewModels.Editor.NewDocumentOutcome.Cancelled.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaNewDocumentDialogs`
+- Implemented by `PressToShape.App.Services.OverlayNewDocumentDialogs`
+- Implemented by `PressToShape.App.Tests.DocumentFileServiceNewTests.FakeNewDocumentDialogs`
+- Implemented by `PressToShape.App.Tests.StartDialogTests.FakeDialogs`
+- Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.Workspace.DocumentFileService`
+
 ## IPickedFile (interface)
 
 `internal interface IPickedFile`
@@ -409,6 +451,24 @@ The questions and messages for a platform without windows: they are shown inside
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Implements `PressToShape.App.Services.IMessageDialogs`
+
+## OverlayNewDocumentDialogs (class)
+
+`internal sealed class OverlayNewDocumentDialogs : INewDocumentDialogs`
+
+Source: `src/PressToShape.App/Services/OverlayNewDocumentDialogs.cs:9-19`
+
+Shows the new document dialog for a platform without windows: inside the layout, through a PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost.
+
+**Members**
+
+- `public OverlayNewDocumentDialogs(NewDocumentDialogHost host)` - _(no documentation)_
+- `public Task ShowAsync(NewDocumentViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
+- Implements `PressToShape.App.Services.INewDocumentDialogs`
 
 ## OverlaySettingsDialogs (class)
 

@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:loc="using:PressToShape.App.Localization"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+        xmlns:editor="using:PressToShape.App.Views.Editor"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="520"
+        x:Class="PressToShape.App.Views.Desktop.NewDocumentWindow"
+        x:DataType="vm:NewDocumentViewModel"
+        Title="{loc:T 'New document'}"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Width="800" Height="520"
+        MinWidth="640" MinHeight="460"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <editor:NewDocumentView />
+
+</Window>

@@ -1747,6 +1747,29 @@ _(no documentation)_
 - `public void Render_EmptyTextAndTextWithEmptyLines_DoesNotThrow()` - _(no documentation)_
 - `public void Render_NoNeedForAMeasurerToBeSet_DoesNotThrow()` - _(no documentation)_
 
+## DocumentFileServiceNewTests (class)
+
+`public sealed class DocumentFileServiceNewTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceNewTests.cs:15-272`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task New_Created_ReplacesTheDocumentWithTheChosenSize()` - _(no documentation)_
+- `public Task New_UnsavedChanges_AsksBeforeTheDialogAndCancelSkipsIt()` - _(no documentation)_
+- `public Task New_NoUnsavedChanges_ShowsTheDialogWithoutAQuestion()` - _(no documentation)_
+- `public Task New_DialogCancelled_KeepsTheDocument()` - _(no documentation)_
+- `public Task New_WithoutADialogService_CreatesTheDefaultDocument()` - _(no documentation)_
+- `public Task New_WhileTheDialogIsOpen_IsIgnored()` - _(no documentation)_
+- `public Task ShowNewDocumentDialog_WithoutAService_ChangesNothing()` - _(no documentation)_
+- `public Task ShowNewDocumentDialog_UnsavedChanges_DoesNotAsk()` - _(no documentation)_
+- `public Task Dialog_OpenFile_LoadsTheDocumentWithoutAskingAgain()` - _(no documentation)_
+- `public Task Dialog_OpenFileCancelled_StaysOpenAndKeepsTheDocument()` - _(no documentation)_
+- `public Task Dialog_OpenRecentMissing_ShowsTheErrorRemovesTheEntryAndStays()` - _(no documentation)_
+- `public Task Dialog_OpenRecent_LoadsTheFile()` - _(no documentation)_
+
 ## DocumentFileServiceReleaseTests (class)
 
 `public sealed class DocumentFileServiceReleaseTests`
@@ -1834,6 +1857,21 @@ _(no documentation)_
 - `public Task Open_FailedOrCancelled_KeepsTheHistory()` - _(no documentation)_
 - `public Task SaveAndExport_KeepTheHistory()` - _(no documentation)_
 
+## DocumentPresetsTests (class)
+
+`public sealed class DocumentPresetsTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentPresetsTests.cs:8-62`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Groups_Table_HasTheAgreedGroupsAndSizes()` - _(no documentation)_
+- `public void Groups_EveryPreset_HasAValidSize()` - _(no documentation)_
+- `public void Groups_Names_AreUnique()` - _(no documentation)_
+- `public void Groups_IsoPaper_IsTheMillimeterSizeAt96DpiRounded(string name, double widthMm, double heightMm)` - _(no documentation)_
+
 ## DocumentSessionTests (class)
 
 `public class DocumentSessionTests`
@@ -1859,6 +1897,22 @@ _(no documentation)_
 - `public void Undo_BackToTheSavedInstance_IsClean_AndRedoIsDirtyAgain()` - _(no documentation)_
 - `public void Save_ThenUndo_IsDirty_AndRedoIsCleanAgain()` - _(no documentation)_
 - `public void Save_DoesNotTouchTheHistory()` - _(no documentation)_
+
+## DocumentSizeTests (class)
+
+`public sealed class DocumentSizeTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentSizeTests.cs:7-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToPx_Value_ConvertsAt96Dpi(double value, SizeUnit unit, double expected)` - _(no documentation)_
+- `public void FromPx_Value_ConvertsAt96Dpi(double px, SizeUnit unit, double expected)` - _(no documentation)_
+- `public void ToPxFromPx_RoundTrip_GivesTheSameValue(SizeUnit unit)` - _(no documentation)_
+- `public void ToPx_UnknownUnit_Throws()` - _(no documentation)_
+- `public void IsValidPx_Value_FollowsTheLimits(double px, bool expected)` - _(no documentation)_
 
 ## DoubleTapDetectorTests (class)
 
@@ -3239,6 +3293,102 @@ _(no documentation)_
 - `public void ForError_ChoosingOk_RaisesCloseRequested()` - _(no documentation)_
 - `public void Factories_NullArguments_Throw()` - _(no documentation)_
 
+## NewDocumentDialogHostTests (class)
+
+`public sealed class NewDocumentDialogHostTests`
+
+Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-183`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task ShowAsync_Dialog_IsCurrentUntilItCloses()` - _(no documentation)_
+- `public Task Dismiss_WhileOpen_ClosesWithoutAChoice()` - _(no documentation)_
+- `public void Dismiss_NothingOpen_DoesNothing()` - _(no documentation)_
+- `public Task ShowAsync_SecondRequest_WaitsForTheFirst()` - _(no documentation)_
+- `public Task Back_WhileTheDialogIsOpen_ClosesOnlyTheDialog()` - _(no documentation)_
+- `public Task Leave_WhileTheDialogIsOpen_ClosesOnlyTheDialog()` - _(no documentation)_
+- `public Task StartDialog_ShownThroughTheShell_AppearsInTheHost()` - _(no documentation)_
+- `public void TabletView_Builds_AndItsControlsHaveTouchSize()` - _(no documentation)_
+- `public void TabletShellView_Loaded_ShowsTheStartDialogInTheOverlay()` - _(no documentation)_
+
+## NewDocumentViewHeadlessTests (class)
+
+`public sealed class NewDocumentViewHeadlessTests`
+
+Source: `tests/PressToShape.App.Tests/NewDocumentViewHeadlessTests.cs:18-206`
+
+_(no documentation)_
+
+**Members**
+
+- `public void View_Builds_ShowsOnlyThePaperListAndTheEmptyRecentText()` - _(no documentation)_
+- `public void View_SelectingATab_ShowsTheListOfThatCategory()` - _(no documentation)_
+- `public void View_SelectedPreset_StaysMarkedWhenItsTabIsShownAgain()` - _(no documentation)_
+- `public void View_RecentFiles_AreListedWithoutTheEmptyText()` - _(no documentation)_
+- `public void View_SelectingARow_FillsTheFieldsAndEnablesCreate()` - _(no documentation)_
+- `public void View_DoubleTappingARow_CreatesTheDocument()` - _(no documentation)_
+- `public void View_InvalidWidth_ShowsTheErrorAndDisablesCreate()` - _(no documentation)_
+- `public void View_CancelButton_IsTheCancelButtonOfTheWindow()` - _(no documentation)_
+- `public void View_PaperList_ScrollsAndTheTabsStayVisible()` - _(no documentation)_
+
+## NewDocumentViewModelTests (class)
+
+`public sealed class NewDocumentViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/NewDocumentViewModelTests.cs:10-440`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Constructor_Start_HasNoChoiceAndCannotCreate()` - _(no documentation)_
+- `public void SelectPreset_Preset_FillsTheFieldsAndEnablesCreate()` - _(no documentation)_
+- `public void SelectedGroup_AtStart_IsThePaperCategory()` - _(no documentation)_
+- `public void SelectedGroup_Changed_KeepsThePresetAndTheFields()` - _(no documentation)_
+- `public void CreateFromPreset_Preset_SelectsItAndCreates()` - _(no documentation)_
+- `public void CreateFromPreset_NullPreset_DoesNothing()` - _(no documentation)_
+- `public void CreateFromPreset_OtherPresetSelected_CreatesTheDoubleClickedOne()` - _(no documentation)_
+- `public void SelectPreset_OtherPreset_MovesTheSelection()` - _(no documentation)_
+- `public void WidthText_Edited_ClearsThePreset()` - _(no documentation)_
+- `public void SelectedUnitIndex_ChangedWithCustomSize_KeepsTheSize()` - _(no documentation)_
+- `public void SelectedUnitIndex_ChangedWithPreset_KeepsThePresetAndItsSize()` - _(no documentation)_
+- `public void SelectedUnitIndex_ChangedWithInvalidText_LeavesTheText()` - _(no documentation)_
+- `public void SetOrientation_Portrait_SwapsAndClearsThePreset()` - _(no documentation)_
+- `public void SetOrientation_AlreadyThatOrientation_ChangesNothing()` - _(no documentation)_
+- `public void SetOrientation_SquareOrInvalid_ChangesNothing()` - _(no documentation)_
+- `public void WidthText_Invalid_ShowsAnErrorAndDisablesCreate(string text)` - _(no documentation)_
+- `public void WidthText_LimitsInclusive_AreValid()` - _(no documentation)_
+- `public void WidthText_LimitIsCheckedInPxAfterConversion()` - _(no documentation)_
+- `public void WidthText_GermanComma_IsParsed()` - _(no documentation)_
+- `public void SelectPreset_German_FormatsWithTheCulture()` - _(no documentation)_
+- `public void Create_ValidSize_ClosesWithTheSizeInPx()` - _(no documentation)_
+- `public void Create_InvalidSize_DoesNothing()` - _(no documentation)_
+- `public void Cancel_Always_ClosesAsCancelledOnce()` - _(no documentation)_
+- `public Task OpenFile_Loaded_ClosesAsOpened()` - _(no documentation)_
+- `public Task OpenFile_NotLoaded_StaysOpen()` - _(no documentation)_
+- `public void Constructor_RecentFiles_AreListedMostRecentFirstWithNames()` - _(no documentation)_
+- `public void Constructor_NoRecentFiles_ShowsTheEmptyState()` - _(no documentation)_
+- `public Task OpenRecent_Loaded_ClosesAsOpened()` - _(no documentation)_
+- `public Task OpenRecent_Failed_RemovesTheEntryAndStaysOpen()` - _(no documentation)_
+- `public Task OpenRecent_LastEntryFailed_ShowsTheEmptyState()` - _(no documentation)_
+
+## NewDocumentWindowTests (class)
+
+`public sealed class NewDocumentWindowTests`
+
+Source: `tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:13-84`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Window_ViewModelRequestsClose_ClosesTheWindow()` - _(no documentation)_
+- `public void Window_ThePreviousViewModelRequestsClose_DoesNotCloseTheWindow()` - _(no documentation)_
+- `public void Dialogs_WithoutAnOwner_ShowNothingAndLeaveItCancelled()` - _(no documentation)_
+- `public void Dialogs_WithAnOwner_ShowTheWindowAndReturnWhenItCloses()` - _(no documentation)_
+
 ## NodeEditorTests (class)
 
 `public class NodeEditorTests`
@@ -4250,14 +4400,15 @@ _(no documentation)_
 
 `public sealed class RecentFilesTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/RecentFilesTests.cs:12-281`
+Source: `tests/PressToShape.App.Tests/RecentFilesTests.cs:12-297`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Dispose()` - _(no documentation)_
-- `public void WithoutPersisting_AddAndRemove_DoNothing()` - _(no documentation)_
+- `public void WithoutPersisting_AddAndRemove_ChangeTheListInMemoryOnly()` - _(no documentation)_
+- `public void WithoutPersisting_MoreThanTheLimit_KeepsTheNewestTen()` - _(no documentation)_
 - `public void WithoutPersisting_AStoredList_IsIgnoredAndKept()` - _(no documentation)_
 - `public void WithPersisting_IsTheDefault()` - _(no documentation)_
 - `public void New_WithoutStoredList_IsEmpty()` - _(no documentation)_
@@ -5207,6 +5358,23 @@ Finds the translatable texts in the App project, the way a gettext extraction wo
 **Members**
 
 - `public IReadOnlyList<SourceText> FindAll()` - _(no documentation)_
+
+## StartDialogTests (class)
+
+`public sealed class StartDialogTests`
+
+Source: `tests/PressToShape.App.Tests/StartDialogTests.cs:13-124`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task TryStart_Called_ShowsTheDialogOnlyOnce()` - _(no documentation)_
+- `public Task TryStart_DialogClosedWithoutAChoice_KeepsTheBlankDefaultDocument()` - _(no documentation)_
+- `public Task TryStart_SizeChosen_CreatesTheDocumentOfThatSize()` - _(no documentation)_
+- `public Task TryStart_DialogFails_ReportsAndDoesNotThrow()` - _(no documentation)_
+- `public Task NewCommand_Executed_ShowsTheDialogEachTime()` - _(no documentation)_
+- `public void MainWindow_Opened_ShowsTheStartDialogOnce()` - _(no documentation)_
 
 ## StatusBarSnapViewTests (class)
 

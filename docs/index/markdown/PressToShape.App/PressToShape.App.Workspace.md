@@ -250,15 +250,16 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:19-281`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:20-345`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export as SVG, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
 **Members**
 
-- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow)` - _(no documentation)_
+- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
-- `public Task NewAsync()` - Replaces the document by an empty one with a single layer, after the unsaved-changes question.
+- `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
+- `public Task ShowNewDocumentDialogAsync()` - Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up). A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog service or while the dialog is open.
 - `public Task OpenAsync()` - Asks for a project file and opens it, after the unsaved-changes question.
 - `public Task OpenRecentAsync(string path)` - Opens a file from the recent list, after the unsaved-changes question.
 - `public Task<bool> SaveAsync()` - Saves to the document's file, or asks for one if it has none. Returns whether the document was saved.
@@ -271,10 +272,42 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.INewDocumentDialogs`
 - Depends on (constructor) `PressToShape.App.Workspace.DocumentSession`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.RecentFiles`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
+
+## DocumentPreset (record)
+
+`internal sealed record DocumentPreset : IEquatable<DocumentPreset>`
+
+Source: `src/PressToShape.App/Workspace/DocumentPresets.cs:7-7`
+
+A predefined document size in px. The name is the English text, translated when it is shown.
+
+**Members**
+
+- `public DocumentPreset(string Name, double Width, double Height)` - A predefined document size in px. The name is the English text, translated when it is shown.
+- `public double Height { get; init; }` - _(no documentation)_
+- `public string Name { get; init; }` - _(no documentation)_
+- `public double Width { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
+
+## DocumentPresets (class)
+
+`internal static class DocumentPresets`
+
+Source: `src/PressToShape.App/Workspace/DocumentPresets.cs:13-55`
+
+The predefined sizes of the new document dialog, in px at 96 dpi.
+
+**Members**
+
+- `public IReadOnlyList<PresetGroup> Groups { get; }` - _(no documentation)_
 
 ## DocumentSession (class)
 
@@ -297,6 +330,22 @@ Which file the open document belongs to and whether it has unsaved changes. Docu
 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+
+## DocumentSize (class)
+
+`internal static class DocumentSize`
+
+Source: `src/PressToShape.App/Workspace/DocumentSize.cs:14-45`
+
+Conversion of document sizes between units and the limits of an artboard size. 96 px are one inch, one inch is 25.4 mm.
+
+**Members**
+
+- `public double MinPx` - The smallest width or height of a new document, in px.
+- `public double MaxPx` - The largest width or height of a new document, in px.
+- `public double ToPx(double value, SizeUnit unit)` - Converts a value in the unit to px.
+- `public double FromPx(double px, SizeUnit unit)` - Converts a value in px to the unit.
+- `public bool IsValidPx(double px)` - Whether a size in px is finite and between PressToShape.App.Workspace.DocumentSize.MinPx and PressToShape.App.Workspace.DocumentSize.MaxPx.
 
 ## DoubleTapDetector (class)
 
@@ -1113,6 +1162,24 @@ What a press with the Pen did to the unfinished path.
 - `public ClosedPath` - The press hit the first node of a path with at least three nodes: the path is to be finished as closed.
 - `public FinishedPath` - The press landed on the last node (a double click or double tap): the path is to be finished as open.
 
+## PresetGroup (record)
+
+`internal sealed record PresetGroup : IEquatable<PresetGroup>`
+
+Source: `src/PressToShape.App/Workspace/DocumentPresets.cs:10-10`
+
+A titled group of presets. The name is the English text, translated when it is shown.
+
+**Members**
+
+- `public PresetGroup(string Name, IReadOnlyList<DocumentPreset> Presets)` - A titled group of presets. The name is the English text, translated when it is shown.
+- `public string Name { get; init; }` - _(no documentation)_
+- `public IReadOnlyList<DocumentPreset> Presets { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetGroupViewModel`
+
 ## PropertiesSection (enum)
 
 `internal enum PropertiesSection`
@@ -1184,9 +1251,9 @@ The colors the user picked lately, most recent first. Each color appears once an
 
 `internal sealed class RecentFiles`
 
-Source: `src/PressToShape.App/Workspace/RecentFiles.cs:14-92`
+Source: `src/PressToShape.App/Workspace/RecentFiles.cs:15-99`
 
-The list of recently used files, most recent first, kept in the settings file. It holds each path once and at most PressToShape.App.Workspace.RecentFiles.MaxCount paths. The stored value is untrusted: anything that is not a list of paths is ignored. A list that does not persist stays empty: the paths of a platform whose file references do not survive a restart are of no use later.
+The list of recently used files, most recent first, kept in the settings file. It holds each path once and at most PressToShape.App.Workspace.RecentFiles.MaxCount paths. The stored value is untrusted: anything that is not a list of paths is ignored. A list that does not persist lives in memory only: it starts empty and is never written, because the paths of a platform whose file references do not survive a restart are of no use later, but they are of use while the app runs.
 
 **Members**
 
@@ -1201,6 +1268,7 @@ The list of recently used files, most recent first, kept in the settings file. I
 
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
 ## RingGeometry (class)
@@ -1892,6 +1960,20 @@ The shapes that were copied or cut. A copy kept by the app: nothing goes to the 
 - `public void Set(IEnumerable<Shape> shapes)` - Replaces the content. The next paste starts at the first offset again.
 - `public void Clear()` - Empties the clipboard.
 - `public double NextPasteOffset()` - The offset for the next paste: 10 units for the first paste, 20 for the second, and so on.
+
+## SizeUnit (enum)
+
+`public enum SizeUnit`
+
+Source: `src/PressToShape.App/Workspace/DocumentSize.cs:6-11`
+
+A unit in which the user enters a document size.
+
+**Members**
+
+- `public Px` - _(no documentation)_
+- `public Mm` - _(no documentation)_
+- `public In` - _(no documentation)_
 
 ## SmartBox (record)
 

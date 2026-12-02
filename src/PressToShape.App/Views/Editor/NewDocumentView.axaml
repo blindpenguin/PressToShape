@@ -1,0 +1,125 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="520"
+             x:Class="PressToShape.App.Views.Editor.NewDocumentView"
+             x:DataType="vm:NewDocumentViewModel">
+
+    <!-- The new document dialog: open a file on the left, create a document on the right (presets, custom size), Create and Cancel at the bottom. -->
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*">
+
+            <ScrollViewer Grid.Column="0" Width="{DynamicResource NewDocumentOpenColumnWidth}" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">
+                    <TextBlock Classes="section-header" Text="{loc:T 'Open'}" />
+
+                    <Button Classes="dialogButton" HorizontalAlignment="Stretch" Content="{loc:T 'Open file…'}"
+                            Command="{Binding OpenFileCommand}" />
+
+                    <TextBlock Classes="secondary" Text="{loc:T 'Recent files'}" />
+                    <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{loc:T 'No recent files yet.'}" IsVisible="{Binding HasNoRecent}" />
+                    <ItemsControl ItemsSource="{Binding RecentEntries}" IsVisible="{Binding HasRecent}"
+                                  AutomationProperties.Name="{loc:T 'Recent files'}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NewDocumentRecentEntry">
+                                <Button Classes="recentFile" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                        Command="{Binding $parent[UserControl].((vm:NewDocumentViewModel)DataContext).OpenRecentCommand}"
+                                        CommandParameter="{Binding Path}"
+                                        ToolTip.Tip="{Binding Path}">
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Column="1" Width="1" Background="{DynamicResource BorderSubtleBrush}" />
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">
+                    <TextBlock Classes="section-header" Text="{loc:T 'New document'}" />
+
+                    <!-- One category is shown at a time: the tabs choose it, the list shows its presets. -->
+                    <ListBox Classes="tabs" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}"
+                             AutomationProperties.Name="{loc:T 'Preset categories'}">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="4" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NewDocumentPresetGroupViewModel">
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <ListBox x:Name="PresetList" Classes="presets" ItemsSource="{Binding SelectedGroup.Presets}"
+                             SelectionChanged="OnPresetSelectionChanged" DoubleTapped="OnPresetDoubleTapped"
+                             AutomationProperties.Name="{loc:T 'Presets'}">
+                        <ListBox.Styles>
+                            <!-- The chosen preset stays marked while another category is shown, so the mark comes from the item and not from the list. -->
+                            <Style Selector="ListBoxItem" x:DataType="vm:NewDocumentPresetViewModel">
+                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=OneWay}" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NewDocumentPresetViewModel">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Classes="size" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Classes="secondary" Text="{loc:T 'Custom size'}" />
+                    <WrapPanel>
+                        <StackPanel Spacing="4" Margin="0,0,12,8">
+                            <TextBlock Classes="secondary" Text="{loc:T 'Width'}" />
+                            <TextBox Classes="field" Width="{DynamicResource SettingsFieldWidth}"
+                                     Text="{Binding WidthText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T 'Width'}" />
+                            <TextBlock Classes="error" Text="{Binding WidthError}" IsVisible="{Binding HasWidthError}" MaxWidth="{DynamicResource SettingsFieldWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4" Margin="0,0,12,8">
+                            <TextBlock Classes="secondary" Text="{loc:T 'Height'}" />
+                            <TextBox Classes="field" Width="{DynamicResource SettingsFieldWidth}"
+                                     Text="{Binding HeightText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T 'Height'}" />
+                            <TextBlock Classes="error" Text="{Binding HeightError}" IsVisible="{Binding HasHeightError}" MaxWidth="{DynamicResource SettingsFieldWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4" Margin="0,0,12,8">
+                            <TextBlock Classes="secondary" Text="{loc:T 'Unit'}" />
+                            <ComboBox Width="{DynamicResource NewDocumentUnitWidth}" ItemsSource="{Binding UnitNames}"
+                                      SelectedIndex="{Binding SelectedUnitIndex}"
+                                      AutomationProperties.Name="{loc:T 'Unit'}" />
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Classes="choice" Classes.selected="{Binding IsPortrait}" Content="{loc:T 'Portrait'}"
+                                Command="{Binding SetOrientationCommand}" CommandParameter="{x:False}" />
+                        <Button Classes="choice" Classes.selected="{Binding IsLandscape}" Content="{loc:T 'Landscape'}"
+                                Command="{Binding SetOrientationCommand}" CommandParameter="{x:True}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                Background="{DynamicResource PanelBackgroundBrush}" Padding="{DynamicResource PanelPadding}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource PanelSpacing}">
+                <Button Classes="dialogButton" Content="{loc:T 'Create'}" IsDefault="True" Command="{Binding CreateCommand}" />
+                <Button Classes="dialogButton" Content="{loc:T 'Cancel'}" IsCancel="True" Command="{Binding CancelCommand}" />
+            </StackPanel>
+        </Border>
+
+    </Grid>
+
+</UserControl>

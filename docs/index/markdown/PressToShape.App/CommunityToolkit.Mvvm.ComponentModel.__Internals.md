@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-377` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-421` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -26,6 +26,18 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangedEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedTab" generated properties.
 - `public PropertyChangedEventArgs SelectedTabIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedTabIndex" generated properties.
+- `public PropertyChangedEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSelected" generated properties.
+- `public PropertyChangedEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedGroup" generated properties.
+- `public PropertyChangedEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthText" generated properties.
+- `public PropertyChangedEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthError" generated properties.
+- `public PropertyChangedEventArgs HasWidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasWidthError" generated properties.
+- `public PropertyChangedEventArgs IsLandscape` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsLandscape" generated properties.
+- `public PropertyChangedEventArgs IsPortrait` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPortrait" generated properties.
+- `public PropertyChangedEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HeightText" generated properties.
+- `public PropertyChangedEventArgs HeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HeightError" generated properties.
+- `public PropertyChangedEventArgs HasHeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasHeightError" generated properties.
+- `public PropertyChangedEventArgs SelectedUnitIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedUnitIndex" generated properties.
+- `public PropertyChangedEventArgs IsBusy` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsBusy" generated properties.
 - `public PropertyChangedEventArgs Text` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Text" generated properties.
 - `public PropertyChangedEventArgs Name` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Name" generated properties.
 - `public PropertyChangedEventArgs StoredName` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "StoredName" generated properties.
@@ -34,7 +46,6 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsEffectivelyHidden` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEffectivelyHidden" generated properties.
 - `public PropertyChangedEventArgs IsEffectivelyLocked` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEffectivelyLocked" generated properties.
 - `public PropertyChangedEventArgs IsActiveLayer` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsActiveLayer" generated properties.
-- `public PropertyChangedEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangedEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangedEventArgs IsDropTarget` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsDropTarget" generated properties.
 - `public PropertyChangedEventArgs IsRenaming` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsRenaming" generated properties.
@@ -107,7 +118,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-377` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-421` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -127,6 +138,18 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangingEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedTab" generated properties.
 - `public PropertyChangingEventArgs SelectedTabIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedTabIndex" generated properties.
+- `public PropertyChangingEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSelected" generated properties.
+- `public PropertyChangingEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedGroup" generated properties.
+- `public PropertyChangingEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthText" generated properties.
+- `public PropertyChangingEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthError" generated properties.
+- `public PropertyChangingEventArgs HasWidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasWidthError" generated properties.
+- `public PropertyChangingEventArgs IsLandscape` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsLandscape" generated properties.
+- `public PropertyChangingEventArgs IsPortrait` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPortrait" generated properties.
+- `public PropertyChangingEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HeightText" generated properties.
+- `public PropertyChangingEventArgs HeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HeightError" generated properties.
+- `public PropertyChangingEventArgs HasHeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasHeightError" generated properties.
+- `public PropertyChangingEventArgs SelectedUnitIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedUnitIndex" generated properties.
+- `public PropertyChangingEventArgs IsBusy` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsBusy" generated properties.
 - `public PropertyChangingEventArgs Text` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Text" generated properties.
 - `public PropertyChangingEventArgs Name` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Name" generated properties.
 - `public PropertyChangingEventArgs StoredName` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "StoredName" generated properties.
@@ -135,7 +158,6 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsEffectivelyHidden` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEffectivelyHidden" generated properties.
 - `public PropertyChangingEventArgs IsEffectivelyLocked` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEffectivelyLocked" generated properties.
 - `public PropertyChangingEventArgs IsActiveLayer` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsActiveLayer" generated properties.
-- `public PropertyChangingEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangingEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangingEventArgs IsDropTarget` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsDropTarget" generated properties.
 - `public PropertyChangingEventArgs IsRenaming` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsRenaming" generated properties.

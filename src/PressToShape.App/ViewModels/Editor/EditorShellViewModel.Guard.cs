@@ -7,6 +7,27 @@ namespace PressToShape.App.ViewModels.Editor;
 internal abstract partial class EditorShellViewModel
 {
     private readonly IMessageDialogs? _messages;
+    private bool _started;
+
+    /// <summary>
+    /// Shows the new document dialog once, when the layout is shown. A dialog that is closed without a choice leaves the blank start
+    /// document. A failure is reported to the user and does not escape, because the view calls this from an <c>async void</c> handler.
+    /// Later calls do nothing.
+    /// </summary>
+    public async Task TryStartAsync()
+    {
+        if (_started)
+        {
+            return;
+        }
+
+        _started = true;
+        await GuardAsync(async () =>
+        {
+            await _files.ShowNewDocumentDialogAsync();
+            return false;
+        });
+    }
 
     /// <summary>
     /// Like <see cref="ConfirmCloseAsync"/>, but a failure does not escape: it is reported to the user and closing is not allowed.
