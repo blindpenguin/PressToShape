@@ -380,7 +380,7 @@ internal sealed partial class CanvasInteraction
                 _state.SelectOnly(target.Id);
             }
 
-            _startShapes = SelectionQueries.SelectedLeaves(document, _state.SelectedShapeIds);
+            _startShapes = SelectionQueries.SelectedTransformLeaves(document, _state.SelectedShapeIds);
             _startDocument = document;
             BeginSnapSession(_startShapes);
             BeginDrag(DragType.Moving, x, y);
@@ -394,7 +394,7 @@ internal sealed partial class CanvasInteraction
 
     private void BeginHandleDrag(SelectionFrame frame, HandleType handle, double x, double y)
     {
-        _startShapes = SelectionQueries.SelectedLeaves(_state.Document, _state.SelectedShapeIds);
+        _startShapes = SelectionQueries.SelectedTransformLeaves(_state.Document, _state.SelectedShapeIds);
         _startDocument = _state.Document;
         _startFrame = frame;
         _handle = handle;

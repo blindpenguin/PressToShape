@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 8 symbols,
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 3878 symbols, 14495 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 3879 symbols, 14509 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (3 types)
@@ -70,7 +70,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 3878 symbols, 1449
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 4437 symbols, 41683 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 4442 symbols, 41780 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (240 types)

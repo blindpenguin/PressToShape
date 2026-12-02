@@ -120,6 +120,22 @@ internal static class SelectionQueries
     }
 
     /// <summary>
+    /// What move, resize, rotate, flip and align work on: like <see cref="SelectedLeaves"/>, but a live group gives its children, because
+    /// its box follows them and cannot be changed itself. The frame of a selected group is upright and around all its shapes either way.
+    /// </summary>
+    public static IReadOnlyList<Shape> SelectedTransformLeaves(Document document, IEnumerable<Guid> shapeIds)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        ArgumentNullException.ThrowIfNull(shapeIds);
+
+        var seen = new HashSet<Guid>();
+        return SelectedLeaves(document, shapeIds)
+            .SelectMany(leaf => leaf is GroupShape { IsLive: true } live ? live.Children.SelectMany(child => child.Leaves()) : [leaf])
+            .Where(leaf => seen.Add(leaf.Id))
+            .ToList();
+    }
+
+    /// <summary>
     /// The shapes below the selected shapes and groups that are not groups, in document order: what move, resize, rotate and the
     /// appearance work on. A selected plain shape is its own leaf. Each leaf appears once.
     /// </summary>

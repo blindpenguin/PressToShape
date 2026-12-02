@@ -1598,7 +1598,7 @@ A rectangle in document units. Used for the selection box that is dragged on emp
 
 `internal sealed class SelectionEditor`
 
-Source: `src/PressToShape.App/Workspace/SelectionEditor.cs:14-226`
+Source: `src/PressToShape.App/Workspace/SelectionEditor.cs:14-227`
 
 Edits that work on the selected shapes and do not need the mouse: select all, deselect, copy, cut, paste, duplicate (and, in the same class, nudging and property edits). Every change of the document is one history step.
 
@@ -1694,7 +1694,7 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 
 `internal static class SelectionQueries`
 
-Source: `src/PressToShape.App/Workspace/SelectionQueries.cs:15-194`
+Source: `src/PressToShape.App/Workspace/SelectionQueries.cs:15-210`
 
 Questions about which shapes can be selected and which shapes a selection box touches. A shape can be selected when its layer and every group around it are visible and not locked, and it is visible and not locked itself. Results are in document order: bottom layer first, and within a layer or group bottom shape first, a group before its children. Groups are shapes too: a click selects the group, and only after the group was entered (see PressToShape.App.Workspace.EditorState.EnteredGroupId) its children.
 
@@ -1706,6 +1706,7 @@ Questions about which shapes can be selected and which shapes a selection box to
 - `public Shape? TargetFor(Document document, Shape hit, Guid? enteredGroupId = null)` - The shape or group that a hit on hit selects. Without an entered group it is the outermost group around the hit shape, or the shape itself. With one it is the direct child of the entered group that holds the hit shape, and null when the hit shape is not inside the entered group.
 - `public IReadOnlyList<Shape> SelectedShapes(Document document, IEnumerable<Guid> shapeIds)` - The shapes and groups with these ids, in document order. Unknown ids are ignored.
 - `public IReadOnlyList<Shape> SelectedSelectable(Document document, IEnumerable<Guid> shapeIds)` - The shapes and groups with these ids that can be selected, in document order. One pass, however many ids.
+- `public IReadOnlyList<Shape> SelectedTransformLeaves(Document document, IEnumerable<Guid> shapeIds)` - What move, resize, rotate, flip and align work on: like PressToShape.App.Workspace.SelectionQueries.SelectedLeaves, but a live group gives its children, because its box follows them and cannot be changed itself. The frame of a selected group is upright and around all its shapes either way.
 - `public IReadOnlyList<Shape> SelectedLeaves(Document document, IEnumerable<Guid> shapeIds)` - The shapes below the selected shapes and groups that are not groups, in document order: what move, resize, rotate and the appearance work on. A selected plain shape is its own leaf. Each leaf appears once.
 - `public IReadOnlyDictionary<Guid, Guid?> SelectableWithParents(Document document, IReadOnlySet<Guid> wanted)` - Of the wanted ids, the ones that can be selected, each with the id of its closest group (null on the top level of a layer). One pass over the document.
 

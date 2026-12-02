@@ -135,7 +135,7 @@ internal sealed class SelectionEditor
         var selection = _state.SelectedShapeIds;
         var extend = ReferenceEquals(_lastNudgeDocument, _state.Document) && selection.SequenceEqual(_lastNudgeSelection);
         var before = _state.Document;
-        Edit(HistoryStepType.NudgeShapes, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, extend);
+        Edit(HistoryStepType.NudgeShapes, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, extend, moves: true);
         if (!ReferenceEquals(before, _state.Document))
         {
             _lastNudgeDocument = _state.Document;
@@ -181,7 +181,7 @@ internal sealed class SelectionEditor
 
     private void ApplyToLeaves(HistoryStepType type, Func<IReadOnlyList<Shape>, IReadOnlyList<Shape>> change)
     {
-        var current = SelectedLeaves();
+        var current = SelectionQueries.SelectedTransformLeaves(_state.Document, _state.SelectedShapeIds);
         if (current.Count == 0)
         {
             return;
@@ -197,9 +197,10 @@ internal sealed class SelectionEditor
         _state.Edit(type, document => ReplaceShapes(document, current, replacements));
     }
 
-    private void Edit(HistoryStepType type, Func<Shape, Shape> change, bool extend)
+    // A change that moves shapes works on the children of a live group, because the box of a group follows its children.
+    private void Edit(HistoryStepType type, Func<Shape, Shape> change, bool extend, bool moves = false)
     {
-        var current = SelectedLeaves();
+        var current = moves ? SelectionQueries.SelectedTransformLeaves(_state.Document, _state.SelectedShapeIds) : SelectedLeaves();
         if (current.Count == 0)
         {
             return;

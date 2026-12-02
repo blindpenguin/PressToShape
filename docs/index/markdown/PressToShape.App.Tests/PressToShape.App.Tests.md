@@ -596,7 +596,7 @@ _(no documentation)_
 
 `public class CanvasInteractionLiveShapeTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionLiveShapeTests.cs:11-86`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionLiveShapeTests.cs:11-158`
 
 _(no documentation)_
 
@@ -607,6 +607,11 @@ _(no documentation)_
 - `public void DoubleClick_OnTheResult_EntersTheLiveShapeAndSelectsTheChildUnderThePointer()` - _(no documentation)_
 - `public void Click_InTheHoleWhileEntered_SelectsTheCutter()` - _(no documentation)_
 - `public void Click_BesideTheEnteredLiveShape_LeavesIt()` - _(no documentation)_
+- `public void Drag_OnTheResult_MovesTheLiveShapeWithAllItsChildren()` - _(no documentation)_
+- `public void ChangePosition_OfTheLiveShape_MovesItsChildren()` - _(no documentation)_
+- `public void Nudge_TheLiveShape_MovesItsChildren()` - _(no documentation)_
+- `public void Resize_TheLiveShape_ScalesItsChildren()` - _(no documentation)_
+- `public void Rotate_TheLiveShape_KeepsAValidGroup()` - _(no documentation)_
 
 ## CanvasInteractionNodeDragTests (class)
 

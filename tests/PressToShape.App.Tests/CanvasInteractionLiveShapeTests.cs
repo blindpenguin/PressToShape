@@ -83,4 +83,76 @@ public class CanvasInteractionLiveShapeTests
 
         Assert.Null(scene.State.EnteredGroupId);
     }
+
+    [Fact]
+    public void Drag_OnTheResult_MovesTheLiveShapeWithAllItsChildren()
+    {
+        var scene = Create();
+
+        scene.Interaction.PointerPressed(110, 110);
+        scene.Interaction.PointerMoved(140, 125);
+        scene.Interaction.PointerReleased(140, 125);
+
+        var live = Assert.IsType<GroupShape>(scene.State.Document.Layers[0].Shapes[1]);
+        Assert.True(live.IsLive);
+        Assert.Equal(130, live.X);
+        Assert.Equal(115, live.Y);
+        Assert.Equal([130.0, 160.0], live.Children.Select(c => c.X).ToArray());
+        Assert.Equal([115.0, 145.0], live.Children.Select(c => c.Y).ToArray());
+    }
+
+    [Fact]
+    public void ChangePosition_OfTheLiveShape_MovesItsChildren()
+    {
+        var scene = Create();
+        var editor = new SelectionEditor(scene.State);
+        scene.State.SelectOnly(scene.Live.Id);
+
+        editor.ApplyTransformWithFrame(PressToShape.Core.History.HistoryStepType.ChangePosition, (shapes, frame) => SelectionTransforms.SetPosition(shapes, frame, 300, null));
+
+        var live = Assert.IsType<GroupShape>(scene.State.Document.Layers[0].Shapes[1]);
+        Assert.Equal(300, live.X);
+        Assert.Equal([300.0, 330.0], live.Children.Select(c => c.X).ToArray());
+    }
+
+    [Fact]
+    public void Nudge_TheLiveShape_MovesItsChildren()
+    {
+        var scene = Create();
+        var editor = new SelectionEditor(scene.State);
+        scene.State.SelectOnly(scene.Live.Id);
+
+        editor.Nudge(10, 0);
+
+        var live = Assert.IsType<GroupShape>(scene.State.Document.Layers[0].Shapes[1]);
+        Assert.Equal([110.0, 140.0], live.Children.Select(c => c.X).ToArray());
+    }
+
+    [Fact]
+    public void Resize_TheLiveShape_ScalesItsChildren()
+    {
+        var scene = Create();
+        var editor = new SelectionEditor(scene.State);
+        scene.State.SelectOnly(scene.Live.Id);
+
+        editor.ApplyTransformWithFrame(PressToShape.Core.History.HistoryStepType.ChangeSize, (shapes, frame) => SelectionTransforms.SetSize(shapes, frame, 200, null, false));
+
+        var live = Assert.IsType<GroupShape>(scene.State.Document.Layers[0].Shapes[1]);
+        Assert.Equal(200, live.Width);
+        Assert.Equal(80, live.Children[1].Width);
+    }
+
+    [Fact]
+    public void Rotate_TheLiveShape_KeepsAValidGroup()
+    {
+        var scene = Create();
+        var editor = new SelectionEditor(scene.State);
+        scene.State.SelectOnly(scene.Live.Id);
+
+        editor.ApplyTransformWithFrame(PressToShape.Core.History.HistoryStepType.ChangeRotation, (shapes, frame) => SelectionTransforms.SetRotation(shapes, frame, 30));
+
+        var live = Assert.IsType<GroupShape>(scene.State.Document.Layers[0].Shapes[1]);
+        Assert.True(live.IsLive);
+        Assert.All(live.Children, c => Assert.Equal(30, c.Rotation));
+    }
 }
