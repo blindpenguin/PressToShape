@@ -187,6 +187,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextOutliner`
+- Injected into `PressToShape.App.Tests.EditorShellTransformCommandsTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelRingTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelTests.BareShell`
 - Injected into `PressToShape.App.Tests.OpenSettingsCommandTests.BareShell`
@@ -234,6 +235,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.MenuBarSmartTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarViewModelTests.FakeShutdown`
+- Implemented by `PressToShape.App.Tests.MenuBarViewModelTransformTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.ObjectCommandsTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.SelectionAndPropertiesIntegrationTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.SettingsDialogHostTests.FakeShutdown`

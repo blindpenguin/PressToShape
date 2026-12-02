@@ -64,7 +64,9 @@ public class OverflowMenuViewModelTests
 
         public SwitchableCommand ShowAll { get; } = new(true);
 
-        public ObjectMenuCommands Objects => new(Group, Ungroup, Front, Forward, Backward, Back, Lock, UnlockAll, Hide, ShowAll);
+        public ObjectMenuCommands Objects => new(Group, Ungroup, Front, Forward, Backward, Back, Lock, UnlockAll, Hide, ShowAll, Other, Other, Other, Other, Other, Other, Other, Other, Other, Other, Other, Other);
+
+        public SwitchableCommand Other { get; } = new(false);
 
         public SwitchableCommand Union { get; } = new(true);
 

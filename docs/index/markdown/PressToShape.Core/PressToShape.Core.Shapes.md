@@ -564,6 +564,18 @@ Turns shapes into paths without changing how they look, so they can be edited no
 
 - `public PathShape? ToPath(Shape shape)` - A path that looks like the shape and keeps its id, name, flags, box, rotation and appearance. A rectangle becomes four corner nodes (closed), plus one more node for each rounded corner, which is two nodes joined by a curve. An ellipse becomes four symmetric nodes at the top, right, bottom and left with handles of 0.2761 of the width or the height, the usual circle approximation. Returns null for a path, a group and every other type, which need no conversion.
 
+## ShapeMirroring (class)
+
+`public static class ShapeMirroring`
+
+Source: `src/PressToShape.Core/Shapes/ShapeMirroring.cs:7-49`
+
+Mirrors a single shape left to right in its own frame, before its rotation.
+
+**Members**
+
+- `public Shape MirrorX(Shape shape)` - The shape mirrored on the vertical axis through the middle of its own, unrotated box. The box, the rotation, the id, the appearance, the name and the flags stay as they are, so the caller decides where the shape sits and how it is turned. A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the same, and a text is not mirrored, because its glyphs must stay readable.
+
 ## SubPath (record)
 
 `public sealed record SubPath : IEquatable<SubPath>`

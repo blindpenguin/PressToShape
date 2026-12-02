@@ -25,9 +25,11 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.</summary>
     /// <param name="document">The start document.</param>
     /// <param name="snapping">The grid and snap settings. Without them the state keeps its own, in memory only.</param>
-    public EditorState(Document? document = null, SnapPreferences? snapping = null)
+    /// <param name="align">The align target setting. Without it the state keeps its own, in memory only.</param>
+    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)
     {
         Snapping = snapping ?? SnapPreferences.InMemory();
+        Align = align ?? AlignPreferences.InMemory();
         Document = document ?? Document.Create(string.Empty);
         ActiveLayerId = Document.Layers[^1].Id;
         History = new DocumentHistory(Document);

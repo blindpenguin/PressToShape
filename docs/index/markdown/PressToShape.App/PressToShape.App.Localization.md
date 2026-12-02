@@ -83,6 +83,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Services.AvaloniaFileDialogs`
 - Injected into `PressToShape.App.Services.AvaloniaMessageDialogs`
 - Injected into `PressToShape.App.Services.OverlayMessageDialogs`
+- Injected into `PressToShape.App.Tests.EditorShellTransformCommandsTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelRingTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelTests.Fixture`

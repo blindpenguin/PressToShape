@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Status: **first draft** (2026-11-15), updated 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
+Status: **first draft** (2026-11-15), updated 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
 
 Columns:
 - **Done**: works in the app now.
@@ -10,7 +10,7 @@ Columns:
 
 ## Summary
 
-The shell, the canvas, rectangles, ellipses and paths drawn with the Pen, selection and transform, node editing, appearance, undo and redo, groups and arrange, lock and hide, the object list, layer management, boolean operations, combine and break apart, convert to path and reverse direction, the grid and snapping, ruler guides and smart guides, and file save, load and SVG export work. The big gaps are the transform menu entries and the whole "after MVP" list. Many menu entries already exist as disabled placeholders.
+The shell, the canvas, rectangles, ellipses and paths drawn with the Pen, selection and transform, node editing, appearance, undo and redo, groups and arrange, lock and hide, the object list, layer management, boolean operations, combine and break apart, convert to path and reverse direction, the grid and snapping, ruler guides and smart guides, and file save, load and SVG export work. The big gap is the "after MVP" list. Many menu entries already exist as disabled placeholders.
 
 The structural base is in place: **`PathShape`** (line and cubic bezier segments, open or closed, non-zero or even-odd fill) keeps the box and rotation of every other shape and stores its nodes as fractions of the box, so move, resize, rotate, groups and arrange work on it unchanged. A path can have several sub-paths (compound paths), which is what the boolean operations, Combine and Break Apart produce. Text, masks and SVG import build on it.
 
@@ -39,7 +39,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Numeric X, Y, width, height, rotation, keep proportions | Done | MVP |
 | Nudge with arrow keys | Done | MVP |
 | Cut, copy, paste, paste in place, duplicate, delete | Done | MVP |
-| Rotate 90° and flip (menu) | UI only | MVP |
+| Rotate 90° and flip | Done: Object menu, toolbar and the Transform section of the Properties tab (also on the tablet); a selection turns or mirrors as one unit; `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+H` on the desktop; text is not mirrored | MVP |
 | Edit path nodes, handles, add and delete nodes | Done: Pen adds and continues, the node tools move, convert (corner, smooth, symmetric) and delete nodes, rectangles and ellipses become paths on the first edit | MVP |
 | Skew / shear | Missing | Unplanned |
 | Scale and rotate around a chosen origin | Missing | Unplanned |
@@ -86,7 +86,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Snapping to grid and objects | Done: moves, resizes, new shapes, Pen points and handles, node moves and arrow-key nudges snap to grid lines, to the edges and centers of other objects and the artboard, and to path nodes (8 screen pixels, guide lines, hold Ctrl on desktop to suspend; switches in the View menu on desktop and in the status bar, saved as user settings) | MVP |
 | Grid | Done: shown on the artboard, behind the shapes, spacing 1 to 1000 (default 10), thinned at low zoom, not exported | MVP |
 | Guides (drag from the ruler) | Done: drag out of a ruler, move by dragging, delete by dropping on the ruler or with Delete, saved in the project file, snapped to with Snap to Objects, "Show Guides" switch | Unplanned |
-| Align and distribute | UI only (toolbar buttons) | After MVP |
+| Align and distribute | Done: six aligns and equal-gap distribute (three or more objects), to the selection, the artboard, the first or last selected, or the largest or smallest object (dropdown, remembered), Object menu, toolbar and the Align & Distribute section of the Properties tab | After MVP |
 | Smart guides | Done: distance labels, equal spacing, equal size while moving, resizing and drawing, and segment middles and crossings for Pen points and nodes, one "Smart Guides" switch (off by default) | Unplanned |
 | Smart guides for rows of evenly spaced objects, snap to segment middles for moves | Missing | Unplanned |
 | Outline / wireframe view | Missing | Unplanned |

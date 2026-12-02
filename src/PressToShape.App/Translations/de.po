@@ -96,6 +96,33 @@ msgstr "_Horizontal spiegeln"
 msgid "Flip _Vertical"
 msgstr "_Vertikal spiegeln"
 
+msgid "Alig_n"
+msgstr "Aus_richten"
+
+msgid "Align _Left"
+msgstr "_Links ausrichten"
+
+msgid "Align _Center"
+msgstr "_Zentriert ausrichten"
+
+msgid "Align _Right"
+msgstr "_Rechts ausrichten"
+
+msgid "Align _Top"
+msgstr "_Oben ausrichten"
+
+msgid "Align _Middle"
+msgstr "_Mittig ausrichten"
+
+msgid "Align _Bottom"
+msgstr "_Unten ausrichten"
+
+msgid "Distribute _Horizontally"
+msgstr "_Horizontal verteilen"
+
+msgid "Distribute _Vertically"
+msgstr "_Vertikal verteilen"
+
 msgid "_Arrange"
 msgstr "_Anordnen"
 
@@ -545,6 +572,39 @@ msgstr "Ausrichten & Verteilen"
 
 msgid "Distribute horizontally"
 msgstr "Horizontal verteilen"
+
+msgid "Distribute vertically"
+msgstr "Vertikal verteilen"
+
+msgid "Rotate 90° Counterclockwise"
+msgstr "Um 90° gegen den Uhrzeigersinn drehen"
+
+msgid "Rotate 90° Clockwise"
+msgstr "Um 90° im Uhrzeigersinn drehen"
+
+msgid "Flip Vertical"
+msgstr "Vertikal spiegeln"
+
+msgid "Selection"
+msgstr "Auswahl"
+
+msgid "Artboard"
+msgstr "Zeichenfläche"
+
+msgid "Align to"
+msgstr "Ausrichten an"
+
+msgid "First selected"
+msgstr "Zuerst ausgewählt"
+
+msgid "Last selected"
+msgstr "Zuletzt ausgewählt"
+
+msgid "Largest object"
+msgstr "Größtes Objekt"
+
+msgid "Smallest object"
+msgstr "Kleinstes Objekt"
 
 msgid "Quick Actions"
 msgstr "Schnellaktionen"
@@ -1107,6 +1167,12 @@ msgstr "Live-Form auflösen"
 
 msgid "Change live shape mode"
 msgstr "Modus der Live-Form ändern"
+
+msgid "Flip"
+msgstr "Spiegeln"
+
+msgid "Align"
+msgstr "Ausrichten"
 
 msgid "{0} (not installed)"
 msgstr "{0} (nicht installiert)"

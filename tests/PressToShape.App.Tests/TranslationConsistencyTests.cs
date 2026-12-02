@@ -126,7 +126,7 @@ public class TranslationConsistencyTests
     private static ObjectMenuCommands NoObjectCommands()
     {
         var none = new CommunityToolkit.Mvvm.Input.RelayCommand(() => { });
-        return new ObjectMenuCommands(none, none, none, none, none, none, none, none, none, none);
+        return new ObjectMenuCommands(none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none);
     }
 
     private static EditMenuCommands NoEditCommands()

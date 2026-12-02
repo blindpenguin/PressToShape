@@ -2,6 +2,60 @@
 
 Project: PressToShape.App
 
+## AlignPreferences (class)
+
+`internal sealed class AlignPreferences`
+
+Source: `src/PressToShape.App/Workspace/AlignPreferences.cs:12-81`
+
+What the Align commands align to, kept in the settings file. It is a user setting, not part of the document. The stored value is untrusted: a missing, damaged or unknown value gives PressToShape.App.Workspace.AlignTarget.Selection and leaves the file alone. A real change is saved at once and raises PressToShape.App.Workspace.AlignPreferences.Changed.
+
+**Members**
+
+- `public AlignPreferences(ISettingsStore store, bool persist = true)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised after the target changed.
+- `public AlignTarget Target { get; set; }` - What the Align commands line the objects up to. A value that is not defined is ignored.
+- `public AlignPreferences InMemory()` - Preferences that are kept only in memory, with the default. For a state that has no settings file, such as most tests.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.Workspace.EditorState`
+
+## AlignTarget (enum)
+
+`internal enum AlignTarget`
+
+Source: `src/PressToShape.App/Workspace/AlignTarget.cs:4-23`
+
+What the Align commands line the objects up to.
+
+**Members**
+
+- `public Selection` - The box around the selected objects. Needs two or more objects.
+- `public Artboard` - The artboard.
+- `public FirstSelected` - The object that was selected first. It stays in place. Needs two or more objects.
+- `public LastSelected` - The object that was selected last. It stays in place. Needs two or more objects.
+- `public Largest` - The object with the largest visible bounds (area), the lowest in the stack on a tie. It stays in place. Needs two or more objects.
+- `public Smallest` - The object with the smallest visible bounds (area), the lowest in the stack on a tie. It stays in place. Needs two or more objects.
+
+## AlignType (enum)
+
+`internal enum AlignType`
+
+Source: `src/PressToShape.App/Workspace/AlignType.cs:4-23`
+
+The edge or center that the Align commands line up.
+
+**Members**
+
+- `public Left` - The left edges.
+- `public Center` - The horizontal centers.
+- `public Right` - The right edges.
+- `public Top` - The top edges.
+- `public Middle` - The vertical centers.
+- `public Bottom` - The bottom edges.
+
 ## BackRequestGuard (class)
 
 `internal sealed class BackRequestGuard`
@@ -179,6 +233,19 @@ The distance labels of the smart guides: from the dragged box to the nearest box
 
 - `public IReadOnlyList<SmartMarker> Build(Bounds dragged, SmartTargets targets)` - Up to four PressToShape.App.Workspace.SmartMarkerType.Distance markers, one for each side that has a neighbour. Nothing for a box that is not finite.
 
+## DistributeAxis (enum)
+
+`internal enum DistributeAxis`
+
+Source: `src/PressToShape.App/Workspace/DistributeAxis.cs:4-11`
+
+The direction along which Distribute spaces the objects.
+
+**Members**
+
+- `public Horizontal` - From left to right.
+- `public Vertical` - From top to bottom.
+
 ## DocumentFileService (class)
 
 `internal sealed class DocumentFileService`
@@ -264,12 +331,13 @@ What the node tools and the Pen edit: a path, or a rectangle or an ellipse seen 
 
 `internal partial sealed class EditorState : ObservableObject`
 
-Source: `src/PressToShape.App/Workspace/EditorState.Groups.cs:11-63`
+Source: `src/PressToShape.App/Workspace/EditorState.Align.cs:3-7`
 
 State shared by all regions of the editor shell: the document, its undo history, active tool, zoom and selection summary. View models observe it through PropertyChanged, so every route that changes a value stays in sync. This class is the only place that changes the document: edits go through PressToShape.App.Workspace.EditorState.Edit, a drag through PressToShape.App.Workspace.EditorState.Preview and PressToShape.App.Workspace.EditorState.Commit, and a new or opened document through PressToShape.App.Workspace.EditorState.ReplaceDocument.
 
 **Members**
 
+- `public AlignPreferences Align { get; }` - What the Align commands align to. It is a user setting: changing it is no edit of the document and no step of the history.
 - `public PenOverlay? PenOverlay { get; set; }` - _(no documentation)_
 - `public SnapPreferences Snapping { get; }` - The grid and snap settings. They are user settings: changing one is no edit of the document and no step of the history.
 - `public Guid? PenContinuedId { get; set; }` - _(no documentation)_
@@ -286,18 +354,18 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
-- `public EditorState(Document? document = null, SnapPreferences? snapping = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
+- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
-- `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void ClearGuideSelection()` - Clears the guide selection.
-- `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
+- `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
+- `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public bool IsDragInProgress { get; set; }` - _(no documentation)_
-- `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
+- `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
@@ -347,6 +415,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Workspace.AlignPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Depends on (constructor) `PressToShape.Core.Documents.Document`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
@@ -387,6 +456,19 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 - Injected into `PressToShape.App.Workspace.SelectionEditor`
+
+## FlipAxis (enum)
+
+`internal enum FlipAxis`
+
+Source: `src/PressToShape.App/Workspace/FlipAxis.cs:4-11`
+
+The line a flip mirrors on, through the center of the selection.
+
+**Members**
+
+- `public Horizontal` - Left and right swap: the mirror line is vertical.
+- `public Vertical` - Top and bottom swap: the mirror line is horizontal.
 
 ## GridLineSet (record)
 
@@ -469,7 +551,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-95`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-99`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1566,6 +1648,21 @@ One line of a text ready to draw. Positions are in screen pixels from the top le
 - `public string Text { get; init; }` - The characters of the line.
 - `public double X { get; init; }` - Where the line starts, from the left edge of the box. It follows the alignment.
 
+## SelectionAlignment (class)
+
+`internal static class SelectionAlignment`
+
+Source: `src/PressToShape.App/Workspace/SelectionAlignment.cs:13-91`
+
+The distances that align or distribute objects. Pure functions on the bounds of the objects (a group is one object): they return one offset per object, in the order of the input, and never change anything themselves. An offset of less than PressToShape.App.Workspace.SelectionAlignment.Tolerance is 0, so objects that already are in place stay unchanged.
+
+**Members**
+
+- `public double Tolerance` - Offsets smaller than this, in document units, are treated as 0. It only hides rounding noise.
+- `public Bounds SelectionBounds(IReadOnlyList<Bounds> units)` - The box around all the bounds, or an empty box at the origin when there are none.
+- `public IReadOnlyList<(double Dx, double Dy)> Align(IReadOnlyList<Bounds> units, Bounds target, AlignType type)` - The offset of each object that puts the chosen edge or center of it on the same edge or center of the target. Only one axis moves.
+- `public IReadOnlyList<(double Dx, double Dy)> Distribute(IReadOnlyList<Bounds> units, DistributeAxis axis)` - The offset of each object that makes the gaps between neighbors equal. The objects are ordered by their center along the axis (equal centers keep their input order). The first and the last stay where they are. The gap can be negative when the objects overlap. Fewer than three objects give no offsets.
+
 ## SelectionBounds (class)
 
 `internal static class SelectionBounds`
@@ -1596,22 +1693,29 @@ A rectangle in document units. Used for the selection box that is dragged on emp
 
 ## SelectionEditor (class)
 
-`internal sealed class SelectionEditor`
+`internal partial sealed class SelectionEditor`
 
-Source: `src/PressToShape.App/Workspace/SelectionEditor.cs:14-227`
+Source: `src/PressToShape.App/Workspace/SelectionEditor.Transform.cs:11-146`
 
 Edits that work on the selected shapes and do not need the mouse: select all, deselect, copy, cut, paste, duplicate (and, in the same class, nudging and property edits). Every change of the document is one history step.
 
 **Members**
 
+- `public bool CanTransform { get; }` - Whether there is a selection to rotate or flip.
+- `public bool CanAlign { get; }` - Whether Align can run: with the artboard as target one object is needed, with every other target two. A group counts as one object.
+- `public bool CanDistribute { get; }` - Whether Distribute can run: at least three objects are needed, whatever the target. A group counts as one object.
 - `public SelectionEditor(EditorState state, Func<Guid>? idSource = null)` - _(no documentation)_
+- `public void RotateQuarter(bool clockwise)` - Turns the selection by 90 degrees around the center of its frame, as one step.
+- `public void Flip(FlipAxis axis)` - Mirrors the selection on the line through the center of its frame, as one step.
 - `public bool CanCopy { get; }` - Whether there is a selection to copy.
 - `public bool CanCut { get; }` - Whether there is a selection to cut.
+- `public void AlignSelection(AlignType type)` - Lines the selected objects up to the target of PressToShape.App.Workspace.AlignPreferences (the box around them, or the artboard), as one step. No step if every object is in place or PressToShape.App.Workspace.SelectionEditor.CanAlign is false.
 - `public bool CanDuplicate { get; }` - Whether there is a selection to duplicate.
 - `public bool CanPaste { get; }` - Whether something can be pasted: the clipboard has shapes and the active layer is visible and not locked.
 - `public void SelectAll()` - Selects every shape of every visible, unlocked layer.
 - `public void Deselect()` - Clears the selection.
 - `public void Copy()` - Puts the selected shapes on the clipboard. The document stays unchanged.
+- `public void DistributeSelection(DistributeAxis axis)` - Spaces the selected objects evenly along the axis, as one step. No step if the gaps are equal or PressToShape.App.Workspace.SelectionEditor.CanDistribute is false.
 - `public void Cut()` - Copies the selected shapes and removes them from the document, as one step.
 - `public void Paste(bool inPlace)` - Adds copies of the clipboard shapes to the top of the active layer, as one step, and selects them. Each paste moves the copies 10 units further right and down, unless inPlace is true.
 - `public void Duplicate()` - Adds copies of the selected shapes and groups, each at the top of its own layer or group, 10 units right and down, as one step, and selects them. The clipboard is not touched.
@@ -1724,16 +1828,18 @@ The translated selection text: "Nothing selected", "1 selected" or "N selected".
 
 ## SelectionTransforms (class)
 
-`internal static class SelectionTransforms`
+`internal partial static class SelectionTransforms`
 
-Source: `src/PressToShape.App/Workspace/SelectionTransforms.cs:16-398`
+Source: `src/PressToShape.App/Workspace/SelectionTransforms.Quarter.cs:9-60`
 
 The math of resizing, rotating and moving the selection and of the Properties fields. Pure functions: they return new shapes in the same order, never change their input, and return the input list itself when the input makes no sense (a number that is not finite, a handle that does not apply) or the result would not be finite. Resizing does not change strokes. A flip past the opposite edge keeps the rotation of a shape as it is. A point text is always scaled uniformly and its font size and letter spacing scale with it (a text has no box of its own, see PressToShape.Core.Shapes.TextShape); an area text only changes its box.
 
 **Members**
 
+- `public IReadOnlyList<Shape> RotateQuarter(IReadOnlyList<Shape> shapes, SelectionFrame frame, bool clockwise)` - Turns the shapes by 90 degrees around the center of the frame, as one unit: every shape moves around the center and its own rotation changes by 90 degrees. A single shape turns in place.
 - `public double SnapDegrees` - The step of snapped rotation, in degrees.
 - `public bool HasPointText(IReadOnlyList<Shape> shapes)` - Whether a point text is among the shapes. Its size is its font, so a selection with one scales uniformly.
+- `public IReadOnlyList<Shape> Flip(IReadOnlyList<Shape> shapes, SelectionFrame frame, FlipAxis axis)` - Mirrors the shapes on the line through the center of the frame, as one unit. Rectangles, ellipses and paths look mirrored: the shape is mirrored in its own frame and its center and rotation follow the mirror. A text is not mirrored, so it stays readable: its box takes the mirrored place and its rotation is mirrored, on both axes.
 - `public IReadOnlyList<Shape> Resize(IReadOnlyList<Shape> startShapes, SelectionFrame frame, HandleType handle, double pointerX, double pointerY, bool keepProportions, bool fromCenter)` - Resizes by dragging a handle to the pointer. A single shape scales in its turned frame, several shapes scale in the upright frame, each shape through the same scale. If a rotated shape is among several, the scale is uniform.
 - `public IReadOnlyList<Shape> Rotate(IReadOnlyList<Shape> startShapes, SelectionFrame frame, double startX, double startY, double pointerX, double pointerY, bool snap)` - Rotates by dragging the rotate handle. A single shape gets the angle of the pointer around its center; with snap the resulting angle is a multiple of 15 degrees. Several shapes turn around the frame center by the angle the pointer moved (snapped in steps of 15 degrees), and each shape's own rotation changes by the same angle.
 - `public IReadOnlyList<Shape> Move(IReadOnlyList<Shape> startShapes, double dx, double dy)` - Moves every shape by the distance.

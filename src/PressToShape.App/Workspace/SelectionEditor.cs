@@ -11,7 +11,7 @@ namespace PressToShape.App.Workspace;
 /// Edits that work on the selected shapes and do not need the mouse: select all, deselect, copy, cut, paste, duplicate
 /// (and, in the same class, nudging and property edits). Every change of the document is one history step.
 /// </summary>
-internal sealed class SelectionEditor
+internal sealed partial class SelectionEditor
 {
     private readonly EditorState _state;
     private readonly Func<Guid> _newId;

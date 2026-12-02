@@ -232,4 +232,16 @@ public enum HistoryStepType
 
     /// <summary>The operation of a child of a live shape was changed.</summary>
     ChangeLiveOperation,
+
+    /// <summary>Shapes were turned by 90 degrees.</summary>
+    RotateQuarter,
+
+    /// <summary>Shapes were mirrored.</summary>
+    Flip,
+
+    /// <summary>Shapes were aligned to each other or to the artboard.</summary>
+    AlignShapes,
+
+    /// <summary>Shapes were spaced evenly.</summary>
+    DistributeShapes,
 }

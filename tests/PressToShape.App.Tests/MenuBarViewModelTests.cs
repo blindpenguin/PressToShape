@@ -51,6 +51,7 @@ public class MenuBarViewModelTests
         public Dictionary<string, SwitchableCommand> ObjectCommandsByName { get; } = new[]
             {
                 "group", "ungroup", "front", "forward", "backward", "back", "lock", "unlock all", "hide", "show all",
+                "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom", "distribute h", "distribute v",
             }
             .ToDictionary(name => name, _ => new SwitchableCommand(false));
 
@@ -78,7 +79,19 @@ public class MenuBarViewModelTests
             ObjectCommandsByName["lock"],
             ObjectCommandsByName["unlock all"],
             ObjectCommandsByName["hide"],
-            ObjectCommandsByName["show all"]);
+            ObjectCommandsByName["show all"],
+            ObjectCommandsByName["rotate cw"],
+            ObjectCommandsByName["rotate ccw"],
+            ObjectCommandsByName["flip h"],
+            ObjectCommandsByName["flip v"],
+            ObjectCommandsByName["align left"],
+            ObjectCommandsByName["align center"],
+            ObjectCommandsByName["align right"],
+            ObjectCommandsByName["align top"],
+            ObjectCommandsByName["align middle"],
+            ObjectCommandsByName["align bottom"],
+            ObjectCommandsByName["distribute h"],
+            ObjectCommandsByName["distribute v"]);
 
         private EditMenuCommands EditCommands() => new(
             EditCommandsByName["cut"],

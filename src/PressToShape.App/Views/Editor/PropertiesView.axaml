@@ -53,7 +53,7 @@
             <StackPanel>
 
                 <controls:CollapsibleSection Header="{loc:T 'Transform'}" IsExpanded="{Binding IsTransformExpanded}" IsVisible="{Binding ShowTransform}">
-                    <Grid Margin="12,4,12,12" ColumnDefinitions="Auto,*,Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6"
+                    <Grid Margin="12,4,12,12" ColumnDefinitions="Auto,*,Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6"
                           IsEnabled="{Binding HasSelection}">
                         <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="X" Margin="0,0,6,0" />
                         <TextBox Grid.Row="0" Grid.Column="1" Classes="field" Text="{Binding X.Text}" IsEnabled="{Binding X.IsEnabled}" Tag="{Binding X}" AutomationProperties.Name="{loc:T 'X position'}">
@@ -87,6 +87,25 @@
                                 ToolTip.Tip="{loc:T 'Reset transform'}" AutomationProperties.Name="{loc:T 'Reset transform'}">
                             <materialIcons:MaterialIcon Kind="Restore" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                         </Button>
+
+                        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="5" Orientation="Horizontal" Spacing="2">
+                            <Button Classes="icon" Command="{Binding TransformCommands.RotateCounterclockwise}"
+                                    ToolTip.Tip="{loc:T 'Rotate 90° Counterclockwise'}" AutomationProperties.Name="{loc:T 'Rotate 90° Counterclockwise'}">
+                                <materialIcons:MaterialIcon Kind="RotateLeft" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.RotateClockwise}"
+                                    ToolTip.Tip="{loc:T 'Rotate 90° Clockwise'}" AutomationProperties.Name="{loc:T 'Rotate 90° Clockwise'}">
+                                <materialIcons:MaterialIcon Kind="RotateRight" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.FlipHorizontal}"
+                                    ToolTip.Tip="{loc:T 'Flip Horizontal'}" AutomationProperties.Name="{loc:T 'Flip Horizontal'}">
+                                <materialIcons:MaterialIcon Kind="FlipHorizontal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.FlipVertical}"
+                                    ToolTip.Tip="{loc:T 'Flip Vertical'}" AutomationProperties.Name="{loc:T 'Flip Vertical'}">
+                                <materialIcons:MaterialIcon Kind="FlipVertical" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                        </StackPanel>
                     </Grid>
                 </controls:CollapsibleSection>
 
@@ -396,29 +415,52 @@
                 </controls:CollapsibleSection>
 
                 <controls:CollapsibleSection Header="{loc:T 'Align &amp; Distribute'}" IsExpanded="{Binding IsAlignExpanded}" IsVisible="{Binding ShowAlign}">
-                    <StackPanel Orientation="Horizontal" Spacing="2" Margin="12,4,12,12" IsEnabled="{Binding HasSelection}">
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Left'}" AutomationProperties.Name="{loc:T 'Align Left'}">
-                            <materialIcons:MaterialIcon Kind="AlignHorizontalLeft" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Center'}" AutomationProperties.Name="{loc:T 'Align Center'}">
-                            <materialIcons:MaterialIcon Kind="AlignHorizontalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Right'}" AutomationProperties.Name="{loc:T 'Align Right'}">
-                            <materialIcons:MaterialIcon Kind="AlignHorizontalRight" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Distribute horizontally'}" AutomationProperties.Name="{loc:T 'Distribute horizontally'}">
-                            <materialIcons:MaterialIcon Kind="DistributeHorizontalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Border Width="1" Margin="6,6" Background="{DynamicResource BorderSubtleBrush}" />
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Top'}" AutomationProperties.Name="{loc:T 'Align Top'}">
-                            <materialIcons:MaterialIcon Kind="AlignVerticalTop" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Middle'}" AutomationProperties.Name="{loc:T 'Align Middle'}">
-                            <materialIcons:MaterialIcon Kind="AlignVerticalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
-                        <Button Classes="icon" ToolTip.Tip="{loc:T 'Align Bottom'}" AutomationProperties.Name="{loc:T 'Align Bottom'}">
-                            <materialIcons:MaterialIcon Kind="AlignVerticalBottom" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                        </Button>
+                    <StackPanel Margin="12,4,12,12" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="2" IsEnabled="{Binding HasSelection}">
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignLeft}"
+                                    ToolTip.Tip="{loc:T 'Align Left'}" AutomationProperties.Name="{loc:T 'Align Left'}">
+                                <materialIcons:MaterialIcon Kind="AlignHorizontalLeft" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignCenter}"
+                                    ToolTip.Tip="{loc:T 'Align Center'}" AutomationProperties.Name="{loc:T 'Align Center'}">
+                                <materialIcons:MaterialIcon Kind="AlignHorizontalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignRight}"
+                                    ToolTip.Tip="{loc:T 'Align Right'}" AutomationProperties.Name="{loc:T 'Align Right'}">
+                                <materialIcons:MaterialIcon Kind="AlignHorizontalRight" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.DistributeHorizontally}"
+                                    ToolTip.Tip="{loc:T 'Distribute horizontally'}" AutomationProperties.Name="{loc:T 'Distribute horizontally'}">
+                                <materialIcons:MaterialIcon Kind="DistributeHorizontalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="2" IsEnabled="{Binding HasSelection}">
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignTop}"
+                                    ToolTip.Tip="{loc:T 'Align Top'}" AutomationProperties.Name="{loc:T 'Align Top'}">
+                                <materialIcons:MaterialIcon Kind="AlignVerticalTop" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignMiddle}"
+                                    ToolTip.Tip="{loc:T 'Align Middle'}" AutomationProperties.Name="{loc:T 'Align Middle'}">
+                                <materialIcons:MaterialIcon Kind="AlignVerticalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.AlignBottom}"
+                                    ToolTip.Tip="{loc:T 'Align Bottom'}" AutomationProperties.Name="{loc:T 'Align Bottom'}">
+                                <materialIcons:MaterialIcon Kind="AlignVerticalBottom" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.DistributeVertically}"
+                                    ToolTip.Tip="{loc:T 'Distribute vertically'}" AutomationProperties.Name="{loc:T 'Distribute vertically'}">
+                                <materialIcons:MaterialIcon Kind="DistributeVerticalCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                        </StackPanel>
+                        <TextBlock Classes="label" Text="{loc:T 'Align to'}" />
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding AlignTargets}" SelectedItem="{Binding AlignTargetChoice}"
+                                  ToolTip.Tip="{loc:T 'Align to'}" AutomationProperties.Name="{loc:T 'Align to'}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AlignTargetItem">
+                                    <TextBlock Text="{Binding Display}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
                 </controls:CollapsibleSection>
 

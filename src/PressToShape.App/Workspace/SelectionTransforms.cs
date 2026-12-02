@@ -13,7 +13,7 @@ namespace PressToShape.App.Workspace;
 /// A point text is always scaled uniformly and its font size and letter spacing scale with it (a text has no box of its own, see
 /// <see cref="TextShape"/>); an area text only changes its box.
 /// </summary>
-internal static class SelectionTransforms
+internal static partial class SelectionTransforms
 {
     /// <summary>The step of snapped rotation, in degrees.</summary>
     public const double SnapDegrees = 15;
@@ -390,6 +390,19 @@ internal static class SelectionTransforms
         if (degrees == 0)
         {
             return (x, y);
+        }
+
+        // Quarter turns are exact, so four of them bring a shape back to the very same place.
+        var quarters = degrees / 90;
+        if (Math.Abs(quarters) < 1e15 && quarters == Math.Floor(quarters))
+        {
+            return (((long)quarters % 4 + 4) % 4) switch
+            {
+                0 => (x, y),
+                1 => (-y, x),
+                2 => (-x, -y),
+                _ => (y, -x),
+            };
         }
 
         var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);

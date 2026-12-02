@@ -12,7 +12,8 @@ namespace PressToShape.App.Tests;
 public class RingMenuContentTests
 {
     private readonly ObjectMenuCommands _objects = new(
-        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
+        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(),
+        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
 
     private readonly EditMenuCommands _edit = new(
         Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());

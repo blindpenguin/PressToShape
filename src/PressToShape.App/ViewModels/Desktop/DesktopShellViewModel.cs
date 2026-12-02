@@ -18,7 +18,7 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
 
-        Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand);
+        Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand, ObjectCommands);
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
         MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands);
     }

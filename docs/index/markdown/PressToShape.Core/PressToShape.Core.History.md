@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-235`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-247`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -118,3 +118,7 @@ What a step of the history did. The app turns each value into a translated name.
 - `public ExpandLiveShape` - A live shape was turned into a plain path.
 - `public ReleaseLiveShape` - A live shape was released into its children.
 - `public ChangeLiveOperation` - The operation of a child of a live shape was changed.
+- `public RotateQuarter` - Shapes were turned by 90 degrees.
+- `public Flip` - Shapes were mirrored.
+- `public AlignShapes` - Shapes were aligned to each other or to the artboard.
+- `public DistributeShapes` - Shapes were spaced evenly.

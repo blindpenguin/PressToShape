@@ -436,3 +436,16 @@ _(no documentation)_
 - `public void ToUtf8_EmptyText_WritesNoTspan()` - _(no documentation)_
 - `public void ToUtf8_TextInAGroup_IsExportedInsideTheGroup()` - _(no documentation)_
 - `public void ToUtf8_NullMeasurer_Throws()` - _(no documentation)_
+
+## TransformedDrawingFileTests (class)
+
+`public class TransformedDrawingFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/TransformedDrawingFileTests.cs:12-58`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WriteThenRead_RotatedAndFlippedShapes_AreEqual()` - _(no documentation)_
+- `public void ToUtf8_RotatedShapes_TurnAroundTheirCenter()` - _(no documentation)_

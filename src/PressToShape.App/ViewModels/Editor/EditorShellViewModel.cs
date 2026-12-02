@@ -38,7 +38,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault));
+        State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow);
@@ -60,7 +60,31 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ConvertShapesToPathsCommand,
             ReversePathDirectionCommand,
             ConvertTextToPathCommand);
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes);
+        ObjectCommands = new ObjectMenuCommands(
+            GroupCommand,
+            UngroupCommand,
+            BringToFrontCommand,
+            BringForwardCommand,
+            SendBackwardCommand,
+            SendToBackCommand,
+            LockCommand,
+            UnlockAllCommand,
+            HideCommand,
+            ShowAllCommand,
+            RotateClockwiseCommand,
+            RotateCounterclockwiseCommand,
+            FlipHorizontalCommand,
+            FlipVerticalCommand,
+            AlignLeftCommand,
+            AlignCenterCommand,
+            AlignRightCommand,
+            AlignTopCommand,
+            AlignMiddleCommand,
+            AlignBottomCommand,
+            DistributeHorizontallyCommand,
+            DistributeVerticallyCommand);
+
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -78,17 +102,6 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             SelectAllCommand,
             DeselectCommand);
 
-        ObjectCommands = new ObjectMenuCommands(
-            GroupCommand,
-            UngroupCommand,
-            BringToFrontCommand,
-            BringForwardCommand,
-            SendBackwardCommand,
-            SendToBackCommand,
-            LockCommand,
-            UnlockAllCommand,
-            HideCommand,
-            ShowAllCommand);
 
         LiveShapeCommands = new LiveShapeMenuCommands(
             MakeLiveUnionCommand,
@@ -109,6 +122,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
         PathEditing.BusyChanged += (_, _) => NotifyObjectCommands();
         LiveShapes.BusyChanged += (_, _) => NotifyObjectCommands();
+        State.Align.Changed += (_, _) => NotifyTransformCommands();
         State.LiveResults.Failed += (_, _) => _ = ShowLiveShapeFailureAsync();
         Canvas.PropertyChanged += OnCanvasPropertyChanged;
         _session.PropertyChanged += (_, _) => NotifyDocumentNameChanged();
@@ -259,6 +273,9 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
                 NotifyObjectCommands();
                 LayerCommands.NotifyCanExecuteChanged();
                 break;
+            case nameof(EditorState.TextEdit):
+                NotifyTransformCommands();
+                break;
             case nameof(EditorState.ActiveLayerId):
                 NotifyPasteCommands();
                 LayerCommands.NotifyCanExecuteChanged();
@@ -298,6 +315,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         RemoveFromLiveShapeCommand.NotifyCanExecuteChanged();
         ExpandLiveShapeCommand.NotifyCanExecuteChanged();
         ReleaseLiveShapeCommand.NotifyCanExecuteChanged();
+        NotifyTransformCommands();
     }
 
     private void NotifyPasteCommands()

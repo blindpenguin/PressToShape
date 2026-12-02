@@ -90,6 +90,10 @@ internal static class HistoryStepNames
         HistoryStepType.ExpandLiveShape => N("Expand live shape"),
         HistoryStepType.ReleaseLiveShape => N("Release live shape"),
         HistoryStepType.ChangeLiveOperation => N("Change live shape mode"),
+        HistoryStepType.RotateQuarter => N("Rotate 90°"),
+        HistoryStepType.Flip => N("Flip"),
+        HistoryStepType.AlignShapes => N("Align"),
+        HistoryStepType.DistributeShapes => N("Distribute"),
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown history step type."),
     };
 }

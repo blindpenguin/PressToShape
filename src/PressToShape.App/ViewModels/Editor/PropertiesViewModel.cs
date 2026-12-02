@@ -28,6 +28,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private readonly SelectionEditor _editor;
     private readonly ObjectEditor _objects;
     private readonly PathMenuCommands _paths;
+    private readonly ObjectMenuCommands _objectCommands;
+    private IReadOnlyList<AlignTargetItem>? _alignTargets;
     private readonly RecentColors _recentColors = new();
 
     // While a color or the opacity slider is previewed, the preview is built on this document so every update starts from the same shapes.
@@ -39,6 +41,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     /// <param name="textMeasurer">Measures texts, so a point text follows a change of its font. Without one its box stays as it is.</param>
     /// <param name="fonts">The font families to choose from. Without one the font list is empty.</param>
     /// <param name="liveShapes">The editor behind the mode buttons of a child of a live shape. Without one they cannot run.</param>
+    /// <param name="objectCommands">The commands behind the rotate, flip, align and distribute buttons. The shell passes the ones it shares with the menus. Without them the buttons cannot run.</param>
     public PropertiesViewModel(
         EditorState state,
         SelectionEditor editor,
@@ -47,7 +50,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         PathMenuCommands? paths = null,
         ITextMeasurer? textMeasurer = null,
         IFontCatalog? fonts = null,
-        LiveShapeEditor? liveShapes = null)
+        LiveShapeEditor? liveShapes = null,
+        ObjectMenuCommands? objectCommands = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -57,6 +61,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         _editor = editor ?? throw new ArgumentNullException(nameof(editor));
         _objects = objects ?? new ObjectEditor(_state);
         _paths = paths ?? PathMenuCommands.Disabled;
+        _objectCommands = objectCommands ?? ObjectMenuCommands.Disabled;
 
         X = new NumberFieldViewModel(localizer, -MaxCoordinate, MaxCoordinate, value => Transform(HistoryStepType.ChangePosition, (shapes, frame) => SelectionTransforms.SetPosition(shapes, frame, value, null)));
         Y = new NumberFieldViewModel(localizer, -MaxCoordinate, MaxCoordinate, value => Transform(HistoryStepType.ChangePosition, (shapes, frame) => SelectionTransforms.SetPosition(shapes, frame, null, value)));
@@ -92,6 +97,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
+        _state.Align.Changed += (_, _) => OnPropertyChanged(nameof(AlignTargetChoice));
         RefreshValues();
     }
 
@@ -156,6 +162,35 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     /// <summary>The commands of the buttons of the Path Operations section. Each can run only when the same item of the Path menu can.</summary>
     public PathMenuCommands PathOperations => _paths;
+
+    /// <summary>The commands behind the rotate, flip, align and distribute buttons.</summary>
+    public ObjectMenuCommands TransformCommands => _objectCommands;
+
+    /// <summary>The entries of the Align to dropdown, with translated names. Rebuilt when the language changes.</summary>
+    public IReadOnlyList<AlignTargetItem> AlignTargets => _alignTargets ??= BuildAlignTargets();
+
+    /// <summary>What Align lines the objects up to. Two-way, and the setting is remembered.</summary>
+    public AlignTargetItem AlignTargetChoice
+    {
+        get => AlignTargets.First(item => item.Target == _state.Align.Target);
+        set
+        {
+            if (value is not null)
+            {
+                _state.Align.Target = value.Target;
+            }
+        }
+    }
+
+    private IReadOnlyList<AlignTargetItem> BuildAlignTargets() =>
+    [
+        new(AlignTarget.Selection, Localizer.T("Selection")),
+        new(AlignTarget.Artboard, Localizer.T("Artboard")),
+        new(AlignTarget.FirstSelected, Localizer.T("First selected")),
+        new(AlignTarget.LastSelected, Localizer.T("Last selected")),
+        new(AlignTarget.Largest, Localizer.T("Largest object")),
+        new(AlignTarget.Smallest, Localizer.T("Smallest object")),
+    ];
 
     /// <summary>Whether the selection header is shown: any tool that has at least one section.</summary>
     public bool ShowHeader => Sections != PropertiesSection.None;
@@ -442,3 +477,6 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         }
     }
 }
+
+/// <summary>One entry of the Align to dropdown.</summary>
+internal sealed record AlignTargetItem(AlignTarget Target, string Display);

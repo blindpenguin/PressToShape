@@ -37,6 +37,9 @@ internal sealed class AppSettings
     /// <summary>Whether the ruler guides are shown and snapped to (raw JSON value). Missing means on.</summary>
     public JsonElement? ShowGuides { get; set; }
 
+    /// <summary>What Align lines the objects up to: the text "selection" or "artboard" (raw JSON value). Missing or unknown means the selection.</summary>
+    public JsonElement? AlignTarget { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

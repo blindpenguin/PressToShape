@@ -558,6 +558,25 @@ _(no documentation)_
 - `public void ToPath_ZeroSizeShapes_GiveNoNaN()` - _(no documentation)_
 - `public void ToPath_PathGroupAndNull_AreNotConverted()` - _(no documentation)_
 
+## ShapeMirroringTests (class)
+
+`public class ShapeMirroringTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/ShapeMirroringTests.cs:7-120`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MirrorX_Rectangle_SwapsTheRadiiOfLeftAndRightCorners()` - _(no documentation)_
+- `public void MirrorX_Ellipse_ReturnsTheSameShape()` - _(no documentation)_
+- `public void MirrorX_Text_IsNotMirrored()` - _(no documentation)_
+- `public void MirrorX_Path_MirrorsAnchorsAndHandlesInsideTheUnchangedBox()` - _(no documentation)_
+- `public void MirrorX_CompoundClosedPath_KeepsTheSubPathStructure()` - _(no documentation)_
+- `public void MirrorX_TwiceOnPath_GivesTheOriginalNodes()` - _(no documentation)_
+- `public void MirrorX_Group_Throws()` - _(no documentation)_
+- `public void MirrorX_Null_Throws()` - _(no documentation)_
+
 ## ShapeRotationTests (class)
 
 `public class ShapeRotationTests`

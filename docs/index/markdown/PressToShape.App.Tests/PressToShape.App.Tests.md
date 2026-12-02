@@ -2,6 +2,28 @@
 
 Project: PressToShape.App.Tests
 
+## AlignPreferencesTests (class)
+
+`public sealed class AlignPreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/AlignPreferencesTests.cs:8-151`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Constructor_EmptyStore_UsesTheSelection()` - _(no documentation)_
+- `public void Target_SetToArtboard_IsRestoredByANewInstance()` - _(no documentation)_
+- `public void Target_SetBackToSelection_IsRestoredByANewInstance()` - _(no documentation)_
+- `public void Constructor_DamagedOrUnknownValue_UsesTheSelectionAndLeavesTheFileAlone(string stored)` - _(no documentation)_
+- `public void Target_UndefinedValue_IsIgnored()` - _(no documentation)_
+- `public void Changed_RaisedOnlyOnARealChange()` - _(no documentation)_
+- `public void Target_Changed_KeepsTheOtherSettingsEntries()` - _(no documentation)_
+- `public void InMemory_Changed_DoesNotTouchAnyStore()` - _(no documentation)_
+- `public void EditorState_WithoutPreferences_HasItsOwnInMemoryTarget()` - _(no documentation)_
+- `public void EditorState_WithPreferences_UsesThem()` - _(no documentation)_
+- `public void Target_EveryValue_IsStoredAsItsTextAndRestored(int value, string text)` - _(no documentation)_
+
 ## AppArchitectureTests (class)
 
 `public class AppArchitectureTests`
@@ -1499,7 +1521,7 @@ _(no documentation)_
 
 `public class DesktopShellKeyBindingTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:16-68`
+Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:17-169`
 
 _(no documentation)_
 
@@ -1507,6 +1529,11 @@ _(no documentation)_
 
 - `public void TheShell_HasAKeyBindingForCtrlShiftO_ThatIsTheConvertCommand()` - _(no documentation)_
 - `public void CtrlShiftO_WithARectangleSelected_ConvertsItToAPathAsOneStep()` - _(no documentation)_
+- `public void CtrlCloseBracket_WithAShapeSelected_RotatesItClockwiseAsOneStep()` - _(no documentation)_
+- `public void CtrlOpenBracket_WithAShapeSelected_RotatesItCounterclockwise()` - _(no documentation)_
+- `public void CtrlShiftH_WithAShapeSelected_FlipsItAsOneStep()` - _(no documentation)_
+- `public void RotateShortcut_WithNothingSelected_DoesNothing()` - _(no documentation)_
+- `public void RotateShortcut_WhileATextBoxHasFocus_IsLeftToTheTextBox()` - _(no documentation)_
 
 ## DesktopShellViewModelTests (class)
 
@@ -1850,6 +1877,28 @@ _(no documentation)_
 - `public void Tap_ThirdTapRightAfterADoubleTap_IsNotAnotherDoubleTap()` - _(no documentation)_
 - `public void Reset_ForgetsTheLastTap()` - _(no documentation)_
 - `public void Tap_TimeGoingBackwards_IsNotADoubleTap()` - _(no documentation)_
+
+## EditorShellTransformCommandsTests (class)
+
+`public sealed class EditorShellTransformCommandsTests`
+
+Source: `tests/PressToShape.App.Tests/EditorShellTransformCommandsTests.cs:14-185`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Commands_NothingSelected_AreAllDisabled()` - _(no documentation)_
+- `public void Commands_SelectionTarget_FollowTheNumberOfSelectedObjects(int count, bool quarter, bool align, bool distribute)` - _(no documentation)_
+- `public void Commands_ArtboardTarget_AlignNeedsOneObjectAndDistributeStillThree()` - _(no documentation)_
+- `public void AlignCommands_TargetChanged_RaiseCanExecuteChangedAtOnce()` - _(no documentation)_
+- `public void SelectionChange_RaisesCanExecuteChanged()` - _(no documentation)_
+- `public void RotateClockwise_Executed_ChangesTheDocumentAndNamesTheStep()` - _(no documentation)_
+- `public void FlipHorizontal_Executed_MirrorsTheShapes()` - _(no documentation)_
+- `public void AlignLeft_Executed_AlignsAndUndoRestores()` - _(no documentation)_
+- `public void DistributeHorizontally_Executed_SpacesTheShapes()` - _(no documentation)_
+- `public void Commands_DuringADrag_AreDisabledAndComeBackAfterwards()` - _(no documentation)_
+- `public void Commands_WhileATextIsEdited_AreDisabled()` - _(no documentation)_
 
 ## EditorShellViewModelRingTests (class)
 
@@ -2497,7 +2546,7 @@ The application of the headless UI tests: the real theme and control styles, but
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-244`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-245`
 
 _(no documentation)_
 
@@ -3067,7 +3116,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-755`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-768`
 
 _(no documentation)_
 
@@ -3119,6 +3168,20 @@ _(no documentation)_
 - `public void EditItems_KeepTheirGestureHints()` - _(no documentation)_
 - `public void PreferencesItem_RunsTheCommand_AndHasNoGesture()` - _(no documentation)_
 - `public void PreferencesItem_FollowsTheAvailabilityOfItsCommand()` - _(no documentation)_
+
+## MenuBarViewModelTransformTests (class)
+
+`public class MenuBarViewModelTransformTests`
+
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-112`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ObjectMenu_TransformAndAlignItems_RunTheirCommandAndFollowItsState(string header, string command, string? gesture)` - _(no documentation)_
+- `public void ObjectMenu_AlignSubmenu_HasTheSixAlignAndTheTwoDistributeItems()` - _(no documentation)_
+- `public void ObjectMenu_AlignSubmenu_SitsRightAfterTransform()` - _(no documentation)_
 
 ## MenuItemViewModelTests (class)
 
@@ -3406,7 +3469,7 @@ _(no documentation)_
 
 `public class OverflowMenuViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/OverflowMenuViewModelTests.cs:11-301`
+Source: `tests/PressToShape.App.Tests/OverflowMenuViewModelTests.cs:11-303`
 
 _(no documentation)_
 
@@ -4025,6 +4088,23 @@ _(no documentation)_
 - `public void Sections_ToolWithoutProperties_HidesEverythingAndShowsTheHint()` - _(no documentation)_
 - `public void ActiveTool_Switched_KeepsExpansionAndFieldValues()` - _(no documentation)_
 
+## PropertiesViewModelTransformTests (class)
+
+`public class PropertiesViewModelTransformTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTransformTests.cs:9-85`
+
+_(no documentation)_
+
+**Members**
+
+- `public void AlignTargets_HaveTheSixEntriesInOrder()` - _(no documentation)_
+- `public void AlignTargetChoice_FollowsThePreference()` - _(no documentation)_
+- `public void AlignTargetChoice_Set_WritesThePreference()` - _(no documentation)_
+- `public void AlignTargetChoice_PreferenceChanged_RaisesPropertyChanged()` - _(no documentation)_
+- `public void TransformCommands_Given_AreTheOnesOfTheShell()` - _(no documentation)_
+- `public void TransformCommands_NotGiven_CannotRun()` - _(no documentation)_
+
 ## PropertiesViewNodeTests (class)
 
 `public class PropertiesViewNodeTests`
@@ -4102,6 +4182,20 @@ _(no documentation)_
 - `public void FontList_ChoosingAFontInTheBox_ChangesTheTextAndKeepsTheSelection()` - _(no documentation)_
 - `public void FontList_ChoosingFontsOneAfterTheOther_DoesNotThrow()` - _(no documentation)_
 - `public void FontList_LeavingAFontThatIsNotInstalled_ChangesTheTextAndDoesNotLoop()` - _(no documentation)_
+
+## PropertiesViewTransformTests (class)
+
+`public class PropertiesViewTransformTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewTransformTests.cs:18-117`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Buttons_AreShownAndBoundToTheirCommand(string name, string command)` - _(no documentation)_
+- `public void Buttons_OnTheTabletLayout_StayInsideThePanel()` - _(no documentation)_
+- `public void AlignToDropdown_ShowsTheSixEntriesAndWritesThePreference()` - _(no documentation)_
 
 ## RadiusHandlesTests (class)
 
@@ -4227,7 +4321,7 @@ _(no documentation)_
 
 `public class RingMenuContentTests`
 
-Source: `tests/PressToShape.App.Tests/RingMenuContentTests.cs:12-112`
+Source: `tests/PressToShape.App.Tests/RingMenuContentTests.cs:12-113`
 
 _(no documentation)_
 
@@ -4345,6 +4439,30 @@ _(no documentation)_
 - `public void HugeLength_IsCapped()` - _(no documentation)_
 - `public void Output_IsDeterministic()` - _(no documentation)_
 
+## SelectionAlignmentTests (class)
+
+`public class SelectionAlignmentTests`
+
+Source: `tests/PressToShape.App.Tests/SelectionAlignmentTests.cs:9-144`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SelectionBounds_Units_GivesTheBoxAroundAll()` - _(no documentation)_
+- `public void SelectionBounds_NoUnits_GivesAnEmptyBox()` - _(no documentation)_
+- `public void Align_ToTheSelection_HorizontalTypesMoveOnlyX()` - _(no documentation)_
+- `public void Align_ToTheSelection_VerticalTypesMoveOnlyY()` - _(no documentation)_
+- `public void Align_Middle_PutsTheCentersOnTheMiddleOfTheTarget()` - _(no documentation)_
+- `public void Align_ToTheArtboard_UsesTheArtboardEdges()` - _(no documentation)_
+- `public void Align_AlreadyAligned_GivesZeroOffsets()` - _(no documentation)_
+- `public void Distribute_ThreeUnits_MakesTheGapsEqualAndKeepsTheOuterOnes()` - _(no documentation)_
+- `public void Distribute_FiveUnitsVertically_SpacesThemEvenly()` - _(no documentation)_
+- `public void Distribute_UnsortedInput_GivesOffsetsInInputOrder()` - _(no documentation)_
+- `public void Distribute_OverlappingUnits_UsesANegativeGap()` - _(no documentation)_
+- `public void Distribute_EvenlySpacedAlready_GivesZeroOffsets()` - _(no documentation)_
+- `public void Distribute_FewerThanThreeUnits_GivesZeroOffsets()` - _(no documentation)_
+
 ## SelectionAndPropertiesIntegrationTests (class)
 
 `public class SelectionAndPropertiesIntegrationTests`
@@ -4440,6 +4558,46 @@ _(no documentation)_
 - `public void Duplicate_MemberOfAnEnteredGroup_LandsInTheSameGroup()` - _(no documentation)_
 - `public void Cut_GroupMembers_RemovesTheGroupWhenItBecomesEmpty()` - _(no documentation)_
 - `public void Cut_Group_PutsTheWholeGroupOnTheClipboard()` - _(no documentation)_
+
+## SelectionEditorTransformTests (class)
+
+`public class SelectionEditorTransformTests`
+
+Source: `tests/PressToShape.App.Tests/SelectionEditorTransformTests.cs:13-446`
+
+_(no documentation)_
+
+**Members**
+
+- `public void RotateQuarter_Selection_IsOneStepAndKeepsTheSelection()` - _(no documentation)_
+- `public void RotateQuarter_Undo_RestoresTheDocument()` - _(no documentation)_
+- `public void RotateQuarter_NothingSelected_AddsNoStep()` - _(no documentation)_
+- `public void RotateQuarter_Group_TurnsItsLeavesAroundTheGroupCenter()` - _(no documentation)_
+- `public void Flip_Selection_IsOneStepWithItsName()` - _(no documentation)_
+- `public void Flip_LiveShape_MirrorsItsChildren()` - _(no documentation)_
+- `public void AlignSelection_SelectionTarget_MovesToTheCommonEdge()` - _(no documentation)_
+- `public void AlignSelection_ArtboardTarget_AlignsASingleShape()` - _(no documentation)_
+- `public void AlignSelection_RotatedShape_UsesItsVisibleBounds()` - _(no documentation)_
+- `public void AlignSelection_AlreadyAligned_AddsNoStep()` - _(no documentation)_
+- `public void AlignSelection_Group_MovesItsLeavesTogether()` - _(no documentation)_
+- `public void AlignSelection_LiveShape_MovesThroughItsChildren()` - _(no documentation)_
+- `public void AlignSelection_GroupAndItsMemberSelected_CountsAsOneObject()` - _(no documentation)_
+- `public void AlignSelection_LockedShape_IsNeverTouched()` - _(no documentation)_
+- `public void AlignSelection_Undo_RestoresTheDocument()` - _(no documentation)_
+- `public void DistributeSelection_ThreeShapes_SpacesThemEvenly()` - _(no documentation)_
+- `public void DistributeSelection_AlreadyEven_AddsNoStep()` - _(no documentation)_
+- `public void CanAlignAndCanDistribute_SelectionTarget_FollowTheNumberOfObjects(int count, bool canAlign, bool canDistribute)` - _(no documentation)_
+- `public void CanAlign_ArtboardTarget_NeedsOneObject(int count, bool canAlign)` - _(no documentation)_
+- `public void CanAlign_TargetChanged_FollowsTheNewTarget()` - _(no documentation)_
+- `public void CanDistribute_ArtboardTargetWithTwoShapes_IsFalse()` - _(no documentation)_
+- `public void AlignSelection_FirstSelected_KeepsTheFirstClickedObjectInPlace()` - _(no documentation)_
+- `public void AlignSelection_LastSelected_KeepsTheLastClickedObjectInPlace()` - _(no documentation)_
+- `public void AlignSelection_LastSelected_FollowsAToggledSelection()` - _(no documentation)_
+- `public void AlignSelection_Largest_AlignsToTheLargestObject()` - _(no documentation)_
+- `public void AlignSelection_Smallest_AlignsToTheSmallestObject()` - _(no documentation)_
+- `public void AlignSelection_EqualAreas_TheLowestInTheStackIsTheKeyObject(bool largest)` - _(no documentation)_
+- `public void CanAlign_KeyObjectTargetsAndSelection_NeedTwoObjects(int value)` - _(no documentation)_
+- `public void DistributeSelection_KeyObjectTarget_IsIgnored(int value)` - _(no documentation)_
 
 ## SelectionGeometryTests (class)
 
@@ -4598,6 +4756,29 @@ _(no documentation)_
 - `public void Format_English_GivesTheCountText(int count, string expected)` - _(no documentation)_
 - `public void Format_German_UsesTheTranslations()` - _(no documentation)_
 - `public void Format_ChangesWithTheLanguageOfTheLocalizer()` - _(no documentation)_
+
+## SelectionTransformsQuarterTests (class)
+
+`public class SelectionTransformsQuarterTests`
+
+Source: `tests/PressToShape.App.Tests/SelectionTransformsQuarterTests.cs:10-245`
+
+_(no documentation)_
+
+**Members**
+
+- `public void RotateQuarter_SingleShape_TurnsInPlaceByNinetyDegrees()` - _(no documentation)_
+- `public void RotateQuarter_Counterclockwise_SubtractsNinetyDegrees()` - _(no documentation)_
+- `public void RotateQuarter_SeveralShapes_TurnAsOneUnitAroundTheFrameCenter()` - _(no documentation)_
+- `public void RotateQuarter_FourTurns_AreTheIdentity()` - _(no documentation)_
+- `public void RotateQuarter_ClockwiseThenCounterclockwise_IsTheIdentity()` - _(no documentation)_
+- `public void Flip_RectangleWithRotation_MirrorsTheCorners(bool horizontal)` - _(no documentation)_
+- `public void Flip_Path_MirrorsEveryNodeOnScreen(bool horizontal, double rotation)` - _(no documentation)_
+- `public void Flip_Ellipse_MirrorsTheCenter()` - _(no documentation)_
+- `public void Flip_Text_MovesTheBoxAndKeepsTheGlyphsReadable(bool horizontal)` - _(no documentation)_
+- `public void Flip_TwiceOnTheSameAxis_IsTheIdentity(bool horizontal)` - _(no documentation)_
+- `public void Flip_SingleShape_MirrorsInPlace()` - _(no documentation)_
+- `public void Flip_HugeCoordinates_ReturnsTheInput()` - _(no documentation)_
 
 ## SelectionTransformsTests (class)
 
@@ -5570,7 +5751,7 @@ _(no documentation)_
 
 `public class ToolbarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:9-167`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-174`
 
 _(no documentation)_
 
@@ -5587,6 +5768,20 @@ _(no documentation)_
 - `public void Button_FollowsTheCommandsCanExecute()` - _(no documentation)_
 - `public void Button_WithoutACommand_IsDisabled()` - _(no documentation)_
 - `public void UndoAndRedoButtons_UseTheGivenCommands()` - _(no documentation)_
+
+## ToolbarViewModelTransformTests (class)
+
+`public class ToolbarViewModelTransformTests`
+
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTransformTests.cs:9-75`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Buttons_RunTheirCommandAndAreEnabledLikeIt(string name, string command)` - _(no documentation)_
+- `public void OtherActions_HaveBothDistributeButtonsBeforeExport()` - _(no documentation)_
+- `public void Export_StillHasNoCommand()` - _(no documentation)_
 
 ## ToolboxViewModelTests (class)
 
