@@ -18,6 +18,9 @@ internal enum ObjectRowType
     /// <summary>A live shape, which has rows for its children below it.</summary>
     LiveShape,
 
+    /// <summary>A generator, which has its sources below it.</summary>
+    Generator,
+
     /// <summary>A path.</summary>
     Path,
 

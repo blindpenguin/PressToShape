@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
@@ -151,6 +152,11 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Op { get; set; }
 
+    // Only for a generator, which is a group: its settings. The children are its sources, and "opacity" is its own.
+    [JsonPropertyName("generator")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GeneratorDto? Generator { get; set; }
+
     // Only for a group: its children, bottom first. A group has no box and no rotation in the file, and an appearance only if it is live.
     [JsonPropertyName("children")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -200,6 +206,16 @@ internal sealed class ShapeDto
     [JsonPropertyName("letterSpacing")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? LetterSpacing { get; set; }
+}
+
+// The settings of a generator. Every entry but the origin is written only when it differs from the default.
+internal sealed class GeneratorDto
+{
+    [JsonPropertyName("originX")] public double? OriginX { get; set; }
+
+    [JsonPropertyName("originY")] public double? OriginY { get; set; }
+
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Values { get; set; }
 }
 
 // A sub-path of a compound path: its nodes and whether it is closed (written only when it is, missing means open).

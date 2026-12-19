@@ -523,8 +523,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return true;
         }
 
-        // Escape during the drag of a radius handle puts the radii back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGuideDragging))
+        // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGeneratorDragging || _interaction.IsGuideDragging))
         {
             _interaction.Abort();
             return true;

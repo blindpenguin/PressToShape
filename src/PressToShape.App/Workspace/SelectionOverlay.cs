@@ -31,6 +31,9 @@ internal sealed record SelectionOverlay(
     /// </summary>
     public IReadOnlyList<ScreenRadiusHandle> RadiusHandles { get; init; } = [];
 
+    /// <summary>The layout handles of the one selected generator (Select tool only). Empty for anything else.</summary>
+    public IReadOnlyList<ScreenPoint> GeneratorHandles { get; init; } = [];
+
     /// <summary>The side of a handle in screen pixels.</summary>
     public const double HandleSize = 8;
 
@@ -118,7 +121,15 @@ internal sealed record SelectionOverlay(
             ToScreen(SelectionGeometry.HandlePosition(frame, HandleType.Top, zoomPercent)),
             ToScreen(SelectionGeometry.HandlePosition(frame, HandleType.Rotate, zoomPercent)));
 
-        return new SelectionOverlay(outlines, frameBox, handles, link, box, entered) { RadiusHandles = radiusHandles };
+        var generatorHandles = shapes is [GroupShape { Generator: { } settings }]
+            ? Workspace.GeneratorHandles.Positions(settings, zoomPercent).Select(handle => ToScreen((handle.X, handle.Y))).ToList()
+            : [];
+
+        return new SelectionOverlay(outlines, frameBox, handles, link, box, entered)
+        {
+            RadiusHandles = radiusHandles,
+            GeneratorHandles = generatorHandles,
+        };
     }
 
     // Only one selected rectangle has radius handles, and only when it is big enough on the screen to leave its resize handles reachable.

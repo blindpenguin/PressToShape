@@ -12,22 +12,22 @@
     {
       "Name": "PressToShape.App",
       "Path": "src/PressToShape.App/PressToShape.App.csproj",
-      "SymbolCount": 4426,
-      "RelationshipCount": 16297,
-      "XamlFileCount": 35
+      "SymbolCount": 4677,
+      "RelationshipCount": 17643,
+      "XamlFileCount": 36
     },
     {
       "Name": "PressToShape.App.Tests",
       "Path": "tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj",
-      "SymbolCount": 4847,
-      "RelationshipCount": 44996,
+      "SymbolCount": 4941,
+      "RelationshipCount": 45715,
       "XamlFileCount": 0
     },
     {
       "Name": "PressToShape.Benchmarks",
       "Path": "tests/PressToShape.Benchmarks/PressToShape.Benchmarks.csproj",
-      "SymbolCount": 57,
-      "RelationshipCount": 271,
+      "SymbolCount": 65,
+      "RelationshipCount": 325,
       "XamlFileCount": 0
     },
     {
@@ -40,15 +40,15 @@
     {
       "Name": "PressToShape.Core",
       "Path": "src/PressToShape.Core/PressToShape.Core.csproj",
-      "SymbolCount": 860,
-      "RelationshipCount": 3479,
+      "SymbolCount": 1090,
+      "RelationshipCount": 4426,
       "XamlFileCount": 0
     },
     {
       "Name": "PressToShape.Core.Tests",
       "Path": "tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj",
-      "SymbolCount": 1510,
-      "RelationshipCount": 12656,
+      "SymbolCount": 1575,
+      "RelationshipCount": 13326,
       "XamlFileCount": 0
     },
     {
@@ -66,7 +66,7 @@
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 12699,
-  "RelationshipCount": 79587,
+  "SymbolCount": 13347,
+  "RelationshipCount": 83323,
   "Warnings": []
 }

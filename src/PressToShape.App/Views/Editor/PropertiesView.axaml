@@ -218,111 +218,115 @@
                 </controls:CollapsibleSection>
 
                 <controls:CollapsibleSection Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
-                    <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Fill'}" />
-                        <Button x:Name="FillSwatchButton" Grid.Row="0" Grid.Column="1" Classes="swatchButton" IsEnabled="{Binding Fill.IsEnabled}"
-                                ToolTip.Tip="{loc:T 'Fill color'}" AutomationProperties.Name="{loc:T 'Fill color'}">
-                            <Button.Flyout>
-                                <Flyout Placement="LeftEdgeAlignedTop" Opened="OnFillFlyoutOpened" Closed="OnFillFlyoutClosed">
-                                    <StackPanel Spacing="8">
-                                        <ColorView x:Name="FillColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
-                                                   ColorChanged="OnFillColorChanged" AutomationProperties.Name="{loc:T 'Fill color'}" />
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <Button Content="{loc:T 'Add to palette'}" Click="OnFillAddToPaletteClick" />
-                                            <Button Content="{loc:T 'Pick from canvas'}" Click="OnFillPickClick" />
+                    <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                        <!-- A grid of their own, so that no space is left when a generator hides them. -->
+                        <Grid Grid.Row="0" Grid.ColumnSpan="3" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8"
+                              IsVisible="{Binding ShowFillAndStroke}">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Fill'}" />
+                            <Button x:Name="FillSwatchButton" Grid.Row="0" Grid.Column="1" Classes="swatchButton" IsEnabled="{Binding Fill.IsEnabled}"
+                                    ToolTip.Tip="{loc:T 'Fill color'}" AutomationProperties.Name="{loc:T 'Fill color'}">
+                                <Button.Flyout>
+                                    <Flyout Placement="LeftEdgeAlignedTop" Opened="OnFillFlyoutOpened" Closed="OnFillFlyoutClosed">
+                                        <StackPanel Spacing="8">
+                                            <ColorView x:Name="FillColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
+                                                       ColorChanged="OnFillColorChanged" AutomationProperties.Name="{loc:T 'Fill color'}" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Button Content="{loc:T 'Add to palette'}" Click="OnFillAddToPaletteClick" />
+                                                <Button Content="{loc:T 'Pick from canvas'}" Click="OnFillPickClick" />
+                                            </StackPanel>
+                                            <TextBlock Classes="label" Text="{loc:T 'Recent colors'}" />
+                                            <ItemsControl ItemsSource="{Binding RecentColors}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" MaxWidth="260" /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="coreShapes:Color">
+                                                        <Button Classes="swatchButton" Click="OnFillRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
+                                                            <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
                                         </StackPanel>
-                                        <TextBlock Classes="label" Text="{loc:T 'Recent colors'}" />
-                                        <ItemsControl ItemsSource="{Binding RecentColors}">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" MaxWidth="260" /></ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate x:DataType="coreShapes:Color">
-                                                    <Button Classes="swatchButton" Click="OnFillRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
-                                                        <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
-                                                    </Button>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </StackPanel>
-                                </Flyout>
-                            </Button.Flyout>
-                            <Panel>
-                                <Border Classes="swatch" Background="{Binding Fill.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}"
-                                        IsVisible="{Binding Fill.HasColor}" />
-                                <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Fill.HasColor}">
-                                    <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Fill.IsMixed}" />
-                                </Border>
-                            </Panel>
-                        </Button>
-                        <CheckBox Grid.Row="0" Grid.Column="2" Margin="8,0,0,0" Content="{loc:T 'None'}"
-                                  IsChecked="{Binding Fill.IsNone, Mode=OneWay}" IsEnabled="{Binding Fill.IsEnabled}"
-                                  Click="OnFillNoneClick" AutomationProperties.Name="{loc:T 'No fill'}" />
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Panel>
+                                    <Border Classes="swatch" Background="{Binding Fill.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}"
+                                            IsVisible="{Binding Fill.HasColor}" />
+                                    <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Fill.HasColor}">
+                                        <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Fill.IsMixed}" />
+                                    </Border>
+                                </Panel>
+                            </Button>
+                            <CheckBox Grid.Row="0" Grid.Column="2" Margin="8,0,0,0" Content="{loc:T 'None'}"
+                                      IsChecked="{Binding Fill.IsNone, Mode=OneWay}" IsEnabled="{Binding Fill.IsEnabled}"
+                                      Click="OnFillNoneClick" AutomationProperties.Name="{loc:T 'No fill'}" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke'}" />
-                        <Button x:Name="StrokeSwatchButton" Grid.Row="1" Grid.Column="1" Classes="swatchButton" IsEnabled="{Binding Stroke.IsEnabled}"
-                                ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
-                            <Button.Flyout>
-                                <Flyout Placement="LeftEdgeAlignedTop" Opened="OnStrokeFlyoutOpened" Closed="OnStrokeFlyoutClosed">
-                                    <StackPanel Spacing="8">
-                                        <ColorView x:Name="StrokeColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
-                                                   ColorChanged="OnStrokeColorChanged" AutomationProperties.Name="{loc:T 'Stroke color'}" />
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <Button Content="{loc:T 'Add to palette'}" Click="OnStrokeAddToPaletteClick" />
-                                            <Button Content="{loc:T 'Pick from canvas'}" Click="OnStrokePickClick" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke'}" />
+                            <Button x:Name="StrokeSwatchButton" Grid.Row="1" Grid.Column="1" Classes="swatchButton" IsEnabled="{Binding Stroke.IsEnabled}"
+                                    ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
+                                <Button.Flyout>
+                                    <Flyout Placement="LeftEdgeAlignedTop" Opened="OnStrokeFlyoutOpened" Closed="OnStrokeFlyoutClosed">
+                                        <StackPanel Spacing="8">
+                                            <ColorView x:Name="StrokeColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
+                                                       ColorChanged="OnStrokeColorChanged" AutomationProperties.Name="{loc:T 'Stroke color'}" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Button Content="{loc:T 'Add to palette'}" Click="OnStrokeAddToPaletteClick" />
+                                                <Button Content="{loc:T 'Pick from canvas'}" Click="OnStrokePickClick" />
+                                            </StackPanel>
+                                            <TextBlock Classes="label" Text="{loc:T 'Recent colors'}" />
+                                            <ItemsControl ItemsSource="{Binding RecentColors}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" MaxWidth="260" /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="coreShapes:Color">
+                                                        <Button Classes="swatchButton" Click="OnStrokeRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
+                                                            <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
                                         </StackPanel>
-                                        <TextBlock Classes="label" Text="{loc:T 'Recent colors'}" />
-                                        <ItemsControl ItemsSource="{Binding RecentColors}">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" MaxWidth="260" /></ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate x:DataType="coreShapes:Color">
-                                                    <Button Classes="swatchButton" Click="OnStrokeRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
-                                                        <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
-                                                    </Button>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </StackPanel>
-                                </Flyout>
-                            </Button.Flyout>
-                            <Panel>
-                                <Border Classes="swatch" Background="{Binding Stroke.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}"
-                                        IsVisible="{Binding Stroke.HasColor}" />
-                                <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Stroke.HasColor}">
-                                    <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Stroke.IsMixed}" />
-                                </Border>
-                            </Panel>
-                        </Button>
-                        <CheckBox Grid.Row="1" Grid.Column="2" Margin="8,0,0,0" Content="{loc:T 'None'}"
-                                  IsChecked="{Binding Stroke.IsNone, Mode=OneWay}" IsEnabled="{Binding Stroke.IsEnabled}"
-                                  Click="OnStrokeNoneClick" AutomationProperties.Name="{loc:T 'No stroke'}" />
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Panel>
+                                    <Border Classes="swatch" Background="{Binding Stroke.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}"
+                                            IsVisible="{Binding Stroke.HasColor}" />
+                                    <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Stroke.HasColor}">
+                                        <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Stroke.IsMixed}" />
+                                    </Border>
+                                </Panel>
+                            </Button>
+                            <CheckBox Grid.Row="1" Grid.Column="2" Margin="8,0,0,0" Content="{loc:T 'None'}"
+                                      IsChecked="{Binding Stroke.IsNone, Mode=OneWay}" IsEnabled="{Binding Stroke.IsEnabled}"
+                                      Click="OnStrokeNoneClick" AutomationProperties.Name="{loc:T 'No stroke'}" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke width'}" />
-                        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="field" Width="96" HorizontalAlignment="Left"
-                                 Text="{Binding StrokeWidth.Text}" IsEnabled="{Binding StrokeWidth.IsEnabled}" Tag="{Binding StrokeWidth}"
-                                 AutomationProperties.Name="{loc:T 'Stroke width'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke width'}" />
+                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="field" Width="96" HorizontalAlignment="Left"
+                                     Text="{Binding StrokeWidth.Text}" IsEnabled="{Binding StrokeWidth.IsEnabled}" Tag="{Binding StrokeWidth}"
+                                     AutomationProperties.Name="{loc:T 'Stroke width'}">
+                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
+                            </TextBox>
 
-                        <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="2">
-                            <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke cap'}" AutomationProperties.Name="{loc:T 'Stroke cap'}">
-                                <materialIcons:MaterialIcon Kind="VectorLine" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                            </Button>
-                            <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke join'}" AutomationProperties.Name="{loc:T 'Stroke join'}">
-                                <materialIcons:MaterialIcon Kind="VectorPolyline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                            </Button>
-                            <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke alignment'}" AutomationProperties.Name="{loc:T 'Stroke alignment'}">
-                                <materialIcons:MaterialIcon Kind="FormatLineStyle" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                            </Button>
-                            <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Dashes'}" AutomationProperties.Name="{loc:T 'Dashes'}">
-                                <materialIcons:MaterialIcon Kind="Equal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                            </Button>
-                        </StackPanel>
+                            <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="2">
+                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke cap'}" AutomationProperties.Name="{loc:T 'Stroke cap'}">
+                                    <materialIcons:MaterialIcon Kind="VectorLine" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                </Button>
+                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke join'}" AutomationProperties.Name="{loc:T 'Stroke join'}">
+                                    <materialIcons:MaterialIcon Kind="VectorPolyline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                </Button>
+                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke alignment'}" AutomationProperties.Name="{loc:T 'Stroke alignment'}">
+                                    <materialIcons:MaterialIcon Kind="FormatLineStyle" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                </Button>
+                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Dashes'}" AutomationProperties.Name="{loc:T 'Dashes'}">
+                                    <materialIcons:MaterialIcon Kind="Equal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Text="{loc:T 'Palette'}" VerticalAlignment="Top" Margin="0,2,0,0" />
-                        <Panel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2">
+                        <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Palette'}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                        <Panel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
                             <ItemsControl x:Name="PaletteStrip" ItemsSource="{Binding Palette.Swatches}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
@@ -343,8 +347,8 @@
                             <TextBlock Classes="secondary" Text="{loc:T 'No swatches yet.'}" IsVisible="{Binding Palette.IsEmpty}" />
                         </Panel>
 
-                        <TextBlock Grid.Row="5" Grid.Column="0" Classes="label" Text="{loc:T 'Opacity'}" />
-                        <Grid Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Opacity'}" />
+                        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto">
                             <Slider x:Name="OpacitySlider" Grid.Column="0" Minimum="0" Maximum="100"
                                     Value="{Binding OpacitySliderValue, Mode=OneWay}" IsEnabled="{Binding OpacityPercent.IsEnabled}"
                                     AutomationProperties.Name="{loc:T 'Opacity'}" />
@@ -356,6 +360,8 @@
                         </Grid>
                     </Grid>
                 </controls:CollapsibleSection>
+
+                <local:GeneratorPanelView DataContext="{Binding Generator}" IsVisible="{Binding $parent[UserControl].((vm:PropertiesViewModel)DataContext).ShowGenerator}" />
 
                 <controls:CollapsibleSection Header="{loc:T 'Path'}" IsExpanded="{Binding IsPathExpanded}" IsVisible="{Binding ShowPath}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">

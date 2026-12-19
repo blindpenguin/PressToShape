@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml;
+using PressToShape.Core.Generators;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 
@@ -101,6 +102,12 @@ public static partial class SvgExport
             shape = result;
         }
 
+        if (shape is GroupShape { Generator: not null } generator)
+        {
+            WriteGenerator(writer, generator, measurer);
+            return;
+        }
+
         switch (shape)
         {
             case GroupShape group:
@@ -180,6 +187,23 @@ public static partial class SvgExport
         if (shape is TextShape textShape)
         {
             WriteTextLines(writer, textShape, measurer);
+        }
+
+        writer.WriteEndElement();
+    }
+
+    // A generator is a group with its opacity that holds one plain element for each shape of its copies. Its sources are not written.
+    private static void WriteGenerator(XmlWriter writer, GroupShape generator, ITextMeasurer measurer)
+    {
+        writer.WriteStartElement("g", SvgNamespace);
+        if (generator.Appearance.Opacity < 1)
+        {
+            writer.WriteAttributeString("opacity", Number(generator.Appearance.Opacity));
+        }
+
+        foreach (var shape in GeneratorCopies.Complete(generator).Copies.SelectMany(copy => copy))
+        {
+            WriteShape(writer, shape, measurer);
         }
 
         writer.WriteEndElement();

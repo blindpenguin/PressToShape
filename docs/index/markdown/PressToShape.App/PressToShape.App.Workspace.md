@@ -171,6 +171,7 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
 - `public bool IsRadiusDragging { get; }` - Whether a radius handle is being dragged.
 - `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
+- `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
@@ -182,12 +183,12 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public bool DiscardPen()` - Drops the unfinished path of the Pen (the Escape key). Returns whether there was one.
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
 - `public void BeginGuideFromRuler(GuideOrientation orientation)` - Starts the making of a guide from a ruler: a new guide follows the pointer. Guides are shown from now on, because a new guide would be invisible otherwise. Moves arrive through PressToShape.App.Workspace.CanvasInteraction.PointerMoved, the end through PressToShape.App.Workspace.CanvasInteraction.EndGuideDrag.
-- `public bool IsDragging { get; }` - Whether a drag is in progress.
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
+- `public bool IsDragging { get; }` - Whether a drag is in progress.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
-- `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
+- `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The pointer moved to this document position. Does nothing without a drag.
@@ -211,6 +212,7 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapMoveTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapResizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionTextTests.Scene`
+- Injected into `PressToShape.App.Tests.GeneratorDragTests.Fixture`
 
 ## CanvasKey (enum)
 
@@ -245,14 +247,15 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 ## CanvasScene (class)
 
-`internal static class CanvasScene`
+`internal partial static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.cs:13-155`
+Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:12-85`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
 **Members**
 
+- `public bool HasFadedGenerator(Document document)` - Whether a generator that is faded is in the document.
 - `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
 - `public ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)` - Converts one shape, for example a shape that is still being drawn and is not in a document.
 
@@ -549,6 +552,9 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapMoveTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapResizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionTextTests.Scene`
+- Injected into `PressToShape.App.Tests.GeneratorColorsViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.GeneratorDragTests.Fixture`
+- Injected into `PressToShape.App.Tests.GeneratorPanelViewModelTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayerEditorTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelLayerTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelTests.Fixture`
@@ -556,6 +562,8 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
@@ -570,6 +578,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DocumentSession`
+- Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.NodeEditor`
@@ -589,6 +598,74 @@ The line a flip mirrors on, through the center of the selection.
 
 - `public Horizontal` - Left and right swap: the mirror line is vertical.
 - `public Vertical` - Top and bottom swap: the mirror line is horizontal.
+
+## GeneratorEditor (class)
+
+`internal sealed class GeneratorEditor`
+
+Source: `src/PressToShape.App/Workspace/GeneratorEditor.cs:21-214`
+
+The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing. A drag of a setting shows every value with PressToShape.App.Workspace.GeneratorEditor.Preview and records one step with PressToShape.App.Workspace.GeneratorEditor.Commit.
+
+**Members**
+
+- `public GeneratorEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null, Func<int>? seedSource = null)` - _(no documentation)_
+- `public bool CanMake { get; }` - Whether the selection can become the sources of a new generator.
+- `public bool CanAdd { get; }` - Whether the selection is one generator and one or more shapes that can become its sources.
+- `public bool CanRemove { get; }` - Whether every selected shape is a source that can be taken out of its generator.
+- `public bool CanChange { get; }` - Whether one generator that is shown and not locked is selected, so it can be shuffled, expanded, released and changed.
+- `public GroupShape? Selected { get; }` - The one selected generator that is shown and not locked, or null.
+- `public Task MakeAsync()` - Replaces the selected shapes with a generator.
+- `public Task AddAsync()` - Moves the selected shapes into the selected generator.
+- `public Task RemoveAsync()` - Moves the selected sources out of their generators. They stay selected.
+- `public Task ShuffleAsync()` - Gives the selected generator a new seed.
+- `public Task ExpandAsync()` - Replaces the selected generator with a group of its copies.
+- `public Task ReleaseAsync()` - Replaces the selected generator with its sources.
+- `public bool Change(Func<GeneratorSettings, GeneratorSettings> change)` - Changes the settings of the selected generator as one step.
+- `public bool Preview(Func<GeneratorSettings, GeneratorSettings> change)` - Shows the changed settings of the selected generator without a history step, during a drag. A value that the settings do not accept changes nothing.
+- `public void Commit()` - Records what PressToShape.App.Workspace.GeneratorEditor.Preview showed as one step.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
+## GeneratorHandleType (enum)
+
+`internal enum GeneratorHandleType`
+
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:8-15`
+
+What a handle of a generator layout changes.
+
+**Members**
+
+- `public GridSpacing` - _(no documentation)_
+- `public GridCount` - _(no documentation)_
+- `public StartRadius` - _(no documentation)_
+- `public EndRadius` - _(no documentation)_
+- `public AreaSize` - _(no documentation)_
+
+## GeneratorHandles (class)
+
+`internal static class GeneratorHandles`
+
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:22-170`
+
+Where the layout handles of a generator are and which settings a pointer position means. Pure functions, document units, like PressToShape.App.Workspace.RadiusHandles. The positions are those of the layout without jitter. A drag is always computed from the settings at the press. A drag of a grid handle keeps the first copy where it is, so the handle stays under the pointer while the grid grows.
+
+**Members**
+
+- `public double CountMargin` - How far the count handle lies right of and below the last copy, in screen pixels.
+- `public IReadOnlyList<(GeneratorHandleType Type, double X, double Y)> Positions(GeneratorSettings settings, double zoomPercent)` - The handles of the layout and where they are, in the order in which they win a hit at the same distance.
+- `public GeneratorHandleType? Hit(GeneratorSettings settings, double x, double y, double zoomPercent, double grabSize = 14)` - The handle whose grab area contains the document point, or null. The closest one wins.
+- `public (double X, double Y) GrabOffset(GeneratorSettings settings, GeneratorHandleType type, double x, double y, double zoomPercent)` - How far the handle is from the pointer in the frame of the layout. Pass it to PressToShape.App.Workspace.GeneratorHandles.Drag for the whole drag, so a handle that is pressed beside its center does not jump.
+- `public GeneratorSettings Drag(GeneratorSettings settings, GeneratorHandleType type, double x, double y, (double X, double Y) grabOffset, double zoomPercent)` - The settings for a handle dragged to the pointer.
 
 ## GridLineSet (record)
 
@@ -671,7 +748,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-99`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-106`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -784,7 +861,7 @@ The outline of one child of a live shape, in screen pixels, with its role. The s
 
 `internal static class LiveChildOutlines`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-95`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-100`
 
 The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. Nothing of this is part of the document or an export.
 
@@ -1513,6 +1590,23 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
 
+## ScreenLayer (record)
+
+`internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
+
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:43-43`
+
+Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
+
+**Members**
+
+- `public ScreenLayer(double Opacity)` - Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
+- `public double Opacity { get; init; }` - Opacity of the whole layer, 0 to 1.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.ScreenShape`
+
 ## ScreenLine (record)
 
 `internal readonly record ScreenLine : IEquatable<ScreenLine>`
@@ -1711,13 +1805,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:23-37`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:24-39`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Color? Fill, Color? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Color? Fill, Color? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -1732,9 +1826,11 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public ScreenPath? Path { get; init; }` - The outline of a path, relative to the top left corner of the box. null for every type except PressToShape.App.Workspace.ScreenShapeType.Path.
 - `public CornerRadii? Corners { get; init; }` - The corner radii of a rectangle in screen pixels (the radii that are really used, see PressToShape.Core.Shapes.RectangleShape.EffectiveRadii). null for square corners and for every other type.
 - `public ScreenText? Text { get; init; }` - The laid-out lines and the font of a text. null for every type except PressToShape.App.Workspace.ScreenShapeType.Text.
+- `public ScreenLayer? Layer { get; init; }` - The layer the shape is part of, or null.
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenLayer`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
 - Injected into `PressToShape.App.Workspace.LiveChildOutline`
@@ -1965,7 +2061,7 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 
 `internal sealed record SelectionOverlay : IEquatable<SelectionOverlay>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:20-143`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:20-154`
 
 Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
 
@@ -1979,6 +2075,7 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public ScreenRect? SelectionBox { get; init; }` - The box being dragged, if any (Select tool only).
 - `public ScreenPolygon? EnteredGroup { get; init; }` - The outline of the entered group, if one is entered. Drawn for every tool.
 - `public IReadOnlyList<ScreenRadiusHandle> RadiusHandles { get; init; }` - The four radius handles of the one selected rectangle (Select and Direct Select only). Empty for anything else, and for a rectangle that is small on the screen.
+- `public IReadOnlyList<ScreenPoint> GeneratorHandles { get; init; }` - The layout handles of the one selected generator (Select tool only). Empty for anything else.
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
 - `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
@@ -2023,7 +2120,7 @@ The translated selection text: "Nothing selected", "1 selected" or "N selected".
 
 `internal partial static class SelectionTransforms`
 
-Source: `src/PressToShape.App/Workspace/SelectionTransforms.Quarter.cs:9-60`
+Source: `src/PressToShape.App/Workspace/SelectionTransforms.Quarter.cs:10-68`
 
 The math of resizing, rotating and moving the selection and of the Properties fields. Pure functions: they return new shapes in the same order, never change their input, and return the input list itself when the input makes no sense (a number that is not finite, a handle that does not apply) or the result would not be finite. Resizing does not change strokes. A flip past the opposite edge keeps the rotation of a shape as it is. A point text is always scaled uniformly and its font size and letter spacing scale with it (a text has no box of its own, see PressToShape.Core.Shapes.TextShape); an area text only changes its box.
 
@@ -2032,6 +2129,7 @@ The math of resizing, rotating and moving the selection and of the Properties fi
 - `public IReadOnlyList<Shape> RotateQuarter(IReadOnlyList<Shape> shapes, SelectionFrame frame, bool clockwise)` - Turns the shapes by 90 degrees around the center of the frame, as one unit: every shape moves around the center and its own rotation changes by 90 degrees. A single shape turns in place.
 - `public double SnapDegrees` - The step of snapped rotation, in degrees.
 - `public bool HasPointText(IReadOnlyList<Shape> shapes)` - Whether a point text is among the shapes. Its size is its font, so a selection with one scales uniformly.
+- `public bool NeedsUniformScale(IReadOnlyList<Shape> shapes)` - Whether the shapes can only scale uniformly: a point text or a generator is among them.
 - `public IReadOnlyList<Shape> Flip(IReadOnlyList<Shape> shapes, SelectionFrame frame, FlipAxis axis)` - Mirrors the shapes on the line through the center of the frame, as one unit. Rectangles, ellipses and paths look mirrored: the shape is mirrored in its own frame and its center and rotation follow the mirror. A text is not mirrored, so it stays readable: its box takes the mirrored place and its rotation is mirrored, on both axes.
 - `public IReadOnlyList<Shape> Resize(IReadOnlyList<Shape> startShapes, SelectionFrame frame, HandleType handle, double pointerX, double pointerY, bool keepProportions, bool fromCenter)` - Resizes by dragging a handle to the pointer. A single shape scales in its turned frame, several shapes scale in the upright frame, each shape through the same scale. If a rotated shape is among several, the scale is uniform.
 - `public IReadOnlyList<Shape> Rotate(IReadOnlyList<Shape> startShapes, SelectionFrame frame, double startX, double startY, double pointerX, double pointerY, bool snap)` - Rotates by dragging the rotate handle. A single shape gets the angle of the pointer around its center; with snap the resulting angle is a multiple of 15 degrees. Several shapes turn around the frame center by the angle the pointer moved (snapped in steps of 15 degrees), and each shape's own rotation changes by the same angle.

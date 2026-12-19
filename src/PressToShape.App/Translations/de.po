@@ -1350,3 +1350,190 @@ msgstr "Verwerfen"
 
 msgid "Keep a recovery copy of unsaved work"
 msgstr "Wiederherstellungskopie nicht gespeicherter Arbeit anlegen"
+
+msgid "Make generator"
+msgstr "Generator erstellen"
+
+msgid "Add to generator"
+msgstr "Zum Generator hinzufügen"
+
+msgid "Remove from generator"
+msgstr "Aus Generator entfernen"
+
+msgid "Change generator"
+msgstr "Generator ändern"
+
+msgid "Shuffle generator"
+msgstr "Generator neu mischen"
+
+msgid "Expand generator"
+msgstr "Generator expandieren"
+
+msgid "Release generator"
+msgstr "Generator auflösen"
+
+msgid "Generator"
+msgstr "Generator"
+
+msgid "_Generator"
+msgstr "_Generator"
+
+msgid "_Make Generator"
+msgstr "Generator e_rstellen"
+
+msgid "_Add to Generator"
+msgstr "Zum Generator _hinzufügen"
+
+msgid "_Remove from Generator"
+msgstr "Aus Generator _entfernen"
+
+msgid "_Shuffle"
+msgstr "Neu _mischen"
+
+msgid "_Expand Generator"
+msgstr "Generator e_xpandieren"
+
+msgid "Re_lease Generator"
+msgstr "Generator _auflösen"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "{0}: start"
+msgstr "{0}: Anfang"
+
+msgid "{0}: end"
+msgstr "{0}: Ende"
+
+msgid "{0}: random"
+msgstr "{0}: Zufall"
+
+msgid "Circle"
+msgstr "Kreis"
+
+msgid "Scatter"
+msgstr "Streuung"
+
+msgid "In order"
+msgstr "Der Reihe nach"
+
+msgid "Random"
+msgstr "Zufällig"
+
+msgid "Copy number"
+msgstr "Kopiennummer"
+
+msgid "Distance from center"
+msgstr "Abstand zur Mitte"
+
+msgid "Fill and stroke"
+msgstr "Füllung und Kontur"
+
+msgid "Gradient"
+msgstr "Verlauf"
+
+msgid "Layout"
+msgstr "Anordnung"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Rows"
+msgstr "Zeilen"
+
+msgid "Horizontal spacing"
+msgstr "Abstand waagrecht"
+
+msgid "Vertical spacing"
+msgstr "Abstand senkrecht"
+
+msgid "Count"
+msgstr "Anzahl"
+
+msgid "Start radius"
+msgstr "Anfangsradius"
+
+msgid "End radius"
+msgstr "Endradius"
+
+msgid "Start angle"
+msgstr "Startwinkel"
+
+msgid "Sweep angle"
+msgstr "Bogenwinkel"
+
+msgid "Area"
+msgstr "Fläche"
+
+msgid "Area width"
+msgstr "Flächenbreite"
+
+msgid "Area height"
+msgstr "Flächenhöhe"
+
+msgid "Turn to center"
+msgstr "Zur Mitte drehen"
+
+msgid "Position jitter"
+msgstr "Positionsstreuung"
+
+msgid "Progress by"
+msgstr "Verlauf nach"
+
+msgid "Random flip"
+msgstr "Zufällig spiegeln"
+
+msgid "End"
+msgstr "Ende"
+
+msgid "Randomness"
+msgstr "Zufall"
+
+msgid "The copies keep the colors of their sources."
+msgstr "Die Kopien behalten die Farben ihrer Quellen."
+
+msgid "Color"
+msgstr "Farbe"
+
+msgid "Move color up"
+msgstr "Farbe nach oben"
+
+msgid "Move color down"
+msgstr "Farbe nach unten"
+
+msgid "Remove color"
+msgstr "Farbe entfernen"
+
+msgid "Add color"
+msgstr "Farbe hinzufügen"
+
+msgid "Copy from palette"
+msgstr "Aus der Palette kopieren"
+
+msgid "Apply to"
+msgstr "Anwenden auf"
+
+msgid "Color order"
+msgstr "Farbreihenfolge"
+
+msgid "Shuffle"
+msgstr "Neu mischen"
+
+msgid "The number of copies was limited."
+msgstr "Die Anzahl der Kopien wurde begrenzt."
+
+msgid "Sources"
+msgstr "Quellen"
+
+msgid "Variation"
+msgstr "Variation"
+
+msgid "Colors"
+msgstr "Farben"
+
+msgid "Source order"
+msgstr "Quellenreihenfolge"
+
+msgctxt "layout"
+msgid "Grid"
+msgstr "Raster"

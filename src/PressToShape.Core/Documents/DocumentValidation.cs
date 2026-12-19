@@ -117,6 +117,35 @@ internal static class DocumentValidation
         return nodes > GroupShape.MaxLiveNodes ? $"Live shape {live.Id} has more than {GroupShape.MaxLiveNodes} nodes in its children." : null;
     }
 
+    /// <summary>
+    /// Why the children of a generator are not allowed, or <c>null</c> if they are: no generator at any depth, at most
+    /// <see cref="GroupShape.MaxLiveChildren"/> of them with at most <see cref="GroupShape.MaxLiveNodes"/> path nodes in all.
+    /// </summary>
+    public static string? GeneratorSourcesProblem(GroupShape generator)
+    {
+        if (generator.Children.Length > GroupShape.MaxLiveChildren)
+        {
+            return $"Generator {generator.Id} has more than {GroupShape.MaxLiveChildren} sources.";
+        }
+
+        if (generator.Children.Any(HoldsGenerator))
+        {
+            return $"Generator {generator.Id} holds a generator.";
+        }
+
+        return generator.Children.Sum(CountNodes) > GroupShape.MaxLiveNodes
+            ? $"Generator {generator.Id} has more than {GroupShape.MaxLiveNodes} nodes in its sources."
+            : null;
+    }
+
+    private static long CountNodes(Shape shape) => shape switch
+    {
+        GroupShape group => group.Children.Sum(CountNodes),
+        PathShape path => path.NodeCount,
+        RectangleShape => 8,
+        _ => 4,
+    };
+
     private static string MixedMessage(Guid id) => $"Id {id} is used by a layer and by a shape.";
 
     private static void ValidateShapes(ImmutableArray<Shape> shapes, HashSet<Guid> shapeIds, HashSet<Guid> layerIds, int depth)
@@ -160,7 +189,15 @@ internal static class DocumentValidation
                 ValidateLiveChildren(group);
             }
 
+            if (group.Generator is not null && GeneratorSourcesProblem(group) is { } problem)
+            {
+                throw new ArgumentException(problem, nameof(Document.Layers));
+            }
+
             ValidateShapes(group.Children, shapeIds, layerIds, depth + 1);
         }
     }
+
+    private static bool HoldsGenerator(Shape shape) =>
+        shape is GroupShape group && (group.Generator is not null || group.Children.Any(HoldsGenerator));
 }

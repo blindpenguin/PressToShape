@@ -93,7 +93,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 `internal static class DocumentValidation`
 
-Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-166`
+Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-203`
 
 The rules a document's layers must follow. A broken value never becomes a document.
 
@@ -102,6 +102,7 @@ The rules a document's layers must follow. A broken value never becomes a docume
 - `public ImmutableArray<Layer> Validated(ImmutableArray<Layer> layers)` - Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique over the whole tree, groups nested at most PressToShape.Core.Documents.ShapeTree.MaxDepth levels, and every group with the box and the rotation that follow from its children. The children of a live group are rectangles, ellipses and closed paths, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all.
 - `public ImmutableArray<Guide> ValidatedGuides(ImmutableArray<Guide> guides)` - Returns the guides if they are valid: none null and the ids unique. A default array means no guides.
 - `public string? LiveChildrenProblem(GroupShape live)` - Why the children of a live group are not allowed, or null if they are: rectangles, ellipses and closed paths only, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all (a rectangle counts as 8, an ellipse as 4). The commands use it to refuse before they build a group that the document would not accept.
+- `public string? GeneratorSourcesProblem(GroupShape generator)` - Why the children of a generator are not allowed, or null if they are: no generator at any depth, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes path nodes in all.
 
 ## FlagOperations (class)
 
@@ -118,6 +119,24 @@ Hide, lock and rename shapes and groups. A group's flags are its own: its childr
 - `public Document ShowAll(Document document)` - Shows every shape and group, nested ones included. Returns the same document if everything is shown.
 - `public Document UnlockAll(Document document)` - Unlocks every shape and group, nested ones included. Returns the same document if nothing is locked.
 - `public Document Rename(Document document, Guid id, string name)` - Gives the shape a name. A name that is empty or only spaces becomes the empty string, which means "no name". Returns the same document if the name is the same.
+
+## GeneratorOperations (class)
+
+`public partial static class GeneratorOperations`
+
+Source: `src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:12-75`
+
+The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
+
+**Members**
+
+- `public PathOperationResult Expand(Document document, Guid generatorId, Func<Guid> newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces a generator with a normal group of ordinary shapes that look like its copies: one shape for each copy, or a group for a copy of several shapes. The group keeps the id, name and flags of the generator. A group has no opacity, so the opacity of the generator is multiplied into each shape. Without a copy the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
+- `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId, int seed)` - Replaces the shapes with one generator that has them as its sources, lowest first, at the place of the lowest one. It is a 3 by 3 grid without variation around the middle of the shapes. The shapes must be visible and not locked, none may be a generator or hold one, or be inside a live shape or a generator.
+- `public PathOperationResult Add(Document document, Guid generatorId, IReadOnlyList<Guid> ids)` - Moves shapes into a generator as its top sources, in their stacking order. The shapes follow the rules of PressToShape.Core.Documents.GeneratorOperations.Make.
+- `public PathOperationResult Release(Document document, Guid generatorId)` - Replaces a generator with its sources, unchanged, at the same place.
+- `public PathOperationResult Remove(Document document, Guid sourceId)` - Takes a source out of its generator. It goes directly above the generator. With the last source the generator goes.
+- `public PathOperationResult SetSettings(Document document, Guid generatorId, GeneratorSettings settings)` - Gives a generator new settings. The same settings give the same document.
+- `public PathOperationResult Shuffle(Document document, Guid generatorId, int seed)` - Gives a generator another seed.
 
 ## GroupOperations (class)
 
@@ -319,21 +338,21 @@ The result of looking up a shape or group: the shape, the layer that holds it an
 
 ## ShapeTree (class)
 
-`internal static class ShapeTree`
+`internal partial static class ShapeTree`
 
-Source: `src/PressToShape.Core/Documents/ShapeTree.cs:14-380`
+Source: `src/PressToShape.Core/Documents/ShapeTree.HitTest.cs:10-99`
 
 The one place that walks nested shapes. All results are new values, the input is never changed. A group's box follows its children by itself (see PressToShape.Core.Shapes.GroupShape), so every method that changes children also updates the boxes of all ancestors. Every walk stops with an System.InvalidOperationException when groups are nested deeper than PressToShape.Core.Documents.ShapeTree.MaxDepth.
 
 **Members**
 
 - `public int MaxDepth` - The deepest nesting of groups that the model accepts.
+- `public void HitTest(ImmutableArray<Shape> shapes, double x, double y, List<Shape> hits, Guid? enteredGroupId = null)` - Adds the shapes at the point to hits, topmost first. Groups are entered, never returned. Hidden shapes and hidden groups are skipped. A live group (see PressToShape.Core.Shapes.GroupShape.IsLive) is entered only where its result is, so a hole in it lets the click through, unless it is the entered group: then every visible child under the point is returned, also a cut-out one.
 - `public IReadOnlyList<Shape> Leaves(Shape shape)` - The shape itself if it is not a group or is a live group, otherwise all non-group shapes below it, bottom first.
 - `public Found? Find(ImmutableArray<Layer> layers, Guid id)` - Finds a shape (or group) by id in the layers. Returns null if no shape has this id.
 - `public ImmutableArray<Shape> Replace(ImmutableArray<Shape> shapes, IReadOnlyDictionary<Guid, Shape> replacements, ref int replaced)` - Replaces every shape whose id is a key of replacements, anywhere in the list. Ancestors are rebuilt, so their boxes are right. Shapes inside a replaced shape are not visited. Counts the replaced shapes in replaced.
 - `public ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change)` - Applies change to every shape and group in the list, children before the group around them. A change that returns its input leaves it alone. Returns the same array if nothing changes.
 - `public ImmutableArray<Shape> Remove(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched)` - Removes the shapes with these ids, anywhere in the list. A group that loses its last child is removed too, and the boxes of the other ancestors are updated. Counts in matched how many of the ids were found, descendants of a removed group included.
-- `public void HitTest(ImmutableArray<Shape> shapes, double x, double y, List<Shape> hits, Guid? enteredGroupId = null)` - Adds the shapes at the point to hits, topmost first. Groups are entered, never returned. Hidden shapes and hidden groups are skipped. A live group (see PressToShape.Core.Shapes.GroupShape.IsLive) is entered only where its result is, so a hole in it lets the click through, unless it is the entered group: then every visible child under the point is returned, also a cut-out one.
 - `public Shape Reidentify(Shape shape, Func<Guid> newId)` - A copy of the shape and everything below it, each with a new id from newId.
 - `public Shape Translate(Shape shape, double dx, double dy)` - A copy of the shape moved by the distance. A group moves all its leaves.
 - `public int Depth(Shape shape)` - The number of group levels below and including this shape: 0 for a plain shape, 1 for a group of plain shapes.

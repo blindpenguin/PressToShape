@@ -51,7 +51,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         ITextMeasurer? textMeasurer = null,
         IFontCatalog? fonts = null,
         LiveShapeEditor? liveShapes = null,
-        ObjectMenuCommands? objectCommands = null)
+        ObjectMenuCommands? objectCommands = null,
+        GeneratorEditor? generators = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -95,6 +96,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         Palette = new PaletteViewModel(_state, Fill, Stroke);
 
+        Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);
+
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
         _state.Align.Changed += (_, _) => OnPropertyChanged(nameof(AlignTargetChoice));
@@ -133,6 +136,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     /// </summary>
     public void CommitPendingEdits()
     {
+        Generator?.CommitPendingEdits();
         foreach (var field in new[] { X, Y, Width, Height, Rotation, StrokeWidth, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
@@ -146,6 +150,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     public bool HasSelection => _state.HasSelection;
 
     public bool ShowNothingSelectedHint => !_state.HasSelection;
+
+    /// <summary>The settings of a selected generator. <c>null</c> without an editor for generators.</summary>
+    public GeneratorPanelViewModel? Generator { get; }
+
+    public bool ShowGenerator => Sections.HasFlag(PropertiesSection.Appearance) && Generator?.IsShown == true;
+
+    /// <summary>A generator has its own opacity only: the fill and the stroke are those of its sources.</summary>
+    public bool ShowFillAndStroke => Generator?.IsShown != true;
 
     public bool ShowTransform => Sections.HasFlag(PropertiesSection.Transform);
 
@@ -370,6 +382,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     private void RefreshValues()
     {
+        OnPropertyChanged(nameof(ShowGenerator));
+        OnPropertyChanged(nameof(ShowFillAndStroke));
         RefreshLiveShapeValues();
         RefreshPathValues();
         RefreshNodeValues();
@@ -444,6 +458,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             case nameof(EditorState.ActiveTool):
                 OnPropertyChanged(nameof(ShowTransform));
                 OnPropertyChanged(nameof(ShowAppearance));
+                OnPropertyChanged(nameof(ShowGenerator));
                 RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowCorners));

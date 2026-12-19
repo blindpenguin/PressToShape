@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Generators;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
@@ -62,6 +63,7 @@ internal sealed partial class CanvasInteraction
         MovingHandle,
         Bending,
         RoundingCorners,
+        Generator,
         MovingGuide,
         CreatingGuide,
         CreatingText,
@@ -131,7 +133,7 @@ internal sealed partial class CanvasInteraction
                 PressWithNodeTool(x, y, shift, inputType);
                 break;
             case Tool.Select:
-                if (!TryBeginRadiusDrag(x, y, inputType))
+                if (!TryBeginRadiusDrag(x, y, inputType) && !TryBeginGeneratorDrag(x, y, inputType))
                 {
                     PressWithSelectTool(x, y, shift, inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize);
                 }
@@ -173,6 +175,9 @@ internal sealed partial class CanvasInteraction
                 break;
             case DragType.RoundingCorners:
                 ShowRadius(x, y, shift);
+                break;
+            case DragType.Generator:
+                ShowGeneratorDrag(x, y);
                 break;
             case DragType.MovingNodes:
             case DragType.MovingHandle:
@@ -219,6 +224,13 @@ internal sealed partial class CanvasInteraction
         if (_drag == DragType.RoundingCorners)
         {
             ShowRadius(x, y, shift);
+            EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Generator)
+        {
+            ShowGeneratorDrag(x, y);
             EndDrag();
             return;
         }
@@ -290,7 +302,7 @@ internal sealed partial class CanvasInteraction
     {
         AbortPenPress();
         if (_drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle or DragType.Bending
-            or DragType.RoundingCorners or DragType.MovingGuide or DragType.CreatingGuide
+            or DragType.RoundingCorners or DragType.Generator or DragType.MovingGuide or DragType.CreatingGuide
             && _startDocument is { } original
             && !ReferenceEquals(original, _state.Document))
         {
@@ -350,7 +362,18 @@ internal sealed partial class CanvasInteraction
     // The topmost visible shape gives its fill, or its stroke if it has no fill. The shape's own opacity does not count.
     private void PickColorAt(double x, double y)
     {
-        var appearance = _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault()?.Appearance;
+        var hit = _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault();
+
+        // A hit on a generator that is not entered gives its source. The color to take is that of the copy at the point.
+        var parent = hit is null ? null : _state.Document.FindShape(hit.Id)?.Parent;
+        while (parent is { Generator: null })
+        {
+            parent = _state.Document.FindShape(parent.Id)?.Parent;
+        }
+
+        var appearance = parent is not null && parent.Id != _state.EnteredGroupId
+            ? GeneratorCopies.ShapeAt(parent, x, y)?.Appearance ?? hit?.Appearance
+            : hit?.Appearance;
         _state.CompleteColorPick(appearance?.Fill ?? appearance?.Stroke);
     }
 
@@ -466,6 +489,7 @@ internal sealed partial class CanvasInteraction
             DragType.MovingHandle => HistoryStepType.MovePathHandle,
             DragType.Bending => HistoryStepType.BendSegment,
             DragType.RoundingCorners => HistoryStepType.ChangeCornerRadius,
+            DragType.Generator => HistoryStepType.ChangeGenerator,
             DragType.MovingGuide => _guideDeleted ? HistoryStepType.DeleteGuide : HistoryStepType.MoveGuide,
             DragType.CreatingGuide => HistoryStepType.CreateGuide,
             _ => (HistoryStepType?)null,
@@ -493,7 +517,7 @@ internal sealed partial class CanvasInteraction
         switch (_drag)
         {
             case DragType.Resizing when _startFrame is { } frame:
-                var keepsRatio = shift || (!frame.IsSingle && _startShapes.Any(s => s.Rotation != 0)) || SelectionTransforms.HasPointText(_startShapes);
+                var keepsRatio = shift || (!frame.IsSingle && _startShapes.Any(s => s.Rotation != 0)) || SelectionTransforms.NeedsUniformScale(_startShapes);
                 var (handleX, handleY) = SnappedHandle(frame, x + _grabOffsetX, y + _grabOffsetY, keepsRatio, alt);
                 var resized = FitPointTexts(SelectionTransforms.Resize(_startShapes, frame, _handle, handleX, handleY, shift, alt));
                 ShowSmart([.. _resizeMarkers, .. LabelsForResize(frame, resized)]);

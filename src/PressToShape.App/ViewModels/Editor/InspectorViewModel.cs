@@ -21,12 +21,12 @@ internal sealed partial class InspectorViewModel : ViewModelBase
     /// <param name="paths">The commands behind the Path Operations buttons of the Properties tab. The shell passes the ones it shares with the menus.</param>
     /// <param name="liveShapes">The editor for the mode of a child of a live shape. The shell passes the one it shares with the menus.</param>
     /// <param name="objectCommands">The commands behind the rotate, flip, align and distribute buttons of the Properties tab. The shell passes the ones it shares with the menus.</param>
-    public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null)
+    public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(localizer);
 
-        Properties = new PropertiesViewModel(state, editor ?? new SelectionEditor(state), localizer, objects, paths, textMeasurer, fonts, liveShapes, objectCommands);
+        Properties = new PropertiesViewModel(state, editor ?? new SelectionEditor(state), localizer, objects, paths, textMeasurer, fonts, liveShapes, objectCommands, generators);
         Layers = new LayersViewModel(state, objects ?? new ObjectEditor(state), localizer, layers);
         Assets = new PlaceholderPanelViewModel(localizer, N("Assets"), N("No assets yet"));
         History = new HistoryViewModel(state, localizer);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Immutable;
+using PressToShape.Core.Generators;
 using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
@@ -23,6 +24,8 @@ public sealed record GroupShape : Shape
     public const int MaxLiveNodes = 100_000;
 
     private ImmutableArray<Shape> _children = ImmutableArray<Shape>.Empty;
+    private readonly bool _isLive;
+    private readonly GeneratorSettings? _generator;
 
     /// <summary>
     /// Whether this is a live shape: the visible children are combined from the bottom up, each with its
@@ -30,7 +33,40 @@ public sealed record GroupShape : Shape
     /// group itself. The children keep their own appearance, which is ignored. The children of a live group are rectangles, ellipses and
     /// closed paths. A live group is one leaf for <see cref="Shape.Leaves"/>.
     /// </summary>
-    public bool IsLive { get; init; }
+    public bool IsLive
+    {
+        get => _isLive;
+        init
+        {
+            RequireOneRole(value, _generator);
+            _isLive = value;
+        }
+    }
+
+    /// <summary>
+    /// The settings of a generator, or <c>null</c> for any other group. The children of a generator are its sources: what is drawn, hit
+    /// and exported are the copies the settings make of them, and the box encloses those copies. Only the opacity of the
+    /// <see cref="Shape.Appearance"/> of a generator is used. A generator is one leaf for <see cref="Shape.Leaves"/>. A group is not both
+    /// live and a generator.
+    /// </summary>
+    public GeneratorSettings? Generator
+    {
+        get => _generator;
+        init
+        {
+            RequireOneRole(_isLive, value);
+            _generator = value;
+            var box = BoxOfGroup();
+            X = box.X;
+            Y = box.Y;
+            Width = box.Width;
+            Height = box.Height;
+            Rotation = 0;
+        }
+    }
+
+    /// <summary>Whether this is a normal group, neither live nor a generator.</summary>
+    public bool IsPlain => !_isLive && _generator is null;
 
     /// <summary>The children in stacking order, bottom first. At least one, none null, nested groups allowed.</summary>
     public required ImmutableArray<Shape> Children
@@ -52,7 +88,7 @@ public sealed record GroupShape : Shape
             }
 
             _children = value;
-            var box = UnionOfBounds(value);
+            var box = BoxOfGroup();
             X = box.X;
             Y = box.Y;
             Width = box.Width;
@@ -73,6 +109,25 @@ public sealed record GroupShape : Shape
         }
 
         return false;
+    }
+
+    private static void RequireOneRole(bool isLive, GeneratorSettings? generator)
+    {
+        if (isLive && generator is not null)
+        {
+            throw new ArgumentException("A group cannot be a live shape and a generator.");
+        }
+    }
+
+    // Used by both setters the box depends on, so their order does not matter. Without children there is no box yet.
+    private Bounds BoxOfGroup()
+    {
+        if (_children.IsDefaultOrEmpty)
+        {
+            return new Bounds(0, 0, 0, 0);
+        }
+
+        return _generator is not null && GeneratorCopies.BoundsOf(_children, _generator) is { } copies ? copies : UnionOfBounds(_children);
     }
 
     private static Bounds UnionOfBounds(ImmutableArray<Shape> children)

@@ -155,7 +155,7 @@ internal sealed class PathPointTargets
                 continue;
             }
 
-            if (shape is GroupShape group)
+            if (shape is GroupShape { Generator: null } group)
             {
                 CollectSegments(group.Children, excludedIds, centerX, centerY, radius, near);
                 continue;

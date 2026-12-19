@@ -1290,6 +1290,20 @@ _(no documentation)_
 - `public void ToScreen_KnownValues_ReturnsScreenPosition(double value, double origin, double zoom, double expected)` - _(no documentation)_
 - `public void ToScreenThenToDocument_AnyZoomAndOrigin_ReturnsTheStart(double zoom, double origin)` - _(no documentation)_
 
+## CanvasSceneGeneratorTests (class)
+
+`public class CanvasSceneGeneratorTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasSceneGeneratorTests.cs:10-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_Generator_DrawsTheCopiesOnly()` - _(no documentation)_
+- `public void Build_Entered_DrawsFadedCopiesAndThenTheSources()` - _(no documentation)_
+- `public void Build_Faded_PutsTheCopiesInOneLayer()` - _(no documentation)_
+
 ## CanvasSceneGroupTests (class)
 
 `public class CanvasSceneGroupTests`
@@ -2588,6 +2602,129 @@ _(no documentation)_
 **Relationships**
 
 - Implements `PressToShape.App.Services.IRecoverySlot`
+
+## GeneratorColorsViewModelTests (class)
+
+`public class GeneratorColorsViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorColorsViewModelTests.cs:12-91`
+
+_(no documentation)_
+
+**Members**
+
+- `public void AddMoveAndRemove_ChangeTheList()` - _(no documentation)_
+- `public void Picker_PreviewsAndRecordsOneStep()` - _(no documentation)_
+- `public void TargetAndMode_Chosen_ChangeTheSettings()` - _(no documentation)_
+- `public void Add_FullList_Disabled()` - _(no documentation)_
+
+## GeneratorDragTests (class)
+
+`public class GeneratorDragTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorDragTests.cs:10-82`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Drag_Handle_IsOneStep()` - _(no documentation)_
+- `public void Press_WithoutMove_RecordsNothing()` - _(no documentation)_
+- `public void Abort_PutsTheSettingsBack()` - _(no documentation)_
+- `public void Press_LockedGenerator_StartsNoDrag()` - _(no documentation)_
+
+## GeneratorEditorTests (class)
+
+`public class GeneratorEditorTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:13-132`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CanMake_WithoutSelection_False()` - _(no documentation)_
+- `public Task MakeAsync_Selection_IsOneStepAndSelectsTheGenerator()` - _(no documentation)_
+- `public Task Change_Setting_IsOneStep()` - _(no documentation)_
+- `public Task Preview_ThenCommit_IsOneStep()` - _(no documentation)_
+- `public Task Change_ValueNotAccepted_ChangesNothing()` - _(no documentation)_
+- `public Task ShuffleExpandAndRelease_Work()` - _(no documentation)_
+- `public Task RemoveAsync_InsideTheGenerator_LeavesItAndRemovesIt()` - _(no documentation)_
+
+## GeneratorHandlesTests (class)
+
+`public class GeneratorHandlesTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorHandlesTests.cs:8-98`
+
+_(no documentation)_
+
+**Members**
+
+- `public void GridSpacing_Drag_KeepsTheHandleUnderThePointer(double angle, bool mirrored)` - _(no documentation)_
+- `public void GridSpacing_Drag_KeepsTheFirstCopy()` - _(no documentation)_
+- `public void GridCount_Drag_AddsColumnsAndKeepsTheFirstCopy()` - _(no documentation)_
+- `public void Radius_Drag_ChangesOnlyThatRadius()` - _(no documentation)_
+- `public void Area_Drag_SetsWidthAndHeightAroundTheCenter()` - _(no documentation)_
+- `public void Hit_OnlyNearAHandle()` - _(no documentation)_
+
+## GeneratorLayersTests (class)
+
+`public class GeneratorLayersTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorLayersTests.cs:11-30`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Row_Generator_HasItsOwnNameAndCannotBeUngrouped()` - _(no documentation)_
+
+## GeneratorMenuTests (class)
+
+`public class GeneratorMenuTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorMenuTests.cs:11-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void GeneratorMenu_HasAllCommands()` - _(no documentation)_
+- `public void GeneratorMenu_EnablementFollowsTheSelection()` - _(no documentation)_
+
+## GeneratorPanelViewModelTests (class)
+
+`public class GeneratorPanelViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorPanelViewModelTests.cs:12-108`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Panel_ShowsTheSettingsOfTheSelectedGenerator()` - _(no documentation)_
+- `public void Number_Typed_IsOneStep()` - _(no documentation)_
+- `public void Count_TooLarge_IsLimitedAndTold()` - _(no documentation)_
+- `public void Layout_Chosen_ChangesAndKeepsTheOtherSettings()` - _(no documentation)_
+- `public void Variation_Typed_ChangesOnlyThatValue()` - _(no documentation)_
+- `public void Shuffle_NewSeed()` - _(no documentation)_
+
+## GeneratorTransformTests (class)
+
+`public class GeneratorTransformTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorTransformTests.cs:11-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Move_Generator_MovesTheCopies()` - _(no documentation)_
+- `public void RotateQuarter_Generator_TurnsTheCopies()` - _(no documentation)_
+- `internal void Flip_Generator_MirrorsTheCopies(FlipAxis axis)` - _(no documentation)_
+- `public void Resize_GeneratorByOneSide_StaysProportional()` - _(no documentation)_
+- `public void Move_Result_IsNotTheSameInstance()` - _(no documentation)_
 
 ## GettextCatalogTests (class)
 

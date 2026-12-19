@@ -10,7 +10,7 @@ namespace PressToShape.App.Workspace;
 /// <summary>
 /// Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 /// </summary>
-internal static class CanvasScene
+internal static partial class CanvasScene
 {
     /// <summary>
     /// Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are
@@ -69,6 +69,15 @@ internal static class CanvasScene
                     target.Add(BuildShape(path, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed && live.Id != enteredGroupId });
                 }
             }
+            else if (shape is GroupShape { Generator: not null } generator)
+            {
+                var isEntered = generator.Id == enteredGroupId;
+                AddCopies(generator, target, zoomPercent, originX, originY, dimmed || isEntered, measurer, liveResults);
+                if (isEntered)
+                {
+                    AddShapes(generator.Children, target, zoomPercent, originX, originY, dimmed: false, enteredGroupId, hiddenShapeId, measurer, liveResults);
+                }
+            }
             else if (shape is GroupShape group)
             {
                 // Inside the entered group nothing is dimmed, also not in the groups below it.
@@ -82,7 +91,11 @@ internal static class CanvasScene
     }
 
     /// <summary>Converts one shape, for example a shape that is still being drawn and is not in a document.</summary>
-    public static ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)
+    public static ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null) =>
+        BuildShape(shape, zoomPercent, originX, originY, measurer, geometry: null);
+
+    // With the screen geometry of a path that was built before, it is not built again.
+    private static ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer, ScreenPath? geometry)
     {
         ArgumentNullException.ThrowIfNull(shape);
 
@@ -110,7 +123,7 @@ internal static class CanvasScene
             hasStroke ? appearance.StrokeWidth * scale : 0,
             appearance.Opacity,
             shape.Rotation,
-            Path: shape is PathShape path ? BuildPath(path, scale) : null,
+            Path: shape is PathShape path ? geometry ?? BuildPath(path, scale) : null,
             Corners: shape is RectangleShape { EffectiveRadii.IsZero: false } rectangle ? Scaled(rectangle.EffectiveRadii, scale) : null,
             Text: shape is TextShape text ? BuildText(text, scale, measurer) : null);
     }

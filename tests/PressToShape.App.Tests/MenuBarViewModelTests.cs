@@ -138,7 +138,7 @@ public class MenuBarViewModelTests
         var f = new Fixture();
 
         Assert.Equal(
-            new[] { "File", "Edit", "Object", "Layer", "Path", "Text", "View", "Window", "Help" },
+            new[] { "File", "Edit", "Object", "Layer", "Path", "Generator", "Text", "View", "Window", "Help" },
             f.Menu.Menus.Select(m => Clean(m.Header)));
     }
 

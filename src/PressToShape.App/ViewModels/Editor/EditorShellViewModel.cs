@@ -63,6 +63,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Objects = new ObjectEditor(State);
         PathEditing = new PathEditor(State, services.Messages, localizer, textOutliner: TextOutliner);
         LiveShapes = new LiveShapeEditor(State, services.Messages, localizer);
+        Generators = new GeneratorEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
         Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer);
@@ -100,7 +101,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             DistributeHorizontallyCommand,
             DistributeVerticallyCommand);
 
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands);
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -131,6 +132,14 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             RemoveFromLiveShapeCommand,
             ExpandLiveShapeCommand,
             ReleaseLiveShapeCommand);
+
+        GeneratorCommands = new GeneratorMenuCommands(
+            MakeGeneratorCommand,
+            AddToGeneratorCommand,
+            RemoveFromGeneratorCommand,
+            ShuffleGeneratorCommand,
+            ExpandGeneratorCommand,
+            ReleaseGeneratorCommand);
 
         LayerCommands = new LayerMenuCommands(LayerEditing);
 
@@ -340,6 +349,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         RemoveFromLiveShapeCommand.NotifyCanExecuteChanged();
         ExpandLiveShapeCommand.NotifyCanExecuteChanged();
         ReleaseLiveShapeCommand.NotifyCanExecuteChanged();
+        NotifyGeneratorCommands();
         NotifyTransformCommands();
     }
 

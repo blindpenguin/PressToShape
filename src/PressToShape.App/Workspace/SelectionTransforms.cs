@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Generators;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -25,6 +26,20 @@ internal static partial class SelectionTransforms
 
         return shapes.Any(shape => shape is TextShape { IsArea: false });
     }
+
+    /// <summary>Whether the shapes can only scale uniformly: a point text or a generator is among them.</summary>
+    public static bool NeedsUniformScale(IReadOnlyList<Shape> shapes)
+    {
+        ArgumentNullException.ThrowIfNull(shapes);
+
+        return HasPointText(shapes) || shapes.Any(shape => shape is GroupShape { Generator: not null });
+    }
+
+    // A generator has no box of its own to move: its sources and the frame of its layout move.
+    private static Shape Shifted(Shape shape, double dx, double dy) =>
+        shape is GroupShape { Generator: not null } generator
+            ? GeneratorTransforms.Moved(generator, dx, dy)
+            : shape with { X = shape.X + dx, Y = shape.Y + dy };
 
     /// <summary>
     /// Resizes by dragging a handle to the pointer. A single shape scales in its turned frame, several shapes scale in the upright
@@ -94,7 +109,7 @@ internal static partial class SelectionTransforms
             sy = (qy - ay) / span;
         }
 
-        if (keepProportions || (!frame.IsSingle && startShapes.Any(s => s.Rotation != 0)) || HasPointText(startShapes))
+        if (keepProportions || (!frame.IsSingle && startShapes.Any(s => s.Rotation != 0)) || NeedsUniformScale(startShapes))
         {
             if (dx != 0 && dy != 0)
             {
@@ -190,7 +205,7 @@ internal static partial class SelectionTransforms
             return startShapes;
         }
 
-        return Result(startShapes, startShapes.Select(shape => shape with { X = shape.X + dx, Y = shape.Y + dy }).ToList());
+        return Result(startShapes, startShapes.Select(shape => Shifted(shape, dx, dy)).ToList());
     }
 
     /// <summary>
@@ -236,7 +251,7 @@ internal static partial class SelectionTransforms
 
         var newWidth = Math.Max(0, width ?? frame.Width);
         var newHeight = Math.Max(0, height ?? frame.Height);
-        var uniform = keepProportions || (!frame.IsSingle && shapes.Any(s => s.Rotation != 0)) || HasPointText(shapes);
+        var uniform = keepProportions || (!frame.IsSingle && shapes.Any(s => s.Rotation != 0)) || NeedsUniformScale(shapes);
         if (uniform && frame.Width > 0 && frame.Height > 0)
         {
             if (width is not null)
@@ -328,6 +343,11 @@ internal static partial class SelectionTransforms
         var turned = shapes.Select(shape =>
         {
             var (x, y) = Turn(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, delta);
+            if (shape is GroupShape { Generator: not null } generator)
+            {
+                return GeneratorTransforms.Turned(generator, frame.CenterX, frame.CenterY, delta);
+            }
+
             return shape with
             {
                 X = frame.CenterX + x - shape.Width / 2,
@@ -351,6 +371,12 @@ internal static partial class SelectionTransforms
         {
             var (lx, ly) = Turn(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, -frame.Rotation);
             var (cx, cy) = Turn(ax + (lx - ax) * sx, ay + (ly - ay) * sy, frame.Rotation);
+            if (shape is GroupShape { Generator: not null } generator)
+            {
+                var sized = GeneratorTransforms.Scaled(generator, Math.Abs(sx));
+                return Shifted(sized, frame.CenterX + cx - sized.CenterX, frame.CenterY + cy - sized.CenterY);
+            }
+
             var width = shape.Width * Math.Abs(sx);
             var height = shape.Height * Math.Abs(sy);
             return WithTextScale(shape with { X = frame.CenterX + cx - width / 2, Y = frame.CenterY + cy - height / 2, Width = width, Height = height }, Math.Abs(sx));

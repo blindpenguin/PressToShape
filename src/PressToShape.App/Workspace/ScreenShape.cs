@@ -19,6 +19,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="Path">The outline of a path, relative to the top left corner of the box. <c>null</c> for every type except <see cref="ScreenShapeType.Path"/>.</param>
 /// <param name="Corners">The corner radii of a rectangle in screen pixels (the radii that are really used, see <see cref="RectangleShape.EffectiveRadii"/>). <c>null</c> for square corners and for every other type.</param>
 /// <param name="IsDimmed">Whether the shape is drawn faded because a group is entered and the shape is not inside it.</param>
+/// <param name="Layer">The layer the shape is part of, or <c>null</c>.</param>
 /// <param name="Text">The laid-out lines and the font of a text. <c>null</c> for every type except <see cref="ScreenShapeType.Text"/>.</param>
 internal readonly record struct ScreenShape(
     ScreenShapeType Type,
@@ -34,4 +35,9 @@ internal readonly record struct ScreenShape(
     bool IsDimmed = false,
     ScreenPath? Path = null,
     CornerRadii? Corners = null,
-    ScreenText? Text = null);
+    ScreenText? Text = null,
+    ScreenLayer? Layer = null);
+
+/// <summary>Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.</summary>
+/// <param name="Opacity">Opacity of the whole layer, 0 to 1.</param>
+internal sealed record ScreenLayer(double Opacity);

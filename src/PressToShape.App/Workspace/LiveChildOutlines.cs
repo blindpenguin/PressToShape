@@ -63,6 +63,11 @@ internal static class LiveChildOutlines
                 continue;
             }
 
+            if (group.Generator is not null && group.Id != entered)
+            {
+                continue;
+            }
+
             if (!group.IsLive)
             {
                 Visit(group.Children, selected, entered, zoomPercent, originX, originY, outlines);

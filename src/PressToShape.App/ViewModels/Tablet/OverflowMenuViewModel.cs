@@ -16,7 +16,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed class OverflowMenuViewModel : ViewModelBase
 {
-    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null)
+    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -24,6 +24,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(objects);
         ArgumentNullException.ThrowIfNull(paths);
         liveShapes ??= LiveShapeMenuCommands.Disabled;
+        generators ??= GeneratorMenuCommands.Disabled;
 
         MenuItemViewModel Item(string header, ICommand? command) => MenuItemViewModel.Item(localizer, header, null, command);
 
@@ -89,6 +90,15 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                     Item(N("Re_lease"), liveShapes.Release)),
                 MenuItemViewModel.Separator(localizer),
                 Item(N("_Reverse Direction"), paths.ReverseDirection)),
+            MenuItemViewModel.Submenu(
+                localizer,
+                N("_Generator"),
+                Item(N("_Make Generator"), generators.Make),
+                Item(N("_Add to Generator"), generators.Add),
+                Item(N("_Remove from Generator"), generators.Remove),
+                Item(N("_Shuffle"), generators.Shuffle),
+                Item(N("_Expand Generator"), generators.Expand),
+                Item(N("Re_lease Generator"), generators.Release)),
             Item(N("_Lock"), objects.Lock),
             Item(N("Unloc_k All"), objects.UnlockAll),
             Item(N("_Hide"), objects.Hide),

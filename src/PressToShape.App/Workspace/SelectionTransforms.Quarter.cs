@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Generators;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -44,16 +45,23 @@ internal static partial class SelectionTransforms
         var horizontal = axis == FlipAxis.Horizontal;
         var flipped = shapes.Select(shape =>
         {
+            if (shape is GroupShape { Generator: not null } generator)
+            {
+                // A flip across the horizontal line is the flip across the vertical line followed by a half turn about the same center.
+                var mirrored = GeneratorTransforms.Mirrored(generator, frame.CenterX);
+                return horizontal ? mirrored : GeneratorTransforms.Turned(mirrored, frame.CenterX, frame.CenterY, 180);
+            }
+
             var centerX = horizontal ? 2 * frame.CenterX - shape.CenterX : shape.CenterX;
             var centerY = horizontal ? shape.CenterY : 2 * frame.CenterY - shape.CenterY;
             // A flip across the horizontal line is the flip across the vertical line followed by a half turn about the same center.
             var rotation = horizontal || shape is TextShape ? 0 - shape.Rotation : 180 - shape.Rotation;
-            return ShapeMirroring.MirrorX(shape) with
+            return (Shape)(ShapeMirroring.MirrorX(shape) with
             {
                 X = centerX - shape.Width / 2,
                 Y = centerY - shape.Height / 2,
                 Rotation = rotation,
-            };
+            });
         }).ToList();
         return Result(shapes, flipped);
     }

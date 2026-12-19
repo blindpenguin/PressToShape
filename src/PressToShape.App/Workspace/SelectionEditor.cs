@@ -135,7 +135,7 @@ internal sealed partial class SelectionEditor
         var selection = _state.SelectedShapeIds;
         var extend = ReferenceEquals(_lastNudgeDocument, _state.Document) && selection.SequenceEqual(_lastNudgeSelection);
         var before = _state.Document;
-        Edit(HistoryStepType.NudgeShapes, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, extend, moves: true);
+        Edit(HistoryStepType.NudgeShapes, shape => SelectionTransforms.Move([shape], dx, dy)[0], extend, moves: true);
         if (!ReferenceEquals(before, _state.Document))
         {
             _lastNudgeDocument = _state.Document;

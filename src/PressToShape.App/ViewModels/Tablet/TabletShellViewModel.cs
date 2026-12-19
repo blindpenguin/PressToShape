@@ -28,7 +28,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         NewDocumentHost = newDocumentHost ?? new NewDocumentDialogHost();
         RecoveryHost = recoveryHost ?? new RecoveryDialogHost();
 
-        OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands);
+        OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands);
         Panel = new TabletPanelViewModel(Inspector, localizer);
         Column = new TabletToolColumnViewModel(Toolbox, State, localizer, new TabletColorSwatchViewModel(Inspector.Properties, Panel, localizer));
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, OverflowMenu, Panel);

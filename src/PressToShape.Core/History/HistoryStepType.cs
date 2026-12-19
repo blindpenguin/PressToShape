@@ -244,4 +244,25 @@ public enum HistoryStepType
 
     /// <summary>Shapes were spaced evenly.</summary>
     DistributeShapes,
+
+    /// <summary>Shapes were made into a generator.</summary>
+    MakeGenerator,
+
+    /// <summary>Sources were added to a generator.</summary>
+    AddToGenerator,
+
+    /// <summary>A source was taken out of a generator.</summary>
+    RemoveFromGenerator,
+
+    /// <summary>A setting of a generator was changed.</summary>
+    ChangeGenerator,
+
+    /// <summary>A generator got new random values.</summary>
+    ShuffleGenerator,
+
+    /// <summary>A generator was turned into a group of its copies.</summary>
+    ExpandGenerator,
+
+    /// <summary>A generator was released into its sources.</summary>
+    ReleaseGenerator,
 }

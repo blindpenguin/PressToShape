@@ -176,7 +176,7 @@ internal sealed class SmartTargets
                 }
             }
 
-            if (shape is GroupShape group)
+            if (shape is GroupShape { Generator: null } group)
             {
                 AddShapes(group.Children, excludedIds, boxes);
             }

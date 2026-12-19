@@ -34,7 +34,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ICommand undo,
         ICommand redo,
         ICommand? preferences = null,
-        LiveShapeMenuCommands? liveShapes = null)
+        LiveShapeMenuCommands? liveShapes = null,
+        GeneratorMenuCommands? generators = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -47,6 +48,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(layers);
         ArgumentNullException.ThrowIfNull(paths);
         liveShapes ??= LiveShapeMenuCommands.Disabled;
+        generators ??= GeneratorMenuCommands.Disabled;
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
@@ -206,6 +208,15 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Separator(),
                 Item(N("_Reverse Direction"), command: paths.ReverseDirection),
                 Item(N("Si_mplify"))),
+            Submenu(N("_Generator"),
+                Item(N("_Make Generator"), command: generators.Make),
+                Item(N("_Add to Generator"), command: generators.Add),
+                Item(N("_Remove from Generator"), command: generators.Remove),
+                Separator(),
+                Item(N("_Shuffle"), command: generators.Shuffle),
+                Separator(),
+                Item(N("_Expand Generator"), command: generators.Expand),
+                Item(N("Re_lease Generator"), command: generators.Release)),
             Submenu(N("_Text"),
                 Item(N("Convert Text to _Path"), command: paths.ConvertTextToPath),
                 Separator(),

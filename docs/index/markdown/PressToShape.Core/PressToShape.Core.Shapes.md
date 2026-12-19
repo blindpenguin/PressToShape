@@ -145,7 +145,7 @@ How the inside of a path is decided where it crosses itself.
 
 `public sealed record GroupShape : Shape, IEquatable<GroupShape>`
 
-Source: `src/PressToShape.Core/Shapes/GroupShape.cs:14-95`
+Source: `src/PressToShape.Core/Shapes/GroupShape.cs:15-150`
 
 A group of shapes that is selected, moved and styled as one. Children keep their own document coordinates, so a group has no transform. Its box is the union of the rotated bounds of its children, always upright (PressToShape.Core.Shapes.Shape.Rotation is 0), and follows PressToShape.Core.Shapes.GroupShape.Children by itself. Do not set the box or the rotation of a group: change its children. Do not set the appearance of a normal group either (a live group has its own, see PressToShape.Core.Shapes.GroupShape.IsLive). Immutable: change it with with.
 
@@ -154,6 +154,8 @@ A group of shapes that is selected, moved and styled as one. Children keep their
 - `public int MaxLiveChildren` - The most children a live group may have.
 - `public int MaxLiveNodes` - The most nodes the children of a live group may have in all (a rectangle counts as 8 and an ellipse as 4, the most they have as paths), so a hostile file cannot make the result computation exhaust memory.
 - `public bool IsLive { get; init; }` - Whether this is a live shape: the visible children are combined from the bottom up, each with its PressToShape.Core.Shapes.Shape.LiveOperation, and the result is what is drawn, hit and exported, with the PressToShape.Core.Shapes.Shape.Appearance of the group itself. The children keep their own appearance, which is ignored. The children of a live group are rectangles, ellipses and closed paths. A live group is one leaf for PressToShape.Core.Shapes.Shape.Leaves.
+- `public GeneratorSettings? Generator { get; init; }` - The settings of a generator, or null for any other group. The children of a generator are its sources: what is drawn, hit and exported are the copies the settings make of them, and the box encloses those copies. Only the opacity of the PressToShape.Core.Shapes.Shape.Appearance of a generator is used. A generator is one leaf for PressToShape.Core.Shapes.Shape.Leaves. A group is not both live and a generator.
+- `public bool IsPlain { get; }` - Whether this is a normal group, neither live nor a generator.
 - `public ImmutableArray<Shape> Children { get; init; }` - The children in stacking order, bottom first. At least one, none null, nested groups allowed.
 - `protected bool ContainsLocal(double x, double y)` - Whether the point lies on a visible child. A hidden child is not hit.
 

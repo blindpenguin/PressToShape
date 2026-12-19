@@ -145,7 +145,7 @@ internal sealed partial class CanvasInteraction
     // Adds the group when one of its leaves is dragged. Returns whether the shape holds a dragged leaf.
     private static bool MarkGroupsAround(Shape shape, IReadOnlySet<Guid> draggedLeafIds, HashSet<Guid> excluded)
     {
-        if (shape is not GroupShape group)
+        if (shape is not GroupShape group || draggedLeafIds.Contains(shape.Id))
         {
             return draggedLeafIds.Contains(shape.Id);
         }

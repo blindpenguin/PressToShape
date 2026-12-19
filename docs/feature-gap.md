@@ -102,6 +102,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Stroke to path | UI only | After MVP |
 | Union, difference, intersection, exclusion | Done: on rectangles, ellipses and closed paths, curves are kept where unchanged, one undo step, large inputs run in the background | After MVP |
 | Live shapes | Done: a group can be made live, each child is added, subtracted, intersected or excluded, the result updates while shapes move, Expand makes a plain path, Release gives the shapes back, saved in the project file and exported to SVG as one path | After MVP |
+| Generators | Done: shapes become the sources of copies in a grid, circle or scatter layout, with start, end and random values for size, rotation, opacity and more, an own color list, shuffle, canvas handles, Expand and Release, saved in the project file and exported to SVG | After MVP |
 | Combine, break apart | Done: compound paths with holes (even-odd), Break Apart keeps rotation and place | After MVP |
 | Reverse direction | Done: paths (also inside selected groups), every sub-path reversed in place, one undo step | After MVP |
 | Simplify | UI only | After MVP |

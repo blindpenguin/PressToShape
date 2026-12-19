@@ -219,6 +219,12 @@ public static partial class ProjectFile
             return null;
         }
 
+        if (dto.Generator is not null && (dto.Type != GroupType || dto.Live is not null))
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a group that is not live can be a generator.");
+            return null;
+        }
+
         if (dto.Op is not null && !inLiveShape)
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a child of a live shape has an operation.");
@@ -284,7 +290,12 @@ public static partial class ProjectFile
             children.Add(child);
         }
 
-        // The box of a group follows from its children, so the file has none. Only a live group has an appearance.
+        if (dto.Generator is not null)
+        {
+            return BuildGenerator(dto, id, children.MoveToImmutable(), out failure);
+        }
+
+        // The box of a group follows from its children, so the file has none. Only a live group and a generator have an appearance.
         var group = new GroupShape { Id = id, Children = children.MoveToImmutable(), Name = dto.Name ?? string.Empty, IsVisible = dto.Visible ?? true, IsLocked = dto.Locked ?? false, IsLive = live, Appearance = appearance };
         if (live && DocumentValidation.LiveChildrenProblem(group) is { } problem)
         {
@@ -383,6 +394,12 @@ public static partial class ProjectFile
             {
                 dto.Live = true;
                 AddAppearance(dto, group.Appearance);
+            }
+
+            if (group.Generator is { } generator)
+            {
+                dto.Generator = ToDto(generator);
+                dto.Opacity = group.Appearance.Opacity;
             }
 
             return dto;

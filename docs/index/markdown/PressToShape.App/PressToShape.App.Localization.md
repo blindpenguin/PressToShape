@@ -98,6 +98,9 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryItemViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
@@ -128,6 +131,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`

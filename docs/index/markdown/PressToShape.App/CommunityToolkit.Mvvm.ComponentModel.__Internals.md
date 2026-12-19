@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-425` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-441` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -22,6 +22,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs Color` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Color" generated properties.
 - `public PropertyChangedEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangedEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangedEventArgs IsLayoutExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsLayoutExpanded" generated properties.
+- `public PropertyChangedEventArgs IsSourcesExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSourcesExpanded" generated properties.
+- `public PropertyChangedEventArgs IsVariationExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsVariationExpanded" generated properties.
+- `public PropertyChangedEventArgs IsColorsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsColorsExpanded" generated properties.
 - `public PropertyChangedEventArgs IsCurrent` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsCurrent" generated properties.
 - `public PropertyChangedEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangedEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedTab" generated properties.
@@ -119,7 +123,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-425` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-441` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -135,6 +139,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs Color` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Color" generated properties.
 - `public PropertyChangingEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangingEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangingEventArgs IsLayoutExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsLayoutExpanded" generated properties.
+- `public PropertyChangingEventArgs IsSourcesExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSourcesExpanded" generated properties.
+- `public PropertyChangingEventArgs IsVariationExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsVariationExpanded" generated properties.
+- `public PropertyChangingEventArgs IsColorsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsColorsExpanded" generated properties.
 - `public PropertyChangingEventArgs IsCurrent` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsCurrent" generated properties.
 - `public PropertyChangingEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangingEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedTab" generated properties.

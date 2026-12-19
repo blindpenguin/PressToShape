@@ -94,6 +94,19 @@ _(no documentation)_
 - `public GeneralSettingsPageView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## GeneratorPanelView (class)
+
+`public partial class GeneratorPanelView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11-41`
+
+The settings of a generator in the Properties tab. The code-behind only forwards the pickers of the color list: their open, change and close. The number fields are handled by the Properties view around this one.
+
+**Members**
+
+- `public GeneratorPanelView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## HistoryView (class)
 
 `public partial class HistoryView : UserControl`

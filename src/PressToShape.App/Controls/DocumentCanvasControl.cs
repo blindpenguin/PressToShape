@@ -250,6 +250,13 @@ internal sealed partial class DocumentCanvasControl : Control
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == DocumentProperty)
+        {
+            // A faded generator must fade as a whole, so that its copies do not show through each other. That needs a layer of its own for
+            // every opacity, which costs time, so it is only asked for when there is such a generator.
+            RenderOptions.SetRequiresFullOpacityHandling(this, Document is { } document && CanvasScene.HasFadedGenerator(document));
+        }
+
         if (change.Property == LiveResultsProperty)
         {
             // A finished background computation changes the result without a change of the document.
@@ -445,8 +452,24 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawGrid(context);
 
         var dim = double.IsFinite(DimOpacity) ? System.Math.Clamp(DimOpacity, 0, 1) : 1;
+        ScreenLayer? layer = null;
+        DrawingContext.PushedState pushed = default;
         foreach (var shape in CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults))
         {
+            if (!ReferenceEquals(shape.Layer, layer))
+            {
+                if (layer is not null)
+                {
+                    pushed.Dispose();
+                }
+
+                layer = shape.Layer;
+                if (layer is not null)
+                {
+                    pushed = context.PushOpacity(layer.Opacity);
+                }
+            }
+
             if (shape.IsDimmed)
             {
                 using (context.PushOpacity(dim))
@@ -458,6 +481,11 @@ internal sealed partial class DocumentCanvasControl : Control
             {
                 DrawWithOpacity(context, shape);
             }
+        }
+
+        if (layer is not null)
+        {
+            pushed.Dispose();
         }
 
         if (Draft is { } draft)
@@ -756,6 +784,8 @@ internal sealed partial class DocumentCanvasControl : Control
             context.DrawEllipse(SelectionHandleFillBrush, pen, center, size / 2, size / 2);
             context.DrawEllipse(brush, null, center, size * 0.2, size * 0.2);
         }
+
+        DrawGeneratorHandles(context, overlay, pen, size);
 
         if (overlay.SelectionBox is { } selectionBox)
         {

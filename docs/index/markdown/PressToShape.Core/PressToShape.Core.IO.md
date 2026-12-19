@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `internal sealed class ArtboardDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:39-48`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:40-49`
 
 _(no documentation)_
 
@@ -19,7 +19,7 @@ _(no documentation)_
 
 `internal sealed class FileDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:7-26`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:8-27`
 
 _(no documentation)_
 
@@ -32,11 +32,25 @@ _(no documentation)_
 - `public List<string?>? Palette { get; set; }` - _(no documentation)_
 - `public List<GuideDto?>? Guides { get; set; }` - _(no documentation)_
 
+## GeneratorDto (class)
+
+`internal sealed class GeneratorDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:212-219`
+
+_(no documentation)_
+
+**Members**
+
+- `public double? OriginX { get; set; }` - _(no documentation)_
+- `public double? OriginY { get; set; }` - _(no documentation)_
+- `public Dictionary<string, JsonElement>? Values { get; set; }` - _(no documentation)_
+
 ## GuideDto (class)
 
 `internal sealed class GuideDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:28-37`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:29-38`
 
 _(no documentation)_
 
@@ -49,7 +63,7 @@ _(no documentation)_
 
 `internal sealed class LayerDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:50-61`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:51-62`
 
 _(no documentation)_
 
@@ -65,7 +79,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:218-248`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:234-264`
 
 _(no documentation)_
 
@@ -83,7 +97,7 @@ _(no documentation)_
 
 `public partial static class ProjectFile`
 
-Source: `src/PressToShape.Core/IO/ProjectFile.Path.cs:9-170`
+Source: `src/PressToShape.Core/IO/ProjectFile.Generator.cs:13-135`
 
 PressToShape's own project format: UTF-8 JSON with a format name and a version number. Reading treats the content as untrusted: it is size-checked, parsed with a depth limit and validated by the document model itself. PressToShape.Core.IO.ProjectFile.Read never throws for bad content, it returns an error.
 
@@ -137,7 +151,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:63-203`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-209`
 
 _(no documentation)_
 
@@ -164,6 +178,7 @@ _(no documentation)_
 - `public string? FillRule { get; set; }` - _(no documentation)_
 - `public bool? Live { get; set; }` - _(no documentation)_
 - `public string? Op { get; set; }` - _(no documentation)_
+- `public GeneratorDto? Generator { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Children { get; set; }` - _(no documentation)_
 - `public string? Text { get; set; }` - _(no documentation)_
 - `public bool? Area { get; set; }` - _(no documentation)_
@@ -179,7 +194,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:206-215`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:222-231`
 
 _(no documentation)_
 

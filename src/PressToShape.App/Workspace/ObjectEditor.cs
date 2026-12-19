@@ -44,7 +44,7 @@ internal sealed class ObjectEditor
     }
 
     /// <summary>Whether a group is selected. A live shape is not ungrouped: Release is its command.</summary>
-    public bool CanUngroup => SelectedShapes().Any(shape => shape is GroupShape { IsLive: false });
+    public bool CanUngroup => SelectedShapes().Any(shape => shape is GroupShape { IsPlain: true });
 
     /// <summary>Whether the selection has something to hide.</summary>
     public bool CanHideSelection => SelectedShapes().Any(shape => shape.IsVisible);
@@ -93,8 +93,8 @@ internal sealed class ObjectEditor
         }
 
         var selected = SelectedShapes();
-        var groups = selected.OfType<GroupShape>().Where(group => !group.IsLive).Select(group => group.Id).ToHashSet();
-        var after = selected.SelectMany(shape => shape is GroupShape { IsLive: false } group ? group.Children.Select(child => child.Id) : [shape.Id]).ToList();
+        var groups = selected.OfType<GroupShape>().Where(group => group.IsPlain).Select(group => group.Id).ToHashSet();
+        var after = selected.SelectMany(shape => shape is GroupShape { IsPlain: true } group ? group.Children.Select(child => child.Id) : [shape.Id]).ToList();
         _state.Edit(HistoryStepType.UngroupShapes, document => document.Ungroup(groups));
         _state.SetSelection(after);
     }

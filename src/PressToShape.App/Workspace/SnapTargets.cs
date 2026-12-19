@@ -183,7 +183,7 @@ internal sealed class SnapTargets
                 }
             }
 
-            if (shape is GroupShape group)
+            if (shape is GroupShape { Generator: null } group)
             {
                 AddShapes(group.Children, excludedIds, x, y);
             }
