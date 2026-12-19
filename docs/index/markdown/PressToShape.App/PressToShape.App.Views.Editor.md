@@ -196,6 +196,19 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## RecoveryView (class)
+
+`public partial class RecoveryView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/RecoveryView.axaml.cs:5-11`
+
+_(no documentation)_
+
+**Members**
+
+- `public RecoveryView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## SettingsView (class)
 
 `public partial class SettingsView : UserControl`

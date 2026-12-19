@@ -189,6 +189,7 @@ Measures and wraps a text. The model has no text engine, so the app implements t
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 

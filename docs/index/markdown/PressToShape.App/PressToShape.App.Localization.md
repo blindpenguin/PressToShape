@@ -108,6 +108,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PlaceholderPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.RecoveryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RingMenuViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RingSlotViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SettingsCategoryViewModel`
@@ -125,6 +126,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`

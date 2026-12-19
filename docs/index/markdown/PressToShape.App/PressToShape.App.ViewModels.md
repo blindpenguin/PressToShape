@@ -29,6 +29,7 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.PlaceholderPanelViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.RecoveryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.RingMenuViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.SettingsCategoryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.SettingsViewModel`
@@ -62,7 +63,7 @@ One button of a message dialog. Choosing it closes the dialog with Result.
 
 `internal sealed class MessageDialogViewModel`
 
-Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:14-82`
+Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:14-106`
 
 The content of a small modal dialog: a title, a message and a row of buttons. It holds no window code. Choosing a button raises PressToShape.App.ViewModels.MessageDialogViewModel.CloseRequested with that button's result. The texts are translated once when the dialog is created, because the dialog is short-lived.
 
@@ -74,6 +75,7 @@ The content of a small modal dialog: a title, a message and a row of buttons. It
 - `public IReadOnlyList<MessageDialogButtonViewModel> Buttons { get; }` - _(no documentation)_
 - `public int CancelResult { get; private init; }` - The result that counts when the dialog is closed without choosing a button.
 - `public MessageDialogViewModel ForUnsavedChanges(ILocalizer localizer, string documentName, bool escapeCancels = true)` - The question about unsaved changes. The results are the PressToShape.App.Services.UnsavedChoice values.
+- `public MessageDialogViewModel ForChangedFile(ILocalizer localizer, string documentName, bool escapeCancels = true)` - The question about a file that changed. The results are the PressToShape.App.Services.OverwriteChoice values. No button is the default, so that Enter cannot replace a file by accident. escapeCancels is as for PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges.
 - `public MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)` - An error message with a single OK button. escapeCancels is as for PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges.
 
 ## ViewModelBase (class)
@@ -104,6 +106,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`

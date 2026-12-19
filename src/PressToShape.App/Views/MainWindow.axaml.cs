@@ -1,11 +1,13 @@
 using System;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using PressToShape.App.ViewModels.Desktop;
 
 namespace PressToShape.App.Views;
 
 public partial class MainWindow : Window
 {
+    private readonly DispatcherTimer _autosaveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _closeConfirmed;
 
     public MainWindow()
@@ -13,11 +15,28 @@ public partial class MainWindow : Window
         InitializeComponent();
         Closing += OnClosing;
         Opened += OnOpened;
+        _autosaveTimer.Tick += OnAutosaveTick;
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _autosaveTimer.Stop();
+        base.OnClosed(e);
+    }
+
+    // The view model reports its own failures, so nothing escapes this handler.
+    private async void OnAutosaveTick(object? sender, EventArgs e)
+    {
+        if (DataContext is DesktopShellViewModel shell)
+        {
+            await shell.AutosaveTickAsync();
+        }
     }
 
     // The new document dialog is shown when the window is there to own it. A failure is reported by the view model, so nothing escapes this handler.
     private async void OnOpened(object? sender, EventArgs e)
     {
+        _autosaveTimer.Start();
         if (DataContext is DesktopShellViewModel shell)
         {
             await shell.TryStartAsync();
@@ -28,7 +47,14 @@ public partial class MainWindow : Window
     // When the operating system is shutting down there is no time to ask.
     private async void OnClosing(object? sender, WindowClosingEventArgs e)
     {
-        if (_closeConfirmed || e.CloseReason == WindowCloseReason.OSShutdown || DataContext is not DesktopShellViewModel shell)
+        // No time to ask at a shutdown, but the unsaved work is put into the recovery copy.
+        if (e.CloseReason == WindowCloseReason.OSShutdown)
+        {
+            (DataContext as DesktopShellViewModel)?.FlushAutosave();
+            return;
+        }
+
+        if (_closeConfirmed || DataContext is not DesktopShellViewModel shell)
         {
             return;
         }

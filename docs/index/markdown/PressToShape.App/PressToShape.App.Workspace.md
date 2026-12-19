@@ -56,6 +56,70 @@ The edge or center that the Align commands line up.
 - `public Middle` - The vertical centers.
 - `public Bottom` - The bottom edges.
 
+## AutosaveController (class)
+
+`internal sealed class AutosaveController : IDisposable`
+
+Source: `src/PressToShape.App/Workspace/AutosaveController.cs:18-234`
+
+Keeps the recovery copy of one editor up to date. A tick about once a second looks for changes; a copy is written when PressToShape.App.Workspace.AutosaveSchedule says so and removed when nothing is unsaved. All members are called on the UI context. Serializing and writing run on a pool thread, and an older write never undoes a newer write or delete.
+
+**Members**
+
+- `public AutosaveController(EditorState state, DocumentSession session, IRecoverySlot slot, AutosavePreferences preferences, ITextMeasurer? measurer, TimeProvider time, IMessageDialogs messages, ILocalizer localizer)` - _(no documentation)_
+- `public Task TickAsync()` - Looks for changes, and writes or removes the copy as needed. The task ends when a write it started is done.
+- `public Task<bool> WriteNowAsync()` - Writes the copy now if there is unsaved work, without waiting for the schedule. The result is whether a copy is on disk now.
+- `public void FlushNow()` - Writes what is not yet in the copy before returning. For the moment the system may end the app.
+- `public void Stop()` - The drawing is saved or given up and the app ends: the copy is removed and no more are written.
+- `public void Dispose()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IRecoverySlot`
+- Depends on (constructor) `PressToShape.App.Workspace.AutosavePreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.DocumentSession`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
+
+## AutosavePreferences (class)
+
+`internal sealed class AutosavePreferences`
+
+Source: `src/PressToShape.App/Workspace/AutosavePreferences.cs:11-48`
+
+The autosave switch, kept in the settings file. The stored value is untrusted: a missing or damaged value means on. A real change is saved at once and raises PressToShape.App.Workspace.AutosavePreferences.Changed.
+
+**Members**
+
+- `public bool DefaultEnabled` - Whether autosave is on in a new installation.
+- `public AutosavePreferences(ISettingsStore store)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised after the switch changed.
+- `public bool Enabled { get; set; }` - Whether recovery copies are written.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Editor.SettingsViewModel`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
+
+## AutosaveSchedule (class)
+
+`internal sealed class AutosaveSchedule`
+
+Source: `src/PressToShape.App/Workspace/AutosaveSchedule.cs:9-32`
+
+When a recovery copy is due: after a quiet time without changes, or after a longest wait since the oldest change that is not written yet. Pure: it is fed with timestamps and owns no timer.
+
+**Members**
+
+- `public TimeSpan Quiet` - How long no change must come before the copy is written.
+- `public TimeSpan Longest` - The longest a change waits while further changes keep coming.
+- `public void Changed(TimeSpan now)` - A change was seen at this time.
+- `public void Reset()` - Everything seen so far is written, or does not need to be.
+- `public bool IsDue(TimeSpan now)` - Whether a copy should be written now.
+
 ## BackRequestGuard (class)
 
 `internal sealed class BackRequestGuard`
@@ -250,18 +314,19 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:20-345`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-404`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export as SVG, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
 **Members**
 
-- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null)` - _(no documentation)_
+- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
 - `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
 - `public Task ShowNewDocumentDialogAsync()` - Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up). A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog service or while the dialog is open.
 - `public Task OpenAsync()` - Asks for a project file and opens it, after the unsaved-changes question.
 - `public Task OpenRecentAsync(string path)` - Opens a file from the recent list, after the unsaved-changes question.
+- `public void Restore(Document document, string? path, string? fileHash)` - Shows a recovered drawing: unsaved, with a fresh history, belonging to the given file if there is one.
 - `public Task<bool> SaveAsync()` - Saves to the document's file, or asks for one if it has none. Returns whether the document was saved.
 - `public Task<bool> SaveAsAsync()` - Asks for a file and saves to it. Returns whether the document was saved (false if cancelled or failed).
 - `public Task ExportSvgAsync()` - Asks for a file and writes the SVG export to it. The document's file and unsaved state do not change.
@@ -313,7 +378,7 @@ The predefined sizes of the new document dialog, in px at 96 dpi.
 
 `internal sealed class DocumentSession : ObservableObject`
 
-Source: `src/PressToShape.App/Workspace/DocumentSession.cs:13-66`
+Source: `src/PressToShape.App/Workspace/DocumentSession.cs:13-93`
 
 Which file the open document belongs to and whether it has unsaved changes. Documents are immutable, so "unsaved" means: the editor's document is no longer the instance that was last saved or opened. A change that is changed back still counts as unsaved.
 
@@ -323,12 +388,17 @@ Which file the open document belongs to and whether it has unsaved changes. Docu
 - `public string? Path { get; }` - The file of the document, or null if it has none yet.
 - `public string DisplayName { get; }` - The file name without its folder, or an empty text without a file.
 - `public bool IsDirty { get; }` - Whether the document changed since it was last saved or opened.
-- `public void Reset(string? path, Document savedDocument)` - Starts a new session state: the given document, which the editor now shows, counts as saved.
-- `public void MarkSaved(string path, Document savedDocument)` - Records a successful save. Pass the instance that was written: if the document changed while it was written, the session stays dirty.
+- `public string? FileHash { get; private set; }` - The SHA-256 of the document's file as it was last read or written, or null if that is not known.
+- `public bool ChecksFileBeforeSave { get; private set; }` - Whether the file has to be compared with PressToShape.App.Workspace.DocumentSession.FileHash before it is written, because the drawing was recovered.
+- `public bool IsSaved(Document document)` - Whether this is the instance that was last saved or opened.
+- `public void Reset(string? path, Document savedDocument, string? fileHash = null)` - Starts a new session state: the given document, which the editor now shows, counts as saved.
+- `public void Restore(string? path, string? fileHash)` - A recovered drawing: it belongs to this file, if any, and counts as unsaved.
+- `public void MarkSaved(string path, Document savedDocument, string? fileHash = null)` - Records a successful save. Pass the instance that was written: if the document changed while it was written, the session stays dirty.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
 ## DocumentSize (class)
@@ -496,6 +566,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DocumentSession`
@@ -1270,6 +1341,60 @@ The list of recently used files, most recent first, kept in the settings file. I
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+
+## RecoveryContent (record)
+
+`internal sealed record RecoveryContent : IEquatable<RecoveryContent>`
+
+Source: `src/PressToShape.App/Workspace/RecoveryFile.cs:19-19`
+
+A parsed recovery copy. A copy without a document is unreadable; its header may still be there.
+
+**Members**
+
+- `public RecoveryContent(RecoveryHeader? Header, Document? Document)` - A parsed recovery copy. A copy without a document is unreadable; its header may still be there.
+- `public Document? Document { get; init; }` - _(no documentation)_
+- `public RecoveryHeader? Header { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.RecoveryHeader`
+- Depends on (constructor) `PressToShape.Core.Documents.Document`
+- Injected into `PressToShape.App.ViewModels.Editor.RecoveryCandidate`
+
+## RecoveryFile (class)
+
+`internal static class RecoveryFile`
+
+Source: `src/PressToShape.App/Workspace/RecoveryFile.cs:24-90`
+
+The format of a recovery copy: one line of JSON with the header, a newline, then the bytes of a project file. The content is untrusted.
+
+**Members**
+
+- `public long MaxBytes` - The largest copy that is read.
+- `public byte[] Write(Document document, RecoveryHeader header)` - Writes a copy. A reference to a picked file is left out, because it does not survive a restart; its name is kept.
+- `public RecoveryContent Read(byte[] bytes)` - Reads a copy. Never throws for bad content.
+
+## RecoveryHeader (record)
+
+`internal sealed record RecoveryHeader : IEquatable<RecoveryHeader>`
+
+Source: `src/PressToShape.App/Workspace/RecoveryFile.cs:16-16`
+
+What a recovery copy says about its drawing.
+
+**Members**
+
+- `public RecoveryHeader(DateTimeOffset WrittenAt, string? Path = null, string? Name = null, string? FileHash = null)` - What a recovery copy says about its drawing.
+- `public string? FileHash { get; init; }` - The SHA-256 of the document's file as it was last read or written, or null.
+- `public string? Name { get; init; }` - The name of the document's file, or null for an untitled drawing.
+- `public string? Path { get; init; }` - The document's file, or null when it has none that can be used again.
+- `public DateTimeOffset WrittenAt { get; init; }` - When the copy was written.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.RecoveryContent`
 
 ## RingGeometry (class)
 
@@ -2360,6 +2485,19 @@ What leaving the editing of a text does to the document.
 - `public Create` - A new text with content is added. The text was not in the document while it was edited.
 - `public Update` - The content of an existing text changed.
 - `public Delete` - An existing text became empty, so it is removed.
+
+## TextEditResult (class)
+
+`internal static class TextEditResult`
+
+Source: `src/PressToShape.App/Workspace/TextEditResult.cs:13-49`
+
+What ending a text edit does to a document. The commit of the edit and the recovery copy of a running edit both use it, so they cannot differ.
+
+**Members**
+
+- `public Document Apply(Document document, TextEditSession session, Guid activeLayerId, ITextMeasurer? measurer)` - The document with the edited text in it: a new text added to the layer, the content of an existing one replaced, or an emptied one removed. Returns the same instance when the edit changes nothing, also when the layer cannot take a new text.
+- `public Document Snapshot(EditorState state, ITextMeasurer? measurer)` - The drawing as it would be kept now: the last recorded step, so a drag or preview that is still going on is left out, with a running text edit applied. Neither the state nor its history changes.
 
 ## TextEditSession (class)
 

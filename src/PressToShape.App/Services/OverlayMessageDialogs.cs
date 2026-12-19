@@ -30,6 +30,14 @@ internal sealed class OverlayMessageDialogs : IMessageDialogs
         return (UnsavedChoice)(result ?? dialog.CancelResult);
     }
 
+    public async Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)
+    {
+        var dialog = MessageDialogViewModel.ForChangedFile(_localizer, documentName, escapeCancels: false);
+        var result = await _host.ShowAsync(dialog);
+
+        return (OverwriteChoice)(result ?? dialog.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await _host.ShowAsync(MessageDialogViewModel.ForError(_localizer, message, escapeCancels: false));

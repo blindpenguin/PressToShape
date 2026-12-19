@@ -16,7 +16,7 @@ public class DialogWindowCloseTests
     private static MessageDialogViewModel Message() => MessageDialogViewModel.ForError(FakeLocalizer.Create(), "Oops");
 
     private static SettingsViewModel Settings() =>
-        new(new SnapPreferences(new MemorySettingsStore(), true), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), true);
+        new(new SnapPreferences(new MemorySettingsStore(), true), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), true, new AutosavePreferences(new MemorySettingsStore()));
 
     private static int ClosedCount(Window window, System.Action act)
     {

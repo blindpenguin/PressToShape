@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-46`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-49`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -22,6 +22,7 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? SmartGuides { get; set; }` - Whether the smart guides (distance labels, equal spacing, equal size, path points) are on (raw JSON value).
 - `public JsonElement? ShowGuides { get; set; }` - Whether the ruler guides are shown and snapped to (raw JSON value). Missing means on.
 - `public JsonElement? AlignTarget { get; set; }` - What Align lines the objects up to: the text "selection" or "artboard" (raw JSON value). Missing or unknown means the selection.
+- `public JsonElement? Autosave { get; set; }` - Whether recovery copies are written (raw JSON value). Missing means on.
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## ISettingsStore (interface)
@@ -48,6 +49,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Injected into `PressToShape.App.Localization.LanguagePreference`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.AlignPreferences`
+- Injected into `PressToShape.App.Workspace.AutosavePreferences`
 - Injected into `PressToShape.App.Workspace.RecentFiles`
 - Injected into `PressToShape.App.Workspace.SnapPreferences`
 

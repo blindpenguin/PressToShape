@@ -1317,3 +1317,36 @@ msgstr "C6"
 
 msgid "SRA3"
 msgstr "SRA3"
+
+msgid "The recovery copy could not be written. Unsaved work is not protected right now."
+msgstr "Die Wiederherstellungskopie konnte nicht geschrieben werden. Nicht gespeicherte Arbeit ist gerade nicht geschützt."
+
+msgid "“{0}” was changed since this drawing was recovered. Overwrite it?"
+msgstr "„{0}“ wurde geändert, seit diese Zeichnung wiederhergestellt wurde. Überschreiben?"
+
+msgid "Overwrite"
+msgstr "Überschreiben"
+
+msgid "Save As…"
+msgstr "Speichern unter…"
+
+msgid "File changed"
+msgstr "Datei geändert"
+
+msgid "Recover unsaved work"
+msgstr "Nicht gespeicherte Arbeit wiederherstellen"
+
+msgid "These drawings were not saved. Restore one, or discard the ones you do not need."
+msgstr "Diese Zeichnungen wurden nicht gespeichert. Stellen Sie eine wieder her oder verwerfen Sie die, die Sie nicht brauchen."
+
+msgid "This copy cannot be read."
+msgstr "Diese Kopie kann nicht gelesen werden."
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "Keep a recovery copy of unsaved work"
+msgstr "Wiederherstellungskopie nicht gespeicherter Arbeit anlegen"

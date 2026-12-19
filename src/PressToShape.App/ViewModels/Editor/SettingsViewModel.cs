@@ -18,17 +18,20 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     private readonly SnapPreferences _snapping;
     private readonly CultureInfo _systemUiCulture;
     private readonly bool _defaultShowRulers;
+    private readonly AutosavePreferences _autosave;
 
     /// <param name="snapping">The settings that the window edits and applies to.</param>
     /// <param name="localizer">Translates the texts, gives the languages and the culture for the spacing text.</param>
     /// <param name="systemUiCulture">The culture of the system, for the default language of Restore defaults.</param>
     /// <param name="defaultShowRulers">Whether the rulers are shown on a new installation of this layout.</param>
-    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers)
+    /// <param name="autosave">The autosave switch.</param>
+    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave)
         : base(localizer)
     {
         _snapping = snapping ?? throw new ArgumentNullException(nameof(snapping));
         _systemUiCulture = systemUiCulture ?? throw new ArgumentNullException(nameof(systemUiCulture));
         _defaultShowRulers = defaultShowRulers;
+        _autosave = autosave ?? throw new ArgumentNullException(nameof(autosave));
 
         Languages = localizer.Languages;
         SelectedLanguage = FindLanguage(localizer.LanguageCode);
@@ -39,6 +42,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         SnapToObjects = snapping.SnapToObjects;
         SmartGuides = snapping.SmartGuides;
         ShowGuides = snapping.ShowGuides;
+        Autosave = autosave.Enabled;
         InitializeNavigation();
     }
 
@@ -78,6 +82,10 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(HasChanges))]
     public partial bool ShowGuides { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasChanges))]
+    public partial bool Autosave { get; set; }
+
     /// <summary>The message for an invalid grid spacing, or <c>null</c> when the text is valid.</summary>
     public string? GridSpacingError => TryGetSpacing(out _)
         ? null
@@ -98,6 +106,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         || SnapToObjects != _snapping.SnapToObjects
         || SmartGuides != _snapping.SmartGuides
         || ShowGuides != _snapping.ShowGuides
+        || Autosave != _autosave.Enabled
         || (TryGetSpacing(out var spacing) && spacing != _snapping.GridSpacing);
 
     /// <summary>
@@ -117,6 +126,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         _snapping.SnapToObjects = SnapToObjects;
         _snapping.SmartGuides = SmartGuides;
         _snapping.ShowGuides = ShowGuides;
+        _autosave.Enabled = Autosave;
 
         if (SelectedLanguage.Code != Localizer.LanguageCode)
         {

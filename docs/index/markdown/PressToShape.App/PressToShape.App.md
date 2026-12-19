@@ -6,21 +6,21 @@ Project: PressToShape.App
 
 `internal static class AppLayout`
 
-Source: `src/PressToShape.App/AppLayout.cs:19-81`
+Source: `src/PressToShape.App/AppLayout.cs:19-95`
 
 Chooses the layout, in this one place, by the kind of application: an application with a window (Linux, Windows) shows the desktop layout, an Android activity shows the tablet layout. The two layouts share the document, the tools and the file logic, and differ in the shell around them. The choice takes what it needs as arguments, so it can be tested without the real settings file.
 
 **Members**
 
-- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested)` - _(no documentation)_
-- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
-- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested)` - _(no documentation)_
+- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - _(no documentation)_
+- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
+- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - _(no documentation)_
 
 ## PressToShapeApp (class)
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:10-45`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:11-47`
 
 _(no documentation)_
 

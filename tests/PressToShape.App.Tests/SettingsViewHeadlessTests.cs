@@ -21,7 +21,7 @@ namespace PressToShape.App.Tests;
 public sealed class SettingsViewHeadlessTests
 {
     private static SettingsViewModel NewSettings() =>
-        new(SnapPreferences.InMemory(), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), defaultShowRulers: false);
+        new(SnapPreferences.InMemory(), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), defaultShowRulers: false, new AutosavePreferences(new MemorySettingsStore()));
 
     private static (T View, Window Window) Show<T>(T view, bool touch = false) where T : Control
     {

@@ -3,6 +3,7 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Markup.Xaml;
 using PressToShape.App.Localization;
+using PressToShape.App.Services;
 using PressToShape.App.Settings;
 
 namespace PressToShape.App;
@@ -38,7 +39,8 @@ public partial class PressToShapeApp : Application
             ApplicationLifetime,
             _settingsStore ?? throw new InvalidOperationException("The settings store is created in Initialize."),
             LocalizationHost.Localizer,
-            () => ExitRequested);
+            () => ExitRequested,
+            new LocalRecoveryStore(LocalRecoveryStore.DefaultFolder));
 
         base.OnFrameworkInitializationCompleted();
     }

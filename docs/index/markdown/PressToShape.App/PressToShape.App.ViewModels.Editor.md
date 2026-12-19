@@ -185,9 +185,9 @@ What the clipboard, delete and selection items of the Edit menu do. Undo and Red
 
 `internal abstract partial class EditorShellViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Guard.cs:7-69`
+Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Autosave.cs:13-143`
 
-What every layout shell needs. Creates the shared PressToShape.App.Workspace.EditorState and the view model of every region that the layouts share (tool column, canvas, inspector), and owns the file, edit, undo and redo commands, so the regions of a layout always agree. The desktop and the tablet layout derive from it and add their own regions.
+Autosave and recovery of the shell.
 
 **Members**
 
@@ -249,10 +249,14 @@ What every layout shell needs. Creates the shared PressToShape.App.Workspace.Edi
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
-- `public Task TryStartAsync()` - Shows the new document dialog once, when the layout is shown. A dialog that is closed without a choice leaves the blank start document. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `public Task TryStartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog, once, when the layout is shown. A dialog that is closed without a choice leaves the blank start document. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `internal AutosavePreferences Autosave { get; }` - The autosave switch.
+- `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true)` - _(no documentation)_
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
+- `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
+- `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
 - `public EditorState State { get; }` - _(no documentation)_
 - `internal ITextMeasurer TextMeasurer { get; }` - Measures texts. The canvas and the SVG export use it, so they all lay a text out the same way.
 - `internal ITextOutliner TextOutliner { get; }` - Gives the glyph contours of texts for "Convert Text to Path".
@@ -993,6 +997,68 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 
+## RecoveryCandidate (record)
+
+`internal sealed record RecoveryCandidate : IEquatable<RecoveryCandidate>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/RecoveryViewModel.cs:13-13`
+
+A copy that can be offered: the hold on it and what was read from it.
+
+**Members**
+
+- `public RecoveryCandidate(IOrphanedCopy Copy, RecoveryContent Content)` - A copy that can be offered: the hold on it and what was read from it.
+- `public RecoveryContent Content { get; init; }` - _(no documentation)_
+- `public IOrphanedCopy Copy { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IOrphanedCopy`
+- Depends on (constructor) `PressToShape.App.Workspace.RecoveryContent`
+
+## RecoveryEntryViewModel (class)
+
+`internal sealed class RecoveryEntryViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/RecoveryViewModel.cs:16-31`
+
+One row of the recovery dialog.
+
+**Members**
+
+- `public RecoveryEntryViewModel(string name, string writtenAt, bool isReadable, Action restore, Action discard)` - One row of the recovery dialog.
+- `public string Name { get; }` - The file name of the drawing, or the word for "Untitled".
+- `public string WrittenAt { get; }` - When the copy was written, or an empty text if that is not known.
+- `public bool IsReadable { get; }` - Whether the copy can be restored. An unreadable one can only be discarded.
+- `public IRelayCommand RestoreCommand { get; }` - _(no documentation)_
+- `public IRelayCommand DiscardCommand { get; }` - _(no documentation)_
+
+## RecoveryViewModel (class)
+
+`internal partial sealed class RecoveryViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/RecoveryViewModel.cs:37-112`
+
+The content of the recovery dialog: the copies that are waiting, newest first. It ends with a chosen copy, with nothing when no restorable copy is left, or abandoned when the app is left while it is open.
+
+**Members**
+
+- `public IRelayCommand CloseCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.RecoveryViewModel.Close`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.RecoveryViewModel.Close.
+- `public RecoveryViewModel(ILocalizer localizer, IEnumerable<RecoveryCandidate> candidates)` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised when the dialog should close.
+- `public ObservableCollection<RecoveryEntryViewModel> Entries { get; }` - _(no documentation)_
+- `public RecoveryCandidate? Chosen { get; private set; }` - The copy to restore, or null.
+- `public bool IsAbandoned { get; private set; }` - Whether the app is being left, so nothing else is to happen.
+- `public bool CanClose { get; }` - Whether the dialog may be closed: nothing that could be restored is left.
+- `public bool IsDone { get; }` - Whether the dialog may go away now.
+- `public void Abandon()` - Ends the dialog because the app is left. Every copy stays.
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
 ## RingMenuContent (class)
 
 `internal static class RingMenuContent`
@@ -1108,7 +1174,7 @@ One row of the category list of the settings window, with the page it shows.
 
 `internal partial sealed class SettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-109`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-110`
 
 The content of the settings window: a copy of the user settings that the user edits, and the rules for applying it. Nothing reaches PressToShape.App.Workspace.SnapPreferences or the language before PressToShape.App.ViewModels.Editor.SettingsViewModel.Apply (the window has OK and Cancel). The categories, the navigation and the commands are in the other part of this class.
 
@@ -1122,7 +1188,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public EventHandler<bool>? CloseRequested` - Raised when the window should close. true means OK (the values are applied by the caller), false means Cancel.
 - `public IReadOnlyList<SettingsCategoryViewModel> Categories { get; private set; }` - The categories in the order of the list.
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
-- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers)` - _(no documentation)_
+- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave)` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
 - `public IReadOnlyList<LanguageInfo> Languages { get; }` - The languages the user can choose from, each with its name in its own language.
 - `public LanguageInfo SelectedLanguage { get; set; }` - _(no documentation)_
@@ -1133,6 +1199,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public bool SnapToObjects { get; set; }` - _(no documentation)_
 - `public bool SmartGuides { get; set; }` - _(no documentation)_
 - `public bool ShowGuides { get; set; }` - _(no documentation)_
+- `public bool Autosave { get; set; }` - _(no documentation)_
 - `public string? GridSpacingError { get; }` - The message for an invalid grid spacing, or null when the text is valid.
 - `public bool HasGridSpacingError { get; }` - Whether PressToShape.App.ViewModels.Editor.SettingsViewModel.GridSpacingError has a message. The page shows the message only then.
 - `public bool CanApply { get; }` - Whether the values can be applied: no field has an error.
@@ -1142,6 +1209,7 @@ The content of the settings window: a copy of the user settings that the user ed
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.AutosavePreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.Tests.SettingsViewModelTests.Fixture`

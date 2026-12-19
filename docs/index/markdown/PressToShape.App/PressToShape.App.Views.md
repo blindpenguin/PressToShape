@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class MainWindow : Window`
 
-Source: `src/PressToShape.App/Views/MainWindow.axaml.cs:7-43`
+Source: `src/PressToShape.App/Views/MainWindow.axaml.cs:8-69`
 
 _(no documentation)_
 
@@ -14,6 +14,7 @@ _(no documentation)_
 
 - `public MainWindow()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnClosed(EventArgs e)` - _(no documentation)_
 
 ## MessageDialogView (class)
 

@@ -6,8 +6,8 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 22: creates `JsonFileSettingsStore` (line 25), `Localizer` (line 26), `EmbeddedCatalogSource` (line 27)
-- `OnFrameworkInitializationCompleted` at line 35: creates nothing from this solution
+- `Initialize` at line 23: creates `JsonFileSettingsStore` (line 26), `Localizer` (line 27), `EmbeddedCatalogSource` (line 28)
+- `OnFrameworkInitializationCompleted` at line 36: creates `LocalRecoveryStore` (line 43)
 
 ### HeadlessUiApp
 
@@ -33,6 +33,7 @@
 - `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:280
 - `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:331
 - `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:459
+- `vm:RecoveryEntryViewModel` at src/PressToShape.App/Views/Editor/RecoveryView.axaml:23
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Editor/SettingsView.axaml:20
 - `vm:ToolItemViewModel` at src/PressToShape.App/Views/Editor/ToolboxView.axaml:15
 - `vm:MessageDialogButtonViewModel` at src/PressToShape.App/Views/MessageDialogView.axaml:22

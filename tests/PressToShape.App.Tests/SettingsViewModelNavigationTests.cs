@@ -12,7 +12,7 @@ public sealed class SettingsViewModelNavigationTests
     private static SettingsViewModel Create(bool defaultShowRulers = true, string systemCulture = "en", MemorySettingsStore? store = null)
     {
         var snapping = new SnapPreferences(store ?? new MemorySettingsStore(), defaultShowRulers);
-        return new SettingsViewModel(snapping, FakeLocalizer.Create(), CultureInfo.GetCultureInfo(systemCulture), defaultShowRulers);
+        return new SettingsViewModel(snapping, FakeLocalizer.Create(), CultureInfo.GetCultureInfo(systemCulture), defaultShowRulers, new AutosavePreferences(new MemorySettingsStore()));
     }
 
     private static SettingsCategoryViewModel Category(SettingsViewModel viewModel, SettingsCategoryType type) =>

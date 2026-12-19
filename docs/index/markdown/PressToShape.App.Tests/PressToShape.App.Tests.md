@@ -58,6 +58,57 @@ _(no documentation)_
 - `public void TheTabletLayout_UsesTheGivenSettings_ForTheLanguageAndNotTheRealFile()` - _(no documentation)_
 - `public void NullArguments_Throw()` - _(no documentation)_
 
+## AutosaveControllerTests (class)
+
+`public class AutosaveControllerTests`
+
+Source: `tests/PressToShape.App.Tests/AutosaveControllerTests.cs:13-181`
+
+_(no documentation)_
+
+**Members**
+
+- `public AutosaveControllerTests()` - _(no documentation)_
+- `public Task Tick_UnsavedChange_WritesAfterTheQuietTime()` - _(no documentation)_
+- `public Task Tick_NothingUnsaved_WritesNothing()` - _(no documentation)_
+- `public Task Tick_WritingChangesNothingInTheEditor()` - _(no documentation)_
+- `public Task Tick_NewTextInAnUntouchedDrawing_IsProtected()` - _(no documentation)_
+- `public Task Session_Saved_RemovesTheCopyAtOnce()` - _(no documentation)_
+- `public Task Preference_TurnedOffAndOn_RemovesAndWritesAgain()` - _(no documentation)_
+- `public Task Tick_WriteFails_ReportsOnceAndRetries()` - _(no documentation)_
+- `public Task Tick_WriteFailsDuringADrag_ReportsAfterIt()` - _(no documentation)_
+- `public void FlushNow_UnsavedChange_WritesBeforeReturning()` - _(no documentation)_
+- `public Task Stop_RemovesTheCopyAndWritesNoMore()` - _(no documentation)_
+- `public Task Dispose_UnsavedWork_KeepsTheCopy()` - _(no documentation)_
+
+## AutosavePreferencesTests (class)
+
+`public class AutosavePreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/AutosavePreferencesTests.cs:7-36`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Enabled_StoredValue_IsReadTolerantly(string? stored, bool expected)` - _(no documentation)_
+- `public void Enabled_Changed_IsSavedAndAnnouncedOnce()` - _(no documentation)_
+
+## AutosaveScheduleTests (class)
+
+`public class AutosaveScheduleTests`
+
+Source: `tests/PressToShape.App.Tests/AutosaveScheduleTests.cs:7-46`
+
+_(no documentation)_
+
+**Members**
+
+- `public void IsDue_NoChange_IsFalse()` - _(no documentation)_
+- `public void IsDue_TenQuietSeconds_IsTrue()` - _(no documentation)_
+- `public void IsDue_ChangesKeepComing_IsTrueAfterThirtySeconds()` - _(no documentation)_
+- `public void Reset_AfterAChange_IsNotDue()` - _(no documentation)_
+
 ## AvaloniaFileDialogsTests (class)
 
 `public class AvaloniaFileDialogsTests`
@@ -1796,6 +1847,23 @@ _(no documentation)_
 - `public Task ExportSvg_WriteFails_StillReleasesTheChosenFile()` - _(no documentation)_
 - `public Task ExportSvg_Cancelled_ReleasesNothing()` - _(no documentation)_
 
+## DocumentFileServiceRestoreTests (class)
+
+`public class DocumentFileServiceRestoreTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceRestoreTests.cs:12-106`
+
+_(no documentation)_
+
+**Members**
+
+- `public DocumentFileServiceRestoreTests()` - _(no documentation)_
+- `public Task Restore_IsUnsavedAndBelongsToTheFile()` - _(no documentation)_
+- `public Task Save_FileUnchanged_WritesWithoutAsking()` - _(no documentation)_
+- `public Task Save_FileChanged_FollowsTheAnswer(bool overwrite, bool saved, int width)` - _(no documentation)_
+- `public Task Save_FileChangedAndSaveAs_KeepsBoth()` - _(no documentation)_
+- `public Task Save_FileGone_WritesWithoutAsking()` - _(no documentation)_
+
 ## DocumentFileServiceTests (class)
 
 `public sealed class DocumentFileServiceTests : IDisposable`
@@ -1931,6 +1999,24 @@ _(no documentation)_
 - `public void Tap_ThirdTapRightAfterADoubleTap_IsNotAnotherDoubleTap()` - _(no documentation)_
 - `public void Reset_ForgetsTheLastTap()` - _(no documentation)_
 - `public void Tap_TimeGoingBackwards_IsNotADoubleTap()` - _(no documentation)_
+
+## EditorShellAutosaveTests (class)
+
+`public class EditorShellAutosaveTests`
+
+Source: `tests/PressToShape.App.Tests/EditorShellAutosaveTests.cs:14-176`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Start_CopyRestored_ShowsItAndTakesItOver()` - _(no documentation)_
+- `public Task Start_OwnCopyCannotBeWritten_KeepsTheOldOneUntilDiscarded()` - _(no documentation)_
+- `public Task Start_UnreadableCopyClosed_KeepsIt()` - _(no documentation)_
+- `public Task Back_WhileRecoveryIsOffered_LeavesAndKeepsTheCopy()` - _(no documentation)_
+- `public Task ConfirmClose_UnsavedWork_RemovesTheCopyOnlyWhenDiscarded(bool discard)` - _(no documentation)_
+- `public void ReleaseAutosave_KeepsTheCopy()` - _(no documentation)_
+- `public Task TextStillBeingTyped_CloseOrNew_AsksAboutIt(bool close)` - _(no documentation)_
 
 ## EditorShellTransformCommandsTests (class)
 
@@ -2372,7 +2458,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:97-122`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:97-132`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -2384,6 +2470,9 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - `public Exception? AskFailure { get; set; }` - Thrown by the unsaved-changes question, to test the flows that ask it.
 - `public Exception? ErrorFailure { get; set; }` - Thrown by the error message, to test a dialog that cannot be shown.
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
+- `public OverwriteChoice OverwriteAnswer { get; set; }` - _(no documentation)_
+- `public List<string> OverwriteQuestions { get; }` - _(no documentation)_
+- `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -2391,6 +2480,28 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - Implements `PressToShape.App.Services.IMessageDialogs`
 - Injected into `PressToShape.App.Tests.SelectionAndPropertiesIntegrationTests.Session`
 - Injected into `PressToShape.App.Tests.TestShell`
+
+## FakeOrphan (class)
+
+`internal sealed class FakeOrphan : IOrphanedCopy`
+
+Source: `tests/PressToShape.App.Tests/FakeRecoveryStore.cs:46-59`
+
+_(no documentation)_
+
+**Members**
+
+- `public FakeOrphan(byte[] bytes)` - _(no documentation)_
+- `public bool Deleted { get; private set; }` - _(no documentation)_
+- `public bool Disposed { get; private set; }` - _(no documentation)_
+- `public bool TooLarge { get; set; }` - _(no documentation)_
+- `public byte[] Read()` - _(no documentation)_
+- `public void Delete()` - _(no documentation)_
+- `public void Dispose()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IOrphanedCopy`
 
 ## FakePickedFile (class)
 
@@ -2416,11 +2527,30 @@ A picked file kept in memory. Like the Android one, opening it for writing empti
 - Implements `PressToShape.App.Services.IPickedFile`
 - Injected into `PressToShape.App.Tests.FakePickedFile.WriteStream`
 
+## FakeRecoveryStore (class)
+
+`internal sealed class FakeRecoveryStore : IRecoveryStore`
+
+Source: `tests/PressToShape.App.Tests/FakeRecoveryStore.cs:9-18`
+
+Recovery copies in memory.
+
+**Members**
+
+- `public List<FakeOrphan> Orphans { get; }` - _(no documentation)_
+- `public FakeSlot Slot { get; }` - _(no documentation)_
+- `public IRecoverySlot CreateSlot()` - _(no documentation)_
+- `public IReadOnlyList<IOrphanedCopy> ClaimOrphans()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IRecoveryStore`
+
 ## FakeSettingsDialogs (class)
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:161-202`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:175-216`
 
 A settings window that stays open until the test closes it.
 
@@ -2436,6 +2566,28 @@ A settings window that stays open until the test closes it.
 **Relationships**
 
 - Implements `PressToShape.App.Services.ISettingsDialogs`
+
+## FakeSlot (class)
+
+`internal sealed class FakeSlot : IRecoverySlot`
+
+Source: `tests/PressToShape.App.Tests/FakeRecoveryStore.cs:20-44`
+
+_(no documentation)_
+
+**Members**
+
+- `public byte[]? Copy { get; private set; }` - _(no documentation)_
+- `public int WriteCount { get; private set; }` - _(no documentation)_
+- `public bool Disposed { get; private set; }` - _(no documentation)_
+- `public Exception? Failure { get; set; }` - _(no documentation)_
+- `public void Write(byte[] bytes)` - _(no documentation)_
+- `public void Delete()` - _(no documentation)_
+- `public void Dispose()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IRecoverySlot`
 
 ## GettextCatalogTests (class)
 
@@ -3030,6 +3182,23 @@ _(no documentation)_
 - `public Task CancelledToken_ThrowsBeforeTouchingTheFile()` - _(no documentation)_
 - `public Task Arguments_EmptyPathOrNullBytes_Throw()` - _(no documentation)_
 
+## LocalRecoveryStoreTests (class)
+
+`public sealed class LocalRecoveryStoreTests : IDisposable`
+
+Source: `tests/PressToShape.App.Tests/LocalRecoveryStoreTests.cs:8-83`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Dispose()` - _(no documentation)_
+- `public void ClaimOrphans_SlotStillHeld_DoesNotOfferIt()` - _(no documentation)_
+- `public void ClaimOrphans_SlotReleased_OffersItToOneClaimerOnly()` - _(no documentation)_
+- `public void Delete_ThenRelease_LeavesNothingBehind()` - _(no documentation)_
+- `public void ClaimOrphans_LeftoverTemporaryAndLockFiles_AreRemoved()` - _(no documentation)_
+- `public void Write_FolderCannotBeCreated_Throws()` - _(no documentation)_
+
 ## LocalizerTests (class)
 
 `public class LocalizerTests`
@@ -3114,7 +3283,7 @@ A clock that only moves when a test says so. One timestamp tick is one milliseco
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:125-139`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:135-149`
 
 Settings kept in memory.
 
@@ -4427,6 +4596,48 @@ _(no documentation)_
 - `public void New_NullStore_Throws()` - _(no documentation)_
 - `public void Paths_AreAReadOnlyViewOfTheCurrentList()` - _(no documentation)_
 
+## RecoveryFileTests (class)
+
+`public class RecoveryFileTests`
+
+Source: `tests/PressToShape.App.Tests/RecoveryFileTests.cs:9-63`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Read_WrittenCopy_GivesHeaderAndDocument()` - _(no documentation)_
+- `public void Write_PickedFileReference_LeavesThePathOut()` - _(no documentation)_
+- `public void Read_DamagedHeader_IsUnreadableWithoutHeader(string text)` - _(no documentation)_
+- `public void Read_DamagedProjectOrNewerVersion_KeepsTheHeader(int version, string project)` - _(no documentation)_
+
+## RecoveryViewModelTests (class)
+
+`public class RecoveryViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/RecoveryViewModelTests.cs:10-73`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Entries_AreNewestFirstWithNameOrUntitled()` - _(no documentation)_
+- `public void Restore_ChoosesThatCopyAndCloses()` - _(no documentation)_
+- `public void Discard_EveryEntry_DeletesThemAndCloses()` - _(no documentation)_
+- `public void CanClose_OnlyUnreadableLeft_IsTrue()` - _(no documentation)_
+
+## RecoveryWindowTests (class)
+
+`public sealed class RecoveryWindowTests`
+
+Source: `tests/PressToShape.App.Tests/RecoveryWindowTests.cs:10-32`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Window_ClosedWithoutAChoice_StaysOpenUntilRestored()` - _(no documentation)_
+
 ## RepoPaths (class)
 
 `internal static class RepoPaths`
@@ -5114,12 +5325,13 @@ _(no documentation)_
 
 `public sealed class SettingsViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsViewModelTests.cs:13-195`
+Source: `tests/PressToShape.App.Tests/SettingsViewModelTests.cs:13-212`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Apply_AutosaveSwitchedOff_IsStored()` - _(no documentation)_
 - `public void Constructor_CurrentValues_AreCopied()` - _(no documentation)_
 - `public void Constructor_GermanLanguage_ShowsSpacingWithTheLocalizerCulture()` - _(no documentation)_
 - `public void Setters_ChangedValues_WriteNothingBeforeApply()` - _(no documentation)_
@@ -5719,13 +5931,13 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:142-158`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:152-172`
 
 Creates the file services of the shell from fakes.
 
 **Members**
 
-- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null)` - _(no documentation)_
+- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null, IRecoveryStore? recovery = null, IRecoveryDialogs? recoveryDialogs = null)` - _(no documentation)_
 
 ## TestSelection (class)
 
@@ -5784,6 +5996,22 @@ _(no documentation)_
 - `public void RememberTextFormat_ChangesNotifyTheProperty()` - _(no documentation)_
 - `public void RememberTextFormat_NewDocument_KeepsTheFormat()` - _(no documentation)_
 - `public void NewText_UsesTheFormatAndTheGivenValues()` - _(no documentation)_
+
+## TextEditResultTests (class)
+
+`public class TextEditResultTests`
+
+Source: `tests/PressToShape.App.Tests/TextEditResultTests.cs:11-79`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Snapshot_DuringDrag_LeavesThePreviewOut()` - _(no documentation)_
+- `public void Snapshot_NewTextTyped_ContainsItWithoutAStep()` - _(no documentation)_
+- `public void Snapshot_ExistingTextChanged_HasTheNewContent()` - _(no documentation)_
+- `public void Snapshot_ExistingTextEmptied_RemovesIt()` - _(no documentation)_
+- `public void Snapshot_UnchangedText_IsTheRecordedDocument()` - _(no documentation)_
 
 ## TextEditSessionTests (class)
 

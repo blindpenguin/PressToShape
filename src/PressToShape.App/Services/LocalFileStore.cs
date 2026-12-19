@@ -33,7 +33,7 @@ internal sealed class LocalFileStore : IFileStore
         return bytes;
     }
 
-    private static void WriteAllBytesAtomic(string path, byte[] bytes)
+    internal static void WriteAllBytesAtomic(string path, byte[] bytes)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentNullException.ThrowIfNull(bytes);

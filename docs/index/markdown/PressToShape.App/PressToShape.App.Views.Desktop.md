@@ -70,6 +70,21 @@ _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `protected void OnClosed(EventArgs e)` - _(no documentation)_
 
+## RecoveryWindow (class)
+
+`public partial class RecoveryWindow : Window`
+
+Source: `src/PressToShape.App/Views/Desktop/RecoveryWindow.axaml.cs:7-54`
+
+_(no documentation)_
+
+**Members**
+
+- `public RecoveryWindow()` - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnClosed(EventArgs e)` - _(no documentation)_
+
 ## SettingsWindow (class)
 
 `public partial class SettingsWindow : Window`

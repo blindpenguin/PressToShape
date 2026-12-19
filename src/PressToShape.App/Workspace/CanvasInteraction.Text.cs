@@ -90,24 +90,28 @@ internal sealed partial class CanvasInteraction
         }
 
         _state.TextEdit = null;
-        var text = session.Text;
-        switch (session.Outcome)
+        HistoryStepType? step = session.Outcome switch
         {
-            case TextEditOutcome.Create:
-                if (CanDrawInActiveLayer())
-                {
-                    _state.Edit(HistoryStepType.CreateText, document => WithMeasuredBox(TextOperations.Create(document, _state.ActiveLayerId, text), text));
-                    _state.Select(text.Id);
-                }
+            TextEditOutcome.Create => HistoryStepType.CreateText,
+            TextEditOutcome.Update => HistoryStepType.EditText,
+            TextEditOutcome.Delete => HistoryStepType.DeleteShape,
+            _ => null,
+        };
+        if (step is not { } type)
+        {
+            return;
+        }
 
-                break;
-            case TextEditOutcome.Update:
-                _state.Edit(HistoryStepType.EditText, document => WithMeasuredBox(TextOperations.SetText(document, text.Id, text.Text), text));
-                break;
-            case TextEditOutcome.Delete:
-                _state.Edit(HistoryStepType.DeleteShape, document => document.RemoveShapes(new HashSet<Guid> { text.Id }));
-                _state.ClearSelection();
-                break;
+        _state.Edit(type, document => TextEditResult.Apply(document, session, _state.ActiveLayerId, _textMeasurer));
+
+        // A new text is only there when the active layer could take it.
+        if (session.Outcome == TextEditOutcome.Create && _state.Document.FindShape(session.TextId) is not null)
+        {
+            _state.Select(session.TextId);
+        }
+        else if (session.Outcome == TextEditOutcome.Delete)
+        {
+            _state.ClearSelection();
         }
     }
 
@@ -131,10 +135,6 @@ internal sealed partial class CanvasInteraction
             return text with { X = text.CenterX - size.Width / 2, Y = text.CenterY - size.Height / 2, Width = size.Width, Height = size.Height };
         })];
     }
-
-    // A point text has no box of its own: it is the measured size of its content.
-    private Document WithMeasuredBox(Document document, TextShape text) =>
-        _textMeasurer is null ? document : TextOperations.ApplyLayout(document, text.Id, _textMeasurer.Layout(text));
 
     // Choosing another tool ends the editing. It ends without a result when the text it edits is gone, for example after Undo.
     private void TextStateChanged(PropertyChangedEventArgs e)

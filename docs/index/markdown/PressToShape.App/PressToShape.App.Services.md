@@ -45,7 +45,7 @@ The font families of the system, with the bundled default font in front. Only th
 
 `internal sealed class AvaloniaMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-46`
+Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-54`
 
 Shows the questions and messages as modal dialogs over the main window.
 
@@ -53,6 +53,7 @@ Shows the questions and messages as modal dialogs over the main window.
 
 - `public AvaloniaMessageDialogs(Func<Window?> owner, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
+- `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -76,6 +77,23 @@ Shows the new document dialog as a modal window over the main window.
 **Relationships**
 
 - Implements `PressToShape.App.Services.INewDocumentDialogs`
+
+## AvaloniaRecoveryDialogs (class)
+
+`internal sealed class AvaloniaRecoveryDialogs : IRecoveryDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaRecoveryDialogs.cs:10-32`
+
+Shows the recovery dialog as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaRecoveryDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(RecoveryViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IRecoveryDialogs`
 
 ## AvaloniaSettingsDialogs (class)
 
@@ -177,13 +195,13 @@ Closes the application when it runs with a classic desktop lifetime. Does nothin
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:13-23`
+Source: `src/PressToShape.App/Services/FileServices.cs:17-30`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -194,6 +212,9 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public ITextMeasurer? TextMeasurer { get; init; }` - Measures texts. null uses Avalonia's text engine, tests pass a fake.
 - `public ITextOutliner? TextOutliner { get; init; }` - Gives the glyph contours of texts. null uses Avalonia's fonts, tests pass a fake.
 - `public IFontCatalog? FontCatalog { get; init; }` - The font families to choose from. null uses the fonts of the system, tests pass a fake.
+- `public IRecoveryStore? Recovery { get; init; }` - Keeps the recovery copies. null turns autosave and recovery off.
+- `public IRecoveryDialogs? RecoveryDialogs { get; init; }` - Offers the waiting copies at start. null offers none.
+- `public TimeProvider? Time { get; init; }` - The clock of autosave. null uses the system clock, tests pass their own.
 
 **Relationships**
 
@@ -202,6 +223,8 @@ What the file actions need from the outside: settings, files, file pickers and m
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.INewDocumentDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IRecoveryDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
 - Depends on (constructor) `PressToShape.App.Services.ISettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
@@ -245,6 +268,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.CanvasAreaViewSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.DesktopShellKeyBindingTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.DesktopShellViewModelTests.FakeShutdown`
+- Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.CountingShutdown`
 - Implemented by `PressToShape.App.Tests.EditorShellViewModelRingTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.EditorStateSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.LayersViewTests.NoShutdown`
@@ -337,13 +361,14 @@ The font families the user can choose for a text. A small interface of ours, so 
 
 `internal interface IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-13`
+Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-16`
 
 The questions and messages shown to the user. The texts are translated by the caller.
 
 **Members**
 
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - Asks whether unsaved changes of the named document should be saved. Closing the question counts as Cancel.
+- `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - Asks what to do when the named file has changed since the restored drawing was based on it. Closing counts as Cancel.
 - `public Task ShowErrorAsync(string message)` - Shows an error message and returns when the user has dismissed it.
 
 **Relationships**
@@ -352,6 +377,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Implemented by `PressToShape.App.Services.OverlayMessageDialogs`
 - Implemented by `PressToShape.App.Tests.FakeMessageDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
@@ -377,6 +403,25 @@ Shows the new document dialog: a modal window on the desktop, an overlay inside 
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
+## IOrphanedCopy (interface)
+
+`internal interface IOrphanedCopy : IDisposable`
+
+Source: `src/PressToShape.App/Services/IRecoveryStore.cs:32-41`
+
+A copy left behind by an instance that no longer runs.
+
+**Members**
+
+- `public byte[] Read()` - Reads the copy.
+- `public void Delete()` - Removes the copy.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LocalRecoveryStore.Orphan`
+- Implemented by `PressToShape.App.Tests.FakeOrphan`
+- Injected into `PressToShape.App.ViewModels.Editor.RecoveryCandidate`
+
 ## IPickedFile (interface)
 
 `internal interface IPickedFile`
@@ -395,6 +440,63 @@ A file that the user picked, seen through the two things the app needs from it: 
 
 - Implemented by `PressToShape.App.Services.PickedStorageFile`
 - Implemented by `PressToShape.App.Tests.FakePickedFile`
+
+## IRecoveryDialogs (interface)
+
+`internal interface IRecoveryDialogs`
+
+Source: `src/PressToShape.App/Services/IRecoveryDialogs.cs:7-11`
+
+Shows the recovery dialog.
+
+**Members**
+
+- `public Task ShowAsync(RecoveryViewModel viewModel)` - Shows the dialog and returns when it is closed.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaRecoveryDialogs`
+- Implemented by `PressToShape.App.Services.OverlayRecoveryDialogs`
+- Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.FakeRecoveryDialogs`
+- Injected into `PressToShape.App.Services.FileServices`
+
+## IRecoverySlot (interface)
+
+`internal interface IRecoverySlot : IDisposable`
+
+Source: `src/PressToShape.App/Services/IRecoveryStore.cs:20-29`
+
+The recovery copy of one instance. Disposing it releases the hold and keeps the copy. Safe to use from any thread.
+
+**Members**
+
+- `public void Write(byte[] bytes)` - Replaces the copy. A failed write leaves the previous copy as it was.
+- `public void Delete()` - Removes the copy. A copy that cannot be removed is left behind without an error.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LocalRecoveryStore.Slot`
+- Implemented by `PressToShape.App.Tests.FakeSlot`
+- Injected into `PressToShape.App.Workspace.AutosaveController`
+
+## IRecoveryStore (interface)
+
+`internal interface IRecoveryStore`
+
+Source: `src/PressToShape.App/Services/IRecoveryStore.cs:7-17`
+
+Where the recovery copies are kept. Lets autosave be tested without a real file system.
+
+**Members**
+
+- `public IRecoverySlot CreateSlot()` - The place for the copy of one running instance. Nothing is created until it is written to.
+- `public IReadOnlyList<IOrphanedCopy> ClaimOrphans()` - The copies whose instance no longer runs. Each one is held for the caller until it is disposed, so a second instance that starts meanwhile does not get it. Returns nothing when the store cannot be read.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LocalRecoveryStore`
+- Implemented by `PressToShape.App.Tests.FakeRecoveryStore`
+- Injected into `PressToShape.App.Services.FileServices`
 
 ## ISettingsDialogs (interface)
 
@@ -427,16 +529,36 @@ The real file system. Writing goes to a temporary file in the same folder first 
 
 - `public Task<byte[]> ReadAllBytesAsync(string path, long maxBytes, CancellationToken cancellationToken = default(CancellationToken))` - _(no documentation)_
 - `public Task WriteAllBytesAtomicAsync(string path, byte[] bytes, CancellationToken cancellationToken = default(CancellationToken))` - _(no documentation)_
+- `internal void WriteAllBytesAtomic(string path, byte[] bytes)` - _(no documentation)_
 
 **Relationships**
 
 - Implements `PressToShape.App.Services.IFileStore`
 
+## LocalRecoveryStore (class)
+
+`internal sealed class LocalRecoveryStore : IRecoveryStore`
+
+Source: `src/PressToShape.App/Services/LocalRecoveryStore.cs:13-192`
+
+Recovery copies as files: <id>.p2r with the copy and <id>.lock, which the owner holds open without sharing while it runs. A copy whose lock can be opened has no running owner.
+
+**Members**
+
+- `public LocalRecoveryStore(string folder)` - _(no documentation)_
+- `public string DefaultFolder { get; }` - The folder in the user's local application data: PressToShape/recovery.
+- `public IRecoverySlot CreateSlot()` - _(no documentation)_
+- `public IReadOnlyList<IOrphanedCopy> ClaimOrphans()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IRecoveryStore`
+
 ## OverlayMessageDialogs (class)
 
 `internal sealed class OverlayMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-37`
+Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-45`
 
 The questions and messages for a platform without windows: they are shown inside the layout through a PressToShape.App.ViewModels.Tablet.MessageDialogHost. The texts and the results are the same as in PressToShape.App.Services.AvaloniaMessageDialogs.
 
@@ -444,6 +566,7 @@ The questions and messages for a platform without windows: they are shown inside
 
 - `public OverlayMessageDialogs(MessageDialogHost host, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
+- `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -470,6 +593,24 @@ Shows the new document dialog for a platform without windows: inside the layout,
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Implements `PressToShape.App.Services.INewDocumentDialogs`
 
+## OverlayRecoveryDialogs (class)
+
+`internal sealed class OverlayRecoveryDialogs : IRecoveryDialogs`
+
+Source: `src/PressToShape.App/Services/OverlayRecoveryDialogs.cs:9-19`
+
+Shows the recovery dialog for a platform without windows: inside the layout, through a PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.
+
+**Members**
+
+- `public OverlayRecoveryDialogs(RecoveryDialogHost host)` - _(no documentation)_
+- `public Task ShowAsync(RecoveryViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
+- Implements `PressToShape.App.Services.IRecoveryDialogs`
+
 ## OverlaySettingsDialogs (class)
 
 `internal sealed class OverlaySettingsDialogs : ISettingsDialogs`
@@ -487,6 +628,20 @@ Shows the settings for a platform without windows: inside the layout, through a 
 
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Implements `PressToShape.App.Services.ISettingsDialogs`
+
+## OverwriteChoice (enum)
+
+`internal enum OverwriteChoice`
+
+Source: `src/PressToShape.App/Services/OverwriteChoice.cs:4-14`
+
+The user's answer to the question what to do when the file to save to has changed.
+
+**Members**
+
+- `public Overwrite` - Replace the file.
+- `public SaveAs` - Choose another file.
+- `public Cancel` - Do not save.
 
 ## PickedStorageFile (class)
 

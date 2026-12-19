@@ -40,6 +40,9 @@ internal sealed class AppSettings
     /// <summary>What Align lines the objects up to: the text "selection" or "artboard" (raw JSON value). Missing or unknown means the selection.</summary>
     public JsonElement? AlignTarget { get; set; }
 
+    /// <summary>Whether recovery copies are written (raw JSON value). Missing means on.</summary>
+    public JsonElement? Autosave { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

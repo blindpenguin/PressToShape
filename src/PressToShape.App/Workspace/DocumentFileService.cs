@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Security;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
@@ -31,6 +32,7 @@ internal sealed class DocumentFileService
     private readonly ILocalizer _localizer;
     private readonly ITextMeasurer _measurer;
     private readonly Action _fitToWindow;
+    private readonly Action? _finishEditing;
     private readonly INewDocumentDialogs? _newDocumentDialogs;
     private bool _newDialogOpen;
 
@@ -44,7 +46,8 @@ internal sealed class DocumentFileService
         ILocalizer localizer,
         ITextMeasurer measurer,
         Action fitToWindow,
-        INewDocumentDialogs? newDocumentDialogs = null)
+        INewDocumentDialogs? newDocumentDialogs = null,
+        Action? finishEditing = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _session = session ?? throw new ArgumentNullException(nameof(session));
@@ -56,6 +59,7 @@ internal sealed class DocumentFileService
         _measurer = measurer ?? throw new ArgumentNullException(nameof(measurer));
         _fitToWindow = fitToWindow ?? throw new ArgumentNullException(nameof(fitToWindow));
         _newDocumentDialogs = newDocumentDialogs;
+        _finishEditing = finishEditing;
     }
 
     /// <summary>
@@ -64,6 +68,8 @@ internal sealed class DocumentFileService
     /// </summary>
     public async Task<bool> ConfirmDiscardAsync()
     {
+        // A text that is still being typed is not in the document yet. A shortcut or the window's close button leaves it that way.
+        _finishEditing?.Invoke();
         if (!_session.IsDirty)
         {
             return true;
@@ -178,8 +184,58 @@ internal sealed class DocumentFileService
         await OpenFileAsync(path);
     }
 
+    /// <summary>Shows a recovered drawing: unsaved, with a fresh history, belonging to the given file if there is one.</summary>
+    public void Restore(Document document, string? path, string? fileHash)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        var previous = _session.Path;
+        _state.ReplaceDocument(document);
+        _session.Restore(path, fileHash);
+        ReleaseUnlessCurrent(previous);
+        _fitToWindow();
+    }
+
     /// <summary>Saves to the document's file, or asks for one if it has none. Returns whether the document was saved.</summary>
-    public Task<bool> SaveAsync() => _session.Path is { } path ? WriteProjectAsync(path) : SaveAsAsync();
+    public async Task<bool> SaveAsync()
+    {
+        if (_session.Path is not { } path)
+        {
+            return await SaveAsAsync();
+        }
+
+        if (_session.ChecksFileBeforeSave && await HasFileChangedAsync(path))
+        {
+            return await _messages.AskOverwriteChangedAsync(_session.DisplayName) switch
+            {
+                OverwriteChoice.Overwrite => await WriteProjectAsync(path),
+                OverwriteChoice.SaveAs => await SaveAsAsync(),
+                _ => false,
+            };
+        }
+
+        return await WriteProjectAsync(path);
+    }
+
+    // A missing file can be written without harm. One that cannot be read may hold other content, so it counts as changed.
+    private async Task<bool> HasFileChangedAsync(string path)
+    {
+        try
+        {
+            var bytes = await _files.ReadAllBytesAsync(path, ProjectFile.MaxBytes);
+            return Hash(bytes) != _session.FileHash;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return false;
+        }
+        catch (Exception ex) when (ex is InvalidDataException || IsFileFailure(ex))
+        {
+            return true;
+        }
+    }
+
+    private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
 
     /// <summary>Asks for a file and saves to it. Returns whether the document was saved (false if cancelled or failed).</summary>
     public async Task<bool> SaveAsAsync()
@@ -230,10 +286,11 @@ internal sealed class DocumentFileService
     private async Task<bool> TryOpenFileAsync(string path)
     {
         ProjectFileResult result;
+        string hash;
         try
         {
             var bytes = await _files.ReadAllBytesAsync(path, ProjectFile.MaxBytes);
-            result = await Task.Run(() => ProjectFile.Read(bytes));
+            (result, hash) = await Task.Run(() => (ProjectFile.Read(bytes), Hash(bytes)));
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
@@ -259,7 +316,7 @@ internal sealed class DocumentFileService
         }
 
         _state.ReplaceDocument(document);
-        _session.Reset(path, document);
+        _session.Reset(path, document, hash);
         _recent.Add(path);
         _fitToWindow();
         return true;
@@ -282,9 +339,11 @@ internal sealed class DocumentFileService
         // The instance that is written is the one that counts as saved: later edits keep the document dirty.
         var document = _state.Document;
         var previous = _session.Path;
+        string hash;
         try
         {
             var bytes = await Task.Run(() => ProjectFile.Write(document));
+            hash = Hash(bytes);
             await _files.WriteAllBytesAtomicAsync(path, bytes);
         }
         catch (Exception ex) when (IsFileFailure(ex))
@@ -294,7 +353,7 @@ internal sealed class DocumentFileService
             return false;
         }
 
-        _session.MarkSaved(path, document);
+        _session.MarkSaved(path, document, hash);
         _recent.Add(path);
         ReleaseUnlessCurrent(previous);
         return true;

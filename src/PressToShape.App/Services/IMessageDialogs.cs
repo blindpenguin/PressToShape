@@ -8,6 +8,9 @@ internal interface IMessageDialogs
     /// <summary>Asks whether unsaved changes of the named document should be saved. Closing the question counts as Cancel.</summary>
     Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName);
 
+    /// <summary>Asks what to do when the named file has changed since the restored drawing was based on it. Closing counts as Cancel.</summary>
+    Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName);
+
     /// <summary>Shows an error message and returns when the user has dismissed it.</summary>
     Task ShowErrorAsync(string message);
 }

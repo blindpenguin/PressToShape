@@ -59,6 +59,30 @@ internal sealed class MessageDialogViewModel
         };
     }
 
+    /// <summary>The question about a file that changed. The results are the <see cref="OverwriteChoice"/> values. No button is the default,
+    /// so that Enter cannot replace a file by accident. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
+    public static MessageDialogViewModel ForChangedFile(ILocalizer localizer, string documentName, bool escapeCancels = true)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(documentName);
+
+        var message = string.Format(localizer.Culture, localizer.T("“{0}” was changed since this drawing was recovered. Overwrite it?"), documentName);
+        var overwrite = localizer.T("Overwrite");
+        var saveAs = localizer.T("Save As…");
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("File changed"),
+            message,
+            choose => [
+                Button(overwrite, (int)OverwriteChoice.Overwrite, isDefault: false, isCancel: false, choose),
+                Button(saveAs, (int)OverwriteChoice.SaveAs, isDefault: false, isCancel: false, choose),
+                Button(cancel, (int)OverwriteChoice.Cancel, isDefault: false, isCancel: escapeCancels, choose),
+            ])
+        {
+            CancelResult = (int)OverwriteChoice.Cancel,
+        };
+    }
+
     /// <summary>An error message with a single OK button. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
     public static MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)
     {

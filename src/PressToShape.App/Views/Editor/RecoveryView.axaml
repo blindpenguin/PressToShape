@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="420"
+             x:Class="PressToShape.App.Views.Editor.RecoveryView"
+             x:DataType="vm:RecoveryViewModel">
+
+    <DockPanel Margin="{DynamicResource SettingsPagePadding}">
+        <TextBlock DockPanel.Dock="Top" Classes="section-header" Text="{loc:T 'Recover unsaved work'}" />
+        <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+                   Margin="0,8"
+                   Text="{loc:T 'These drawings were not saved. Restore one, or discard the ones you do not need.'}" />
+
+        <Button DockPanel.Dock="Bottom" Classes="dialogButton" HorizontalAlignment="Right"
+                IsVisible="{Binding CanClose}" Content="{loc:T 'Close'}" Command="{Binding CloseCommand}" />
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Entries}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RecoveryEntryViewModel">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,4">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Classes="secondary" Text="{Binding WrittenAt}" />
+                                <TextBlock Classes="secondary" IsVisible="{Binding !IsReadable}" TextWrapping="Wrap"
+                                           Text="{loc:T 'This copy cannot be read.'}" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Classes="dialogButton" IsVisible="{Binding IsReadable}"
+                                    Content="{loc:T 'Restore'}" Command="{Binding RestoreCommand}" />
+                            <Button Grid.Column="2" Classes="dialogButton" Content="{loc:T 'Discard'}" Command="{Binding DiscardCommand}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+
+</UserControl>

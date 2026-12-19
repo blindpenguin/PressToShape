@@ -91,6 +91,27 @@ A toolbar icon that opens the floating panel with one tab, or closes it when tha
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
+## RecoveryDialogHost (class)
+
+`internal partial sealed class RecoveryDialogHost : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/RecoveryDialogHost.cs:13-48`
+
+Shows the recovery dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
+
+**Members**
+
+- `public RecoveryViewModel? Current { get; private set; }` - _(no documentation)_
+- `public bool IsOpen { get; }` - _(no documentation)_
+- `public Task ShowAsync(RecoveryViewModel viewModel)` - Shows the dialog and returns when it is closed, by a choice or PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.Abandon.
+- `public void Abandon()` - The app is left while the dialog is open (the Back button): it closes and every copy stays.
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Injected into `PressToShape.App.Services.OverlayRecoveryDialogs`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
 ## SettingsDialogHost (class)
 
 `internal partial sealed class SettingsDialogHost : ViewModelBase`
@@ -172,13 +193,13 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-140`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-152`
 
 Root of the tablet layout. Adds the compact toolbar with its overflow menu, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
 **Members**
 
-- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null)` - _(no documentation)_
+- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public OverflowMenuViewModel OverflowMenu { get; }` - The "..." menu. It is also reachable as PressToShape.App.ViewModels.Tablet.TabletShellViewModel.Toolbar.OverflowMenu.
@@ -187,6 +208,7 @@ Root of the tablet layout. Adds the compact toolbar with its overflow menu, the 
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.
 - `public NewDocumentDialogHost NewDocumentHost { get; }` - The new document dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayNewDocumentDialogs.
+- `public RecoveryDialogHost RecoveryHost { get; }` - The recovery dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayRecoveryDialogs.
 - `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a toolbar menu, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then a tool group flyout, then the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
 - `public Task<bool> RequestLeaveAsync()` - Leaving was asked for. While a message dialog is open, Back closes it like Cancel and the app stays. Otherwise: without unsaved changes the app is left at once, with them the user is asked to save, discard or cancel, and the app is left only after a successful save or after discarding.
@@ -198,6 +220,7 @@ Root of the tablet layout. Adds the compact toolbar with its overflow menu, the 
 - Depends on (constructor) `PressToShape.App.Services.IAppShutdown`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Inherits `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
 

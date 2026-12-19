@@ -92,6 +92,7 @@ internal sealed partial class SettingsViewModel
         {
             case SettingsCategoryType.General:
                 SelectedLanguage = FindLanguage(LanguageSelector.Choose(null, _systemUiCulture));
+                Autosave = AutosavePreferences.DefaultEnabled;
                 break;
             case SettingsCategoryType.Canvas:
                 ShowRulers = _defaultShowRulers;

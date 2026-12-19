@@ -19,7 +19,7 @@ public sealed class SettingsDialogHostTests
     }
 
     private static SettingsViewModel NewSettings() =>
-        new(SnapPreferences.InMemory(), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), defaultShowRulers: false);
+        new(SnapPreferences.InMemory(), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), defaultShowRulers: false, new AutosavePreferences(new MemorySettingsStore()));
 
     private static (TabletShellViewModel Shell, SettingsDialogHost Host, FakeShutdown Shutdown) CreateShell()
     {

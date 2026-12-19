@@ -28,6 +28,14 @@ internal sealed class AvaloniaMessageDialogs : IMessageDialogs
         return (UnsavedChoice)(result ?? viewModel.CancelResult);
     }
 
+    public async Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)
+    {
+        var viewModel = MessageDialogViewModel.ForChangedFile(_localizer, documentName);
+        var result = await ShowAsync(viewModel);
+
+        return (OverwriteChoice)(result ?? viewModel.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await ShowAsync(MessageDialogViewModel.ForError(_localizer, message));

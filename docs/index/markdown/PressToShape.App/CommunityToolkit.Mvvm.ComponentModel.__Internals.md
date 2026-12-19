@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-421` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-425` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -83,6 +83,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs SnapToObjects` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SnapToObjects" generated properties.
 - `public PropertyChangedEventArgs SmartGuides` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SmartGuides" generated properties.
 - `public PropertyChangedEventArgs ShowGuides` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowGuides" generated properties.
+- `public PropertyChangedEventArgs Autosave` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Autosave" generated properties.
 - `public PropertyChangedEventArgs SelectedCategory` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedCategory" generated properties.
 - `public PropertyChangedEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangedEventArgs IsActive` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsActive" generated properties.
@@ -118,7 +119,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-421` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-425` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -195,6 +196,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs SnapToObjects` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SnapToObjects" generated properties.
 - `public PropertyChangingEventArgs SmartGuides` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SmartGuides" generated properties.
 - `public PropertyChangingEventArgs ShowGuides` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowGuides" generated properties.
+- `public PropertyChangingEventArgs Autosave` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Autosave" generated properties.
 - `public PropertyChangingEventArgs SelectedCategory` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedCategory" generated properties.
 - `public PropertyChangingEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangingEventArgs IsActive` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsActive" generated properties.

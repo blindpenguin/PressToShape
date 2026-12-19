@@ -10,7 +10,7 @@ internal abstract partial class EditorShellViewModel
     private bool _started;
 
     /// <summary>
-    /// Shows the new document dialog once, when the layout is shown. A dialog that is closed without a choice leaves the blank start
+    /// Offers waiting recovery copies and then, unless one was restored, shows the new document dialog, once, when the layout is shown. A dialog that is closed without a choice leaves the blank start
     /// document. A failure is reported to the user and does not escape, because the view calls this from an <c>async void</c> handler.
     /// Later calls do nothing.
     /// </summary>
@@ -24,7 +24,11 @@ internal abstract partial class EditorShellViewModel
         _started = true;
         await GuardAsync(async () =>
         {
-            await _files.ShowNewDocumentDialogAsync();
+            if (!await TryRecoverAsync())
+            {
+                await _files.ShowNewDocumentDialogAsync();
+            }
+
             return false;
         });
     }

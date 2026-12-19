@@ -114,6 +114,16 @@ internal sealed class FakeMessageDialogs : IMessageDialogs
         return AskFailure is null ? Task.FromResult(Answer) : Task.FromException<UnsavedChoice>(AskFailure);
     }
 
+    public OverwriteChoice OverwriteAnswer { get; set; } = OverwriteChoice.Cancel;
+
+    public List<string> OverwriteQuestions { get; } = [];
+
+    public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)
+    {
+        OverwriteQuestions.Add(documentName);
+        return Task.FromResult(OverwriteAnswer);
+    }
+
     public Task ShowErrorAsync(string message)
     {
         Errors.Add(message);
@@ -146,7 +156,9 @@ internal static class TestFileServices
         FakeFileDialogs? dialogs = null,
         FakeMessageDialogs? messages = null,
         ISettingsStore? settings = null,
-        ISettingsDialogs? settingsDialogs = null) =>
+        ISettingsDialogs? settingsDialogs = null,
+        IRecoveryStore? recovery = null,
+        IRecoveryDialogs? recoveryDialogs = null) =>
         new(
             settings ?? new MemorySettingsStore(),
             files ?? new FakeFileStore(),
@@ -154,7 +166,9 @@ internal static class TestFileServices
             messages ?? new FakeMessageDialogs(),
             SettingsDialogs: settingsDialogs,
             TextMeasurer: new FakeTextMeasurer(),
-            TextOutliner: new FakeTextOutliner());
+            TextOutliner: new FakeTextOutliner(),
+            Recovery: recovery,
+            RecoveryDialogs: recoveryDialogs);
 }
 
 /// <summary>A settings window that stays open until the test closes it.</summary>

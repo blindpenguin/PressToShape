@@ -21,7 +21,24 @@ public sealed class SettingsViewModelTests
         store ??= new MemorySettingsStore();
         var localizer = FakeLocalizer.Create(language);
         var snapping = new SnapPreferences(store);
-        return new Fixture(new SettingsViewModel(snapping, localizer, English, defaultShowRulers: true), snapping, store, localizer);
+        return new Fixture(new SettingsViewModel(snapping, localizer, English, defaultShowRulers: true, new AutosavePreferences(store)), snapping, store, localizer);
+    }
+
+    [Fact]
+    public void Apply_AutosaveSwitchedOff_IsStored()
+    {
+        var store = new MemorySettingsStore();
+        var autosave = new AutosavePreferences(store);
+        var viewModel = new SettingsViewModel(new SnapPreferences(store), FakeLocalizer.Create(), System.Globalization.CultureInfo.InvariantCulture, true, autosave);
+        Assert.True(viewModel.Autosave);
+
+        viewModel.Autosave = false;
+        Assert.True(viewModel.HasChanges);
+        viewModel.Apply();
+
+        Assert.False(autosave.Enabled);
+        viewModel.RestoreDefaultsCommand.Execute(null);
+        Assert.True(viewModel.Autosave);
     }
 
     [Fact]

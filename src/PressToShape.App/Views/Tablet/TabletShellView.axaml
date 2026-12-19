@@ -43,6 +43,11 @@
                 <tablet:TabletNewDocumentView DataContext="{Binding NewDocumentHost.Current}" />
             </Panel>
 
+            <!-- The recovery dialog is shown at start, before the new document dialog. -->
+            <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding RecoveryHost.IsOpen}" Background="{DynamicResource WindowBackgroundBrush}">
+                <editor:RecoveryView DataContext="{Binding RecoveryHost.Current}" />
+            </Panel>
+
         </Grid>
 
         <!-- A message dialog over everything else. The dimmed background takes the touches, so nothing below can be used while a dialog is open. -->

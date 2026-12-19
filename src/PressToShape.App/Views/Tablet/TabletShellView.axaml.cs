@@ -2,8 +2,10 @@ using System;
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using PressToShape.App.Controls;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
@@ -19,6 +21,7 @@ namespace PressToShape.App.Views.Tablet;
 public partial class TabletShellView : UserControl
 {
     private readonly BackRequestGuard _backGuard = new();
+    private readonly DispatcherTimer _autosaveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private TopLevel? _topLevel;
     private TabletToolColumnViewModel? _column;
 
@@ -30,6 +33,7 @@ public partial class TabletShellView : UserControl
         TouchSizes.ApplyTo(this);
 
         Loaded += OnLoaded;
+        _autosaveTimer.Tick += OnAutosaveTick;
 
         // A touch on the canvas closes the panel. The tunnel handler only watches: the event is not marked handled, so the touch also reaches the canvas.
         CanvasArea.AddHandler(PointerPressedEvent, OnCanvasPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
@@ -76,6 +80,12 @@ public partial class TabletShellView : UserControl
     {
         base.OnAttachedToVisualTree(e);
 
+        _autosaveTimer.Start();
+        if (Application.Current?.TryGetFeature<IActivatableLifetime>() is { } activatable)
+        {
+            activatable.Deactivated += OnDeactivated;
+        }
+
         _topLevel = TopLevel.GetTopLevel(this);
         if (_topLevel is null)
         {
@@ -92,6 +102,12 @@ public partial class TabletShellView : UserControl
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _autosaveTimer.Stop();
+        if (Application.Current?.TryGetFeature<IActivatableLifetime>() is { } activatable)
+        {
+            activatable.Deactivated -= OnDeactivated;
+        }
+
         if (_topLevel is not null)
         {
             _topLevel.BackRequested -= OnBackRequested;
@@ -104,6 +120,24 @@ public partial class TabletShellView : UserControl
         }
 
         base.OnDetachedFromVisualTree(e);
+    }
+
+    // The view model reports its own failures, so nothing escapes this handler.
+    private async void OnAutosaveTick(object? sender, EventArgs e)
+    {
+        if (DataContext is TabletShellViewModel shell)
+        {
+            await shell.AutosaveTickAsync();
+        }
+    }
+
+    // Android may end an app in the background without another word.
+    private void OnDeactivated(object? sender, ActivatedEventArgs e)
+    {
+        if (e.Kind == ActivationKind.Background)
+        {
+            (DataContext as TabletShellViewModel)?.FlushAutosave();
+        }
     }
 
     // The Back button. The event is handled so Android does not leave first. A menu of the toolbar is closed first and nothing else happens; otherwise the

@@ -41,7 +41,23 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
-        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs);
+        // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
+        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs,
+            () => Canvas!.CommitTextEditCommand.Execute(null));
+        Autosave = new AutosavePreferences(services.Settings);
+        _recovery = services.Recovery;
+        _recoveryDialogs = services.RecoveryDialogs;
+        if (_recovery is not null)
+        {
+            _autosave = new AutosaveController(State, _session, _recovery.CreateSlot(), Autosave, TextMeasurer, services.Time ?? TimeProvider.System, services.Messages, localizer);
+            _session.PropertyChanged += (_, _) =>
+            {
+                if (!_session.IsDirty)
+                {
+                    DeleteRestoredCopy();
+                }
+            };
+        }
         Toolbox = new ToolboxViewModel(State, localizer);
         Editor = new SelectionEditor(State);
         Objects = new ObjectEditor(State);
@@ -190,7 +206,16 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     public ObjectMenuCommands ObjectCommands { get; }
 
     /// <summary>Asks about unsaved changes before the window closes. Returns whether closing may go on.</summary>
-    public Task<bool> ConfirmCloseAsync() => _files.ConfirmDiscardAsync();
+    public async Task<bool> ConfirmCloseAsync()
+    {
+        var allowed = await _files.ConfirmDiscardAsync();
+        if (allowed)
+        {
+            EndAutosave();
+        }
+
+        return allowed;
+    }
 
     /// <summary>Zooms so the artboard fits the canvas area. Does nothing until the canvas has a size.</summary>
     public void FitToWindow() => State.ZoomToFit(Canvas.ViewportWidth, Canvas.ViewportHeight);

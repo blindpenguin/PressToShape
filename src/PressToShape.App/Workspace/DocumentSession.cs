@@ -13,7 +13,8 @@ namespace PressToShape.App.Workspace;
 internal sealed class DocumentSession : ObservableObject
 {
     private readonly EditorState _state;
-    private Document _savedDocument;
+    // Null for a recovered drawing, which was never saved as it is.
+    private Document? _savedDocument;
     private string? _path;
 
     public DocumentSession(EditorState state)
@@ -32,25 +33,51 @@ internal sealed class DocumentSession : ObservableObject
     /// <summary>Whether the document changed since it was last saved or opened.</summary>
     public bool IsDirty => !ReferenceEquals(_state.Document, _savedDocument);
 
+    /// <summary>The SHA-256 of the document's file as it was last read or written, or <c>null</c> if that is not known.</summary>
+    public string? FileHash { get; private set; }
+
+    /// <summary>Whether the file has to be compared with <see cref="FileHash"/> before it is written, because the drawing was recovered.</summary>
+    public bool ChecksFileBeforeSave { get; private set; }
+
+    /// <summary>Whether this is the instance that was last saved or opened.</summary>
+    public bool IsSaved(Document document) => ReferenceEquals(document, _savedDocument);
+
     /// <summary>Starts a new session state: the given document, which the editor now shows, counts as saved.</summary>
-    public void Reset(string? path, Document savedDocument) => SetSaved(path, savedDocument);
+    public void Reset(string? path, Document savedDocument, string? fileHash = null) => SetSaved(path, savedDocument, fileHash);
+
+    /// <summary>A recovered drawing: it belongs to this file, if any, and counts as unsaved.</summary>
+    public void Restore(string? path, string? fileHash)
+    {
+        _path = path;
+        _savedDocument = null;
+        FileHash = fileHash;
+        ChecksFileBeforeSave = path is not null;
+        NotifyChanged();
+    }
 
     /// <summary>
     /// Records a successful save. Pass the instance that was written: if the document changed while it was written,
     /// the session stays dirty.
     /// </summary>
-    public void MarkSaved(string path, Document savedDocument)
+    public void MarkSaved(string path, Document savedDocument, string? fileHash = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        SetSaved(path, savedDocument);
+        SetSaved(path, savedDocument, fileHash);
     }
 
-    private void SetSaved(string? path, Document savedDocument)
+    private void SetSaved(string? path, Document savedDocument, string? fileHash)
     {
         ArgumentNullException.ThrowIfNull(savedDocument);
 
         _path = path;
         _savedDocument = savedDocument;
+        FileHash = fileHash;
+        ChecksFileBeforeSave = false;
+        NotifyChanged();
+    }
+
+    private void NotifyChanged()
+    {
         OnPropertyChanged(nameof(Path));
         OnPropertyChanged(nameof(DisplayName));
         OnPropertyChanged(nameof(IsDirty));
