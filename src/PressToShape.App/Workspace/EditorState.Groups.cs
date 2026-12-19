@@ -52,6 +52,22 @@ internal sealed partial class EditorState
     /// <summary>Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.</summary>
     public void LeaveAllGroups() => EnteredGroupId = null;
 
+    // The sources of a generator are only drawn while it is open. A tool or a panel that selects one therefore enters the generator.
+    private void EnterGeneratorAround(ImmutableArray<Guid> ids)
+    {
+        var group = ids.IsEmpty ? null : Document.FindShape(ids[0])?.Parent;
+        while (group is not null && group.Id != EnteredGroupId)
+        {
+            if (group.Generator is not null)
+            {
+                EnteredGroupId = group.Id;
+                return;
+            }
+
+            group = Document.FindShape(group.Id)?.Parent;
+        }
+    }
+
     private void LeaveEnteredGroupIfGone(Document document)
     {
         if (EnteredGroupId is { } entered

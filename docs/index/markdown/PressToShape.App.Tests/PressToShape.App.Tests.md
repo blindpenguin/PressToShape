@@ -2710,6 +2710,19 @@ _(no documentation)_
 - `public void Variation_Typed_ChangesOnlyThatValue()` - _(no documentation)_
 - `public void Shuffle_NewSeed()` - _(no documentation)_
 
+## GeneratorSourceEditingTests (class)
+
+`public class GeneratorSourceEditingTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorSourceEditingTests.cs:10-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public void NodeTool_ClickOnACopy_EntersTheGeneratorSoTheSourceIsDrawn(bool nodeTool)` - _(no documentation)_
+- `public void LeaveGroup_FromASource_SelectsTheGenerator()` - _(no documentation)_
+
 ## GeneratorTransformTests (class)
 
 `public class GeneratorTransformTests`

@@ -403,6 +403,7 @@ internal sealed partial class EditorState : ObservableObject
 
     private void SetSelectionCore(ImmutableArray<Guid> ids)
     {
+        EnterGeneratorAround(ids);
         if (ids.SequenceEqual(SelectedShapeIds))
         {
             return;
