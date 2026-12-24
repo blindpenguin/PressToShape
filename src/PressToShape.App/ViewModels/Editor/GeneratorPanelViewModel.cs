@@ -12,7 +12,7 @@ using static PressToShape.App.Localization.Localizer;
 namespace PressToShape.App.ViewModels.Editor;
 
 /// <summary>
-/// The settings of the one selected generator in the Properties tab: layout, sources, variation, colors and shuffle. Every change of a
+/// The settings of the one selected generator in the Properties tab: layout, variation, colors, the advanced settings and shuffle. Every change of a
 /// value is one history step.
 /// </summary>
 internal sealed partial class GeneratorPanelViewModel : LocalizedViewModel
@@ -103,11 +103,12 @@ internal sealed partial class GeneratorPanelViewModel : LocalizedViewModel
 
     [ObservableProperty] public partial bool IsLayoutExpanded { get; set; } = true;
 
-    [ObservableProperty] public partial bool IsSourcesExpanded { get; set; } = true;
-
     [ObservableProperty] public partial bool IsVariationExpanded { get; set; } = true;
 
     [ObservableProperty] public partial bool IsColorsExpanded { get; set; } = true;
+
+    /// <summary>The settings that are needed less often start folded away.</summary>
+    [ObservableProperty] public partial bool IsAdvancedExpanded { get; set; }
 
     /// <summary>Whether one generator that can be edited is selected.</summary>
     public bool IsShown => _editor.Selected is not null;

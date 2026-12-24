@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Workspace;
@@ -12,22 +13,29 @@ internal partial class EditorShellViewModel
     internal GeneratorEditor Generators { get; }
 
     [RelayCommand(CanExecute = nameof(CanMakeGenerator))]
-    private Task MakeGenerator() => Generators.MakeAsync();
+    private Task MakeGenerator() => WithSelectTool(Generators.MakeAsync);
 
     [RelayCommand(CanExecute = nameof(CanAddToGenerator))]
-    private Task AddToGenerator() => Generators.AddAsync();
+    private Task AddToGenerator() => WithSelectTool(Generators.AddAsync);
 
     [RelayCommand(CanExecute = nameof(CanRemoveFromGenerator))]
-    private Task RemoveFromGenerator() => Generators.RemoveAsync();
+    private Task RemoveFromGenerator() => WithSelectTool(Generators.RemoveAsync);
 
     [RelayCommand(CanExecute = nameof(CanChangeGenerator))]
-    private Task ShuffleGenerator() => Generators.ShuffleAsync();
+    private Task ShuffleGenerator() => WithSelectTool(Generators.ShuffleAsync);
 
     [RelayCommand(CanExecute = nameof(CanChangeGenerator))]
-    private Task ExpandGenerator() => Generators.ExpandAsync();
+    private Task ExpandGenerator() => WithSelectTool(Generators.ExpandAsync);
 
     [RelayCommand(CanExecute = nameof(CanChangeGenerator))]
-    private Task ReleaseGenerator() => Generators.ReleaseAsync();
+    private Task ReleaseGenerator() => WithSelectTool(Generators.ReleaseAsync);
+
+    // A generator is worked on with Select: with a drawing tool still chosen, its handles are missing and a press on the canvas draws.
+    private Task WithSelectTool(Func<Task> command)
+    {
+        State.ActiveTool = Tool.Select;
+        return command();
+    }
 
     private bool CanMakeGenerator() => Generators.CanMake;
 

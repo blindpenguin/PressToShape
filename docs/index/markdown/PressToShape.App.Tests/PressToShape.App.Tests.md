@@ -1529,6 +1529,43 @@ _(no documentation)_
 - `public void BrushConverter_MakesASolidBrushWithTheColor()` - _(no documentation)_
 - `public void BrushConverter_DoesNotConvertBack()` - _(no documentation)_
 
+## CountStepperTests (class)
+
+`public class CountStepperTests`
+
+Source: `tests/PressToShape.App.Tests/CountStepperTests.cs:11-163`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Refresh_Grid_HasColumnsBelowAndRowsAtTheRight()` - _(no documentation)_
+- `public void Refresh_CircleAndScatter_HaveOneStepper(object layout, string count)` - _(no documentation)_
+- `public void Refresh_OtherTool_HidesTheSteppers()` - _(no documentation)_
+- `public void Refresh_ChangedRadius_MovesTheStepperOnlyWithTheBox()` - _(no documentation)_
+- `public void Step_Click_ChangesTheCountAsOneStep(bool shift, int expected)` - _(no documentation)_
+- `public void Step_Rows_UpAddsAndKeepsTheFirstCopy()` - _(no documentation)_
+- `public void Step_AtOne_CannotDecrease()` - _(no documentation)_
+- `public void Refresh_GridAtTheCopyLimit_CannotIncrease()` - _(no documentation)_
+- `public void Hold_ManyRepeats_GetsFasterAndIsOneStep()` - _(no documentation)_
+- `public void Hold_Escape_PutsTheCountBackAndRecordsNothing()` - _(no documentation)_
+
+## CountStepperViewTests (class)
+
+`public class CountStepperViewTests`
+
+Source: `tests/PressToShape.App.Tests/CountStepperViewTests.cs:20-131`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Click_OnAnArrow_ChangesTheCountKeepsTheSelectionAndIsOneStep()` - _(no documentation)_
+- `public void Press_OnAnArrow_HoldsUntilTheRelease()` - _(no documentation)_
+- `public void Arrows_HaveTheirIcons()` - _(no documentation)_
+- `public void Release_AfterTheArrowReachedItsLimit_EndsTheHold()` - _(no documentation)_
+- `public void Press_OnTheNumber_DoesNotReachTheCanvas()` - _(no documentation)_
+
 ## CursorImageFilesTests (class)
 
 `public class CursorImageFilesTests`
@@ -2634,6 +2671,49 @@ _(no documentation)_
 
 - Implements `PressToShape.App.Services.IRecoverySlot`
 
+## GeneratorBarPlacementTests (class)
+
+`public class GeneratorBarPlacementTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorBarPlacementTests.cs:8-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Of_RoomBelow_IsCenteredBelowTheStepper()` - _(no documentation)_
+- `public void Of_NoRoomBelow_GoesAbove()` - _(no documentation)_
+- `public void Of_NoRoomBelowOrAbove_StaysInsideAtTheBottom()` - _(no documentation)_
+- `public void Of_StepperAtTheBottomEdge_DoesNotCoverIt()` - _(no documentation)_
+- `public void Of_GeneratorAtTheSide_StaysInsideTheCanvas()` - _(no documentation)_
+
+## GeneratorBarViewModelTests (class)
+
+`public class GeneratorBarViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorBarViewModelTests.cs:11-118`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Layout_Click_IsOneStepAndTheActiveOneRecordsNothing()` - _(no documentation)_
+- `public void Looks_StackToggleOffAndReset()` - _(no documentation)_
+- `public void Colors_UsePaletteAndClearAreOnlyEnabledWhenTheyDoSomething()` - _(no documentation)_
+- `public void IsVisible_HiddenWhileDraggingEditingACopyOtherToolOrSwitchedOff()` - _(no documentation)_
+
+## GeneratorBarViewTests (class)
+
+`public class GeneratorBarViewTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorBarViewTests.cs:19-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Bar_SitsBelowTheGeneratorAndAClickKeepsTheSelection()` - _(no documentation)_
+
 ## GeneratorColorsViewModelTests (class)
 
 `public class GeneratorColorsViewModelTests`
@@ -2649,11 +2729,64 @@ _(no documentation)_
 - `public void TargetAndMode_Chosen_ChangeTheSettings()` - _(no documentation)_
 - `public void Add_FullList_Disabled()` - _(no documentation)_
 
+## GeneratorCopyDragTests (class)
+
+`public class GeneratorCopyDragTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorCopyDragTests.cs:11-149`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Click_OnAMarker_OpensOnlyItsHandlesAndRecordsNothing()` - _(no documentation)_
+- `public void Click_WhileACopyIsOpen(double x, double y, object expected)` - _(no documentation)_
+- `public void Drag_OnAMarker_MovesTheGenerator()` - _(no documentation)_
+- `public void Drag_ACopyHandle_IsOneStep(double x, double y, double toX, double toY)` - _(no documentation)_
+- `public void Escape_CancelsTheDragThenClosesTheCopyThenDeselects()` - _(no documentation)_
+- `public void Hover_NamesMarkersAndCopyHandlesAndADragShowsTheValue()` - _(no documentation)_
+
+## GeneratorCopyHandlesTests (class)
+
+`public class GeneratorCopyHandlesTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorCopyHandlesTests.cs:10-129`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Handles_Square_HasEveryHandle()` - _(no documentation)_
+- `public void Handles_Text_HasNoWidthAndHeight()` - _(no documentation)_
+- `public void Drag_Size_ChangesOnlyThatEndAndTheCopyFollowsThePointer()` - _(no documentation)_
+- `public void Drag_WidthAndHeight_ChangeOneSide()` - _(no documentation)_
+- `public void Drag_Opacity_FollowsTheSliderAndStopsAtItsEnds()` - _(no documentation)_
+- `public void Drag_Rotation_TurnsTheCopyWithThePointer(bool mirrored, double expected)` - _(no documentation)_
+- `public void Drag_Rotation_OfACircleThatTurnsWithIt_AddsToTheTurn()` - _(no documentation)_
+- `public void Drag_WithRandomness_MovesTheDrawnValueByAsMuch()` - _(no documentation)_
+- `public void Drag_ByDistance_GivesThatCopyTheDraggedValue()` - _(no documentation)_
+
+## GeneratorCopyMarkerTests (class)
+
+`public class GeneratorCopyMarkerTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorCopyMarkerTests.cs:10-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Markers_Grid_SitOnTheFirstAndLastCopy()` - _(no documentation)_
+- `public void Markers_OnOneSpot_SitSideBySide()` - _(no documentation)_
+- `public void Markers_OneCopy_HasOnlyTheFirst()` - _(no documentation)_
+- `public void Markers_SmallOnTheScreenOrHiddenSources_AreNone()` - _(no documentation)_
+- `public void EditedCopy_ClosesOnSelectionToolLayoutAndUndo()` - _(no documentation)_
+
 ## GeneratorDragTests (class)
 
 `public class GeneratorDragTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorDragTests.cs:10-82`
+Source: `tests/PressToShape.App.Tests/GeneratorDragTests.cs:10-138`
 
 _(no documentation)_
 
@@ -2663,12 +2796,15 @@ _(no documentation)_
 - `public void Press_WithoutMove_RecordsNothing()` - _(no documentation)_
 - `public void Abort_PutsTheSettingsBack()` - _(no documentation)_
 - `public void Press_LockedGenerator_StartsNoDrag()` - _(no documentation)_
+- `public void Drag_ArcEnd_StopsWhereTheEndsMeet(double sweep, double turn, double expected)` - _(no documentation)_
+- `public void Drag_ArcEnd_ClosedAndBack_OpensWhereThePointerComesBackToTheStart()` - _(no documentation)_
+- `public void Drag_ArcStart_BackPastTheEnd_StaysClosed()` - _(no documentation)_
 
 ## GeneratorEditorTests (class)
 
 `public class GeneratorEditorTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:13-132`
+Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:13-140`
 
 _(no documentation)_
 
@@ -2676,6 +2812,7 @@ _(no documentation)_
 
 - `public void CanMake_WithoutSelection_False()` - _(no documentation)_
 - `public Task MakeAsync_Selection_IsOneStepAndSelectsTheGenerator()` - _(no documentation)_
+- `public Task MakeAsync_Selection_DoesNotOpenTheNewGenerator()` - _(no documentation)_
 - `public Task Change_Setting_IsOneStep()` - _(no documentation)_
 - `public Task Preview_ThenCommit_IsOneStep()` - _(no documentation)_
 - `public Task Change_ValueNotAccepted_ChangesNothing()` - _(no documentation)_
@@ -2686,18 +2823,45 @@ _(no documentation)_
 
 `public class GeneratorHandlesTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorHandlesTests.cs:8-98`
+Source: `tests/PressToShape.App.Tests/GeneratorHandlesTests.cs:10-254`
 
 _(no documentation)_
 
 **Members**
 
-- `public void GridSpacing_Drag_KeepsTheHandleUnderThePointer(double angle, bool mirrored)` - _(no documentation)_
-- `public void GridSpacing_Drag_KeepsTheFirstCopy()` - _(no documentation)_
-- `public void GridCount_Drag_AddsColumnsAndKeepsTheFirstCopy()` - _(no documentation)_
-- `public void Radius_Drag_ChangesOnlyThatRadius()` - _(no documentation)_
-- `public void Area_Drag_SetsWidthAndHeightAroundTheCenter()` - _(no documentation)_
+- `public void Positions_Grid_HasOnlyTheSpacingPills()` - _(no documentation)_
+- `public void Positions_GridSmallOnTheScreen_HasNoPills()` - _(no documentation)_
+- `public void Drag_SpacingPill_StaysUnderThePointerAndKeepsTheFirstCopy(double angle, bool mirrored)` - _(no documentation)_
+- `public void Drag_SecondGap_KeepsThePressedPointUnderThePointer()` - _(no documentation)_
+- `public void Hit_Grid_FindsTheGapsButNotTheCopies(double x, double y, object? expected)` - _(no documentation)_
+- `public void Drag_Ring_ChangesBothRadiiAndStopsAtZero()` - _(no documentation)_
+- `public void Drag_SpiralKnob_ChangesOnlyTheEndRadius()` - _(no documentation)_
+- `public void Drag_ArcEnd_ChangesTheSweep(double sweep, double from, double to, double expected)` - _(no documentation)_
+- `public void Drag_ArcStart_KeepsTheEnd()` - _(no documentation)_
+- `public void Hit_Circle_FindsTheRingBetweenTheCopies()` - _(no documentation)_
+- `public void Drag_Area_ChangesOneSideAroundTheCenter()` - _(no documentation)_
+- `public void Positions_ArcKnobs_LieOnTheEndsOfTheTrack()` - _(no documentation)_
+- `public void Positions_ArcKnobsAtTheSamePlace_MoveApart(double sweep, int side)` - _(no documentation)_
+- `public void Track_SmallOnTheScreenOrNotACircle_IsEmpty()` - _(no documentation)_
 - `public void Hit_OnlyNearAHandle()` - _(no documentation)_
+- `public void Positions_Circle_HasTheRadiusHandleInTheGapAtTheBottomLeft()` - _(no documentation)_
+- `public void Positions_Circle_RadiusAndSpiralKnobNeverShareAPlace(int count)` - _(no documentation)_
+- `public void Drag_SpiralKnob_SnapsBackToACircle(double to, double expected)` - _(no documentation)_
+- `public void Home_OnlyForASpiral_IsOnTheStartRadius()` - _(no documentation)_
+
+## GeneratorLabelTests (class)
+
+`public class GeneratorLabelTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorLabelTests.cs:10-72`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Hover_OverAHandle_NamesItAndShowsItsDirection()` - _(no documentation)_
+- `public void Release_AfterADrag_TellsTheCanvasThatTheValueIsGone()` - _(no documentation)_
+- `public void Drag_OfASpacing_ShowsTheValueAndTheGap()` - _(no documentation)_
 
 ## GeneratorLayersTests (class)
 
@@ -2723,6 +2887,35 @@ _(no documentation)_
 
 - `public void GeneratorMenu_HasAllCommands()` - _(no documentation)_
 - `public void GeneratorMenu_EnablementFollowsTheSelection()` - _(no documentation)_
+
+## GeneratorMenuToolTests (class)
+
+`public class GeneratorMenuToolTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorMenuToolTests.cs:9-37`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MakeGenerator_WithADrawingTool_SwitchesToSelect(string tool)` - _(no documentation)_
+
+## GeneratorOverlayTests (class)
+
+`public class GeneratorOverlayTests`
+
+Source: `tests/PressToShape.App.Tests/GeneratorOverlayTests.cs:10-79`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_Grid_HasHandlesWithTheirDirectionAndNoOutline()` - _(no documentation)_
+- `public void Build_CircleAndScatter_ShowWhatTheyCover(GeneratorLayoutType layout)` - _(no documentation)_
+- `public void Build_WithAnOpenCopy_ShowsItsHandlesInPlaceOfTheOthers()` - _(no documentation)_
+- `public void Build_Circle_HasATrack()` - _(no documentation)_
+- `public void Build_SmallCircle_HasNoArcHandles()` - _(no documentation)_
+- `public void Build_OtherToolOrLockedGenerator_HasNoHandles(object tool, bool locked)` - _(no documentation)_
 
 ## GeneratorPanelViewModelTests (class)
 
@@ -3485,7 +3678,7 @@ Settings kept in memory.
 
 `public sealed class MenuBarSmartTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:9-120`
+Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:9-133`
 
 _(no documentation)_
 
@@ -3495,6 +3688,7 @@ _(no documentation)_
 - `public void Item_CheckStateFollowsThePreferences_SmartGuidesOffShowGuidesOn()` - _(no documentation)_
 - `public void Item_Execute_TogglesTheSetting_AndBack()` - _(no documentation)_
 - `public void Item_ChangeFromTheStatusBar_UpdatesTheMenu_AndTheReverse()` - _(no documentation)_
+- `public void ViewMenu_GeneratorBar_SwitchesTheBarAndShowsItsState()` - _(no documentation)_
 - `public void StatusBar_PropertiesRaiseOnChangesFromElsewhere()` - _(no documentation)_
 - `public void Toggling_DoesNotChangeTheDocumentOrTheHistory()` - _(no documentation)_
 - `public void Items_HaveTheirAltKeyMnemonics()` - _(no documentation)_

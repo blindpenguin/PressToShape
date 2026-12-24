@@ -1396,15 +1396,6 @@ msgstr "Generator _auflösen"
 msgid "Size"
 msgstr "Größe"
 
-msgid "{0}: start"
-msgstr "{0}: Anfang"
-
-msgid "{0}: end"
-msgstr "{0}: Ende"
-
-msgid "{0}: random"
-msgstr "{0}: Zufall"
-
 msgid "Circle"
 msgstr "Kreis"
 
@@ -1447,18 +1438,6 @@ msgstr "Abstand senkrecht"
 msgid "Count"
 msgstr "Anzahl"
 
-msgid "Start radius"
-msgstr "Anfangsradius"
-
-msgid "End radius"
-msgstr "Endradius"
-
-msgid "Start angle"
-msgstr "Startwinkel"
-
-msgid "Sweep angle"
-msgstr "Bogenwinkel"
-
 msgid "Area"
 msgstr "Fläche"
 
@@ -1467,24 +1446,6 @@ msgstr "Flächenbreite"
 
 msgid "Area height"
 msgstr "Flächenhöhe"
-
-msgid "Turn to center"
-msgstr "Zur Mitte drehen"
-
-msgid "Position jitter"
-msgstr "Positionsstreuung"
-
-msgid "Progress by"
-msgstr "Verlauf nach"
-
-msgid "Random flip"
-msgstr "Zufällig spiegeln"
-
-msgid "End"
-msgstr "Ende"
-
-msgid "Randomness"
-msgstr "Zufall"
 
 msgid "The copies keep the colors of their sources."
 msgstr "Die Kopien behalten die Farben ihrer Quellen."
@@ -1507,9 +1468,6 @@ msgstr "Farbe hinzufügen"
 msgid "Copy from palette"
 msgstr "Aus der Palette kopieren"
 
-msgid "Apply to"
-msgstr "Anwenden auf"
-
 msgid "Color order"
 msgstr "Farbreihenfolge"
 
@@ -1518,9 +1476,6 @@ msgstr "Neu mischen"
 
 msgid "The number of copies was limited."
 msgstr "Die Anzahl der Kopien wurde begrenzt."
-
-msgid "Sources"
-msgstr "Quellen"
 
 msgid "Variation"
 msgstr "Variation"
@@ -1540,3 +1495,93 @@ msgstr "Weitere Werkzeuge"
 
 msgid "Resize properties panel"
 msgstr "Größe des Eigenschaftenbereichs ändern"
+
+msgid "Radius"
+msgstr "Radius"
+
+msgid "Spiral end radius"
+msgstr "Endradius der Spirale"
+
+msgid "Starts at"
+msgstr "Beginnt bei"
+
+msgid "Arc"
+msgstr "Bogen"
+
+msgid "Fewer columns"
+msgstr "Weniger Spalten"
+
+msgid "More columns"
+msgstr "Mehr Spalten"
+
+msgid "Fewer rows"
+msgstr "Weniger Zeilen"
+
+msgid "More rows"
+msgstr "Mehr Zeilen"
+
+msgid "Fewer copies"
+msgstr "Weniger Kopien"
+
+msgid "More copies"
+msgstr "Mehr Kopien"
+
+msgid "First copy"
+msgstr "Erste Kopie"
+
+msgid "Last copy"
+msgstr "Letzte Kopie"
+
+msgid "Generator _Bar"
+msgstr "Generator-_Leiste"
+
+msgid "Use palette"
+msgstr "Palette verwenden"
+
+msgid "Clear colors"
+msgstr "Farben leeren"
+
+msgid "Reset looks"
+msgstr "Stile zurücksetzen"
+
+msgid "Fade out"
+msgstr "Ausblenden"
+
+msgid "Shrink"
+msgstr "Verkleinern"
+
+msgid "Twist"
+msgstr "Verdrehen"
+
+msgid "Jumble"
+msgstr "Durcheinander"
+
+msgid "Random amount"
+msgstr "Zufallsanteil"
+
+msgid "Random position"
+msgstr "Zufällige Position"
+
+msgid "Random mirroring"
+msgstr "Zufällige Spiegelung"
+
+msgid "Blend by"
+msgstr "Überblenden nach"
+
+msgid "Turn with the circle"
+msgstr "Mit dem Kreis drehen"
+
+msgid "Color applies to"
+msgstr "Farbe gilt für"
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "{0}: first copy"
+msgstr "{0}: erste Kopie"
+
+msgid "{0}: last copy"
+msgstr "{0}: letzte Kopie"
+
+msgid "{0}: random amount"
+msgstr "{0}: Zufallsanteil"

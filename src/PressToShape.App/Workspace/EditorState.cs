@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Generators;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 
@@ -409,6 +410,7 @@ internal sealed partial class EditorState : ObservableObject
             return;
         }
 
+        EditedCopy = CopyEndType.None;
         SelectedShapeIds = ids;
         if (!ids.IsEmpty)
         {
@@ -419,6 +421,29 @@ internal sealed partial class EditorState : ObservableObject
         OnPropertyChanged(nameof(SelectedShapeId));
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(HasSelection));
+    }
+
+    /// <summary>
+    /// The copy of the selected generator whose handles are open. It closes on a change of the selection or the tool, and when the
+    /// generator changes its layout or loses that copy.
+    /// </summary>
+    [ObservableProperty] public partial CopyEndType EditedCopy { get; set; }
+
+    private GeneratorLayoutType? _editedLayout;
+
+    partial void OnEditedCopyChanged(CopyEndType value) => _editedLayout = EditedGenerator(Document)?.Generator!.Layout;
+
+    private GroupShape? EditedGenerator(Document document) =>
+        SelectedShapeIds is [var id] && document.FindShape(id)?.Shape is GroupShape { Generator: not null } generator ? generator : null;
+
+    private void CloseCopyHandlesIfStale(Document document)
+    {
+        if (EditedCopy != CopyEndType.None
+            && (EditedGenerator(document) is not { } generator || generator.Generator!.Layout != _editedLayout
+                || GeneratorCopyHandles.CopyOf(generator, EditedCopy) is null))
+        {
+            EditedCopy = CopyEndType.None;
+        }
     }
 
     partial void OnDocumentChanged(Document value)
@@ -437,6 +462,7 @@ internal sealed partial class EditorState : ObservableObject
         }
 
         LeaveEnteredGroupIfGone(value);
+        CloseCopyHandlesIfStale(value);
         LiveResults.Retain(LiveShapeIds(value));
 
         if (value.Layers.All(l => l.Id != ActiveLayerId))

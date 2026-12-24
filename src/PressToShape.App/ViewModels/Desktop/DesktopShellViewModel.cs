@@ -25,7 +25,7 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
         Inspector.ShowTab(InspectorTab.Layers);
         Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand, ObjectCommands, PathCommands);
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
-        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, Panels, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands);
+        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, Panels, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences);
     }
 
     public MenuBarViewModel MenuBar { get; }

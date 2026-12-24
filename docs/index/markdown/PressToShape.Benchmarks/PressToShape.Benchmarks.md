@@ -6,7 +6,7 @@ Project: PressToShape.Benchmarks
 
 `public class GeneratorBenchmarks`
 
-Source: `tests/PressToShape.Benchmarks/GeneratorBenchmarks.cs:16-59`
+Source: `tests/PressToShape.Benchmarks/GeneratorBenchmarks.cs:16-71`
 
 One change of a generator as a drag makes it: new settings, the copies and the scene the canvas draws. The budget of the requirements: 500 copies of a simple shape at least 30 times a second (33 ms), 2000 copies under 200 ms. The last case draws the most shapes a generator can (2000 copies of a group of five).
 
@@ -15,6 +15,7 @@ One change of a generator as a drag makes it: new settings, the copies and the s
 - `public int Shapes { get; set; }` - _(no documentation)_
 - `public void Setup()` - _(no documentation)_
 - `public int Change()` - _(no documentation)_
+- `public int DragHandle()` - _(no documentation)_
 
 ## LiveShapeBenchmarks (class)
 

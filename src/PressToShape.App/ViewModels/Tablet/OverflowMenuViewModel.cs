@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Workspace;
 using static PressToShape.App.Localization.Localizer;
 
 namespace PressToShape.App.ViewModels.Tablet;
@@ -16,7 +18,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed class OverflowMenuViewModel : ViewModelBase
 {
-    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null)
+    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -27,6 +29,14 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
         generators ??= GeneratorMenuCommands.Disabled;
 
         MenuItemViewModel Item(string header, ICommand? command) => MenuItemViewModel.Item(localizer, header, null, command);
+
+        var barItem = bar is null
+            ? Item(N("Generator _Bar"), null)
+            : MenuItemViewModel.Toggle(localizer, N("Generator _Bar"), null, new RelayCommand(() => bar.ShowBar = !bar.ShowBar), () => bar.ShowBar);
+        if (bar is not null)
+        {
+            bar.Changed += (_, _) => barItem.RefreshChecked();
+        }
 
         Items =
         [
@@ -103,6 +113,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
             Item(N("Unloc_k All"), objects.UnlockAll),
             Item(N("_Hide"), objects.Hide),
             Item(N("_Show All"), objects.ShowAll),
+            barItem,
             MenuItemViewModel.Separator(localizer),
             Item(N("Pre_ferences…"), preferences),
             MenuItemViewModel.Submenu(localizer, N("_Language"), MenuItemViewModel.LanguageItems(localizer)),

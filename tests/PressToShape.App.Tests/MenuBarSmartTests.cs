@@ -79,6 +79,19 @@ public sealed class MenuBarSmartTests
     }
 
     [Fact]
+    public void ViewMenu_GeneratorBar_SwitchesTheBarAndShowsItsState()
+    {
+        var shell = CreateShell();
+        var item = Find(shell, "Generator Bar");
+        Assert.True(item.IsChecked);
+
+        item.Command!.Execute(null);
+
+        Assert.False(shell.BarPreferences.ShowBar);
+        Assert.False(item.IsChecked);
+    }
+
+    [Fact]
     public void StatusBar_PropertiesRaiseOnChangesFromElsewhere()
     {
         var shell = CreateShell();

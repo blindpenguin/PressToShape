@@ -98,7 +98,9 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.AlignTargetViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`

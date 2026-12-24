@@ -31,4 +31,5 @@ internal readonly record struct Placement(
 /// <summary>The copies of a generator in drawing order.</summary>
 /// <param name="Placements">The copies, the first one drawn first.</param>
 /// <param name="IsLimited">Whether copies were left out because of <see cref="GeneratorSettings.MaxCopies"/> or <see cref="GeneratorSettings.MaxShapes"/>.</param>
-internal sealed record PlacementResult(ImmutableArray<Placement> Placements, bool IsLimited);
+/// <param name="Progress">Where each copy stands between the first (0) and the last value (1).</param>
+internal sealed record PlacementResult(ImmutableArray<Placement> Placements, bool IsLimited, ImmutableArray<double> Progress);

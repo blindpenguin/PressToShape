@@ -273,6 +273,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.EditorShellViewModelRingTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.EditorStateSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.GeneratorMenuTests.NoShutdown`
+- Implemented by `PressToShape.App.Tests.GeneratorMenuToolTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.LayersViewTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.LiveShapeCanvasTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.LiveShapeMenuTests.NoShutdown`

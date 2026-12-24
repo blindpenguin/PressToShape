@@ -179,6 +179,13 @@ internal sealed class GeneratorEditor
         {
             _state.Edit(step, _ => result.Document!);
             _state.SetSelection(result.NewShapeIds);
+
+            // The sources were selected while they moved inside, which opened the new generator. It starts closed.
+            if (step == HistoryStepType.MakeGenerator && _state.EnteredGroupId is { } entered && result.NewShapeIds.Contains(entered))
+            {
+                _state.LeaveGroup();
+            }
+
             return;
         }
 

@@ -9,18 +9,18 @@ Links come from `x:DataType`, DataContext bindings and assignments, and the View
 `T:PressToShape.App.Controls.RingMenuControl` at src/PressToShape.App/Controls/RingMenuControl.cs:23. No XAML file.
 The ring context menu. It fills the canvas area (so a press beside the ring is caught here and closes it), and draws the wedges, their icons and the center around the point where the ring was opened. It draws what PressToShape.App.ViewModels.Editor.RingMenuViewModel holds and forwards pointer and key input to it; PressToShape.App.Workspace.RingGeometry does the math. The colors and sizes come from the theme (see the styles of the classes ringWedge, ringIcon, ringCenter and ringCenterText).
 
-- view model `RingMenuViewModel` (`T:PressToShape.App.ViewModels.Editor.RingMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:95 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:95); 0 commands, 5 test classes
+- view model `RingMenuViewModel` (`T:PressToShape.App.ViewModels.Editor.RingMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:101 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:101); 0 commands, 5 test classes
 
 ### DesktopShellView
 
 `T:PressToShape.App.Views.Desktop.DesktopShellView` at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml.cs:12. XAML: `src/PressToShape.App/Views/Desktop/DesktopShellView.axaml`, 23 bindings.
 _(no documentation)_
 
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:1); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:30); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:30); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:34); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:48); 6 commands, 18 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:1); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:30); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:30); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:34); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:48); 6 commands, 19 test classes
 
 ### MenuBarView
 
@@ -85,18 +85,20 @@ _(no documentation)_
 
 ### CanvasAreaView
 
-`T:PressToShape.App.Views.Editor.CanvasAreaView` at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13. XAML: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml`, 46 bindings.
+`T:PressToShape.App.Views.Editor.CanvasAreaView` at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13. XAML: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml`, 49 bindings.
 _(no documentation)_
 
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:51 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:51); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:1); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewGuideTests.cs:24); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:30); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:92); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DocumentCanvasControlNodeTests.cs:97); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/RingMenuControlTests.cs:43); 1 commands, 27 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:327); 1 commands, 27 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:51 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:51); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:1); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewGuideTests.cs:24); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:30); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:92); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CountStepperViewTests.cs:31); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DocumentCanvasControlNodeTests.cs:97); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/GeneratorBarViewTests.cs:35); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/RingMenuControlTests.cs:43); 1 commands, 33 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:327); 1 commands, 33 test classes
 
 ### CanvasSettingsPageView
 
@@ -105,6 +107,15 @@ _(no documentation)_
 
 - view model `CanvasSettingsPageViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasSettingsPageViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CanvasSettingsPageView.axaml:1); 0 commands, 1 test classes
 
+### CountStepperView
+
+`T:PressToShape.App.Views.Editor.CountStepperView` at src/PressToShape.App/Views/Editor/CountStepperView.axaml.cs:12. XAML: `src/PressToShape.App/Views/Editor/CountStepperView.axaml`, 11 bindings.
+A number with an arrow button on each side, centered on the point it is placed at.
+
+- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:96 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:96); 0 commands, 2 test classes
+- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:97 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:97); 0 commands, 2 test classes
+- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CountStepperView.axaml:1); 0 commands, 2 test classes
+
 ### GeneralSettingsPageView
 
 `T:PressToShape.App.Views.Editor.GeneralSettingsPageView` at src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml.cs:5. XAML: `src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml`, 5 bindings.
@@ -112,9 +123,17 @@ _(no documentation)_
 
 - view model `GeneralSettingsPageViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneralSettingsPageViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml:1); 0 commands, 1 test classes
 
+### GeneratorBarView
+
+`T:PressToShape.App.Views.Editor.GeneratorBarView` at src/PressToShape.App/Views/Editor/GeneratorBarView.axaml.cs:9. XAML: `src/PressToShape.App/Views/Editor/GeneratorBarView.axaml`, 17 bindings.
+The floating bar of a generator. It reports its size and keeps its pointer input from the canvas under it.
+
+- view model `GeneratorBarViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:98 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:98); 0 commands, 2 test classes
+- view model `GeneratorBarViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:1); 0 commands, 2 test classes
+
 ### GeneratorPanelView
 
-`T:PressToShape.App.Views.Editor.GeneratorPanelView` at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11. XAML: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml`, 123 bindings.
+`T:PressToShape.App.Views.Editor.GeneratorPanelView` at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11. XAML: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml`, 126 bindings.
 The settings of a generator in the Properties tab. The code-behind only forwards the pickers of the color list: their open, change and close. The number fields are handled by the Properties view around this one.
 
 - view model `GeneratorPanelViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:1); 1 commands, 1 test classes
@@ -229,10 +248,10 @@ _(no documentation)_
 `T:PressToShape.App.Views.MainWindow` at src/PressToShape.App/Views/MainWindow.axaml.cs:8. XAML: `src/PressToShape.App/Views/MainWindow.axaml`, 1 bindings.
 _(no documentation)_
 
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (src/PressToShape.App/AppLayout.cs:45); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/MainWindow.axaml:1); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/MainWindowCloseTests.cs:28); 6 commands, 18 test classes
-- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/StartDialogTests.cs:116); 6 commands, 18 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (src/PressToShape.App/AppLayout.cs:45); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/MainWindow.axaml:1); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/MainWindowCloseTests.cs:28); 6 commands, 19 test classes
+- view model `DesktopShellViewModel` (`T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/StartDialogTests.cs:116); 6 commands, 19 test classes
 
 ### MessageDialogView
 
@@ -393,7 +412,7 @@ Types that derive from a base class of a linked view model but that no view link
 - `ZoomViewModel` (`T:PressToShape.App.ViewModels.Editor.ZoomViewModel`) at src/PressToShape.App/ViewModels/Editor/ZoomViewModel.cs:13
 - `MessageDialogHost` (`T:PressToShape.App.ViewModels.Tablet.MessageDialogHost`) at src/PressToShape.App/ViewModels/Tablet/MessageDialogHost.cs:12
 - `NewDocumentDialogHost` (`T:PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`) at src/PressToShape.App/ViewModels/Tablet/NewDocumentDialogHost.cs:13
-- `OverflowMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`) at src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:17
+- `OverflowMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`) at src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19
 - `PanelButtonViewModel` (`T:PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`) at src/PressToShape.App/ViewModels/Tablet/PanelButtonViewModel.cs:12
 - `RecoveryDialogHost` (`T:PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`) at src/PressToShape.App/ViewModels/Tablet/RecoveryDialogHost.cs:13
 - `SettingsDialogHost` (`T:PressToShape.App.ViewModels.Tablet.SettingsDialogHost`) at src/PressToShape.App/ViewModels/Tablet/SettingsDialogHost.cs:13

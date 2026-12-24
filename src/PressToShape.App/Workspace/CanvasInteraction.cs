@@ -64,6 +64,7 @@ internal sealed partial class CanvasInteraction
         Bending,
         RoundingCorners,
         Generator,
+        CopyHandle,
         MovingGuide,
         CreatingGuide,
         CreatingText,
@@ -87,6 +88,7 @@ internal sealed partial class CanvasInteraction
     {
         _suspendSnap = suspendSnap;
         Cancel();
+        (_pressedMarker, _closedCopy) = (CopyEndType.None, CopyEndType.None);
 
         // A press ends the editing of a text, whatever it hits. The text tool can then start a new one with the same press.
         CommitTextEdit();
@@ -133,10 +135,7 @@ internal sealed partial class CanvasInteraction
                 PressWithNodeTool(x, y, shift, inputType);
                 break;
             case Tool.Select:
-                if (!TryBeginRadiusDrag(x, y, inputType) && !TryBeginGeneratorDrag(x, y, inputType))
-                {
-                    PressWithSelectTool(x, y, shift, inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize);
-                }
+                PressWithSelectToolOnGenerator(x, y, shift, inputType);
 
                 break;
         }
@@ -178,6 +177,9 @@ internal sealed partial class CanvasInteraction
                 break;
             case DragType.Generator:
                 ShowGeneratorDrag(x, y);
+                break;
+            case DragType.CopyHandle:
+                ShowCopyDrag(x, y);
                 break;
             case DragType.MovingNodes:
             case DragType.MovingHandle:
@@ -232,6 +234,18 @@ internal sealed partial class CanvasInteraction
         {
             ShowGeneratorDrag(x, y);
             EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.CopyHandle)
+        {
+            ShowCopyDrag(x, y);
+            EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Moving && TryEndAsCopyClick(x, y))
+        {
             return;
         }
 
@@ -302,7 +316,7 @@ internal sealed partial class CanvasInteraction
     {
         AbortPenPress();
         if (_drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle or DragType.Bending
-            or DragType.RoundingCorners or DragType.Generator or DragType.MovingGuide or DragType.CreatingGuide
+            or DragType.RoundingCorners or DragType.Generator or DragType.CopyHandle or DragType.MovingGuide or DragType.CreatingGuide
             && _startDocument is { } original
             && !ReferenceEquals(original, _state.Document))
         {
@@ -351,7 +365,7 @@ internal sealed partial class CanvasInteraction
     /// </summary>
     public HandleType? HoverHandle(double x, double y)
     {
-        if (IsDragging || _state.ActiveTool != Tool.Select || CurrentFrame() is not { } frame)
+        if (IsDragging || _state.ActiveTool != Tool.Select || _state.EditedCopy != CopyEndType.None || CurrentFrame() is not { } frame)
         {
             return null;
         }
@@ -380,16 +394,19 @@ internal sealed partial class CanvasInteraction
     private SelectionFrame? CurrentFrame() =>
         SelectionGeometry.FrameOf(SelectionQueries.SelectedShapes(_state.Document, _state.SelectedShapeIds));
 
-    private void PressWithSelectTool(double x, double y, bool shift, double grabSize)
+    private void PressWithSelectTool(double x, double y, bool shift, double grabSize, bool withHandles)
     {
         var document = _state.Document;
-        if (CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize) is { } handle)
+        if (withHandles && CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize) is { } handle)
         {
+            _pressedMarker = CopyEndType.None;
             BeginHandleDrag(frame, handle, x, y);
             return;
         }
 
-        if (SelectableTargetAt(document, x, y) is { } target)
+        // A marker stands for its generator, also where the copy under it has a hole.
+        var onMarker = _pressedMarker != CopyEndType.None ? SelectedGenerator() : null;
+        if ((onMarker ?? SelectableTargetAt(document, x, y)) is { } target)
         {
             if (shift)
             {
@@ -489,7 +506,7 @@ internal sealed partial class CanvasInteraction
             DragType.MovingHandle => HistoryStepType.MovePathHandle,
             DragType.Bending => HistoryStepType.BendSegment,
             DragType.RoundingCorners => HistoryStepType.ChangeCornerRadius,
-            DragType.Generator => HistoryStepType.ChangeGenerator,
+            DragType.Generator or DragType.CopyHandle => HistoryStepType.ChangeGenerator,
             DragType.MovingGuide => _guideDeleted ? HistoryStepType.DeleteGuide : HistoryStepType.MoveGuide,
             DragType.CreatingGuide => HistoryStepType.CreateGuide,
             _ => (HistoryStepType?)null,

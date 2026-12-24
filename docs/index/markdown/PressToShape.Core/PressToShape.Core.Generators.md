@@ -46,7 +46,7 @@ Which color of the color list of a generator a copy gets.
 
 `public static class GeneratorCopies`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:16-242`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:16-308`
 
 The copies of a generator as plain shapes. A generator is immutable, so its copies never change and are remembered for as long as the instance lives. The memo is static state for the same reason as in PressToShape.Core.Shapes.LiveShapeGeometry: hit test and export are static code.
 
@@ -58,11 +58,36 @@ The copies of a generator as plain shapes. A generator is immutable, so its copi
 - `public Shape? ShapeAt(GroupShape generator, double x, double y)` - The topmost shape of a copy at the point, or null.
 - `public Bounds? BoundsOf(ImmutableArray<Shape> children, GeneratorSettings settings)` - The box around all copies, from the boxes of the sources, or null without a copy.
 
+### GeneratorCopies.EndCopy (record)
+
+`public readonly record GeneratorCopies.EndCopy : IEquatable<EndCopy>`
+
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:294-307`
+
+The first or the last copy, as it is drawn.
+
+**Members**
+
+- `public EndCopy(int Index, double Progress, bool CanStretch, double CenterX, double CenterY, double SourceWidth, double SourceHeight, double SourceRotation, double Scale, double StretchX, double StretchY, double Rotation, double Opacity)` - The first or the last copy, as it is drawn.
+- `public int Index { get; init; }` - Its place in PressToShape.Core.Generators.GeneratorCopies.Result.Copies.
+- `public double Progress { get; init; }` - Where it stands between the first (0) and the last value (1).
+- `public bool CanStretch { get; init; }` - Whether width and height variation apply to it.
+- `public double CenterX { get; init; }` - Document x of its center.
+- `public double CenterY { get; init; }` - Document y of its center.
+- `public double SourceWidth { get; init; }` - Width of its source.
+- `public double SourceHeight { get; init; }` - Height of its source.
+- `public double SourceRotation { get; init; }` - Rotation of its source in degrees.
+- `public double Scale { get; init; }` - Factor of the size of the source.
+- `public double StretchX { get; init; }` - Further factor of the width.
+- `public double StretchY { get; init; }` - Further factor of the height.
+- `public double Rotation { get; init; }` - Degrees added to the rotation of the source.
+- `public double Opacity { get; init; }` - Factor of the opacity of the source, 0 to 1.
+
 ### GeneratorCopies.Result (record)
 
 `public sealed record GeneratorCopies.Result : IEquatable<Result>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:241-241`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:271-278`
 
 The copies of a generator.
 
@@ -71,12 +96,14 @@ The copies of a generator.
 - `public Result(ImmutableArray<ImmutableArray<Shape>> Copies, bool IsLimited)` - The copies of a generator.
 - `public ImmutableArray<ImmutableArray<Shape>> Copies { get; init; }` - The shapes of each copy, in drawing order.
 - `public bool IsLimited { get; init; }` - Whether copies were left out because of a limit.
+- `public EndCopy? First { get; init; }` - The copy with the first value, or null without a copy.
+- `public EndCopy? Last { get; init; }` - The copy with the last value, or null with fewer than two copies.
 
 ## GeneratorLayout (class)
 
 `internal static class GeneratorLayout`
 
-Source: `src/PressToShape.Core/Generators/GeneratorLayout.cs:12-171`
+Source: `src/PressToShape.Core/Generators/GeneratorLayout.cs:12-173`
 
 Turns the settings of a generator into its copies. A pure function. Positions are first computed in the frame of the layout (around the origin, not turned, not mirrored) and then mirrored, turned and moved to the origin.
 
@@ -97,6 +124,36 @@ How a generator places its copies.
 - `public Grid` - _(no documentation)_
 - `public Circle` - _(no documentation)_
 - `public Scatter` - _(no documentation)_
+
+## GeneratorLookType (enum)
+
+`public enum GeneratorLookType`
+
+Source: `src/PressToShape.Core/Generators/GeneratorLookType.cs:4-10`
+
+A ready-made variation that one click puts on a generator.
+
+**Members**
+
+- `public FadeOut` - _(no documentation)_
+- `public Shrink` - _(no documentation)_
+- `public Twist` - _(no documentation)_
+- `public Jumble` - _(no documentation)_
+
+## GeneratorLooks (class)
+
+`public static class GeneratorLooks`
+
+Source: `src/PressToShape.Core/Generators/GeneratorLooks.cs:8-111`
+
+The looks of a generator. A look only sets its own values, so several of them combine. Pure functions on the settings.
+
+**Members**
+
+- `public GeneratorSettings Apply(GeneratorSettings settings, GeneratorLookType look)` - The settings with the look on them. Fade out, Shrink and Twist keep the randomness of their property.
+- `public bool IsActive(GeneratorSettings settings, GeneratorLookType look)` - Whether the values of the look are unchanged. The position jitter of Jumble only has to be there: it was derived from the spacing at the time, which may have changed since.
+- `public GeneratorSettings Remove(GeneratorSettings settings, GeneratorLookType look)` - The settings with the values of the look back at their defaults.
+- `public GeneratorSettings Reset(GeneratorSettings settings)` - The settings without any variation, randomness, jitter or flip. Layout and colors stay.
 
 ## GeneratorRandom (class)
 
@@ -203,15 +260,16 @@ One copy of a generator: which source it shows, where, and how it differs from i
 
 `internal sealed record PlacementResult : IEquatable<PlacementResult>`
 
-Source: `src/PressToShape.Core/Generators/Placement.cs:34-34`
+Source: `src/PressToShape.Core/Generators/Placement.cs:35-35`
 
 The copies of a generator in drawing order.
 
 **Members**
 
-- `public PlacementResult(ImmutableArray<Placement> Placements, bool IsLimited)` - The copies of a generator in drawing order.
+- `public PlacementResult(ImmutableArray<Placement> Placements, bool IsLimited, ImmutableArray<double> Progress)` - The copies of a generator in drawing order.
 - `public bool IsLimited { get; init; }` - Whether copies were left out because of PressToShape.Core.Generators.GeneratorSettings.MaxCopies or PressToShape.Core.Generators.GeneratorSettings.MaxShapes.
 - `public ImmutableArray<Placement> Placements { get; init; }` - The copies, the first one drawn first.
+- `public ImmutableArray<double> Progress { get; init; }` - Where each copy stands between the first (0) and the last value (1).
 
 ## ProgressType (enum)
 

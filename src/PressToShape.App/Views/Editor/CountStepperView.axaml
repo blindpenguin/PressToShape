@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="PressToShape.App.Views.Editor.CountStepperView"
+             x:DataType="vm:CountStepperViewModel"
+             IsVisible="{Binding IsVisible}"
+             Canvas.Left="{Binding X}" Canvas.Top="{Binding Y}">
+
+    <!-- The arrows are not focusable: the focus stays on the canvas, so Escape still reaches it. -->
+    <Border Classes="countStepper" Classes.vertical="{Binding IsVertical}">
+        <DockPanel>
+            <RepeatButton x:Name="Decrease" Classes="icon countStep decrease" Focusable="False" ClickMode="Press" Delay="400" Interval="80"
+                          IsEnabled="{Binding CanDecrease}"
+                          ToolTip.Tip="{Binding DecreaseName}" AutomationProperties.Name="{Binding DecreaseName}">
+                <materialIcons:MaterialIcon Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+            </RepeatButton>
+            <RepeatButton x:Name="Increase" Classes="icon countStep increase" Focusable="False" ClickMode="Press" Delay="400" Interval="80"
+                          IsEnabled="{Binding CanIncrease}"
+                          ToolTip.Tip="{Binding IncreaseName}" AutomationProperties.Name="{Binding IncreaseName}">
+                <materialIcons:MaterialIcon Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+            </RepeatButton>
+            <TextBlock x:Name="Number" Classes="countNumber" Text="{Binding Text}" />
+        </DockPanel>
+    </Border>
+
+</UserControl>

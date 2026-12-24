@@ -298,6 +298,76 @@
         <Setter Property="BorderBrush" Value="{DynamicResource SelectionOutlineBrush}" />
     </Style>
 
+    <!-- The number of a generator with an arrow on each side, on the canvas -->
+    <!-- The floating bar of a generator, over the canvas. Its buttons are tool and icon buttons at toolbar size. -->
+    <Style Selector="Border.floatingBar">
+        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="2" />
+    </Style>
+    <Style Selector="Border.floatingBar ToggleButton.tool">
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+    </Style>
+    <Style Selector="Border.barSeparator">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Margin" Value="4,2" />
+        <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+    </Style>
+
+    <Style Selector="Border.countStepper">
+        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+    </Style>
+    <Style Selector="RepeatButton.countStep">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinWidth" Value="{DynamicResource CountStepSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource CountStepSize}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+    <Style Selector="TextBlock.countNumber">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="MinWidth" Value="{DynamicResource CountStepSize}" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.countStepper RepeatButton.decrease">
+        <Setter Property="DockPanel.Dock" Value="Left" />
+    </Style>
+    <Style Selector="Border.countStepper RepeatButton.increase">
+        <Setter Property="DockPanel.Dock" Value="Right" />
+    </Style>
+    <Style Selector="Border.countStepper.vertical RepeatButton.decrease">
+        <Setter Property="DockPanel.Dock" Value="Bottom" />
+    </Style>
+    <Style Selector="Border.countStepper.vertical RepeatButton.increase">
+        <Setter Property="DockPanel.Dock" Value="Top" />
+    </Style>
+    <Style Selector="Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon">
+        <Setter Property="Kind" Value="ChevronLeft" />
+    </Style>
+    <Style Selector="Border.countStepper RepeatButton.increase materialIcons|MaterialIcon">
+        <Setter Property="Kind" Value="ChevronRight" />
+    </Style>
+    <Style Selector="Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon">
+        <Setter Property="Kind" Value="ChevronDown" />
+    </Style>
+    <Style Selector="Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon">
+        <Setter Property="Kind" Value="ChevronUp" />
+    </Style>
+
     <!--
         Touch: the tablet layout has the class "touch" on its root. Every control of these types below it is at least 48 dp high. Rules like this
         come last in the file, so they win over the sizes set above. The desktop has no such class and is not affected.

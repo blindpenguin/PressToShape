@@ -25,6 +25,9 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private readonly bool _showRulersByDefault;
     private bool _initialFitDone;
 
+    /// <summary>Whether the floating bar of a generator is shown.</summary>
+    public GeneratorBarPreferences BarPreferences { get; }
+
     /// <param name="localizer">Translates the texts.</param>
     /// <param name="services">The file and settings services.</param>
     /// <param name="showRulersByDefault">Whether the rulers are shown until the user chooses otherwise. The desktop layout shows them, the tablet layout does not.</param>
@@ -66,7 +69,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Generators = new GeneratorEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
-        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer);
+        BarPreferences = new GeneratorBarPreferences(services.Settings);
+        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences);
         PathCommands = new PathMenuCommands(
             UnionShapesCommand,
             DifferenceShapesCommand,

@@ -22,6 +22,23 @@ _(no documentation)_
 - `public void Box_WithoutVisibleSource_IsThatOfTheSources()` - _(no documentation)_
 - `public void Init_LiveAndGenerator_Throws()` - _(no documentation)_
 
+## GeneratorEndCopyTests (class)
+
+`public class GeneratorEndCopyTests`
+
+Source: `tests/PressToShape.Core.Tests/Generators/GeneratorEndCopyTests.cs:8-68`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Of_ByCopyNumber_ReportsTheFirstAndTheLastCopy()` - _(no documentation)_
+- `public void Of_ByDistance_ReportsTheInnermostAndAnOutermostCopy()` - _(no documentation)_
+- `public void Of_ByDistance_WithEveryCopyEquallyFar_StillReportsTwoCopies()` - _(no documentation)_
+- `public void Of_OneCopy_HasOnlyAFirstOne()` - _(no documentation)_
+- `public void Of_WithoutAVisibleSource_HasNeither()` - _(no documentation)_
+- `public void Of_AtTheCopyLimit_ReportsTheLastCopyThatIsDrawn()` - _(no documentation)_
+
 ## GeneratorLayoutTests (class)
 
 `public class GeneratorLayoutTests`
@@ -41,6 +58,22 @@ _(no documentation)_
 - `public void Place_TooManyShapes_IsLimited()` - _(no documentation)_
 - `public void Place_NoSource_GivesNoCopies()` - _(no documentation)_
 - `public void Place_SourcesInOrder_Cycle()` - _(no documentation)_
+
+## GeneratorLooksTests (class)
+
+`public class GeneratorLooksTests`
+
+Source: `tests/PressToShape.Core.Tests/Generators/GeneratorLooksTests.cs:8-71`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_ThenRemove_GoesBackToTheStart(GeneratorLookType look)` - _(no documentation)_
+- `public void Apply_AllLooks_StackAndResetRemovesThem()` - _(no documentation)_
+- `public void Apply_Jumble_OnACircle_UsesTheArcBetweenTwoCopies()` - _(no documentation)_
+- `public void Apply_Jumble_OnAScatter_SetsNoJitterAndIsActive()` - _(no documentation)_
+- `public void IsActive_AfterTheValueWasChanged_IsFalse()` - _(no documentation)_
 
 ## GeneratorOperationsTests (class)
 

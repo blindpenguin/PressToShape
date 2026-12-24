@@ -6,6 +6,21 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
 
+/// <summary>A layout handle of a generator on the screen.</summary>
+/// <param name="Type">What it changes.</param>
+/// <param name="Center">Its middle.</param>
+/// <param name="Direction">The direction it is dragged in, in degrees, clockwise from the right.</param>
+internal readonly record struct ScreenGeneratorHandle(GeneratorHandleType Type, ScreenPoint Center, double Direction);
+
+/// <summary>The marker on the first or last copy, in screen pixels.</summary>
+internal readonly record struct ScreenCopyMarker(CopyEndType End, ScreenPoint Center);
+
+/// <summary>A handle of the open copy, in screen pixels.</summary>
+internal readonly record struct ScreenCopyHandle(CopyHandleType Type, ScreenPoint Center);
+
+/// <summary>A short text at a place on the canvas.</summary>
+internal sealed record ScreenLabel(ScreenPoint At, string Text);
+
 /// <summary>
 /// Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles
 /// around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
@@ -32,7 +47,34 @@ internal sealed record SelectionOverlay(
     public IReadOnlyList<ScreenRadiusHandle> RadiusHandles { get; init; } = [];
 
     /// <summary>The layout handles of the one selected generator (Select tool only). Empty for anything else.</summary>
-    public IReadOnlyList<ScreenPoint> GeneratorHandles { get; init; } = [];
+    public IReadOnlyList<ScreenGeneratorHandle> GeneratorHandles { get; init; } = [];
+
+    /// <summary>The ring of a circle generator or the edge of a scatter area (Select tool only). Empty for anything else.</summary>
+    public IReadOnlyList<ScreenPoint> GeneratorOutline { get; init; } = [];
+
+    /// <summary>The covered range of a circle generator, drawn inside its copies (Select tool only). Empty for anything else.</summary>
+    public IReadOnlyList<ScreenPoint> GeneratorTrack { get; init; } = [];
+
+    /// <summary>Where the spiral knob makes a plain circle again, or <c>null</c>.</summary>
+    public ScreenPoint? GeneratorHome { get; init; }
+
+    /// <summary>The markers on the first and last copy of the selected generator (Select tool only).</summary>
+    public IReadOnlyList<ScreenCopyMarker> CopyMarkers { get; init; } = [];
+
+    /// <summary>The handles of the open copy, or none.</summary>
+    public IReadOnlyList<ScreenCopyHandle> CopyHandles { get; init; } = [];
+
+    /// <summary>The outline of the open copy, or none.</summary>
+    public IReadOnlyList<ScreenPoint> CopyOutline { get; init; } = [];
+
+    /// <summary>The line of the opacity slider of the open copy, or <c>null</c>.</summary>
+    public ScreenLine? CopySlider { get; init; }
+
+    /// <summary>The spacing that is hovered or dragged, as a line between two copy centers, or <c>null</c>.</summary>
+    public ScreenLine? GeneratorMeasure { get; init; }
+
+    /// <summary>The name of the hovered generator handle, or the value of the dragged one, or <c>null</c>.</summary>
+    public ScreenLabel? GeneratorLabel { get; init; }
 
     /// <summary>The side of a handle in screen pixels.</summary>
     public const double HandleSize = 8;
@@ -60,7 +102,7 @@ internal sealed record SelectionOverlay(
         double originX,
         double originY,
         SelectionBox? selectionBox = null,
-        Guid? enteredGroupId = null)
+        Guid? enteredGroupId = null, CopyEndType editedCopy = CopyEndType.None)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(selectedIds);
@@ -108,6 +150,28 @@ internal sealed record SelectionOverlay(
         ScreenPoint ToScreen((double X, double Y) point) =>
             new(CanvasMapping.ToScreen(point.X, originX, zoomPercent), CanvasMapping.ToScreen(point.Y, originY, zoomPercent));
 
+        var markers = shapes is [GroupShape { Generator: not null } marked]
+            ? GeneratorCopyHandles.Markers(marked, zoomPercent).Select(marker => new ScreenCopyMarker(marker.End, ToScreen((marker.X, marker.Y)))).ToList()
+            : [];
+
+        // While a copy is edited, only its handles are shown: those of the whole generator would lie on them.
+        if (editedCopy != CopyEndType.None && shapes is [GroupShape { Generator: not null } edited])
+        {
+            return Empty with
+            {
+                Outlines = outlines,
+                EnteredGroup = entered,
+                CopyMarkers = markers,
+                CopyOutline = GeneratorCopyHandles.Outline(edited, editedCopy).Select(ToScreen).ToList(),
+                CopyHandles = GeneratorCopyHandles.Handles(edited, editedCopy, zoomPercent)
+                    .Select(handle => new ScreenCopyHandle(handle.Type, ToScreen((handle.X, handle.Y))))
+                    .ToList(),
+                CopySlider = GeneratorCopyHandles.OpacitySlider(edited, editedCopy, zoomPercent) is var (from, to)
+                    ? new ScreenLine(ToScreen(from), ToScreen(to))
+                    : null,
+            };
+        }
+
         var frameBox = ScreenPolygon.FromBox(
             CanvasMapping.ToScreen(frame.CenterX, originX, zoomPercent),
             CanvasMapping.ToScreen(frame.CenterY, originY, zoomPercent),
@@ -121,14 +185,28 @@ internal sealed record SelectionOverlay(
             ToScreen(SelectionGeometry.HandlePosition(frame, HandleType.Top, zoomPercent)),
             ToScreen(SelectionGeometry.HandlePosition(frame, HandleType.Rotate, zoomPercent)));
 
-        var generatorHandles = shapes is [GroupShape { Generator: { } settings }]
-            ? Workspace.GeneratorHandles.Positions(settings, zoomPercent).Select(handle => ToScreen((handle.X, handle.Y))).ToList()
+        var generatorHandles = shapes is [GroupShape { Generator: not null } generator]
+            ? Workspace.GeneratorHandles.Positions(generator, zoomPercent)
+                .Select(handle => new ScreenGeneratorHandle(
+                    handle.Type, ToScreen((handle.X, handle.Y)), Workspace.GeneratorHandles.DirectionOf(generator.Generator!, handle.Type, handle.X, handle.Y)))
+                .ToList()
+            : [];
+        var generatorOutline = shapes is [GroupShape { Generator: { } layout }]
+            ? Workspace.GeneratorHandles.Outline(layout).Select(ToScreen).ToList()
             : [];
 
         return new SelectionOverlay(outlines, frameBox, handles, link, box, entered)
         {
             RadiusHandles = radiusHandles,
+            CopyMarkers = markers,
             GeneratorHandles = generatorHandles,
+            GeneratorOutline = generatorOutline,
+            GeneratorHome = shapes is [GroupShape { Generator: not null } spiral] && Workspace.GeneratorHandles.Home(spiral, zoomPercent) is { } home
+                ? ToScreen(home)
+                : null,
+            GeneratorTrack = shapes is [GroupShape { Generator: not null } circle]
+                ? Workspace.GeneratorHandles.Track(circle, zoomPercent).Select(ToScreen).ToList()
+                : [],
         };
     }
 

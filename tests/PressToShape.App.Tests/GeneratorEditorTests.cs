@@ -64,6 +64,14 @@ public class GeneratorEditorTests
     }
 
     [Fact]
+    public async Task MakeAsync_Selection_DoesNotOpenTheNewGenerator()
+    {
+        var fixture = await Made();
+
+        Assert.Null(fixture.State.EnteredGroupId);
+    }
+
+    [Fact]
     public async Task Change_Setting_IsOneStep()
     {
         var fixture = await Made();

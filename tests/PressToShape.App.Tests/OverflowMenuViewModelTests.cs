@@ -104,7 +104,7 @@ public class OverflowMenuViewModelTests
             {
                 "New", "Open…", "Save", "Save As…", "Export as SVG…", "-",
                 "Cut", "Copy", "Paste", "Paste in Place", "Duplicate", "Delete", "Select All", "Deselect", "-",
-                "Group", "Ungroup", "Arrange", "Path", "Generator", "Lock", "Unlock All", "Hide", "Show All", "-",
+                "Group", "Ungroup", "Arrange", "Path", "Generator", "Lock", "Unlock All", "Hide", "Show All", "Generator Bar", "-",
                 "Preferences…", "Language",
             },
             menu.Items.Select(i => i.PlainHeader));

@@ -41,7 +41,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <param name="time">The clock for the double-tap of a finger. Defaults to the system clock, tests pass their own.</param>
     /// <param name="ring">The ring context menu of the canvas. The shell passes it (it needs the localizer). Without one the canvas has no ring menu.</param>
     /// <param name="localizer">Gives the number format of the labels. Without one the numbers are formatted without a language.</param>
-    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null)
+    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null)
     {
         Ring = ring;
         TextMeasurer = textMeasurer;
@@ -51,6 +51,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _editor = editor ?? new SelectionEditor(_state);
         _interaction = new CanvasInteraction(_state, textMeasurer);
+        Steppers = new CountSteppersViewModel(_state, this, localizer);
+        Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
         _state.Snapping.Changed += OnSnappingChanged;
     }
@@ -78,6 +80,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The ring context menu, or <c>null</c> when the canvas was made without one.</summary>
     public RingMenuViewModel? Ring { get; }
 
+    /// <summary>The count steppers of a selected generator.</summary>
+    public CountSteppersViewModel Steppers { get; }
+
+    /// <summary>The floating bar of a selected generator, or <c>null</c> when the canvas was made without one.</summary>
+    public GeneratorBarViewModel? Bar { get; }
+
     /// <summary>The document the canvas draws.</summary>
     public Document Document => _state.Document;
 
@@ -85,8 +93,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
 
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
-    public SelectionOverlay Overlay =>
-        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId);
+    public SelectionOverlay Overlay => WithGeneratorHint(
+        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy));
 
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
     /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>
@@ -125,6 +133,16 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             if ((_interaction.GuideDragOrientation ?? _hoverGuide) is { } guideOrientation)
             {
                 return guideOrientation == GuideOrientation.Vertical ? CanvasCursorType.ResizeWestEast : CanvasCursorType.ResizeNorthSouth;
+            }
+
+            if ((_interaction.DraggedGeneratorHandle ?? _hoverGenerator) is { } generatorHandle)
+            {
+                return CursorForGeneratorHandle(generatorHandle);
+            }
+
+            if ((_interaction.DraggedCopyHandle ?? _hoverCopy?.Type) is { } copyHandle)
+            {
+                return CursorForCopyHandle(copyHandle);
             }
 
             if ((_interaction.DraggedHandle ?? _hoverHandle) is { } handle)
@@ -254,9 +272,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 _state.ZoomAround(zoom, screenX, screenY);
                 break;
             default:
+                TrackPointer(screenX, screenY);
                 _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap);
                 SetHover(null);
                 SetNodeHover(null);
+                SetGeneratorHover(null);
+                SetCopyHover(null, CopyEndType.None);
                 if (_state.ActiveTool is Tool.DirectSelect or Tool.Node)
                 {
                     // A node drag may have started: its cursor is the closed hand.
@@ -322,6 +343,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         {
             IsAltHeld = alt;
             _interaction.DoubleClicked(ToDocumentX(screenX), ToDocumentY(screenY), inputType);
+            SetGeneratorHover(null);
             SetHover(null);
             SetNodeHover(null);
         }
@@ -452,6 +474,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
+        TrackPointer(screenX, screenY);
         _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap);
     }
 
@@ -475,8 +498,14 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
+        var draggedGenerator = _interaction.IsGeneratorDragging || _interaction.IsCopyDragging;
         _interaction.PointerReleased(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap);
         PointerHover(screenX, screenY);
+        if (draggedGenerator)
+        {
+            // The last change was recorded while the drag still counted, so its value would stay on the canvas.
+            NotifyGeneratorDragEnded();
+        }
         if (_state.ActiveTool is Tool.DirectSelect or Tool.Node)
         {
             OnPropertyChanged(nameof(CursorType));
@@ -492,7 +521,13 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY));
         }
 
-        SetHover(_panning ? null : _interaction.HoverHandle(ToDocumentX(screenX), ToDocumentY(screenY)));
+        TrackPointer(screenX, screenY);
+        var overGenerator = _panning ? null : _interaction.HoverGenerator(ToDocumentX(screenX), ToDocumentY(screenY));
+        SetGeneratorHover(overGenerator);
+        var overCopy = _panning ? null : _interaction.HoverCopyHandle(ToDocumentX(screenX), ToDocumentY(screenY));
+        var overMarker = _panning || overGenerator is not null || overCopy is not null ? CopyEndType.None : _interaction.HoverMarker(ToDocumentX(screenX), ToDocumentY(screenY));
+        SetCopyHover(overCopy, overMarker);
+        SetHover(_panning || overGenerator is not null || overCopy is not null || overMarker != CopyEndType.None ? null : _interaction.HoverHandle(ToDocumentX(screenX), ToDocumentY(screenY)));
         SetNodeHover(_panning ? null : _interaction.IsOverNodeTarget(ToDocumentX(screenX), ToDocumentY(screenY)));
         SetGuideHover(screenX, screenY);
     }
@@ -500,6 +535,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The pointer left the canvas: no handle is hovered any more.</summary>
     public void PointerLeft()
     {
+        SetGeneratorHover(null);
+        SetCopyHover(null, CopyEndType.None);
         SetHover(null);
         SetNodeHover(null);
         SetGuideHover(null);
@@ -517,6 +554,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return OpenContextMenuFromKeyboard();
         }
 
+        if (key == CanvasKey.Escape && Steppers.CancelHold())
+        {
+            return true;
+        }
+
         if (key == CanvasKey.Escape && _state.ColorPick != ColorPickTarget.None)
         {
             _state.CancelColorPick();
@@ -524,9 +566,16 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGeneratorDragging || _interaction.IsGuideDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsGuideDragging))
         {
             _interaction.Abort();
+            NotifyGeneratorDragEnded();
+            return true;
+        }
+
+        if (key == CanvasKey.Escape && _state.EditedCopy != CopyEndType.None && !_state.IsDragInProgress)
+        {
+            _state.EditedCopy = CopyEndType.None;
             return true;
         }
 
@@ -753,6 +802,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         NotifyGuidesChanged();
         OnPropertyChanged(nameof(EditedTextShape));
         OnPropertyChanged(nameof(EditedTextLineHeight));
+        Steppers.Refresh();
+        Bar?.Refresh();
     }
 
     private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
@@ -787,6 +838,15 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 OnPropertyChanged(nameof(CursorType));
                 NotifyOverlayChanged();
                 break;
+            case nameof(EditorState.EditedCopy):
+                SetHover(null);
+                SetCopyHover(null, CopyEndType.None);
+                OnPropertyChanged(nameof(CursorType));
+                NotifyOverlayChanged();
+                break;
+            case nameof(EditorState.IsDragInProgress):
+                Bar?.Refresh();
+                break;
             case nameof(EditorState.ColorPick):
                 OnPropertyChanged(nameof(CursorType));
                 break;
@@ -802,6 +862,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             case nameof(EditorState.TextEdit):
                 OnPropertyChanged(nameof(HiddenShapeId));
                 NotifyEditedTextChanged();
+                Bar?.Refresh();
                 break;
             case nameof(EditorState.SnapGuides):
                 OnPropertyChanged(nameof(SnapGuidesOnScreen));

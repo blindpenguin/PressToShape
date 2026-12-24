@@ -91,6 +91,12 @@
                                         CommitCommand="{Binding CommitTextEditCommand}"
                                         FallbackForeground="{DynamicResource SelectionOutlineBrush}"
                                         AutomationProperties.Name="{loc:T 'Text'}" />
+            <!-- The count steppers and the floating bar of a selected generator. -->
+            <Canvas>
+                <local:CountStepperView DataContext="{Binding Steppers.Below}" />
+                <local:CountStepperView DataContext="{Binding Steppers.Side}" />
+                <local:GeneratorBarView DataContext="{Binding Bar}" />
+            </Canvas>
             <!-- The ring context menu. It fills the viewport while it is open, so the canvas does not get pointer input then. -->
             <controls:RingMenuControl x:Name="RingMenu"
                                       DataContext="{Binding Ring}"

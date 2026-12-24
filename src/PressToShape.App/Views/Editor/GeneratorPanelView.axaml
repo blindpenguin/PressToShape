@@ -15,7 +15,7 @@
         </StackPanel>
 
         <controls:CollapsibleSection Header="{loc:T 'Layout'}" IsExpanded="{Binding IsLayoutExpanded}">
-            <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" >
+            <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                 <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Layout'}" />
                 <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0,4" ItemsSource="{Binding Layouts}" SelectedItem="{Binding Layout}"
                           AutomationProperties.Name="{loc:T 'Layout'}">
@@ -44,24 +44,24 @@
                 <TextBlock Grid.Row="5" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Count'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="5" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding CircleCount.Text}" IsEnabled="{Binding CircleCount.IsEnabled}" Tag="{Binding CircleCount}"
                          AutomationProperties.Name="{loc:T 'Count'}" IsVisible="{Binding IsCircle}" />
-                <TextBlock Grid.Row="6" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Start radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
+                <TextBlock Grid.Row="6" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="6" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding StartRadius.Text}" IsEnabled="{Binding StartRadius.IsEnabled}" Tag="{Binding StartRadius}"
-                         AutomationProperties.Name="{loc:T 'Start radius'}" IsVisible="{Binding IsCircle}">
+                         AutomationProperties.Name="{loc:T 'Radius'}" IsVisible="{Binding IsCircle}">
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
                 </TextBox>
-                <TextBlock Grid.Row="7" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'End radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
+                <TextBlock Grid.Row="7" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Spiral end radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="7" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding EndRadius.Text}" IsEnabled="{Binding EndRadius.IsEnabled}" Tag="{Binding EndRadius}"
-                         AutomationProperties.Name="{loc:T 'End radius'}" IsVisible="{Binding IsCircle}">
+                         AutomationProperties.Name="{loc:T 'Spiral end radius'}" IsVisible="{Binding IsCircle}">
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
                 </TextBox>
-                <TextBlock Grid.Row="8" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Start angle'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
+                <TextBlock Grid.Row="8" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Starts at'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="8" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding StartAngle.Text}" IsEnabled="{Binding StartAngle.IsEnabled}" Tag="{Binding StartAngle}"
-                         AutomationProperties.Name="{loc:T 'Start angle'}" IsVisible="{Binding IsCircle}">
+                         AutomationProperties.Name="{loc:T 'Starts at'}" IsVisible="{Binding IsCircle}">
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="°" /></TextBox.InnerRightContent>
                 </TextBox>
-                <TextBlock Grid.Row="9" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Sweep angle'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
+                <TextBlock Grid.Row="9" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Arc'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="9" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding SweepAngle.Text}" IsEnabled="{Binding SweepAngle.IsEnabled}" Tag="{Binding SweepAngle}"
-                         AutomationProperties.Name="{loc:T 'Sweep angle'}" IsVisible="{Binding IsCircle}">
+                         AutomationProperties.Name="{loc:T 'Arc'}" IsVisible="{Binding IsCircle}">
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="°" /></TextBox.InnerRightContent>
                 </TextBox>
                 <TextBlock Grid.Row="10" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Count'}" TextWrapping="Wrap" IsVisible="{Binding IsScatter}" />
@@ -86,51 +86,15 @@
                          AutomationProperties.Name="{loc:T 'Area height'}" IsVisible="{Binding IsScatter}">
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
                 </TextBox>
-                <CheckBox Margin="0,4" Grid.Row="14" Grid.Column="1" Content="{loc:T 'Turn to center'}" IsChecked="{Binding TurnToCenter}" IsVisible="{Binding IsCircle}" />
-                <TextBlock Grid.Row="15" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Position jitter'}" TextWrapping="Wrap" IsVisible="{Binding ShowJitter}" />
-                <TextBox Grid.Row="15" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding PositionJitter.Text}" IsEnabled="{Binding PositionJitter.IsEnabled}" Tag="{Binding PositionJitter}"
-                         AutomationProperties.Name="{loc:T 'Position jitter'}" IsVisible="{Binding ShowJitter}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
-            </Grid>
-        </controls:CollapsibleSection>
-
-        <controls:CollapsibleSection Header="{loc:T 'Sources'}" IsExpanded="{Binding IsSourcesExpanded}">
-            <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto" RowSpacing="8">
-                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Source order'}" />
-                <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding SourcePicks}" SelectedItem="{Binding SourcePick}"
-                          AutomationProperties.Name="{loc:T 'Source order'}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ChoiceItem">
-                            <TextBlock Text="{Binding Display}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                <CheckBox Margin="0,4" Grid.Row="14" Grid.Column="1" Content="{loc:T 'Turn with the circle'}" IsChecked="{Binding TurnToCenter}" IsVisible="{Binding IsCircle}" />
             </Grid>
         </controls:CollapsibleSection>
 
         <controls:CollapsibleSection Header="{loc:T 'Variation'}" IsExpanded="{Binding IsVariationExpanded}">
             <StackPanel Margin="12,4,12,12" Spacing="8">
-            <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
-                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Progress by'}" />
-                <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding Progressions}" SelectedItem="{Binding ProgressBy}"
-                          AutomationProperties.Name="{loc:T 'Progress by'}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ChoiceItem">
-                            <TextBlock Text="{Binding Display}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-                <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Random flip'}" TextWrapping="Wrap" />
-                <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding FlipShare.Text}" IsEnabled="{Binding FlipShare.IsEnabled}" Tag="{Binding FlipShare}"
-                         AutomationProperties.Name="{loc:T 'Random flip'}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
-                </TextBox>
-            </Grid>
-                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
-                    <TextBlock Grid.Column="0" Classes="label" Text="{loc:T 'Start'}" />
-                    <TextBlock Grid.Column="1" Classes="label" Text="{loc:T 'End'}" />
-                    <TextBlock Grid.Column="2" Classes="label" Text="{loc:T 'Randomness'}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <TextBlock Grid.Column="0" Classes="label" Text="{loc:T 'First copy'}" />
+                    <TextBlock Grid.Column="1" Classes="label" Text="{loc:T 'Last copy'}" />
                 </Grid>
                 <ItemsControl ItemsSource="{Binding Variations}">
                     <ItemsControl.ItemTemplate>
@@ -140,13 +104,11 @@
                                     <TextBlock Classes="label" Text="{Binding Title}" />
                                     <TextBlock Classes="unit" Text="{Binding Unit}" />
                                 </StackPanel>
-                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
                                     <TextBox Grid.Column="0" Classes="field" Text="{Binding Start.Text}" IsEnabled="{Binding Start.IsEnabled}" Tag="{Binding Start}"
                                              ToolTip.Tip="{Binding StartName}" AutomationProperties.Name="{Binding StartName}" />
                                     <TextBox Grid.Column="1" Classes="field" Text="{Binding End.Text}" IsEnabled="{Binding End.IsEnabled}" Tag="{Binding End}"
                                              ToolTip.Tip="{Binding EndName}" AutomationProperties.Name="{Binding EndName}" />
-                                    <TextBox Grid.Column="2" Classes="field" Text="{Binding Random.Text}" IsEnabled="{Binding Random.IsEnabled}" Tag="{Binding Random}"
-                                             ToolTip.Tip="{Binding RandomName}" AutomationProperties.Name="{Binding RandomName}" />
                                 </Grid>
                             </StackPanel>
                         </DataTemplate>
@@ -190,9 +152,9 @@
                         <Button Content="{loc:T 'Copy from palette'}" Command="{Binding CopyPaletteCommand}" />
                     </WrapPanel>
                 <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
-                    <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Apply to'}" />
+                    <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Color applies to'}" />
                     <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}"
-                              AutomationProperties.Name="{loc:T 'Apply to'}">
+                              AutomationProperties.Name="{loc:T 'Color applies to'}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:ChoiceItem">
                                 <TextBlock Text="{Binding Display}" />
@@ -210,6 +172,56 @@
                     </ComboBox>
                 </Grid>
                 </StackPanel>
+            </StackPanel>
+        </controls:CollapsibleSection>
+
+        <controls:CollapsibleSection Header="{loc:T 'Advanced'}" IsExpanded="{Binding IsAdvancedExpanded}">
+            <StackPanel Margin="12,4,12,12" Spacing="8">
+                <TextBlock Classes="label" Text="{loc:T 'Random amount'}" />
+                <ItemsControl ItemsSource="{Binding Variations}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GeneratorVariationViewModel">
+                            <Grid ColumnDefinitions="100,*" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock Classes="label" Text="{Binding Title}" />
+                                    <TextBlock Classes="unit" Text="{Binding Unit}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Classes="field" Text="{Binding Random.Text}" IsEnabled="{Binding Random.IsEnabled}" Tag="{Binding Random}"
+                                         ToolTip.Tip="{Binding RandomName}" AutomationProperties.Name="{Binding RandomName}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Random position'}" TextWrapping="Wrap" IsVisible="{Binding ShowJitter}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Classes="field" Text="{Binding PositionJitter.Text}" IsEnabled="{Binding PositionJitter.IsEnabled}" Tag="{Binding PositionJitter}"
+                             AutomationProperties.Name="{loc:T 'Random position'}" IsVisible="{Binding ShowJitter}">
+                        <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
+                    </TextBox>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Random mirroring'}" TextWrapping="Wrap" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding FlipShare.Text}" IsEnabled="{Binding FlipShare.IsEnabled}" Tag="{Binding FlipShare}"
+                             AutomationProperties.Name="{loc:T 'Random mirroring'}">
+                        <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+                    </TextBox>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Blend by'}" />
+                    <ComboBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding Progressions}" SelectedItem="{Binding ProgressBy}"
+                              AutomationProperties.Name="{loc:T 'Blend by'}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChoiceItem">
+                                <TextBlock Text="{Binding Display}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Text="{loc:T 'Source order'}" />
+                    <ComboBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding SourcePicks}" SelectedItem="{Binding SourcePick}"
+                              AutomationProperties.Name="{loc:T 'Source order'}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChoiceItem">
+                                <TextBlock Text="{Binding Display}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
             </StackPanel>
         </controls:CollapsibleSection>
     </StackPanel>

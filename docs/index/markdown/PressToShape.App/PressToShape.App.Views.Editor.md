@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class CanvasAreaView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-481`
+Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-483`
 
 _(no documentation)_
 
@@ -21,6 +21,7 @@ _(no documentation)_
 - `internal ScrollBar HorizontalBar` _(generated)_ - _(no documentation)_
 - `public CanvasAreaView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `internal void FocusCanvas()` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
@@ -81,6 +82,26 @@ Turns the Core color of a shape into an Avalonia color and back. Alpha is kept.
 - `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 - `public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 
+## CountStepperView (class)
+
+`public partial class CountStepperView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/CountStepperView.axaml.cs:12-88`
+
+A number with an arrow button on each side, centered on the point it is placed at.
+
+**Members**
+
+- `internal RepeatButton Decrease` _(generated)_ - _(no documentation)_
+- `internal RepeatButton Increase` _(generated)_ - _(no documentation)_
+- `internal TextBlock Number` _(generated)_ - _(no documentation)_
+- `public CountStepperView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnPointerPressed(PointerPressedEventArgs e)` - _(no documentation)_
+- `protected void OnPointerMoved(PointerEventArgs e)` - _(no documentation)_
+- `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
+- `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
+
 ## GeneralSettingsPageView (class)
 
 `public partial class GeneralSettingsPageView : UserControl`
@@ -92,6 +113,19 @@ _(no documentation)_
 **Members**
 
 - `public GeneralSettingsPageView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
+## GeneratorBarView (class)
+
+`public partial class GeneratorBarView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/GeneratorBarView.axaml.cs:9-30`
+
+The floating bar of a generator. It reports its size and keeps its pointer input from the canvas under it.
+
+**Members**
+
+- `public GeneratorBarView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## GeneratorPanelView (class)

@@ -39,11 +39,11 @@ internal sealed class GeneratorVariationViewModel : LocalizedViewModel
 
     public NumberFieldViewModel Random { get; }
 
-    public string StartName => Named(Localizer.T("{0}: start"));
+    public string StartName => Named(Localizer.T("{0}: first copy"));
 
-    public string EndName => Named(Localizer.T("{0}: end"));
+    public string EndName => Named(Localizer.T("{0}: last copy"));
 
-    public string RandomName => Named(Localizer.T("{0}: random"));
+    public string RandomName => Named(Localizer.T("{0}: random amount"));
 
     public void Show(GeneratorSettings? settings)
     {

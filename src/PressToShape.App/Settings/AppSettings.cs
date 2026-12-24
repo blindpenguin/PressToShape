@@ -49,6 +49,9 @@ internal sealed class AppSettings
     /// <summary>The wanted width of the Properties panel of the desktop layout (raw JSON value).</summary>
     public JsonElement? PropertiesPanelWidth { get; set; }
 
+    /// <summary>Whether the floating bar of a generator is shown (raw JSON value). Missing means shown.</summary>
+    public JsonElement? ShowGeneratorBar { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

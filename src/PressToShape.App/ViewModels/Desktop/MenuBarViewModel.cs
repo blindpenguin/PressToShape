@@ -36,7 +36,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ICommand redo,
         ICommand? preferences = null,
         LiveShapeMenuCommands? liveShapes = null,
-        GeneratorMenuCommands? generators = null)
+        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -91,6 +91,11 @@ internal sealed class MenuBarViewModel : ViewModelBase
         var propertiesItem = Toggle(N("_Properties"), "F4", () => panels.ShowProperties = !panels.ShowProperties, () => panels.ShowProperties);
         panels.Changed += (_, _) => propertiesItem.RefreshChecked();
         var showProperties = new RelayCommand(() => panels.ShowProperties = true);
+        var barItem = bar is null ? Item(N("Generator _Bar")) : Toggle(N("Generator _Bar"), null, () => bar.ShowBar = !bar.ShowBar, () => bar.ShowBar);
+        if (bar is not null)
+        {
+            bar.Changed += (_, _) => barItem.RefreshChecked();
+        }
 
         var recentItems = new ObservableCollection<MenuItemViewModel>();
         void RebuildRecent()
@@ -244,6 +249,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Submenu(N("_Language"), MenuItemViewModel.LanguageItems(localizer))),
             Submenu(N("_Window"),
                 propertiesItem,
+                barItem,
                 Item(N("_Layers"), command: ShowTab(InspectorTab.Layers)),
                 Item(N("_Assets"), command: ShowTab(InspectorTab.Assets)),
                 Item(N("_History"), command: ShowTab(InspectorTab.History))),

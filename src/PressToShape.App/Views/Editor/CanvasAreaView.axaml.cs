@@ -63,6 +63,8 @@ public partial class CanvasAreaView : UserControl
         };
     }
 
+    internal void FocusCanvas() => Viewport.Focus();
+
     private void OnViewportPointerWheelChanged(object? sender, PointerWheelEventArgs e)
     {
         if (DataContext is not CanvasAreaViewModel viewModel)

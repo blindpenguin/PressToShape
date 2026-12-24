@@ -56,4 +56,16 @@ public class GeneratorBenchmarks
         var changed = GeneratorOperations.SetSettings(_document, _id, _settings with { SpacingX = _spacing }).Document!;
         return CanvasScene.Build(changed, 100, 0, 0).Count;
     }
+
+    // What one pointer move of a layout handle costs: the drag math, the new settings, the scene and the handles over it.
+    [Benchmark(Description = "Drag a spacing handle")]
+    public int DragHandle()
+    {
+        _spacing = _spacing >= 200 ? 100 : _spacing + 1;
+        var start = (GroupShape)_document.FindShape(_id)!.Shape;
+        var dragged = GeneratorHandles.Drag(start, GeneratorHandleType.SpacingX, 0, 0, _spacing - 100, 0, 100);
+        var changed = GeneratorOperations.SetSettings(_document, _id, dragged).Document!;
+        var overlay = SelectionOverlay.Build(changed, [_id], Tool.Select, 100, 0, 0);
+        return CanvasScene.Build(changed, 100, 0, 0).Count + overlay.GeneratorHandles.Count;
+    }
 }

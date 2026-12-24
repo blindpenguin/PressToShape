@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="PressToShape.App.Views.Editor.GeneratorBarView"
+             x:DataType="vm:GeneratorBarViewModel"
+             IsVisible="{Binding IsVisible, FallbackValue=False}"
+             Canvas.Left="{Binding X}" Canvas.Top="{Binding Y}">
+
+    <!-- The buttons are not focusable: the focus stays on the canvas, so Escape still reaches it. -->
+    <Border Classes="floatingBar">
+        <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.DataTemplates>
+                <DataTemplate x:DataType="vm:GeneratorBarChoiceViewModel">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Classes="barSeparator" IsVisible="{Binding StartsGroup}" />
+                        <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsActive, Mode=OneWay}" Command="{Binding Command}"
+                                      IsEnabled="{Binding IsEnabled}" ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}">
+                            <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                        </ToggleButton>
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:DataType="vm:GeneratorBarActionViewModel">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Classes="barSeparator" IsVisible="{Binding StartsGroup}" />
+                        <Button Classes="icon" Focusable="False" Command="{Binding Command}" IsEnabled="{Binding IsEnabled}"
+                                ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}">
+                            <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                        </Button>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.DataTemplates>
+        </ItemsControl>
+    </Border>
+
+</UserControl>

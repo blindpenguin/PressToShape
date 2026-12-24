@@ -41,7 +41,7 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Guides.cs:11-121`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:8-199`
 
 Geometry of the canvas area: where the artboard is drawn and where the ruler zero points are. The view only reports the viewport size, everything else is derived here.
 
@@ -61,17 +61,19 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
-- `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
+- `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null)` - _(no documentation)_
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
-- `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
-- `public double ViewportHeight { get; set; }` - _(no documentation)_
+- `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
+- `public double ViewportHeight { get; set; }` - _(no documentation)_
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
-- `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
+- `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
+- `public CountSteppersViewModel Steppers { get; }` - The count steppers of a selected generator.
+- `public GeneratorBarViewModel? Bar { get; }` - The floating bar of a selected generator, or null when the canvas was made without one.
 - `public Document Document { get; }` - The document the canvas draws.
 - `public ScreenShape? Draft { get; }` - The shape that is being drawn, in screen space, or null.
 - `public SelectionOverlay Overlay { get; }` - Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.
@@ -122,11 +124,15 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.RingMenuViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
+- Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 
 ## CanvasSettingsPageViewModel (class)
 
@@ -150,7 +156,7 @@ The page of the settings window for the Canvas category. It only gives its view 
 
 `internal sealed record ChoiceItem : IEquatable<ChoiceItem>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/GeneratorPanelViewModel.cs:304-304`
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorPanelViewModel.cs:305-305`
 
 One entry of a dropdown of the generator panel.
 
@@ -192,6 +198,63 @@ A color of the Properties tab (fill or stroke). While the color picker is open t
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PaletteViewModel`
 
+## CountStepperViewModel (class)
+
+`internal sealed class CountStepperViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Editor/CountStepperViewModel.cs:6-58`
+
+One count stepper on the canvas. PressToShape.App.ViewModels.Editor.CountSteppersViewModel fills it.
+
+**Members**
+
+- `internal CountStepperViewModel(CountSteppersViewModel owner, bool isVertical)` - _(no documentation)_
+- `public bool IsVertical { get; }` - Whether the arrows are above and below the number: up adds, down removes.
+- `public bool IsVisible { get; private set; }` - _(no documentation)_
+- `public CountType Type { get; private set; }` - _(no documentation)_
+- `public double X { get; private set; }` - The center in screen pixels of the canvas area.
+- `public double Y { get; private set; }` - _(no documentation)_
+- `public string Text { get; private set; }` - _(no documentation)_
+- `public bool CanDecrease { get; private set; }` - _(no documentation)_
+- `public bool CanIncrease { get; private set; }` - _(no documentation)_
+- `public string DecreaseName { get; private set; }` - _(no documentation)_
+- `public string IncreaseName { get; private set; }` - _(no documentation)_
+- `public void Step(bool increase, bool shift)` - One click of an arrow, or one repeat while it is held.
+- `internal void Show(CountStepper stepper, string text, string decreaseName, string increaseName)` - _(no documentation)_
+- `internal void Hide()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
+## CountSteppersViewModel (class)
+
+`internal sealed class CountSteppersViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/CountSteppersViewModel.cs:16-158`
+
+The count steppers of the one selected generator (Select tool). A click is one history step. A held arrow previews every repeat and records one step on release.
+
+**Members**
+
+- `internal CountSteppersViewModel(EditorState state, CanvasAreaViewModel canvas, ILocalizer? localizer)` - _(no documentation)_
+- `public CountStepperViewModel Below { get; }` - Columns, or the count of a circle or scatter.
+- `public CountStepperViewModel Side { get; }` - The rows of a grid.
+- `public bool IsHolding { get; }` - Whether an arrow is held.
+- `public void BeginHold()` - An arrow went down. Until PressToShape.App.ViewModels.Editor.CountSteppersViewModel.EndHold the steps are only previewed.
+- `public void EndHold()` - The arrow went up: records what was counted as one step. Does nothing without a hold.
+- `public bool CancelHold()` - Puts the number back while an arrow is held. Further repeats do nothing until the release.
+- `internal void Step(CountType type, int direction, bool shift)` - _(no documentation)_
+- `public void Refresh()` - Puts the steppers where the generator is now, or hides them.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
+
 ## EditMenuCommands (record)
 
 `internal sealed record EditMenuCommands : IEquatable<EditMenuCommands>`
@@ -228,7 +291,6 @@ Autosave and recovery of the shell.
 **Members**
 
 - `public GeneratorMenuCommands GeneratorCommands { get; }` - _(no documentation)_
-- `internal GeneratorEditor Generators { get; }` - _(no documentation)_
 - `public IAsyncRelayCommand AddLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference.
 - `public IAsyncRelayCommand AddLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion.
 - `public IAsyncRelayCommand AddLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection.
@@ -260,6 +322,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand ExportSvgCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync.
 - `public IRelayCommand FlipHorizontalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal.
 - `public IRelayCommand FlipVerticalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical.
+- `internal GeneratorEditor Generators { get; }` - _(no documentation)_
 - `public IRelayCommand GroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
@@ -296,6 +359,7 @@ Autosave and recovery of the shell.
 - `public Task TryStartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog, once, when the layout is shown. A dialog that is closed without a choice leaves the blank start document. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
+- `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
 - `protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true)` - _(no documentation)_
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
@@ -396,6 +460,89 @@ The page of the settings window for the General category. It only gives its view
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.SettingsViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
+## GeneratorBarActionViewModel (class)
+
+`internal sealed class GeneratorBarActionViewModel : GeneratorBarItemViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorBarItemViewModel.cs:35-36`
+
+A button that does something.
+
+**Members**
+
+- `public GeneratorBarActionViewModel(string name, MaterialIconKind icon, bool startsGroup, Action run)` - A button that does something.
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.Editor.GeneratorBarItemViewModel`
+
+## GeneratorBarChoiceViewModel (class)
+
+`internal partial sealed class GeneratorBarChoiceViewModel : GeneratorBarItemViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorBarItemViewModel.cs:39-50`
+
+A button that shows whether what it stands for is on.
+
+**Members**
+
+- `public GeneratorBarChoiceViewModel(string name, MaterialIconKind icon, bool startsGroup, Action run)` - A button that shows whether what it stands for is on.
+- `public bool IsActive { get; set; }` - _(no documentation)_
+- `public void Show(bool active)` - Sets the state and tells the view again, because a click flips the button by itself.
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.Editor.GeneratorBarItemViewModel`
+
+## GeneratorBarItemViewModel (class)
+
+`internal abstract partial class GeneratorBarItemViewModel : ObservableObject`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorBarItemViewModel.cs:9-32`
+
+One button of the floating bar of a generator.
+
+**Members**
+
+- `protected GeneratorBarItemViewModel(string name, MaterialIconKind icon, bool startsGroup, Action run)` - _(no documentation)_
+- `public string NameId { get; }` - The English name, translated into PressToShape.App.ViewModels.Editor.GeneratorBarItemViewModel.Name.
+- `public string Name { get; set; }` - _(no documentation)_
+- `public bool IsEnabled { get; set; }` - _(no documentation)_
+- `public MaterialIconKind Icon { get; }` - _(no documentation)_
+- `public bool StartsGroup { get; }` - Whether a separator goes before the button.
+- `public IRelayCommand Command { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Inherited by `PressToShape.App.ViewModels.Editor.GeneratorBarActionViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.GeneratorBarChoiceViewModel`
+
+## GeneratorBarViewModel (class)
+
+`internal partial sealed class GeneratorBarViewModel : ObservableObject`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorBarViewModel.cs:18-147`
+
+The floating bar next to the selected generator: layout, looks, colors and shuffle. Every click is one history step. It is hidden while something is dragged, while a copy is edited and when switched off.
+
+**Members**
+
+- `public GeneratorBarViewModel(EditorState state, GeneratorEditor editor, GeneratorBarPreferences preferences, CanvasAreaViewModel canvas, ILocalizer? localizer)` - _(no documentation)_
+- `public IReadOnlyList<GeneratorBarItemViewModel> Items { get; }` - _(no documentation)_
+- `public bool IsVisible { get; private set; }` - _(no documentation)_
+- `public double X { get; private set; }` - _(no documentation)_
+- `public double Y { get; private set; }` - _(no documentation)_
+- `public void SetSize(double width, double height)` - The view reports its size, which the place depends on.
+- `public void Refresh()` - Puts the bar where the generator is now with its buttons up to date, or hides it.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
+
 ## GeneratorColorViewModel (record)
 
 `internal sealed record GeneratorColorViewModel : IEquatable<GeneratorColorViewModel>`
@@ -473,9 +620,9 @@ What the items of the Generator menu do. A command is disabled while it cannot r
 
 `internal partial sealed class GeneratorPanelViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/GeneratorPanelViewModel.cs:18-301`
+Source: `src/PressToShape.App/ViewModels/Editor/GeneratorPanelViewModel.cs:18-302`
 
-The settings of the one selected generator in the Properties tab: layout, sources, variation, colors and shuffle. Every change of a value is one history step.
+The settings of the one selected generator in the Properties tab: layout, variation, colors, the advanced settings and shuffle. Every change of a value is one history step.
 
 **Members**
 
@@ -498,9 +645,9 @@ The settings of the one selected generator in the Properties tab: layout, source
 - `public IReadOnlyList<GeneratorVariationViewModel> Variations { get; }` - The properties that differ between the copies.
 - `public GeneratorColorsViewModel Colors { get; }` - _(no documentation)_
 - `public bool IsLayoutExpanded { get; set; }` - _(no documentation)_
-- `public bool IsSourcesExpanded { get; set; }` - _(no documentation)_
 - `public bool IsVariationExpanded { get; set; }` - _(no documentation)_
 - `public bool IsColorsExpanded { get; set; }` - _(no documentation)_
+- `public bool IsAdvancedExpanded { get; set; }` - _(no documentation)_
 - `public bool IsShown { get; }` - Whether one generator that can be edited is selected.
 - `public bool IsGrid { get; }` - _(no documentation)_
 - `public bool IsCircle { get; }` - _(no documentation)_

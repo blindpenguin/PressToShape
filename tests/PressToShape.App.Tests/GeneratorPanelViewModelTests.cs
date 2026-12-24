@@ -92,7 +92,7 @@ public class GeneratorPanelViewModelTests
         Type(size.End, "50");
 
         Assert.Equal(new Variation(100, 50), f.Settings.Size);
-        Assert.Equal("Size: end", size.EndName);
+        Assert.Equal("Size: last copy", size.EndName);
     }
 
     [Fact]

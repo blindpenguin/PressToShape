@@ -37,7 +37,8 @@ public static class GeneratorCopies
         var copies = layout.Placements
             .Select(placement => Copy(sources[placement.SourceIndex], parts[placement.SourceIndex], placement, settings.ColorTarget))
             .ToImmutableArray();
-        var result = new Result(copies, layout.IsLimited);
+        var (first, last) = Ends(layout, sources, parts);
+        var result = new Result(copies, layout.IsLimited) { First = first, Last = last };
         return parts.All(p => p.IsReady) ? Results.GetValue(generator, _ => result) : result;
     }
 
@@ -120,6 +121,35 @@ public static class GeneratorCopies
         }
 
         return new Bounds(left, top, right - left, bottom - top);
+    }
+
+    // The copies that show the first and the last value: the copies with the lowest and the highest progress. Several copies can share it
+    // with Progress by distance, then the first of the lowest and the last of the highest, so the two differ.
+    private static (EndCopy? First, EndCopy? Last) Ends(PlacementResult layout, List<Shape> sources, List<Source> parts)
+    {
+        var count = layout.Placements.Length;
+        if (count == 0)
+        {
+            return (null, null);
+        }
+
+        int low = 0, high = 0;
+        for (var i = 1; i < count; i++)
+        {
+            low = layout.Progress[i] < layout.Progress[low] ? i : low;
+            high = layout.Progress[i] >= layout.Progress[high] ? i : high;
+        }
+
+        EndCopy End(int index)
+        {
+            var placement = layout.Placements[index];
+            var source = sources[placement.SourceIndex];
+            return new EndCopy(
+                index, layout.Progress[index], parts[placement.SourceIndex].Stretches, placement.CenterX, placement.CenterY,
+                source.Width, source.Height, source.Rotation, placement.Scale, placement.StretchX, placement.StretchY, placement.Rotation, placement.Opacity);
+        }
+
+        return (End(low), count > 1 ? End(high) : null);
     }
 
     // The number of shapes a copy of the source draws.
@@ -238,5 +268,41 @@ public static class GeneratorCopies
     /// <summary>The copies of a generator.</summary>
     /// <param name="Copies">The shapes of each copy, in drawing order.</param>
     /// <param name="IsLimited">Whether copies were left out because of a limit.</param>
-    public sealed record Result(ImmutableArray<ImmutableArray<Shape>> Copies, bool IsLimited);
+    public sealed record Result(ImmutableArray<ImmutableArray<Shape>> Copies, bool IsLimited)
+    {
+        /// <summary>The copy with the first value, or <c>null</c> without a copy.</summary>
+        public EndCopy? First { get; init; }
+
+        /// <summary>The copy with the last value, or <c>null</c> with fewer than two copies.</summary>
+        public EndCopy? Last { get; init; }
+    }
+
+    /// <summary>The first or the last copy, as it is drawn.</summary>
+    /// <param name="Index">Its place in <see cref="Result.Copies"/>.</param>
+    /// <param name="Progress">Where it stands between the first (0) and the last value (1).</param>
+    /// <param name="CanStretch">Whether width and height variation apply to it.</param>
+    /// <param name="CenterX">Document x of its center.</param>
+    /// <param name="CenterY">Document y of its center.</param>
+    /// <param name="SourceWidth">Width of its source.</param>
+    /// <param name="SourceHeight">Height of its source.</param>
+    /// <param name="SourceRotation">Rotation of its source in degrees.</param>
+    /// <param name="Scale">Factor of the size of the source.</param>
+    /// <param name="StretchX">Further factor of the width.</param>
+    /// <param name="StretchY">Further factor of the height.</param>
+    /// <param name="Rotation">Degrees added to the rotation of the source.</param>
+    /// <param name="Opacity">Factor of the opacity of the source, 0 to 1.</param>
+    public readonly record struct EndCopy(
+        int Index,
+        double Progress,
+        bool CanStretch,
+        double CenterX,
+        double CenterY,
+        double SourceWidth,
+        double SourceHeight,
+        double SourceRotation,
+        double Scale,
+        double StretchX,
+        double StretchY,
+        double Rotation,
+        double Opacity);
 }

@@ -174,15 +174,21 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
 - `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
+- `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
+- `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
 - `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
 - `public bool IsGuideDragging { get; }` - Whether a guide is being moved or made.
 - `public bool FinishPen()` - Finishes the path of the Pen as an open path (the Enter key). A path with fewer than two nodes is dropped. Returns whether there was a path to finish.
 - `public Guide? GuideAt(double x, double y, InputPointerType inputType = Mouse)` - The guide that a press at this document position would take: the nearest one within 4 screen pixels (12 for a finger), or null. Also null when guides are hidden.
+- `public bool IsCopyDragging { get; }` - Whether a handle of the first or last copy is being dragged.
+- `public CopyHandleType? DraggedCopyHandle { get; }` - _(no documentation)_
 - `internal bool IsSnapSuspended { get; }` - Whether the last pointer event suspended snapping (the Ctrl key was held).
 - `public bool DiscardPen()` - Drops the unfinished path of the Pen (the Escape key). Returns whether there was one.
+- `public CopyHandle? HoverCopyHandle(double x, double y)` - The handle of the open copy under the pointer while nothing is dragged, or null.
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
+- `public CopyEndType HoverMarker(double x, double y)` - The marker under the pointer while nothing is dragged.
 - `public void BeginGuideFromRuler(GuideOrientation orientation)` - Starts the making of a guide from a ruler: a new guide follows the pointer. Guides are shown from now on, because a new guide would be invisible otherwise. Moves arrive through PressToShape.App.Workspace.CanvasInteraction.PointerMoved, the end through PressToShape.App.Workspace.CanvasInteraction.EndGuideDrag.
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
@@ -192,6 +198,7 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
+- `public GroupShape? SelectedGenerator()` - The one selected generator that can be edited, or null.
 - `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The pointer moved to this document position. Does nothing without a drag.
 - `public void PointerReleased(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up at this document position. Ends the drag in every case.
 - `public void Cancel()` - Ends a drag without a result: the draft is dropped and a moved shape keeps the position it has, which then counts as one step if the shape moved.
@@ -273,6 +280,116 @@ Which color a pick from the canvas (the eyedropper) will set.
 - `public None` - No pick is going on.
 - `public Fill` - The fill.
 - `public Stroke` - The stroke.
+
+## CopyEndType (enum)
+
+`internal enum CopyEndType`
+
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:9-14`
+
+Which copy of a generator has its handles open.
+
+**Members**
+
+- `public None` - _(no documentation)_
+- `public First` - _(no documentation)_
+- `public Last` - _(no documentation)_
+
+## CopyHandle (record)
+
+`internal readonly record CopyHandle : IEquatable<CopyHandle>`
+
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:30-30`
+
+A handle of a copy, in document units.
+
+**Members**
+
+- `public CopyHandle(CopyHandleType Type, double X, double Y)` - A handle of a copy, in document units.
+- `public CopyHandleType Type { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
+## CopyHandleType (enum)
+
+`internal enum CopyHandleType`
+
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:17-24`
+
+What a handle of the first or last copy changes.
+
+**Members**
+
+- `public Size` - _(no documentation)_
+- `public Width` - _(no documentation)_
+- `public Height` - _(no documentation)_
+- `public Rotation` - _(no documentation)_
+- `public Opacity` - _(no documentation)_
+
+## CopyMarker (record)
+
+`internal readonly record CopyMarker : IEquatable<CopyMarker>`
+
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:27-27`
+
+The marker on the first or last copy, in document units.
+
+**Members**
+
+- `public CopyMarker(CopyEndType End, double X, double Y)` - The marker on the first or last copy, in document units.
+- `public CopyEndType End { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
+## CountStepper (record)
+
+`internal readonly record CountStepper : IEquatable<CountStepper>`
+
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:18-18`
+
+A stepper: its number, where its center is in screen pixels, and which of its arrows can act.
+
+**Members**
+
+- `public CountStepper(CountType Type, int Value, double X, double Y, bool CanDecrease, bool CanIncrease)` - A stepper: its number, where its center is in screen pixels, and which of its arrows can act.
+- `public bool CanDecrease { get; init; }` - _(no documentation)_
+- `public bool CanIncrease { get; init; }` - _(no documentation)_
+- `public CountType Type { get; init; }` - _(no documentation)_
+- `public int Value { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
+## CountSteppers (class)
+
+`internal static class CountSteppers`
+
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:21-103`
+
+The count steppers of a generator. Pure functions.
+
+**Members**
+
+- `public double Margin` - The distance from the box to the center of a stepper, in screen pixels.
+- `public double SmallestHalfBox` - _(no documentation)_
+- `public IReadOnlyList<CountStepper> Of(GroupShape generator, double zoomPercent, double originX, double originY)` - The steppers of the generator: one below its box, and for a grid a second one at the right. They follow the box on the screen and stay upright however the generator is turned.
+- `public int StepSize(bool shift, int repeats)` - How much one press or repeat changes the number.
+- `public int ValueOf(GeneratorSettings settings, CountType type)` - _(no documentation)_
+- `public GeneratorSettings With(GeneratorSettings settings, CountType type, int value)` - The settings with another number, kept in its limits. A grid keeps its first copy in place.
+
+## CountType (enum)
+
+`internal enum CountType`
+
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:9-15`
+
+Which number of a generator a stepper changes.
+
+**Members**
+
+- `public Columns` - _(no documentation)_
+- `public Rows` - _(no documentation)_
+- `public CircleCount` - _(no documentation)_
+- `public ScatterCount` - _(no documentation)_
 
 ## CursorImages (class)
 
@@ -530,6 +647,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void SetSelection(IEnumerable<Guid> shapeIds)` - Replaces the selection by these shapes or groups, keeping their order. Ids that are unknown, repeated, hidden or locked (also through their layer or a group around them) are left out. A selection holds only shapes with the same parent, the same group or the top level of the layers: of ids with different parents, the ones with the parent of the first valid id stay.
 - `public void ToggleSelected(Guid shapeId)` - Adds the shape to the selection, or removes it if it is selected. A shape that cannot be selected is ignored.
 - `public void ClearSelection()` - Clears the selection.
+- `public CopyEndType EditedCopy { get; set; }` - _(no documentation)_
 - `public void SetZoom(double percent)` - _(no documentation)_
 - `public void ZoomIn()` - _(no documentation)_
 - `public void ZoomOut()` - _(no documentation)_
@@ -563,6 +681,8 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
@@ -600,11 +720,68 @@ The line a flip mirrors on, through the center of the selection.
 - `public Horizontal` - Left and right swap: the mirror line is vertical.
 - `public Vertical` - Top and bottom swap: the mirror line is horizontal.
 
+## GeneratorBarPlacement (class)
+
+`internal static class GeneratorBarPlacement`
+
+Source: `src/PressToShape.App/Workspace/GeneratorBarPlacement.cs:9-74`
+
+Where the floating bar of a generator goes. Pure functions, screen pixels.
+
+**Members**
+
+- `public (double X, double Y) Of(GroupShape generator, double zoomPercent, double originX, double originY, double viewportWidth, double viewportHeight, double width, double height)` - The top left corner of a bar of the given size: below the generator, else above it, else at the bottom edge. It stays inside the canvas and clear of the count steppers.
+
+## GeneratorBarPreferences (class)
+
+`internal sealed class GeneratorBarPreferences`
+
+Source: `src/PressToShape.App/Workspace/GeneratorBarPreferences.cs:11-43`
+
+Whether the floating bar of a generator is shown, kept in the settings file. The stored value is untrusted: a missing or damaged value gives the default. A change is saved at once and raises PressToShape.App.Workspace.GeneratorBarPreferences.Changed.
+
+**Members**
+
+- `public GeneratorBarPreferences(ISettingsStore store)` - _(no documentation)_
+- `public EventHandler? Changed` - _(no documentation)_
+- `public bool ShowBar { get; set; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+
+## GeneratorCopyHandles (class)
+
+`internal static class GeneratorCopyHandles`
+
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:37-274`
+
+The markers on the first and last copy of a generator, the handles of one of them, and which settings a drag means. Pure functions, document units. A handle shows the copy as it is drawn and changes only the first or the last value of one property, so that this copy gets what was dragged: randomness stays and applies on top.
+
+**Members**
+
+- `public double RotateDistance` - The distance of the rotate handle above the copy, in screen pixels.
+- `public double SliderDistance` - The distance of the opacity slider below the copy, in screen pixels.
+- `public double SliderLength` - The length of the opacity slider, in screen pixels.
+- `public IReadOnlyList<CopyMarker> Markers(GroupShape generator, double zoomPercent)` - _(no documentation)_
+- `public CopyEndType MarkerAt(GroupShape generator, double x, double y, double zoomPercent, double grabSize = 14)` - The marker at the document point, or PressToShape.App.Workspace.CopyEndType.None.
+- `public EndCopy? CopyOf(GroupShape generator, CopyEndType end)` - The copy of that end as it is drawn, or null.
+- `public IReadOnlyList<(double X, double Y)> Outline(GroupShape generator, CopyEndType end)` - The corners of the copy as it is drawn, for its outline. Empty without such a copy.
+- `public IReadOnlyList<CopyHandle> Handles(GroupShape generator, CopyEndType end, double zoomPercent)` - The handles of one copy. Without width and height for a copy that is never stretched.
+- `public ((double X, double Y) From, (double X, double Y) To)? OpacitySlider(GroupShape generator, CopyEndType end, double zoomPercent)` - The line of the opacity slider of a copy, upright under it however it is turned.
+- `public CopyHandle? Hit(GroupShape generator, CopyEndType end, double x, double y, double zoomPercent, double grabSize = 14)` - _(no documentation)_
+- `public GeneratorSettings Drag(GroupShape start, CopyEndType end, CopyHandleType type, double pressX, double pressY, double x, double y, double zoomPercent, double? turned = null)` - The settings for a handle of a copy pressed at one point and dragged to another.
+- `public double TurnAround(GroupShape generator, CopyEndType end, double fromX, double fromY, double toX, double toY)` - How far one point lies around the copy from another, in degrees, the short way.
+
 ## GeneratorEditor (class)
 
 `internal sealed class GeneratorEditor`
 
-Source: `src/PressToShape.App/Workspace/GeneratorEditor.cs:21-214`
+Source: `src/PressToShape.App/Workspace/GeneratorEditor.cs:21-221`
 
 The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing. A drag of a setting shows every value with PressToShape.App.Workspace.GeneratorEditor.Preview and records one step with PressToShape.App.Workspace.GeneratorEditor.Commit.
 
@@ -631,42 +808,72 @@ The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator) f
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
+## GeneratorHandle (record)
+
+`internal readonly record GeneratorHandle : IEquatable<GeneratorHandle>`
+
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:22-22`
+
+A handle and where it is, in document units.
+
+**Members**
+
+- `public GeneratorHandle(GeneratorHandleType Type, double X, double Y)` - A handle and where it is, in document units.
+- `public GeneratorHandleType Type { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
 ## GeneratorHandleType (enum)
 
 `internal enum GeneratorHandleType`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:8-15`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:9-19`
 
 What a handle of a generator layout changes.
 
 **Members**
 
-- `public GridSpacing` - _(no documentation)_
-- `public GridCount` - _(no documentation)_
-- `public StartRadius` - _(no documentation)_
-- `public EndRadius` - _(no documentation)_
-- `public AreaSize` - _(no documentation)_
+- `public SpacingX` - _(no documentation)_
+- `public SpacingY` - _(no documentation)_
+- `public Ring` - _(no documentation)_
+- `public SpiralRadius` - _(no documentation)_
+- `public ArcStart` - _(no documentation)_
+- `public ArcEnd` - _(no documentation)_
+- `public AreaWidth` - _(no documentation)_
+- `public AreaHeight` - _(no documentation)_
 
 ## GeneratorHandles (class)
 
 `internal static class GeneratorHandles`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:22-170`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:29-521`
 
-Where the layout handles of a generator are and which settings a pointer position means. Pure functions, document units, like PressToShape.App.Workspace.RadiusHandles. The positions are those of the layout without jitter. A drag is always computed from the settings at the press. A drag of a grid handle keeps the first copy where it is, so the handle stays under the pointer while the grid grows.
+Where the layout handles of a generator are and which settings a drag means. Pure functions, document units, like PressToShape.App.Workspace.RadiusHandles. A drag is always computed from the generator at the press and the press point, so a handle that is pressed beside its center does not jump. Sizes in "screen pixels" are turned into document units with the zoom.
 
 **Members**
 
-- `public double CountMargin` - How far the count handle lies right of and below the last copy, in screen pixels.
-- `public IReadOnlyList<(GeneratorHandleType Type, double X, double Y)> Positions(GeneratorSettings settings, double zoomPercent)` - The handles of the layout and where they are, in the order in which they win a hit at the same distance.
-- `public GeneratorHandleType? Hit(GeneratorSettings settings, double x, double y, double zoomPercent, double grabSize = 14)` - The handle whose grab area contains the document point, or null. The closest one wins.
-- `public (double X, double Y) GrabOffset(GeneratorSettings settings, GeneratorHandleType type, double x, double y, double zoomPercent)` - How far the handle is from the pointer in the frame of the layout. Pass it to PressToShape.App.Workspace.GeneratorHandles.Drag for the whole drag, so a handle that is pressed beside its center does not jump.
-- `public GeneratorSettings Drag(GeneratorSettings settings, GeneratorHandleType type, double x, double y, (double X, double Y) grabOffset, double zoomPercent)` - The settings for a handle dragged to the pointer.
+- `public double KnobMargin` - How far past the edge of the last copy the spiral knob sits, along the ring.
+- `public double SpiralSnap` - An end radius this close to the start radius snaps to it, which gives a plain circle again.
+- `public double TrackGap` - The space between the copies of a circle and the track inside them that shows the covered range.
+- `public double KnobSpread` - The distance between the two knobs of the track when its ends are at the same place.
+- `public IReadOnlyList<GeneratorHandle> Positions(GroupShape generator, double zoomPercent)` - The point handles of the generator's layout, in the order in which they win a hit at the same distance.
+- `public IReadOnlyList<(double X, double Y)> Outline(GeneratorSettings settings)` - The closed or open line that shows what the layout covers: the ring of a circle or the edge of a scatter area. Empty for a grid.
+- `public (double X, double Y)? Home(GroupShape generator, double zoomPercent)` - The place on the start radius where the spiral knob makes a plain circle again, or null for a plain circle and other layouts.
+- `public IReadOnlyList<(double X, double Y)> Track(GroupShape generator, double zoomPercent)` - The arc just inside the copies of a circle, from its start to its end. Empty for other layouts and while it would be too small on the screen.
+- `public GeneratorHandleType? Hit(GroupShape generator, double x, double y, double zoomPercent, double grabSize = 14)` - The handle at the document point, or null. A point handle wins over the ring line and over a gap between the copies of a grid. Ring and gap are only hit where no copy is drawn, so the copies still move the generator.
+- `public GeneratorSettings Drag(GroupShape start, GeneratorHandleType type, double pressX, double pressY, double x, double y, double zoomPercent, double? turned = null)` - The settings for a handle pressed at one point and dragged to another.
+- `public double TurnBetween(GeneratorSettings settings, double fromX, double fromY, double toX, double toY)` - How far one point lies around the layout's center from another, in degrees, the short way.
+- `public double ValueOf(GeneratorSettings settings, GeneratorHandleType type)` - The number a handle shows while it is dragged.
+- `public double DirectionOf(GeneratorSettings settings, GeneratorHandleType type, double x, double y)` - The direction a handle is dragged in, in degrees. For the handles of a circle it follows from where the point is.
+- `public ((double X, double Y) From, (double X, double Y) To)? Measure(GeneratorSettings settings, GeneratorHandleType type)` - The line between two copy centers that shows a spacing of a grid, or null for other handles.
+- `internal GeneratorSettings Anchored(GeneratorSettings before, GeneratorSettings after)` - _(no documentation)_
 
 ## GridLineSet (record)
 
@@ -1609,6 +1816,61 @@ Computes ruler ticks for a given zoom. Pure logic, independent of drawing.
 - `public int MaxTickCount` - Upper limit for the number of ticks returned, to protect against huge lengths.
 - `public IReadOnlyList<RulerTick> Compute(double zoomPercent, double originPx, double lengthPx)` - Computes the ticks that are visible on a ruler.
 
+## ScreenCopyHandle (record)
+
+`internal readonly record ScreenCopyHandle : IEquatable<ScreenCopyHandle>`
+
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:19-19`
+
+A handle of the open copy, in screen pixels.
+
+**Members**
+
+- `public ScreenCopyHandle(CopyHandleType Type, ScreenPoint Center)` - A handle of the open copy, in screen pixels.
+- `public ScreenPoint Center { get; init; }` - _(no documentation)_
+- `public CopyHandleType Type { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
+## ScreenCopyMarker (record)
+
+`internal readonly record ScreenCopyMarker : IEquatable<ScreenCopyMarker>`
+
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:16-16`
+
+The marker on the first or last copy, in screen pixels.
+
+**Members**
+
+- `public ScreenCopyMarker(CopyEndType End, ScreenPoint Center)` - The marker on the first or last copy, in screen pixels.
+- `public ScreenPoint Center { get; init; }` - _(no documentation)_
+- `public CopyEndType End { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
+## ScreenGeneratorHandle (record)
+
+`internal readonly record ScreenGeneratorHandle : IEquatable<ScreenGeneratorHandle>`
+
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:13-13`
+
+A layout handle of a generator on the screen.
+
+**Members**
+
+- `public ScreenGeneratorHandle(GeneratorHandleType Type, ScreenPoint Center, double Direction)` - A layout handle of a generator on the screen.
+- `public ScreenPoint Center { get; init; }` - Its middle.
+- `public double Direction { get; init; }` - The direction it is dragged in, in degrees, clockwise from the right.
+- `public GeneratorHandleType Type { get; init; }` - What it changes.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
 ## ScreenHandle (record)
 
 `internal readonly record ScreenHandle : IEquatable<ScreenHandle>`
@@ -1623,6 +1885,24 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 - `public ScreenPoint Center { get; init; }` - _(no documentation)_
 - `public double Size { get; init; }` - _(no documentation)_
 - `public HandleType Type { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
+## ScreenLabel (record)
+
+`internal sealed record ScreenLabel : IEquatable<ScreenLabel>`
+
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:22-22`
+
+A short text at a place on the canvas.
+
+**Members**
+
+- `public ScreenLabel(ScreenPoint At, string Text)` - A short text at a place on the canvas.
+- `public ScreenPoint At { get; init; }` - _(no documentation)_
+- `public string Text { get; init; }` - _(no documentation)_
 
 **Relationships**
 
@@ -1766,7 +2046,11 @@ A point in screen pixels.
 
 **Relationships**
 
+- Injected into `PressToShape.App.Workspace.ScreenCopyHandle`
+- Injected into `PressToShape.App.Workspace.ScreenCopyMarker`
+- Injected into `PressToShape.App.Workspace.ScreenGeneratorHandle`
 - Injected into `PressToShape.App.Workspace.ScreenHandle`
+- Injected into `PressToShape.App.Workspace.ScreenLabel`
 - Injected into `PressToShape.App.Workspace.ScreenLine`
 - Injected into `PressToShape.App.Workspace.ScreenRadiusHandle`
 
@@ -2099,7 +2383,7 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 
 `internal sealed record SelectionOverlay : IEquatable<SelectionOverlay>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:20-154`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:35-232`
 
 Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
 
@@ -2113,10 +2397,19 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public ScreenRect? SelectionBox { get; init; }` - The box being dragged, if any (Select tool only).
 - `public ScreenPolygon? EnteredGroup { get; init; }` - The outline of the entered group, if one is entered. Drawn for every tool.
 - `public IReadOnlyList<ScreenRadiusHandle> RadiusHandles { get; init; }` - The four radius handles of the one selected rectangle (Select and Direct Select only). Empty for anything else, and for a rectangle that is small on the screen.
-- `public IReadOnlyList<ScreenPoint> GeneratorHandles { get; init; }` - The layout handles of the one selected generator (Select tool only). Empty for anything else.
+- `public IReadOnlyList<ScreenGeneratorHandle> GeneratorHandles { get; init; }` - The layout handles of the one selected generator (Select tool only). Empty for anything else.
+- `public IReadOnlyList<ScreenPoint> GeneratorOutline { get; init; }` - The ring of a circle generator or the edge of a scatter area (Select tool only). Empty for anything else.
+- `public IReadOnlyList<ScreenPoint> GeneratorTrack { get; init; }` - The covered range of a circle generator, drawn inside its copies (Select tool only). Empty for anything else.
+- `public ScreenPoint? GeneratorHome { get; init; }` - Where the spiral knob makes a plain circle again, or null.
+- `public IReadOnlyList<ScreenCopyMarker> CopyMarkers { get; init; }` - The markers on the first and last copy of the selected generator (Select tool only).
+- `public IReadOnlyList<ScreenCopyHandle> CopyHandles { get; init; }` - The handles of the open copy, or none.
+- `public IReadOnlyList<ScreenPoint> CopyOutline { get; init; }` - The outline of the open copy, or none.
+- `public ScreenLine? CopySlider { get; init; }` - The line of the opacity slider of the open copy, or null.
+- `public ScreenLine? GeneratorMeasure { get; init; }` - The spacing that is hovered or dragged, as a line between two copy centers, or null.
+- `public ScreenLabel? GeneratorLabel { get; init; }` - The name of the hovered generator handle, or the value of the dragged one, or null.
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
-- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
+- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
 
 **Relationships**
 

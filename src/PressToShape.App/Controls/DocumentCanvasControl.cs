@@ -786,6 +786,7 @@ internal sealed partial class DocumentCanvasControl : Control
         }
 
         DrawGeneratorHandles(context, overlay, pen, size);
+        DrawGeneratorLabel(context, overlay);
 
         if (overlay.SelectionBox is { } selectionBox)
         {

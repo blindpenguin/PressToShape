@@ -97,6 +97,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.CanvasSettingsPageViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ColorFieldViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.GeneralSettingsPageViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.HistoryViewModel`

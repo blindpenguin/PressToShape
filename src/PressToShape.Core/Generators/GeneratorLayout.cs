@@ -35,7 +35,7 @@ internal static class GeneratorLayout
         ArgumentNullException.ThrowIfNull(sourceShapes);
         if (sourceShapes.Count == 0)
         {
-            return new PlacementResult([], false);
+            return new PlacementResult([], false, []);
         }
 
         var requested = RequestedCopies(settings);
@@ -52,6 +52,7 @@ internal static class GeneratorLayout
         var (sin, cos) = Math.SinCos(settings.Angle * Math.PI / 180);
         var mirror = settings.Mirrored ? -1 : 1;
         var result = ImmutableArray.CreateBuilder<Placement>(count);
+        var progresses = ImmutableArray.CreateBuilder<double>(count);
         for (var i = 0; i < count; i++)
         {
             var (x, y, circleAngle) = positions[i];
@@ -65,6 +66,7 @@ internal static class GeneratorLayout
                 rotation += circleAngle;
             }
 
+            progresses.Add(progress);
             x *= mirror;
             result.Add(new Placement(
                 sources[i],
@@ -80,7 +82,7 @@ internal static class GeneratorLayout
                 GeneratorColors.For(settings, i, progress, GeneratorRandom.Value(settings.Seed, i, ColorChannel))));
         }
 
-        return new PlacementResult(result.MoveToImmutable(), count < requested);
+        return new PlacementResult(result.MoveToImmutable(), count < requested, progresses.MoveToImmutable());
     }
 
     private static long RequestedCopies(GeneratorSettings settings) => settings.Layout switch
