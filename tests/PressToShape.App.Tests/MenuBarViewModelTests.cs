@@ -27,6 +27,8 @@ public class MenuBarViewModelTests
 
         public List<InspectorTab> ShownTabs { get; } = [];
 
+        public PanelPreferences Panels { get; } = new(new MemorySettingsStore());
+
         public int FitCalls { get; private set; }
 
         public List<string> FileCalls { get; } = [];
@@ -120,7 +122,7 @@ public class MenuBarViewModelTests
                 new RelayCommand(() => FileCalls.Add("export")),
                 path => new RelayCommand(() => FileCalls.Add("recent " + path)));
             Layers = new LayerEditor(State, Localizer);
-            Menu = new MenuBarViewModel(State, Shutdown, Localizer, ShownTabs.Add, () => FitCalls++, files, EditCommands(), ObjectCommands(), new LayerMenuCommands(Layers), PathCommands(), Recent, Undo, Redo, Preferences);
+            Menu = new MenuBarViewModel(State, Shutdown, Localizer, ShownTabs.Add, Panels, () => FitCalls++, files, EditCommands(), ObjectCommands(), new LayerMenuCommands(Layers), PathCommands(), Recent, Undo, Redo, Preferences);
         }
     }
 
@@ -209,15 +211,17 @@ public class MenuBarViewModelTests
     [Theory]
     [InlineData("Font…")]
     [InlineData("Character Panel")]
-    public void TextMenu_FontAndCharacterPanel_ShowThePropertiesTab(string header)
+    public void TextMenu_FontAndCharacterPanel_ShowTheHiddenPropertiesPanel(string header)
     {
         var f = new Fixture();
+        f.Panels.ShowProperties = false;
         var item = Find(f, header);
 
         Assert.True(item.IsEnabled);
         item.Command!.Execute(null);
+        item.Command!.Execute(null);
 
-        Assert.Equal([InspectorTab.Properties], f.ShownTabs);
+        Assert.True(f.Panels.ShowProperties);
     }
 
     [Fact]
@@ -384,12 +388,26 @@ public class MenuBarViewModelTests
 
         Find(f, "Layers").Command!.Execute(null);
         Find(f, "History").Command!.Execute(null);
-        Find(f, "Properties").Command!.Execute(null);
         Find(f, "Assets").Command!.Execute(null);
 
         Assert.Equal(
-            new[] { InspectorTab.Layers, InspectorTab.History, InspectorTab.Properties, InspectorTab.Assets },
+            new[] { InspectorTab.Layers, InspectorTab.History, InspectorTab.Assets },
             f.ShownTabs);
+    }
+
+    [Fact]
+    public void WindowProperties_TogglesThePanelAndShowsItsStateAndShortcut()
+    {
+        var f = new Fixture();
+        var item = Find(f, "Properties");
+        Assert.True(item.IsCheckable);
+        Assert.True(item.IsChecked);
+        Assert.Equal("F4", item.Gesture);
+
+        item.Command!.Execute(null);
+
+        Assert.False(f.Panels.ShowProperties);
+        Assert.False(item.IsChecked);
     }
 
     [Fact]
@@ -535,8 +553,8 @@ public class MenuBarViewModelTests
     {
         var f = new Fixture();
 
-        // The language items and the six switches of the View menu show a check state.
-        var switches = new[] { "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides" };
+        // The language items, the six switches of the View menu and Window > Properties show a check state.
+        var switches = new[] { "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Properties" };
         Assert.All(
             Flatten(f.Menu.Menus).Where(i => !LanguageMenu(f).Children.Contains(i) && !switches.Contains(Clean(i.Header))),
             i => Assert.False(i.IsCheckable, i.Header));

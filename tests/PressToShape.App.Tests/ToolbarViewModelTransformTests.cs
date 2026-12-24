@@ -23,7 +23,7 @@ public class ToolbarViewModelTransformTests
             commands["rotate cw"], commands["rotate ccw"], commands["flip h"], commands["flip v"],
             commands["align left"], commands["align center"], commands["align right"], commands["align top"], commands["align middle"], commands["align bottom"],
             commands["distribute h"], commands["distribute v"]);
-        return (new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), none, none, objects), commands);
+        return (new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), none, none, objects, PathMenuCommands.Disabled), commands);
     }
 
     private static ToolbarButtonViewModel Find(ToolbarViewModel toolbar, string name) =>
@@ -63,6 +63,33 @@ public class ToolbarViewModelTransformTests
         var (toolbar, _) = Create();
 
         Assert.Equal(["Distribute horizontally", "Distribute vertically", "Export"], toolbar.OtherActions.Select(button => button.Name));
+    }
+
+    [Theory]
+    [InlineData("Union")]
+    [InlineData("Difference")]
+    [InlineData("Intersection")]
+    [InlineData("Exclusion")]
+    [InlineData("Combine")]
+    [InlineData("Group")]
+    [InlineData("Ungroup")]
+    public void PathAndGroupButtons_RunTheirCommandAndAreEnabledLikeIt(string name)
+    {
+        var all = new[] { "Union", "Difference", "Intersection", "Exclusion", "Combine", "Group", "Ungroup" }.ToDictionary(n => n, _ => new SwitchableCommand(false));
+        var none = new SwitchableCommand(false);
+        var objects = new ObjectMenuCommands(
+            all["Group"], all["Ungroup"], none, none, none, none, none, none, none, none,
+            none, none, none, none, none, none, none, none, none, none, none, none);
+        var paths = new PathMenuCommands(all["Union"], all["Difference"], all["Intersection"], all["Exclusion"], all["Combine"], none);
+        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), none, none, objects, paths);
+        var button = toolbar.PathActions.Concat(toolbar.GroupActions).Single(b => b.Name == name);
+
+        Assert.False(button.IsEnabled);
+        all[name].Set(true);
+        button.Command!.Execute(null);
+
+        Assert.True(button.IsEnabled);
+        Assert.Equal(1, all[name].Executions);
     }
 
     [Fact]

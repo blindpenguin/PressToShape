@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal partial sealed class DesktopShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:12-47`
+Source: `src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:13-58`
 
 Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel).
 
@@ -15,10 +15,12 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 - `public IRelayCommand ActualSizeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ActualSize`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ActualSize.
 - `public IRelayCommand FitArtboardCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.FitArtboard`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.FitArtboard.
 - `public IRelayCommand QuitCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.Quit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.Quit.
+- `public IRelayCommand TogglePropertiesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleProperties`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleProperties.
 - `public IRelayCommand ZoomInCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomIn`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomIn.
 - `public IRelayCommand ZoomOutCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomOut`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomOut.
 - `public DesktopShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services)` - _(no documentation)_
 - `public MenuBarViewModel MenuBar { get; }` - _(no documentation)_
+- `public PanelPreferences Panels { get; }` - Visibility and wanted width of the Properties panel.
 - `public ToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - _(no documentation)_
 
@@ -33,13 +35,13 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 
 `internal sealed class MenuBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-254`
+Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-260`
 
 The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items and the languages have behavior. Everything else has no command and is therefore disabled until its feature exists.
 
 **Members**
 
-- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null)` - _(no documentation)_
+- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, PanelPreferences panels, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null)` - _(no documentation)_
 - `public IReadOnlyList<MenuItemViewModel> Menus { get; }` - _(no documentation)_
 
 **Relationships**
@@ -54,6 +56,7 @@ The complete menu structure. The File actions, the Edit actions, the group, arra
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.PanelPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.RecentFiles`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
@@ -120,19 +123,22 @@ A toolbar button. Without a command it is disabled until its feature exists.
 
 `internal sealed class ToolbarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/ToolbarViewModel.cs:18-120`
+Source: `src/PressToShape.App/ViewModels/Desktop/ToolbarViewModel.cs:19-144`
 
-The toolbar groups from the mockup, left to right: file actions, history, tool toggles, horizontal alignment, transform buttons, vertical alignment, other actions. Position and size are edited in the Properties tab. Undo and Redo, the transform, align and distribute buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
+The toolbar groups from the mockup, left to right: file actions, history, tool toggles, horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions, path operations and grouping. Position and size are edited in the Properties panel. Undo and Redo, the transform, align, distribute, path and group buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
 
 **Members**
 
-- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects)` - _(no documentation)_
+- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths)` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> FileActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HistoryActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HorizontalAlignActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> TransformActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> VerticalAlignActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> OtherActions { get; }` - _(no documentation)_
+- `public IReadOnlyList<ToolbarButtonViewModel> PathActions { get; }` - _(no documentation)_
+- `public IReadOnlyList<ToolbarButtonViewModel> GroupActions { get; }` - _(no documentation)_
+- `public AlignTargetViewModel AlignTo { get; }` - The "Align to" dropdown next to the align buttons.
 - `public bool IsSelectToolActive { get; set; }` - Two-way for the Select toggle. Unchecking has no effect, because one tool is always active.
 - `public bool IsNodeToolActive { get; set; }` - Two-way for the Node toggle. Unchecking has no effect, because one tool is always active.
 
@@ -140,5 +146,6 @@ The toolbar groups from the mockup, left to right: file actions, history, tool t
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`

@@ -74,7 +74,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 151 resources, 0 styles, variants Dark, Light
+- 152 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -88,8 +88,10 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Views/Desktop/ToolbarView.axaml
 
-- 1 resources, 1 styles
-- style `Border.group-separator` at line 25, 3 setters
+- 1 resources, 3 styles
+- style `StackPanel.group` at line 27, 2 setters
+- style `StackPanel.overflowed > Border.group-separator` at line 32, 1 setters
+- style `Border.group-separator` at line 35, 3 setters
 
 ### src/PressToShape.App/Views/Editor/HistoryView.axaml
 
@@ -183,9 +185,9 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:92
 - `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:126
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:127
-- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:211
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:215
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:242
+- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:212
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:216
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:243
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

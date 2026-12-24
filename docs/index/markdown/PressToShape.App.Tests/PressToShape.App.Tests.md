@@ -1600,11 +1600,27 @@ _(no documentation)_
 - `public void RotateShortcut_WithNothingSelected_DoesNothing()` - _(no documentation)_
 - `public void RotateShortcut_WhileATextBoxHasFocus_IsLeftToTheTextBox()` - _(no documentation)_
 
+## DesktopShellPanelTests (class)
+
+`public sealed class DesktopShellPanelTests`
+
+Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-145`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Panels_DefaultWindow_PropertiesLeftOfTheCanvasAndInspectorRight()` - _(no documentation)_
+- `public void F4_TogglesThePanelAndTheCanvasTakesItsSpace()` - _(no documentation)_
+- `public void NarrowWindow_ShrinksThePanelsButKeepsTheWantedWidth()` - _(no documentation)_
+- `public void SplitterKeys_SaveTheNewWidth()` - _(no documentation)_
+- `public void SplitterDrag_SavesTheWidthAndStopsBeforeTheCanvasGetsTooNarrow()` - _(no documentation)_
+
 ## DesktopShellViewModelTests (class)
 
 `public class DesktopShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-964`
+Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-972`
 
 _(no documentation)_
 
@@ -1662,6 +1678,7 @@ _(no documentation)_
 - `public void CopyAndPaste_CommandsWork_AndPasteFollowsTheClipboardAndTheActiveLayer()` - _(no documentation)_
 - `public void CutDuplicateDeleteAndSelectCommands_DoTheirWork()` - _(no documentation)_
 - `public void TheEditMenuItems_UseTheShellCommands()` - _(no documentation)_
+- `public void Constructor_Desktop_ShowsLayersAndNoCommandSections()` - _(no documentation)_
 
 ## DialogWindowCloseTests (class)
 
@@ -2926,7 +2943,7 @@ _(no documentation)_
 
 `public class InspectorViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:9-140`
+Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:9-156`
 
 _(no documentation)_
 
@@ -2941,6 +2958,7 @@ _(no documentation)_
 - `public void History_FollowsTheEditorState()` - _(no documentation)_
 - `public void Properties_Sections_HaveMockupDefaults()` - _(no documentation)_
 - `public void Properties_SectionsCanBeToggled()` - _(no documentation)_
+- `public void Properties_CommandSections_FollowTheSwitch(bool offered)` - _(no documentation)_
 - `public void Properties_FollowSelectionState()` - _(no documentation)_
 - `public void PlaceholderPanels_AreTranslated_AndRefreshOnLanguageChange()` - _(no documentation)_
 
@@ -3489,7 +3507,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-768`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-786`
 
 _(no documentation)_
 
@@ -3499,7 +3517,7 @@ _(no documentation)_
 - `public void OnlyTheImplementedItems_AreEnabledLeafItems()` - _(no documentation)_
 - `public void PathMenu_BooleanCombineAndBreakApartItems_FollowTheirCommands()` - _(no documentation)_
 - `public void TextMenu_ConvertTextToPath_FollowsItsCommandAndRunsIt()` - _(no documentation)_
-- `public void TextMenu_FontAndCharacterPanel_ShowThePropertiesTab(string header)` - _(no documentation)_
+- `public void TextMenu_FontAndCharacterPanel_ShowTheHiddenPropertiesPanel(string header)` - _(no documentation)_
 - `public void PathMenu_ConvertAndReverse_FollowTheirCommands_AndConvertShowsItsShortcut()` - _(no documentation)_
 - `public void PathMenu_StrokeToPathAndSimplify_StayDisabledPlaceholders()` - _(no documentation)_
 - `public void LayerMenu_HasTheLayerCommandsInOrder()` - _(no documentation)_
@@ -3513,6 +3531,7 @@ _(no documentation)_
 - `public void ZoomItems_ChangeEditorState()` - _(no documentation)_
 - `public void FitItem_InvokesFitCallback()` - _(no documentation)_
 - `public void WindowItems_ShowTheMatchingInspectorTab()` - _(no documentation)_
+- `public void WindowProperties_TogglesThePanelAndShowsItsStateAndShortcut()` - _(no documentation)_
 - `public void ViewMenu_ZoomItems_ShowGestures()` - _(no documentation)_
 - `public void Headers_ChangeWithTheLanguage()` - _(no documentation)_
 - `public void UntranslatedHeaders_FallBackToEnglish()` - _(no documentation)_
@@ -3546,7 +3565,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-112`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-113`
 
 _(no documentation)_
 
@@ -3959,6 +3978,19 @@ _(no documentation)_
 - `public void ChoosingALanguage_SwitchesIt_MovesTheCheckMark_AndTranslatesTheHeaders()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
 
+## OverflowToolbarTests (class)
+
+`public sealed class OverflowToolbarTests`
+
+Source: `tests/PressToShape.App.Tests/OverflowToolbarTests.cs:10-63`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Groups_WideEnough_StayInTheRow()` - _(no documentation)_
+- `public void Groups_NarrowThenWide_MoveIntoTheFlyoutAndBackInOrder()` - _(no documentation)_
+
 ## OverlayMessageDialogsTests (class)
 
 `public class OverlayMessageDialogsTests`
@@ -4003,6 +4035,34 @@ _(no documentation)_
 - `public void Apply_ToStroke_ChangesTheStrokeOfTheSelection()` - _(no documentation)_
 - `public void Apply_WithNothingSelected_ChangesTheDefaultsOnly()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## PanelPreferencesTests (class)
+
+`public sealed class PanelPreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/PanelPreferencesTests.cs:8-79`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Constructor_EmptyStore_ShowsThePanelAtTheDefaultWidth()` - _(no documentation)_
+- `public void Constructor_StoredWidth_IsCheckedAndClamped(string stored, double expected)` - _(no documentation)_
+- `public void Constructor_DamagedVisibility_ShowsThePanel(string stored)` - _(no documentation)_
+- `public void Values_Changed_AreRestoredByANewInstanceAndKeepOtherSettings()` - _(no documentation)_
+- `public void PropertiesWidth_NotANumberOrUnchanged_IsIgnored()` - _(no documentation)_
+
+## PanelWidthsTests (class)
+
+`public sealed class PanelWidthsTests`
+
+Source: `tests/PressToShape.App.Tests/PanelWidthsTests.cs:6-22`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Fit_Widths_KeepTheCanvasWhileThePanelsCanGiveWay(double available, double left, double right, bool showLeft, double expectedLeft, double expectedRight)` - _(no documentation)_
 
 ## PathEditingFeaturesTests (class)
 
@@ -4561,7 +4621,7 @@ _(no documentation)_
 
 `public class PropertiesViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelTransformTests.cs:9-85`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTransformTests.cs:9-98`
 
 _(no documentation)_
 
@@ -4571,6 +4631,7 @@ _(no documentation)_
 - `public void AlignTargetChoice_FollowsThePreference()` - _(no documentation)_
 - `public void AlignTargetChoice_Set_WritesThePreference()` - _(no documentation)_
 - `public void AlignTargetChoice_PreferenceChanged_RaisesPropertyChanged()` - _(no documentation)_
+- `public void AlignTargets_LanguageChanged_AreTranslated()` - _(no documentation)_
 - `public void TransformCommands_Given_AreTheOnesOfTheShell()` - _(no documentation)_
 - `public void TransformCommands_NotGiven_CannotRun()` - _(no documentation)_
 
@@ -6293,11 +6354,24 @@ _(no documentation)_
 - `public void DefaultTool_IsTheFirstToolOfTheGroup()` - _(no documentation)_
 - `public void IsGroup_IsFalseOnlyForTextAndEyedropper()` - _(no documentation)_
 
+## ToolbarOverflowTests (class)
+
+`public sealed class ToolbarOverflowTests`
+
+Source: `tests/PressToShape.App.Tests/ToolbarOverflowTests.cs:6-26`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CountFitting_Width_KeepsTheFirstGroups(double available, int expected)` - _(no documentation)_
+- `public void CountFitting_NoGroups_IsZero()` - _(no documentation)_
+
 ## ToolbarViewModelTests (class)
 
 `public class ToolbarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-174`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-178`
 
 _(no documentation)_
 
@@ -6319,7 +6393,7 @@ _(no documentation)_
 
 `public class ToolbarViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTransformTests.cs:9-75`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTransformTests.cs:9-102`
 
 _(no documentation)_
 
@@ -6327,7 +6401,20 @@ _(no documentation)_
 
 - `public void Buttons_RunTheirCommandAndAreEnabledLikeIt(string name, string command)` - _(no documentation)_
 - `public void OtherActions_HaveBothDistributeButtonsBeforeExport()` - _(no documentation)_
+- `public void PathAndGroupButtons_RunTheirCommandAndAreEnabledLikeIt(string name)` - _(no documentation)_
 - `public void Export_StillHasNoCommand()` - _(no documentation)_
+
+## ToolbarViewTests (class)
+
+`public sealed class ToolbarViewTests`
+
+Source: `tests/PressToShape.App.Tests/ToolbarViewTests.cs:15-54`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Toolbar_MinimumWindowWidth_ReachesEveryControlThroughTheFlyout()` - _(no documentation)_
 
 ## ToolboxViewModelTests (class)
 

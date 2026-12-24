@@ -21,7 +21,8 @@
 
 ## Explicit data templates
 
-- `vm:ToolbarButtonViewModel` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:13
+- `vm:ToolbarButtonViewModel` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:15
+- `editor:AlignTargetItem` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:92
 - `loc:LanguageInfo` at src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml:20
 - `vm:ChoiceItem` at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:23
 - `vm:ChoiceItem` at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:74
@@ -54,10 +55,9 @@
 
 XAML places that show a view model through a content control, so the view is chosen at run time. These links are `inferred`.
 
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:26 shows `PropertiesViewModel` as `PropertiesView` (inferred)
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:29 shows `LayersViewModel` as `LayersView` (inferred)
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:32 shows `PlaceholderPanelViewModel` as `PlaceholderPanelView` (inferred)
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:35 shows `HistoryViewModel` as `HistoryView` (inferred)
+- src/PressToShape.App/Views/Editor/InspectorView.axaml:26 shows `LayersViewModel` as `LayersView` (inferred)
+- src/PressToShape.App/Views/Editor/InspectorView.axaml:29 shows `PlaceholderPanelViewModel` as `PlaceholderPanelView` (inferred)
+- src/PressToShape.App/Views/Editor/InspectorView.axaml:32 shows `HistoryViewModel` as `HistoryView` (inferred)
 
 ## Navigation
 

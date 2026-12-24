@@ -22,9 +22,6 @@
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
 
-            <TabItem Header="{loc:T 'Properties'}" AutomationProperties.Name="{loc:T 'Properties tab'}">
-                <ContentControl Content="{Binding Properties}" />
-            </TabItem>
             <TabItem Header="{loc:T 'Layers'}" AutomationProperties.Name="{loc:T 'Layers tab'}">
                 <ContentControl Content="{Binding Layers}" />
             </TabItem>

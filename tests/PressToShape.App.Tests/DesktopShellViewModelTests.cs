@@ -961,5 +961,13 @@ public class DesktopShellViewModelTests
         Item("Copy").Command!.Execute(null);
         Assert.True(Item("Paste").IsEnabled);
     }
+    [Fact]
+    public void Constructor_Desktop_ShowsLayersAndNoCommandSections()
+    {
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+
+        Assert.Equal(PressToShape.App.Workspace.InspectorTab.Layers, shell.Inspector.SelectedTab);
+        Assert.False(shell.Inspector.Properties.ShowCommandSections);
+    }
 }
 

@@ -20,6 +20,7 @@ What the Align commands align to, kept in the settings file. It is a user settin
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Editor.AlignTargetViewModel`
 - Injected into `PressToShape.App.Workspace.EditorState`
 
 ## AlignTarget (enum)
@@ -1131,6 +1132,43 @@ Edits of the structure of the drawing: group and ungroup, arrange, lock and hide
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
+## PanelPreferences (class)
+
+`internal sealed class PanelPreferences`
+
+Source: `src/PressToShape.App/Workspace/PanelPreferences.cs:12-77`
+
+Whether the Properties panel of the desktop layout is shown and how wide the user wants it, kept in the settings file. The stored values are untrusted: a missing or damaged value gives the default and a width outside the limits gives the nearest limit, without touching the file. Every real change is saved at once and raises PressToShape.App.Workspace.PanelPreferences.Changed.
+
+**Members**
+
+- `public double DefaultWidth` - The width of a new installation.
+- `public PanelPreferences(ISettingsStore store)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised after a value changed.
+- `public bool ShowProperties { get; set; }` - Whether the Properties panel is shown.
+- `public double PropertiesWidth { get; set; }` - The width the user wants, within the panel limits. A narrow window may show the panel narrower. A value that is not a number is ignored.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+
+## PanelWidths (class)
+
+`internal static class PanelWidths`
+
+Source: `src/PressToShape.App/Workspace/PanelWidths.cs:9-48`
+
+How wide the two side panels of the desktop layout are shown. The canvas keeps at least PressToShape.App.Workspace.PanelWidths.MinimumCanvas: the missing space is taken from both panels equally, but neither goes below PressToShape.App.Workspace.PanelWidths.Minimum. When even that is not enough, the canvas takes what is left.
+
+**Members**
+
+- `public double Minimum` - The narrowest a side panel can be.
+- `public double Maximum` - The widest a side panel can be.
+- `public double DefaultInspector` - The width of the right panel until the user moves its splitter.
+- `public double MinimumCanvas` - The width the canvas keeps while the panels can still give way.
+- `public (double Left, double Right) Fit(double available, double leftWanted, double rightWanted, bool showLeft)` - _(no documentation)_
 
 ## PathCommand (record)
 
@@ -2720,6 +2758,18 @@ The icons of the tablet tool column, in order. Text and Eyedropper are groups of
 
 - `public IReadOnlyList<ToolGroupDefinition> All { get; }` - _(no documentation)_
 - `public ToolGroupDefinition Of(Tool tool)` - The group a tool belongs to.
+
+## ToolbarOverflow (class)
+
+`internal static class ToolbarOverflow`
+
+Source: `src/PressToShape.App/Workspace/ToolbarOverflow.cs:8-34`
+
+Decides how many toolbar groups fit. The groups that do not fit are the last ones.
+
+**Members**
+
+- `public int CountFitting(IReadOnlyList<double> widths, double spacing, double available, double buttonWidth)` - _(no documentation)_
 
 ## TouchGestureStep (record)
 

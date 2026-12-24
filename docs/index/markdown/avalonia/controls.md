@@ -63,6 +63,22 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 none found
 
 
+## OverflowToolbar
+
+`T:PressToShape.App.Controls.OverflowToolbar` at src/PressToShape.App/Controls/OverflowToolbar.cs:21, base `Panel`.
+A row of control groups. Groups that do not fit move, as whole controls, from the end of the row into the flyout of a "…" button, and back when there is room again. Because the same controls move, their commands and states stay. A moved group gets the style class PressToShape.App.Controls.OverflowToolbar.OverflowedClass.
+
+**Properties**
+
+- `ButtonSize` (Styled, `double`, default 32) at line 27
+- `MoreLabel` (Styled, `string?`, default not set) at line 29
+- `Spacing` (Styled, `double`, default not set) at line 25
+
+**Events**
+
+none found
+
+
 ## RingMenuControl
 
 `T:PressToShape.App.Controls.RingMenuControl` at src/PressToShape.App/Controls/RingMenuControl.cs:23, base `Panel`.

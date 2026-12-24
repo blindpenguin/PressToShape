@@ -25,7 +25,7 @@ public class InspectorViewModelTests
         inspector.ShowTab(InspectorTab.History);
 
         Assert.Equal(InspectorTab.History, inspector.SelectedTab);
-        Assert.Equal(3, inspector.SelectedTabIndex);
+        Assert.Equal(2, inspector.SelectedTabIndex);
     }
 
     [Fact]
@@ -33,14 +33,14 @@ public class InspectorViewModelTests
     {
         var inspector = new InspectorViewModel(new EditorState(), FakeLocalizer.Create());
 
-        inspector.SelectedTabIndex = 1;
+        inspector.SelectedTabIndex = 2;
 
-        Assert.Equal(InspectorTab.Layers, inspector.SelectedTab);
+        Assert.Equal(InspectorTab.History, inspector.SelectedTab);
     }
 
     [Theory]
     [InlineData(-1)]
-    [InlineData(4)]
+    [InlineData(3)]
     [InlineData(99)]
     public void OutOfRangeIndex_IsIgnored(int index)
     {
@@ -106,6 +106,22 @@ public class InspectorViewModelTests
 
         Assert.True(properties.IsPathExpanded);
         Assert.False(properties.IsTransformExpanded);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Properties_CommandSections_FollowTheSwitch(bool offered)
+    {
+        var state = new EditorState();
+        var properties = new InspectorViewModel(state, FakeLocalizer.Create()).Properties;
+        TestSelection.AddAndSelect(state, 2);
+
+        properties.ShowCommandSections = offered;
+
+        Assert.Equal(offered, properties.ShowAlign);
+        Assert.Equal(offered, properties.ShowQuickActions);
+        Assert.Equal(offered, properties.ShowPathOperations);
     }
 
     [Fact]

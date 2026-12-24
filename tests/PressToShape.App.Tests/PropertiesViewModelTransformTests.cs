@@ -18,7 +18,7 @@ public class PropertiesViewModelTransformTests
 
         Assert.Equal(
             [AlignTarget.Selection, AlignTarget.Artboard, AlignTarget.FirstSelected, AlignTarget.LastSelected, AlignTarget.Largest, AlignTarget.Smallest],
-            properties.AlignTargets.Select(item => item.Target));
+            properties.AlignTo.Targets.Select(item => item.Target));
     }
 
     [Fact]
@@ -26,11 +26,11 @@ public class PropertiesViewModelTransformTests
     {
         var state = new EditorState();
         var properties = Create(state);
-        Assert.Equal(AlignTarget.Selection, properties.AlignTargetChoice.Target);
+        Assert.Equal(AlignTarget.Selection, properties.AlignTo.Choice.Target);
 
         state.Align.Target = AlignTarget.LastSelected;
 
-        Assert.Equal(AlignTarget.LastSelected, properties.AlignTargetChoice.Target);
+        Assert.Equal(AlignTarget.LastSelected, properties.AlignTo.Choice.Target);
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public class PropertiesViewModelTransformTests
         var state = new EditorState();
         var properties = Create(state);
 
-        properties.AlignTargetChoice = properties.AlignTargets.Single(item => item.Target == AlignTarget.Largest);
+        properties.AlignTo.Choice = properties.AlignTo.Targets.Single(item => item.Target == AlignTarget.Largest);
 
         Assert.Equal(AlignTarget.Largest, state.Align.Target);
     }
@@ -50,11 +50,24 @@ public class PropertiesViewModelTransformTests
         var state = new EditorState();
         var properties = Create(state);
         var raised = new List<string?>();
-        properties.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+        properties.AlignTo.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
 
         state.Align.Target = AlignTarget.Artboard;
 
-        Assert.Contains(nameof(PropertiesViewModel.AlignTargetChoice), raised);
+        Assert.Contains(nameof(AlignTargetViewModel.Choice), raised);
+    }
+
+    [Fact]
+    public void AlignTargets_LanguageChanged_AreTranslated()
+    {
+        var localizer = FakeLocalizer.Create(german: new Dictionary<string, string> { ["Artboard"] = "Zeichenfläche" });
+        var target = new AlignTargetViewModel(new EditorState().Align, localizer);
+        Assert.Equal("Artboard", target.Targets[1].Display);
+
+        localizer.SetLanguage("de");
+
+        Assert.Equal("Zeichenfläche", target.Targets[1].Display);
+        Assert.Contains(target.Choice, target.Targets);
     }
 
     [Fact]

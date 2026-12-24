@@ -33,6 +33,7 @@ public class MenuBarViewModelTransformTests
             new NoShutdown(),
             localizer,
             _ => { },
+            new PanelPreferences(new MemorySettingsStore()),
             () => { },
             new FileMenuCommands(none, none, none, none, none, _ => none),
             new EditMenuCommands(none, none, none, none, none, none, none, none),

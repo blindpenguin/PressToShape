@@ -18,7 +18,7 @@ public class ToolbarViewModelTests
     [Fact]
     public void Groups_ContainTheMockupButtons_InOrder()
     {
-        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
 
         Assert.Equal(new[] { "New", "Open", "Save" }, toolbar.FileActions.Select(b => b.Name));
         Assert.Equal(new[] { "Undo", "Redo" }, toolbar.HistoryActions.Select(b => b.Name));
@@ -26,19 +26,23 @@ public class ToolbarViewModelTests
         Assert.Equal(new[] { "Rotate 90°", "Flip Horizontal" }, toolbar.TransformActions.Select(b => b.Name));
         Assert.Equal(new[] { "Align Top", "Align Middle", "Align Bottom" }, toolbar.VerticalAlignActions.Select(b => b.Name));
         Assert.Equal(new[] { "Distribute horizontally", "Distribute vertically", "Export" }, toolbar.OtherActions.Select(b => b.Name));
+        Assert.Equal(new[] { "Union", "Difference", "Intersection", "Exclusion", "Combine" }, toolbar.PathActions.Select(b => b.Name));
+        Assert.Equal(new[] { "Group", "Ungroup" }, toolbar.GroupActions.Select(b => b.Name));
     }
 
     [Fact]
     public void AllButtons_AreDisabledForNow()
     {
-        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
 
         var all = toolbar.FileActions
             .Concat(toolbar.HistoryActions)
             .Concat(toolbar.HorizontalAlignActions)
             .Concat(toolbar.TransformActions)
             .Concat(toolbar.VerticalAlignActions)
-            .Concat(toolbar.OtherActions);
+            .Concat(toolbar.OtherActions)
+            .Concat(toolbar.PathActions)
+            .Concat(toolbar.GroupActions);
 
         Assert.All(all, b => Assert.False(b.IsEnabled, b.Name));
     }
@@ -47,7 +51,7 @@ public class ToolbarViewModelTests
     public void ToolToggles_FollowTheActiveTool()
     {
         var state = new EditorState();
-        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
 
         Assert.True(toolbar.IsSelectToolActive);
         Assert.False(toolbar.IsNodeToolActive);
@@ -62,7 +66,7 @@ public class ToolbarViewModelTests
     public void CheckingAToggle_ChangesTheActiveTool()
     {
         var state = new EditorState();
-        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
 
         toolbar.IsNodeToolActive = true;
 
@@ -73,7 +77,7 @@ public class ToolbarViewModelTests
     public void UncheckingTheActiveToggle_KeepsItChecked()
     {
         var state = new EditorState();
-        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
         var raised = false;
         toolbar.PropertyChanged += (_, e) => raised |= e.PropertyName == nameof(ToolbarViewModel.IsSelectToolActive);
 
@@ -88,7 +92,7 @@ public class ToolbarViewModelTests
     public void ToolToggleChange_RaisesNotifications()
     {
         var state = new EditorState();
-        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(state, FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
         var raised = new System.Collections.Generic.List<string?>();
         toolbar.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
 
@@ -118,7 +122,7 @@ public class ToolbarViewModelTests
             ["Undo"] = "Rückgängig",
             ["Align Left"] = "Links ausrichten",
         });
-        var toolbar = new ToolbarViewModel(new EditorState(), localizer, new SwitchableCommand(false), new SwitchableCommand(false), NoObjects());
+        var toolbar = new ToolbarViewModel(new EditorState(), localizer, new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
         var undo = toolbar.HistoryActions[0];
         var raised = new List<string?>();
         undo.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
@@ -163,7 +167,7 @@ public class ToolbarViewModelTests
     {
         var undo = new SwitchableCommand(true);
         var redo = new SwitchableCommand(false);
-        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), undo, redo, NoObjects());
+        var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), undo, redo, NoObjects(), PathMenuCommands.Disabled);
 
         Assert.True(toolbar.HistoryActions[0].IsEnabled);
         Assert.False(toolbar.HistoryActions[1].IsEnabled);

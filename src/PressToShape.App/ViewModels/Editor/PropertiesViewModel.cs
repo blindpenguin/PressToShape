@@ -29,7 +29,6 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private readonly ObjectEditor _objects;
     private readonly PathMenuCommands _paths;
     private readonly ObjectMenuCommands _objectCommands;
-    private IReadOnlyList<AlignTargetItem>? _alignTargets;
     private readonly RecentColors _recentColors = new();
 
     // While a color or the opacity slider is previewed, the preview is built on this document so every update starts from the same shapes.
@@ -100,7 +99,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
-        _state.Align.Changed += (_, _) => OnPropertyChanged(nameof(AlignTargetChoice));
+        AlignTo = new AlignTargetViewModel(_state.Align, localizer);
         RefreshValues();
     }
 
@@ -165,12 +164,30 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     public bool ShowPath => Sections != PropertiesSection.None && (Sections.HasFlag(PropertiesSection.Path) || HasPathSelected);
 
-    public bool ShowAlign => Sections.HasFlag(PropertiesSection.Align);
+    /// <summary>
+    /// Whether the sections that only repeat commands (Align and Distribute, Path Operations, Quick Actions) are offered. The desktop layout
+    /// turns this off, because its toolbar has them.
+    /// </summary>
+    public bool ShowCommandSections
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+            {
+                OnPropertyChanged(nameof(ShowAlign));
+                OnPropertyChanged(nameof(ShowQuickActions));
+                OnPropertyChanged(nameof(ShowPathOperations));
+            }
+        }
+    } = true;
 
-    public bool ShowQuickActions => Sections.HasFlag(PropertiesSection.QuickActions);
+    public bool ShowAlign => ShowCommandSections && Sections.HasFlag(PropertiesSection.Align);
+
+    public bool ShowQuickActions => ShowCommandSections && Sections.HasFlag(PropertiesSection.QuickActions);
 
     /// <summary>Whether the Path Operations section is shown: the tool has it and two or more objects are selected.</summary>
-    public bool ShowPathOperations => Sections.HasFlag(PropertiesSection.PathOperations) && _state.SelectedCount >= 2;
+    public bool ShowPathOperations => ShowCommandSections && Sections.HasFlag(PropertiesSection.PathOperations) && _state.SelectedCount >= 2;
 
     /// <summary>The commands of the buttons of the Path Operations section. Each can run only when the same item of the Path menu can.</summary>
     public PathMenuCommands PathOperations => _paths;
@@ -178,31 +195,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     /// <summary>The commands behind the rotate, flip, align and distribute buttons.</summary>
     public ObjectMenuCommands TransformCommands => _objectCommands;
 
-    /// <summary>The entries of the Align to dropdown, with translated names. Rebuilt when the language changes.</summary>
-    public IReadOnlyList<AlignTargetItem> AlignTargets => _alignTargets ??= BuildAlignTargets();
-
-    /// <summary>What Align lines the objects up to. Two-way, and the setting is remembered.</summary>
-    public AlignTargetItem AlignTargetChoice
-    {
-        get => AlignTargets.First(item => item.Target == _state.Align.Target);
-        set
-        {
-            if (value is not null)
-            {
-                _state.Align.Target = value.Target;
-            }
-        }
-    }
-
-    private IReadOnlyList<AlignTargetItem> BuildAlignTargets() =>
-    [
-        new(AlignTarget.Selection, Localizer.T("Selection")),
-        new(AlignTarget.Artboard, Localizer.T("Artboard")),
-        new(AlignTarget.FirstSelected, Localizer.T("First selected")),
-        new(AlignTarget.LastSelected, Localizer.T("Last selected")),
-        new(AlignTarget.Largest, Localizer.T("Largest object")),
-        new(AlignTarget.Smallest, Localizer.T("Smallest object")),
-    ];
+    /// <summary>The "Align to" dropdown.</summary>
+    public AlignTargetViewModel AlignTo { get; }
 
     /// <summary>Whether the selection header is shown: any tool that has at least one section.</summary>
     public bool ShowHeader => Sections != PropertiesSection.None;
@@ -492,6 +486,3 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         }
     }
 }
-
-/// <summary>One entry of the Align to dropdown.</summary>
-internal sealed record AlignTargetItem(AlignTarget Target, string Display);

@@ -4,6 +4,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:PressToShape.App.ViewModels.Desktop"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:editor="using:PressToShape.App.ViewModels.Editor"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="48"
              x:Class="PressToShape.App.Views.Desktop.ToolbarView"
@@ -22,6 +24,14 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
+        <Style Selector="StackPanel.group">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Spacing" Value="2" />
+        </Style>
+        <!-- In the flyout each group has its own row, so the line between groups is not needed. -->
+        <Style Selector="StackPanel.overflowed > Border.group-separator">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
         <Style Selector="Border.group-separator">
             <Setter Property="Width" Value="1" />
             <Setter Property="Margin" Value="8,10" />
@@ -34,82 +44,121 @@
             BorderThickness="0,0,0,1"
             Height="{StaticResource ToolbarHeight}"
             Padding="8,0">
-        <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+        <controls:OverflowToolbar Spacing="2" ButtonSize="{StaticResource ToolbarButtonSize}" MoreLabel="{loc:T 'More tools'}">
 
-            <ItemsControl ItemsSource="{Binding FileActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
+            <StackPanel Classes="group">
+                <ItemsControl ItemsSource="{Binding FileActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <Border Classes="group-separator" />
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding HistoryActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <ItemsControl ItemsSource="{Binding HistoryActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ToggleButton Classes="tool"
+                              IsChecked="{Binding IsSelectToolActive}"
+                              ToolTip.Tip="{loc:T 'Select (V)'}"
+                              AutomationProperties.Name="{loc:T 'Select'}">
+                    <materialIcons:MaterialIcon Kind="CursorDefault" Width="18" Height="18" />
+                </ToggleButton>
+                <ToggleButton Classes="tool"
+                              IsChecked="{Binding IsNodeToolActive}"
+                              ToolTip.Tip="{loc:T 'Node / Curve (N)'}"
+                              AutomationProperties.Name="{loc:T 'Node / Curve'}">
+                    <materialIcons:MaterialIcon Kind="VectorBezier" Width="18" Height="18" />
+                </ToggleButton>
+            </StackPanel>
 
-            <Border Classes="group-separator" />
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ComboBox Width="{StaticResource ToolbarComboWidth}" VerticalAlignment="Center" Margin="0,0,4,0"
+                          ItemsSource="{Binding AlignTo.Targets}" SelectedItem="{Binding AlignTo.Choice}"
+                          ToolTip.Tip="{loc:T 'Align to'}" AutomationProperties.Name="{loc:T 'Align to'}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="editor:AlignTargetItem">
+                            <TextBlock Text="{Binding Display}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <ItemsControl ItemsSource="{Binding HorizontalAlignActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <ToggleButton Classes="tool"
-                          IsChecked="{Binding IsSelectToolActive}"
-                          ToolTip.Tip="{loc:T 'Select (V)'}"
-                          AutomationProperties.Name="{loc:T 'Select'}">
-                <materialIcons:MaterialIcon Kind="CursorDefault" Width="18" Height="18" />
-            </ToggleButton>
-            <ToggleButton Classes="tool"
-                          IsChecked="{Binding IsNodeToolActive}"
-                          ToolTip.Tip="{loc:T 'Node / Curve (N)'}"
-                          AutomationProperties.Name="{loc:T 'Node / Curve'}">
-                <materialIcons:MaterialIcon Kind="VectorBezier" Width="18" Height="18" />
-            </ToggleButton>
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding TransformActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <Border Classes="group-separator" />
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding VerticalAlignActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <ItemsControl ItemsSource="{Binding HorizontalAlignActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding OtherActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <Border Classes="group-separator" />
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding PathActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <ItemsControl ItemsSource="{Binding TransformActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
+            <StackPanel Classes="group">
+                <Border Classes="group-separator" />
+                <ItemsControl ItemsSource="{Binding GroupActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
 
-            <Border Classes="group-separator" />
-
-            <ItemsControl ItemsSource="{Binding VerticalAlignActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-
-            <Border Classes="group-separator" />
-
-            <ItemsControl ItemsSource="{Binding OtherActions}" ItemTemplate="{StaticResource ToolbarButtonTemplate}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-
-        </StackPanel>
+        </controls:OverflowToolbar>
     </Border>
 
 </UserControl>

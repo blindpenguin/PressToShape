@@ -441,9 +441,6 @@ msgstr "Höhe"
 msgid "Properties"
 msgstr "Eigenschaften"
 
-msgid "Properties tab"
-msgstr "Reiter Eigenschaften"
-
 msgid "Layers"
 msgstr "Ebenen"
 
@@ -1537,3 +1534,9 @@ msgstr "Quellenreihenfolge"
 msgctxt "layout"
 msgid "Grid"
 msgstr "Raster"
+
+msgid "More tools"
+msgstr "Weitere Werkzeuge"
+
+msgid "Resize properties panel"
+msgstr "Größe des Eigenschaftenbereichs ändern"

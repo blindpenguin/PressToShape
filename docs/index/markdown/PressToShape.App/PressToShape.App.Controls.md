@@ -135,6 +135,30 @@ Knows which of some flyouts are open, so the Back button can close the last one 
 - `public void Track(params FlyoutBase?[] flyouts)` - Starts to watch the flyouts. Flyouts that are null are skipped.
 - `public bool TryCloseLast()` - Closes the flyout that was opened last and is still open, if there is one.
 
+## OverflowToolbar (class)
+
+`internal sealed class OverflowToolbar : Panel`
+
+Source: `src/PressToShape.App/Controls/OverflowToolbar.cs:21-174`
+
+A row of control groups. Groups that do not fit move, as whole controls, from the end of the row into the flyout of a "…" button, and back when there is room again. Because the same controls move, their commands and states stay. A moved group gets the style class PressToShape.App.Controls.OverflowToolbar.OverflowedClass.
+
+**Members**
+
+- `public string OverflowedClass` - _(no documentation)_
+- `public StyledProperty<double> SpacingProperty` - _(no documentation)_
+- `public StyledProperty<double> ButtonSizeProperty` - _(no documentation)_
+- `public StyledProperty<string?> MoreLabelProperty` - _(no documentation)_
+- `public OverflowToolbar()` - _(no documentation)_
+- `public Controls Groups { get; }` - The groups, in toolbar order.
+- `public Button OverflowButton { get; }` - The "…" button. It is shown while at least one group is in its flyout.
+- `public double Spacing { get; set; }` - _(no documentation)_
+- `public double ButtonSize { get; set; }` - _(no documentation)_
+- `public string? MoreLabel { get; set; }` - The tooltip and accessible name of the "…" button.
+- `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
+- `protected Size MeasureOverride(Size availableSize)` - _(no documentation)_
+- `protected Size ArrangeOverride(Size finalSize)` - _(no documentation)_
+
 ## RingMenuControl (class)
 
 `internal sealed class RingMenuControl : Panel`

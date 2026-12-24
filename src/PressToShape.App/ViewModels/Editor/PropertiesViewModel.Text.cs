@@ -253,10 +253,9 @@ internal sealed partial class PropertiesViewModel
         items.Add(MissingFontItem(missing));
     }
 
-    // A language change changes the text of the entries of fonts that are not installed, and the names of the Align to entries.
+    // A language change changes the text of the entries of fonts that are not installed.
     protected override void OnLanguageRefreshed()
     {
-        _alignTargets = null;
         if (_fontItems is not { } items)
         {
             return;

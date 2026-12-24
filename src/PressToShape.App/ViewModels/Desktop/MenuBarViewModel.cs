@@ -24,6 +24,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         IAppShutdown shutdown,
         ILocalizer localizer,
         Action<InspectorTab> showTab,
+        PanelPreferences panels,
         Action fitToWindow,
         FileMenuCommands files,
         EditMenuCommands edit,
@@ -41,6 +42,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(shutdown);
         ArgumentNullException.ThrowIfNull(showTab);
+        ArgumentNullException.ThrowIfNull(panels);
         ArgumentNullException.ThrowIfNull(fitToWindow);
         ArgumentNullException.ThrowIfNull(files);
         ArgumentNullException.ThrowIfNull(edit);
@@ -85,6 +87,10 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 item.RefreshChecked();
             }
         };
+
+        var propertiesItem = Toggle(N("_Properties"), "F4", () => panels.ShowProperties = !panels.ShowProperties, () => panels.ShowProperties);
+        panels.Changed += (_, _) => propertiesItem.RefreshChecked();
+        var showProperties = new RelayCommand(() => panels.ShowProperties = true);
 
         var recentItems = new ObservableCollection<MenuItemViewModel>();
         void RebuildRecent()
@@ -220,8 +226,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
             Submenu(N("_Text"),
                 Item(N("Convert Text to _Path"), command: paths.ConvertTextToPath),
                 Separator(),
-                Item(N("_Font…"), command: ShowTab(InspectorTab.Properties)),
-                Item(N("_Character Panel"), command: ShowTab(InspectorTab.Properties))),
+                Item(N("_Font…"), command: showProperties),
+                Item(N("_Character Panel"), command: showProperties)),
             Submenu(N("_View"),
                 Item(N("Zoom _In"), "Ctrl++", zoomIn),
                 Item(N("Zoom _Out"), "Ctrl+-", zoomOut),
@@ -237,7 +243,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Separator(),
                 Submenu(N("_Language"), MenuItemViewModel.LanguageItems(localizer))),
             Submenu(N("_Window"),
-                Item(N("_Properties"), command: ShowTab(InspectorTab.Properties)),
+                propertiesItem,
                 Item(N("_Layers"), command: ShowTab(InspectorTab.Layers)),
                 Item(N("_Assets"), command: ShowTab(InspectorTab.Assets)),
                 Item(N("_History"), command: ShowTab(InspectorTab.History))),

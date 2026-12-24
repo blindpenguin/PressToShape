@@ -12,20 +12,24 @@ namespace PressToShape.App.ViewModels.Desktop;
 
 /// <summary>
 /// The toolbar groups from the mockup, left to right: file actions, history, tool toggles,
-/// horizontal alignment, transform buttons, vertical alignment, other actions. Position and size are edited in the Properties tab.
-/// Undo and Redo, the transform, align and distribute buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
+/// horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions,
+/// path operations and grouping. Position and size are edited in the Properties panel.
+/// Undo and Redo, the transform, align, distribute, path and group buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
 /// </summary>
 internal sealed class ToolbarViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects)
+    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
         ArgumentNullException.ThrowIfNull(objects);
+        ArgumentNullException.ThrowIfNull(paths);
         _state = state ?? throw new ArgumentNullException(nameof(state));
+
+        AlignTo = new AlignTargetViewModel(_state.Align, localizer);
 
         FileActions =
         [
@@ -61,6 +65,19 @@ internal sealed class ToolbarViewModel : ViewModelBase
             Button(localizer, N("Distribute vertically"), MaterialIconKind.DistributeVerticalCenter, objects.DistributeVertically),
             Button(localizer, N("Export"), MaterialIconKind.ExportVariant),
         ];
+        PathActions =
+        [
+            Button(localizer, N("Union"), MaterialIconKind.VectorUnion, paths.Union),
+            Button(localizer, N("Difference"), MaterialIconKind.VectorDifference, paths.Difference),
+            Button(localizer, N("Intersection"), MaterialIconKind.VectorIntersection, paths.Intersection),
+            Button(localizer, N("Exclusion"), MaterialIconKind.SetNone, paths.Exclusion),
+            Button(localizer, N("Combine"), MaterialIconKind.VectorCombine, paths.Combine),
+        ];
+        GroupActions =
+        [
+            Button(localizer, N("Group"), MaterialIconKind.SelectGroup, objects.Group),
+            Button(localizer, N("Ungroup"), MaterialIconKind.Ungroup, objects.Ungroup),
+        ];
 
         _state.PropertyChanged += OnStateChanged;
     }
@@ -76,6 +93,13 @@ internal sealed class ToolbarViewModel : ViewModelBase
     public IReadOnlyList<ToolbarButtonViewModel> VerticalAlignActions { get; }
 
     public IReadOnlyList<ToolbarButtonViewModel> OtherActions { get; }
+
+    public IReadOnlyList<ToolbarButtonViewModel> PathActions { get; }
+
+    public IReadOnlyList<ToolbarButtonViewModel> GroupActions { get; }
+
+    /// <summary>The "Align to" dropdown next to the align buttons.</summary>
+    public AlignTargetViewModel AlignTo { get; }
 
     /// <summary>Two-way for the Select toggle. Unchecking has no effect, because one tool is always active.</summary>
     public bool IsSelectToolActive

@@ -43,6 +43,12 @@ internal sealed class AppSettings
     /// <summary>Whether recovery copies are written (raw JSON value). Missing means on.</summary>
     public JsonElement? Autosave { get; set; }
 
+    /// <summary>Whether the Properties panel of the desktop layout is shown (raw JSON value). Missing means shown.</summary>
+    public JsonElement? ShowPropertiesPanel { get; set; }
+
+    /// <summary>The wanted width of the Properties panel of the desktop layout (raw JSON value).</summary>
+    public JsonElement? PropertiesPanelWidth { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

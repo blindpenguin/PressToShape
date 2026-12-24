@@ -6,15 +6,36 @@ Project: PressToShape.App
 
 `internal sealed record AlignTargetItem : IEquatable<AlignTargetItem>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.cs:497-497`
+Source: `src/PressToShape.App/ViewModels/Editor/AlignTargetItem.cs:6-6`
 
-One entry of the Align to dropdown.
+One entry of the "Align to" dropdown.
 
 **Members**
 
-- `public AlignTargetItem(AlignTarget Target, string Display)` - One entry of the Align to dropdown.
+- `public AlignTargetItem(AlignTarget Target, string Display)` - One entry of the "Align to" dropdown.
 - `public string Display { get; init; }` - _(no documentation)_
 - `public AlignTarget Target { get; init; }` - _(no documentation)_
+
+## AlignTargetViewModel (class)
+
+`internal sealed class AlignTargetViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/AlignTargetViewModel.cs:10-50`
+
+The "Align to" choice. The Properties view and the desktop toolbar show it, and both follow the same remembered setting.
+
+**Members**
+
+- `public AlignTargetViewModel(AlignPreferences preferences, ILocalizer localizer)` - _(no documentation)_
+- `public IReadOnlyList<AlignTargetItem> Targets { get; }` - The entries of the dropdown, with translated names. Rebuilt when the language changes.
+- `public AlignTargetItem Choice { get; set; }` - What Align lines the objects up to. Two-way, and the setting is remembered.
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.AlignPreferences`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
 ## CanvasAreaViewModel (class)
 
@@ -580,7 +601,7 @@ State of the History tab: the start state and one row per step, oldest first. Th
 
 `internal partial sealed class InspectorViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:12-61`
+Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:12-65`
 
 State of the inspector: the selected tab and the view models of its tabs.
 
@@ -592,7 +613,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 - `public PlaceholderPanelViewModel Assets { get; }` - _(no documentation)_
 - `public HistoryViewModel History { get; }` - _(no documentation)_
 - `public InspectorTab SelectedTab { get; set; }` - _(no documentation)_
-- `public int SelectedTabIndex { get; set; }` - The selected tab as an index, for binding to a tab strip. Out-of-range values are ignored.
+- `public int SelectedTabIndex { get; set; }` - The selected tab as an index, for binding to the tab strip of the desktop inspector, which starts at Layers: Properties has its own panel there. Out-of-range values are ignored.
 - `public void ShowTab(InspectorTab tab)` - _(no documentation)_
 
 **Relationships**
@@ -1031,6 +1052,7 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
@@ -1126,8 +1148,8 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsItalic { get; set; }` - Whether the text is italic (all of them, for several). Setting it applies it.
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_
-- `public bool IsAlignedRight { get; }` - _(no documentation)_
 - `public NumberFieldViewModel X { get; }` - _(no documentation)_
+- `public bool IsAlignedRight { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Y { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Width { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Height { get; }` - _(no documentation)_
@@ -1147,13 +1169,13 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool ShowTransform { get; }` - _(no documentation)_
 - `public bool ShowAppearance { get; }` - _(no documentation)_
 - `public bool ShowPath { get; }` - _(no documentation)_
+- `public bool ShowCommandSections { get; set; }` - Whether the sections that only repeat commands (Align and Distribute, Path Operations, Quick Actions) are offered. The desktop layout turns this off, because its toolbar has them.
 - `public bool ShowAlign { get; }` - _(no documentation)_
 - `public bool ShowQuickActions { get; }` - _(no documentation)_
 - `public bool ShowPathOperations { get; }` - Whether the Path Operations section is shown: the tool has it and two or more objects are selected.
 - `public PathMenuCommands PathOperations { get; }` - The commands of the buttons of the Path Operations section. Each can run only when the same item of the Path menu can.
 - `public ObjectMenuCommands TransformCommands { get; }` - The commands behind the rotate, flip, align and distribute buttons.
-- `public IReadOnlyList<AlignTargetItem> AlignTargets { get; }` - The entries of the Align to dropdown, with translated names. Rebuilt when the language changes.
-- `public AlignTargetItem AlignTargetChoice { get; set; }` - What Align lines the objects up to. Two-way, and the setting is remembered.
+- `public AlignTargetViewModel AlignTo { get; }` - The "Align to" dropdown.
 - `public bool ShowHeader { get; }` - Whether the selection header is shown: any tool that has at least one section.
 - `public bool ShowNoPropertiesHint { get; }` - Whether the active tool has no properties, so a hint replaces the sections.
 - `public string Header { get; }` - "Nothing selected", "1 selected" or "N selected".
@@ -1166,9 +1188,9 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
-- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public void StartPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown as one step, if the opacity changed.
 

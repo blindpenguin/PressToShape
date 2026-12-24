@@ -5,7 +5,6 @@ Class: `PressToShape.App.Views.Editor.PropertiesView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (inferred): ViewLocator (registered in Application.DataTemplates at src/PressToShape.App/PressToShapeApp.axaml:10) picks views by name: 'ViewModel' is replaced by 'View' in the full type name, so PressToShape.App.ViewModels.Editor.PropertiesViewModel maps to PressToShape.App.Views.Editor.PropertiesView. Evidence: ContentControl Content binding at src/PressToShape.App/Views/Editor/InspectorView.axaml:26 (src/PressToShape.App/Views/Editor/InspectorView.axaml:26)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PropertiesViewColorTests.cs:29)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PropertiesViewCornersTests.cs:35)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PropertiesViewNodeTests.cs:190)
@@ -16,6 +15,7 @@ Class: `PressToShape.App.Views.Editor.PropertiesView`.
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PropertiesViewTextTests.cs:40)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PropertiesViewTransformTests.cs:41)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:159)
+- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/PropertiesView.axaml:1)
 
 ## Bindings
@@ -175,8 +175,8 @@ Class: `PressToShape.App.Views.Editor.PropertiesView`.
 - line 448: Button.Command = Binding `TransformCommands.AlignMiddle` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignMiddle` (verified), command
 - line 452: Button.Command = Binding `TransformCommands.AlignBottom` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignBottom` (verified), command
 - line 456: Button.Command = Binding `TransformCommands.DistributeVertically` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.DistributeVertically` (verified), command
-- line 462: ComboBox.ItemsSource = Binding `AlignTargets` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.AlignTargets` (verified)
-- line 462: ComboBox.SelectedItem = Binding `AlignTargetChoice` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.AlignTargetChoice` (verified)
+- line 462: ComboBox.ItemsSource = Binding `AlignTo.Targets` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Targets` (verified)
+- line 462: ComboBox.SelectedItem = Binding `AlignTo.Choice` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Choice` (verified)
 - line 466: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetItem.Display` (verified)
 - line 473: controls:CollapsibleSection.IsExpanded = Binding `IsPathOperationsExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsPathOperationsExpanded` (verified)
 - line 473: controls:CollapsibleSection.IsVisible = Binding `ShowPathOperations` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowPathOperations` (verified)

@@ -44,15 +44,19 @@ internal sealed partial class InspectorViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(SelectedTabIndex))]
     public partial InspectorTab SelectedTab { get; set; } = InspectorTab.Properties;
 
-    /// <summary>The selected tab as an index, for binding to a tab strip. Out-of-range values are ignored.</summary>
+    /// <summary>
+    /// The selected tab as an index, for binding to the tab strip of the desktop inspector, which starts at Layers: Properties has its own panel there.
+    /// Out-of-range values are ignored.
+    /// </summary>
     public int SelectedTabIndex
     {
-        get => (int)SelectedTab;
+        get => Math.Max(0, (int)SelectedTab - (int)InspectorTab.Layers);
         set
         {
-            if (Enum.IsDefined(typeof(InspectorTab), value))
+            var tab = InspectorTab.Layers + value;
+            if (value >= 0 && Enum.IsDefined(tab))
             {
-                SelectedTab = (InspectorTab)value;
+                SelectedTab = tab;
             }
         }
     }

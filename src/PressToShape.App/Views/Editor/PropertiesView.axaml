@@ -459,7 +459,7 @@
                             </Button>
                         </StackPanel>
                         <TextBlock Classes="label" Text="{loc:T 'Align to'}" />
-                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding AlignTargets}" SelectedItem="{Binding AlignTargetChoice}"
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding AlignTo.Targets}" SelectedItem="{Binding AlignTo.Choice}"
                                   ToolTip.Tip="{loc:T 'Align to'}" AutomationProperties.Name="{loc:T 'Align to'}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AlignTargetItem">

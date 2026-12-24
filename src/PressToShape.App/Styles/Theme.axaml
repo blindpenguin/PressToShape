@@ -160,6 +160,7 @@
     <x:Double x:Key="ToolButtonSize">36</x:Double>
     <x:Double x:Key="ToolbarButtonSize">32</x:Double>
     <x:Double x:Key="ToolbarHeight">48</x:Double>
+    <x:Double x:Key="ToolbarComboWidth">170</x:Double>
     <x:Double x:Key="StatusBarHeight">28</x:Double>
     <x:Double x:Key="RulerSize">20</x:Double>
     <x:Double x:Key="FieldHeight">28</x:Double>

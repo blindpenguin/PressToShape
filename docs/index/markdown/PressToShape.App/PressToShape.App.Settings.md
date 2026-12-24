@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-49`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-55`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -23,6 +23,8 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? ShowGuides { get; set; }` - Whether the ruler guides are shown and snapped to (raw JSON value). Missing means on.
 - `public JsonElement? AlignTarget { get; set; }` - What Align lines the objects up to: the text "selection" or "artboard" (raw JSON value). Missing or unknown means the selection.
 - `public JsonElement? Autosave { get; set; }` - Whether recovery copies are written (raw JSON value). Missing means on.
+- `public JsonElement? ShowPropertiesPanel { get; set; }` - Whether the Properties panel of the desktop layout is shown (raw JSON value). Missing means shown.
+- `public JsonElement? PropertiesPanelWidth { get; set; }` - The wanted width of the Properties panel of the desktop layout (raw JSON value).
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## ISettingsStore (interface)
@@ -50,6 +52,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.AlignPreferences`
 - Injected into `PressToShape.App.Workspace.AutosavePreferences`
+- Injected into `PressToShape.App.Workspace.PanelPreferences`
 - Injected into `PressToShape.App.Workspace.RecentFiles`
 - Injected into `PressToShape.App.Workspace.SnapPreferences`
 

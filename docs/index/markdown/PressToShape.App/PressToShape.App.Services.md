@@ -267,6 +267,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Services.DesktopAppShutdown`
 - Implemented by `PressToShape.App.Tests.CanvasAreaViewSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.DesktopShellKeyBindingTests.NoShutdown`
+- Implemented by `PressToShape.App.Tests.DesktopShellPanelTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.DesktopShellViewModelTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.CountingShutdown`
 - Implemented by `PressToShape.App.Tests.EditorShellViewModelRingTests.NoShutdown`
@@ -288,6 +289,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.TabletShellViewModelTests.FakeShutdown`
 - Implemented by `PressToShape.App.Tests.TabletStatusBarViewTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.TabletViewsTests.NoShutdown`
+- Implemented by `PressToShape.App.Tests.ToolbarViewTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.TranslationConsistencyTests.NoShutdown`
 - Injected into `PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`

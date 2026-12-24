@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Desktop;
 
@@ -18,12 +19,19 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
 
-        Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand, ObjectCommands);
+        // Properties has its own panel on the left, and the toolbar offers what its command sections would repeat.
+        Panels = new PanelPreferences(services.Settings);
+        Inspector.Properties.ShowCommandSections = false;
+        Inspector.ShowTab(InspectorTab.Layers);
+        Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand, ObjectCommands, PathCommands);
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
-        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands);
+        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, Panels, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands);
     }
 
     public MenuBarViewModel MenuBar { get; }
+
+    /// <summary>Visibility and wanted width of the Properties panel.</summary>
+    public PanelPreferences Panels { get; }
 
     public ToolbarViewModel Toolbar { get; }
 
@@ -41,6 +49,9 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
 
     [RelayCommand]
     private void FitArtboard() => FitToWindow();
+
+    [RelayCommand]
+    private void ToggleProperties() => Panels.ShowProperties = !Panels.ShowProperties;
 
     [RelayCommand]
     private void Quit() => _shutdown.Shutdown();
