@@ -1604,13 +1604,14 @@ _(no documentation)_
 
 `public sealed class DesktopShellPanelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-145`
+Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-160`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Panels_DefaultWindow_PropertiesLeftOfTheCanvasAndInspectorRight()` - _(no documentation)_
+- `public void Shortcuts_RightAfterTheWindowOpens_WorkWithoutAClick()` - _(no documentation)_
 - `public void F4_TogglesThePanelAndTheCanvasTakesItsSpace()` - _(no documentation)_
 - `public void NarrowWindow_ShrinksThePanelsButKeepsTheWantedWidth()` - _(no documentation)_
 - `public void SplitterKeys_SaveTheNewWidth()` - _(no documentation)_

@@ -68,6 +68,21 @@ public sealed class DesktopShellPanelTests
     });
 
     [Fact]
+    public void Shortcuts_RightAfterTheWindowOpens_WorkWithoutAClick() => HeadlessUi.Run(() =>
+    {
+        var (shell, _, window) = Show();
+
+        Press(window, Key.F4, PhysicalKey.F4);
+        window.KeyPress(Key.M, RawInputModifiers.None, PhysicalKey.M, "m");
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(shell.Panels.ShowProperties);
+        Assert.Equal(Tool.Rectangle, shell.State.ActiveTool);
+
+        window.Close();
+    });
+
+    [Fact]
     public void F4_TogglesThePanelAndTheCanvasTakesItsSpace() => HeadlessUi.Run(() =>
     {
         var (shell, view, window) = Show();

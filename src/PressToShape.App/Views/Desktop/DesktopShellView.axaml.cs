@@ -35,6 +35,13 @@ public partial class DesktopShellView : UserControl
         Watch(InspectorSplitter, InspectorColumn, width => _inspectorWidth = width);
     }
 
+    // The shortcuts only reach the shell while the focus is inside it, and nothing has the focus when the window opens.
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        Focus();
+    }
+
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);

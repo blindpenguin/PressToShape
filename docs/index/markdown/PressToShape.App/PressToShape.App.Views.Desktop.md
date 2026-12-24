@@ -19,7 +19,7 @@ Maps the view model flag IsCheckable to a radio toggle for menu items. Other ite
 
 `public partial class DesktopShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Desktop/DesktopShellView.axaml.cs:12-195`
+Source: `src/PressToShape.App/Views/Desktop/DesktopShellView.axaml.cs:12-202`
 
 _(no documentation)_
 
@@ -32,6 +32,7 @@ _(no documentation)_
 - `internal GridSplitter InspectorSplitter` _(generated)_ - _(no documentation)_
 - `public DesktopShellView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnLoaded(RoutedEventArgs e)` - _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `protected void OnKeyDown(KeyEventArgs e)` - Single-key tool shortcuts. The view only decides whether the key press is meant for the shell (no modifiers, no text field focused). The view model decides which tool it selects.
 
