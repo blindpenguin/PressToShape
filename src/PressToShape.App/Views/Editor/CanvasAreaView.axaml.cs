@@ -92,7 +92,9 @@ public partial class CanvasAreaView : UserControl
         }
 
         var properties = e.GetCurrentPoint(Viewport).Properties;
-        if (DataContext is not CanvasAreaViewModel viewModel || e.Pointer.Captured == Viewport)
+        // The pointer capture does not tell whether a drag is running: a press on the empty area around the artboard has the
+        // viewport itself as its source, so the pointer is captured to it before this handler runs.
+        if (DataContext is not CanvasAreaViewModel viewModel || _activeButton is not null)
         {
             return;
         }
@@ -266,6 +268,7 @@ public partial class CanvasAreaView : UserControl
             return;
         }
 
+        _activeButton = null;
         viewModel.Cancel();
     }
 

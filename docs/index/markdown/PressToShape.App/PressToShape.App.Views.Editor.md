@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class CanvasAreaView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-478`
+Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-481`
 
 _(no documentation)_
 

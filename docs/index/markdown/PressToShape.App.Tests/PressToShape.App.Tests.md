@@ -3949,6 +3949,19 @@ _(no documentation)_
 - `public void MoveAbove_DifferentParentsOrSameShape_DoesNothing()` - _(no documentation)_
 - `public void Constructor_NullState_Throws()` - _(no documentation)_
 
+## OffArtboardDrawingTests (class)
+
+`public sealed class OffArtboardDrawingTests`
+
+Source: `tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:18-65`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Interaction_DragFullyOffTheArtboard_CreatesTheShape()` - _(no documentation)_
+- `public void View_DragOffTheArtboard_CreatesTheShape(double x, double y)` - _(no documentation)_
+
 ## OpenSettingsCommandTests (class)
 
 `public sealed class OpenSettingsCommandTests`
