@@ -102,6 +102,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.GeneralSettingsPageViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.GradientViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ObjectRowViewModel`

@@ -8,15 +8,29 @@ Project: PressToShape.Core
 
 Source: `src/PressToShape.Core/Shapes/Appearance.cs:4-35`
 
-How a shape looks: solid fill, solid stroke and opacity. Values are validated on creation and on with.
+How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are validated on creation and on with.
 
 **Members**
 
 - `public Appearance Default { get; }` - The appearance of a new shape: a blue fill, a dark gray stroke of width 1 and full opacity.
-- `public Color? Fill { get; init; }` - Fill color, or null for no fill.
-- `public Color? Stroke { get; init; }` - Stroke color, or null for no stroke.
+- `public Paint? Fill { get; init; }` - What fills the shape, or null for no fill.
+- `public Paint? Stroke { get; init; }` - What strokes the shape, or null for no stroke.
 - `public double StrokeWidth { get; init; }` - Stroke width in document units. Finite and not negative. Zero is allowed.
 - `public double Opacity { get; init; }` - Opacity from 0 (invisible) to 1 (opaque).
+
+## BoxPoint (record)
+
+`public readonly record BoxPoint : IEquatable<BoxPoint>`
+
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:16-16`
+
+A point or a vector in fractions of the box of a shape: (0, 0) is the top left corner and (1, 1) the bottom right one.
+
+**Members**
+
+- `public BoxPoint(double X, double Y)` - A point or a vector in fractions of the box of a shape: (0, 0) is the top left corner and (1, 1) the bottom right one.
+- `public double X { get; init; }` - Fraction of the width.
+- `public double Y { get; init; }` - Fraction of the height.
 
 ## Color (record)
 
@@ -34,6 +48,11 @@ An sRGB color with 8 bits per channel. Alpha 255 is fully opaque.
 - `public byte G { get; init; }` - Green channel, 0 to 255.
 - `public byte R { get; init; }` - Red channel, 0 to 255.
 - `public Color FromRgb(byte r, byte g, byte b)` - Creates a fully opaque color from red, green and blue.
+
+**Relationships**
+
+- Injected into `PressToShape.Core.Shapes.GradientStop`
+- Injected into `PressToShape.Core.Shapes.SolidPaint`
 
 ## Corner (enum)
 
@@ -145,6 +164,67 @@ How the inside of a path is decided where it crosses itself.
 - `public NonZero` - A point is inside if the path winds around it at all (SVG nonzero).
 - `public EvenOdd` - A point is inside if a ray from it crosses the path an odd number of times (SVG evenodd).
 
+## GradientGeometry (class)
+
+`public static class GradientGeometry`
+
+Source: `src/PressToShape.Core/Shapes/GradientGeometry.cs:16-169`
+
+Where a gradient is on a shape, what color it has at a point, and what a new one looks like.
+
+**Members**
+
+- `public LinearGradientLine Resolve(LinearGradientPaint paint, Bounds box)` - The line of a linear gradient on a shape with this box.
+- `public RadialGradientEllipse Resolve(RadialGradientPaint paint, Bounds box)` - The ellipse of a radial gradient on a shape with this box.
+- `public (double X, double Y) ToPoint(BoxPoint point, Bounds box)` - The document position of a point given in fractions of the box.
+- `public BoxPoint ToFraction(double x, double y, Bounds box)` - The fractions of the box for a document position in the frame before the rotation.
+- `public (double X, double Y) Unrotate(double x, double y, Bounds box, double rotationDegrees)` - A document position in the frame of a shape before its rotation about the center of its box.
+- `public Color ColorAt(Paint paint, Bounds box, double rotationDegrees, double x, double y)` - The color that the paint has at a document position on a shape with this box and rotation.
+- `public Color ColorOfStops(GradientPaint paint, double position)` - The color of the gradient at a position. Before the first stop and after the last one their colors continue.
+- `public GradientPaint Default(bool isRadial, Color color, Bounds box)` - The gradient a flat color becomes: the color fading to transparent. A linear one goes from top to bottom, or along the line if the box has no height or width. A radial one is centered and reaches the edges of the box.
+
+## GradientPaint (record)
+
+`public abstract record GradientPaint : Paint, IEquatable<GradientPaint>`
+
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:22-69`
+
+A gradient. Its geometry is relative to the box of the shape before the rotation, so it follows the shape. Beyond its ends the colors of the first and the last stop continue.
+
+**Members**
+
+- `public int MinStops` - The smallest number of stops.
+- `public int MaxStops` - The largest number of stops.
+- `public ImmutableArray<GradientStop> Stops { get; init; }` - The stops, PressToShape.Core.Shapes.GradientPaint.MinStops to PressToShape.Core.Shapes.GradientPaint.MaxStops of them, ordered by position. Equal positions keep their order.
+- `public Color FlatColor { get; }` - The one color that stands for the paint: the color, or the color of the first stop of a gradient.
+- `public bool Equals(GradientPaint? other)` - Indicates whether the current object is equal to another object of the same type.
+- `public int GetHashCode()` - _(no documentation)_
+- `private protected BoxPoint Checked(BoxPoint point, string name)` - _(no documentation)_
+
+**Relationships**
+
+- Inherited by `PressToShape.Core.Shapes.LinearGradientPaint`
+- Inherited by `PressToShape.Core.Shapes.RadialGradientPaint`
+- Inherits `PressToShape.Core.Shapes.Paint`
+
+## GradientStop (record)
+
+`public readonly record GradientStop : IEquatable<GradientStop>`
+
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:11-11`
+
+A color of a gradient at a position.
+
+**Members**
+
+- `public GradientStop(double Position, Color Color)` - A color of a gradient at a position.
+- `public Color Color { get; init; }` - The color, whose alpha is the transparency of the stop.
+- `public double Position { get; init; }` - From 0 (the start) to 1 (the end).
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.Color`
+
 ## GroupShape (record)
 
 `public sealed record GroupShape : Shape, IEquatable<GroupShape>`
@@ -239,6 +319,39 @@ One laid-out line of a text.
 - `public string Text { get; init; }` - The characters of the line, without the line break.
 - `public double X { get; init; }` - Start of the line, relative to the left edge of the text's box, in document units. It follows the alignment.
 
+## LinearGradientLine (record)
+
+`public readonly record LinearGradientLine : IEquatable<LinearGradientLine>`
+
+Source: `src/PressToShape.Core/Shapes/GradientGeometry.cs:7-7`
+
+A linear gradient in document units, in the frame of the shape before its rotation.
+
+**Members**
+
+- `public LinearGradientLine(double StartX, double StartY, double EndX, double EndY)` - A linear gradient in document units, in the frame of the shape before its rotation.
+- `public double EndX { get; init; }` - _(no documentation)_
+- `public double EndY { get; init; }` - _(no documentation)_
+- `public double StartX { get; init; }` - _(no documentation)_
+- `public double StartY { get; init; }` - _(no documentation)_
+
+## LinearGradientPaint (record)
+
+`public sealed record LinearGradientPaint : GradientPaint, IEquatable<LinearGradientPaint>`
+
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:72-90`
+
+A gradient along a line. The bands are square to the line.
+
+**Members**
+
+- `public BoxPoint Start { get; init; }` - Where the first stop position is.
+- `public BoxPoint End { get; init; }` - Where the last stop position is.
+
+**Relationships**
+
+- Inherits `PressToShape.Core.Shapes.GradientPaint`
+
 ## LiveResult (class)
 
 `public sealed class LiveResult`
@@ -277,6 +390,18 @@ The shape of a live shape (see PressToShape.Core.Shapes.GroupShape.IsLive): its 
 - `public bool Contains(GroupShape live, double x, double y)` - Whether the point lies on the live shape: inside its result. For a large shape without a result yet it is whether a visible child lies there. A hole in the result, or a point where only a cut-out child lies, is not on it.
 - `public bool IsLarge(GroupShape live)` - Whether the visible children have more nodes than PressToShape.Core.PathOperations.BooleanEngine.BackgroundNodeLimit, so the result should be computed off the UI thread.
 - `public int NodeCount(GroupShape live)` - The nodes of the visible children (a rectangle counts as 8 and an ellipse as 4, the most they have as paths).
+
+## LiveShapeGradients (class)
+
+`public static class LiveShapeGradients`
+
+Source: `src/PressToShape.Core/Shapes/LiveShapeGradients.cs:10-67`
+
+Keeps the gradient of a live shape turned with it. A live shape has no rotation: its gradient is relative to the box of its result, so a rotation or a flip of its children has to be written into the gradient itself.
+
+**Members**
+
+- `public GroupShape Turned(GroupShape before, GroupShape after, Func<double, double, (double X, double Y)> map)` - Gives after the gradients of before, moved by the same rigid change as the children. The results of both are computed at once, however large they are.
 
 ## NodeHandleSide (enum)
 
@@ -331,6 +456,26 @@ The checks shared by PressToShape.Core.Shapes.PathNode and PressToShape.Core.Sha
 **Members**
 
 - `public void Check(double x, double y, double? inX, double? inY, double? outX, double? outY, NodeType type = Corner)` - Checks the anchor, the two optional handle points (each given with both numbers or with none) and the node type.
+
+## Paint (record)
+
+`public abstract record Paint : IEquatable<Paint>`
+
+Source: `src/PressToShape.Core/Shapes/Paint.cs:9-20`
+
+What fills or strokes a shape: a flat color (PressToShape.Core.Shapes.SolidPaint) or a gradient (PressToShape.Core.Shapes.GradientPaint). No paint is null. Paints are immutable and compare by content.
+
+**Members**
+
+- `public Color FlatColor { get; }` - The one color that stands for the paint: the color, or the color of the first stop of a gradient.
+- `public implicit operator Paint(Color color)` - A flat color as a paint.
+- `public implicit operator Paint?(Color? color)` - A flat color as a paint, or no paint.
+
+**Relationships**
+
+- Inherited by `PressToShape.Core.Shapes.GradientPaint`
+- Inherited by `PressToShape.Core.Shapes.SolidPaint`
+- Injected into `PressToShape.App.Workspace.ScreenShape`
 
 ## PathBuffer (class)
 
@@ -462,6 +607,47 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - Injected into `PressToShape.Core.Shapes.LiveResult`
 - Injected into `PressToShape.Core.Shapes.PathBuffer`
 
+## RadialGradientEllipse (record)
+
+`public readonly record RadialGradientEllipse : IEquatable<RadialGradientEllipse>`
+
+Source: `src/PressToShape.Core/Shapes/GradientGeometry.cs:13-13`
+
+A radial gradient in document units, in the frame of the shape before its rotation: the unit circle is mapped to the ellipse by x = CenterX + u * XX + v * YX and y = CenterY + u * XY + v * YY. The focal point is in the unit circle.
+
+**Members**
+
+- `public RadialGradientEllipse(double CenterX, double CenterY, double XX, double XY, double YX, double YY, double FocalX, double FocalY)` - A radial gradient in document units, in the frame of the shape before its rotation: the unit circle is mapped to the ellipse by x = CenterX + u * XX + v * YX and y = CenterY + u * XY + v * YY. The focal point is in the unit circle.
+- `public double CenterX { get; init; }` - _(no documentation)_
+- `public double CenterY { get; init; }` - _(no documentation)_
+- `public double FocalX { get; init; }` - _(no documentation)_
+- `public double FocalY { get; init; }` - _(no documentation)_
+- `public double XX { get; init; }` - _(no documentation)_
+- `public double XY { get; init; }` - _(no documentation)_
+- `public double YX { get; init; }` - _(no documentation)_
+- `public double YY { get; init; }` - _(no documentation)_
+
+## RadialGradientPaint (record)
+
+`public sealed record RadialGradientPaint : GradientPaint, IEquatable<RadialGradientPaint>`
+
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:95-144`
+
+A gradient from a focal point to an ellipse. The ellipse is the unit circle mapped by the center and the two axes.
+
+**Members**
+
+- `public double MaxFocal` - The farthest the focal point is from the center, in radii, so that all renderers draw it the same way.
+- `public BoxPoint Center { get; init; }` - The center of the ellipse.
+- `public BoxPoint AxisX { get; init; }` - From the center to the point of the ellipse where the unit circle has (1, 0).
+- `public BoxPoint AxisY { get; init; }` - From the center to the point of the ellipse where the unit circle has (0, 1).
+- `public BoxPoint Focal { get; init; }` - The focal point in the unit circle, not in the box: (0, 0) is the center. At most PressToShape.Core.Shapes.RadialGradientPaint.MaxFocal away from it, see PressToShape.Core.Shapes.RadialGradientPaint.ClampFocal.
+- `public BoxPoint ClampFocal(BoxPoint point)` - The nearest point that can be a focal point.
+
+**Relationships**
+
+- Inherits `PressToShape.Core.Shapes.GradientPaint`
+
 ## RectangleShape (record)
 
 `public sealed record RectangleShape : Shape, IEquatable<RectangleShape>`
@@ -580,13 +766,32 @@ Turns shapes into paths without changing how they look, so they can be edited no
 
 `public static class ShapeMirroring`
 
-Source: `src/PressToShape.Core/Shapes/ShapeMirroring.cs:7-49`
+Source: `src/PressToShape.Core/Shapes/ShapeMirroring.cs:7-66`
 
 Mirrors a single shape left to right in its own frame, before its rotation.
 
 **Members**
 
-- `public Shape MirrorX(Shape shape)` - The shape mirrored on the vertical axis through the middle of its own, unrotated box. The box, the rotation, the id, the appearance, the name and the flags stay as they are, so the caller decides where the shape sits and how it is turned. A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the same, and a text is not mirrored, because its glyphs must stay readable.
+- `public Shape MirrorX(Shape shape)` - The shape mirrored on the vertical axis through the middle of its own, unrotated box. The box, the rotation, the id, the appearance but for the geometry of gradients, the name and the flags stay as they are, so the caller decides where the shape sits and how it is turned. A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the same, and a text is not mirrored, because its glyphs must stay readable.
+
+## SolidPaint (record)
+
+`public sealed record SolidPaint : Paint, IEquatable<SolidPaint>`
+
+Source: `src/PressToShape.Core/Shapes/Paint.cs:24-28`
+
+A flat color.
+
+**Members**
+
+- `public SolidPaint(Color Color)` - A flat color.
+- `public Color Color { get; init; }` - The color.
+- `public Color FlatColor { get; }` - The one color that stands for the paint: the color, or the color of the first stop of a gradient.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.Color`
+- Inherits `PressToShape.Core.Shapes.Paint`
 
 ## SubPath (record)
 

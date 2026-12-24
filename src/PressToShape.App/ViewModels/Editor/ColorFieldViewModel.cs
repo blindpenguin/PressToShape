@@ -46,6 +46,9 @@ internal sealed partial class ColorFieldViewModel : ViewModelBase
     /// <summary>The color to show. White when there is no color, so the picker has a start value.</summary>
     [ObservableProperty] public partial Color Color { get; private set; } = Color.FromRgb(255, 255, 255);
 
+    /// <summary>What the swatch shows: the color or the gradient of the shapes, <c>null</c> for none or mixed.</summary>
+    [ObservableProperty] public partial Paint? Paint { get; private set; }
+
     /// <summary>Whether the field can be used: false without a selection.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsNone))]
@@ -54,17 +57,21 @@ internal sealed partial class ColorFieldViewModel : ViewModelBase
     /// <summary>Whether the picker is open and the user is changing the color.</summary>
     [ObservableProperty] public partial bool IsEditing { get; private set; }
 
-    /// <summary>Shows the color of the shapes. Ignored while the user is editing, so the preview is not overwritten.</summary>
-    public void SetValue(Color? color, bool mixed)
+    /// <summary>
+    /// Shows the paint of the shapes; <see cref="Color"/> of a gradient is its first stop. Ignored while the user is editing, so the preview
+    /// is not overwritten.
+    /// </summary>
+    public void SetValue(Paint? paint, bool mixed)
     {
         if (IsEditing)
         {
             return;
         }
 
-        HasColor = color is not null && !mixed;
+        Paint = mixed ? null : paint;
+        HasColor = paint is not null && !mixed;
         IsMixed = mixed;
-        if (color is { } value)
+        if (paint?.FlatColor is { } value)
         {
             Color = value;
         }
@@ -97,6 +104,7 @@ internal sealed partial class ColorFieldViewModel : ViewModelBase
         }
 
         Color = color;
+        Paint = color;
         HasColor = true;
         IsMixed = false;
         _changed = true;

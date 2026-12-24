@@ -142,7 +142,7 @@ Shows the settings inside the layout, for a platform without windows. The layout
 
 `internal partial sealed class TabletColorSwatchViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletColorSwatchViewModel.cs:18-82`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletColorSwatchViewModel.cs:19-95`
 
 The small color swatch at the bottom of the tablet tool column: the fill in the middle and the stroke as a ring around it. It shows what the Properties panel shows (the color of the selection, or of the next shape when nothing is selected) by reading the fill and stroke fields of the PressToShape.App.ViewModels.Editor.PropertiesViewModel, so there is one source of truth. A tap opens the Properties panel at its Appearance section, where the colors are edited.
 
@@ -154,6 +154,8 @@ The small color swatch at the bottom of the tablet tool column: the fill in the 
 - `public bool HasFill { get; }` - Whether the fill has a color. False for no fill and for a selection with different fills.
 - `public Color StrokeColor { get; }` - The stroke color. Only meaningful while PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasStroke is true.
 - `public bool HasStroke { get; }` - Whether the stroke has a color. False for no stroke and for a selection with different strokes.
+- `public Paint? FillPaint { get; }` - What the middle square shows: the fill color or gradient.
+- `public Paint? StrokePaint { get; }` - What the ring shows: the stroke color or gradient.
 - `public string Name { get; }` - The translated name, used as the tooltip and as the accessible name.
 
 **Relationships**

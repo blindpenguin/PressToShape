@@ -811,6 +811,7 @@ internal sealed partial class DocumentCanvasControl : Control
             context.DrawEllipse(brush, null, center, size * 0.2, size * 0.2);
         }
 
+        DrawGradientHandles(context, overlay, brush, pen, size);
         DrawMirrorAxes(context, overlay, size);
         DrawGeneratorHandles(context, overlay, pen, size);
         DrawGeneratorLabel(context, overlay);
@@ -896,11 +897,9 @@ internal sealed partial class DocumentCanvasControl : Control
             return;
         }
 
-        IBrush? fill = shape.Fill is { } fillColor ? new ImmutableSolidColorBrush(ToAvalonia(fillColor)) : null;
-        IPen? pen = shape.Stroke is { } strokeColor
-            ? new ImmutablePen(new ImmutableSolidColorBrush(ToAvalonia(strokeColor)), shape.StrokeWidth)
-            : null;
         var bounds = new Rect(shape.X, shape.Y, shape.Width, shape.Height);
+        var fill = PaintBrushes.Create(shape.Fill, bounds);
+        IPen? pen = PaintBrushes.Create(shape.Stroke, bounds) is { } stroke ? new ImmutablePen(stroke, shape.StrokeWidth) : null;
 
         if (shape.Type == ScreenShapeType.Ellipse)
         {
@@ -925,14 +924,15 @@ internal sealed partial class DocumentCanvasControl : Control
             return;
         }
 
-        if (shape.Fill is { } fillColor)
+        var bounds = new Rect(shape.X, shape.Y, shape.Width, shape.Height);
+        if (PaintBrushes.Create(shape.Fill, bounds) is { } fill)
         {
-            context.DrawGeometry(new ImmutableSolidColorBrush(ToAvalonia(fillColor)), null, ToGeometry(outline, shape, forFill: true));
+            context.DrawGeometry(fill, null, ToGeometry(outline, shape, forFill: true));
         }
 
-        if (shape.Stroke is { } strokeColor)
+        if (PaintBrushes.Create(shape.Stroke, bounds) is { } stroke)
         {
-            var pen = new ImmutablePen(new ImmutableSolidColorBrush(ToAvalonia(strokeColor)), shape.StrokeWidth);
+            var pen = new ImmutablePen(stroke, shape.StrokeWidth);
             context.DrawGeometry(null, pen, ToGeometry(outline, shape, forFill: false));
         }
     }
@@ -985,12 +985,11 @@ internal sealed partial class DocumentCanvasControl : Control
     // so only its stroke is shown: a dot for a point, a line for a segment.
     private static void DrawDegenerateShape(DrawingContext context, ScreenShape shape)
     {
-        if (shape.Stroke is not { } strokeColor)
+        if (PaintBrushes.Create(shape.Stroke, new Rect(shape.X, shape.Y, shape.Width, shape.Height)) is not { } brush)
         {
             return;
         }
 
-        var brush = new ImmutableSolidColorBrush(ToAvalonia(strokeColor));
         if (shape.Width == 0 && shape.Height == 0)
         {
             context.DrawEllipse(brush, null, new Point(shape.X, shape.Y), shape.StrokeWidth / 2, shape.StrokeWidth / 2);
@@ -1003,5 +1002,5 @@ internal sealed partial class DocumentCanvasControl : Control
             new Point(shape.X + shape.Width, shape.Y + shape.Height));
     }
 
-    private static Color ToAvalonia(CoreColor color) => Color.FromArgb(color.A, color.R, color.G, color.B);
+    internal static Color ToAvalonia(CoreColor color) => Color.FromArgb(color.A, color.R, color.G, color.B);
 }

@@ -135,6 +135,38 @@ A deterministic outliner for tests: one square contour for each character that i
 
 - Implements `PressToShape.Core.Shapes.ITextOutliner`
 
+## GradientGeometryTests (class)
+
+`public class GradientGeometryTests`
+
+Source: `tests/PressToShape.Core.Tests/GradientGeometryTests.cs:7-74`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ColorAt_Linear_InterpolatesAndPads(double x, byte red)` - _(no documentation)_
+- `public void ColorAt_RotatedShape_TurnsTheGradient()` - _(no documentation)_
+- `public void ColorAt_Radial_GrowsFromTheCenter()` - _(no documentation)_
+- `public void ColorAt_RadialFocal_StartsAtTheFocalPoint()` - _(no documentation)_
+- `public void Default_Box_FadesFromTopToBottom()` - _(no documentation)_
+- `public void Default_FlatLine_RunsAlongTheLine()` - _(no documentation)_
+- `public void ToFraction_IsTheReverseOfToPoint()` - _(no documentation)_
+
+## GradientTransformTests (class)
+
+`public class GradientTransformTests`
+
+Source: `tests/PressToShape.Core.Tests/GradientTransformTests.cs:7-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MirrorX_Linear_MirrorsThePoints()` - _(no documentation)_
+- `public void MirrorX_Text_KeepsTheGradient()` - _(no documentation)_
+- `public void Generator_Copies_KeepTheGradientUnlessTheListColorsThem(bool hasColors)` - _(no documentation)_
+
 ## MaskCommandRulesTests (class)
 
 `public class MaskCommandRulesTests`
@@ -258,3 +290,20 @@ _(no documentation)_
 - `public void RemoveShapes_AllContent_RemovesGroupWithMask()` - _(no documentation)_
 - `public void RemoveShapes_SomeContent_KeepsMaskGroup()` - _(no documentation)_
 - `public void RemoveShapes_MaskOfAnInnerMaskThatIsTheOuterMask_KeepsOuterMask()` - _(no documentation)_
+
+## PaintTests (class)
+
+`public class PaintTests`
+
+Source: `tests/PressToShape.Core.Tests/PaintTests.cs:8-68`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Equals_SameContent_IsTrue()` - _(no documentation)_
+- `public void Equals_OtherStopOrGeometry_IsFalse()` - _(no documentation)_
+- `public void Stops_Unsorted_AreSorted()` - _(no documentation)_
+- `public void Stops_WrongCount_Throws(int count)` - _(no documentation)_
+- `public void Stops_BadPosition_Throws(double position)` - _(no documentation)_
+- `public void Focal_OutsideEllipse_ThrowsAndCanBeClamped()` - _(no documentation)_

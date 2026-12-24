@@ -11,4 +11,7 @@ internal enum ColorPickTarget
 
     /// <summary>The stroke.</summary>
     Stroke,
+
+    /// <summary>The selected gradient stop.</summary>
+    Stop,
 }

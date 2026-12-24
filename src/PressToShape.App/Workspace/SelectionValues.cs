@@ -47,8 +47,8 @@ internal readonly record struct Mixed<T>(T Value, bool IsMixed)
 /// <param name="Height">Height of the frame.</param>
 /// <param name="Rotation">Rotation in degrees. 0 for several shapes.</param>
 /// <param name="IsSingle">Whether exactly one shape is selected.</param>
-/// <param name="Fill">Fill color, <c>null</c> inside means no fill.</param>
-/// <param name="Stroke">Stroke color, <c>null</c> inside means no stroke.</param>
+/// <param name="Fill">Fill color or gradient, <c>null</c> inside means no fill.</param>
+/// <param name="Stroke">Stroke color or gradient, <c>null</c> inside means no stroke.</param>
 /// <param name="StrokeWidth">Stroke width.</param>
 /// <param name="Opacity">Opacity from 0 to 1.</param>
 internal sealed record SelectionValues(
@@ -58,8 +58,8 @@ internal sealed record SelectionValues(
     double Height,
     double Rotation,
     bool IsSingle,
-    Mixed<Color?> Fill,
-    Mixed<Color?> Stroke,
+    Mixed<Paint?> Fill,
+    Mixed<Paint?> Stroke,
     Mixed<double> StrokeWidth,
     Mixed<double> Opacity)
 {
@@ -82,8 +82,8 @@ internal sealed record SelectionValues(
             frame.Height,
             frame.Rotation,
             frame.IsSingle,
-            Mixed<Color?>.Of(leaves.Select(s => s.Appearance.Fill)),
-            Mixed<Color?>.Of(leaves.Select(s => s.Appearance.Stroke)),
+            Mixed<Paint?>.Of(leaves.Select(s => s.Appearance.Fill)),
+            Mixed<Paint?>.Of(leaves.Select(s => s.Appearance.Stroke)),
             Mixed<double>.Of(leaves.Select(s => s.Appearance.StrokeWidth)),
             Mixed<double>.Of(leaves.Select(s => s.Appearance.Opacity)));
     }

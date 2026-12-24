@@ -28,6 +28,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     private bool _touchMoved;
     private bool _touchGestureFlagged;
     private HandleType? _hoverHandle;
+    private bool _hoverGradient;
     private bool _hoverNodeTarget;
 
     private bool _panning;
@@ -94,7 +95,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
     public SelectionOverlay Overlay => WithMirrorHint(WithGeneratorHint(
-        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy)));
+        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
+            _state.GradientSlot, _state.SelectedStop, _state.StopShapeId)));
 
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
     /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>
@@ -160,6 +162,17 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 return CanvasCursorType.Eyedropper;
             }
 
+            // A closed hand while a gradient handle is dragged, an open hand over one.
+            if (_interaction.IsGradientHandleDragging)
+            {
+                return CanvasCursorType.ClosedHand;
+            }
+
+            if (_hoverGradient && _state.ActiveTool == Tool.Gradient && !_interaction.IsGradientDragging)
+            {
+                return CanvasCursorType.OpenHand;
+            }
+
             // The node tools: a closed hand while a node, handle or segment is dragged, an open hand over something that can be grabbed.
             if (_interaction.IsNodeDragging)
             {
@@ -173,7 +186,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
             return _state.ActiveTool switch
             {
-                Tool.Rectangle or Tool.Ellipse or Tool.Pen => CanvasCursorType.Crosshair,
+                Tool.Rectangle or Tool.Ellipse or Tool.Pen or Tool.Gradient => CanvasCursorType.Crosshair,
                 Tool.Eyedropper => CanvasCursorType.Eyedropper,
                 Tool.Hand => CanvasCursorType.OpenHand,
                 Tool.Zoom => IsAltHeld ? CanvasCursorType.MagnifierMinus : CanvasCursorType.Magnifier,
@@ -536,6 +549,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         SetCopyHover(overCopy, overMarker);
         SetHover(_panning || overGenerator is not null || overCopy is not null || overMarker != CopyEndType.None ? null : _interaction.HoverHandle(ToDocumentX(screenX), ToDocumentY(screenY)));
         SetNodeHover(_panning ? null : _interaction.IsOverNodeTarget(ToDocumentX(screenX), ToDocumentY(screenY)));
+        SetGradientHover(!_panning && _interaction.IsOverGradientHandle(ToDocumentX(screenX), ToDocumentY(screenY)));
         SetGuideHover(screenX, screenY);
     }
 
@@ -547,6 +561,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         SetCopyHover(null, CopyEndType.None);
         SetHover(null);
         SetNodeHover(null);
+        SetGradientHover(false);
         SetGuideHover(null);
     }
 
@@ -574,7 +589,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();
@@ -739,6 +754,15 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         NotifyScrollChanged();
     }
 
+    private void SetGradientHover(bool over)
+    {
+        if (_hoverGradient != over)
+        {
+            _hoverGradient = over;
+            OnPropertyChanged(nameof(CursorType));
+        }
+    }
+
     private void SetNodeHover(bool? over)
     {
         var value = over ?? false;
@@ -844,6 +868,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
                 SetHover(null);
                 OnPropertyChanged(nameof(CursorType));
+                NotifyOverlayChanged();
+                break;
+            case nameof(EditorState.GradientSlot):
+            case nameof(EditorState.SelectedStop):
+            case nameof(EditorState.StopShapeId):
                 NotifyOverlayChanged();
                 break;
             case nameof(EditorState.EditedCopy):

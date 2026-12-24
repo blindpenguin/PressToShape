@@ -261,7 +261,7 @@ _(no documentation)_
 
 `public class CanvasAreaViewModelLongPressTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelLongPressTests.cs:12-251`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelLongPressTests.cs:12-272`
 
 _(no documentation)_
 
@@ -282,6 +282,7 @@ _(no documentation)_
 - `public void Tick_OnEmptyCanvas_OpensTheEmptyCanvasRing()` - _(no documentation)_
 - `public void Cancel_PenPressThenCaptureLost_StopsTheWatchAndTheRingStaysClosed()` - _(no documentation)_
 - `public void Tick_PenPressWithoutCancel_StillOpensTheRing()` - _(no documentation)_
+- `public void Tick_EyedropperHeld_TakesTheWholeGradient_WithoutARing()` - _(no documentation)_
 
 ## CanvasAreaViewModelNodeTests (class)
 
@@ -1831,6 +1832,24 @@ _(no documentation)_
 - `public void ClipGroup_HiddenBase_DrawsNothing()` - _(no documentation)_
 - `public void ClipGroup_GroupBase_ClipsToEveryPart()` - _(no documentation)_
 
+## DocumentCanvasControlGradientTests (class)
+
+`public class DocumentCanvasControlGradientTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlGradientTests.cs:17-162`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Linear_FadesAcrossTheShape()` - _(no documentation)_
+- `public void Linear_RotatedShape_TurnsWithIt()` - _(no documentation)_
+- `public void Radial_StartsAtTheFocalPoint()` - _(no documentation)_
+- `public void Stroke_TakesTheGradient()` - _(no documentation)_
+- `public void Clip_GroupContent_KeepsTheGradient()` - _(no documentation)_
+- `public void OpacityMask_GradientGivesASoftFade()` - _(no documentation)_
+- `public void Text_LaterLines_ContinueTheGradient()` - _(no documentation)_
+
 ## DocumentCanvasControlGridTests (class)
 
 `public sealed class DocumentCanvasControlGridTests`
@@ -3103,6 +3122,113 @@ _(no documentation)_
 - `public void Of_RunWithoutGlyphs_IsZero()` - _(no documentation)_
 - `public void Of_ZeroAdvanceGlyphs_IsZero()` - _(no documentation)_
 
+## GradientColorFieldTests (class)
+
+`public class GradientColorFieldTests`
+
+Source: `tests/PressToShape.App.Tests/GradientColorFieldTests.cs:8-37`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SetValue_Gradient_ShowsItAndItsFirstColor()` - _(no documentation)_
+- `public void SetValue_Mixed_ShowsNoPaint()` - _(no documentation)_
+
+## GradientEyedropperTests (class)
+
+`public class GradientEyedropperTests`
+
+Source: `tests/PressToShape.App.Tests/GradientEyedropperTests.cs:11-98`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Click_OnAGradient_TakesTheColorAtThePoint()` - _(no documentation)_
+- `public void CtrlClick_TakesTheWholeGradient(bool shift)` - _(no documentation)_
+- `public void Touch_PicksOnRelease_AndALongPressTakesTheWholeGradient()` - _(no documentation)_
+- `public void StopPick_SetsTheSelectedStop_AlsoWithCtrl()` - _(no documentation)_
+
+## GradientInteractionTests (class)
+
+`public class GradientInteractionTests`
+
+Source: `tests/PressToShape.App.Tests/GradientInteractionTests.cs:9-187`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Drag_WithSeveralShapes_SetsEveryOneRelativeToItsBox_AsOneStep()` - _(no documentation)_
+- `public void Drag_NearBoxPoints_SnapsToThem()` - _(no documentation)_
+- `public void Drag_WithShift_KeepsStepsOf45Degrees()` - _(no documentation)_
+- `public void DragHandle_ChangesThatShapeOnly()` - _(no documentation)_
+- `public void Click_OnTheLine_AddsAStop_ThatCanBeDraggedAndDeleted()` - _(no documentation)_
+- `public void Abort_DuringADrag_PutsTheGradientBack()` - _(no documentation)_
+- `public void Drag_WithNothingSelected_SelectsTheShapeAndSetsIt()` - _(no documentation)_
+- `public void RadialHandles_MoveTurnAndSetTheFocalPoint()` - _(no documentation)_
+- `public void Drag_FlatStroke_WithTheStrokeSlot_MakesAStrokeGradient()` - _(no documentation)_
+
+## GradientOverlayTests (class)
+
+`public class GradientOverlayTests`
+
+Source: `tests/PressToShape.App.Tests/GradientOverlayTests.cs:9-64`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Linear_HasTheEndsAndTheInnerStops_AtScreenPositions()` - _(no documentation)_
+- `public void RotatedShape_TurnsTheHandles()` - _(no documentation)_
+- `public void OtherTools_HaveNoGradientHandles()` - _(no documentation)_
+- `public void FlatFill_HasNoHandles()` - _(no documentation)_
+
+## GradientStopBarTests (class)
+
+`public class GradientStopBarTests`
+
+Source: `tests/PressToShape.App.Tests/GradientStopBarTests.cs:16-82`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Press_BetweenStops_AddsOne_AndDraggingMovesIt()` - _(no documentation)_
+- `public void Keys_MoveAndDeleteTheSelectedStop()` - _(no documentation)_
+- `public void AddStop_AtTheLimit_DoesNothing()` - _(no documentation)_
+
+## GradientToolTests (class)
+
+`public class GradientToolTests`
+
+Source: `tests/PressToShape.App.Tests/GradientToolTests.cs:8-24`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Overlay_WithTheGradientTool_HasOutlinesButNoSelectionHandles()` - _(no documentation)_
+
+## GradientViewModelTests (class)
+
+`public class GradientViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/GradientViewModelTests.cs:12-131`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SetType_Linear_FadesFromTheColorToTransparentOnEveryShape()` - _(no documentation)_
+- `public void SetType_RadialAndBack_KeepsStops_AndFlatTakesTheFirstColor()` - _(no documentation)_
+- `public void SetType_NothingSelected_SetsTheDefaultOnly()` - _(no documentation)_
+- `public void AddMoveDeleteStop_KeepsTheOrderAndTheSelection()` - _(no documentation)_
+- `public void Preview_ThenCommit_IsOneStep()` - _(no documentation)_
+- `public void Angle_Typed_TurnsTheLineOfEachShape()` - _(no documentation)_
+- `public void StopSlot_Stroke_LeavesTheFill()` - _(no documentation)_
+
 ## GridLinesTests (class)
 
 `public sealed class GridLinesTests`
@@ -3208,7 +3334,7 @@ The application of the headless UI tests: the real theme and control styles, but
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-247`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-250`
 
 _(no documentation)_
 
@@ -3612,6 +3738,20 @@ _(no documentation)_
 - `public void Run_ThatFails_IsReportedAndNotBusy()` - _(no documentation)_
 - `public void Retain_ShapeThatIsGone_CancelsItsRunAndForgetsItsPath()` - _(no documentation)_
 - `public void Retain_ShapeThatStays_KeepsItsRun()` - _(no documentation)_
+
+## LiveShapeTurnsTests (class)
+
+`public class LiveShapeTurnsTests`
+
+Source: `tests/PressToShape.App.Tests/LiveShapeTurnsTests.cs:10-74`
+
+_(no documentation)_
+
+**Members**
+
+- `public void RotateQuarter_LiveShape_TurnsTheGradient()` - _(no documentation)_
+- `public void Flip_LiveShape_MirrorsTheGradient()` - _(no documentation)_
+- `public void SetRotation_HalfTurn_TurnsTheGradient()` - _(no documentation)_
 
 ## LocalFileStoreTests (class)
 
@@ -6912,7 +7052,7 @@ _(no documentation)_
 
 `public class ToolDefinitionsTests`
 
-Source: `tests/PressToShape.App.Tests/ToolDefinitionsTests.cs:7-70`
+Source: `tests/PressToShape.App.Tests/ToolDefinitionsTests.cs:7-71`
 
 _(no documentation)_
 
@@ -6977,7 +7117,7 @@ _(no documentation)_
 - `public void All_ContainsEveryToolExactlyOnce()` - _(no documentation)_
 - `public void Of_ForEveryTool_ReturnsTheGroupThatHoldsIt()` - _(no documentation)_
 - `public void DefaultTool_IsTheFirstToolOfTheGroup()` - _(no documentation)_
-- `public void IsGroup_IsFalseOnlyForTextAndEyedropper()` - _(no documentation)_
+- `public void IsGroup_IsFalseOnlyForText()` - _(no documentation)_
 
 ## ToolbarOverflowTests (class)
 

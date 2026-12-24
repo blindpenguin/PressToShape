@@ -1,3 +1,4 @@
+using PressToShape.Core.Shapes;
 using System;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -43,6 +44,12 @@ internal sealed partial class TabletColorSwatchViewModel : LocalizedViewModel
     /// <summary>Whether the stroke has a color. False for no stroke and for a selection with different strokes.</summary>
     public bool HasStroke => _properties.Stroke.HasColor;
 
+    /// <summary>What the middle square shows: the fill color or gradient.</summary>
+    public Paint? FillPaint => _properties.Fill.Paint;
+
+    /// <summary>What the ring shows: the stroke color or gradient.</summary>
+    public Paint? StrokePaint => _properties.Stroke.Paint;
+
     /// <summary>The translated name, used as the tooltip and as the accessible name.</summary>
     public string Name => Localizer.T(N("Fill and stroke color"));
 
@@ -64,6 +71,9 @@ internal sealed partial class TabletColorSwatchViewModel : LocalizedViewModel
             case nameof(ColorFieldViewModel.HasColor):
                 OnPropertyChanged(nameof(HasFill));
                 break;
+            case nameof(ColorFieldViewModel.Paint):
+                OnPropertyChanged(nameof(FillPaint));
+                break;
         }
     }
 
@@ -76,6 +86,9 @@ internal sealed partial class TabletColorSwatchViewModel : LocalizedViewModel
                 break;
             case nameof(ColorFieldViewModel.HasColor):
                 OnPropertyChanged(nameof(HasStroke));
+                break;
+            case nameof(ColorFieldViewModel.Paint):
+                OnPropertyChanged(nameof(StrokePaint));
                 break;
         }
     }

@@ -88,6 +88,9 @@ internal sealed record SelectionOverlay(
     /// <summary>The name of the hovered or dragged axis handle, or <c>null</c>.</summary>
     public ScreenLabel? MirrorLabel { get; init; }
 
+    /// <summary>The gradient handles of the selected shapes (Gradient tool only).</summary>
+    public IReadOnlyList<ScreenGradient> Gradients { get; init; } = [];
+
     /// <summary>The side of a handle in screen pixels.</summary>
     public const double HandleSize = 8;
 
@@ -114,13 +117,22 @@ internal sealed record SelectionOverlay(
         double originX,
         double originY,
         SelectionBox? selectionBox = null,
-        Guid? enteredGroupId = null, CopyEndType editedCopy = CopyEndType.None)
+        Guid? enteredGroupId = null,
+        CopyEndType editedCopy = CopyEndType.None,
+        PaintSlot slot = PaintSlot.Fill,
+        int selectedStop = 0,
+        Guid? stopShapeId = null)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(selectedIds);
 
         var ids = selectedIds.ToList();
         var overlay = BuildSelection(document, ids, tool, zoomPercent, originX, originY, selectionBox, enteredGroupId, editedCopy);
+        if (tool == Tool.Gradient)
+        {
+            overlay = overlay with { Gradients = BuildGradients(document, ids, slot, selectedStop, stopShapeId, zoomPercent, originX, originY) };
+        }
+
         if (Workspace.MirrorHandles.Current(document, ids, enteredGroupId) is not { Mirror: { } settings } mirror)
         {
             return overlay;
@@ -141,6 +153,48 @@ internal sealed record SelectionOverlay(
                     .ToList()
                 : [],
         };
+    }
+
+    private static List<ScreenGradient> BuildGradients(
+        Document document,
+        IReadOnlyList<Guid> selectedIds,
+        PaintSlot slot,
+        int selectedStop,
+        Guid? stopShapeId,
+        double zoomPercent,
+        double originX,
+        double originY)
+    {
+        ScreenPoint ToScreen(GradientHandle handle) =>
+            new(CanvasMapping.ToScreen(handle.X, originX, zoomPercent), CanvasMapping.ToScreen(handle.Y, originY, zoomPercent));
+
+        return Workspace.GradientHandles.Shapes(document, selectedIds, slot).Select(shape =>
+        {
+            var paint = (GradientPaint)Workspace.GradientHandles.PaintOf(shape, slot)!;
+            var handles = Workspace.GradientHandles.Positions(shape, paint);
+            var box = Workspace.GradientHandles.BoxOf(shape);
+            var (from, to) = Workspace.GradientHandles.Line(paint, box);
+
+            ScreenPoint Turned((double X, double Y) point)
+            {
+                var (x, y) = Workspace.GradientHandles.ToDocument(shape, box, point.X, point.Y);
+                return new ScreenPoint(CanvasMapping.ToScreen(x, originX, zoomPercent), CanvasMapping.ToScreen(y, originY, zoomPercent));
+            }
+
+            var lines = new List<ScreenLine> { new(Turned(from), Turned(to)) };
+            if (paint is RadialGradientPaint)
+            {
+                lines.Add(new ScreenLine(Turned(from), ToScreen(handles.First(handle => handle.Type == GradientHandleType.AxisY))));
+            }
+
+            return new ScreenGradient(lines, handles
+                .Select(handle => new ScreenGradientHandle(
+                    handle.Type,
+                    ToScreen(handle),
+                    handle.Type == GradientHandleType.Stop ? paint.Stops[handle.Stop].Color : null,
+                    shape.Id == stopShapeId && handle.Stop == selectedStop))
+                .ToList());
+        }).ToList();
     }
 
     private static SelectionOverlay BuildSelection(

@@ -18,6 +18,7 @@ internal static class ToolDefinitions
         new(Tool.Rectangle, N("Rectangle"), 'M', MaterialIconKind.SquareRoundedOutline),
         new(Tool.Ellipse, N("Ellipse"), 'L', MaterialIconKind.EllipseOutline),
         new(Tool.Eyedropper, N("Eyedropper"), 'I', MaterialIconKind.Eyedropper),
+        new(Tool.Gradient, N("Gradient"), 'G', MaterialIconKind.GradientHorizontal),
         new(Tool.Hand, N("Hand"), 'H', MaterialIconKind.HandBackLeftOutline),
         new(Tool.Zoom, N("Zoom"), 'Z', MaterialIconKind.Magnify),
     ];

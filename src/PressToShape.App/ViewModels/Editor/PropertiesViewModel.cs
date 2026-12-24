@@ -96,6 +96,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             color => SetColorNow(HistoryStepType.ChangeStroke, color, appearance => appearance with { Stroke = color }));
 
         Palette = new PaletteViewModel(_state, Fill, Stroke);
+        Gradient = new GradientViewModel(_state, localizer);
 
         Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);
         Mirror = mirrors is null ? null : new MirrorPanelViewModel(_state, mirrors, localizer);
@@ -103,6 +104,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
+        _state.PaintPicked += OnPaintPicked;
         AlignTo = new AlignTargetViewModel(_state.Align, localizer);
         RefreshValues();
     }
@@ -122,6 +124,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     /// <summary>The opacity from 0 to 100.</summary>
     public NumberFieldViewModel OpacityPercent { get; }
+
+    /// <summary>The paint types and the gradient stops.</summary>
+    public GradientViewModel Gradient { get; }
 
     public ColorFieldViewModel Fill { get; }
 
@@ -303,10 +308,35 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     // A picked color is applied like one chosen in the picker: one step for a selection, the defaults without one.
     private void OnColorPicked(ColorPickTarget target, Color color)
     {
+        if (target == ColorPickTarget.Stop)
+        {
+            Gradient.StopColor.SetColor(color);
+            AddRecent(color);
+            return;
+        }
+
         var field = target == ColorPickTarget.Stroke ? Stroke : Fill;
+        // A gradient is replaced even by the color of its first stop, which the picker path would take for no change.
+        if (field.Paint is GradientPaint)
+        {
+            field.SetColor(color);
+            AddRecent(color);
+            return;
+        }
+
         field.BeginEdit();
         field.Update(color);
         field.EndEdit();
+    }
+
+    // Each selected shape gets the paint, fitted to its own box; without a selection it becomes the default.
+    private void OnPaintPicked(ColorPickTarget target, Paint paint)
+    {
+        var toStroke = target == ColorPickTarget.Stroke;
+        SetColorNow(
+            toStroke ? HistoryStepType.ChangeStroke : HistoryStepType.ChangeFill,
+            null,
+            appearance => toStroke ? appearance with { Stroke = paint } : appearance with { Fill = paint });
     }
 
     // A group has no rotation of its own, and resetting would turn the shapes inside it, so a selection with a group cannot be reset.

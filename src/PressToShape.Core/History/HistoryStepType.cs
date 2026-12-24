@@ -301,4 +301,7 @@ public enum HistoryStepType
 
     /// <summary>A clip group was made from shapes.</summary>
     MakeClipGroup,
+
+    /// <summary>The stops or the direction of a gradient were changed.</summary>
+    ChangeGradient,
 }

@@ -45,7 +45,7 @@ public static partial class SvgExport
 
         using (var writer = XmlWriter.Create(stream, settings))
         {
-            var context = new Writing(measurer, new StrongBox<int>());
+            var context = new Writing(measurer, new StrongBox<int>(), new StrongBox<int>());
             writer.WriteStartDocument();
             writer.WriteStartElement("svg", SvgNamespace);
             writer.WriteAttributeString("xmlns", "inkscape", null, InkscapeNamespace);
@@ -124,11 +124,19 @@ public static partial class SvgExport
             return;
         }
 
+        if (shape is GroupShape plain)
+        {
+            WriteGroup(writer, plain, context);
+            return;
+        }
+
+        // The gradients are defined before the element that uses them.
+        var painted = context.Painted(shape.Appearance);
+        var fill = context.IsGeometry ? null : WriteFillOrStroke(writer, painted.Fill, shape, context);
+        var stroke = context.IsGeometry || painted.StrokeWidth <= 0 ? null : WriteFillOrStroke(writer, painted.Stroke, shape, context);
+
         switch (shape)
         {
-            case GroupShape group:
-                WriteGroup(writer, group, context);
-                return;
             case RectangleShape { EffectiveRadii.IsUniform: false } rounded:
                 // SVG has one radius for all corners of a rect, so different radii are written as a path with arcs.
                 writer.WriteStartElement("path", SvgNamespace);
@@ -173,7 +181,7 @@ public static partial class SvgExport
 
         if (!context.IsGeometry)
         {
-            WriteAppearance(writer, context.Painted(shape.Appearance));
+            WriteAppearance(writer, painted, fill, stroke);
         }
 
         if (shape.Rotation != 0)
@@ -190,23 +198,23 @@ public static partial class SvgExport
         writer.WriteEndElement();
     }
 
-    private static void WriteAppearance(XmlWriter writer, Appearance appearance)
+    private static void WriteAppearance(XmlWriter writer, Appearance appearance, PaintValue? fill, PaintValue? stroke)
     {
-        if (appearance.Fill is { } fill)
+        if (fill is { } filled)
         {
-            writer.WriteAttributeString("fill", Hex(fill));
-            WriteAlpha(writer, "fill-opacity", fill.A);
+            writer.WriteAttributeString("fill", filled.Value);
+            WriteAlpha(writer, "fill-opacity", filled.Alpha);
         }
         else
         {
             writer.WriteAttributeString("fill", "none");
         }
 
-        if (appearance.Stroke is { } stroke && appearance.StrokeWidth > 0)
+        if (stroke is { } stroked)
         {
-            writer.WriteAttributeString("stroke", Hex(stroke));
+            writer.WriteAttributeString("stroke", stroked.Value);
             writer.WriteAttributeString("stroke-width", Number(appearance.StrokeWidth));
-            WriteAlpha(writer, "stroke-opacity", stroke.A);
+            WriteAlpha(writer, "stroke-opacity", stroked.Alpha);
         }
 
         if (appearance.Opacity < 1)

@@ -12,7 +12,7 @@ public class ToolDefinitionsTests
         var expected = new[]
         {
             Tool.Select, Tool.DirectSelect, Tool.Pen, Tool.Node, Tool.Text, Tool.Rectangle,
-            Tool.Ellipse, Tool.Eyedropper, Tool.Hand, Tool.Zoom,
+            Tool.Ellipse, Tool.Eyedropper, Tool.Gradient, Tool.Hand, Tool.Zoom,
         };
 
         Assert.Equal(expected, ToolDefinitions.All.Select(d => d.Tool));
@@ -44,6 +44,7 @@ public class ToolDefinitionsTests
     [InlineData('m', "Rectangle")]
     [InlineData('l', "Ellipse")]
     [InlineData('i', "Eyedropper")]
+    [InlineData('g', "Gradient")]
     [InlineData('h', "Hand")]
     [InlineData('z', "Zoom")]
     public void FindByShortcut_KnownKey_ReturnsTool(char key, string expectedTool)

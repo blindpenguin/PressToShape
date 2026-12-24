@@ -98,6 +98,7 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 - `public IBrush? SmartGuideLabelBackgroundBrush { get; set; }` - _(no documentation)_
 - `public IBrush? GuideBrush { get; set; }` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
+- `internal Color ToAvalonia(Color color)` - _(no documentation)_
 
 ## GlyphRunAdvance (class)
 
@@ -110,6 +111,33 @@ How far a glyph run moves the pen. It is the sum of the glyph advances, not the 
 **Members**
 
 - `public double Of(GlyphRun glyphRun)` - The advance of all glyphs of the run, with the letter spacing that shaping put into them. 0 for a run without glyphs.
+
+## GradientStopBar (class)
+
+`internal sealed class GradientStopBar : Control`
+
+Source: `src/PressToShape.App/Controls/GradientStopBar.cs:18-223`
+
+The stops of a gradient on a bar. A press on a stop selects it and drags it, a press elsewhere adds one. With the keyboard: left and right move the selected stop (with Shift by 10 percent), up and down select, Insert adds and Delete removes. The data context is a PressToShape.App.ViewModels.Editor.GradientViewModel.
+
+**Members**
+
+- `public StyledProperty<double> StopSizeProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> OutlineProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> SelectedOutlineProperty` - _(no documentation)_
+- `public double StopSize { get; set; }` - The diameter of a stop.
+- `public IBrush? Outline { get; set; }` - _(no documentation)_
+- `public IBrush? SelectedOutline { get; set; }` - _(no documentation)_
+- `public double XOf(double position)` - Where the stop at the position is drawn.
+- `public void Render(DrawingContext context)` - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
+- `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
+- `protected void OnPointerPressed(PointerPressedEventArgs e)` - _(no documentation)_
+- `protected void OnPointerMoved(PointerEventArgs e)` - _(no documentation)_
+- `protected void OnPointerReleased(PointerReleasedEventArgs e)` - _(no documentation)_
+- `protected void OnPointerCaptureLost(PointerCaptureLostEventArgs e)` - _(no documentation)_
+- `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
 
 ## MaskPixels (class)
 
@@ -173,6 +201,19 @@ A row of control groups. Groups that do not fit move, as whole controls, from th
 - `protected Size MeasureOverride(Size availableSize)` - _(no documentation)_
 - `protected Size ArrangeOverride(Size finalSize)` - _(no documentation)_
 
+## PaintBrushes (class)
+
+`internal static class PaintBrushes`
+
+Source: `src/PressToShape.App/Controls/PaintBrushes.cs:13-92`
+
+The brush for a paint on a shape whose box is given in the coordinates that are drawn in.
+
+**Members**
+
+- `public IImmutableBrush? Create(Paint? paint, Rect box, Point origin = default(Point))` - The brush, or null for no paint.
+- `public IImmutableBrush? CreateSwatch(Paint? paint)` - A brush for a swatch of any size: a gradient relative to the area that is painted, without the turn of a radial one.
+
 ## RingMenuControl (class)
 
 `internal sealed class RingMenuControl : Panel`
@@ -224,7 +265,7 @@ A horizontal or vertical ruler. It asks PressToShape.App.Workspace.RulerTicks fo
 
 `internal sealed class TextEditorControl : Canvas`
 
-Source: `src/PressToShape.App/Controls/TextEditorControl.cs:21-256`
+Source: `src/PressToShape.App/Controls/TextEditorControl.cs:21-257`
 
 The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at the place of the text, with its font and its rotation, so the user types where the text is. It brings the caret, the selection, the clipboard, the input method and the on-screen keyboard. The control only shows what the view model gives it and reports the content and the end of the editing: it decides nothing about the document.
 

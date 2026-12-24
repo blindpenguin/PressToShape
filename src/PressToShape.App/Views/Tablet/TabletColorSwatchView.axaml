@@ -28,7 +28,7 @@
             ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}">
         <Panel Width="{DynamicResource ColorSwatchRingSize}" Height="{DynamicResource ColorSwatchRingSize}">
             <Border CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource BorderStrongBrush}"
-                    Background="{Binding StrokeColor, Converter={x:Static editor:CoreColorBrushConverter.Instance}}"
+                    Background="{Binding StrokePaint, Converter={x:Static editor:PaintBrushConverter.Instance}}"
                     IsVisible="{Binding HasStroke}" />
             <Border CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource BorderStrongBrush}"
                     IsVisible="{Binding !HasStroke}" />
@@ -36,7 +36,7 @@
             <Border Width="{DynamicResource ColorSwatchFillSize}" Height="{DynamicResource ColorSwatchFillSize}"
                     HorizontalAlignment="Center" VerticalAlignment="Center"
                     CornerRadius="3" BorderThickness="1" BorderBrush="{DynamicResource BorderStrongBrush}"
-                    Background="{Binding FillColor, Converter={x:Static editor:CoreColorBrushConverter.Instance}}"
+                    Background="{Binding FillPaint, Converter={x:Static editor:PaintBrushConverter.Instance}}"
                     IsVisible="{Binding HasFill}" />
             <Border Width="{DynamicResource ColorSwatchFillSize}" Height="{DynamicResource ColorSwatchFillSize}"
                     HorizontalAlignment="Center" VerticalAlignment="Center"

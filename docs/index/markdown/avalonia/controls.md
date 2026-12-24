@@ -64,6 +64,22 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 none found
 
 
+## GradientStopBar
+
+`T:PressToShape.App.Controls.GradientStopBar` at src/PressToShape.App/Controls/GradientStopBar.cs:18, base `Control`.
+The stops of a gradient on a bar. A press on a stop selects it and drags it, a press elsewhere adds one. With the keyboard: left and right move the selected stop (with Shift by 10 percent), up and down select, Insert adds and Delete removes. The data context is a PressToShape.App.ViewModels.Editor.GradientViewModel.
+
+**Properties**
+
+- `Outline` (Styled, `IBrush?`, default not set) at line 22
+- `SelectedOutline` (Styled, `IBrush?`, default not set) at line 24
+- `StopSize` (Styled, `double`, default 14) at line 20
+
+**Events**
+
+none found
+
+
 ## OverflowToolbar
 
 `T:PressToShape.App.Controls.OverflowToolbar` at src/PressToShape.App/Controls/OverflowToolbar.cs:21, base `Panel`.

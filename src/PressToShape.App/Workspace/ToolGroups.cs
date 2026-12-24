@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace PressToShape.App.Workspace;
 
-/// <summary>The icons of the tablet tool column, in order. Text and Eyedropper are groups of one tool.</summary>
+/// <summary>The icons of the tablet tool column, in order. Text is a group of one tool.</summary>
 internal static class ToolGroups
 {
     public static IReadOnlyList<ToolGroupDefinition> All { get; } =
@@ -12,7 +12,7 @@ internal static class ToolGroups
         new([Tool.Pen, Tool.Node]),
         new([Tool.Text]),
         new([Tool.Rectangle, Tool.Ellipse]),
-        new([Tool.Eyedropper]),
+        new([Tool.Eyedropper, Tool.Gradient]),
         new([Tool.Hand, Tool.Zoom]),
     ];
 

@@ -17,6 +17,22 @@ One change of a generator as a drag makes it: new settings, the copies and the s
 - `public int Change()` - _(no documentation)_
 - `public int DragHandle()` - _(no documentation)_
 
+## GradientBenchmarks (class)
+
+`public class GradientBenchmarks`
+
+Source: `tests/PressToShape.Benchmarks/GradientBenchmarks.cs:21-98`
+
+500 gradient shapes, with the real renderer. The budget of the requirements: dragging a handle at least 30 times a second (33 ms). One drag move changes the gradient, builds the handles of all shapes and redraws.
+
+**Members**
+
+- `public bool Radial { get; set; }` - _(no documentation)_
+- `public void Setup()` - _(no documentation)_
+- `public void Cleanup()` - _(no documentation)_
+- `public byte Redraw()` - _(no documentation)_
+- `public byte Drag()` - _(no documentation)_
+
 ## LiveShapeBenchmarks (class)
 
 `public class LiveShapeBenchmarks`

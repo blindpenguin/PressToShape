@@ -170,20 +170,25 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 
 - `public RingMenuMode SelectForContextMenu(double x, double y, double grabSize = 10)` - Prepares the selection for the ring menu at this document position, with the same hit rules as a click. A selected object, or a handle of the selection, keeps the selection as it is. Another object that can be selected (a group counts as one object, and inside an entered group a member counts) becomes the only selected one. Empty canvas, and objects that are hidden or locked, clear the selection. Returns which slots the ring shows. The selection changes, but no history step is recorded.
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
+- `public bool HasPendingPick { get; }` - Whether a finger is down that picks when it goes up.
 - `public bool IsRadiusDragging { get; }` - Whether a radius handle is being dragged.
 - `public bool IsMirrorDragging { get; }` - Whether an axis handle is being dragged.
 - `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
+- `public void PickPendingPaint()` - Takes the whole paint at the point the finger is down on (a long press). Does nothing without a pending pick.
 - `public MirrorHandle? DraggedMirrorHandle { get; }` - The axis handle being dragged, or null.
 - `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
 - `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
+- `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
 - `public MirrorHandle? HoverMirror(double x, double y)` - The axis handle under the pointer while nothing is dragged, or null.
+- `public bool IsGradientHandleDragging { get; }` - Whether a handle of one gradient is being dragged, not a new line.
 - `public bool IsGuideDragging { get; }` - Whether a guide is being moved or made.
 - `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
+- `public bool IsOverGradientHandle(double x, double y)` - Whether a press by a mouse here would take a gradient handle.
 - `public bool FinishPen()` - Finishes the path of the Pen as an open path (the Enter key). A path with fewer than two nodes is dropped. Returns whether there was a path to finish.
 - `public Guide? GuideAt(double x, double y, InputPointerType inputType = Mouse)` - The guide that a press at this document position would take: the nearest one within 4 screen pixels (12 for a finger), or null. Also null when guides are hidden.
 - `public bool IsCopyDragging { get; }` - Whether a handle of the first or last copy is being dragged.
@@ -275,7 +280,7 @@ Turns a document into the shapes to draw on the canvas, so the drawing control n
 
 `internal enum ColorPickTarget`
 
-Source: `src/PressToShape.App/Workspace/ColorPickTarget.cs:4-14`
+Source: `src/PressToShape.App/Workspace/ColorPickTarget.cs:4-17`
 
 Which color a pick from the canvas (the eyedropper) will set.
 
@@ -284,6 +289,7 @@ Which color a pick from the canvas (the eyedropper) will set.
 - `public None` - No pick is going on.
 - `public Fill` - The fill.
 - `public Stroke` - The stroke.
+- `public Stop` - The selected gradient stop.
 
 ## CopyEndType (enum)
 
@@ -590,15 +596,18 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
 - `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
 - `public Guid? EnteredGroupId { get; private set; }` - _(no documentation)_
+- `public PaintSlot GradientSlot { get; set; }` - _(no documentation)_
 - `public ImmutableHashSet<NodeRef> SelectedNodes { get; private set; }` - _(no documentation)_
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
 - `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
+- `public int SelectedStop { get; set; }` - _(no documentation)_
 - `public void RememberTextFormat(TextFormatChange change)` - Remembers the values of a format change for the next text. Call it when the user changes the formatting.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
+- `public Guid? StopShapeId { get; set; }` - _(no documentation)_
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
@@ -607,14 +616,15 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
+- `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
-- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
+- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
-- `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
+- `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
@@ -627,6 +637,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void BeginColorPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. A new pick replaces the one before.
 - `public void CancelColorPick()` - Ends the pick without a color (Escape, or a click away from every shape).
 - `public void CompleteColorPick(Color? color)` - Ends the pick. A color is reported to PressToShape.App.Workspace.EditorState.ColorPicked, null ends the pick without a change.
+- `public void CompletePaintPick(Paint? paint)` - Ends the pick with a whole paint, reported to PressToShape.App.Workspace.EditorState.PaintPicked. null ends the pick without a change.
 - `public Appearance DefaultAppearance { get; set; }` - _(no documentation)_
 - `public bool LinkCornerRadii { get; set; }` - _(no documentation)_
 - `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
@@ -693,6 +704,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.GradientViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
@@ -887,6 +899,62 @@ Where the layout handles of a generator are and which settings a drag means. Pur
 - `public ((double X, double Y) From, (double X, double Y) To)? Measure(GeneratorSettings settings, GeneratorHandleType type)` - The line between two copy centers that shows a spacing of a grid, or null for other handles.
 - `internal GeneratorSettings Anchored(GeneratorSettings before, GeneratorSettings after)` - _(no documentation)_
 
+## GradientHandle (record)
+
+`internal readonly record GradientHandle : IEquatable<GradientHandle>`
+
+Source: `src/PressToShape.App/Workspace/GradientHandles.cs:27-27`
+
+A handle of a gradient in document units.
+
+**Members**
+
+- `public GradientHandle(GradientHandleType Type, double X, double Y, int Stop = -1)` - A handle of a gradient in document units.
+- `public int Stop { get; init; }` - The stop it stands for, -1 for none.
+- `public GradientHandleType Type { get; init; }` - What it changes.
+- `public double X { get; init; }` - Where it is.
+- `public double Y { get; init; }` - Where it is.
+
+## GradientHandleType (enum)
+
+`internal enum GradientHandleType`
+
+Source: `src/PressToShape.App/Workspace/GradientHandles.cs:11-20`
+
+What a handle of the Gradient tool changes.
+
+**Members**
+
+- `public Start` - _(no documentation)_
+- `public End` - _(no documentation)_
+- `public Center` - _(no documentation)_
+- `public AxisX` - _(no documentation)_
+- `public AxisY` - _(no documentation)_
+- `public Focal` - _(no documentation)_
+- `public Stop` - _(no documentation)_
+
+## GradientHandles (class)
+
+`internal static class GradientHandles`
+
+Source: `src/PressToShape.App/Workspace/GradientHandles.cs:34-171`
+
+Where the gradient handles of a shape are and what a pointer hits. Pure functions, document units. The stops are dots on the line from the start to the end of a linear gradient, and on the first axis of a radial one. The ends of that line stand for the first and the last stop.
+
+**Members**
+
+- `public double GrabSize` - The size of the area that grabs a handle with a mouse or a pen, in screen pixels.
+- `public double TouchGrabSize` - The size of the area that grabs a handle with a finger, in screen pixels.
+- `public Bounds BoxOf(Shape shape)` - The box the gradient of a shape is relative to: that of the result for a live shape.
+- `public Paint? PaintOf(Shape shape, PaintSlot slot)` - _(no documentation)_
+- `public IReadOnlyList<Shape> Shapes(Document document, IEnumerable<Guid> selectedIds, PaintSlot slot)` - The selected shapes that show handles: those with a gradient in the slot.
+- `public (double X, double Y) ToFrame(Shape shape, Bounds box, double x, double y)` - A point of the document in the frame of the box before the rotation of the shape.
+- `public (double X, double Y) ToDocument(Shape shape, Bounds box, double x, double y)` - A point of the frame of the box where the rotation of the shape puts it.
+- `public IReadOnlyList<GradientHandle> Positions(Shape shape, GradientPaint paint)` - The handles of the shape: the dots of the stops first, so the handles of the geometry lie on top of them.
+- `public GradientHandle? Hit(Shape shape, GradientPaint paint, double x, double y, double zoomPercent, double grabSize = 14)` - The handle at the point, or null. The handles of the geometry win over the stops. The focal point of a radial gradient takes the middle of the area only, so a center under it can still be grabbed around it.
+- `public double? LineHit(Shape shape, GradientPaint paint, double x, double y, double tolerance)` - Where on the gradient line the point is, from 0 to 1, or null if it is further from the line than the tolerance.
+- `public ((double X, double Y) From, (double X, double Y) To) Line(GradientPaint paint, Bounds box)` - The line the stops are on, in the frame of the box.
+
 ## GridLineSet (record)
 
 `internal sealed record GridLineSet : IEquatable<GridLineSet>`
@@ -968,7 +1036,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-118`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-119`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1155,6 +1223,18 @@ What the canvas draws for live shapes (see PressToShape.Core.Shapes.GroupShape.I
 - `public bool IsBusy { get; }` - Whether at least one live shape is being computed off the UI thread.
 - `public PathShape? PathFor(GroupShape live)` - The path to draw for the live shape, or null if there is none: the result is empty, or a large shape has no result yet and no earlier one. A large shape without a result starts a background run and gives the last good path of the same shape meanwhile.
 - `public void Retain(IReadOnlySet<Guid> liveIds)` - Forgets everything about the live shapes that are not in the set (they are gone from the document) and cancels their runs.
+
+## LiveShapeTurns (class)
+
+`internal static class LiveShapeTurns`
+
+Source: `src/PressToShape.App/Workspace/LiveShapeTurns.cs:10-70`
+
+Turns the gradients of the live shapes whose children were all rotated or flipped.
+
+**Members**
+
+- `public Document Apply(Document before, Document after, IReadOnlyList<Shape> oldLeaves, IReadOnlyList<Shape> newLeaves, FlipAxis? flip = null)` - Gives after with the gradients of those live shapes turned too.
 
 ## LongPressTracker (class)
 
@@ -1479,6 +1559,19 @@ Edits of the structure of the drawing: group and ungroup, arrange, lock and hide
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
+## PaintSlot (enum)
+
+`internal enum PaintSlot`
+
+Source: `src/PressToShape.App/Workspace/EditorState.Gradient.cs:8-12`
+
+The paint of a shape that the gradient controls and the Gradient tool work on.
+
+**Members**
+
+- `public Fill` - _(no documentation)_
+- `public Stroke` - _(no documentation)_
+
 ## PanelPreferences (class)
 
 `internal sealed class PanelPreferences`
@@ -1737,7 +1830,7 @@ The sections of the Properties tab. Combined as flags to say which ones a tool s
 
 `internal static class PropertiesSections`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-27`
+Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-28`
 
 Which sections of the Properties tab are relevant for a tool.
 
@@ -2010,6 +2103,40 @@ A layout handle of a generator on the screen.
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
 
+## ScreenGradient (record)
+
+`internal sealed record ScreenGradient : IEquatable<ScreenGradient>`
+
+Source: `src/PressToShape.App/Workspace/ScreenGradient.cs:14-14`
+
+The gradient of one shape on the screen: its lines and its handles, in the order they are drawn.
+
+**Members**
+
+- `public ScreenGradient(IReadOnlyList<ScreenLine> Lines, IReadOnlyList<ScreenGradientHandle> Handles)` - The gradient of one shape on the screen: its lines and its handles, in the order they are drawn.
+- `public IReadOnlyList<ScreenGradientHandle> Handles { get; init; }` - _(no documentation)_
+- `public IReadOnlyList<ScreenLine> Lines { get; init; }` - _(no documentation)_
+
+## ScreenGradientHandle (record)
+
+`internal readonly record ScreenGradientHandle : IEquatable<ScreenGradientHandle>`
+
+Source: `src/PressToShape.App/Workspace/ScreenGradient.cs:11-11`
+
+A handle of the Gradient tool in screen pixels.
+
+**Members**
+
+- `public ScreenGradientHandle(GradientHandleType Type, ScreenPoint Center, Color? Color, bool IsSelected)` - A handle of the Gradient tool in screen pixels.
+- `public ScreenPoint Center { get; init; }` - Its middle.
+- `public Color? Color { get; init; }` - The color of a stop dot, null for the handles of the geometry.
+- `public bool IsSelected { get; init; }` - Whether it stands for the selected stop.
+- `public GradientHandleType Type { get; init; }` - What it changes.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
 ## ScreenHandle (record)
 
 `internal readonly record ScreenHandle : IEquatable<ScreenHandle>`
@@ -2233,6 +2360,7 @@ A point in screen pixels.
 - Injected into `PressToShape.App.Workspace.ScreenCopyHandle`
 - Injected into `PressToShape.App.Workspace.ScreenCopyMarker`
 - Injected into `PressToShape.App.Workspace.ScreenGeneratorHandle`
+- Injected into `PressToShape.App.Workspace.ScreenGradientHandle`
 - Injected into `PressToShape.App.Workspace.ScreenHandle`
 - Injected into `PressToShape.App.Workspace.ScreenLabel`
 - Injected into `PressToShape.App.Workspace.ScreenLine`
@@ -2318,14 +2446,14 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Color? Fill, Color? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
 - `public double Width { get; init; }` - Width in screen pixels.
 - `public double Height { get; init; }` - Height in screen pixels.
-- `public Color? Fill { get; init; }` - Fill color, or null for no fill.
-- `public Color? Stroke { get; init; }` - Stroke color, or null for no stroke.
+- `public Paint? Fill { get; init; }` - Fill color, or null for no fill.
+- `public Paint? Stroke { get; init; }` - Stroke color, or null for no stroke.
 - `public double StrokeWidth { get; init; }` - Stroke width in screen pixels. Zero when there is no stroke.
 - `public double Opacity { get; init; }` - Opacity of the whole shape, 0 to 1.
 - `public double RotationDegrees { get; init; }` - Rotation in degrees, clockwise, around the center of the box. 0 for an upright shape.
@@ -2342,6 +2470,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenMask`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
+- Depends on (constructor) `PressToShape.Core.Shapes.Paint`
 - Injected into `PressToShape.App.Workspace.LiveChildOutline`
 
 ## ScreenShapeType (enum)
@@ -2521,7 +2650,7 @@ Edits that work on the selected shapes and do not need the mouse: select all, de
 - `public void Nudge(double dx, double dy)` - Moves the selected shapes by the distance in document units, not limited to the artboard. Repeated nudges of the same selection become one history step, as long as the document was not changed by anything else in between.
 - `public void Apply(HistoryStepType type, Func<Shape, Shape> change)` - Applies the change to every selected shape as one step. A selected group is not changed itself: the change is applied to the shapes below it. No step if no shape changed.
 - `public void ApplyTransform(HistoryStepType type, Func<IReadOnlyList<Shape>, IReadOnlyList<Shape>> change)` - Replaces the shapes of the selection by the returned list, which must have the same shapes (same ids) in the same order, as one step. For changes that need all shapes together. The shapes are those below the selected groups. No step if nothing changed.
-- `public void ApplyTransformWithFrame(HistoryStepType type, Func<IReadOnlyList<Shape>, SelectionFrame, IReadOnlyList<Shape>> change)` - Like PressToShape.App.Workspace.SelectionEditor.ApplyTransform, and the change also gets the frame of the selection. A selected group makes the frame upright and around all its shapes, as for several shapes.
+- `public void ApplyTransformWithFrame(HistoryStepType type, Func<IReadOnlyList<Shape>, SelectionFrame, IReadOnlyList<Shape>> change, FlipAxis? flip = null)` - Like PressToShape.App.Workspace.SelectionEditor.ApplyTransform, and the change also gets the frame of the selection. A selected group makes the frame upright and around all its shapes, as for several shapes.
 
 **Relationships**
 
@@ -2571,7 +2700,7 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 
 `internal sealed record SelectionOverlay : IEquatable<SelectionOverlay>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:38-279`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:38-333`
 
 Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
 
@@ -2598,9 +2727,10 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public IReadOnlyList<ScreenLine> MirrorAxes { get; init; }` - The axes of the selected or entered mirror. For every tool.
 - `public IReadOnlyList<ScreenMirrorHandle> MirrorHandles { get; init; }` - The move and turn handles of those axes (Select tool only).
 - `public ScreenLabel? MirrorLabel { get; init; }` - The name of the hovered or dragged axis handle, or null.
+- `public IReadOnlyList<ScreenGradient> Gradients { get; init; }` - The gradient handles of the selected shapes (Gradient tool only).
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
-- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
+- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None, PaintSlot slot = Fill, int selectedStop = 0, Guid? stopShapeId = null)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
 
 **Relationships**
 
@@ -2671,15 +2801,15 @@ The values the Properties tab shows for a selection. Position and size are those
 
 **Members**
 
-- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Color?> Fill, Mixed<Color?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
+- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
 - `public double X { get; init; }` - Left edge of the frame.
 - `public double Y { get; init; }` - Top edge of the frame.
 - `public double Width { get; init; }` - Width of the frame.
 - `public double Height { get; init; }` - Height of the frame.
 - `public double Rotation { get; init; }` - Rotation in degrees. 0 for several shapes.
 - `public bool IsSingle { get; init; }` - Whether exactly one shape is selected.
-- `public Mixed<Color?> Fill { get; init; }` - Fill color, null inside means no fill.
-- `public Mixed<Color?> Stroke { get; init; }` - Stroke color, null inside means no stroke.
+- `public Mixed<Paint?> Fill { get; init; }` - Fill color or gradient, null inside means no fill.
+- `public Mixed<Paint?> Stroke { get; init; }` - Stroke color or gradient, null inside means no stroke.
 - `public Mixed<double> StrokeWidth { get; init; }` - Stroke width.
 - `public Mixed<double> Opacity { get; init; }` - Opacity from 0 to 1.
 - `public SelectionValues? From(IReadOnlyList<Shape> shapes)` - The values of the shapes, or null for an empty list.
@@ -3159,7 +3289,7 @@ _(no documentation)_
 
 `internal enum Tool`
 
-Source: `src/PressToShape.App/Workspace/Tool.cs:4-16`
+Source: `src/PressToShape.App/Workspace/Tool.cs:4-17`
 
 The drawing and editing tools shown in the tool column.
 
@@ -3173,6 +3303,7 @@ The drawing and editing tools shown in the tool column.
 - `public Rectangle` - _(no documentation)_
 - `public Ellipse` - _(no documentation)_
 - `public Eyedropper` - _(no documentation)_
+- `public Gradient` - _(no documentation)_
 - `public Hand` - _(no documentation)_
 - `public Zoom` - _(no documentation)_
 
@@ -3201,7 +3332,7 @@ Display data for one tool: name, optional single-key shortcut and icon.
 
 `internal static class ToolDefinitions`
 
-Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-33`
+Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-34`
 
 The ordered list of tools, in the order shown in the mockup, with Illustrator-style shortcuts.
 
@@ -3236,7 +3367,7 @@ Tools that share one icon in the tablet tool column. The first tool is the one t
 
 Source: `src/PressToShape.App/Workspace/ToolGroups.cs:7-21`
 
-The icons of the tablet tool column, in order. Text and Eyedropper are groups of one tool.
+The icons of the tablet tool column, in order. Text is a group of one tool.
 
 **Members**
 

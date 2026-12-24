@@ -28,8 +28,16 @@ internal sealed partial class CanvasAreaViewModel
             return;
         }
 
-        AbortAction();
         _doubleTap.Reset();
+
+        // With the eyedropper a long press takes the whole paint and opens no menu.
+        if (_interaction.HasPendingPick)
+        {
+            _interaction.PickPendingPaint();
+            return;
+        }
+
+        AbortAction();
         OpenContextMenu(_longPressX, _longPressY, _longPressType);
     }
 
@@ -37,10 +45,9 @@ internal sealed partial class CanvasAreaViewModel
     private void WatchLongPress(double screenX, double screenY, InputPointerType inputType)
     {
         _longPress.Cancel();
+        var picks = _state.ActiveTool == Tool.Eyedropper || _state.ColorPick is ColorPickTarget.Fill or ColorPickTarget.Stroke;
         if (inputType == InputPointerType.Mouse
-            || Ring is not { IsOpen: false }
-            || _state.ActiveTool != Tool.Select
-            || _state.ColorPick != ColorPickTarget.None)
+            || (!picks && (Ring is not { IsOpen: false } || _state.ActiveTool != Tool.Select || _state.ColorPick != ColorPickTarget.None)))
         {
             return;
         }

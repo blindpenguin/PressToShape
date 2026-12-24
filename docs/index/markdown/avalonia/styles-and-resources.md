@@ -12,7 +12,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Controls.axaml
 
-- 2 resources, 73 styles
+- 2 resources, 74 styles
 - style `^:pointerover /template/ Border#PART_LayoutRoot` at line 37, 1 setters
 - style `^:pointerover` at line 40, 1 setters
 - style `^:selected` at line 43, 1 setters
@@ -76,20 +76,21 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon` at line 361, 1 setters
 - style `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon` at line 364, 1 setters
 - style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 367, 1 setters
-- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider` at line 375, 1 setters
-- style `.touch TextBox.textEditor` at line 378, 1 setters
-- style `Path.ringWedge` at line 386, 3 setters
-- style `Path.ringWedge.hovered` at line 391, 1 setters
-- style `Path.ringWedge.focused` at line 394, 3 setters
-- style `Path.ringWedge.unavailable.hovered` at line 399, 1 setters
-- style `materialIcons|MaterialIcon.ringIcon` at line 402, 3 setters
-- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 407, 1 setters
-- style `Ellipse.ringCenter` at line 410, 3 setters
-- style `TextBlock.ringCenterText` at line 415, 4 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 375, 1 setters
+- style `.touch RadioButton` at line 378, 1 setters
+- style `.touch TextBox.textEditor` at line 381, 1 setters
+- style `Path.ringWedge` at line 389, 3 setters
+- style `Path.ringWedge.hovered` at line 394, 1 setters
+- style `Path.ringWedge.focused` at line 397, 3 setters
+- style `Path.ringWedge.unavailable.hovered` at line 402, 1 setters
+- style `materialIcons|MaterialIcon.ringIcon` at line 405, 3 setters
+- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 410, 1 setters
+- style `Ellipse.ringCenter` at line 413, 3 setters
+- style `TextBlock.ringCenterText` at line 418, 4 setters
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 155 resources, 0 styles, variants Dark, Light
+- 157 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -201,8 +202,8 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:128
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:129
 - `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:215
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:219
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:246
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:223
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:250
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

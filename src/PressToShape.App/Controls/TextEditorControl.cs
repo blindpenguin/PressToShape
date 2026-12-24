@@ -152,7 +152,8 @@ internal sealed class TextEditorControl : Canvas
         }
 
         _frame.IsVisible = true;
-        _box.Foreground = shape.Fill is { } fill
+        // While typing, a gradient shows as its first color.
+        _box.Foreground = shape.Fill?.FlatColor is { } fill
             ? new ImmutableSolidColorBrush(Avalonia.Media.Color.FromArgb(fill.A, fill.R, fill.G, fill.B))
             : FallbackForeground;
         _box.FontFamily = TextFonts.TypefaceFor(text.FontFamily, text.IsBold, text.IsItalic).FontFamily;

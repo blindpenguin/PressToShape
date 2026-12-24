@@ -248,4 +248,25 @@ public class CanvasAreaViewModelLongPressTests
 
         Assert.True(f.Ring.IsOpen);
     }
+
+    [Fact]
+    public void Tick_EyedropperHeld_TakesTheWholeGradient_WithoutARing()
+    {
+        var gradient = new LinearGradientPaint { Stops = [new(0, Color.FromRgb(0, 0, 0)), new(1, Color.FromRgb(255, 0, 0))], Start = new(0, 0), End = new(1, 0) };
+        var f = new Fixture(Tool.Eyedropper);
+        f.State.Preview(f.State.Document.UpdateShapes(new System.Collections.Generic.Dictionary<System.Guid, Shape>
+        {
+            [f.Plain.Id] = f.Plain with { Appearance = f.Plain.Appearance with { Fill = gradient } },
+        }));
+        Paint? picked = null;
+        f.State.PaintPicked += (_, paint) => picked = paint;
+
+        f.FingerDownOnPlain();
+        f.Hold(LongPressTracker.DelayMs);
+        f.Canvas.TouchReleased(1, f.ScreenX(150), f.ScreenY(150));
+
+        Assert.Equal(gradient, picked);
+        Assert.False(f.Ring.IsOpen);
+        Assert.Equal(ColorPickTarget.None, f.State.ColorPick);
+    }
 }

@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:local="using:PressToShape.App.Views.Editor"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             x:Class="PressToShape.App.Views.Editor.GradientView"
+             x:DataType="vm:GradientViewModel">
+
+    <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+        <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Fill type'}" />
+        <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding FillTypeIndex}"
+                  AutomationProperties.Name="{loc:T 'Fill type'}">
+            <ComboBoxItem Content="{loc:T 'None'}" />
+            <ComboBoxItem Content="{loc:T 'Flat color'}" />
+            <ComboBoxItem Content="{loc:T 'Linear gradient'}" />
+            <ComboBoxItem Content="{loc:T 'Radial gradient'}" />
+        </ComboBox>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke type'}" />
+        <ComboBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding StrokeTypeIndex}"
+                  AutomationProperties.Name="{loc:T 'Stroke type'}">
+            <ComboBoxItem Content="{loc:T 'None'}" />
+            <ComboBoxItem Content="{loc:T 'Flat color'}" />
+            <ComboBoxItem Content="{loc:T 'Linear gradient'}" />
+            <ComboBoxItem Content="{loc:T 'Radial gradient'}" />
+        </ComboBox>
+
+        <!-- Which of the two the stops below and the Gradient tool work on. -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Gradient of'}" />
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+            <RadioButton GroupName="GradientSlot" Content="{loc:T 'Fill'}" IsChecked="{Binding IsFillTarget}" />
+            <RadioButton GroupName="GradientSlot" Content="{loc:T 'Stroke'}" IsChecked="{Binding IsStrokeTarget}" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" IsVisible="{Binding HasStops}">
+            <controls:GradientStopBar x:Name="StopBar" StopSize="{DynamicResource GradientStopSize}" Height="{DynamicResource GradientBarHeight}"
+                                      Outline="{DynamicResource BorderStrongBrush}" SelectedOutline="{DynamicResource AppAccentBrush}"
+                                      ToolTip.Tip="{loc:T 'Gradient stops'}" AutomationProperties.Name="{loc:T 'Gradient stops'}" />
+            <Button x:Name="StopColorButton" Grid.Column="1" Classes="swatchButton" ToolTip.Tip="{loc:T 'Stop color'}"
+                    AutomationProperties.Name="{loc:T 'Stop color'}">
+                <Button.Flyout>
+                    <Flyout Placement="LeftEdgeAlignedTop" Opened="OnStopFlyoutOpened" Closed="OnStopFlyoutClosed">
+                        <StackPanel Spacing="8">
+                            <ColorView x:Name="StopColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
+                                       ColorChanged="OnStopColorChanged" AutomationProperties.Name="{loc:T 'Stop color'}" />
+                            <Button Content="{loc:T 'Pick from canvas'}" Click="OnStopPickClick" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <Border Classes="smallSwatch" Background="{Binding StopColor.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+            </Button>
+            <Button Grid.Column="2" Classes="icon" Command="{Binding DeleteStopCommand}" ToolTip.Tip="{loc:T 'Delete stop'}"
+                    AutomationProperties.Name="{loc:T 'Delete stop'}">
+                <materialIcons:MaterialIcon Kind="TrashCanOutline"
+                                            Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+            </Button>
+        </Grid>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Text="{loc:T 'Position'}" IsVisible="{Binding HasStops}" />
+        <TextBox Grid.Row="4" Grid.Column="1" Classes="field" Width="96" HorizontalAlignment="Left" IsVisible="{Binding HasStops}"
+                 Text="{Binding Position.Text}" IsEnabled="{Binding Position.IsEnabled}" Tag="{Binding Position}"
+                 AutomationProperties.Name="{loc:T 'Position'}">
+            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+        </TextBox>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Classes="label" Text="{loc:T 'Angle'}" IsVisible="{Binding IsLinear}" />
+        <TextBox Grid.Row="5" Grid.Column="1" Classes="field" Width="96" HorizontalAlignment="Left" IsVisible="{Binding IsLinear}"
+                 Text="{Binding Angle.Text}" IsEnabled="{Binding Angle.IsEnabled}" Tag="{Binding Angle}"
+                 AutomationProperties.Name="{loc:T 'Angle'}">
+            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="°" /></TextBox.InnerRightContent>
+        </TextBox>
+    </Grid>
+
+</UserControl>

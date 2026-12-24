@@ -19,6 +19,7 @@ internal static class PropertiesSections
             | PropertiesSection.Node | PropertiesSection.Align | PropertiesSection.PathOperations | PropertiesSection.QuickActions,
         Tool.Rectangle or Tool.Ellipse => PropertiesSection.Appearance,
         Tool.Text => PropertiesSection.Appearance | PropertiesSection.Text,
+        Tool.Gradient => PropertiesSection.Appearance,
         Tool.Pen => PropertiesSection.Appearance | PropertiesSection.Path,
         Tool.Node => PropertiesSection.Appearance | PropertiesSection.Path | PropertiesSection.Node,
         Tool.Eyedropper or Tool.Hand or Tool.Zoom => PropertiesSection.None,

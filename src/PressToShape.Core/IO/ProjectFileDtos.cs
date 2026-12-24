@@ -87,6 +87,15 @@ internal sealed class ShapeDto
 
     [JsonPropertyName("stroke")] public string? Stroke { get; set; }
 
+    // Optional: written instead of the color for a gradient.
+    [JsonPropertyName("fillGradient")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GradientDto? FillGradient { get; set; }
+
+    [JsonPropertyName("strokeGradient")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GradientDto? StrokeGradient { get; set; }
+
     [JsonPropertyName("strokeWidth")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? StrokeWidth { get; set; }
@@ -307,4 +316,42 @@ internal sealed class NodeDto
     [JsonPropertyName("type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Type { get; set; }
+}
+
+internal sealed class GradientDto
+{
+    [JsonPropertyName("type")] public string? Type { get; set; }
+
+    [JsonPropertyName("stops")] public List<GradientStopDto?>? Stops { get; set; }
+
+    [JsonPropertyName("start")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? Start { get; set; }
+
+    [JsonPropertyName("end")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? End { get; set; }
+
+    [JsonPropertyName("center")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? Center { get; set; }
+
+    [JsonPropertyName("axisX")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? AxisX { get; set; }
+
+    [JsonPropertyName("axisY")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? AxisY { get; set; }
+
+    [JsonPropertyName("focal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? Focal { get; set; }
+}
+
+internal sealed class GradientStopDto
+{
+    [JsonPropertyName("position")] public double? Position { get; set; }
+
+    [JsonPropertyName("color")] public string? Color { get; set; }
 }

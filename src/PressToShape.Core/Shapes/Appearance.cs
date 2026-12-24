@@ -1,6 +1,6 @@
 namespace PressToShape.Core.Shapes;
 
-/// <summary>How a shape looks: solid fill, solid stroke and opacity. Values are validated on creation and on <c>with</c>.</summary>
+/// <summary>How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are validated on creation and on <c>with</c>.</summary>
 public sealed record Appearance
 {
     private readonly double _strokeWidth = 1;
@@ -13,11 +13,11 @@ public sealed record Appearance
         Stroke = Color.FromRgb(0x1F, 0x29, 0x33),
     };
 
-    /// <summary>Fill color, or <c>null</c> for no fill.</summary>
-    public Color? Fill { get; init; }
+    /// <summary>What fills the shape, or <c>null</c> for no fill.</summary>
+    public Paint? Fill { get; init; }
 
-    /// <summary>Stroke color, or <c>null</c> for no stroke.</summary>
-    public Color? Stroke { get; init; }
+    /// <summary>What strokes the shape, or <c>null</c> for no stroke.</summary>
+    public Paint? Stroke { get; init; }
 
     /// <summary>Stroke width in document units. Finite and not negative. Zero is allowed.</summary>
     public double StrokeWidth

@@ -56,7 +56,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Solid fill and stroke, stroke width, opacity | Done | MVP |
 | Color picker, palette, recent colors, eyedropper | Done | MVP |
 | Stroke cap, join, alignment, dashes | UI only (disabled buttons) | Unplanned |
-| Gradients (linear, radial) | Missing | After MVP |
+| Gradients (linear, radial) | Done: fill and stroke of rectangles, ellipses, paths, text and live shapes; any number of stops with alpha, radial with focal point; Gradient tool with handles on the canvas, stop bar in Properties, eyedropper takes a color or with Ctrl (long press) the whole gradient; saved and exported to SVG. No gradient swatches, spread modes, conic gradients or one gradient across several shapes | After MVP |
 | Patterns, mesh gradients | Missing | Unplanned |
 | Blend modes | Missing | Unplanned |
 | Effects: blur, drop shadow, filters | Missing | After MVP |
@@ -75,7 +75,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Lock and hide single objects, Show All and Unlock All | Done | MVP |
 | Object names, an object list / outline (rename, expand, drag to reorder within a group) | Done | Unplanned |
 | Move objects between layers (drag onto a layer row, or Layer menu: Move Selection to the layer above or below) | Done | Unplanned |
-| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit. Also clip groups (Clip to Bottom Shape): the bottom object is drawn and clips the ones above it, its outline on top, for shadows and highlights that follow a shape. Object > Mask menu, Properties tab, tablet overflow menu; saved and exported to SVG. No gradients yet, so fades are in flat grays; no layer masks | After MVP |
+| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit. Also clip groups (Clip to Bottom Shape): the bottom object is drawn and clips the ones above it, its outline on top, for shadows and highlights that follow a shape. Object > Mask menu, Properties tab, tablet overflow menu; saved and exported to SVG. A gradient as opacity mask gives a soft fade; no layer masks | After MVP |
 | Symbols and reusable assets | UI only (empty Assets panel) | After MVP |
 
 ## 5. Canvas and precision

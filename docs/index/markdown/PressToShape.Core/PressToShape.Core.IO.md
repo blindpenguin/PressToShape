@@ -36,7 +36,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:258-265`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:267-274`
 
 _(no documentation)_
 
@@ -45,6 +45,38 @@ _(no documentation)_
 - `public double? OriginX { get; set; }` - _(no documentation)_
 - `public double? OriginY { get; set; }` - _(no documentation)_
 - `public Dictionary<string, JsonElement>? Values { get; set; }` - _(no documentation)_
+
+## GradientDto (class)
+
+`internal sealed class GradientDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:321-350`
+
+_(no documentation)_
+
+**Members**
+
+- `public string? Type { get; set; }` - _(no documentation)_
+- `public List<GradientStopDto?>? Stops { get; set; }` - _(no documentation)_
+- `public double[]? Start { get; set; }` - _(no documentation)_
+- `public double[]? End { get; set; }` - _(no documentation)_
+- `public double[]? Center { get; set; }` - _(no documentation)_
+- `public double[]? AxisX { get; set; }` - _(no documentation)_
+- `public double[]? AxisY { get; set; }` - _(no documentation)_
+- `public double[]? Focal { get; set; }` - _(no documentation)_
+
+## GradientStopDto (class)
+
+`internal sealed class GradientStopDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:352-357`
+
+_(no documentation)_
+
+**Members**
+
+- `public double? Position { get; set; }` - _(no documentation)_
+- `public string? Color { get; set; }` - _(no documentation)_
 
 ## GuideDto (class)
 
@@ -79,7 +111,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:245-255`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:254-264`
 
 _(no documentation)_
 
@@ -93,7 +125,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:221-243`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:230-252`
 
 _(no documentation)_
 
@@ -111,7 +143,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:280-310`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:289-319`
 
 _(no documentation)_
 
@@ -183,7 +215,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-219`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-228`
 
 _(no documentation)_
 
@@ -197,6 +229,8 @@ _(no documentation)_
 - `public double? Height { get; set; }` - _(no documentation)_
 - `public string? Fill { get; set; }` - _(no documentation)_
 - `public string? Stroke { get; set; }` - _(no documentation)_
+- `public GradientDto? FillGradient { get; set; }` - _(no documentation)_
+- `public GradientDto? StrokeGradient { get; set; }` - _(no documentation)_
 - `public double? StrokeWidth { get; set; }` - _(no documentation)_
 - `public double? Opacity { get; set; }` - _(no documentation)_
 - `public double? Rotation { get; set; }` - _(no documentation)_
@@ -228,7 +262,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:268-277`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:277-286`
 
 _(no documentation)_
 
@@ -241,7 +275,7 @@ _(no documentation)_
 
 `public partial static class SvgExport`
 
-Source: `src/PressToShape.Core/IO/SvgExport.Mask.cs:14-175`
+Source: `src/PressToShape.Core/IO/SvgExport.Gradient.cs:9-72`
 
 Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
 

@@ -181,7 +181,7 @@ public class TouchSizesTests
     {
         var (view, window) = ShowProperties(touch: false);
 
-        var fields = view.GetVisualDescendants().OfType<TextBox>().Where(t => t.Classes.Contains("field")).ToList();
+        var fields = view.GetVisualDescendants().OfType<TextBox>().Where(t => t.Classes.Contains("field") && t.IsEffectivelyVisible).ToList();
         Assert.NotEmpty(fields);
         Assert.All(fields, f => Assert.Equal(28, f.Bounds.Height));
         var swatch = view.GetVisualDescendants().OfType<Border>().First(b => b.Classes.Contains("swatch"));

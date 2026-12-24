@@ -1466,7 +1466,7 @@ msgid "Fill and stroke"
 msgstr "Füllung und Kontur"
 
 msgid "Gradient"
-msgstr "Verlauf"
+msgstr "Farbverlauf"
 
 msgid "Layout"
 msgstr "Anordnung"
@@ -1714,3 +1714,36 @@ msgstr "Basis"
 
 msgid "Make clip group"
 msgstr "Schnittgruppe erstellen"
+
+msgid "Change gradient"
+msgstr "Farbverlauf ändern"
+
+msgid "Fill type"
+msgstr "Füllungsart"
+
+msgid "Stroke type"
+msgstr "Konturart"
+
+msgid "Flat color"
+msgstr "Volltonfarbe"
+
+msgid "Linear gradient"
+msgstr "Linearer Farbverlauf"
+
+msgid "Radial gradient"
+msgstr "Radialer Farbverlauf"
+
+msgid "Gradient of"
+msgstr "Farbverlauf für"
+
+msgid "Gradient stops"
+msgstr "Farbverlaufsstopps"
+
+msgid "Stop color"
+msgstr "Stoppfarbe"
+
+msgid "Delete stop"
+msgstr "Stopp löschen"
+
+msgid "Position"
+msgstr "Position"

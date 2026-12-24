@@ -13,10 +13,10 @@ Class: `PressToShape.App.Views.Tablet.TabletColorSwatchView`.
 - line 27: Button.Command = Binding `OpenCommand` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.OpenCommand` (verified), command
 - line 28: Button.AutomationProperties.Name = Binding `Name` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.Name` (verified)
 - line 28: Button.ToolTip.Tip = Binding `Name` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.Name` (verified)
-- line 31: Border.Background = Binding `StrokeColor` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.StrokeColor` (verified), converter x:Static editor:CoreColorBrushConverter.Instance
+- line 31: Border.Background = Binding `StrokePaint` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.StrokePaint` (verified), converter x:Static editor:PaintBrushConverter.Instance
 - line 32: Border.IsVisible = Binding `HasStroke` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasStroke` (verified)
 - line 34: Border.IsVisible = Binding `!HasStroke` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasStroke` (verified)
-- line 39: Border.Background = Binding `FillColor` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.FillColor` (verified), converter x:Static editor:CoreColorBrushConverter.Instance
+- line 39: Border.Background = Binding `FillPaint` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.FillPaint` (verified), converter x:Static editor:PaintBrushConverter.Instance
 - line 40: Border.IsVisible = Binding `HasFill` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasFill` (verified)
 - line 45: Border.IsVisible = Binding `!HasFill` -> `P:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasFill` (verified)
 

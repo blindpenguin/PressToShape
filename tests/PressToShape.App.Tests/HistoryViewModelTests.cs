@@ -56,9 +56,12 @@ public class HistoryViewModelTests
     public void EveryStepType_HasAnEnglishName()
     {
         var (state, history) = Create();
+        // The history keeps fewer steps than there are types, so each name is read when its step is made.
+        var names = new List<string> { Names(history)[0] };
         foreach (var type in Enum.GetValues<HistoryStepType>())
         {
             Draw(state, type);
+            names.Add(Names(history)[^1]);
         }
 
         var expected = new[]
@@ -76,9 +79,9 @@ public class HistoryViewModelTests
             "Make live shape", "Add to live shape", "Remove from live shape", "Expand live shape", "Release live shape", "Change live shape mode",
             "Rotate 90°", "Flip", "Align", "Distribute", "Make generator", "Add to generator", "Remove from generator", "Change generator", "Shuffle generator", "Expand generator", "Release generator",
             "Make mirror", "Add to mirror", "Remove from mirror", "Change mirror", "Expand mirror", "Release mirror",
-            "Make mask", "Add to mask", "Remove from mask", "Change mask", "Release mask", "Make clip group",
+            "Make mask", "Add to mask", "Remove from mask", "Change mask", "Release mask", "Make clip group", "Change gradient",
         };
-        Assert.Equal(expected, Names(history));
+        Assert.Equal(expected, names);
         Assert.Equal(Enum.GetValues<HistoryStepType>().Length + 1, expected.Length);
     }
 

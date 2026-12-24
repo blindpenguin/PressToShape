@@ -26,7 +26,7 @@ public class SelectionValuesTests
 
         Assert.Equal((10, 20, 30, 40, 25), (values.X, values.Y, values.Width, values.Height, values.Rotation));
         Assert.True(values.IsSingle);
-        Assert.Equal(new Mixed<Color?>(Color.FromRgb(1, 2, 3), false), values.Fill);
+        Assert.Equal(new Mixed<Paint?>(Color.FromRgb(1, 2, 3), false), values.Fill);
         Assert.Equal(new Mixed<double>(4, false), values.StrokeWidth);
         Assert.Equal(new Mixed<double>(0.5, false), values.Opacity);
     }
@@ -86,7 +86,7 @@ public class SelectionValuesTests
 
         var values = SelectionValues.From([Rect(0, 0, 1, 1, none), Rect(5, 5, 1, 1, none)])!;
 
-        Assert.Equal(new Mixed<Color?>(null, false), values.Fill);
+        Assert.Equal(new Mixed<Paint?>(null, false), values.Fill);
     }
 
     [Fact]

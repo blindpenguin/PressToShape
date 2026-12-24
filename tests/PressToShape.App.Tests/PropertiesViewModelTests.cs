@@ -541,7 +541,7 @@ public class PropertiesViewModelTests
         var steps = f.Steps;
 
         f.Properties.StartPick(ColorPickTarget.Fill);
-        f.State.CompleteColorPick(Appearance.Default.Fill);
+        f.State.CompleteColorPick(Appearance.Default.Fill!.FlatColor);
 
         Assert.Equal(steps, f.Steps);
     }

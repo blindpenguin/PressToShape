@@ -610,7 +610,7 @@ public class TabletViewsTests
             .Where(p => p.FindAncestorOfType<Material.Icons.Avalonia.MaterialIcon>() is null).ToList();
 
         Assert.Equal(6, marks.Count);
-        Assert.Equal([true, true, false, true, false, true], marks.Select(m => m.IsVisible));
+        Assert.Equal([true, true, false, true, true, true], marks.Select(m => m.IsVisible));
 
         window.Close();
     });

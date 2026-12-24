@@ -18,7 +18,7 @@ public class ToolGroupsTests
                 [Tool.Pen, Tool.Node],
                 [Tool.Text],
                 [Tool.Rectangle, Tool.Ellipse],
-                [Tool.Eyedropper],
+                [Tool.Eyedropper, Tool.Gradient],
                 [Tool.Hand, Tool.Zoom],
             ],
             groups);
@@ -51,10 +51,10 @@ public class ToolGroupsTests
     }
 
     [Fact]
-    public void IsGroup_IsFalseOnlyForTextAndEyedropper()
+    public void IsGroup_IsFalseOnlyForText()
     {
         var singles = ToolGroups.All.Where(g => !g.IsGroup).Select(g => g.DefaultTool).ToArray();
 
-        Assert.Equal([Tool.Text, Tool.Eyedropper], singles);
+        Assert.Equal([Tool.Text], singles);
     }
 }

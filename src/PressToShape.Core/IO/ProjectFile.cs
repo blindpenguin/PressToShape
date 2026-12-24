@@ -340,9 +340,9 @@ public static partial class ProjectFile
             return false;
         }
 
-        if (!TryParseColor(dto.Fill, out var fill) || !TryParseColor(dto.Stroke, out var stroke))
+        if (!TryReadPaint(dto.Fill, dto.FillGradient, out var fill) || !TryReadPaint(dto.Stroke, dto.StrokeGradient, out var stroke))
         {
-            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has an invalid color.");
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has an invalid color or gradient.");
             return false;
         }
 
@@ -475,8 +475,8 @@ public static partial class ProjectFile
 
     private static void AddAppearance(ShapeDto dto, Appearance appearance)
     {
-        dto.Fill = ToText(appearance.Fill);
-        dto.Stroke = ToText(appearance.Stroke);
+        (dto.Fill, dto.FillGradient) = ToDto(appearance.Fill);
+        (dto.Stroke, dto.StrokeGradient) = ToDto(appearance.Stroke);
         dto.StrokeWidth = appearance.StrokeWidth;
         dto.Opacity = appearance.Opacity;
     }

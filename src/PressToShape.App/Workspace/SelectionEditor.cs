@@ -170,17 +170,17 @@ internal sealed partial class SelectionEditor
     /// Like <see cref="ApplyTransform"/>, and the change also gets the frame
     /// of the selection. A selected group makes the frame upright and around all its shapes, as for several shapes.
     /// </summary>
-    public void ApplyTransformWithFrame(HistoryStepType type, Func<IReadOnlyList<Shape>, SelectionFrame, IReadOnlyList<Shape>> change)
+    public void ApplyTransformWithFrame(HistoryStepType type, Func<IReadOnlyList<Shape>, SelectionFrame, IReadOnlyList<Shape>> change, FlipAxis? flip = null)
     {
         ArgumentNullException.ThrowIfNull(change);
 
         if (SelectionGeometry.FrameOf(SelectedShapes()) is { } frame)
         {
-            ApplyToLeaves(type, leaves => change(leaves, frame));
+            ApplyToLeaves(type, leaves => change(leaves, frame), flip);
         }
     }
 
-    private void ApplyToLeaves(HistoryStepType type, Func<IReadOnlyList<Shape>, IReadOnlyList<Shape>> change)
+    private void ApplyToLeaves(HistoryStepType type, Func<IReadOnlyList<Shape>, IReadOnlyList<Shape>> change, FlipAxis? flip = null)
     {
         var current = SelectionQueries.SelectedTransformLeaves(_state.Document, _state.SelectedShapeIds);
         if (current.Count == 0)
@@ -195,7 +195,12 @@ internal sealed partial class SelectionEditor
         }
 
         var replacements = result.ToDictionary(shape => shape.Id);
-        _state.Edit(type, document => ReplaceShapes(document, current, replacements));
+        var turns = type is HistoryStepType.RotateQuarter or HistoryStepType.ChangeRotation or HistoryStepType.Flip;
+        _state.Edit(type, document =>
+        {
+            var changed = ReplaceShapes(document, current, replacements);
+            return turns && !ReferenceEquals(changed, document) ? LiveShapeTurns.Apply(document, changed, current, result, flip) : changed;
+        });
     }
 
     // A change that moves shapes works on the children of a live group, because the box of a group follows its children.

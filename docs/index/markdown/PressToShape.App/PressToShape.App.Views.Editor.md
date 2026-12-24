@@ -141,6 +141,22 @@ The settings of a generator in the Properties tab. The code-behind only forwards
 - `public GeneratorPanelView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## GradientView (class)
+
+`public partial class GradientView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/GradientView.axaml.cs:10-39`
+
+The gradient controls of the Properties tab. The code-behind only forwards the number fields and the stop's color picker.
+
+**Members**
+
+- `internal GradientStopBar StopBar` _(generated)_ - _(no documentation)_
+- `public GradientView()` - _(no documentation)_
+- `internal Button StopColorButton` _(generated)_ - _(no documentation)_
+- `internal ColorView StopColorView` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## HistoryView (class)
 
 `public partial class HistoryView : UserControl`
@@ -235,6 +251,20 @@ Turns the depth of a row of the object list into the width of the empty space in
 
 - `public double Indent { get; set; }` - The width for one level, in device-independent pixels.
 - `public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
+- `public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
+
+## PaintBrushConverter (class)
+
+`internal sealed class PaintBrushConverter : IValueConverter`
+
+Source: `src/PressToShape.App/Views/Editor/PaintBrushConverter.cs:10-17`
+
+The brush of a swatch for a color or a gradient.
+
+**Members**
+
+- `public PaintBrushConverter Instance { get; }` - _(no documentation)_
+- `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 - `public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 
 ## PlaceholderPanelView (class)

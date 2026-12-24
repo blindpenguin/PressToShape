@@ -27,7 +27,7 @@ internal sealed partial class SelectionEditor
 
     /// <summary>Mirrors the selection on the line through the center of its frame, as one step.</summary>
     public void Flip(FlipAxis axis) =>
-        ApplyTransformWithFrame(HistoryStepType.Flip, (shapes, frame) => SelectionTransforms.Flip(shapes, frame, axis));
+        ApplyTransformWithFrame(HistoryStepType.Flip, (shapes, frame) => SelectionTransforms.Flip(shapes, frame, axis), axis);
 
     /// <summary>
     /// Lines the selected objects up to the target of <see cref="AlignPreferences"/> (the box around them, or the artboard), as one step.

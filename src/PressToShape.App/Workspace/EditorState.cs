@@ -39,6 +39,9 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.</summary>
     public event Action<ColorPickTarget, Color>? ColorPicked;
 
+    /// <summary>A whole paint was picked from the canvas for the fill or the stroke.</summary>
+    public event Action<ColorPickTarget, Paint>? PaintPicked;
+
     /// <summary>Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.</summary>
     public event EventHandler? HistoryChanged;
 
@@ -100,6 +103,17 @@ internal sealed partial class EditorState : ObservableObject
         if (target != ColorPickTarget.None && color is { } picked)
         {
             ColorPicked?.Invoke(target, picked);
+        }
+    }
+
+    /// <summary>Ends the pick with a whole paint, reported to <see cref="PaintPicked"/>. <c>null</c> ends the pick without a change.</summary>
+    public void CompletePaintPick(Paint? paint)
+    {
+        var target = ColorPick;
+        ColorPick = ColorPickTarget.None;
+        if (target != ColorPickTarget.None && paint is not null)
+        {
+            PaintPicked?.Invoke(target, paint);
         }
     }
 

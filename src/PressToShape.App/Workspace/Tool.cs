@@ -11,6 +11,7 @@ internal enum Tool
     Rectangle,
     Ellipse,
     Eyedropper,
+    Gradient,
     Hand,
     Zoom,
 }

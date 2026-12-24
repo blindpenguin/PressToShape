@@ -50,6 +50,36 @@ _(no documentation)_
 - `public void Read_MoreNodesInAllSubPathsThanTheLimit_FailsWithInvalidValue()` - _(no documentation)_
 - `public void ToUtf8_CompoundPath_WritesOneMRunPerSubPathInOnePathElement()` - _(no documentation)_
 
+## GradientFileTests (class)
+
+`public class GradientFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/GradientFileTests.cs:10-63`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Write_Gradients_ReadBack()` - _(no documentation)_
+- `public void Write_FlatColors_HasNoGradientEntry()` - _(no documentation)_
+- `public void Read_BrokenGradient_Fails(string find, string replacement)` - _(no documentation)_
+
+## GradientSvgTests (class)
+
+`public class GradientSvgTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/GradientSvgTests.cs:12-94`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Linear_FillAndStroke_AreDefinedAndUsed()` - _(no documentation)_
+- `public void Radial_HasTheEllipseAsTransform()` - _(no documentation)_
+- `public void Mask_GradientCountsOnlyWhereItsColorsDo(MaskType type, int gradients)` - _(no documentation)_
+- `public void InvertedOpacityMask_InvertsTheStops()` - _(no documentation)_
+- `public void ClipGroup_Base_WritesAGradientForEachPass()` - _(no documentation)_
+
 ## LayerRoundTripTests (class)
 
 `public class LayerRoundTripTests`

@@ -150,7 +150,7 @@ public static partial class SvgExport
     }
 
     // What the writing of one shape needs. Masks counts the definitions, so their ids are unique in the file.
-    private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false, PaintPart Part = PaintPart.Both)
+    private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, StrongBox<int> Gradients, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false, PaintPart Part = PaintPart.Both)
     {
         public Appearance Painted(Appearance appearance) => Part switch
         {
@@ -169,7 +169,13 @@ public static partial class SvgExport
 
         private static Appearance Flat(Appearance appearance, Color color) => appearance with { Fill = color, Stroke = null, Opacity = 1 };
 
-        private static Color? Inverted(Color? color) =>
-            color is { } c ? new Color((byte)(255 - c.R), (byte)(255 - c.G), (byte)(255 - c.B), c.A) : null;
+        private static Paint? Inverted(Paint? paint) => paint switch
+        {
+            GradientPaint gradient => gradient with { Stops = [.. gradient.Stops.Select(stop => stop with { Color = Inverted(stop.Color) })] },
+            SolidPaint solid => Inverted(solid.Color),
+            _ => null,
+        };
+
+        private static Color Inverted(Color c) => new((byte)(255 - c.R), (byte)(255 - c.G), (byte)(255 - c.B), c.A);
     }
 }

@@ -170,7 +170,7 @@ One entry of a dropdown of the generator panel.
 
 `internal partial sealed class ColorFieldViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ColorFieldViewModel.cs:12-152`
+Source: `src/PressToShape.App/ViewModels/Editor/ColorFieldViewModel.cs:12-160`
 
 A color of the Properties tab (fill or stroke). While the color picker is open the user's changes are previewed on the canvas (PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Update) and the whole edit becomes one undo step when the picker closes (PressToShape.App.ViewModels.Editor.ColorFieldViewModel.EndEdit). "None" and a color chosen elsewhere take effect at once as one step.
 
@@ -181,9 +181,10 @@ A color of the Properties tab (fill or stroke). While the color picker is open t
 - `public bool IsMixed { get; private set; }` - _(no documentation)_
 - `public bool IsNone { get; }` - Whether the shapes all have no color (no fill or no stroke). Never true while the field is disabled.
 - `public Color Color { get; private set; }` - _(no documentation)_
+- `public Paint? Paint { get; private set; }` - _(no documentation)_
 - `public bool IsEnabled { get; private set; }` - _(no documentation)_
 - `public bool IsEditing { get; private set; }` - _(no documentation)_
-- `public void SetValue(Color? color, bool mixed)` - Shows the color of the shapes. Ignored while the user is editing, so the preview is not overwritten.
+- `public void SetValue(Paint? paint, bool mixed)` - Shows the paint of the shapes; PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Color of a gradient is its first stop. Ignored while the user is editing, so the preview is not overwritten.
 - `public void SetEnabled(bool enabled)` - Turns the field on or off.
 - `public void BeginEdit()` - The picker opened.
 - `public void Update(Color color)` - The user changed the color in the picker. Previews it. Ignored when no edit began or the color is the one shown (a picker also reports the color it was given). To get the shown color on a field without a color, use PressToShape.App.ViewModels.Editor.ColorFieldViewModel.SetColor.
@@ -718,6 +719,43 @@ The start value, end value and randomness of one property of a generator.
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## GradientViewModel (class)
+
+`internal partial sealed class GradientViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:30-396`
+
+The gradient controls of the Properties tab: the type of the fill and of the stroke, and the stops and the angle of the gradient of one of them. Every change goes to all selected shapes, each in its own box, or to the defaults for new shapes without a selection.
+
+**Members**
+
+- `public IRelayCommand DeleteStopCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.GradientViewModel.DeleteStop`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.GradientViewModel.DeleteStop.
+- `public GradientViewModel(EditorState state, ILocalizer localizer)` - _(no documentation)_
+- `public int FillTypeIndex { get; set; }` - _(no documentation)_
+- `public int StrokeTypeIndex { get; set; }` - _(no documentation)_
+- `public bool HasStops { get; private set; }` - _(no documentation)_
+- `public ImmutableArray<GradientStop> Stops { get; private set; }` - _(no documentation)_
+- `public int SelectedStop { get; set; }` - The index of the selected stop.
+- `public bool IsLinear { get; private set; }` - _(no documentation)_
+- `public bool IsFillTarget { get; set; }` - _(no documentation)_
+- `public bool IsStrokeTarget { get; set; }` - _(no documentation)_
+- `public ColorFieldViewModel StopColor { get; }` - The color of the selected stop.
+- `public NumberFieldViewModel Position { get; }` - The position of the selected stop in percent.
+- `public NumberFieldViewModel Angle { get; }` - The angle of a linear gradient in degrees, 0 to the right and clockwise, in the frame of the shape.
+- `public void StartStopPick()` - Starts a pick from the canvas for the color of the selected stop.
+- `public void SetType(PaintSlot slot, PaintType type)` - Gives the fill or the stroke the type, as one step.
+- `public void AddStop(double position)` - Adds a stop with the color the gradient has there, and selects it.
+- `public void DeleteStop()` - Removes the selected stop. Two stops always stay.
+- `public void MoveStop(int index, double position, bool preview = false)` - Moves a stop to the position and selects it. With preview the change is shown only, until PressToShape.App.ViewModels.Editor.GradientViewModel.Commit.
+- `public void Commit()` - Records what was previewed as one step, if something changed.
+- `public bool CanAddStop()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
 ## HistoryItemViewModel (class)
 
@@ -1287,6 +1325,21 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.LayersViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
+## PaintType (enum)
+
+`internal enum PaintType`
+
+Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:18-24`
+
+The type of a fill or stroke, in the order of the choices in the Properties tab.
+
+**Members**
+
+- `public None` - _(no documentation)_
+- `public Flat` - _(no documentation)_
+- `public Linear` - _(no documentation)_
+- `public Radial` - _(no documentation)_
+
 ## PaletteViewModel (class)
 
 `internal sealed class PaletteViewModel : ViewModelBase`
@@ -1440,6 +1493,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public NumberFieldViewModel Rotation { get; }` - The rotation in degrees. Disabled for several shapes.
 - `public NumberFieldViewModel StrokeWidth { get; }` - _(no documentation)_
 - `public NumberFieldViewModel OpacityPercent { get; }` - The opacity from 0 to 100.
+- `public GradientViewModel Gradient { get; }` - The paint types and the gradient stops.
 - `public ColorFieldViewModel Fill { get; }` - _(no documentation)_
 - `public ColorFieldViewModel Stroke { get; }` - _(no documentation)_
 - `public PaletteViewModel Palette { get; }` - The swatches saved with the document.

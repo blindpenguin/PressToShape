@@ -70,6 +70,7 @@ internal sealed partial class CanvasInteraction
         MovingGuide,
         CreatingGuide,
         CreatingText,
+        Gradient,
     }
 
     /// <summary>Whether a drag is in progress.</summary>
@@ -95,9 +96,10 @@ internal sealed partial class CanvasInteraction
         // A press ends the editing of a text, whatever it hits. The text tool can then start a new one with the same press.
         CommitTextEdit();
 
+        _pendingPick = null;
         if (_state.ColorPick != ColorPickTarget.None)
         {
-            PickColorAt(x, y);
+            PressToPick(x, y, inputType);
             return;
         }
 
@@ -105,7 +107,7 @@ internal sealed partial class CanvasInteraction
         {
             // The tool is a pick that starts with the click: the fill, or the stroke with Shift.
             _state.BeginColorPick(shift ? ColorPickTarget.Stroke : ColorPickTarget.Fill);
-            PickColorAt(x, y);
+            PressToPick(x, y, inputType);
             return;
         }
 
@@ -128,6 +130,9 @@ internal sealed partial class CanvasInteraction
                 break;
             case Tool.Text:
                 PressWithTextTool(x, y);
+                break;
+            case Tool.Gradient:
+                PressWithGradientTool(x, y, inputType);
                 break;
             case Tool.Pen:
                 PenPressed(x, y, inputType);
@@ -177,6 +182,9 @@ internal sealed partial class CanvasInteraction
             case DragType.RoundingCorners:
                 ShowRadius(x, y, shift);
                 break;
+            case DragType.Gradient:
+                ShowGradientDrag(x, y, shift);
+                break;
             case DragType.Generator:
                 ShowGeneratorDrag(x, y);
                 break;
@@ -202,6 +210,13 @@ internal sealed partial class CanvasInteraction
     public void PointerReleased(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)
     {
         _suspendSnap = suspendSnap;
+        if (_pendingPick is var (pickX, pickY))
+        {
+            _pendingPick = null;
+            PickAt(pickX, pickY, wholePaint: false);
+            return;
+        }
+
         if (IsGuideDragging)
         {
             // A release that reaches here is inside the canvas. The view model ends a drag that left it with EndGuideDrag.
@@ -225,6 +240,12 @@ internal sealed partial class CanvasInteraction
         {
             ShowNodeDrag(x, y, shift, alt);
             EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Gradient)
+        {
+            ReleaseGradient(x, y, shift);
             return;
         }
 
@@ -327,8 +348,19 @@ internal sealed partial class CanvasInteraction
     public void Abort()
     {
         AbortPenPress();
+
+        // A second finger or a lost pointer: nothing is picked, and a pick of the tool ends.
+        if (_pendingPick is not null)
+        {
+            _pendingPick = null;
+            if (_state.ActiveTool == Tool.Eyedropper)
+            {
+                _state.CancelColorPick();
+            }
+        }
+
         if (_drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle or DragType.Bending
-            or DragType.RoundingCorners or DragType.Generator or DragType.CopyHandle or DragType.Mirror or DragType.MovingGuide or DragType.CreatingGuide
+            or DragType.RoundingCorners or DragType.Gradient or DragType.Generator or DragType.CopyHandle or DragType.Mirror or DragType.MovingGuide or DragType.CreatingGuide
             && _startDocument is { } original
             && !ReferenceEquals(original, _state.Document))
         {
@@ -348,6 +380,11 @@ internal sealed partial class CanvasInteraction
         if (_state.SelectedGuideId is not null && !_state.HasSelection)
         {
             DeleteSelectedGuide();
+            return;
+        }
+
+        if (TryDeleteStop())
+        {
             return;
         }
 
@@ -383,24 +420,6 @@ internal sealed partial class CanvasInteraction
         }
 
         return SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent);
-    }
-
-    // The topmost visible shape gives its fill, or its stroke if it has no fill. The shape's own opacity does not count.
-    private void PickColorAt(double x, double y)
-    {
-        var hit = _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault();
-
-        // A hit on a generator that is not entered gives its source. The color to take is that of the copy at the point.
-        var parent = hit is null ? null : _state.Document.FindShape(hit.Id)?.Parent;
-        while (parent is { Generator: null, Mirror: null })
-        {
-            parent = _state.Document.FindShape(parent.Id)?.Parent;
-        }
-
-        var appearance = parent is not null && parent.Id != _state.EnteredGroupId
-            ? (parent.Mirror is not null ? MirrorGeometry.ShapeAt(parent, x, y) : GeneratorCopies.ShapeAt(parent, x, y))?.Appearance ?? hit?.Appearance
-            : hit?.Appearance;
-        _state.CompleteColorPick(appearance?.Fill ?? appearance?.Stroke);
     }
 
     private SelectionFrame? CurrentFrame() =>
@@ -515,6 +534,7 @@ internal sealed partial class CanvasInteraction
             DragType.MovingHandle => HistoryStepType.MovePathHandle,
             DragType.Bending => HistoryStepType.BendSegment,
             DragType.RoundingCorners => HistoryStepType.ChangeCornerRadius,
+            DragType.Gradient => HistoryStepType.ChangeGradient,
             DragType.Generator or DragType.CopyHandle => HistoryStepType.ChangeGenerator,
             DragType.Mirror => HistoryStepType.ChangeMirror,
             DragType.MovingGuide => _guideDeleted ? HistoryStepType.DeleteGuide : HistoryStepType.MoveGuide,
@@ -576,6 +596,10 @@ internal sealed partial class CanvasInteraction
         }
 
         var document = original.UpdateShapes(changed);
+        if (_drag == DragType.Rotating && changed.Count > 0)
+        {
+            document = LiveShapeTurns.Apply(original, document, _startShapes, shapes);
+        }
 
         if (!ReferenceEquals(document, _state.Document))
         {

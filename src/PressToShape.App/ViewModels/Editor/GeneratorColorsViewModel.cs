@@ -79,7 +79,7 @@ internal sealed partial class GeneratorColorsViewModel : LocalizedViewModel
     [RelayCommand(CanExecute = nameof(CanAdd))]
     private void Add()
     {
-        var color = _state.DefaultAppearance.Fill ?? Color.FromRgb(0, 0, 0);
+        var color = _state.DefaultAppearance.Fill?.FlatColor ?? Color.FromRgb(0, 0, 0);
         _editor.Change(s => s with { Colors = s.Colors.Add(color) });
     }
 

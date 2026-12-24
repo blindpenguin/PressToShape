@@ -33,6 +33,7 @@ internal static class HistoryStepNames
         HistoryStepType.ChangeRotation => N("Change rotation"),
         HistoryStepType.ChangeFill => N("Change fill"),
         HistoryStepType.ChangeStroke => N("Change stroke"),
+        HistoryStepType.ChangeGradient => N("Change gradient"),
         HistoryStepType.ChangeStrokeWidth => N("Change stroke width"),
         HistoryStepType.ChangeOpacity => N("Change opacity"),
         HistoryStepType.AddSwatch => N("Add swatch"),
