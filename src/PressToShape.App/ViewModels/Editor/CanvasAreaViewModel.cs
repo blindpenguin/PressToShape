@@ -93,8 +93,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
 
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
-    public SelectionOverlay Overlay => WithGeneratorHint(
-        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy));
+    public SelectionOverlay Overlay => WithMirrorHint(WithGeneratorHint(
+        SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy)));
 
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
     /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>
@@ -133,6 +133,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             if ((_interaction.GuideDragOrientation ?? _hoverGuide) is { } guideOrientation)
             {
                 return guideOrientation == GuideOrientation.Vertical ? CanvasCursorType.ResizeWestEast : CanvasCursorType.ResizeNorthSouth;
+            }
+
+            if ((_interaction.DraggedMirrorHandle ?? _hoverMirror) is { } mirrorHandle)
+            {
+                return CursorForMirrorHandle(mirrorHandle);
             }
 
             if ((_interaction.DraggedGeneratorHandle ?? _hoverGenerator) is { } generatorHandle)
@@ -277,6 +282,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 SetHover(null);
                 SetNodeHover(null);
                 SetGeneratorHover(null);
+                SetMirrorHover(null);
                 SetCopyHover(null, CopyEndType.None);
                 if (_state.ActiveTool is Tool.DirectSelect or Tool.Node)
                 {
@@ -498,7 +504,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
-        var draggedGenerator = _interaction.IsGeneratorDragging || _interaction.IsCopyDragging;
+        var draggedGenerator = _interaction.IsGeneratorDragging || _interaction.IsCopyDragging || _interaction.IsMirrorDragging;
         _interaction.PointerReleased(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap);
         PointerHover(screenX, screenY);
         if (draggedGenerator)
@@ -522,6 +528,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         TrackPointer(screenX, screenY);
+        SetMirrorHover(_panning ? null : _interaction.HoverMirror(ToDocumentX(screenX), ToDocumentY(screenY)));
         var overGenerator = _panning ? null : _interaction.HoverGenerator(ToDocumentX(screenX), ToDocumentY(screenY));
         SetGeneratorHover(overGenerator);
         var overCopy = _panning ? null : _interaction.HoverCopyHandle(ToDocumentX(screenX), ToDocumentY(screenY));
@@ -536,6 +543,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public void PointerLeft()
     {
         SetGeneratorHover(null);
+        SetMirrorHover(null);
         SetCopyHover(null, CopyEndType.None);
         SetHover(null);
         SetNodeHover(null);
@@ -566,7 +574,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsGuideDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();

@@ -9,6 +9,12 @@ namespace PressToShape.Core.Documents;
 /// <summary>The rules a document's layers must follow. A broken value never becomes a document.</summary>
 internal static class DocumentValidation
 {
+    /// <summary>The most sources a mirror may have.</summary>
+    public const int MaxMirrorSources = 1_000;
+
+    /// <summary>The most nodes the sources of a mirror may have in all, so a hostile file cannot exhaust memory.</summary>
+    public const int MaxMirrorSourceNodes = 100_000;
+
     /// <summary>
     /// Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique
     /// over the whole tree, groups nested at most <see cref="ShapeTree.MaxDepth"/> levels, and every group with the box and the
@@ -194,9 +200,42 @@ internal static class DocumentValidation
                 throw new ArgumentException(problem, nameof(Document.Layers));
             }
 
+            if (group.Mirror is not null && MirrorSourcesProblem(group) is { } mirrorProblem)
+            {
+                throw new ArgumentException(mirrorProblem, nameof(Document.Layers));
+            }
+
             ValidateShapes(group.Children, shapeIds, layerIds, depth + 1);
         }
     }
+
+    /// <summary>What is wrong with the group as the sources of a mirror, or <c>null</c>.</summary>
+    internal static string? MirrorSourcesProblem(GroupShape mirror)
+    {
+        if (mirror.Children.Length > MaxMirrorSources)
+        {
+            return $"A mirror has more than {MaxMirrorSources} sources.";
+        }
+
+        if (mirror.Children.Any(child => HoldsGenerator(child) || HoldsMirror(child)))
+        {
+            return "A source of a mirror cannot be or hold a generator or a mirror.";
+        }
+
+        return mirror.Children.Sum(SourceNodes) > MaxMirrorSourceNodes ? $"The sources of a mirror have more than {MaxMirrorSourceNodes} nodes." : null;
+    }
+
+    private static long SourceNodes(Shape shape) => shape switch
+    {
+        GroupShape group => group.Children.Sum(SourceNodes),
+        RectangleShape => 8,
+        EllipseShape => 4,
+        PathShape path => path.NodeCount,
+        _ => 0,
+    };
+
+    private static bool HoldsMirror(Shape shape) =>
+        shape is GroupShape group && (group.Mirror is not null || group.Children.Any(HoldsMirror));
 
     private static bool HoldsGenerator(Shape shape) =>
         shape is GroupShape group && (group.Generator is not null || group.Children.Any(HoldsGenerator));

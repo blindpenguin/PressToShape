@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-268`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-286`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -129,3 +129,9 @@ What a step of the history did. The app turns each value into a translated name.
 - `public ShuffleGenerator` - A generator got new random values.
 - `public ExpandGenerator` - A generator was turned into a group of its copies.
 - `public ReleaseGenerator` - A generator was released into its sources.
+- `public MakeMirror` - A mirror was made from shapes.
+- `public AddToMirror` - Shapes were moved into a mirror.
+- `public RemoveFromMirror` - A source was taken out of a mirror.
+- `public ChangeMirror` - The axes or settings of a mirror were changed.
+- `public ExpandMirror` - A mirror was expanded into shapes.
+- `public ReleaseMirror` - A mirror was released into its sources.

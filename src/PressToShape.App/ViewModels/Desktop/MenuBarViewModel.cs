@@ -36,7 +36,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ICommand redo,
         ICommand? preferences = null,
         LiveShapeMenuCommands? liveShapes = null,
-        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null)
+        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -51,6 +51,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(paths);
         liveShapes ??= LiveShapeMenuCommands.Disabled;
         generators ??= GeneratorMenuCommands.Disabled;
+        mirrors ??= MirrorMenuCommands.Disabled;
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
@@ -228,6 +229,16 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Separator(),
                 Item(N("_Expand Generator"), command: generators.Expand),
                 Item(N("Re_lease Generator"), command: generators.Release)),
+            Submenu(N("Mi_rror"),
+                Item(N("_Mirror"), command: mirrors.Make),
+                Item(N("_Add to Mirror"), command: mirrors.Add),
+                Item(N("_Remove from Mirror"), command: mirrors.Remove),
+                Separator(),
+                Item(N("Swap Side (Axis _1)"), command: mirrors.SwapFirst),
+                Item(N("Swap Side (Axis _2)"), command: mirrors.SwapSecond),
+                Separator(),
+                Item(N("_Expand Mirror"), command: mirrors.Expand),
+                Item(N("Re_lease Mirror"), command: mirrors.Release)),
             Submenu(N("_Text"),
                 Item(N("Convert Text to _Path"), command: paths.ConvertTextToPath),
                 Separator(),

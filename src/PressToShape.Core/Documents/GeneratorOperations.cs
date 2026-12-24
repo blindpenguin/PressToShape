@@ -133,7 +133,7 @@ public static partial class GeneratorOperations
         ShapeTree.Find(document.Layers, id) is { Shape: GroupShape { Generator: not null } } found && IsUsable(document, found) ? found : null;
 
     // Shown and not locked, counting the layer and the groups around it.
-    private static bool IsUsable(Document document, ShapeTree.Found found)
+    internal static bool IsUsable(Document document, ShapeTree.Found found)
     {
         var (visible, locked) = ShapeTree.EffectiveState(found);
         var layer = document.Layers[found.LayerIndex];
@@ -141,7 +141,7 @@ public static partial class GeneratorOperations
     }
 
     // The shapes that can become sources, from the lowest to the highest, or null if one cannot.
-    private static List<ShapeTree.Found>? Sources(Document document, IReadOnlyList<Guid> ids)
+    internal static List<ShapeTree.Found>? Sources(Document document, IReadOnlyList<Guid> ids)
     {
         var wanted = ids.ToHashSet();
         if (ids.Count == 0 || wanted.Count != ids.Count)

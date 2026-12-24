@@ -28,7 +28,7 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
-        if (!CanDrawInActiveLayer())
+        if (!_state.CanDraw)
         {
             return;
         }
@@ -50,7 +50,7 @@ internal sealed partial class CanvasInteraction
         // The box is made before the drag ends, because ending it drops the snap targets.
         var (left, top, width, height) = DragBox(x, y, shift: false, alt: false);
         EndDrag();
-        if (!CanDrawInActiveLayer())
+        if (!_state.CanDraw)
         {
             return;
         }
@@ -102,7 +102,7 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
-        _state.Edit(type, document => TextEditResult.Apply(document, session, _state.ActiveLayerId, _textMeasurer));
+        _state.Edit(type, document => ApplyText(document, session));
 
         // A new text is only there when the active layer could take it.
         if (session.Outcome == TextEditOutcome.Create && _state.Document.FindShape(session.TextId) is not null)
@@ -113,6 +113,20 @@ internal sealed partial class CanvasInteraction
         {
             _state.ClearSelection();
         }
+    }
+
+    // A new text in an entered mirror becomes a source: it is made in the layer of the mirror and then moved into it.
+    private Document ApplyText(Document document, TextEditSession session)
+    {
+        if (session.Outcome != TextEditOutcome.Create || _state.EnteredMirror is not { } mirror || document.FindShape(mirror.Id) is not { } found)
+        {
+            return TextEditResult.Apply(document, session, _state.ActiveLayerId, _textMeasurer);
+        }
+
+        var added = TextEditResult.Apply(document, session, found.Layer.Id, _textMeasurer);
+        return added.FindShape(session.TextId) is { Shape: var text }
+            ? _state.WithDrawnShape(added.RemoveShapes(new HashSet<Guid> { text.Id }), text)
+            : added;
     }
 
     // After a resize the box of a point text follows its font size, which may not be exactly the box that was scaled. The measured size is

@@ -290,12 +290,15 @@ Autosave and recovery of the shell.
 
 **Members**
 
+- `public MirrorMenuCommands MirrorCommands { get; }` - _(no documentation)_
 - `public GeneratorMenuCommands GeneratorCommands { get; }` - _(no documentation)_
+- `internal MirrorEditor Mirrors { get; }` - _(no documentation)_
 - `public IAsyncRelayCommand AddLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference.
 - `public IAsyncRelayCommand AddLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion.
 - `public IAsyncRelayCommand AddLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection.
 - `public IAsyncRelayCommand AddLiveUnionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveUnion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveUnion.
 - `public IAsyncRelayCommand AddToGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddToGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddToGenerator.
+- `public IAsyncRelayCommand AddToMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddToMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddToMirror.
 - `public IRelayCommand AlignBottomCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignBottom`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignBottom.
 - `public IRelayCommand AlignCenterCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignCenter`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignCenter.
 - `public IRelayCommand AlignLeftCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignLeft`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AlignLeft.
@@ -319,6 +322,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand ExcludeShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes.
 - `public IAsyncRelayCommand ExpandGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator.
 - `public IAsyncRelayCommand ExpandLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape.
+- `public IAsyncRelayCommand ExpandMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror.
 - `public IAsyncRelayCommand ExportSvgCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync.
 - `public IRelayCommand FlipHorizontalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal.
 - `public IRelayCommand FlipVerticalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical.
@@ -332,6 +336,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand MakeLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveExclusion.
 - `public IAsyncRelayCommand MakeLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveIntersection.
 - `public IAsyncRelayCommand MakeLiveUnionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion.
+- `public IAsyncRelayCommand MakeMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeMirror.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync.
 - `public IAsyncRelayCommand OpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync.
 - `public IAsyncRelayCommand OpenSettingsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync.
@@ -340,8 +345,10 @@ Autosave and recovery of the shell.
 - `public IRelayCommand RedoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo.
 - `public IAsyncRelayCommand ReleaseGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseGenerator.
 - `public IAsyncRelayCommand ReleaseLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape.
+- `public IAsyncRelayCommand ReleaseMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseMirror.
 - `public IAsyncRelayCommand RemoveFromGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromGenerator.
 - `public IAsyncRelayCommand RemoveFromLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromLiveShape.
+- `public IAsyncRelayCommand RemoveFromMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RemoveFromMirror.
 - `public IRelayCommand ReversePathDirectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReversePathDirection`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReversePathDirection.
 - `public IRelayCommand RotateClockwiseCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateClockwise`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateClockwise.
 - `public IRelayCommand RotateCounterclockwiseCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateCounterclockwise`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateCounterclockwise.
@@ -352,6 +359,8 @@ Autosave and recovery of the shell.
 - `public IRelayCommand SendToBackCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack.
 - `public IRelayCommand ShowAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShowAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShowAll.
 - `public IAsyncRelayCommand ShuffleGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShuffleGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShuffleGenerator.
+- `public IAsyncRelayCommand SwapMirrorFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorFirst.
+- `public IAsyncRelayCommand SwapMirrorSecondCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorSecond`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorSecond.
 - `public IRelayCommand UndoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Undo`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Undo.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
@@ -754,7 +763,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 
 **Members**
 
-- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null)` - _(no documentation)_
+- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null)` - _(no documentation)_
 - `public PropertiesViewModel Properties { get; }` - _(no documentation)_
 - `public LayersViewModel Layers { get; }` - _(no documentation)_
 - `public PlaceholderPanelViewModel Assets { get; }` - _(no documentation)_
@@ -773,6 +782,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.LayerEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.LiveShapeEditor`
+- Depends on (constructor) `PressToShape.App.Workspace.MirrorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.ObjectEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
@@ -809,7 +819,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:22-484`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:22-486`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -872,6 +882,63 @@ What the items of the Live Shape submenu do. A command is disabled while it cann
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+
+## MirrorMenuCommands (record)
+
+`internal sealed record MirrorMenuCommands : IEquatable<MirrorMenuCommands>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/MirrorMenuCommands.cs:7-24`
+
+What the items of the Mirror menu do. A command is disabled while it cannot run.
+
+**Members**
+
+- `public MirrorMenuCommands(ICommand Make, ICommand Add, ICommand Remove, ICommand SwapFirst, ICommand SwapSecond, ICommand Expand, ICommand Release)` - What the items of the Mirror menu do. A command is disabled while it cannot run.
+- `public ICommand Make { get; init; }` - _(no documentation)_
+- `public ICommand Add { get; init; }` - _(no documentation)_
+- `public ICommand Remove { get; init; }` - _(no documentation)_
+- `public ICommand SwapFirst { get; init; }` - _(no documentation)_
+- `public ICommand SwapSecond { get; init; }` - _(no documentation)_
+- `public ICommand Expand { get; init; }` - _(no documentation)_
+- `public ICommand Release { get; init; }` - _(no documentation)_
+- `public MirrorMenuCommands Disabled { get; }` - Commands that can never run, for a menu that has no real ones.
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+
+## MirrorPanelViewModel (class)
+
+`internal partial sealed class MirrorPanelViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/MirrorPanelViewModel.cs:12-116`
+
+The settings of the one selected mirror in the Properties tab. Every change is one history step.
+
+**Members**
+
+- `public IRelayCommand SwapFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.MirrorPanelViewModel.SwapFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.MirrorPanelViewModel.SwapFirst.
+- `public IRelayCommand SwapSecondCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.MirrorPanelViewModel.SwapSecond`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.MirrorPanelViewModel.SwapSecond.
+- `public MirrorPanelViewModel(EditorState state, MirrorEditor editor, ILocalizer localizer)` - _(no documentation)_
+- `public NumberFieldViewModel X { get; }` - _(no documentation)_
+- `public NumberFieldViewModel Y { get; }` - _(no documentation)_
+- `public NumberFieldViewModel Angle { get; }` - The angle of the first axis in degrees: 0 is vertical.
+- `public bool IsExpanded { get; set; }` - _(no documentation)_
+- `public bool IsShown { get; }` - Whether one mirror that can be edited is selected.
+- `public bool HasSecondAxis { get; }` - _(no documentation)_
+- `public bool JoinHalves { get; set; }` - _(no documentation)_
+- `public bool SecondAxis { get; set; }` - _(no documentation)_
+- `public void CommitPendingEdits()` - Applies every number field that the user is still typing in.
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.MirrorEditor`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
 ## NewDocumentOutcome (enum)
 
@@ -1081,7 +1148,7 @@ What the Group, Arrange, Lock, Hide, Transform and Align items of the Object men
 
 `internal enum ObjectRowType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-29`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-32`
 
 What a row of the object list stands for. It decides the icon and the default name.
 
@@ -1093,6 +1160,7 @@ What a row of the object list stands for. It decides the icon and the default na
 - `public Group` - A group, which has rows of its own below it.
 - `public LiveShape` - A live shape, which has rows for its children below it.
 - `public Generator` - A generator, which has its sources below it.
+- `public Mirror` - A mirror, which has its sources below it.
 - `public Path` - A path.
 - `public Text` - A text.
 
@@ -1100,7 +1168,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-149`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-152`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -1121,6 +1189,7 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public bool IsGroup { get; }` - Whether the row is a normal group, so it can be opened and closed.
 - `public bool IsLiveShape { get; }` - Whether the row is a live shape, which can be opened and closed like a group.
 - `public bool IsGenerator { get; }` - Whether the row is a generator.
+- `public bool IsMirror { get; }` - Whether the row is a mirror.
 - `public bool IsRectangle { get; }` - Whether the row is a rectangle.
 - `public bool IsEllipse { get; }` - Whether the row is an ellipse.
 - `public bool IsPath { get; }` - Whether the row is a path.
@@ -1282,7 +1351,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsLiveModeIntersect { get; }` - Whether the selected child intersects.
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
-- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null)` - _(no documentation)_
+- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null)` - _(no documentation)_
 - `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
 - `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
 - `public bool IsTextExpanded { get; set; }` - _(no documentation)_
@@ -1295,8 +1364,8 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsItalic { get; set; }` - Whether the text is italic (all of them, for several). Setting it applies it.
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_
-- `public NumberFieldViewModel X { get; }` - _(no documentation)_
 - `public bool IsAlignedRight { get; }` - _(no documentation)_
+- `public NumberFieldViewModel X { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Y { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Width { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Height { get; }` - _(no documentation)_
@@ -1312,7 +1381,9 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool ShowNothingSelectedHint { get; }` - _(no documentation)_
 - `public GeneratorPanelViewModel? Generator { get; }` - The settings of a selected generator. null without an editor for generators.
 - `public bool ShowGenerator { get; }` - _(no documentation)_
-- `public bool ShowFillAndStroke { get; }` - A generator has its own opacity only: the fill and the stroke are those of its sources.
+- `public MirrorPanelViewModel? Mirror { get; }` - The settings of a selected mirror. null without an editor for mirrors.
+- `public bool ShowMirror { get; }` - _(no documentation)_
+- `public bool ShowFillAndStroke { get; }` - A generator or a mirror has its own opacity only: the fill and the stroke are those of its sources.
 - `public bool ShowTransform { get; }` - _(no documentation)_
 - `public bool ShowAppearance { get; }` - _(no documentation)_
 - `public bool ShowPath { get; }` - _(no documentation)_
@@ -1335,9 +1406,9 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public void StartPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
-- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown as one step, if the opacity changed.
 
@@ -1350,6 +1421,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.LiveShapeEditor`
+- Depends on (constructor) `PressToShape.App.Workspace.MirrorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.ObjectEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`

@@ -20,7 +20,7 @@ internal sealed class ToolbarViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths)
+    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(undo);
@@ -52,6 +52,7 @@ internal sealed class ToolbarViewModel : ViewModelBase
         [
             Button(localizer, N("Rotate 90°"), MaterialIconKind.RotateRight, objects.RotateClockwise),
             Button(localizer, N("Flip Horizontal"), MaterialIconKind.FlipHorizontal, objects.FlipHorizontal),
+            Button(localizer, N("Mirror"), MaterialIconKind.ReflectHorizontal, (mirrors ?? MirrorMenuCommands.Disabled).Make),
         ];
         VerticalAlignActions =
         [

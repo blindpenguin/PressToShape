@@ -35,13 +35,13 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 
 `internal sealed class MenuBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-266`
+Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-277`
 
 The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items and the languages have behavior. Everything else has no command and is therefore disabled until its feature exists.
 
 **Members**
 
-- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, PanelPreferences panels, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null)` - _(no documentation)_
+- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, PanelPreferences panels, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null)` - _(no documentation)_
 - `public IReadOnlyList<MenuItemViewModel> Menus { get; }` - _(no documentation)_
 
 **Relationships**
@@ -53,6 +53,7 @@ The complete menu structure. The File actions, the Edit actions, the group, arra
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.GeneratorMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.LayerMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.LiveShapeMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MirrorMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
@@ -124,13 +125,13 @@ A toolbar button. Without a command it is disabled until its feature exists.
 
 `internal sealed class ToolbarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/ToolbarViewModel.cs:19-144`
+Source: `src/PressToShape.App/ViewModels/Desktop/ToolbarViewModel.cs:19-145`
 
 The toolbar groups from the mockup, left to right: file actions, history, tool toggles, horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions, path operations and grouping. Position and size are edited in the Properties panel. Undo and Redo, the transform, align, distribute, path and group buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
 
 **Members**
 
-- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths)` - _(no documentation)_
+- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null)` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> FileActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HistoryActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HorizontalAlignActions { get; }` - _(no documentation)_
@@ -146,6 +147,7 @@ The toolbar groups from the mockup, left to right: file actions, history, tool t
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MirrorMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`

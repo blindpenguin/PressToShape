@@ -20,7 +20,7 @@ internal sealed partial class CanvasAreaViewModel
     {
         var moved = screenX != _pointerX || screenY != _pointerY;
         (_pointerX, _pointerY) = (screenX, screenY);
-        if (moved && (_hoverGenerator is not null || _hoverCopy is not null || _hoverMarker != CopyEndType.None
+        if (moved && (_hoverMirror is not null || _interaction.IsMirrorDragging || _hoverGenerator is not null || _hoverCopy is not null || _hoverMarker != CopyEndType.None
             || _interaction.IsGeneratorDragging || _interaction.IsCopyDragging))
         {
             OnPropertyChanged(nameof(Overlay));

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 
@@ -185,7 +186,9 @@ internal sealed class SnapTargets
 
             if (shape is GroupShape { Generator: null } group)
             {
-                AddShapes(group.Children, excludedIds, x, y);
+                // A mirror shows its result, so that is what gives targets. While something inside it is dragged, the other sources do.
+                var children = group.Mirror is not null && !excludedIds.Contains(group.Id) ? MirrorGeometry.Of(group).Shapes : group.Children;
+                AddShapes(children, excludedIds, x, y);
             }
         }
     }

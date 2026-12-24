@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -39,6 +40,12 @@ internal static partial class ShapeTree
                 if (group.Generator is not null && group.Id != enteredGroupId)
                 {
                     HitTestGenerator(group, x, y, hits);
+                    continue;
+                }
+
+                if (group.Mirror is not null && group.Id != enteredGroupId)
+                {
+                    HitTestMirror(group, x, y, hits);
                     continue;
                 }
 
@@ -90,6 +97,24 @@ internal static partial class ShapeTree
             }
         }
         else if (GeneratorCopies.Contains(generator, x, y))
+        {
+            hits.Add(FirstLeaf(lowest));
+        }
+    }
+
+    // Like a generator: hit where the result is drawn, and the lowest visible source stands for it.
+    private static void HitTestMirror(GroupShape mirror, double x, double y, List<Shape> hits)
+    {
+        var lowest = mirror.Children.FirstOrDefault(child => child.IsVisible);
+        if (lowest is null)
+        {
+            var box = mirror.Bounds;
+            if (x >= box.X && x <= box.X + box.Width && y >= box.Y && y <= box.Y + box.Height)
+            {
+                hits.Add(FirstLeaf(mirror.Children[0]));
+            }
+        }
+        else if (MirrorGeometry.ShapeAt(mirror, x, y) is not null)
         {
             hits.Add(FirstLeaf(lowest));
         }

@@ -67,6 +67,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         PathEditing = new PathEditor(State, services.Messages, localizer, textOutliner: TextOutliner);
         LiveShapes = new LiveShapeEditor(State, services.Messages, localizer);
         Generators = new GeneratorEditor(State, services.Messages, localizer);
+        Mirrors = new MirrorEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
         BarPreferences = new GeneratorBarPreferences(services.Settings);
@@ -105,7 +106,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             DistributeHorizontallyCommand,
             DistributeVerticallyCommand);
 
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators);
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -144,6 +145,14 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ShuffleGeneratorCommand,
             ExpandGeneratorCommand,
             ReleaseGeneratorCommand);
+        MirrorCommands = new MirrorMenuCommands(
+            MakeMirrorCommand,
+            AddToMirrorCommand,
+            RemoveFromMirrorCommand,
+            SwapMirrorFirstCommand,
+            SwapMirrorSecondCommand,
+            ExpandMirrorCommand,
+            ReleaseMirrorCommand);
 
         LayerCommands = new LayerMenuCommands(LayerEditing);
 
@@ -354,6 +363,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         ExpandLiveShapeCommand.NotifyCanExecuteChanged();
         ReleaseLiveShapeCommand.NotifyCanExecuteChanged();
         NotifyGeneratorCommands();
+        NotifyMirrorCommands();
         NotifyTransformCommands();
     }
 

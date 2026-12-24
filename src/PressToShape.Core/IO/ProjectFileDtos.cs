@@ -157,6 +157,11 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public GeneratorDto? Generator { get; set; }
 
+    // Only for a mirror, which is a group: its settings. The children are its sources, and "opacity" is its own.
+    [JsonPropertyName("mirror")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MirrorDto? Mirror { get; set; }
+
     // Only for a group: its children, bottom first. A group has no box and no rotation in the file, and an appearance only if it is live.
     [JsonPropertyName("children")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -206,6 +211,30 @@ internal sealed class ShapeDto
     [JsonPropertyName("letterSpacing")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? LetterSpacing { get; set; }
+}
+
+internal sealed class MirrorDto
+{
+    [JsonPropertyName("x")]
+    public double? X { get; set; }
+
+    [JsonPropertyName("y")]
+    public double? Y { get; set; }
+
+    [JsonPropertyName("angle")]
+    public double? Angle { get; set; }
+
+    [JsonPropertyName("secondAxis")]
+    public bool? SecondAxis { get; set; }
+
+    [JsonPropertyName("joinHalves")]
+    public bool? JoinHalves { get; set; }
+
+    [JsonPropertyName("keep1")]
+    public string? Keep1 { get; set; }
+
+    [JsonPropertyName("keep2")]
+    public string? Keep2 { get; set; }
 }
 
 // The settings of a generator. Every entry but the origin is written only when it differs from the default.

@@ -68,6 +68,12 @@ internal static class LiveChildOutlines
                 continue;
             }
 
+            // The sources of the entered mirror are outlined, so they can be told from their reflections and picked.
+            if (group.Mirror is not null && Holds(group, entered))
+            {
+                AddSources(group, zoomPercent, originX, originY, outlines);
+            }
+
             if (!group.IsLive)
             {
                 Visit(group.Children, selected, entered, zoomPercent, originX, originY, outlines);
@@ -78,6 +84,24 @@ internal static class LiveChildOutlines
             }
         }
     }
+
+    private static bool Holds(GroupShape group, Guid? id) =>
+        id is { } wanted && (group.Id == wanted || group.Children.Any(child => child is GroupShape inner && Holds(inner, wanted)));
+
+    private static void AddSources(GroupShape mirror, double zoomPercent, double originX, double originY, List<LiveChildOutline> outlines)
+    {
+        foreach (var child in mirror.Children.Where(child => child.IsVisible))
+        {
+            foreach (var leaf in child.Leaves().Where(leaf => leaf is not GroupShape && leaf.IsVisible))
+            {
+                outlines.Add(Outline(LiveChildRole.Add, leaf, zoomPercent, originX, originY));
+            }
+        }
+    }
+
+    /// <summary>The outline of a shape that is not a group, without fill and stroke.</summary>
+    public static LiveChildOutline Outline(LiveChildRole role, Shape shape, double zoomPercent, double originX, double originY) =>
+        new(role, CanvasScene.BuildShape(shape, zoomPercent, originX, originY) with { Fill = null, Stroke = null, StrokeWidth = 0, Opacity = 1 });
 
     private static bool IsShown(GroupShape live, HashSet<Guid> selected, Guid? entered) =>
         selected.Contains(live.Id)
@@ -93,8 +117,7 @@ internal static class LiveChildOutlines
         {
             var role = first ? LiveChildRole.Bottom : child.LiveOperation == PathOperationType.Union ? LiveChildRole.Add : LiveChildRole.Cut;
             first = false;
-            var screen = CanvasScene.BuildShape(child, zoomPercent, originX, originY) with { Fill = null, Stroke = null, StrokeWidth = 0, Opacity = 1 };
-            outlines.Add(new LiveChildOutline(role, screen));
+            outlines.Add(Outline(role, child, zoomPercent, originX, originY));
         }
     }
 }

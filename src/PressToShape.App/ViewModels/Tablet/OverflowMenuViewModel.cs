@@ -18,7 +18,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed class OverflowMenuViewModel : ViewModelBase
 {
-    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null)
+    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -27,6 +27,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(paths);
         liveShapes ??= LiveShapeMenuCommands.Disabled;
         generators ??= GeneratorMenuCommands.Disabled;
+        mirrors ??= MirrorMenuCommands.Disabled;
 
         MenuItemViewModel Item(string header, ICommand? command) => MenuItemViewModel.Item(localizer, header, null, command);
 
@@ -109,6 +110,16 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                 Item(N("_Shuffle"), generators.Shuffle),
                 Item(N("_Expand Generator"), generators.Expand),
                 Item(N("Re_lease Generator"), generators.Release)),
+            MenuItemViewModel.Submenu(
+                localizer,
+                N("Mi_rror"),
+                Item(N("_Mirror"), mirrors.Make),
+                Item(N("_Add to Mirror"), mirrors.Add),
+                Item(N("_Remove from Mirror"), mirrors.Remove),
+                Item(N("Swap Side (Axis _1)"), mirrors.SwapFirst),
+                Item(N("Swap Side (Axis _2)"), mirrors.SwapSecond),
+                Item(N("_Expand Mirror"), mirrors.Expand),
+                Item(N("Re_lease Mirror"), mirrors.Release)),
             Item(N("_Lock"), objects.Lock),
             Item(N("Unloc_k All"), objects.UnlockAll),
             Item(N("_Hide"), objects.Hide),

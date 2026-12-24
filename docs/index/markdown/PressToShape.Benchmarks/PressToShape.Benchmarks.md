@@ -32,6 +32,20 @@ How long the result of a live shape takes: four overlapping wavy outlines with t
 - `public int Result()` - _(no documentation)_
 - `public int FoldOnly()` - _(no documentation)_
 
+## MirrorBenchmarks (class)
+
+`public class MirrorBenchmarks`
+
+Source: `tests/PressToShape.Benchmarks/MirrorBenchmarks.cs:15-54`
+
+One change of a mirror as a drag of its axis makes it: new settings, the joined result and the scene the canvas draws. The budget of the requirements: 500 source nodes at least 30 times a second (33 ms). The last case is the largest mirror a document may hold.
+
+**Members**
+
+- `public int Nodes { get; set; }` - _(no documentation)_
+- `public void Setup()` - _(no documentation)_
+- `public int Change()` - _(no documentation)_
+
 ## PathOperationBenchmarks (class)
 
 `public class PathOperationBenchmarks`

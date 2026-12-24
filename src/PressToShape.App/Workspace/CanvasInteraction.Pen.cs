@@ -1,5 +1,7 @@
+using System.Linq;
 using System.ComponentModel;
 using System.Collections.Generic;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 
@@ -68,7 +70,7 @@ internal sealed partial class CanvasInteraction
 
     private void PenPressed(double x, double y, InputPointerType inputType)
     {
-        if (!CanDrawInActiveLayer())
+        if (!_state.CanDraw)
         {
             DiscardPen();
             return;
@@ -83,7 +85,7 @@ internal sealed partial class CanvasInteraction
         var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
         var samePoint = (inputType == InputPointerType.Touch ? PenSamePointTouchPixels : PenSamePointPixels) / scale;
         var closeDistance = grab / 2 / scale;
-        var (nodeX, nodeY) = PenSnapped(x, y, samePoint, closeDistance);
+        var (nodeX, nodeY) = SnappedToAxis(x, y, PenSnapped(x, y, samePoint, closeDistance));
         var result = _pen.Press(x, y, samePoint, closeDistance, nodeX, nodeY);
         switch (result)
         {
@@ -117,7 +119,7 @@ internal sealed partial class CanvasInteraction
         }
         else
         {
-            var (hoverX, hoverY) = PenSnapped(x, y, PenSamePointPixels / scale, closeDistance);
+            var (hoverX, hoverY) = SnappedToAxis(x, y, PenSnapped(x, y, PenSamePointPixels / scale, closeDistance));
             _pen.Hover(hoverX, hoverY, closeDistance);
         }
 
@@ -155,7 +157,12 @@ internal sealed partial class CanvasInteraction
         if (!ToolSelection.Keeps(_state.ActiveTool, _state))
         {
             _state.ClearSelection();
-            _state.LeaveAllGroups();
+
+            // An entered mirror stays entered, so a drawing tool draws into it.
+            if (_state.EnteredMirror is null)
+            {
+                _state.LeaveAllGroups();
+            }
         }
     }
 
@@ -165,7 +172,7 @@ internal sealed partial class CanvasInteraction
         var continuedSubPath = _continuedSubPath;
         var path = _pen.Finish(close);
         ClearPenView();
-        if (path is null || (continued is null && !CanDrawInActiveLayer()))
+        if (path is null || (continued is null && !_state.CanDraw))
         {
             return;
         }
@@ -177,7 +184,7 @@ internal sealed partial class CanvasInteraction
         }
 
         var shape = path with { Appearance = _state.DefaultAppearance };
-        _state.Edit(HistoryStepType.DrawPath, document => document.AddShape(_state.ActiveLayerId, shape));
+        _state.Edit(HistoryStepType.DrawPath, document => _state.WithDrawnShape(document, shape));
         _state.Select(shape.Id);
     }
 
@@ -211,9 +218,28 @@ internal sealed partial class CanvasInteraction
     private void ShowPen()
     {
         var appearance = _continued?.Appearance ?? _state.DefaultAppearance;
-        _state.Draft = _pen.PreviewShape is { } preview ? preview with { Appearance = appearance } : null;
+        _state.Draft = _pen.PreviewShape is { } preview ? WithReflections(preview with { Appearance = appearance }) : null;
         _state.PenOverlay = _pen.Overlay;
         _state.PenContinuedId = _continued?.Id;
+    }
+
+    // Inside a mirror the preview shows its reflections too, as further sub-paths of the same draft.
+    private PathShape WithReflections(PathShape preview)
+    {
+        if (_state.EnteredMirror?.Mirror is not { } settings)
+        {
+            return preview;
+        }
+
+        var shapes = new List<Shape> { preview };
+        for (var axis = 0; axis < (settings.SecondAxis ? 2 : 1); axis++)
+        {
+            var line = MirrorAxis.Of(settings, axis);
+            shapes.AddRange(shapes.Select(shape => ShapeReflection.Reflect(shape, line)).ToList());
+        }
+
+        var subPaths = shapes.OfType<PathShape>().SelectMany(shape => shape.WithRotationApplied().ToDocumentSubPaths()).ToList();
+        return PathShape.Create(subPaths, preview.FillRule) with { Appearance = preview.Appearance };
     }
 
     private void ClearPenView()

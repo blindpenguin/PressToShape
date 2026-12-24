@@ -115,6 +115,7 @@
                                 <materialIcons:MaterialIcon Kind="SelectGroup" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsGroup}" />
                                 <materialIcons:MaterialIcon Kind="VectorDifference" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsLiveShape}" />
                                 <materialIcons:MaterialIcon Kind="ShapePlus" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsGenerator}" />
+                                <materialIcons:MaterialIcon Kind="ReflectHorizontal" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsMirror}" />
                                 <materialIcons:MaterialIcon Kind="VectorCurve" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsPath}" />
                                 <materialIcons:MaterialIcon Kind="FormatText" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsText}" />
                             </Panel>

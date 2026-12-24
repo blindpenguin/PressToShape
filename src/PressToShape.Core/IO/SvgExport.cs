@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Globalization;
 using System.IO;
@@ -5,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Xml;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 
@@ -104,7 +106,13 @@ public static partial class SvgExport
 
         if (shape is GroupShape { Generator: not null } generator)
         {
-            WriteGenerator(writer, generator, measurer);
+            WriteComputed(writer, generator.Appearance.Opacity, GeneratorCopies.Complete(generator).Copies.SelectMany(copy => copy), measurer);
+            return;
+        }
+
+        if (shape is GroupShape { Mirror: not null } mirror)
+        {
+            WriteComputed(writer, mirror.Appearance.Opacity, MirrorGeometry.Complete(mirror).Shapes, measurer);
             return;
         }
 
@@ -193,15 +201,16 @@ public static partial class SvgExport
     }
 
     // A generator is a group with its opacity that holds one plain element for each shape of its copies. Its sources are not written.
-    private static void WriteGenerator(XmlWriter writer, GroupShape generator, ITextMeasurer measurer)
+    // What a generator or a mirror draws, as one plain element per shape, in a group with its opacity.
+    private static void WriteComputed(XmlWriter writer, double opacity, IEnumerable<Shape> shapes, ITextMeasurer measurer)
     {
         writer.WriteStartElement("g", SvgNamespace);
-        if (generator.Appearance.Opacity < 1)
+        if (opacity < 1)
         {
-            writer.WriteAttributeString("opacity", Number(generator.Appearance.Opacity));
+            writer.WriteAttributeString("opacity", Number(opacity));
         }
 
-        foreach (var shape in GeneratorCopies.Complete(generator).Copies.SelectMany(copy => copy))
+        foreach (var shape in shapes)
         {
             WriteShape(writer, shape, measurer);
         }

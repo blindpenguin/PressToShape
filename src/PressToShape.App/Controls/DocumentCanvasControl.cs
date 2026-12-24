@@ -71,6 +71,10 @@ internal sealed partial class DocumentCanvasControl : Control
     public static readonly StyledProperty<IBrush?> LiveCutBrushProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(LiveCutBrush));
 
+    /// <summary>The brush of the axes of a mirror and of their handles. It comes from the theme.</summary>
+    public static readonly StyledProperty<IBrush?> MirrorAxisBrushProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(MirrorAxisBrush));
+
     /// <summary>The thickness of the outlines of live shape children. It comes from the theme.</summary>
     public static readonly StyledProperty<double> LiveOutlineThicknessProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, double>(nameof(LiveOutlineThickness), defaultValue: 1);
@@ -176,6 +180,7 @@ internal sealed partial class DocumentCanvasControl : Control
             OriginYProperty,
             DraftProperty,
             OverlayProperty,
+            MirrorAxisBrushProperty,
             PenOverlayProperty,
             NodeOverlayProperty,
             HiddenShapeIdProperty,
@@ -227,6 +232,12 @@ internal sealed partial class DocumentCanvasControl : Control
     {
         get => GetValue(LiveCutBrushProperty);
         set => SetValue(LiveCutBrushProperty, value);
+    }
+
+    public IBrush? MirrorAxisBrush
+    {
+        get => GetValue(MirrorAxisBrushProperty);
+        set => SetValue(MirrorAxisBrushProperty, value);
     }
 
     public double LiveOutlineThickness
@@ -785,6 +796,7 @@ internal sealed partial class DocumentCanvasControl : Control
             context.DrawEllipse(brush, null, center, size * 0.2, size * 0.2);
         }
 
+        DrawMirrorAxes(context, overlay, size);
         DrawGeneratorHandles(context, overlay, pen, size);
         DrawGeneratorLabel(context, overlay);
 

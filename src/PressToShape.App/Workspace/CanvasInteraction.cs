@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
@@ -65,6 +66,7 @@ internal sealed partial class CanvasInteraction
         RoundingCorners,
         Generator,
         CopyHandle,
+        Mirror,
         MovingGuide,
         CreatingGuide,
         CreatingText,
@@ -116,10 +118,10 @@ internal sealed partial class CanvasInteraction
         {
             case Tool.Rectangle:
             case Tool.Ellipse:
-                if (CanDrawInActiveLayer())
+                if (_state.CanDraw)
                 {
                     BeginSnapSession([]);
-                    var (startX, startY) = SnappedPoint(x, y);
+                    var (startX, startY) = SnappedToAxis(x, y, SnappedPoint(x, y));
                     BeginDrag(DragType.Drawing, startX, startY);
                 }
 
@@ -177,6 +179,9 @@ internal sealed partial class CanvasInteraction
                 break;
             case DragType.Generator:
                 ShowGeneratorDrag(x, y);
+                break;
+            case DragType.Mirror:
+                ShowMirrorDrag(x, y, shift);
                 break;
             case DragType.CopyHandle:
                 ShowCopyDrag(x, y);
@@ -237,6 +242,13 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
+        if (_drag == DragType.Mirror)
+        {
+            ShowMirrorDrag(x, y, shift);
+            EndDrag();
+            return;
+        }
+
         if (_drag == DragType.CopyHandle)
         {
             ShowCopyDrag(x, y);
@@ -290,10 +302,10 @@ internal sealed partial class CanvasInteraction
         // The shape is made before the drag ends, because ending it drops the snap targets.
         var created = CreateShape(x, y, shift, alt);
         EndDrag();
-        if (CanDrawInActiveLayer() && created is { } shape && IsBigEnough(shape))
+        if (_state.CanDraw && created is { } shape && IsBigEnough(shape))
         {
             var type = shape is EllipseShape ? HistoryStepType.DrawEllipse : HistoryStepType.DrawRectangle;
-            _state.Edit(type, document => document.AddShape(_state.ActiveLayerId, shape));
+            _state.Edit(type, document => _state.WithDrawnShape(document, shape));
             _state.Select(shape.Id);
         }
     }
@@ -316,7 +328,7 @@ internal sealed partial class CanvasInteraction
     {
         AbortPenPress();
         if (_drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle or DragType.Bending
-            or DragType.RoundingCorners or DragType.Generator or DragType.CopyHandle or DragType.MovingGuide or DragType.CreatingGuide
+            or DragType.RoundingCorners or DragType.Generator or DragType.CopyHandle or DragType.Mirror or DragType.MovingGuide or DragType.CreatingGuide
             && _startDocument is { } original
             && !ReferenceEquals(original, _state.Document))
         {
@@ -380,13 +392,13 @@ internal sealed partial class CanvasInteraction
 
         // A hit on a generator that is not entered gives its source. The color to take is that of the copy at the point.
         var parent = hit is null ? null : _state.Document.FindShape(hit.Id)?.Parent;
-        while (parent is { Generator: null })
+        while (parent is { Generator: null, Mirror: null })
         {
             parent = _state.Document.FindShape(parent.Id)?.Parent;
         }
 
         var appearance = parent is not null && parent.Id != _state.EnteredGroupId
-            ? GeneratorCopies.ShapeAt(parent, x, y)?.Appearance ?? hit?.Appearance
+            ? (parent.Mirror is not null ? MirrorGeometry.ShapeAt(parent, x, y) : GeneratorCopies.ShapeAt(parent, x, y))?.Appearance ?? hit?.Appearance
             : hit?.Appearance;
         _state.CompleteColorPick(appearance?.Fill ?? appearance?.Stroke);
     }
@@ -466,9 +478,6 @@ internal sealed partial class CanvasInteraction
         _state.SetSelection(_startShift ? _state.SelectedShapeIds.Concat(touched) : touched);
     }
 
-    private bool CanDrawInActiveLayer() =>
-        _state.Document.Layers.FirstOrDefault(l => l.Id == _state.ActiveLayerId) is { IsVisible: true, IsLocked: false };
-
     private void BeginDrag(DragType drag, double x, double y)
     {
         _drag = drag;
@@ -507,6 +516,7 @@ internal sealed partial class CanvasInteraction
             DragType.Bending => HistoryStepType.BendSegment,
             DragType.RoundingCorners => HistoryStepType.ChangeCornerRadius,
             DragType.Generator or DragType.CopyHandle => HistoryStepType.ChangeGenerator,
+            DragType.Mirror => HistoryStepType.ChangeMirror,
             DragType.MovingGuide => _guideDeleted ? HistoryStepType.DeleteGuide : HistoryStepType.MoveGuide,
             DragType.CreatingGuide => HistoryStepType.CreateGuide,
             _ => (HistoryStepType?)null,
@@ -589,7 +599,7 @@ internal sealed partial class CanvasInteraction
     private (double Left, double Top, double Width, double Height) DragBox(double pointerX, double pointerY, bool shift, bool alt)
     {
         // The corner snaps first, then Shift and Alt shape the result.
-        var (x, y) = SnappedDrawPoint(pointerX, pointerY, shift, alt);
+        var (x, y) = SnappedToAxis(pointerX, pointerY, SnappedDrawPoint(pointerX, pointerY, shift, alt));
         var dx = x - _startX;
         var dy = y - _startY;
         if (shift)

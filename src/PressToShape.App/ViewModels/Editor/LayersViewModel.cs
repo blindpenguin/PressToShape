@@ -456,6 +456,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
             {
                 GroupShape { IsLive: true } => ObjectRowType.LiveShape,
                 GroupShape { Generator: not null } => ObjectRowType.Generator,
+                GroupShape { Mirror: not null } => ObjectRowType.Mirror,
                 GroupShape => ObjectRowType.Group,
                 EllipseShape => ObjectRowType.Ellipse,
                 PathShape => ObjectRowType.Path,
@@ -479,6 +480,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         ObjectRowType.Group => Localizer.TC("object name", "Group"),
         ObjectRowType.LiveShape => Localizer.T(N("Live shape")),
         ObjectRowType.Generator => Localizer.T(N("Generator")),
+        ObjectRowType.Mirror => Localizer.T(N("Mirror")),
         _ => Localizer.T(N("Rectangle")),
     };
 }

@@ -58,6 +58,11 @@ internal sealed partial class CanvasInteraction
     private void PressWithSelectToolOnGenerator(double x, double y, bool shift, InputPointerType inputType)
     {
         var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
+        if (TryBeginMirrorDrag(x, y, inputType))
+        {
+            return;
+        }
+
         var closed = _state.EditedCopy;
         if (closed != CopyEndType.None && TryBeginCopyDrag(x, y, inputType))
         {

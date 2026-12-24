@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -32,14 +33,16 @@ internal static partial class SelectionTransforms
     {
         ArgumentNullException.ThrowIfNull(shapes);
 
-        return HasPointText(shapes) || shapes.Any(shape => shape is GroupShape { Generator: not null });
+        return HasPointText(shapes) || shapes.Any(shape => shape is GroupShape { Generator: not null } or GroupShape { Mirror: not null });
     }
 
     // A generator has no box of its own to move: its sources and the frame of its layout move.
-    private static Shape Shifted(Shape shape, double dx, double dy) =>
-        shape is GroupShape { Generator: not null } generator
-            ? GeneratorTransforms.Moved(generator, dx, dy)
-            : shape with { X = shape.X + dx, Y = shape.Y + dy };
+    private static Shape Shifted(Shape shape, double dx, double dy) => shape switch
+    {
+        GroupShape { Generator: not null } generator => GeneratorTransforms.Moved(generator, dx, dy),
+        GroupShape { Mirror: not null } mirror => MirrorTransforms.Moved(mirror, dx, dy),
+        _ => shape with { X = shape.X + dx, Y = shape.Y + dy },
+    };
 
     /// <summary>
     /// Resizes by dragging a handle to the pointer. A single shape scales in its turned frame, several shapes scale in the upright
@@ -348,6 +351,11 @@ internal static partial class SelectionTransforms
                 return GeneratorTransforms.Turned(generator, frame.CenterX, frame.CenterY, delta);
             }
 
+            if (shape is GroupShape { Mirror: not null } mirror)
+            {
+                return MirrorTransforms.Turned(mirror, frame.CenterX, frame.CenterY, delta);
+            }
+
             return shape with
             {
                 X = frame.CenterX + x - shape.Width / 2,
@@ -374,6 +382,12 @@ internal static partial class SelectionTransforms
             if (shape is GroupShape { Generator: not null } generator)
             {
                 var sized = GeneratorTransforms.Scaled(generator, Math.Abs(sx));
+                return Shifted(sized, frame.CenterX + cx - sized.CenterX, frame.CenterY + cy - sized.CenterY);
+            }
+
+            if (shape is GroupShape { Mirror: not null } mirror)
+            {
+                var sized = MirrorTransforms.Scaled(mirror, Math.Abs(sx));
                 return Shifted(sized, frame.CenterX + cx - sized.CenterX, frame.CenterY + cy - sized.CenterY);
             }
 

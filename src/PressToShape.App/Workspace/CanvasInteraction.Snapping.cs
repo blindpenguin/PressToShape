@@ -177,7 +177,7 @@ internal sealed partial class CanvasInteraction
         var snap = Snap(Snapper.CandidatesX(moved), Snapper.CandidatesY(moved), moved, extras);
         var snapped = new Bounds(moved.X + snap.OffsetX, moved.Y + snap.OffsetY, moved.Width, moved.Height);
         ShowSmart([.. snap.Markers, .. LabelsFor(snapped)]);
-        return (dx + snap.OffsetX, dy + snap.OffsetY);
+        return SnappedMoveToAxis(dx + snap.OffsetX, dy + snap.OffsetY);
     }
 
     // The targets of a Pen drawing: everything except the path that is continued, and the nodes of the path so far. While the button is
@@ -238,7 +238,7 @@ internal sealed partial class CanvasInteraction
         var x = start.X + dx;
         var y = start.Y + dy;
         var snap = Snap([x], [y], null);
-        var (snappedX, snappedY) = WithPathPoint(_nodeEditedIds, x, y, (x + snap.OffsetX, y + snap.OffsetY), _startDocument);
+        var (snappedX, snappedY) = SnappedToAxis(x, y, WithPathPoint(_nodeEditedIds, x, y, (x + snap.OffsetX, y + snap.OffsetY), _startDocument));
         return (snappedX - start.X, snappedY - start.Y);
     }
 

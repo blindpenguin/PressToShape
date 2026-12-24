@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
@@ -157,7 +158,8 @@ internal sealed class PathPointTargets
 
             if (shape is GroupShape { Generator: null } group)
             {
-                CollectSegments(group.Children, excludedIds, centerX, centerY, radius, near);
+                var children = group.Mirror is not null && !excludedIds.Contains(group.Id) ? MirrorGeometry.Of(group).Shapes : group.Children;
+                CollectSegments(children, excludedIds, centerX, centerY, radius, near);
                 continue;
             }
 

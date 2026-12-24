@@ -46,7 +46,7 @@ Which color of the color list of a generator a copy gets.
 
 `public static class GeneratorCopies`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:16-308`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:17-318`
 
 The copies of a generator as plain shapes. A generator is immutable, so its copies never change and are remembered for as long as the instance lives. The memo is static state for the same reason as in PressToShape.Core.Shapes.LiveShapeGeometry: hit test and export are static code.
 
@@ -54,6 +54,7 @@ The copies of a generator as plain shapes. A generator is immutable, so its copi
 
 - `public Result Of(GroupShape generator)` - The shapes of every copy of the generator, in drawing order. They keep the ids of the source shapes and do not include the opacity of the generator. A live source that is too large and has no result yet gives copies without shapes, and nothing is remembered then.
 - `public Result Complete(GroupShape generator, CancellationToken cancellationToken = default(CancellationToken))` - Like PressToShape.Core.Generators.GeneratorCopies.Of, but live sources that are too large to compute on the spot are computed first, which can take a while. For Expand and the export, which must not leave anything out.
+- `internal void ComputeLive(Shape shape, CancellationToken cancellationToken)` - _(no documentation)_
 - `public bool Contains(GroupShape generator, double x, double y)` - Whether the point lies on a copy.
 - `public Shape? ShapeAt(GroupShape generator, double x, double y)` - The topmost shape of a copy at the point, or null.
 - `public Bounds? BoundsOf(ImmutableArray<Shape> children, GeneratorSettings settings)` - The box around all copies, from the boxes of the sources, or null without a copy.
@@ -62,7 +63,7 @@ The copies of a generator as plain shapes. A generator is immutable, so its copi
 
 `public readonly record GeneratorCopies.EndCopy : IEquatable<EndCopy>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:294-307`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:304-317`
 
 The first or the last copy, as it is drawn.
 
@@ -87,7 +88,7 @@ The first or the last copy, as it is drawn.
 
 `public sealed record GeneratorCopies.Result : IEquatable<Result>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:271-278`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:281-288`
 
 The copies of a generator.
 
@@ -222,7 +223,7 @@ The settings of a generator (see PressToShape.Core.Shapes.GroupShape): where the
 
 `public static class GeneratorTransforms`
 
-Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:12-125`
+Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:13-133`
 
 Move, turn, resize and mirror a whole generator: its sources and the frame of its layout change together, so it looks the same apart from the transform. Strokes are not scaled, as in every resize.
 
@@ -232,6 +233,7 @@ Move, turn, resize and mirror a whole generator: its sources and the frame of it
 - `public GroupShape Turned(GroupShape generator, double pivotX, double pivotY, double degrees)` - The generator turned around the point by the angle in degrees, clockwise on the screen.
 - `public GroupShape Scaled(GroupShape generator, double factor)` - The generator made larger or smaller around the center of its box. All lengths of the layout scale with it.
 - `public GroupShape Mirrored(GroupShape generator, double axisX)` - The generator mirrored left to right on the vertical line at axisX.
+- `internal Shape Sized(Shape shape, double pivotX, double pivotY, double factor)` - _(no documentation)_
 
 ## Placement (record)
 

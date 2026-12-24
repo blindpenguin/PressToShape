@@ -18,6 +18,9 @@ internal readonly record struct ScreenCopyMarker(CopyEndType End, ScreenPoint Ce
 /// <summary>A handle of the open copy, in screen pixels.</summary>
 internal readonly record struct ScreenCopyHandle(CopyHandleType Type, ScreenPoint Center);
 
+/// <summary>A handle of a mirror axis, in screen pixels.</summary>
+internal readonly record struct ScreenMirrorHandle(int Axis, MirrorHandleType Type, ScreenPoint Center);
+
 /// <summary>A short text at a place on the canvas.</summary>
 internal sealed record ScreenLabel(ScreenPoint At, string Text);
 
@@ -76,6 +79,15 @@ internal sealed record SelectionOverlay(
     /// <summary>The name of the hovered generator handle, or the value of the dragged one, or <c>null</c>.</summary>
     public ScreenLabel? GeneratorLabel { get; init; }
 
+    /// <summary>The axes of the selected or entered mirror. For every tool.</summary>
+    public IReadOnlyList<ScreenLine> MirrorAxes { get; init; } = [];
+
+    /// <summary>The move and turn handles of those axes (Select tool only).</summary>
+    public IReadOnlyList<ScreenMirrorHandle> MirrorHandles { get; init; } = [];
+
+    /// <summary>The name of the hovered or dragged axis handle, or <c>null</c>.</summary>
+    public ScreenLabel? MirrorLabel { get; init; }
+
     /// <summary>The side of a handle in screen pixels.</summary>
     public const double HandleSize = 8;
 
@@ -107,6 +119,41 @@ internal sealed record SelectionOverlay(
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(selectedIds);
 
+        var ids = selectedIds.ToList();
+        var overlay = BuildSelection(document, ids, tool, zoomPercent, originX, originY, selectionBox, enteredGroupId, editedCopy);
+        if (Workspace.MirrorHandles.Current(document, ids, enteredGroupId) is not { Mirror: { } settings } mirror)
+        {
+            return overlay;
+        }
+
+        ScreenPoint ToScreen(double x, double y) =>
+            new(CanvasMapping.ToScreen(x, originX, zoomPercent), CanvasMapping.ToScreen(y, originY, zoomPercent));
+
+        return overlay with
+        {
+            MirrorAxes = Enumerable.Range(0, settings.SecondAxis ? 2 : 1)
+                .Select(axis => Workspace.MirrorHandles.Line(mirror, axis, zoomPercent))
+                .Select(line => new ScreenLine(ToScreen(line.From.X, line.From.Y), ToScreen(line.To.X, line.To.Y)))
+                .ToList(),
+            MirrorHandles = tool == Tool.Select
+                ? Workspace.MirrorHandles.Positions(mirror, zoomPercent)
+                    .Select(handle => new ScreenMirrorHandle(handle.Axis, handle.Type, ToScreen(handle.X, handle.Y)))
+                    .ToList()
+                : [],
+        };
+    }
+
+    private static SelectionOverlay BuildSelection(
+        Document document,
+        IReadOnlyList<Guid> selectedIds,
+        Tool tool,
+        double zoomPercent,
+        double originX,
+        double originY,
+        SelectionBox? selectionBox,
+        Guid? enteredGroupId,
+        CopyEndType editedCopy)
+    {
         var scale = zoomPercent / 100;
         var isSelect = tool == Tool.Select;
         var box = isSelect && selectionBox is { } dragged

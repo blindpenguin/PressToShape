@@ -75,6 +75,7 @@ public class HistoryViewModelTests
             "Create guide", "Move guide", "Delete guide", "Create text", "Edit text", "Format text", "Convert text to path",
             "Make live shape", "Add to live shape", "Remove from live shape", "Expand live shape", "Release live shape", "Change live shape mode",
             "Rotate 90°", "Flip", "Align", "Distribute", "Make generator", "Add to generator", "Remove from generator", "Change generator", "Shuffle generator", "Expand generator", "Release generator",
+            "Make mirror", "Add to mirror", "Remove from mirror", "Change mirror", "Expand mirror", "Release mirror",
         };
         Assert.Equal(expected, Names(history));
         Assert.Equal(Enum.GetValues<HistoryStepType>().Length + 1, expected.Length);

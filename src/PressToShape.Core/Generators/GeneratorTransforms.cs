@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Generators;
@@ -17,7 +18,7 @@ public static class GeneratorTransforms
         var settings = Settings(generator);
         return generator with
         {
-            Children = Map(generator.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }),
+            Children = Map(generator.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, mirror => MirrorTransforms.Moved(mirror, dx, dy)),
             Generator = settings with { OriginX = settings.OriginX + dx, OriginY = settings.OriginY + dy },
         };
     }
@@ -37,7 +38,7 @@ public static class GeneratorTransforms
             {
                 var (x, y) = Turn(shape.CenterX, shape.CenterY);
                 return shape with { X = x - shape.Width / 2, Y = y - shape.Height / 2, Rotation = shape.Rotation + degrees };
-            }),
+            }, mirror => MirrorTransforms.Turned(mirror, pivotX, pivotY, degrees)),
             Generator = settings with { OriginX = originX, OriginY = originY, Angle = (settings.Angle + degrees) % 360 },
         };
     }
@@ -52,7 +53,7 @@ public static class GeneratorTransforms
 
         return generator with
         {
-            Children = Map(generator.Children, shape => Sized(shape, pivotX, pivotY, factor)),
+            Children = Map(generator.Children, shape => Sized(shape, pivotX, pivotY, factor), mirror => MirrorTransforms.Scaled(mirror, pivotX, pivotY, factor)),
             Generator = settings with
             {
                 OriginX = pivotX + (settings.OriginX - pivotX) * factor,
@@ -78,12 +79,12 @@ public static class GeneratorTransforms
             {
                 X = 2 * axisX - shape.CenterX - shape.Width / 2,
                 Rotation = -shape.Rotation,
-            }),
+            }, mirror => MirrorTransforms.Flipped(mirror, axisX)),
             Generator = settings with { OriginX = 2 * axisX - settings.OriginX, Angle = -settings.Angle % 360, Mirrored = !settings.Mirrored },
         };
     }
 
-    private static Shape Sized(Shape shape, double pivotX, double pivotY, double factor)
+    internal static Shape Sized(Shape shape, double pivotX, double pivotY, double factor)
     {
         var width = shape.Width * factor;
         var height = shape.Height * factor;
@@ -119,7 +120,14 @@ public static class GeneratorTransforms
         return generator.Generator ?? throw new ArgumentException("The group is not a generator.", nameof(generator));
     }
 
-    // Changes every shape that is not a group, also the ones in groups and live shapes.
-    private static ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change) =>
-        [.. shapes.Select(shape => shape is GroupShape group ? group with { Children = Map(group.Children, change) } : change(shape))];
+    // Changes every shape that is not a group, also the ones in groups and live shapes. A mirror takes its own transform, so its axes follow.
+    private static ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change, Func<GroupShape, GroupShape> mirrored) =>
+    [
+        .. shapes.Select(shape => shape switch
+        {
+            GroupShape { Mirror: not null } mirror => mirrored(mirror),
+            GroupShape group => group with { Children = Map(group.Children, change, mirrored) },
+            _ => change(shape),
+        }),
+    ];
 }

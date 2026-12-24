@@ -45,6 +45,9 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is a generator.</summary>
     public bool IsGenerator => Type == ObjectRowType.Generator;
 
+    /// <summary>Whether the row is a mirror.</summary>
+    public bool IsMirror => Type == ObjectRowType.Mirror;
+
     /// <summary>Whether the row is a rectangle.</summary>
     public bool IsRectangle => Type == ObjectRowType.Rectangle;
 
@@ -58,7 +61,7 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     public bool IsText => Type == ObjectRowType.Text;
 
     /// <summary>Whether the row has an expander: layers and groups.</summary>
-    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator;
+    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror;
 
     /// <summary>Whether the row can be renamed in the list. Every row can: layers, groups and shapes.</summary>
     public bool CanRename => true;

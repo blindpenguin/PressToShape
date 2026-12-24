@@ -62,6 +62,7 @@
                                             LiveResults="{Binding LiveResults}"
                                             LiveOutlines="{Binding LiveOutlines}"
                                             LiveAddBrush="{DynamicResource LiveOutlineAdd}"
+                                            MirrorAxisBrush="{DynamicResource MirrorAxisBrush}"
                                             LiveCutBrush="{DynamicResource LiveOutlineCut}"
                                             LiveOutlineThickness="{DynamicResource LiveOutlineThickness}"
                                             LiveOutlineDash="{DynamicResource LiveOutlineDash}"

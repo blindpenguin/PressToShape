@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:controls="using:PressToShape.App.Controls"
+             x:Class="PressToShape.App.Views.Editor.MirrorPanelView"
+             x:DataType="vm:MirrorPanelViewModel">
+
+    <controls:CollapsibleSection Header="{loc:T 'Mirror'}" IsExpanded="{Binding IsExpanded}">
+        <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <CheckBox Grid.Row="0" Grid.Column="1" Margin="0,4" Content="{loc:T 'Join halves'}" IsChecked="{Binding JoinHalves}" />
+            <CheckBox Grid.Row="1" Grid.Column="1" Margin="0,4" Content="{loc:T 'Second axis'}" IsChecked="{Binding SecondAxis}" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Margin="0,4" Text="X" />
+            <TextBox Grid.Row="2" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding X.Text}" IsEnabled="{Binding X.IsEnabled}" Tag="{Binding X}"
+                     AutomationProperties.Name="{loc:T 'Axis X'}">
+                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
+            </TextBox>
+            <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Margin="0,4" Text="Y" />
+            <TextBox Grid.Row="3" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding Y.Text}" IsEnabled="{Binding Y.IsEnabled}" Tag="{Binding Y}"
+                     AutomationProperties.Name="{loc:T 'Axis Y'}">
+                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
+            </TextBox>
+            <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Angle'}" />
+            <TextBox Grid.Row="4" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding Angle.Text}" IsEnabled="{Binding Angle.IsEnabled}" Tag="{Binding Angle}"
+                     AutomationProperties.Name="{loc:T 'Angle'}">
+                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="°" /></TextBox.InnerRightContent>
+            </TextBox>
+            <Button Grid.Row="5" Grid.Column="1" Margin="0,4" Content="{loc:T 'Swap side (Axis 1)'}" Command="{Binding SwapFirstCommand}" />
+            <Button Grid.Row="6" Grid.Column="1" Margin="0,4" Content="{loc:T 'Swap side (Axis 2)'}" Command="{Binding SwapSecondCommand}"
+                    IsVisible="{Binding HasSecondAxis}" />
+        </Grid>
+    </controls:CollapsibleSection>
+
+</UserControl>

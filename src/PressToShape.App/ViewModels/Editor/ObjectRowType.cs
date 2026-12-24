@@ -21,6 +21,9 @@ internal enum ObjectRowType
     /// <summary>A generator, which has its sources below it.</summary>
     Generator,
 
+    /// <summary>A mirror, which has its sources below it.</summary>
+    Mirror,
+
     /// <summary>A path.</summary>
     Path,
 

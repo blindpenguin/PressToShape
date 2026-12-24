@@ -5,8 +5,8 @@ Class: `PressToShape.App.Views.Editor.CountStepperView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.CountStepperViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:96 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:96)
 - `T:PressToShape.App.ViewModels.Editor.CountStepperViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:97 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:97)
+- `T:PressToShape.App.ViewModels.Editor.CountStepperViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:98 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:98)
 - `T:PressToShape.App.ViewModels.Editor.CountStepperViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/CountStepperView.axaml:1)
 
 ## Bindings

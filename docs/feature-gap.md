@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Status: **first draft** (2026-11-15), updated 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
+Status: **first draft** (2026-11-15), updated 2026-12-24 for mirrors, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
 
 Columns:
 - **Done**: works in the app now.
@@ -41,6 +41,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Cut, copy, paste, paste in place, duplicate, delete | Done | MVP |
 | Rotate 90° and flip | Done: Object menu, toolbar and the Transform section of the Properties tab (also on the tablet); a selection turns or mirrors as one unit; `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+H` on the desktop; text is not mirrored | MVP |
 | Edit path nodes, handles, add and delete nodes | Done: Pen adds and continues, the node tools move, convert (corner, smooth, symmetric) and delete nodes, rectangles and ellipses become paths on the first edit | MVP |
+| Mirror (live symmetry) | Done: a mirror keeps its source shapes and reflects them across one or two draggable axes at any angle; halves join on the axis or are copied; draw and edit inside it, Expand or Release it; Mirror menu, toolbar button, Properties tab, tablet overflow menu | Unplanned |
 | Skew / shear | Missing | Unplanned |
 | Scale and rotate around a chosen origin | Missing | Unplanned |
 | Select same fill or stroke, select by type | Missing | Unplanned |

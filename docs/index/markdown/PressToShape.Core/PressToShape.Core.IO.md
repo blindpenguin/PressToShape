@@ -36,7 +36,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:212-219`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:241-248`
 
 _(no documentation)_
 
@@ -75,11 +75,29 @@ _(no documentation)_
 - `public bool? Locked { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Shapes { get; set; }` - _(no documentation)_
 
+## MirrorDto (class)
+
+`internal sealed class MirrorDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:216-238`
+
+_(no documentation)_
+
+**Members**
+
+- `public double? X { get; set; }` - _(no documentation)_
+- `public double? Y { get; set; }` - _(no documentation)_
+- `public double? Angle { get; set; }` - _(no documentation)_
+- `public bool? SecondAxis { get; set; }` - _(no documentation)_
+- `public bool? JoinHalves { get; set; }` - _(no documentation)_
+- `public string? Keep1 { get; set; }` - _(no documentation)_
+- `public string? Keep2 { get; set; }` - _(no documentation)_
+
 ## NodeDto (class)
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:234-264`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:263-293`
 
 _(no documentation)_
 
@@ -151,7 +169,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-209`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-214`
 
 _(no documentation)_
 
@@ -179,6 +197,7 @@ _(no documentation)_
 - `public bool? Live { get; set; }` - _(no documentation)_
 - `public string? Op { get; set; }` - _(no documentation)_
 - `public GeneratorDto? Generator { get; set; }` - _(no documentation)_
+- `public MirrorDto? Mirror { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Children { get; set; }` - _(no documentation)_
 - `public string? Text { get; set; }` - _(no documentation)_
 - `public bool? Area { get; set; }` - _(no documentation)_
@@ -194,7 +213,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:222-231`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:251-260`
 
 _(no documentation)_
 

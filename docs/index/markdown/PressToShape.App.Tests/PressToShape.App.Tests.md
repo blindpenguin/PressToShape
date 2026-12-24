@@ -3126,7 +3126,7 @@ The application of the headless UI tests: the real theme and control styles, but
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-245`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-246`
 
 _(no documentation)_
 
@@ -3838,6 +3838,213 @@ _(no documentation)_
 - `public void ForError_HasASingleDefaultAndCancelOkButton()` - _(no documentation)_
 - `public void ForError_ChoosingOk_RaisesCloseRequested()` - _(no documentation)_
 - `public void Factories_NullArguments_Throw()` - _(no documentation)_
+
+## MirrorCanvasRenderTests (class)
+
+`public class MirrorCanvasRenderTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorCanvasRenderTests.cs:14-32`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Render_FadedMirror_DoesNotThrow()` - _(no documentation)_
+
+## MirrorDrawingTests (class)
+
+`public class MirrorDrawingTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorDrawingTests.cs:8-110`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Draw_InEnteredMirror_AddsASource(bool ellipse)` - _(no documentation)_
+- `public void Draw_OutsideTheMirror_AddsToTheLayer()` - _(no documentation)_
+- `public void Draw_NearTheAxis_EndsExactlyOnIt()` - _(no documentation)_
+- `public void Move_SourceNearTheAxis_PutsItsEdgeOnIt()` - _(no documentation)_
+- `public void Pen_InEnteredMirror_PreviewShowsTheReflection()` - _(no documentation)_
+- `public void Pen_InEnteredMirror_AddsAPathSource()` - _(no documentation)_
+
+## MirrorEditorTests (class)
+
+`public class MirrorEditorTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorEditorTests.cs:12-118`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task MakeAsync_Selection_IsOneStepAndSelectsTheClosedMirror()` - _(no documentation)_
+- `public Task AddAsync_MirrorAndShape_MovesTheShapeInside()` - _(no documentation)_
+- `public Task ExpandAsync_Mirror_GivesAPlainGroup()` - _(no documentation)_
+- `public Task ReleaseAsync_Mirror_GivesTheSourceBack()` - _(no documentation)_
+- `public void SwapSide_FirstAxis_KeepsTheOtherSideAsOneStep()` - _(no documentation)_
+- `public void Change_AxisThatNothingCrosses_TakesTheSideOfTheSources()` - _(no documentation)_
+- `public void Change_SecondAxisOn_TakesTheSideOfTheSources()` - _(no documentation)_
+- `public void Change_HiddenMirror_DoesNothing()` - _(no documentation)_
+
+## MirrorFixture (class)
+
+`internal sealed class MirrorFixture`
+
+Source: `tests/PressToShape.App.Tests/MirrorFixture.cs:12-54`
+
+A state with one mirror of a square from 10/10 to 30/20, whose vertical axis lies at x = 100.
+
+**Members**
+
+- `public RectangleShape Square` - _(no documentation)_
+- `public MirrorFixture(MirrorSettings? settings = null, params Shape[] others)` - _(no documentation)_
+- `public EditorState State { get; }` - _(no documentation)_
+- `public FakeMessageDialogs Messages { get; }` - _(no documentation)_
+- `public MirrorEditor Editor { get; }` - _(no documentation)_
+- `public CanvasInteraction Canvas { get; }` - _(no documentation)_
+- `public Guid Id { get; }` - _(no documentation)_
+- `public IReadOnlyList<Shape> Shapes { get; }` - _(no documentation)_
+- `public GroupShape Mirror { get; }` - _(no documentation)_
+- `public MirrorSettings Settings { get; }` - _(no documentation)_
+- `public Shape Source { get; }` - _(no documentation)_
+- `public void Select()` - _(no documentation)_
+- `public void Enter()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Mirroring.MirrorSettings`
+
+## MirrorHandlesTests (class)
+
+`public class MirrorHandlesTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorHandlesTests.cs:8-60`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Positions_OneAxis_HasAMoveAndATurnHandleAtItsEnds()` - _(no documentation)_
+- `public void Move_VerticalAxis_OnlyMovesAcross()` - _(no documentation)_
+- `public void Turn_ToPointer_SnapsWhenClose(double x, double y, bool steps, double angle)` - _(no documentation)_
+- `public void Drag_MoveHandle_IsOneStepAndEscapeRestores()` - _(no documentation)_
+
+## MirrorLayersTests (class)
+
+`public class MirrorLayersTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorLayersTests.cs:9-37`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Rows_Mirror_IsNamedAndHasChildren()` - _(no documentation)_
+- `public void CanReorder_ShapeOntoASourceOfAMirror_False()` - _(no documentation)_
+
+## MirrorMenuTests (class)
+
+`public class MirrorMenuTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorMenuTests.cs:9-61`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MakeMirrorCommand_FollowsTheSelectionAndRuns()` - _(no documentation)_
+- `public void MirrorMenu_HasAllCommands()` - _(no documentation)_
+- `public void TabletOverflow_HasTheSameCommands()` - _(no documentation)_
+
+## MirrorOverlayTests (class)
+
+`public class MirrorOverlayTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorOverlayTests.cs:8-53`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_NothingSelected_HasNoAxes()` - _(no documentation)_
+- `public void Build_SelectedMirror_HasAxisAndHandles()` - _(no documentation)_
+- `public void Build_EnteredMirrorWithDrawingTool_HasAxisWithoutHandles()` - _(no documentation)_
+- `public void PointerHover_AxisHandle_NamesIt()` - _(no documentation)_
+
+## MirrorPanelTests (class)
+
+`public class MirrorPanelTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorPanelTests.cs:7-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Selection_Mirror_ShowsItsValues()` - _(no documentation)_
+- `public void X_Committed_IsOneStep()` - _(no documentation)_
+- `public void Switches_AndSwap_ChangeTheSettings()` - _(no documentation)_
+
+## MirrorSceneTests (class)
+
+`public class MirrorSceneTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorSceneTests.cs:10-57`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_Mirror_DrawsTheResult()` - _(no documentation)_
+- `public void Build_EnteredMirror_IsNotDimmedAndOtherShapesAre()` - _(no documentation)_
+- `public void Build_FadedMirror_PutsTheResultInOneLayer()` - _(no documentation)_
+- `public void Outlines_EnteredMirror_ShowTheSources()` - _(no documentation)_
+
+## MirrorSelectionTests (class)
+
+`public class MirrorSelectionTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorSelectionTests.cs:8-50`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CanUngroup_Mirror_False()` - _(no documentation)_
+- `public void SelectedLeaves_Mirror_IsTheMirrorItself()` - _(no documentation)_
+- `public void Keeps_SelectedMirror_OnlyOutsideTheNodeTool(bool nodeTool)` - _(no documentation)_
+- `public void SnapTargets_Mirror_UseTheDrawnResult()` - _(no documentation)_
+
+## MirrorSelectionTransformTests (class)
+
+`public class MirrorSelectionTransformTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorSelectionTransformTests.cs:8-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Move_Mirror_MovesAxisAndSource()` - _(no documentation)_
+- `public void NeedsUniformScale_Mirror_True()` - _(no documentation)_
+- `public void Flip_Mirror_MirrorsAxisAndSwapsSide()` - _(no documentation)_
+- `public void Rotate_Mirror_TurnsTheAxis()` - _(no documentation)_
+
+## MirrorSnappingTests (class)
+
+`public class MirrorSnappingTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorSnappingTests.cs:7-23`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Point_NearBothAxes_IsTheCrossing()` - _(no documentation)_
+- `public void Point_NearOneAxis_IsOnIt()` - _(no documentation)_
+- `public void Point_FarFromTheAxes_IsNull()` - _(no documentation)_
+- `public void Offset_SeveralPoints_TakesTheNearestPerAxis()` - _(no documentation)_
 
 ## NewDocumentDialogHostTests (class)
 

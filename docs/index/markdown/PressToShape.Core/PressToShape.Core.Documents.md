@@ -93,16 +93,19 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 `internal static class DocumentValidation`
 
-Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-203`
+Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-242`
 
 The rules a document's layers must follow. A broken value never becomes a document.
 
 **Members**
 
+- `public int MaxMirrorSources` - The most sources a mirror may have.
+- `public int MaxMirrorSourceNodes` - The most nodes the sources of a mirror may have in all, so a hostile file cannot exhaust memory.
 - `public ImmutableArray<Layer> Validated(ImmutableArray<Layer> layers)` - Returns the layers if they are valid: at least one layer, no null layer or shape, layer ids unique, shape and group ids unique over the whole tree, groups nested at most PressToShape.Core.Documents.ShapeTree.MaxDepth levels, and every group with the box and the rotation that follow from its children. The children of a live group are rectangles, ellipses and closed paths, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all.
 - `public ImmutableArray<Guide> ValidatedGuides(ImmutableArray<Guide> guides)` - Returns the guides if they are valid: none null and the ids unique. A default array means no guides.
 - `public string? LiveChildrenProblem(GroupShape live)` - Why the children of a live group are not allowed, or null if they are: rectangles, ellipses and closed paths only, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes nodes in all (a rectangle counts as 8, an ellipse as 4). The commands use it to refuse before they build a group that the document would not accept.
 - `public string? GeneratorSourcesProblem(GroupShape generator)` - Why the children of a generator are not allowed, or null if they are: no generator at any depth, at most PressToShape.Core.Shapes.GroupShape.MaxLiveChildren of them with at most PressToShape.Core.Shapes.GroupShape.MaxLiveNodes path nodes in all.
+- `internal string? MirrorSourcesProblem(GroupShape mirror)` - What is wrong with the group as the sources of a mirror, or null.
 
 ## FlagOperations (class)
 
@@ -137,6 +140,8 @@ The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator). 
 - `public PathOperationResult Remove(Document document, Guid sourceId)` - Takes a source out of its generator. It goes directly above the generator. With the last source the generator goes.
 - `public PathOperationResult SetSettings(Document document, Guid generatorId, GeneratorSettings settings)` - Gives a generator new settings. The same settings give the same document.
 - `public PathOperationResult Shuffle(Document document, Guid generatorId, int seed)` - Gives a generator another seed.
+- `internal bool IsUsable(Document document, Found found)` - _(no documentation)_
+- `internal List<Found>? Sources(Document document, IReadOnlyList<Guid> ids)` - _(no documentation)_
 
 ## GroupOperations (class)
 
@@ -239,6 +244,23 @@ The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive): ma
 - `public PathOperationResult Release(Document document, Guid liveId)` - Replaces a live shape with its children as ordinary shapes, in their stacking order at the same place. Each keeps its own appearance and gets the operation Union. A shape that is not live, or a live shape that is locked or hidden, is PressToShape.Core.Documents.PathOperationFailure.Invalid.
 - `public PathOperationResult SetOperation(Document document, Guid childId, PathOperationType operation)` - Changes the operation of a child of a live shape. The bottom child accepts it too, but it has no effect there. A shape that is not the child of a live shape, or a live shape that is locked or hidden, is PressToShape.Core.Documents.PathOperationFailure.Invalid. Setting the operation that the child has gives the same document.
 
+## MirrorOperations (class)
+
+`public static class MirrorOperations`
+
+Source: `src/PressToShape.Core/Documents/MirrorOperations.cs:16-166`
+
+The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
+
+**Members**
+
+- `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId)` - Replaces the shapes with one mirror that has them as its sources, lowest first, at the place of the lowest one. Its axis is vertical on the right edge of the shapes, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a mirror or hold one, or be inside a live shape, a generator or a mirror.
+- `public PathOperationResult Add(Document document, Guid mirrorId, IReadOnlyList<Guid> ids)` - Moves shapes into a mirror as its top sources, in their stacking order. The shapes follow the rules of PressToShape.Core.Documents.MirrorOperations.Make.
+- `public PathOperationResult Remove(Document document, Guid sourceId)` - Takes a source out of its mirror. It goes directly above the mirror. With the last source the mirror goes.
+- `public PathOperationResult SetSettings(Document document, Guid mirrorId, MirrorSettings settings)` - Gives a mirror new settings. The same settings give the same document.
+- `public PathOperationResult Expand(Document document, Guid mirrorId, Func<Guid> newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces a mirror with a normal group of ordinary shapes that look like its result. The group keeps the id, name and flags of the mirror, and the opacity of the mirror is multiplied into each shape. Without a shape the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
+- `public PathOperationResult Release(Document document, Guid mirrorId)` - Replaces a mirror with its sources, unchanged, at the same place.
+
 ## PathOperationFailure (enum)
 
 `public enum PathOperationFailure`
@@ -340,7 +362,7 @@ The result of looking up a shape or group: the shape, the layer that holds it an
 
 `internal partial static class ShapeTree`
 
-Source: `src/PressToShape.Core/Documents/ShapeTree.HitTest.cs:10-99`
+Source: `src/PressToShape.Core/Documents/ShapeTree.HitTest.cs:11-124`
 
 The one place that walks nested shapes. All results are new values, the input is never changed. A group's box follows its children by itself (see PressToShape.Core.Shapes.GroupShape), so every method that changes children also updates the boxes of all ancestors. Every walk stops with an System.InvalidOperationException when groups are nested deeper than PressToShape.Core.Documents.ShapeTree.MaxDepth.
 

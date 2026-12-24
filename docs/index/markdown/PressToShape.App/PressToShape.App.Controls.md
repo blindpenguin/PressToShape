@@ -39,6 +39,7 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 - `public StyledProperty<IReadOnlyList<LiveChildOutline>?> LiveOutlinesProperty` - The outlines of the children of live shapes, drawn above the shapes.
 - `public StyledProperty<IBrush?> LiveAddBrushProperty` - The brush of the outline of the bottom child and of the added children of a live shape. It comes from the theme.
 - `public StyledProperty<IBrush?> LiveCutBrushProperty` - The brush of the outline of the children of a live shape that cut. It comes from the theme.
+- `public StyledProperty<IBrush?> MirrorAxisBrushProperty` - The brush of the axes of a mirror and of their handles. It comes from the theme.
 - `public StyledProperty<double> LiveOutlineThicknessProperty` - The thickness of the outlines of live shape children. It comes from the theme.
 - `public StyledProperty<double> LiveOutlineDashProperty` - The length of a dash and of its gap for the outlines that cut, as multiples of the thickness. It comes from the theme.
 - `public StyledProperty<IBrush?> SelectionBrushProperty` - The brush of the selection outlines, handle outlines and the selection box. It comes from the theme.
@@ -63,6 +64,7 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 - `public IReadOnlyList<LiveChildOutline>? LiveOutlines { get; set; }` - _(no documentation)_
 - `public IBrush? LiveAddBrush { get; set; }` - _(no documentation)_
 - `public IBrush? LiveCutBrush { get; set; }` - _(no documentation)_
+- `public IBrush? MirrorAxisBrush { get; set; }` - _(no documentation)_
 - `public double LiveOutlineThickness { get; set; }` - _(no documentation)_
 - `public double LiveOutlineDash { get; set; }` - _(no documentation)_
 - `public LiveShapeResults? LiveResults { get; set; }` - _(no documentation)_

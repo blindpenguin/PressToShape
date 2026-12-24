@@ -32,6 +32,7 @@
             <SolidColorBrush x:Key="SelectionOutlineBrush">#8264E6</SolidColorBrush>
             <SolidColorBrush x:Key="LiveOutlineAdd">#3FB6A8</SolidColorBrush>
             <SolidColorBrush x:Key="LiveOutlineCut">#F0803C</SolidColorBrush>
+            <SolidColorBrush x:Key="MirrorAxisBrush">#E564AE</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionHandleFillBrush">#FFFFFF</SolidColorBrush>
 
             <!-- Borders -->
@@ -105,6 +106,7 @@
             <SolidColorBrush x:Key="SelectionOutlineBrush">#5B3FC2</SolidColorBrush>
             <SolidColorBrush x:Key="LiveOutlineAdd">#0F8577</SolidColorBrush>
             <SolidColorBrush x:Key="LiveOutlineCut">#C2570F</SolidColorBrush>
+            <SolidColorBrush x:Key="MirrorAxisBrush">#B0246F</SolidColorBrush>
             <SolidColorBrush x:Key="SelectionHandleFillBrush">#FFFFFF</SolidColorBrush>
 
             <!-- Borders -->

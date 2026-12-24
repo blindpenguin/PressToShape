@@ -78,6 +78,12 @@ internal static partial class CanvasScene
                     AddShapes(generator.Children, target, zoomPercent, originX, originY, dimmed: false, enteredGroupId, hiddenShapeId, measurer, liveResults);
                 }
             }
+            else if (shape is GroupShape { Mirror: not null } mirror)
+            {
+                // Inside an entered mirror the result stays at full strength, because it is the picture that is drawn.
+                var isDimmed = dimmed && !Holds(mirror, enteredGroupId);
+                AddMirrored(mirror, target, zoomPercent, originX, originY, isDimmed, hiddenShapeId, measurer, liveResults);
+            }
             else if (shape is GroupShape group)
             {
                 // Inside the entered group nothing is dimmed, also not in the groups below it.

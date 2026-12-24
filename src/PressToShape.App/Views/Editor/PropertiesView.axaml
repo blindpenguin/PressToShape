@@ -363,6 +363,8 @@
 
                 <local:GeneratorPanelView DataContext="{Binding Generator}" IsVisible="{Binding $parent[UserControl].((vm:PropertiesViewModel)DataContext).ShowGenerator}" />
 
+                <local:MirrorPanelView DataContext="{Binding Mirror}" IsVisible="{Binding $parent[UserControl].((vm:PropertiesViewModel)DataContext).ShowMirror}" />
+
                 <controls:CollapsibleSection Header="{loc:T 'Path'}" IsExpanded="{Binding IsPathExpanded}" IsVisible="{Binding ShowPath}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">
                         <TextBlock Classes="secondary" Text="{loc:T 'Path options appear when a path is selected.'}"

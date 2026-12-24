@@ -1369,6 +1369,24 @@ msgstr "Generator expandieren"
 msgid "Release generator"
 msgstr "Generator auflösen"
 
+msgid "Make mirror"
+msgstr "Spiegelung erstellen"
+
+msgid "Add to mirror"
+msgstr "Zur Spiegelung hinzufügen"
+
+msgid "Remove from mirror"
+msgstr "Aus Spiegelung entfernen"
+
+msgid "Change mirror"
+msgstr "Spiegelung ändern"
+
+msgid "Expand mirror"
+msgstr "Spiegelung umwandeln"
+
+msgid "Release mirror"
+msgstr "Spiegelung auflösen"
+
 msgid "Generator"
 msgstr "Generator"
 
@@ -1585,3 +1603,57 @@ msgstr "{0}: letzte Kopie"
 
 msgid "{0}: random amount"
 msgstr "{0}: Zufallsanteil"
+
+msgid "Move mirror axis"
+msgstr "Spiegelachse verschieben"
+
+msgid "Turn mirror axis"
+msgstr "Spiegelachse drehen"
+
+msgid "Mi_rror"
+msgstr "Sp_iegeln"
+
+msgid "_Mirror"
+msgstr "_Spiegeln"
+
+msgid "_Add to Mirror"
+msgstr "Zur Spiegelung _hinzufügen"
+
+msgid "_Remove from Mirror"
+msgstr "Aus Spiegelung _entfernen"
+
+msgid "Swap Side (Axis _1)"
+msgstr "Seite tauschen (Achse _1)"
+
+msgid "Swap Side (Axis _2)"
+msgstr "Seite tauschen (Achse _2)"
+
+msgid "_Expand Mirror"
+msgstr "Spiegelung _umwandeln"
+
+msgid "Re_lease Mirror"
+msgstr "Spiegelung auf_lösen"
+
+msgid "Mirror"
+msgstr "Spiegeln"
+
+msgid "Join halves"
+msgstr "Hälften verbinden"
+
+msgid "Second axis"
+msgstr "Zweite Achse"
+
+msgid "Axis X"
+msgstr "Achse X"
+
+msgid "Axis Y"
+msgstr "Achse Y"
+
+msgid "Angle"
+msgstr "Winkel"
+
+msgid "Swap side (Axis 1)"
+msgstr "Seite tauschen (Achse 1)"
+
+msgid "Swap side (Axis 2)"
+msgstr "Seite tauschen (Achse 2)"

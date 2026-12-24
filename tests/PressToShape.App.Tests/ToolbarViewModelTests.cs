@@ -23,7 +23,7 @@ public class ToolbarViewModelTests
         Assert.Equal(new[] { "New", "Open", "Save" }, toolbar.FileActions.Select(b => b.Name));
         Assert.Equal(new[] { "Undo", "Redo" }, toolbar.HistoryActions.Select(b => b.Name));
         Assert.Equal(new[] { "Align Left", "Align Center", "Align Right" }, toolbar.HorizontalAlignActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Rotate 90°", "Flip Horizontal" }, toolbar.TransformActions.Select(b => b.Name));
+        Assert.Equal(new[] { "Rotate 90°", "Flip Horizontal", "Mirror" }, toolbar.TransformActions.Select(b => b.Name));
         Assert.Equal(new[] { "Align Top", "Align Middle", "Align Bottom" }, toolbar.VerticalAlignActions.Select(b => b.Name));
         Assert.Equal(new[] { "Distribute horizontally", "Distribute vertically", "Export" }, toolbar.OtherActions.Select(b => b.Name));
         Assert.Equal(new[] { "Union", "Difference", "Intersection", "Exclusion", "Combine" }, toolbar.PathActions.Select(b => b.Name));

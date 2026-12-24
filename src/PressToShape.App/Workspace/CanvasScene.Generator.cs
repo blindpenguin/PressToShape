@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -17,7 +18,7 @@ internal static partial class CanvasScene
         ArgumentNullException.ThrowIfNull(document);
 
         static bool Faded(Shape shape) =>
-            shape is GroupShape group && (group.Generator is not null ? group.Appearance.Opacity < 1 : group.Children.Any(Faded));
+            shape is GroupShape group && (group.Generator is not null || group.Mirror is not null ? group.Appearance.Opacity < 1 : group.Children.Any(Faded));
 
         return document.Layers.Any(layer => layer.Shapes.Any(Faded));
     }
@@ -64,6 +65,38 @@ internal static partial class CanvasScene
                 {
                     target.Add(BuildShape(shape, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed, Layer = layer });
                 }
+            }
+        }
+    }
+
+    private static bool Holds(GroupShape group, Guid? id) =>
+        id is { } wanted && (group.Id == wanted || group.Children.Any(child => child is GroupShape inner && Holds(inner, wanted)));
+
+    private static void AddMirrored(
+        GroupShape mirror,
+        List<ScreenShape> target,
+        double zoomPercent,
+        double originX,
+        double originY,
+        bool dimmed,
+        Guid? hiddenShapeId,
+        ITextMeasurer? measurer,
+        LiveShapeResults? liveResults)
+    {
+        if (liveResults is not null)
+        {
+            foreach (var source in mirror.Children)
+            {
+                RequestLive(source, liveResults);
+            }
+        }
+
+        var layer = mirror.Appearance.Opacity < 1 ? new ScreenLayer(mirror.Appearance.Opacity) : null;
+        foreach (var shape in MirrorGeometry.Of(mirror).Shapes)
+        {
+            if (shape.Id != hiddenShapeId)
+            {
+                target.Add(BuildShape(shape, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed, Layer = layer });
             }
         }
     }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Generators;
@@ -57,7 +58,7 @@ public static class GeneratorCopies
         return Of(generator);
     }
 
-    private static void ComputeLive(Shape shape, CancellationToken cancellationToken)
+    internal static void ComputeLive(Shape shape, CancellationToken cancellationToken)
     {
         if (shape is GroupShape { IsLive: true } live)
         {
@@ -153,13 +154,18 @@ public static class GeneratorCopies
     }
 
     // The number of shapes a copy of the source draws.
-    private static int CountShapes(Shape source) =>
-        source is GroupShape { IsPlain: true } group ? group.Children.Where(c => c.IsVisible).Sum(CountShapes) : 1;
+    private static int CountShapes(Shape source) => source switch
+    {
+        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.Length,
+        GroupShape { IsPlain: true } group => group.Children.Where(c => c.IsVisible).Sum(CountShapes),
+        _ => 1,
+    };
 
     // Text is never stretched, and a group with a turned shape is not: stretching it would skew the shape.
     private static bool CanStretch(Shape source) => source switch
     {
         TextShape => false,
+        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.All(shape => shape is not TextShape && shape.Rotation == 0),
         GroupShape { IsPlain: true } group => group.Leaves().All(leaf => leaf.Rotation == 0),
         _ => true,
     };
@@ -188,6 +194,10 @@ public static class GeneratorCopies
                 }
 
                 return result is not null;
+            case GroupShape { Mirror: not null } mirror:
+                var mirrored = MirrorGeometry.Of(mirror);
+                target.AddRange(mirrored.Shapes);
+                return mirrored.IsReady;
             case GroupShape group:
                 var isReady = true;
                 foreach (var child in group.Children.Where(c => c.IsVisible))
@@ -207,7 +217,7 @@ public static class GeneratorCopies
         var (sx, sy) = Factors(placement, parts.Stretches);
 
         // A single shape is mirrored in its own frame. The shapes of a group also change sides inside the group.
-        var mirrorsGroup = placement.Flipped && source is GroupShape { IsPlain: true };
+        var mirrorsGroup = placement.Flipped && source is GroupShape { IsLive: false };
         var (sin, cos) = Math.SinCos(placement.Rotation * Math.PI / 180);
         var result = ImmutableArray.CreateBuilder<Shape>(parts.Shapes.Count);
         foreach (var part in parts.Shapes)

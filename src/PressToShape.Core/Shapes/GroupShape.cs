@@ -2,6 +2,7 @@ using System;
 using System.Collections.Immutable;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.Mirroring;
 
 namespace PressToShape.Core.Shapes;
 
@@ -26,6 +27,7 @@ public sealed record GroupShape : Shape
     private ImmutableArray<Shape> _children = ImmutableArray<Shape>.Empty;
     private readonly bool _isLive;
     private readonly GeneratorSettings? _generator;
+    private readonly MirrorSettings? _mirror;
 
     /// <summary>
     /// Whether this is a live shape: the visible children are combined from the bottom up, each with its
@@ -38,7 +40,7 @@ public sealed record GroupShape : Shape
         get => _isLive;
         init
         {
-            RequireOneRole(value, _generator);
+            RequireOneRole(value, _generator, _mirror);
             _isLive = value;
         }
     }
@@ -54,7 +56,7 @@ public sealed record GroupShape : Shape
         get => _generator;
         init
         {
-            RequireOneRole(_isLive, value);
+            RequireOneRole(_isLive, value, _mirror);
             _generator = value;
             var box = BoxOfGroup();
             X = box.X;
@@ -65,8 +67,30 @@ public sealed record GroupShape : Shape
         }
     }
 
-    /// <summary>Whether this is a normal group, neither live nor a generator.</summary>
-    public bool IsPlain => !_isLive && _generator is null;
+    /// <summary>
+    /// The settings of a mirror, or <c>null</c> for any other group. The children of a mirror are its sources: what is drawn, hit and
+    /// exported is what <see cref="MirrorGeometry"/> makes of them, and the box encloses that. Only the opacity of the
+    /// <see cref="Shape.Appearance"/> of a mirror is used. A mirror is one leaf for <see cref="Shape.Leaves"/>. A group has at most one of
+    /// the roles live shape, generator and mirror.
+    /// </summary>
+    public MirrorSettings? Mirror
+    {
+        get => _mirror;
+        init
+        {
+            RequireOneRole(_isLive, _generator, value);
+            _mirror = value;
+            var box = BoxOfGroup();
+            X = box.X;
+            Y = box.Y;
+            Width = box.Width;
+            Height = box.Height;
+            Rotation = 0;
+        }
+    }
+
+    /// <summary>Whether this is a normal group: not a live shape, a generator or a mirror.</summary>
+    public bool IsPlain => !_isLive && _generator is null && _mirror is null;
 
     /// <summary>The children in stacking order, bottom first. At least one, none null, nested groups allowed.</summary>
     public required ImmutableArray<Shape> Children
@@ -111,11 +135,11 @@ public sealed record GroupShape : Shape
         return false;
     }
 
-    private static void RequireOneRole(bool isLive, GeneratorSettings? generator)
+    private static void RequireOneRole(bool isLive, GeneratorSettings? generator, MirrorSettings? mirror)
     {
-        if (isLive && generator is not null)
+        if ((isLive ? 1 : 0) + (generator is null ? 0 : 1) + (mirror is null ? 0 : 1) > 1)
         {
-            throw new ArgumentException("A group cannot be a live shape and a generator.");
+            throw new ArgumentException("A group can only be one of a live shape, a generator and a mirror.");
         }
     }
 
@@ -125,6 +149,11 @@ public sealed record GroupShape : Shape
         if (_children.IsDefaultOrEmpty)
         {
             return new Bounds(0, 0, 0, 0);
+        }
+
+        if (_mirror is not null)
+        {
+            return MirrorGeometry.BoundsOf(_children, _mirror) ?? UnionOfBounds(_children);
         }
 
         return _generator is not null && GeneratorCopies.BoundsOf(_children, _generator) is { } copies ? copies : UnionOfBounds(_children);

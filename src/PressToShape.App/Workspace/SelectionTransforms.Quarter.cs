@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -50,6 +51,12 @@ internal static partial class SelectionTransforms
                 // A flip across the horizontal line is the flip across the vertical line followed by a half turn about the same center.
                 var mirrored = GeneratorTransforms.Mirrored(generator, frame.CenterX);
                 return horizontal ? mirrored : GeneratorTransforms.Turned(mirrored, frame.CenterX, frame.CenterY, 180);
+            }
+
+            if (shape is GroupShape { Mirror: not null } mirror)
+            {
+                var flippedMirror = MirrorTransforms.Flipped(mirror, frame.CenterX);
+                return horizontal ? flippedMirror : MirrorTransforms.Turned(flippedMirror, frame.CenterX, frame.CenterY, 180);
             }
 
             var centerX = horizontal ? 2 * frame.CenterX - shape.CenterX : shape.CenterX;

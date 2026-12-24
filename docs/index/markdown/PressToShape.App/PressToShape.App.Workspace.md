@@ -172,14 +172,18 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
 - `public bool IsRadiusDragging { get; }` - Whether a radius handle is being dragged.
 - `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
+- `public bool IsMirrorDragging { get; }` - Whether an axis handle is being dragged.
+- `public MirrorHandle? DraggedMirrorHandle { get; }` - The axis handle being dragged, or null.
 - `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
+- `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
-- `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
+- `public MirrorHandle? HoverMirror(double x, double y)` - The axis handle under the pointer while nothing is dragged, or null.
 - `public bool IsGuideDragging { get; }` - Whether a guide is being moved or made.
+- `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
 - `public bool FinishPen()` - Finishes the path of the Pen as an open path (the Enter key). A path with fewer than two nodes is dropped. Returns whether there was a path to finish.
 - `public Guide? GuideAt(double x, double y, InputPointerType inputType = Mouse)` - The guide that a press at this document position would take: the nearest one within 4 screen pixels (12 for a finger), or null. Also null when guides are hidden.
 - `public bool IsCopyDragging { get; }` - Whether a handle of the first or last copy is being dragged.
@@ -257,7 +261,7 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 `internal partial static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:12-85`
+Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:13-118`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
@@ -580,6 +584,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public AlignPreferences Align { get; }` - What the Align commands align to. It is a user setting: changing it is no edit of the document and no step of the history.
 - `public PenOverlay? PenOverlay { get; set; }` - _(no documentation)_
 - `public SnapPreferences Snapping { get; }` - The grid and snap settings. They are user settings: changing one is no edit of the document and no step of the history.
+- `public GroupShape? EnteredMirror { get; }` - The mirror that is entered, or that holds the entered group, or null.
 - `public Guid? PenContinuedId { get; set; }` - _(no documentation)_
 - `public TextDefaults TextDefaults { get; set; }` - _(no documentation)_
 - `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
@@ -596,8 +601,10 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
+- `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror, or else into the active layer if it is shown and not locked.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public void ClearGuideSelection()` - Clears the guide selection.
+- `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it belongs to a mirror, otherwise on top of the active layer.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
@@ -688,6 +695,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.MirrorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PaletteViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
@@ -702,6 +710,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
+- Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.NodeEditor`
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
@@ -956,7 +965,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-106`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-112`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1069,13 +1078,14 @@ The outline of one child of a live shape, in screen pixels, with its role. The s
 
 `internal static class LiveChildOutlines`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-100`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-123`
 
 The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. Nothing of this is part of the document or an export.
 
 **Members**
 
 - `public IReadOnlyList<LiveChildOutline> Build(Document document, IEnumerable<Guid> selectedIds, Guid? enteredGroupId, double zoomPercent, double originX, double originY)` - Lists the outlines of the visible children, bottom first.
+- `public LiveChildOutline Outline(LiveChildRole role, Shape shape, double zoomPercent, double originX, double originY)` - The outline of a shape that is not a group, without fill and stroke.
 
 ## LiveChildRole (enum)
 
@@ -1162,6 +1172,101 @@ Decides whether a press became a long press. The caller feeds it the pointer eve
 - `public void Cancel()` - _(no documentation)_
 - `public bool Tick(long timestampMs)` - Time passed. Returns true exactly once, at the moment the long press happens.
 - `public bool ConsumeFired()` - Whether the last press was a long press. True once, then false until the next long press.
+
+## MirrorEditor (class)
+
+`internal sealed class MirrorEditor`
+
+Source: `src/PressToShape.App/Workspace/MirrorEditor.cs:20-201`
+
+The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
+
+**Members**
+
+- `public MirrorEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null)` - _(no documentation)_
+- `public bool CanMake { get; }` - Whether the selection can become the sources of a new mirror.
+- `public bool CanAdd { get; }` - Whether the selection is one mirror and one or more shapes that can become its sources.
+- `public bool CanRemove { get; }` - Whether every selected shape is a source that can be taken out of its mirror.
+- `public bool CanChange { get; }` - Whether one mirror that is shown and not locked is selected.
+- `public bool CanSwapSecond { get; }` - Whether the selected mirror has a second axis whose side can be swapped.
+- `public GroupShape? Selected { get; }` - The one selected mirror that is shown and not locked, or null.
+- `public Task MakeAsync()` - Replaces the selected shapes with a mirror.
+- `public Task AddAsync()` - Moves the selected shapes into the selected mirror.
+- `public Task RemoveAsync()` - Moves the selected sources out of their mirrors. They stay selected.
+- `public Task ExpandAsync()` - Replaces the selected mirror with a group of its result.
+- `public Task ReleaseAsync()` - Replaces the selected mirror with its sources.
+- `public void SwapSide(int axis)` - Keeps the other side of the first (0) or the second (1) axis.
+- `public bool Change(Func<MirrorSettings, MirrorSettings> change)` - Changes the settings of the selected mirror as one step.
+- `public MirrorSettings WithSides(GroupShape start, MirrorSettings changed)` - The new settings with the kept sides that follow from them. An axis that moves while nothing crosses it takes the larger side at its new place, so the side is chosen when a shape is first cut. A second axis that is switched on takes the larger side.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.MirrorPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
+## MirrorHandle (record)
+
+`internal readonly record MirrorHandle : IEquatable<MirrorHandle>`
+
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:21-21`
+
+A handle of an axis, in document units.
+
+**Members**
+
+- `public MirrorHandle(int Axis, MirrorHandleType Type, double X, double Y)` - A handle of an axis, in document units.
+- `public int Axis { get; init; }` - _(no documentation)_
+- `public MirrorHandleType Type { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
+## MirrorHandleType (enum)
+
+`internal enum MirrorHandleType`
+
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:11-18`
+
+What a handle of a mirror axis does.
+
+**Members**
+
+- `public Move` - Moves the axis.
+- `public Turn` - Turns the axis.
+
+## MirrorHandles (class)
+
+`internal static class MirrorHandles`
+
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:24-141`
+
+The axes of a mirror on the canvas: where they are drawn, their handles and what a drag does. Pure.
+
+**Members**
+
+- `public double Overhang` - How far an axis runs beyond the mirror on the screen, in pixels. Its handles sit at its ends, clear of the resize handles.
+- `public GroupShape? Current(Document document, IEnumerable<Guid> selectedIds, Guid? enteredGroupId)` - The mirror whose axes are shown: the one selected mirror, or the mirror that is entered. null without one.
+- `public ((double X, double Y) From, (double X, double Y) To) Line(GroupShape mirror, int axis, double zoomPercent)` - The ends of an axis as it is drawn, in document units: it covers the box of the mirror and a margin.
+- `public IEnumerable<MirrorHandle> Positions(GroupShape mirror, double zoomPercent)` - The handles of all axes.
+- `public MirrorHandle? Hit(GroupShape mirror, double x, double y, double zoomPercent, double grabPixels)` - The handle within the grab area of the point, or null.
+- `public MirrorSettings Move(MirrorSettings settings, int axis, double dx, double dy)` - The settings with the axis moved by the part of the distance that lies across it.
+- `public MirrorSettings Turn(MirrorSettings settings, int axis, double x, double y, bool steps)` - The settings with the axis turned so that its turn handle points to the pointer. It snaps to multiples of 45 degrees when close, and with steps (Shift) it only takes multiples of 15.
+
+## MirrorSnapping (class)
+
+`internal static class MirrorSnapping`
+
+Source: `src/PressToShape.App/Workspace/MirrorSnapping.cs:8-55`
+
+Snapping to the axes of a mirror, so halves can be joined: an end only joins if it lies exactly on the axis.
+
+**Members**
+
+- `public (double X, double Y)? Point(MirrorSettings settings, double x, double y, double tolerance)` - The point on the axis (or on the crossing of both) if the point is within the tolerance of it, otherwise null.
+- `public (double Dx, double Dy) Offset(MirrorSettings settings, IEnumerable<(double X, double Y)> points, double tolerance)` - The smallest move that puts one of the points on each axis that one of them is near. The axes are at right angles.
 
 ## Mixed<T> (record)
 
@@ -1461,7 +1566,7 @@ Turns a PressToShape.App.Workspace.ScreenPath into drawing steps, so the canvas 
 
 `internal readonly record PathPointTarget : IEquatable<PathPointTarget>`
 
-Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:21-21`
+Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:22-22`
 
 A point on the screen of the drawing that a Pen point or a node can snap to, in document units.
 
@@ -1476,7 +1581,7 @@ A point on the screen of the drawing that a Pen point or a node can snap to, in 
 
 `internal sealed class PathPointTargets`
 
-Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:29-259`
+Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:30-261`
 
 The segment middles and the crossings of segments of the visible paths that are not excluded, for the Pen and the node tools. Only segments near a center (within PressToShape.App.Workspace.PathPointTargets.Radius of it, in document units) are used, so the work stays small on a big drawing: the caller builds the targets again when the pointer has moved far from the center. The rotation of a path is applied. Crossings are found among the near segments, also between segments of the same path; the place where two neighbouring segments meet is a node, not a crossing. Pure code.
 
@@ -1494,7 +1599,7 @@ The segment middles and the crossings of segments of the visible paths that are 
 
 `internal enum PathPointType`
 
-Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:11-18`
+Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:12-19`
 
 What a path point target is.
 
@@ -1894,7 +1999,7 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 
 `internal sealed record ScreenLabel : IEquatable<ScreenLabel>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:22-22`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:25-25`
 
 A short text at a place on the canvas.
 
@@ -1938,6 +2043,25 @@ A line in screen pixels.
 - `public ScreenLine(ScreenPoint From, ScreenPoint To)` - A line in screen pixels.
 - `public ScreenPoint From { get; init; }` - _(no documentation)_
 - `public ScreenPoint To { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
+## ScreenMirrorHandle (record)
+
+`internal readonly record ScreenMirrorHandle : IEquatable<ScreenMirrorHandle>`
+
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:22-22`
+
+A handle of a mirror axis, in screen pixels.
+
+**Members**
+
+- `public ScreenMirrorHandle(int Axis, MirrorHandleType Type, ScreenPoint Center)` - A handle of a mirror axis, in screen pixels.
+- `public int Axis { get; init; }` - _(no documentation)_
+- `public ScreenPoint Center { get; init; }` - _(no documentation)_
+- `public MirrorHandleType Type { get; init; }` - _(no documentation)_
 
 **Relationships**
 
@@ -2052,6 +2176,7 @@ A point in screen pixels.
 - Injected into `PressToShape.App.Workspace.ScreenHandle`
 - Injected into `PressToShape.App.Workspace.ScreenLabel`
 - Injected into `PressToShape.App.Workspace.ScreenLine`
+- Injected into `PressToShape.App.Workspace.ScreenMirrorHandle`
 - Injected into `PressToShape.App.Workspace.ScreenRadiusHandle`
 
 ## ScreenPolygon (record)
@@ -2383,7 +2508,7 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 
 `internal sealed record SelectionOverlay : IEquatable<SelectionOverlay>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:35-232`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:38-279`
 
 Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
 
@@ -2407,6 +2532,9 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public ScreenLine? CopySlider { get; init; }` - The line of the opacity slider of the open copy, or null.
 - `public ScreenLine? GeneratorMeasure { get; init; }` - The spacing that is hovered or dragged, as a line between two copy centers, or null.
 - `public ScreenLabel? GeneratorLabel { get; init; }` - The name of the hovered generator handle, or the value of the dragged one, or null.
+- `public IReadOnlyList<ScreenLine> MirrorAxes { get; init; }` - The axes of the selected or entered mirror. For every tool.
+- `public IReadOnlyList<ScreenMirrorHandle> MirrorHandles { get; init; }` - The move and turn handles of those axes (Select tool only).
+- `public ScreenLabel? MirrorLabel { get; init; }` - The name of the hovered or dragged axis handle, or null.
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
 - `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
@@ -2451,7 +2579,7 @@ The translated selection text: "Nothing selected", "1 selected" or "N selected".
 
 `internal partial static class SelectionTransforms`
 
-Source: `src/PressToShape.App/Workspace/SelectionTransforms.Quarter.cs:10-68`
+Source: `src/PressToShape.App/Workspace/SelectionTransforms.Quarter.cs:11-75`
 
 The math of resizing, rotating and moving the selection and of the Properties fields. Pure functions: they return new shapes in the same order, never change their input, and return the input list itself when the input makes no sense (a number that is not finite, a handle that does not apply) or the result would not be finite. Resizing does not change strokes. A flip past the opposite edge keeps the rotation of a shape as it is. A point text is always scaled uniformly and its font size and letter spacing scale with it (a text has no box of its own, see PressToShape.Core.Shapes.TextShape); an area text only changes its box.
 
@@ -2798,7 +2926,7 @@ Which snaps are on and the grid spacing, as PressToShape.App.Workspace.Snapper n
 
 `internal readonly record SnapTarget : IEquatable<SnapTarget>`
 
-Source: `src/PressToShape.App/Workspace/SnapTargets.cs:32-32`
+Source: `src/PressToShape.App/Workspace/SnapTargets.cs:33-33`
 
 One position that a point can snap to on one axis. From and To are the extent of the target along the other axis, so a guide line can start and end at the target. Id is the id of a ruler guide (type PressToShape.App.Workspace.SnapTargetType.Guide).
 
@@ -2815,7 +2943,7 @@ One position that a point can snap to on one axis. From and To are the extent of
 
 `internal enum SnapTargetType`
 
-Source: `src/PressToShape.App/Workspace/SnapTargets.cs:10-26`
+Source: `src/PressToShape.App/Workspace/SnapTargets.cs:11-27`
 
 What a snap target is.
 
@@ -2831,7 +2959,7 @@ What a snap target is.
 
 `internal sealed class SnapTargets`
 
-Source: `src/PressToShape.App/Workspace/SnapTargets.cs:40-221`
+Source: `src/PressToShape.App/Workspace/SnapTargets.cs:41-224`
 
 The positions a drag can snap to, collected once at the press of a drag so that the pointer moves only search them. For every visible shape and group that is not excluded: the edges and the center of its bounding box (the box of the turned outline) and, for a path, its anchor nodes with the rotation applied. The artboard adds its edges and its center lines. Hidden shapes, shapes of hidden groups and hidden layers are no targets, locked shapes are. A group that is excluded gives no box of its own, its members are still visited.
 

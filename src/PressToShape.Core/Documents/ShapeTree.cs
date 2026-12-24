@@ -296,6 +296,11 @@ internal static partial class ShapeTree
 
         CheckDepth(depth + 1);
         var moved = group with { Children = group.Children.Select(child => TranslateIn(child, dx, dy, depth + 1)).ToImmutableArray() };
+        if (group.Mirror is { } mirror)
+        {
+            return moved with { Mirror = mirror with { X = mirror.X + dx, Y = mirror.Y + dy } };
+        }
+
         return group.Generator is { } generator
             ? moved with { Generator = generator with { OriginX = generator.OriginX + dx, OriginY = generator.OriginY + dy } }
             : moved;

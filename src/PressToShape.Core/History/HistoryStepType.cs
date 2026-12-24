@@ -265,4 +265,22 @@ public enum HistoryStepType
 
     /// <summary>A generator was released into its sources.</summary>
     ReleaseGenerator,
+
+    /// <summary>A mirror was made from shapes.</summary>
+    MakeMirror,
+
+    /// <summary>Shapes were moved into a mirror.</summary>
+    AddToMirror,
+
+    /// <summary>A source was taken out of a mirror.</summary>
+    RemoveFromMirror,
+
+    /// <summary>The axes or settings of a mirror were changed.</summary>
+    ChangeMirror,
+
+    /// <summary>A mirror was expanded into shapes.</summary>
+    ExpandMirror,
+
+    /// <summary>A mirror was released into its sources.</summary>
+    ReleaseMirror,
 }

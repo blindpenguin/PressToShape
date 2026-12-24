@@ -51,7 +51,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         IFontCatalog? fonts = null,
         LiveShapeEditor? liveShapes = null,
         ObjectMenuCommands? objectCommands = null,
-        GeneratorEditor? generators = null)
+        GeneratorEditor? generators = null,
+        MirrorEditor? mirrors = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -96,6 +97,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Palette = new PaletteViewModel(_state, Fill, Stroke);
 
         Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);
+        Mirror = mirrors is null ? null : new MirrorPanelViewModel(_state, mirrors, localizer);
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
@@ -136,6 +138,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     public void CommitPendingEdits()
     {
         Generator?.CommitPendingEdits();
+        Mirror?.CommitPendingEdits();
         foreach (var field in new[] { X, Y, Width, Height, Rotation, StrokeWidth, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
@@ -155,8 +158,13 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     public bool ShowGenerator => Sections.HasFlag(PropertiesSection.Appearance) && Generator?.IsShown == true;
 
-    /// <summary>A generator has its own opacity only: the fill and the stroke are those of its sources.</summary>
-    public bool ShowFillAndStroke => Generator?.IsShown != true;
+    /// <summary>The settings of a selected mirror. <c>null</c> without an editor for mirrors.</summary>
+    public MirrorPanelViewModel? Mirror { get; }
+
+    public bool ShowMirror => Sections.HasFlag(PropertiesSection.Appearance) && Mirror?.IsShown == true;
+
+    /// <summary>A generator or a mirror has its own opacity only: the fill and the stroke are those of its sources.</summary>
+    public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true;
 
     public bool ShowTransform => Sections.HasFlag(PropertiesSection.Transform);
 
@@ -377,6 +385,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private void RefreshValues()
     {
         OnPropertyChanged(nameof(ShowGenerator));
+        OnPropertyChanged(nameof(ShowMirror));
         OnPropertyChanged(nameof(ShowFillAndStroke));
         RefreshLiveShapeValues();
         RefreshPathValues();
@@ -453,6 +462,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 OnPropertyChanged(nameof(ShowTransform));
                 OnPropertyChanged(nameof(ShowAppearance));
                 OnPropertyChanged(nameof(ShowGenerator));
+                OnPropertyChanged(nameof(ShowMirror));
                 RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowCorners));

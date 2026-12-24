@@ -18,8 +18,8 @@ internal static class ToolSelection
         {
             Tool.Rectangle or Tool.Ellipse or Tool.Text => false,
             Tool.Pen => state.SelectedShapeId is { } id && state.Document.FindShape(id)?.Shape is PathShape,
-            // A generator is no path, although its sources could be.
-            Tool.Node => !state.SelectedShapeIds.Any(id => state.Document.FindShape(id)?.Shape is GroupShape { Generator: not null })
+            // A generator or a mirror is no path, although its sources could be.
+            Tool.Node => !state.SelectedShapeIds.Any(id => state.Document.FindShape(id)?.Shape is GroupShape { Generator: not null } or GroupShape { Mirror: not null })
                 && EditablePath.OnScreenOfSelection(state.Document, state.SelectedShapeIds).Count > 0,
             _ => true,
         };
