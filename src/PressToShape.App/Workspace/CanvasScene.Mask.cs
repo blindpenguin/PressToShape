@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using PressToShape.Core.Geometry;
+using PressToShape.Core.Masking;
+using PressToShape.Core.Shapes;
+
+namespace PressToShape.App.Workspace;
+
+// Mask groups. A group gives one entry that carries its content and its mask, so the control only has to combine the two.
+internal static partial class CanvasScene
+{
+    private static readonly Color Solid = Color.FromRgb(255, 255, 255);
+
+    private static void AddMasked(
+        GroupShape masked,
+        List<ScreenShape> target,
+        double zoomPercent,
+        double originX,
+        double originY,
+        bool dimmed,
+        Guid? enteredGroupId,
+        Guid? hiddenShapeId,
+        ITextMeasurer? measurer,
+        LiveShapeResults? liveResults)
+    {
+        var settings = masked.Mask!;
+        var mask = masked.Children[^1];
+        var source = masked.Children[..^1];
+
+        List<ScreenShape> Drawn(IEnumerable<Shape> shapes)
+        {
+            var drawn = new List<ScreenShape>();
+            AddShapes(shapes, drawn, zoomPercent, originX, originY, dimmed: false, enteredGroupId, hiddenShapeId, measurer, liveResults);
+            return drawn;
+        }
+
+        var content = Drawn(source);
+        if (content.Count == 0)
+        {
+            return;
+        }
+
+        List<ScreenShape>? paint = null;
+        if (mask.IsVisible)
+        {
+            paint = Drawn([mask]);
+            if (settings.Type == MaskType.Clipping)
+            {
+                paint = paint.Select(PaintedSolid).ToList();
+            }
+        }
+
+        var area = MaskGeometry.DrawnArea(source);
+        if (paint is not null && !settings.Invert)
+        {
+            area = Overlap(area, MaskGeometry.DrawnArea([mask]));
+        }
+
+        var scale = zoomPercent / 100;
+        var x = CanvasMapping.ToScreen(area.X, originX, zoomPercent);
+        var y = CanvasMapping.ToScreen(area.Y, originY, zoomPercent);
+        target.Add(new ScreenShape(
+            ScreenShapeType.Masked,
+            CanvasMapping.ToScreen(masked.X, originX, zoomPercent),
+            CanvasMapping.ToScreen(masked.Y, originY, zoomPercent),
+            masked.Width * scale,
+            masked.Height * scale,
+            Fill: null,
+            Stroke: null,
+            StrokeWidth: 0,
+            masked.Appearance.Opacity,
+            IsDimmed: dimmed,
+            Masked: new ScreenMask(content, paint, settings.Type, settings.Invert, x, y, area.Width * scale, area.Height * scale)));
+    }
+
+    // The area of a clipping mask does not depend on how the mask is painted. A mask group in it keeps its own mask.
+    private static ScreenShape PaintedSolid(ScreenShape shape) => shape.Masked is { } inner
+        ? shape with { Opacity = 1, Layer = null, Masked = inner with { Content = [.. inner.Content.Select(PaintedSolid)] } }
+        : shape with { Fill = Solid, Stroke = null, StrokeWidth = 0, Opacity = 1, Layer = null };
+
+    private static Bounds Overlap(Bounds first, Bounds second)
+    {
+        var left = Math.Max(first.X, second.X);
+        var top = Math.Max(first.Y, second.Y);
+        var right = Math.Min(first.X + first.Width, second.X + second.Width);
+        var bottom = Math.Min(first.Y + first.Height, second.Y + second.Height);
+        return new Bounds(left, top, Math.Max(0, right - left), Math.Max(0, bottom - top));
+    }
+}

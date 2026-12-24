@@ -46,7 +46,7 @@ Which color of the color list of a generator a copy gets.
 
 `public static class GeneratorCopies`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:17-318`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:17-354`
 
 The copies of a generator as plain shapes. A generator is immutable, so its copies never change and are remembered for as long as the instance lives. The memo is static state for the same reason as in PressToShape.Core.Shapes.LiveShapeGeometry: hit test and export are static code.
 
@@ -63,7 +63,7 @@ The copies of a generator as plain shapes. A generator is immutable, so its copi
 
 `public readonly record GeneratorCopies.EndCopy : IEquatable<EndCopy>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:304-317`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:340-353`
 
 The first or the last copy, as it is drawn.
 
@@ -88,7 +88,7 @@ The first or the last copy, as it is drawn.
 
 `public sealed record GeneratorCopies.Result : IEquatable<Result>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:281-288`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:317-324`
 
 The copies of a generator.
 

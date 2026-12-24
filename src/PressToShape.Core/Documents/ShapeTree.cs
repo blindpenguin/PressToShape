@@ -94,6 +94,9 @@ internal static partial class ShapeTree
         return TranslateIn(shape, dx, dy, 0);
     }
 
+    /// <summary>Whether the shape is the mask of a mask group, which keeps its place on top and its role.</summary>
+    public static bool IsMaskObject(Found found) => found.Parent is { Mask: not null } masked && masked.Children[^1].Id == found.Shape.Id;
+
     /// <summary>The number of group levels below and including this shape: 0 for a plain shape, 1 for a group of plain shapes.</summary>
     public static int Depth(Shape shape)
     {
@@ -218,17 +221,20 @@ internal static partial class ShapeTree
         return builder is null ? shapes : builder.MoveToImmutable();
     }
 
-    private static ImmutableArray<Shape> RemoveIn(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched, int depth)
+    private static ImmutableArray<Shape> RemoveIn(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched, int depth, bool holdsMask = false)
     {
         ImmutableArray<Shape>.Builder? builder = null;
         for (var i = 0; i < shapes.Length; i++)
         {
             var shape = shapes[i];
-            Shape? result = shape;
+            var isMaskObject = holdsMask && i == shapes.Length - 1;
+            var kept = true;
+            var result = shape;
+            var dissolved = ImmutableArray<Shape>.Empty;
             if (ids.Contains(shape.Id))
             {
                 matched++;
-                result = null;
+                kept = false;
                 if (shape is GroupShape removedGroup)
                 {
                     CheckDepth(depth + 1);
@@ -238,22 +244,59 @@ internal static partial class ShapeTree
             else if (shape is GroupShape group)
             {
                 CheckDepth(depth + 1);
-                var children = RemoveIn(group.Children, ids, ref matched, depth + 1);
+                var children = RemoveIn(group.Children, ids, ref matched, depth + 1, group.Mask is not null);
                 if (children != group.Children)
                 {
-                    result = children.IsEmpty ? null : group with { Children = children };
+                    if (group.Mask is not null && !KeepsMaskAndContent(group, children))
+                    {
+                        // Without its mask the content stays as ordinary shapes. Without content nothing stays.
+                        kept = false;
+                        dissolved = children.Any(child => child.Id == group.Children[^1].Id) ? [] : children;
+
+                        // The mask of an outer mask group stays one object, or only its topmost part would be that mask.
+                        if (isMaskObject && dissolved.Length > 1)
+                        {
+                            dissolved = [new GroupShape { Id = group.Id, Children = dissolved, Name = group.Name, IsVisible = group.IsVisible, IsLocked = group.IsLocked }];
+                        }
+                    }
+                    else if (children.IsEmpty)
+                    {
+                        kept = false;
+                    }
+                    else
+                    {
+                        result = group with { Children = children };
+                    }
                 }
             }
 
-            if (!ReferenceEquals(result, shape))
+            if (builder is null)
             {
-                builder ??= shapes.ToBuilder();
-                builder[i] = result!;
+                if (kept && ReferenceEquals(result, shape))
+                {
+                    continue;
+                }
+
+                builder = ImmutableArray.CreateBuilder<Shape>(shapes.Length);
+                builder.AddRange(shapes.AsSpan(0, i));
+            }
+
+            if (kept)
+            {
+                builder.Add(result);
+            }
+            else
+            {
+                builder.AddRange(dissolved);
             }
         }
 
-        return builder is null ? shapes : builder.Where(shape => shape is not null).ToImmutableArray();
+        return builder is null ? shapes : builder.ToImmutable();
     }
+
+    // The mask is the last child. A mask that is gone leaves no child with its id at the end.
+    private static bool KeepsMaskAndContent(GroupShape group, ImmutableArray<Shape> children) =>
+        children.Length >= 2 && children[^1].Id == group.Children[^1].Id;
 
     private static int CountMatches(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, int depth)
     {

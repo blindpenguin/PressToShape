@@ -52,7 +52,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         LiveShapeEditor? liveShapes = null,
         ObjectMenuCommands? objectCommands = null,
         GeneratorEditor? generators = null,
-        MirrorEditor? mirrors = null)
+        MirrorEditor? mirrors = null,
+        MaskEditor? masks = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -98,6 +99,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);
         Mirror = mirrors is null ? null : new MirrorPanelViewModel(_state, mirrors, localizer);
+        Mask = masks is null ? null : new MaskPanelViewModel(_state, masks, localizer);
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
@@ -163,8 +165,13 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     public bool ShowMirror => Sections.HasFlag(PropertiesSection.Appearance) && Mirror?.IsShown == true;
 
-    /// <summary>A generator or a mirror has its own opacity only: the fill and the stroke are those of its sources.</summary>
-    public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true;
+    /// <summary>The settings of a selected mask group. <c>null</c> without an editor for masks.</summary>
+    public MaskPanelViewModel? Mask { get; }
+
+    public bool ShowMask => Sections.HasFlag(PropertiesSection.Appearance) && Mask?.IsShown == true;
+
+    /// <summary>A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it.</summary>
+    public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true && Mask?.IsShown != true;
 
     public bool ShowTransform => Sections.HasFlag(PropertiesSection.Transform);
 
@@ -386,6 +393,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         OnPropertyChanged(nameof(ShowGenerator));
         OnPropertyChanged(nameof(ShowMirror));
+        OnPropertyChanged(nameof(ShowMask));
         OnPropertyChanged(nameof(ShowFillAndStroke));
         RefreshLiveShapeValues();
         RefreshPathValues();
@@ -463,6 +471,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 OnPropertyChanged(nameof(ShowAppearance));
                 OnPropertyChanged(nameof(ShowGenerator));
                 OnPropertyChanged(nameof(ShowMirror));
+                OnPropertyChanged(nameof(ShowMask));
                 RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowCorners));

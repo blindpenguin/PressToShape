@@ -58,7 +58,7 @@ internal sealed partial class EditorState
         var group = ids.IsEmpty ? null : Document.FindShape(ids[0])?.Parent;
         while (group is not null && group.Id != EnteredGroupId)
         {
-            if (group.Generator is not null || group.Mirror is not null)
+            if (group.Generator is not null || group.Mirror is not null || group.Mask is not null)
             {
                 EnteredGroupId = group.Id;
                 return;

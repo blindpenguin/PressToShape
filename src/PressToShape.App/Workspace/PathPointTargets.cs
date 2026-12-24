@@ -156,7 +156,7 @@ internal sealed class PathPointTargets
                 continue;
             }
 
-            if (shape is GroupShape { Generator: null } group)
+            if (shape is GroupShape { Generator: null } group && (group.Mask is null || excludedIds.Contains(group.Id)))
             {
                 var children = group.Mirror is not null && !excludedIds.Contains(group.Id) ? MirrorGeometry.Of(group).Shapes : group.Children;
                 CollectSegments(children, excludedIds, centerX, centerY, radius, near);

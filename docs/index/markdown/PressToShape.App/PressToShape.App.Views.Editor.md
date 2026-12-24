@@ -183,6 +183,19 @@ The Layers tab. The view only turns pointer input into calls of the view model: 
 - `public LayersView()` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 
+## MaskPanelView (class)
+
+`public partial class MaskPanelView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/MaskPanelView.axaml.cs:6-9`
+
+The settings of a mask group in the Properties tab.
+
+**Members**
+
+- `public MaskPanelView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## MirrorPanelView (class)
 
 `public partial class MirrorPanelView : UserControl`

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Immutable;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Mirroring;
 
 namespace PressToShape.Core.Shapes;
@@ -28,6 +29,7 @@ public sealed record GroupShape : Shape
     private readonly bool _isLive;
     private readonly GeneratorSettings? _generator;
     private readonly MirrorSettings? _mirror;
+    private readonly MaskSettings? _mask;
 
     /// <summary>
     /// Whether this is a live shape: the visible children are combined from the bottom up, each with its
@@ -40,7 +42,7 @@ public sealed record GroupShape : Shape
         get => _isLive;
         init
         {
-            RequireOneRole(value, _generator, _mirror);
+            RequireOneRole(value, _generator, _mirror, _mask);
             _isLive = value;
         }
     }
@@ -56,7 +58,7 @@ public sealed record GroupShape : Shape
         get => _generator;
         init
         {
-            RequireOneRole(_isLive, value, _mirror);
+            RequireOneRole(_isLive, value, _mirror, _mask);
             _generator = value;
             var box = BoxOfGroup();
             X = box.X;
@@ -78,7 +80,7 @@ public sealed record GroupShape : Shape
         get => _mirror;
         init
         {
-            RequireOneRole(_isLive, _generator, value);
+            RequireOneRole(_isLive, _generator, value, _mask);
             _mirror = value;
             var box = BoxOfGroup();
             X = box.X;
@@ -89,8 +91,30 @@ public sealed record GroupShape : Shape
         }
     }
 
-    /// <summary>Whether this is a normal group: not a live shape, a generator or a mirror.</summary>
-    public bool IsPlain => !_isLive && _generator is null && _mirror is null;
+    /// <summary>
+    /// The settings of a mask group, or <c>null</c> for any other group. The last child of a mask group is the mask, the others are its
+    /// content, and there is at least one of each. The box is the visible area. Only the opacity of the <see cref="Shape.Appearance"/> of a
+    /// mask group is used. A mask group is one leaf for <see cref="Shape.Leaves"/>. A group has at most one of the roles live shape,
+    /// generator, mirror and mask group.
+    /// </summary>
+    public MaskSettings? Mask
+    {
+        get => _mask;
+        init
+        {
+            RequireOneRole(_isLive, _generator, _mirror, value);
+            _mask = value;
+            var box = BoxOfGroup();
+            X = box.X;
+            Y = box.Y;
+            Width = box.Width;
+            Height = box.Height;
+            Rotation = 0;
+        }
+    }
+
+    /// <summary>Whether this is a normal group: not a live shape, a generator, a mirror or a mask group.</summary>
+    public bool IsPlain => !_isLive && _generator is null && _mirror is null && _mask is null;
 
     /// <summary>The children in stacking order, bottom first. At least one, none null, nested groups allowed.</summary>
     public required ImmutableArray<Shape> Children
@@ -121,9 +145,14 @@ public sealed record GroupShape : Shape
         }
     }
 
-    /// <summary>Whether the point lies on a visible child. A hidden child is not hit.</summary>
+    /// <summary>Whether the point lies on a visible child. A hidden child is not hit, and neither is what a mask cuts off.</summary>
     protected override bool ContainsLocal(double x, double y)
     {
+        if (_mask is not null)
+        {
+            return MaskGeometry.Covers(this, x, y);
+        }
+
         for (var i = _children.Length - 1; i >= 0; i--)
         {
             if (_children[i].IsVisible && _children[i].Contains(x, y))
@@ -135,11 +164,11 @@ public sealed record GroupShape : Shape
         return false;
     }
 
-    private static void RequireOneRole(bool isLive, GeneratorSettings? generator, MirrorSettings? mirror)
+    private static void RequireOneRole(bool isLive, GeneratorSettings? generator, MirrorSettings? mirror, MaskSettings? mask)
     {
-        if ((isLive ? 1 : 0) + (generator is null ? 0 : 1) + (mirror is null ? 0 : 1) > 1)
+        if ((isLive ? 1 : 0) + (generator is null ? 0 : 1) + (mirror is null ? 0 : 1) + (mask is null ? 0 : 1) > 1)
         {
-            throw new ArgumentException("A group can only be one of a live shape, a generator and a mirror.");
+            throw new ArgumentException("A group can only be one of a live shape, a generator, a mirror and a mask group.");
         }
     }
 
@@ -151,12 +180,47 @@ public sealed record GroupShape : Shape
             return new Bounds(0, 0, 0, 0);
         }
 
+        if (_mask is not null)
+        {
+            return BoxOfMask(_mask);
+        }
+
         if (_mirror is not null)
         {
             return MirrorGeometry.BoundsOf(_children, _mirror) ?? UnionOfBounds(_children);
         }
 
         return _generator is not null && GeneratorCopies.BoundsOf(_children, _generator) is { } copies ? copies : UnionOfBounds(_children);
+    }
+
+    // The visible area: where content and mask overlap, or all of the content if the mask does not limit it (inverted or hidden). Without
+    // such an area the box of the mask keeps the group selectable. With fewer than two children there is no mask yet.
+    private Bounds BoxOfMask(MaskSettings settings)
+    {
+        if (_children.Length < 2)
+        {
+            return UnionOfBounds(_children);
+        }
+
+        var mask = _children[^1];
+        var visible = _children.RemoveAt(_children.Length - 1).RemoveAll(child => !child.IsVisible);
+        if (visible.IsEmpty)
+        {
+            return mask.RotatedBounds;
+        }
+
+        var content = UnionOfBounds(visible);
+        if (settings.Invert || !mask.IsVisible)
+        {
+            return content;
+        }
+
+        var area = mask.RotatedBounds;
+        var left = Math.Max(content.X, area.X);
+        var top = Math.Max(content.Y, area.Y);
+        var right = Math.Min(content.X + content.Width, area.X + area.Width);
+        var bottom = Math.Min(content.Y + content.Height, area.Y + area.Height);
+        return right < left || bottom < top ? area : new Bounds(left, top, right - left, bottom - top);
     }
 
     private static Bounds UnionOfBounds(ImmutableArray<Shape> children)

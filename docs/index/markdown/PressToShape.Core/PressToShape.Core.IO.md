@@ -36,7 +36,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:241-248`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:258-265`
 
 _(no documentation)_
 
@@ -75,11 +75,25 @@ _(no documentation)_
 - `public bool? Locked { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Shapes { get; set; }` - _(no documentation)_
 
+## MaskDto (class)
+
+`internal sealed class MaskDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:245-255`
+
+_(no documentation)_
+
+**Members**
+
+- `public string? Type { get; set; }` - _(no documentation)_
+- `public bool? Invert { get; set; }` - _(no documentation)_
+- `public bool? Linked { get; set; }` - _(no documentation)_
+
 ## MirrorDto (class)
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:216-238`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:221-243`
 
 _(no documentation)_
 
@@ -97,7 +111,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:263-293`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:280-310`
 
 _(no documentation)_
 
@@ -169,7 +183,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-214`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-219`
 
 _(no documentation)_
 
@@ -198,6 +212,7 @@ _(no documentation)_
 - `public string? Op { get; set; }` - _(no documentation)_
 - `public GeneratorDto? Generator { get; set; }` - _(no documentation)_
 - `public MirrorDto? Mirror { get; set; }` - _(no documentation)_
+- `public MaskDto? Mask { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Children { get; set; }` - _(no documentation)_
 - `public string? Text { get; set; }` - _(no documentation)_
 - `public bool? Area { get; set; }` - _(no documentation)_
@@ -213,7 +228,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:251-260`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:268-277`
 
 _(no documentation)_
 
@@ -226,7 +241,7 @@ _(no documentation)_
 
 `public partial static class SvgExport`
 
-Source: `src/PressToShape.Core/IO/SvgExport.Text.cs:6-63`
+Source: `src/PressToShape.Core/IO/SvgExport.Mask.cs:13-142`
 
 Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
 

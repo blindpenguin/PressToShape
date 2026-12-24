@@ -156,14 +156,26 @@ msgstr "_Verbergen"
 msgid "_Show All"
 msgstr "Alle e_inblenden"
 
-msgid "Clipping _Mask"
-msgstr "Schnitt_maske"
+msgid "_Mask"
+msgstr "_Maske"
+
+msgid "Make _Clipping Mask"
+msgstr "_Schnittmaske erstellen"
+
+msgid "Make _Opacity Mask"
+msgstr "_Deckkraftmaske erstellen"
+
+msgid "_Add to Mask"
+msgstr "_Zur Maske hinzufügen"
+
+msgid "_Remove from Mask"
+msgstr "_Aus Maske entfernen"
+
+msgid "Re_lease Mask"
+msgstr "Maske au_flösen"
 
 msgid "_Make"
 msgstr "_Erstellen"
-
-msgid "_Release"
-msgstr "_Auflösen"
 
 msgid "_Path"
 msgstr "_Pfad"
@@ -1387,6 +1399,21 @@ msgstr "Spiegelung umwandeln"
 msgid "Release mirror"
 msgstr "Spiegelung auflösen"
 
+msgid "Make mask"
+msgstr "Maske erstellen"
+
+msgid "Add to mask"
+msgstr "Zur Maske hinzufügen"
+
+msgid "Remove from mask"
+msgstr "Aus Maske entfernen"
+
+msgid "Change mask"
+msgstr "Maske ändern"
+
+msgid "Release mask"
+msgstr "Maske auflösen"
+
 msgid "Generator"
 msgstr "Generator"
 
@@ -1657,3 +1684,21 @@ msgstr "Seite tauschen (Achse 1)"
 
 msgid "Swap side (Axis 2)"
 msgstr "Seite tauschen (Achse 2)"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Clipping"
+msgstr "Schnittmaske"
+
+msgid "Invert"
+msgstr "Umkehren"
+
+msgid "Link content and mask"
+msgstr "Inhalt und Maske verbinden"
+
+msgid "Clipping Mask"
+msgstr "Schnittmaske"
+
+msgid "Opacity Mask"
+msgstr "Deckkraftmaske"

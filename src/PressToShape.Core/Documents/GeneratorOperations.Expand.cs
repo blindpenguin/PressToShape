@@ -30,9 +30,8 @@ public static partial class GeneratorOperations
         foreach (var copy in GeneratorCopies.Complete(generator, cancellationToken).Copies)
         {
             var shapes = copy
-                .Select(shape => shape with
+                .Select(shape => ShapeTree.Reidentify(shape, newId) with
                 {
-                    Id = newId(),
                     LiveOperation = PathOperationType.Union,
                     Appearance = shape.Appearance with { Opacity = shape.Appearance.Opacity * opacity },
                 })

@@ -1,5 +1,6 @@
 using System.Linq;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
@@ -52,10 +53,18 @@ internal sealed partial class CanvasInteraction
         }
     }
 
+    // How close to the outline of a mask a press counts as on it, in screen pixels.
+    private const double OutlineReach = 4;
+
     // The shape or group a click at this position selects: the topmost hit that can be selected, taken as the outermost group around it,
     // or as the child of the entered group. Hits that cannot be selected (hidden, locked, outside the entered group) let the click go through.
     private Shape? SelectableTargetAt(Document document, double x, double y)
     {
+        if (MaskOutlineAt(document, x, y) is { } mask)
+        {
+            return mask;
+        }
+
         foreach (var hit in document.HitTest(x, y, _state.EnteredGroupId))
         {
             if (SelectionQueries.IsSelectable(document, hit.Id)
@@ -67,6 +76,27 @@ internal sealed partial class CanvasInteraction
         }
 
         return null;
+    }
+
+    // Inside an entered mask group the mask is drawn as an outline above the content, so a press on that outline takes the mask, and a
+    // press anywhere else goes to the content first.
+    private Shape? MaskOutlineAt(Document document, double x, double y)
+    {
+        if (_state.EnteredGroupId is not { } entered
+            || document.FindShape(entered)?.Shape is not GroupShape { Mask: not null } masked
+            || masked.Children[^1] is not { IsVisible: true } mask
+            || !SelectionQueries.IsSelectable(document, mask.Id))
+        {
+            return null;
+        }
+
+        var reach = OutlineReach / (_state.ZoomPercent / 100);
+        var inside = MaskGeometry.Covers(mask, x, y);
+        var isEdge = MaskGeometry.Covers(mask, x - reach, y) != inside
+            || MaskGeometry.Covers(mask, x + reach, y) != inside
+            || MaskGeometry.Covers(mask, x, y - reach) != inside
+            || MaskGeometry.Covers(mask, x, y + reach) != inside;
+        return isEdge ? mask : null;
     }
 
     // A click on empty space (a selection box that stayed tiny). Beside the entered group it leaves the group, otherwise it clears the selection.

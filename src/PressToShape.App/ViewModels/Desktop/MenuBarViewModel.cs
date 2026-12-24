@@ -36,7 +36,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ICommand redo,
         ICommand? preferences = null,
         LiveShapeMenuCommands? liveShapes = null,
-        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null)
+        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -52,6 +52,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         liveShapes ??= LiveShapeMenuCommands.Disabled;
         generators ??= GeneratorMenuCommands.Disabled;
         mirrors ??= MirrorMenuCommands.Disabled;
+        masks ??= MaskMenuCommands.Disabled;
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
@@ -175,9 +176,14 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("_Hide"), "Ctrl+3", objects.Hide),
                 Item(N("_Show All"), "Ctrl+Alt+3", objects.ShowAll),
                 Separator(),
-                Submenu(N("Clipping _Mask"),
-                    Item(N("_Make")),
-                    Item(N("_Release")))),
+                Submenu(N("_Mask"),
+                    Item(N("Make _Clipping Mask"), command: masks.MakeClipping),
+                    Item(N("Make _Opacity Mask"), command: masks.MakeOpacity),
+                    Separator(),
+                    Item(N("_Add to Mask"), command: masks.Add),
+                    Item(N("_Remove from Mask"), command: masks.Remove),
+                    Separator(),
+                    Item(N("Re_lease Mask"), command: masks.Release))),
             Submenu(N("_Layer"),
                 Item(N("_Add Layer"), command: layers.Add),
                 Item(N("Dupli_cate Layer"), command: layers.Duplicate),

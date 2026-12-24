@@ -3,6 +3,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using PressToShape.Core.Generators;
@@ -44,6 +45,7 @@ public static partial class SvgExport
 
         using (var writer = XmlWriter.Create(stream, settings))
         {
+            var context = new Writing(measurer, new StrongBox<int>());
             writer.WriteStartDocument();
             writer.WriteStartElement("svg", SvgNamespace);
             writer.WriteAttributeString("xmlns", "inkscape", null, InkscapeNamespace);
@@ -54,7 +56,7 @@ public static partial class SvgExport
 
             for (var i = 0; i < document.Layers.Length; i++)
             {
-                WriteLayer(writer, document.Layers[i], i + 1, measurer);
+                WriteLayer(writer, document.Layers[i], i + 1, context);
             }
 
             writer.WriteEndElement();
@@ -64,7 +66,7 @@ public static partial class SvgExport
         return stream.ToArray();
     }
 
-    private static void WriteLayer(XmlWriter writer, Layer layer, int number, ITextMeasurer measurer)
+    private static void WriteLayer(XmlWriter writer, Layer layer, int number, Writing context)
     {
         if (!layer.IsVisible)
         {
@@ -78,13 +80,13 @@ public static partial class SvgExport
 
         foreach (var shape in layer.Shapes)
         {
-            WriteShape(writer, shape, measurer);
+            WriteShape(writer, shape, context);
         }
 
         writer.WriteEndElement();
     }
 
-    private static void WriteShape(XmlWriter writer, Shape shape, ITextMeasurer measurer)
+    private static void WriteShape(XmlWriter writer, Shape shape, Writing context)
     {
         // A hidden shape is left out with everything below it. Locked shapes are exported like any other.
         if (!shape.IsVisible)
@@ -106,20 +108,26 @@ public static partial class SvgExport
 
         if (shape is GroupShape { Generator: not null } generator)
         {
-            WriteComputed(writer, generator.Appearance.Opacity, GeneratorCopies.Complete(generator).Copies.SelectMany(copy => copy), measurer);
+            WriteComputed(writer, generator.Appearance.Opacity, GeneratorCopies.Complete(generator).Copies.SelectMany(copy => copy), context);
             return;
         }
 
         if (shape is GroupShape { Mirror: not null } mirror)
         {
-            WriteComputed(writer, mirror.Appearance.Opacity, MirrorGeometry.Complete(mirror).Shapes, measurer);
+            WriteComputed(writer, mirror.Appearance.Opacity, MirrorGeometry.Complete(mirror).Shapes, context);
+            return;
+        }
+
+        if (shape is GroupShape { Mask: not null } masked)
+        {
+            WriteMasked(writer, masked, context);
             return;
         }
 
         switch (shape)
         {
             case GroupShape group:
-                WriteGroup(writer, group, measurer);
+                WriteGroup(writer, group, context);
                 return;
             case RectangleShape { EffectiveRadii.IsUniform: false } rounded:
                 // SVG has one radius for all corners of a rect, so different radii are written as a path with arcs.
@@ -152,7 +160,7 @@ public static partial class SvgExport
                 writer.WriteAttributeString("d", PathData(path));
                 if (path.FillRule == FillRule.EvenOdd)
                 {
-                    writer.WriteAttributeString("fill-rule", "evenodd");
+                    writer.WriteAttributeString(context.IsGeometry ? "clip-rule" : "fill-rule", "evenodd");
                 }
 
                 break;
@@ -163,7 +171,27 @@ public static partial class SvgExport
                 throw new NotSupportedException($"Shape type {shape.GetType().Name} cannot be exported.");
         }
 
-        var appearance = shape.Appearance;
+        if (!context.IsGeometry)
+        {
+            WriteAppearance(writer, context.Painted(shape.Appearance));
+        }
+
+        if (shape.Rotation != 0)
+        {
+            // The box center is the turning point, like in the editor.
+            writer.WriteAttributeString("transform", $"rotate({Number(shape.Rotation)} {Number(shape.CenterX)} {Number(shape.CenterY)})");
+        }
+
+        if (shape is TextShape textShape)
+        {
+            WriteTextLines(writer, textShape, context.Measurer);
+        }
+
+        writer.WriteEndElement();
+    }
+
+    private static void WriteAppearance(XmlWriter writer, Appearance appearance)
+    {
         if (appearance.Fill is { } fill)
         {
             writer.WriteAttributeString("fill", Hex(fill));
@@ -185,37 +213,28 @@ public static partial class SvgExport
         {
             writer.WriteAttributeString("opacity", Number(appearance.Opacity));
         }
-
-        if (shape.Rotation != 0)
-        {
-            // The box center is the turning point, like in the editor.
-            writer.WriteAttributeString("transform", $"rotate({Number(shape.Rotation)} {Number(shape.CenterX)} {Number(shape.CenterY)})");
-        }
-
-        if (shape is TextShape textShape)
-        {
-            WriteTextLines(writer, textShape, measurer);
-        }
-
-        writer.WriteEndElement();
     }
 
     // A generator is a group with its opacity that holds one plain element for each shape of its copies. Its sources are not written.
     // What a generator or a mirror draws, as one plain element per shape, in a group with its opacity.
-    private static void WriteComputed(XmlWriter writer, double opacity, IEnumerable<Shape> shapes, ITextMeasurer measurer)
+    private static void WriteComputed(XmlWriter writer, double opacity, IEnumerable<Shape> shapes, Writing context)
     {
-        writer.WriteStartElement("g", SvgNamespace);
-        if (opacity < 1)
+        // A clip path holds only geometry, without groups.
+        if (!context.IsGeometry)
         {
-            writer.WriteAttributeString("opacity", Number(opacity));
+            writer.WriteStartElement("g", SvgNamespace);
+            WriteGroupOpacity(writer, opacity, context);
         }
 
         foreach (var shape in shapes)
         {
-            WriteShape(writer, shape, measurer);
+            WriteShape(writer, shape, context);
         }
 
-        writer.WriteEndElement();
+        if (!context.IsGeometry)
+        {
+            writer.WriteEndElement();
+        }
     }
 
     // Absolute coordinates in the frame before the rotation, which the transform of the element turns. A segment without handles is a
@@ -282,8 +301,18 @@ public static partial class SvgExport
     }
 
     // The children keep their document coordinates, so the group needs no transform.
-    private static void WriteGroup(XmlWriter writer, GroupShape group, ITextMeasurer measurer)
+    private static void WriteGroup(XmlWriter writer, GroupShape group, Writing context)
     {
+        if (context.IsGeometry)
+        {
+            foreach (var child in group.Children)
+            {
+                WriteShape(writer, child, context);
+            }
+
+            return;
+        }
+
         writer.WriteStartElement("g", SvgNamespace);
         if (group.Name.Length > 0)
         {
@@ -292,7 +321,7 @@ public static partial class SvgExport
 
         foreach (var child in group.Children)
         {
-            WriteShape(writer, child, measurer);
+            WriteShape(writer, child, context);
         }
 
         writer.WriteEndElement();

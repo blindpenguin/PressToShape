@@ -89,6 +89,35 @@ _(no documentation)_
 - `public void ToUtf8_LiveShapeInsideAGroup_IsAPathInsideThatGroup()` - _(no documentation)_
 - `public void ToUtf8_NormalGroup_IsStillAGroupWithItsChildren()` - _(no documentation)_
 
+## MaskFileTests (class)
+
+`public class MaskFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/MaskFileTests.cs:11-64`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Write_MaskGroup_ReadsBack(MaskType type, bool invert, bool linked)` - _(no documentation)_
+- `public void Write_PlainGroup_HasNoMaskEntry()` - _(no documentation)_
+- `public void Read_BrokenMask_Fails(string find, string replacement)` - _(no documentation)_
+
+## MaskSvgTests (class)
+
+`public class MaskSvgTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/MaskSvgTests.cs:12-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Clipping_UsesClipPathWithGeometryOnly()` - _(no documentation)_
+- `public void Mask_PaintsTheMaskShapes(MaskType type, bool invert, string fill, bool hasBackground)` - _(no documentation)_
+- `public void NestedMaskAsMask_UsesMaskAndUniqueIds()` - _(no documentation)_
+- `public void HiddenMask_ExportsPlainContent()` - _(no documentation)_
+
 ## ProjectFileGroupTests (class)
 
 `public class ProjectFileGroupTests`

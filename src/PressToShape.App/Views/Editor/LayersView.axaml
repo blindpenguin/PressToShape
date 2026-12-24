@@ -116,19 +116,25 @@
                                 <materialIcons:MaterialIcon Kind="VectorDifference" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsLiveShape}" />
                                 <materialIcons:MaterialIcon Kind="ShapePlus" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsGenerator}" />
                                 <materialIcons:MaterialIcon Kind="ReflectHorizontal" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsMirror}" />
+                                <materialIcons:MaterialIcon Kind="ContentCut" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsClippingMask}" />
+                                <materialIcons:MaterialIcon Kind="Opacity" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsOpacityMask}" />
                                 <materialIcons:MaterialIcon Kind="VectorCurve" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsPath}" />
                                 <materialIcons:MaterialIcon Kind="FormatText" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsText}" />
                             </Panel>
-                            <Panel Grid.Column="3" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Name}" IsVisible="{Binding !IsRenaming}" TextTrimming="CharacterEllipsis" />
-                                <TextBox Classes="field" Text="{Binding EditText, Mode=TwoWay}" IsVisible="{Binding IsRenaming}"
-                                         AutomationProperties.Name="{loc:T 'Object name'}">
-                                    <TextBox.KeyBindings>
-                                        <KeyBinding Gesture="Enter" Command="{Binding CommitRenameCommand}" />
-                                        <KeyBinding Gesture="Escape" Command="{Binding CancelRenameCommand}" />
-                                    </TextBox.KeyBindings>
-                                </TextBox>
-                            </Panel>
+                            <DockPanel Grid.Column="3" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon DockPanel.Dock="Right" Margin="8,0,0,0" Kind="DominoMask" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}"
+                                                            IsVisible="{Binding IsMask}" ToolTip.Tip="{loc:T 'Mask'}" AutomationProperties.Name="{loc:T 'Mask'}" />
+                                <Panel>
+                                    <TextBlock Text="{Binding Name}" IsVisible="{Binding !IsRenaming}" TextTrimming="CharacterEllipsis" />
+                                    <TextBox Classes="field" Text="{Binding EditText, Mode=TwoWay}" IsVisible="{Binding IsRenaming}"
+                                             AutomationProperties.Name="{loc:T 'Object name'}">
+                                        <TextBox.KeyBindings>
+                                            <KeyBinding Gesture="Enter" Command="{Binding CommitRenameCommand}" />
+                                            <KeyBinding Gesture="Escape" Command="{Binding CancelRenameCommand}" />
+                                        </TextBox.KeyBindings>
+                                    </TextBox>
+                                </Panel>
+                            </DockPanel>
                             <Button Grid.Column="4" Classes="icon rowButton" Command="{Binding ToggleLockCommand}"
                                     ToolTip.Tip="{loc:T 'Toggle lock'}" AutomationProperties.Name="{loc:T 'Toggle lock'}">
                                 <Panel>

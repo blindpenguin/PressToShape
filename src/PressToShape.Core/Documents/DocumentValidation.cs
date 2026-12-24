@@ -190,6 +190,11 @@ internal static class DocumentValidation
                 throw new ArgumentException($"The box of group {group.Id} does not follow from its children.", nameof(Document.Layers));
             }
 
+            if (group.Mask is not null && group.Children.Length < 2)
+            {
+                throw new ArgumentException($"Mask group {group.Id} needs a mask and content.", nameof(Document.Layers));
+            }
+
             if (group.IsLive)
             {
                 ValidateLiveChildren(group);

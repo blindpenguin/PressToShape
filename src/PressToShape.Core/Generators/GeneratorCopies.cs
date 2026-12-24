@@ -34,7 +34,7 @@ public static class GeneratorCopies
 
         var sources = generator.Children.Where(child => child.IsVisible).ToList();
         var parts = sources.Select(Parts).ToList();
-        var layout = GeneratorLayout.Place(settings, parts.Select(p => p.Shapes.Count).ToList());
+        var layout = GeneratorLayout.Place(settings, parts.Select(p => p.Shapes.Sum(Weight)).ToList());
         var copies = layout.Placements
             .Select(placement => Copy(sources[placement.SourceIndex], parts[placement.SourceIndex], placement, settings.ColorTarget))
             .ToImmutableArray();
@@ -156,17 +156,29 @@ public static class GeneratorCopies
     // The number of shapes a copy of the source draws.
     private static int CountShapes(Shape source) => source switch
     {
-        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.Length,
+        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.Sum(Weight),
+        GroupShape { Mask: not null } masked => Weight(masked),
         GroupShape { IsPlain: true } group => group.Children.Where(c => c.IsVisible).Sum(CountShapes),
         _ => 1,
+    };
+
+    // A mask group is drawn as all the shapes in it.
+    private static int Weight(Shape shape) => shape is GroupShape group ? group.Children.Sum(Weight) : 1;
+
+    private static bool CanStretchPart(Shape shape) => shape switch
+    {
+        TextShape => false,
+        GroupShape group => group.Children.All(CanStretchPart),
+        _ => shape.Rotation == 0,
     };
 
     // Text is never stretched, and a group with a turned shape is not: stretching it would skew the shape.
     private static bool CanStretch(Shape source) => source switch
     {
         TextShape => false,
-        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.All(shape => shape is not TextShape && shape.Rotation == 0),
-        GroupShape { IsPlain: true } group => group.Leaves().All(leaf => leaf.Rotation == 0),
+        GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes.All(CanStretchPart),
+        GroupShape { Mask: not null } masked => CanStretchPart(masked),
+        GroupShape { IsPlain: true } group => group.Leaves().All(leaf => leaf is GroupShape ? CanStretchPart(leaf) : leaf.Rotation == 0),
         _ => true,
     };
 
@@ -194,6 +206,9 @@ public static class GeneratorCopies
                 }
 
                 return result is not null;
+            case GroupShape { Mask: not null }:
+                target.Add(shape);
+                return true;
             case GroupShape { Mirror: not null } mirror:
                 var mirrored = MirrorGeometry.Of(mirror);
                 target.AddRange(mirrored.Shapes);
@@ -220,8 +235,24 @@ public static class GeneratorCopies
         var mirrorsGroup = placement.Flipped && source is GroupShape { IsLive: false };
         var (sin, cos) = Math.SinCos(placement.Rotation * Math.PI / 180);
         var result = ImmutableArray.CreateBuilder<Shape>(parts.Shapes.Count);
-        foreach (var part in parts.Shapes)
+
+        // One shape of the copy. A mask group places each shape in it; its mask keeps its own paint, so it shows the same as in the source.
+        Shape Placed(Shape part, double opacity, double strokeFactor, ColorTargetType? colors)
         {
+            if (part is GroupShape group)
+            {
+                var masks = group.Mask is not null;
+                var children = group.Children.Select((child, index) =>
+                    masks && index == group.Children.Length - 1
+                        ? Placed(child, 1, 1, null)
+                        : Placed(child, masks ? 1 : opacity, strokeFactor, colors));
+                return group with
+                {
+                    Children = [.. children],
+                    Appearance = group.Appearance with { Opacity = group.Appearance.Opacity * opacity },
+                };
+            }
+
             var offsetX = (part.CenterX - source.CenterX) * sx * (mirrorsGroup ? -1 : 1);
             var offsetY = (part.CenterY - source.CenterY) * sy;
             var shape = placement.Flipped && part is not TextShape ? ShapeMirroring.MirrorX(part) : part;
@@ -237,28 +268,33 @@ public static class GeneratorCopies
                 },
                 _ => shape,
             };
-            result.Add(shape with
+            return shape with
             {
                 X = placement.CenterX + offsetX * cos - offsetY * sin - width / 2,
                 Y = placement.CenterY + offsetX * sin + offsetY * cos - height / 2,
                 Width = width,
                 Height = height,
                 Rotation = (mirrorsGroup ? -part.Rotation : part.Rotation) + placement.Rotation,
-                Appearance = Painted(part.Appearance, placement, target),
-            });
+                Appearance = Painted(part.Appearance, placement.Color, opacity, strokeFactor, colors),
+            };
+        }
+
+        foreach (var part in parts.Shapes)
+        {
+            result.Add(Placed(part, placement.Opacity, placement.StrokeFactor, target));
         }
 
         return result.ToImmutable();
     }
 
-    private static Appearance Painted(Appearance source, Placement placement, ColorTargetType target)
+    private static Appearance Painted(Appearance source, Color? copyColor, double opacity, double strokeFactor, ColorTargetType? target)
     {
         var appearance = source with
         {
-            Opacity = source.Opacity * placement.Opacity,
-            StrokeWidth = source.StrokeWidth * placement.StrokeFactor,
+            Opacity = source.Opacity * opacity,
+            StrokeWidth = source.StrokeWidth * strokeFactor,
         };
-        if (placement.Color is not { } color)
+        if (target is null || copyColor is not { } color)
         {
             return appearance;
         }

@@ -111,6 +111,18 @@ How far a glyph run moves the pen. It is the sum of the glyph advances, not the 
 
 - `public double Of(GlyphRun glyphRun)` - The advance of all glyphs of the run, with the letter spacing that shaping put into them. 0 for a run without glyphs.
 
+## MaskPixels (class)
+
+`internal static class MaskPixels`
+
+Source: `src/PressToShape.App/Controls/MaskPixels.cs:7-35`
+
+Turns the painted pixels of a mask into the alpha that limits the content. Pure functions.
+
+**Members**
+
+- `public void ToAlpha(Span<byte> pixels, MaskType type, bool invert, bool isRgba)` - Replaces every premultiplied pixel by white with the alpha that the mask gives at that place. A clipping mask keeps the alpha. An opacity mask uses the luminance of the premultiplied color, which is luminance times alpha as in SVG.
+
 ## NumberFieldBehavior (class)
 
 `internal static class NumberFieldBehavior`

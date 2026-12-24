@@ -35,6 +35,11 @@ internal static class GroupOperations
             throw new InvalidOperationException("Shapes can only be grouped with shapes of the same layer and group.");
         }
 
+        if (found.Any(ShapeTree.IsMaskObject))
+        {
+            throw new InvalidOperationException("A mask cannot be grouped with its content.");
+        }
+
         var layer = document.Layers[layerIndex];
         var siblings = parent is null ? layer.Shapes : parent.Children;
         var members = ids.ToHashSet();
@@ -76,6 +81,11 @@ internal static class GroupOperations
         foreach (var id in groupIds)
         {
             var found = ShapeTree.Find(document.Layers, id) ?? throw new KeyNotFoundException($"No shape with id {id}.");
+            if (ShapeTree.IsMaskObject(found))
+            {
+                throw new InvalidOperationException("A group that is a mask cannot be ungrouped.");
+            }
+
             if (found.Shape is not GroupShape)
             {
                 throw new ArgumentException($"Shape {id} is not a group.", nameof(groupIds));

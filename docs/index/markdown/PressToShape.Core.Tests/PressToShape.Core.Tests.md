@@ -79,3 +79,127 @@ A deterministic outliner for tests: one square contour for each character that i
 **Relationships**
 
 - Implements `PressToShape.Core.Shapes.ITextOutliner`
+
+## MaskCommandRulesTests (class)
+
+`public class MaskCommandRulesTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskCommandRulesTests.cs:11-85`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Boolean_WithMaskObject_IsRefused()` - _(no documentation)_
+- `public void Combine_WithMaskGroup_IsRefused()` - _(no documentation)_
+- `public void MirrorMake_ContentOfAMaskGroup_IsAccepted()` - _(no documentation)_
+- `public void MirrorMake_MaskObject_IsRefused()` - _(no documentation)_
+- `public void ReleaseMirrorThatIsTheMask_KeepsOneMaskObject()` - _(no documentation)_
+- `public void ConvertToPaths_SelectedMaskGroup_ConvertsContentAndMask()` - _(no documentation)_
+
+## MaskGeometryTests (class)
+
+`public class MaskGeometryTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskGeometryTests.cs:10-95`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Contains_TypeAndInvert_LimitsContent(MaskType type, bool invert, bool insideMask, bool outsideMask)` - _(no documentation)_
+- `public void Contains_OutsideContent_IsFalse()` - _(no documentation)_
+- `public void Contains_HiddenMask_IsContent()` - _(no documentation)_
+- `public void Covers_GroupMask_IsUnionOfVisibleParts()` - _(no documentation)_
+- `public void Covers_NestedMask_IsItsVisibleArea()` - _(no documentation)_
+- `public void Covers_MirrorMask_UsesReflection()` - _(no documentation)_
+- `public void Covers_GeneratorMask_UsesCopies()` - _(no documentation)_
+
+## MaskInMirrorGeneratorTests (class)
+
+`public class MaskInMirrorGeneratorTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskInMirrorGeneratorTests.cs:12-77`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Mirror_ReflectsMaskGroupAsAWhole()` - _(no documentation)_
+- `public void Generator_CopiesStructureAndColorsContentOnly()` - _(no documentation)_
+- `public void Expand_MirrorAndGenerator_GiveNewIdsToNestedShapes()` - _(no documentation)_
+
+## MaskModelTests (class)
+
+`public class MaskModelTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskModelTests.cs:11-100`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Bounds_Clipping_IsOverlapOfContentAndMask()` - _(no documentation)_
+- `public void Bounds_Inverted_IsContent(MaskType type)` - _(no documentation)_
+- `public void Bounds_NoOverlap_IsMask()` - _(no documentation)_
+- `public void Bounds_HiddenMask_IsContent()` - _(no documentation)_
+- `public void Bounds_HiddenContent_IsLeftOut()` - _(no documentation)_
+- `public void Bounds_ChildrenChanged_Follows()` - _(no documentation)_
+- `public void Leaves_MaskGroup_IsOneLeaf()` - _(no documentation)_
+- `public void Mask_OnMirror_Throws()` - _(no documentation)_
+- `public void Document_MaskGroupWithOneChild_Throws()` - _(no documentation)_
+- `public void MaskSettings_UnknownType_Throws()` - _(no documentation)_
+
+## MaskOperationsTests (class)
+
+`public class MaskOperationsTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskOperationsTests.cs:11-120`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Make_TopmostIsMaskAndGroupTakesItsPlace()` - _(no documentation)_
+- `public void Make_AcrossLayers_GoesToTopmostLayer()` - _(no documentation)_
+- `public void Make_OneShapeOrLocked_Fails()` - _(no documentation)_
+- `public void Add_PutsShapesBelowMask()` - _(no documentation)_
+- `public void Remove_Content_GoesAboveGroup()` - _(no documentation)_
+- `public void Remove_LastContent_DropsGroup()` - _(no documentation)_
+- `public void Remove_Mask_Fails()` - _(no documentation)_
+- `public void SetSettings_ChangesType()` - _(no documentation)_
+- `public void Release_GivesContentThenMask()` - _(no documentation)_
+
+## MaskProtectionTests (class)
+
+`public class MaskProtectionTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskProtectionTests.cs:11-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Arrange_ContentUp_StaysBelowMask(ArrangeType type)` - _(no documentation)_
+- `public void Arrange_Mask_DoesNotMove(ArrangeType type)` - _(no documentation)_
+- `public void MoveAbove_MaskOrAboveMask_DoesNothing()` - _(no documentation)_
+- `public void Group_WithMask_Throws()` - _(no documentation)_
+- `public void Ungroup_GroupThatIsTheMask_Throws()` - _(no documentation)_
+- `public void IsMaskObject_OnlyTheMask()` - _(no documentation)_
+
+## MaskTreeTests (class)
+
+`public class MaskTreeTests`
+
+Source: `tests/PressToShape.Core.Tests/MaskTreeTests.cs:11-99`
+
+_(no documentation)_
+
+**Members**
+
+- `public void HitTest_NotEntered_HitsVisibleContentOnly()` - _(no documentation)_
+- `public void HitTest_Entered_HitsClippedContentAndMaskLast()` - _(no documentation)_
+- `public void RemoveShapes_Mask_LeavesContentInPlace()` - _(no documentation)_
+- `public void RemoveShapes_AllContent_RemovesGroupWithMask()` - _(no documentation)_
+- `public void RemoveShapes_SomeContent_KeepsMaskGroup()` - _(no documentation)_
+- `public void RemoveShapes_MaskOfAnInnerMaskThatIsTheOuterMask_KeepsOuterMask()` - _(no documentation)_

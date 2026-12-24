@@ -18,7 +18,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed class OverflowMenuViewModel : ViewModelBase
 {
-    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null)
+    public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -28,6 +28,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
         liveShapes ??= LiveShapeMenuCommands.Disabled;
         generators ??= GeneratorMenuCommands.Disabled;
         mirrors ??= MirrorMenuCommands.Disabled;
+        masks ??= MaskMenuCommands.Disabled;
 
         MenuItemViewModel Item(string header, ICommand? command) => MenuItemViewModel.Item(localizer, header, null, command);
 
@@ -120,6 +121,14 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                 Item(N("Swap Side (Axis _2)"), mirrors.SwapSecond),
                 Item(N("_Expand Mirror"), mirrors.Expand),
                 Item(N("Re_lease Mirror"), mirrors.Release)),
+            MenuItemViewModel.Submenu(
+                localizer,
+                N("_Mask"),
+                Item(N("Make _Clipping Mask"), masks.MakeClipping),
+                Item(N("Make _Opacity Mask"), masks.MakeOpacity),
+                Item(N("_Add to Mask"), masks.Add),
+                Item(N("_Remove from Mask"), masks.Remove),
+                Item(N("Re_lease Mask"), masks.Release)),
             Item(N("_Lock"), objects.Lock),
             Item(N("Unloc_k All"), objects.UnlockAll),
             Item(N("_Hide"), objects.Hide),

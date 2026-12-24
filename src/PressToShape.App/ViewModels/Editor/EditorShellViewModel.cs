@@ -68,6 +68,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         LiveShapes = new LiveShapeEditor(State, services.Messages, localizer);
         Generators = new GeneratorEditor(State, services.Messages, localizer);
         Mirrors = new MirrorEditor(State, services.Messages, localizer);
+        Masks = new MaskEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
         BarPreferences = new GeneratorBarPreferences(services.Settings);
@@ -106,7 +107,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             DistributeHorizontallyCommand,
             DistributeVerticallyCommand);
 
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors);
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -153,6 +154,12 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             SwapMirrorSecondCommand,
             ExpandMirrorCommand,
             ReleaseMirrorCommand);
+        MaskCommands = new MaskMenuCommands(
+            MakeClippingMaskCommand,
+            MakeOpacityMaskCommand,
+            AddToMaskCommand,
+            RemoveFromMaskCommand,
+            ReleaseMaskCommand);
 
         LayerCommands = new LayerMenuCommands(LayerEditing);
 
@@ -364,6 +371,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         ReleaseLiveShapeCommand.NotifyCanExecuteChanged();
         NotifyGeneratorCommands();
         NotifyMirrorCommands();
+        NotifyMaskCommands();
         NotifyTransformCommands();
     }
 

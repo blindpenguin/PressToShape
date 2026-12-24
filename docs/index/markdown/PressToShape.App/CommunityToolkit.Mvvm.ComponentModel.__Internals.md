@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-453` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-457` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -57,6 +57,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsDropTarget` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsDropTarget" generated properties.
 - `public PropertyChangedEventArgs IsRenaming` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsRenaming" generated properties.
 - `public PropertyChangedEventArgs EditText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "EditText" generated properties.
+- `public PropertyChangedEventArgs IsMask` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsMask" generated properties.
 - `public PropertyChangedEventArgs IsCornersExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsCornersExpanded" generated properties.
 - `public PropertyChangedEventArgs OpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpacitySliderValue" generated properties.
 - `public PropertyChangedEventArgs KeepProportions` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "KeepProportions" generated properties.
@@ -126,7 +127,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-453` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-457` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -177,6 +178,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsDropTarget` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsDropTarget" generated properties.
 - `public PropertyChangingEventArgs IsRenaming` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsRenaming" generated properties.
 - `public PropertyChangingEventArgs EditText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "EditText" generated properties.
+- `public PropertyChangingEventArgs IsMask` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsMask" generated properties.
 - `public PropertyChangingEventArgs IsCornersExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsCornersExpanded" generated properties.
 - `public PropertyChangingEventArgs OpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpacitySliderValue" generated properties.
 - `public PropertyChangingEventArgs KeepProportions` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "KeepProportions" generated properties.

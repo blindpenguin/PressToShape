@@ -11,4 +11,7 @@ internal enum ScreenShapeType
 
     /// <summary>A text. The shape's <see cref="ScreenShape.Text"/> holds its lines.</summary>
     Text,
+
+    /// <summary>A mask group, see <see cref="ScreenShape.Masked"/>.</summary>
+    Masked,
 }

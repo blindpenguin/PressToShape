@@ -38,13 +38,13 @@ internal sealed class ObjectEditor
             var first = _state.Document.FindShape(ids[0]);
 
             // A live shape holds only its operands. A group inside it would be one it cannot fold.
-            return first is not null && first.Parent?.IsLive != true && ids.Skip(1).All(id =>
+            return first is not null && first.Parent?.IsLive != true && !ids.Any(_state.Document.IsMaskObject) && ids.Skip(1).All(id =>
                 _state.Document.FindShape(id) is { } location && location.Layer.Id == first.Layer.Id && location.Parent?.Id == first.Parent?.Id);
         }
     }
 
     /// <summary>Whether a group is selected. A live shape is not ungrouped: Release is its command.</summary>
-    public bool CanUngroup => SelectedShapes().Any(shape => shape is GroupShape { IsPlain: true });
+    public bool CanUngroup => SelectedShapes().Any(IsUngroupable);
 
     /// <summary>Whether the selection has something to hide.</summary>
     public bool CanHideSelection => SelectedShapes().Any(shape => shape.IsVisible);
@@ -68,7 +68,9 @@ internal sealed class ObjectEditor
         && _state.Document.FindShape(id) is { } shape
         && _state.Document.FindShape(targetId) is { } target
         && shape.Layer.Id == target.Layer.Id
-        && shape.Parent?.Id == target.Parent?.Id;
+        && shape.Parent?.Id == target.Parent?.Id
+        && !_state.Document.IsMaskObject(id)
+        && !_state.Document.IsMaskObject(targetId);
 
     /// <summary>Replaces the selected shapes by a new group, which becomes the selection. Does nothing if <see cref="CanGroup"/> is false.</summary>
     public void Group()
@@ -93,8 +95,8 @@ internal sealed class ObjectEditor
         }
 
         var selected = SelectedShapes();
-        var groups = selected.OfType<GroupShape>().Where(group => group.IsPlain).Select(group => group.Id).ToHashSet();
-        var after = selected.SelectMany(shape => shape is GroupShape { IsPlain: true } group ? group.Children.Select(child => child.Id) : [shape.Id]).ToList();
+        var groups = selected.Where(IsUngroupable).Select(group => group.Id).ToHashSet();
+        var after = selected.SelectMany(shape => groups.Contains(shape.Id) ? ((GroupShape)shape).Children.Select(child => child.Id) : [shape.Id]).ToList();
         _state.Edit(HistoryStepType.UngroupShapes, document => document.Ungroup(groups));
         _state.SetSelection(after);
     }
@@ -151,6 +153,8 @@ internal sealed class ObjectEditor
             _state.Edit(HistoryStepType.RenameShape, document => document.Rename(id, name));
         }
     }
+
+    private bool IsUngroupable(Shape shape) => shape is GroupShape { IsPlain: true } && !_state.Document.IsMaskObject(shape.Id);
 
     private IReadOnlyList<Shape> SelectedShapes() => SelectionQueries.SelectedShapes(_state.Document, _state.SelectedShapeIds);
 

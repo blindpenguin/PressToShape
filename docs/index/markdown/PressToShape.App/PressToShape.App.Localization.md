@@ -108,6 +108,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.MaskPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.MirrorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetGroupViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
@@ -138,6 +139,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
+- Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 

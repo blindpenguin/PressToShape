@@ -231,6 +231,12 @@ public static partial class ProjectFile
             return null;
         }
 
+        if (dto.Mask is not null && (dto.Type != GroupType || dto.Live is not null || dto.Generator is not null || dto.Mirror is not null))
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a group that is not live, a generator or a mirror can be a mask group.");
+            return null;
+        }
+
         if (dto.Op is not null && !inLiveShape)
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Only a child of a live shape has an operation.");
@@ -306,7 +312,13 @@ public static partial class ProjectFile
             return BuildMirror(dto, id, children.MoveToImmutable(), out failure);
         }
 
-        // The box of a group follows from its children, so the file has none. Only a live group, a generator and a mirror have an appearance.
+        if (dto.Mask is not null)
+        {
+            return BuildMask(dto, id, children.MoveToImmutable(), out failure);
+        }
+
+        // The box of a group follows from its children, so the file has none. Only a live group, a generator, a mirror and a mask group have an
+        // appearance.
         var group = new GroupShape { Id = id, Children = children.MoveToImmutable(), Name = dto.Name ?? string.Empty, IsVisible = dto.Visible ?? true, IsLocked = dto.Locked ?? false, IsLive = live, Appearance = appearance };
         if (live && DocumentValidation.LiveChildrenProblem(group) is { } problem)
         {
@@ -410,6 +422,12 @@ public static partial class ProjectFile
             if (group.Generator is { } generator)
             {
                 dto.Generator = ToDto(generator);
+                dto.Opacity = group.Appearance.Opacity;
+            }
+
+            if (group.Mask is { } mask)
+            {
+                dto.Mask = ToDto(mask);
                 dto.Opacity = group.Appearance.Opacity;
             }
 

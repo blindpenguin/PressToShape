@@ -120,8 +120,9 @@ internal static class SelectionQueries
     }
 
     /// <summary>
-    /// What move, resize, rotate, flip and align work on: like <see cref="SelectedLeaves"/>, but a live group gives its children, because
-    /// its box follows them and cannot be changed itself. The frame of a selected group is upright and around all its shapes either way.
+    /// What move, resize, rotate, flip and align work on: like <see cref="SelectedLeaves"/>, but a live group and a mask group give their
+    /// children, because their box follows them and cannot be changed itself. A mask group that is selected itself and not linked gives its
+    /// content only, so the mask stays. The frame of a selected group is upright and around all its shapes either way.
     /// </summary>
     public static IReadOnlyList<Shape> SelectedTransformLeaves(Document document, IEnumerable<Guid> shapeIds)
     {
@@ -129,11 +130,18 @@ internal static class SelectionQueries
         ArgumentNullException.ThrowIfNull(shapeIds);
 
         var seen = new HashSet<Guid>();
-        return SelectedLeaves(document, shapeIds)
-            .SelectMany(leaf => leaf is GroupShape { IsLive: true } live ? live.Children.SelectMany(child => child.Leaves()) : [leaf])
+        return SelectedShapes(document, shapeIds)
+            .SelectMany(shape => shape is GroupShape { Mask.IsLinked: false } masked ? masked.Children[..^1].SelectMany(Transformable) : Transformable(shape))
             .Where(leaf => seen.Add(leaf.Id))
             .ToList();
     }
+
+    private static IEnumerable<Shape> Transformable(Shape shape) => shape.Leaves().SelectMany(leaf => leaf switch
+    {
+        GroupShape { IsLive: true } live => live.Children.SelectMany(child => child.Leaves()),
+        GroupShape { Mask: not null } masked => masked.Children.SelectMany(Transformable),
+        _ => [leaf],
+    });
 
     /// <summary>
     /// The shapes below the selected shapes and groups that are not groups, in document order: what move, resize, rotate and the

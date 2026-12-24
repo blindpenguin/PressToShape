@@ -176,7 +176,7 @@ internal sealed class SmartTargets
                 }
             }
 
-            if (shape is GroupShape { Generator: null } group && (group.Mirror is null || excludedIds.Contains(group.Id)))
+            if (shape is GroupShape { Generator: null } group && ((group.Mirror is null && group.Mask is null) || excludedIds.Contains(group.Id)))
             {
                 AddShapes(group.Children, excludedIds, boxes);
             }

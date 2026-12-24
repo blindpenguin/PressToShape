@@ -116,6 +116,7 @@ internal sealed partial class SelectionEditor
             }
         }
 
+        // In a mask group the copies go below the mask, also the copy of the mask, which is content then.
         var duplicated = copies.GroupBy(c => c.ContainerId).Aggregate(_state.Document, (d, group) => d.AddShapes(group.Key, group.Select(c => c.Copy)));
         _state.Edit(HistoryStepType.DuplicateShapes, _ => duplicated);
         _state.SetSelection(copies.Select(c => c.Copy.Id));

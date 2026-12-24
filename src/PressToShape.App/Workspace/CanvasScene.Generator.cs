@@ -12,13 +12,16 @@ namespace PressToShape.App.Workspace;
 // The copies of generators.
 internal static partial class CanvasScene
 {
-    /// <summary>Whether a generator that is faded is in the document.</summary>
+    /// <summary>Whether a generator, mirror or mask group that is faded is in the document.</summary>
     public static bool HasFadedGenerator(Document document)
     {
         ArgumentNullException.ThrowIfNull(document);
 
         static bool Faded(Shape shape) =>
-            shape is GroupShape group && (group.Generator is not null || group.Mirror is not null ? group.Appearance.Opacity < 1 : group.Children.Any(Faded));
+            shape is GroupShape group
+            && (group.Generator is not null || group.Mirror is not null
+                ? group.Appearance.Opacity < 1
+                : (group.Mask is not null && group.Appearance.Opacity < 1) || group.Children.Any(Faded));
 
         return document.Layers.Any(layer => layer.Shapes.Any(Faded));
     }
@@ -63,7 +66,7 @@ internal static partial class CanvasScene
                 }
                 else
                 {
-                    target.Add(BuildShape(shape, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed, Layer = layer });
+                    AddResult(shape, target, zoomPercent, originX, originY, dimmed, layer, measurer, liveResults);
                 }
             }
         }
@@ -96,8 +99,34 @@ internal static partial class CanvasScene
         {
             if (shape.Id != hiddenShapeId)
             {
-                target.Add(BuildShape(shape, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed, Layer = layer });
+                AddResult(shape, target, zoomPercent, originX, originY, dimmed, layer, measurer, liveResults);
             }
+        }
+    }
+
+    // One shape of a mirror or of a generator's copy: a plain shape, or a mask group that stayed whole.
+    private static void AddResult(
+        Shape shape,
+        List<ScreenShape> target,
+        double zoomPercent,
+        double originX,
+        double originY,
+        bool dimmed,
+        ScreenLayer? layer,
+        ITextMeasurer? measurer,
+        LiveShapeResults? liveResults)
+    {
+        if (shape is not GroupShape)
+        {
+            target.Add(BuildShape(shape, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed, Layer = layer });
+            return;
+        }
+
+        var first = target.Count;
+        AddShapes([shape], target, zoomPercent, originX, originY, dimmed, enteredGroupId: null, hiddenShapeId: null, measurer, liveResults);
+        for (var i = first; i < target.Count; i++)
+        {
+            target[i] = target[i] with { IsDimmed = dimmed, Layer = layer };
         }
     }
 

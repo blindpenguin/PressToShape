@@ -61,13 +61,13 @@ internal sealed class PathEditor
     public bool IsBusy { get; private set; }
 
     /// <summary>Whether at least two rectangles, ellipses or closed paths that are shown and not locked are selected, and nothing else. False while busy or while a drag is going on.</summary>
-    public bool CanBoolean => CanStart && Selected() is { Count: >= 2 } selected && selected.All(location => IsUsable(location) && IsClosedOutline(location.Shape));
+    public bool CanBoolean => CanStart && Selected() is { Count: >= 2 } selected && selected.All(location => IsOperand(location) && IsClosedOutline(location.Shape));
 
     /// <summary>Whether at least two rectangles, ellipses or paths (open ones too) that are shown and not locked are selected, and nothing else.</summary>
-    public bool CanCombine => CanStart && Selected() is { Count: >= 2 } selected && selected.All(location => IsUsable(location) && ToPathOrNull(location.Shape) is not null);
+    public bool CanCombine => CanStart && Selected() is { Count: >= 2 } selected && selected.All(location => IsOperand(location) && ToPathOrNull(location.Shape) is not null);
 
     /// <summary>Whether a path with several sub-paths that is shown and not locked is selected.</summary>
-    public bool CanBreakApart => CanStart && Selected().Any(location => IsUsable(location) && location.Shape is PathShape { SubPaths.Length: > 1 });
+    public bool CanBreakApart => CanStart && Selected().Any(location => IsOperand(location) && location.Shape is PathShape { SubPaths.Length: > 1 });
 
     /// <summary>
     /// Whether a rectangle, an ellipse or a text is selected, also inside a selected group, that is shown and not locked. False while busy or
@@ -170,7 +170,7 @@ internal sealed class PathEditor
         }
 
         var start = _state.Document;
-        var targets = Selected().Where(location => IsUsable(location) && location.Shape is PathShape { SubPaths.Length: > 1 }).Select(location => location.Shape.Id).ToList();
+        var targets = Selected().Where(location => IsOperand(location) && location.Shape is PathShape { SubPaths.Length: > 1 }).Select(location => location.Shape.Id).ToList();
         await ApplyAsync(
             start,
             () =>
@@ -259,6 +259,9 @@ internal sealed class PathEditor
     // Shown and not locked, counting the layer and the groups around the shape. A group is not an operand.
     private static bool IsUsable(ShapeLocation location) =>
         location.Shape is not GroupShape && location.IsEffectivelyVisible && !location.IsEffectivelyLocked;
+
+    // A mask keeps its place and its role, so it takes no part in an operation that replaces shapes.
+    private bool IsOperand(ShapeLocation location) => IsUsable(location) && !_state.Document.IsMaskObject(location.Shape.Id);
 
     private static PathShape? ToPathOrNull(Shape shape) => shape as PathShape ?? ShapeConversion.ToPath(shape);
 

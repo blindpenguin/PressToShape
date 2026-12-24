@@ -62,7 +62,8 @@ internal static class HeadlessUi
         var thread = new Thread(() =>
         {
             AppBuilder.Configure<HeadlessUiApp>()
-                .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = true })
+                .UseSkia()
+                .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
                 .SetupWithoutStarting();
             ready.Set();
             Dispatcher.UIThread.MainLoop(CancellationToken.None);

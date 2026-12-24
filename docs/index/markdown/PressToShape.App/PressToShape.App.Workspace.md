@@ -171,8 +171,8 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public RingMenuMode SelectForContextMenu(double x, double y, double grabSize = 10)` - Prepares the selection for the ring menu at this document position, with the same hit rules as a click. A selected object, or a handle of the selection, keeps the selection as it is. Another object that can be selected (a group counts as one object, and inside an entered group a member counts) becomes the only selected one. Empty canvas, and objects that are hidden or locked, clear the selection. Returns which slots the ring shows. The selection changes, but no history step is recorded.
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
 - `public bool IsRadiusDragging { get; }` - Whether a radius handle is being dragged.
-- `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
 - `public bool IsMirrorDragging { get; }` - Whether an axis handle is being dragged.
+- `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
 - `public MirrorHandle? DraggedMirrorHandle { get; }` - The axis handle being dragged, or null.
 - `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
@@ -261,13 +261,13 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 `internal partial static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:13-118`
+Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:13-147`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
 **Members**
 
-- `public bool HasFadedGenerator(Document document)` - Whether a generator that is faded is in the document.
+- `public bool HasFadedGenerator(Document document)` - Whether a generator, mirror or mask group that is faded is in the document.
 - `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
 - `public ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)` - Converts one shape, for example a shape that is still being drawn and is not in a document.
 
@@ -601,10 +601,10 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
-- `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror, or else into the active layer if it is shown and not locked.
+- `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public void ClearGuideSelection()` - Clears the guide selection.
-- `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it belongs to a mirror, otherwise on top of the active layer.
+- `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
@@ -614,6 +614,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
+- `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
 - `public Document Document { get; set; }` - _(no documentation)_
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
@@ -695,6 +696,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Editor.HistoryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.LayersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.MaskPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.MirrorPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PaletteViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
@@ -710,6 +712,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
+- Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.NodeEditor`
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
@@ -965,7 +968,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-112`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-117`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1060,7 +1063,7 @@ Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving 
 
 `internal sealed record LiveChildOutline : IEquatable<LiveChildOutline>`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:24-24`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:26-26`
 
 The outline of one child of a live shape, in screen pixels, with its role. The shape has no fill and no stroke, only its geometry counts.
 
@@ -1078,9 +1081,9 @@ The outline of one child of a live shape, in screen pixels, with its role. The s
 
 `internal static class LiveChildOutlines`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:30-123`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:33-165`
 
-The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. Nothing of this is part of the document or an export.
+The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. The sources of an entered mirror and the mask of an entered or selected mask group are outlined the same way. Nothing of this is part of the document or an export.
 
 **Members**
 
@@ -1091,7 +1094,7 @@ The outlines of the children of live shapes, drawn above the result so the user 
 
 `internal enum LiveChildRole`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:11-21`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:13-23`
 
 What a child does in its live shape, which decides how its outline is drawn.
 
@@ -1172,6 +1175,37 @@ Decides whether a press became a long press. The caller feeds it the pointer eve
 - `public void Cancel()` - _(no documentation)_
 - `public bool Tick(long timestampMs)` - Time passed. Returns true exactly once, at the moment the long press happens.
 - `public bool ConsumeFired()` - Whether the last press was a long press. True once, then false until the next long press.
+
+## MaskEditor (class)
+
+`internal sealed class MaskEditor`
+
+Source: `src/PressToShape.App/Workspace/MaskEditor.cs:19-157`
+
+The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
+
+**Members**
+
+- `public MaskEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null)` - _(no documentation)_
+- `public bool CanMake { get; }` - Whether the selection can become a new mask group.
+- `public bool CanAdd { get; }` - Whether the selection is one mask group and one or more shapes that can become its content.
+- `public bool CanRemove { get; }` - Whether every selected shape is content that can be taken out of its mask group.
+- `public bool CanChange { get; }` - Whether one mask group that is shown and not locked is selected.
+- `public GroupShape? Selected { get; }` - The one selected mask group that is shown and not locked, or null.
+- `public Task MakeAsync(MaskType type)` - Replaces the selected shapes with a mask group. The topmost one becomes the mask.
+- `public Task AddAsync()` - Moves the selected shapes into the selected mask group.
+- `public Task RemoveAsync()` - Moves the selected content out of its mask group. It stays selected.
+- `public Task ReleaseAsync()` - Replaces the selected mask group with its content and its mask.
+- `public bool Change(Func<MaskSettings, MaskSettings> change)` - Changes the settings of the selected mask group as one step.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.MaskPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
 ## MirrorEditor (class)
 
@@ -1409,7 +1443,7 @@ A path with selected nodes: the editable path (a rectangle or ellipse already co
 
 `internal sealed class ObjectEditor`
 
-Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:14-171`
+Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:14-175`
 
 Edits of the structure of the drawing: group and ungroup, arrange, lock and hide single objects, and names. Each change of the document is one history step. A command that would change nothing records no step, and its Can... property is false.
 
@@ -1520,7 +1554,7 @@ What a PressToShape.App.Workspace.PathCommand does.
 
 `internal sealed class PathEditor`
 
-Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-275`
+Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-278`
 
 The path operations on the selection: the boolean operations, Combine and Break Apart. Each success is one history step and the new shapes become the selection. A result that is empty or an operation that fails changes nothing and tells the user why. A command that cannot run has its Can... property false.
 
@@ -2017,7 +2051,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:43-43`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:66-66`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2047,6 +2081,30 @@ A line in screen pixels.
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
+
+## ScreenMask (record)
+
+`internal sealed record ScreenMask : IEquatable<ScreenMask>`
+
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:54-62`
+
+A mask group to compose: content and mask are drawn apart and then combined.
+
+**Members**
+
+- `public ScreenMask(IReadOnlyList<ScreenShape> Content, IReadOnlyList<ScreenShape>? Mask, MaskType Type, bool Invert, double X, double Y, double Width, double Height)` - A mask group to compose: content and mask are drawn apart and then combined.
+- `public IReadOnlyList<ScreenShape> Content { get; init; }` - The shapes of the content, in drawing order.
+- `public IReadOnlyList<ScreenShape>? Mask { get; init; }` - The shapes of the mask, or null if the content is not masked because the mask is hidden. For a clipping mask they are painted solid.
+- `public MaskType Type { get; init; }` - What the mask does.
+- `public bool Invert { get; init; }` - Whether the mask works the other way round.
+- `public double X { get; init; }` - Left edge of the area that can show anything, in screen pixels.
+- `public double Y { get; init; }` - Top edge of that area.
+- `public double Width { get; init; }` - Width of that area.
+- `public double Height { get; init; }` - Height of that area.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.ScreenShape`
 
 ## ScreenMirrorHandle (record)
 
@@ -2252,13 +2310,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:24-39`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:27-43`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Color? Fill, Color? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Color? Fill, Color? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -2274,10 +2332,12 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public CornerRadii? Corners { get; init; }` - The corner radii of a rectangle in screen pixels (the radii that are really used, see PressToShape.Core.Shapes.RectangleShape.EffectiveRadii). null for square corners and for every other type.
 - `public ScreenText? Text { get; init; }` - The laid-out lines and the font of a text. null for every type except PressToShape.App.Workspace.ScreenShapeType.Text.
 - `public ScreenLayer? Layer { get; init; }` - The layer the shape is part of, or null.
+- `public ScreenMask? Masked { get; init; }` - What a mask group draws. null for every type except PressToShape.App.Workspace.ScreenShapeType.Masked.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenLayer`
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenMask`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
 - Injected into `PressToShape.App.Workspace.LiveChildOutline`
@@ -2286,7 +2346,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 
 `internal enum ScreenShapeType`
 
-Source: `src/PressToShape.App/Workspace/ScreenShapeType.cs:4-14`
+Source: `src/PressToShape.App/Workspace/ScreenShapeType.cs:4-17`
 
 The geometry a PressToShape.App.Workspace.ScreenShape is drawn with.
 
@@ -2296,6 +2356,7 @@ The geometry a PressToShape.App.Workspace.ScreenShape is drawn with.
 - `public Ellipse` - _(no documentation)_
 - `public Path` - A path of lines and curves. The shape's PressToShape.App.Workspace.ScreenShape.Path holds its outline.
 - `public Text` - A text. The shape's PressToShape.App.Workspace.ScreenShape.Text holds its lines.
+- `public Masked` - A mask group, see PressToShape.App.Workspace.ScreenShape.Masked.
 
 ## ScreenSmartMarker (record)
 
@@ -2547,7 +2608,7 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 
 `internal static class SelectionQueries`
 
-Source: `src/PressToShape.App/Workspace/SelectionQueries.cs:15-210`
+Source: `src/PressToShape.App/Workspace/SelectionQueries.cs:15-218`
 
 Questions about which shapes can be selected and which shapes a selection box touches. A shape can be selected when its layer and every group around it are visible and not locked, and it is visible and not locked itself. Results are in document order: bottom layer first, and within a layer or group bottom shape first, a group before its children. Groups are shapes too: a click selects the group, and only after the group was entered (see PressToShape.App.Workspace.EditorState.EnteredGroupId) its children.
 
@@ -2559,7 +2620,7 @@ Questions about which shapes can be selected and which shapes a selection box to
 - `public Shape? TargetFor(Document document, Shape hit, Guid? enteredGroupId = null)` - The shape or group that a hit on hit selects. Without an entered group it is the outermost group around the hit shape, or the shape itself. With one it is the direct child of the entered group that holds the hit shape, and null when the hit shape is not inside the entered group.
 - `public IReadOnlyList<Shape> SelectedShapes(Document document, IEnumerable<Guid> shapeIds)` - The shapes and groups with these ids, in document order. Unknown ids are ignored.
 - `public IReadOnlyList<Shape> SelectedSelectable(Document document, IEnumerable<Guid> shapeIds)` - The shapes and groups with these ids that can be selected, in document order. One pass, however many ids.
-- `public IReadOnlyList<Shape> SelectedTransformLeaves(Document document, IEnumerable<Guid> shapeIds)` - What move, resize, rotate, flip and align work on: like PressToShape.App.Workspace.SelectionQueries.SelectedLeaves, but a live group gives its children, because its box follows them and cannot be changed itself. The frame of a selected group is upright and around all its shapes either way.
+- `public IReadOnlyList<Shape> SelectedTransformLeaves(Document document, IEnumerable<Guid> shapeIds)` - What move, resize, rotate, flip and align work on: like PressToShape.App.Workspace.SelectionQueries.SelectedLeaves, but a live group and a mask group give their children, because their box follows them and cannot be changed itself. A mask group that is selected itself and not linked gives its content only, so the mask stays. The frame of a selected group is upright and around all its shapes either way.
 - `public IReadOnlyList<Shape> SelectedLeaves(Document document, IEnumerable<Guid> shapeIds)` - The shapes below the selected shapes and groups that are not groups, in document order: what move, resize, rotate and the appearance work on. A selected plain shape is its own leaf. Each leaf appears once.
 - `public IReadOnlyDictionary<Guid, Guid?> SelectableWithParents(Document document, IReadOnlySet<Guid> wanted)` - Of the wanted ids, the ones that can be selected, each with the id of its closest group (null on the top level of a layer). One pass over the document.
 
@@ -2959,7 +3020,7 @@ What a snap target is.
 
 `internal sealed class SnapTargets`
 
-Source: `src/PressToShape.App/Workspace/SnapTargets.cs:41-224`
+Source: `src/PressToShape.App/Workspace/SnapTargets.cs:41-225`
 
 The positions a drag can snap to, collected once at the press of a drag so that the pointer moves only search them. For every visible shape and group that is not excluded: the edges and the center of its bounding box (the box of the turned outline) and, for a path, its anchor nodes with the rotation applied. The artboard adds its edges and its center lines. Hidden shapes, shapes of hidden groups and hidden layers are no targets, locked shapes are. A group that is excluded gives no box of its own, its members are still visited.
 

@@ -146,7 +146,7 @@ public static class MirrorGeometry
     {
         try
         {
-            if (join && AsPath(shape) is { } path && AxisJoin.Join(path, axis, keep) is { } joined)
+            if (join && shape is not GroupShape && AsPath(shape) is { } path && AxisJoin.Join(path, axis, keep) is { } joined)
             {
                 return [joined];
             }
@@ -185,6 +185,10 @@ public static class MirrorGeometry
                     }
 
                     isReady &= result is not null;
+                    break;
+                case GroupShape { Mask: not null }:
+                    // A mask group is reflected as a whole.
+                    target.Add(shape);
                     break;
                 case GroupShape group:
                     isReady &= Collect(group.Children, target);

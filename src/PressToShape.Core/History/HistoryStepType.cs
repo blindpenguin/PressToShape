@@ -283,4 +283,19 @@ public enum HistoryStepType
 
     /// <summary>A mirror was released into its sources.</summary>
     ReleaseMirror,
+
+    /// <summary>A mask group was made from shapes.</summary>
+    MakeMask,
+
+    /// <summary>Shapes were moved into a mask group.</summary>
+    AddToMask,
+
+    /// <summary>A content shape was taken out of a mask group.</summary>
+    RemoveFromMask,
+
+    /// <summary>The settings of a mask were changed.</summary>
+    ChangeMask,
+
+    /// <summary>A mask group was released into its shapes.</summary>
+    ReleaseMask,
 }

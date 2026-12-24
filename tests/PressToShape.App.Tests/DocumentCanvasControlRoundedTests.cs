@@ -12,8 +12,7 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class DocumentCanvasControlRoundedTests
 {
-    // The headless tests draw without pixels (UseHeadlessDrawing), so a pixel check of the corners is not possible here. These tests check
-    // that drawing rounded rectangles does not throw. The radii that are drawn are decided by CanvasScene, which has its own tests.
+    // These tests check that drawing rounded rectangles does not throw. The radii that are drawn are decided by CanvasScene, which has its own tests.
     private static void Render(params Shape[] shapes)
     {
         var document = Document.Create("L");

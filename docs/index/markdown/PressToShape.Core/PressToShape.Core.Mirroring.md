@@ -68,7 +68,7 @@ A mirror axis: a line through a point. At angle 0 it is vertical, and a positive
 
 `public static class MirrorGeometry`
 
-Source: `src/PressToShape.Core/Mirroring/MirrorGeometry.cs:18-205`
+Source: `src/PressToShape.Core/Mirroring/MirrorGeometry.cs:18-209`
 
 What a mirror (see PressToShape.Core.Shapes.GroupShape.Mirror) draws: its visible sources with their reflections, joined or copied. Never stored in the document. A mirror is immutable, so its result is remembered for as long as the instance lives, as for PressToShape.Core.Shapes.LiveShapeGeometry: static Core code (hit test, box, export) must reach it.
 
@@ -85,7 +85,7 @@ What a mirror (see PressToShape.Core.Shapes.GroupShape.Mirror) draws: its visibl
 
 `public sealed record MirrorGeometry.Result : IEquatable<Result>`
 
-Source: `src/PressToShape.Core/Mirroring/MirrorGeometry.cs:204-204`
+Source: `src/PressToShape.Core/Mirroring/MirrorGeometry.cs:208-208`
 
 The result of a mirror.
 
@@ -150,10 +150,10 @@ Move, turn, resize and flip a whole mirror: its sources and its axes change toge
 
 `public static class ShapeReflection`
 
-Source: `src/PressToShape.Core/Mirroring/ShapeReflection.cs:7-36`
+Source: `src/PressToShape.Core/Mirroring/ShapeReflection.cs:8-48`
 
 Reflects one shape across an axis at any angle.
 
 **Members**
 
-- `public Shape Reflect(Shape shape, MirrorAxis axis)` - The reflection of the shape. The shape is mirrored in its own frame (see PressToShape.Core.Shapes.ShapeMirroring), and its center and rotation follow the reflection. A text is not mirrored, so it stays readable: its box takes the reflected place and its rotation is reflected and kept upright.
+- `public Shape Reflect(Shape shape, MirrorAxis axis)` - The reflection of the shape. The shape is mirrored in its own frame (see PressToShape.Core.Shapes.ShapeMirroring), and its center and rotation follow the reflection. A text is not mirrored, so it stays readable: its box takes the reflected place and its rotation is reflected and kept upright. A mask group is reflected as a whole, each shape in it by these rules.

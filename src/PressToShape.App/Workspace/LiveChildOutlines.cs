@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Generators;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
@@ -25,7 +27,8 @@ internal sealed record LiveChildOutline(LiveChildRole Role, ScreenShape Shape);
 
 /// <summary>
 /// The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live
-/// shapes that are selected, entered, have a selected child or have an empty result get them. Nothing of this is part of the document or an export.
+/// shapes that are selected, entered, have a selected child or have an empty result get them. The sources of an entered mirror and the mask
+/// of an entered or selected mask group are outlined the same way. Nothing of this is part of the document or an export.
 /// </summary>
 internal static class LiveChildOutlines
 {
@@ -74,6 +77,12 @@ internal static class LiveChildOutlines
                 AddSources(group, zoomPercent, originX, originY, outlines);
             }
 
+            // The paint of a mask is not drawn, so its outline shows where it is.
+            if (group.Mask is not null && (selected.Contains(group.Id) || Holds(group, entered)))
+            {
+                AddMask(group.Children[^1], zoomPercent, originX, originY, outlines);
+            }
+
             if (!group.IsLive)
             {
                 Visit(group.Children, selected, entered, zoomPercent, originX, originY, outlines);
@@ -97,6 +106,39 @@ internal static class LiveChildOutlines
                 outlines.Add(Outline(LiveChildRole.Add, leaf, zoomPercent, originX, originY));
             }
         }
+    }
+
+    private static void AddMask(Shape shape, double zoomPercent, double originX, double originY, List<LiveChildOutline> outlines)
+    {
+        if (!shape.IsVisible)
+        {
+            return;
+        }
+
+        IEnumerable<Shape>? parts = shape switch
+        {
+            GroupShape { IsLive: true } live => LiveShapeGeometry.Compute(live) is { Path: { } result } ? [result] : [],
+            GroupShape { Generator: not null } generator => GeneratorCopies.Of(generator).Copies.SelectMany(copy => copy),
+            GroupShape { Mirror: not null } mirror => MirrorGeometry.Of(mirror).Shapes,
+            GroupShape group => group.Children,
+            _ => null,
+        };
+
+        if (parts is not null)
+        {
+            foreach (var part in parts)
+            {
+                AddMask(part, zoomPercent, originX, originY, outlines);
+            }
+
+            return;
+        }
+
+        // A text counts as its box.
+        var outlined = shape is TextShape text
+            ? new RectangleShape { X = text.X, Y = text.Y, Width = text.Width, Height = text.Height, Rotation = text.Rotation }
+            : shape;
+        outlines.Add(Outline(LiveChildRole.Add, outlined, zoomPercent, originX, originY));
     }
 
     /// <summary>The outline of a shape that is not a group, without fill and stroke.</summary>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
@@ -49,12 +50,35 @@ internal static partial class ShapeTree
                     continue;
                 }
 
+                if (group.Mask is not null)
+                {
+                    HitTestMasked(group, x, y, hits, depth + 1, enteredGroupId);
+                    continue;
+                }
+
                 HitTestIn(group.Children, x, y, hits, depth + 1, enteredGroupId);
             }
             else if (shape.Contains(x, y))
             {
                 hits.Add(shape);
             }
+        }
+    }
+
+    // A mask group that is not entered is hit only where its content shows, and the content under the point stands for it. Entered, also
+    // the clipped content is hit, and the mask comes after the content, so that a click on the content is not taken by the mask above it.
+    private static void HitTestMasked(GroupShape masked, double x, double y, List<Shape> hits, int depth, Guid? enteredGroupId)
+    {
+        var isEntered = masked.Id == enteredGroupId;
+        if (!isEntered && !MaskGeometry.Covers(masked, x, y))
+        {
+            return;
+        }
+
+        HitTestIn(masked.Children[..^1], x, y, hits, depth, enteredGroupId);
+        if (isEntered)
+        {
+            HitTestIn(masked.Children[^1..], x, y, hits, depth, enteredGroupId);
         }
     }
 

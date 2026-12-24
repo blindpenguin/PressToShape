@@ -32,6 +32,21 @@ How long the result of a live shape takes: four overlapping wavy outlines with t
 - `public int Result()` - _(no documentation)_
 - `public int FoldOnly()` - _(no documentation)_
 
+## MaskBenchmarks (class)
+
+`public class MaskBenchmarks`
+
+Source: `tests/PressToShape.Benchmarks/MaskBenchmarks.cs:19-85`
+
+One redraw of the canvas with a mask group that fills the window, with the real renderer. The budget of the requirements: 500 nodes at least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask is a fifth one.
+
+**Members**
+
+- `public MaskType Type { get; set; }` - _(no documentation)_
+- `public void Setup()` - _(no documentation)_
+- `public void Cleanup()` - _(no documentation)_
+- `public byte Redraw()` - _(no documentation)_
+
 ## MirrorBenchmarks (class)
 
 `public class MirrorBenchmarks`

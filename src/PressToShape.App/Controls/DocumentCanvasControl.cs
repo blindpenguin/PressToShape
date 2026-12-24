@@ -463,41 +463,8 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawGrid(context);
 
         var dim = double.IsFinite(DimOpacity) ? System.Math.Clamp(DimOpacity, 0, 1) : 1;
-        ScreenLayer? layer = null;
-        DrawingContext.PushedState pushed = default;
-        foreach (var shape in CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults))
-        {
-            if (!ReferenceEquals(shape.Layer, layer))
-            {
-                if (layer is not null)
-                {
-                    pushed.Dispose();
-                }
-
-                layer = shape.Layer;
-                if (layer is not null)
-                {
-                    pushed = context.PushOpacity(layer.Opacity);
-                }
-            }
-
-            if (shape.IsDimmed)
-            {
-                using (context.PushOpacity(dim))
-                {
-                    DrawWithOpacity(context, shape);
-                }
-            }
-            else
-            {
-                DrawWithOpacity(context, shape);
-            }
-        }
-
-        if (layer is not null)
-        {
-            pushed.Dispose();
-        }
+        var shapes = CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults);
+        DrawShapes(context, shapes, new Rect(Bounds.Size), dim);
 
         if (Draft is { } draft)
         {
@@ -524,6 +491,50 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawRulerGuides(context);
         DrawGuides(context);
         DrawSmartMarkers(context);
+    }
+
+    // Shapes in their order, with the layers of the faded generators and the dimming outside the entered group. The visible rectangle
+    // limits what a mask group composes.
+    private void DrawShapes(DrawingContext context, IEnumerable<ScreenShape> shapes, Rect visible, double dim)
+    {
+        ScreenLayer? layer = null;
+        DrawingContext.PushedState pushed = default;
+        foreach (var shape in shapes)
+        {
+            if (!ReferenceEquals(shape.Layer, layer))
+            {
+                if (layer is not null)
+                {
+                    pushed.Dispose();
+                }
+
+                layer = shape.Layer;
+                if (layer is not null)
+                {
+                    pushed = context.PushOpacity(layer.Opacity);
+                }
+            }
+
+            using (shape.IsDimmed ? context.PushOpacity(dim) : default(DrawingContext.PushedState?))
+            {
+                if (shape.Masked is { } masked)
+                {
+                    using (context.PushOpacity(shape.Opacity))
+                    {
+                        DrawMasked(context, masked, visible, dim);
+                    }
+                }
+                else
+                {
+                    DrawWithOpacity(context, shape);
+                }
+            }
+        }
+
+        if (layer is not null)
+        {
+            pushed.Dispose();
+        }
     }
 
     // Thin lines on the artboard, behind the shapes. Every line sits on the middle of a pixel, so it stays sharp.

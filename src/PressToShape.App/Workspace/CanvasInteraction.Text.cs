@@ -115,10 +115,10 @@ internal sealed partial class CanvasInteraction
         }
     }
 
-    // A new text in an entered mirror becomes a source: it is made in the layer of the mirror and then moved into it.
+    // A new text in an entered mirror or mask group goes into it: it is made in the layer of the group and then moved into it.
     private Document ApplyText(Document document, TextEditSession session)
     {
-        if (session.Outcome != TextEditOutcome.Create || _state.EnteredMirror is not { } mirror || document.FindShape(mirror.Id) is not { } found)
+        if (session.Outcome != TextEditOutcome.Create || !_state.DrawsIntoEnteredGroup || document.FindShape(_state.EnteredGroupId!.Value) is not { } found)
         {
             return TextEditResult.Apply(document, session, _state.ActiveLayerId, _textMeasurer);
         }

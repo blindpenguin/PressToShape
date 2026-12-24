@@ -158,8 +158,8 @@ internal sealed partial class CanvasInteraction
         {
             _state.ClearSelection();
 
-            // An entered mirror stays entered, so a drawing tool draws into it.
-            if (_state.EnteredMirror is null)
+            // An entered mirror or mask group stays entered, so a drawing tool draws into it.
+            if (!_state.DrawsIntoEnteredGroup)
             {
                 _state.LeaveAllGroups();
             }

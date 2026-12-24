@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:controls="using:PressToShape.App.Controls"
+             x:Class="PressToShape.App.Views.Editor.MaskPanelView"
+             x:DataType="vm:MaskPanelViewModel">
+
+    <controls:CollapsibleSection Header="{loc:T 'Mask'}" IsExpanded="{Binding IsExpanded}">
+        <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Type'}" />
+            <RadioButton Grid.Row="0" Grid.Column="1" Margin="0,4" GroupName="MaskType" Content="{loc:T 'Clipping'}" IsChecked="{Binding IsClipping}" />
+            <RadioButton Grid.Row="1" Grid.Column="1" Margin="0,4" GroupName="MaskType" Content="{loc:T 'Opacity'}" IsChecked="{Binding IsOpacity}" />
+            <CheckBox Grid.Row="2" Grid.Column="1" Margin="0,4" Content="{loc:T 'Invert'}" IsChecked="{Binding Invert}" />
+            <CheckBox Grid.Row="3" Grid.Column="1" Margin="0,4" Content="{loc:T 'Link content and mask'}" IsChecked="{Binding IsLinked}" />
+        </Grid>
+    </controls:CollapsibleSection>
+
+</UserControl>

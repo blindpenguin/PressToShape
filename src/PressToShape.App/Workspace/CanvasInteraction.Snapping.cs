@@ -164,10 +164,25 @@ internal sealed partial class CanvasInteraction
         return holdsDragged;
     }
 
+    // The box that snaps and is labelled while the leaves are dragged. With a mask group it is the box of the selection, which leaves out what
+    // the mask cuts off, not the box around the leaves.
+    private Bounds? DraggedBox(IReadOnlyList<Shape> leaves)
+    {
+        if (_startDocument is not { } start || !SelectionQueries.SelectedShapes(start, _state.SelectedShapeIds).Any(HoldsMask))
+        {
+            return SelectionBounds.Union(leaves);
+        }
+
+        var dragged = start.UpdateShapes(leaves.ToDictionary(shape => shape.Id));
+        return SelectionBounds.Union(SelectionQueries.SelectedShapes(dragged, _state.SelectedShapeIds));
+    }
+
+    private static bool HoldsMask(Shape shape) => shape is GroupShape group && (group.Mask is not null || group.Children.Any(HoldsMask));
+
     // The distance the selection moves for a pointer delta, corrected so the box of the dragged shapes lines up with a target.
     private (double Dx, double Dy) SnappedMove(double dx, double dy)
     {
-        if (SelectionBounds.Union(_startShapes) is not { } start)
+        if (DraggedBox(_startShapes) is not { } start)
         {
             return (dx, dy);
         }

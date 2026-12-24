@@ -69,6 +69,11 @@ internal static partial class CanvasScene
                     target.Add(BuildShape(path, zoomPercent, originX, originY, measurer) with { IsDimmed = dimmed && live.Id != enteredGroupId });
                 }
             }
+            else if (shape is GroupShape { Mask: not null } masked)
+            {
+                var isDimmed = dimmed && !Holds(masked, enteredGroupId);
+                AddMasked(masked, target, zoomPercent, originX, originY, isDimmed, enteredGroupId, hiddenShapeId, measurer, liveResults);
+            }
             else if (shape is GroupShape { Generator: not null } generator)
             {
                 var isEntered = generator.Id == enteredGroupId;

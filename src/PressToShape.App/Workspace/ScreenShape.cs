@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -21,6 +23,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="IsDimmed">Whether the shape is drawn faded because a group is entered and the shape is not inside it.</param>
 /// <param name="Layer">The layer the shape is part of, or <c>null</c>.</param>
 /// <param name="Text">The laid-out lines and the font of a text. <c>null</c> for every type except <see cref="ScreenShapeType.Text"/>.</param>
+/// <param name="Masked">What a mask group draws. <c>null</c> for every type except <see cref="ScreenShapeType.Masked"/>.</param>
 internal readonly record struct ScreenShape(
     ScreenShapeType Type,
     double X,
@@ -36,7 +39,27 @@ internal readonly record struct ScreenShape(
     ScreenPath? Path = null,
     CornerRadii? Corners = null,
     ScreenText? Text = null,
-    ScreenLayer? Layer = null);
+    ScreenLayer? Layer = null,
+    ScreenMask? Masked = null);
+
+/// <summary>A mask group to compose: content and mask are drawn apart and then combined.</summary>
+/// <param name="Content">The shapes of the content, in drawing order.</param>
+/// <param name="Mask">The shapes of the mask, or <c>null</c> if the content is not masked because the mask is hidden. For a clipping mask they are painted solid.</param>
+/// <param name="Type">What the mask does.</param>
+/// <param name="Invert">Whether the mask works the other way round.</param>
+/// <param name="X">Left edge of the area that can show anything, in screen pixels.</param>
+/// <param name="Y">Top edge of that area.</param>
+/// <param name="Width">Width of that area.</param>
+/// <param name="Height">Height of that area.</param>
+internal sealed record ScreenMask(
+    IReadOnlyList<ScreenShape> Content,
+    IReadOnlyList<ScreenShape>? Mask,
+    MaskType Type,
+    bool Invert,
+    double X,
+    double Y,
+    double Width,
+    double Height);
 
 /// <summary>Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.</summary>
 /// <param name="Opacity">Opacity of the whole layer, 0 to 1.</param>

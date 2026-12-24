@@ -84,6 +84,7 @@ public static class PathShapeOperations
 
         if (ShapeTree.Find(document.Layers, id) is not { } found
             || found.Shape is not PathShape { SubPaths.Length: > 1 } path
+            || ShapeTree.IsMaskObject(found)
             || !IsUsable(document, found))
         {
             return PathOperationResult.Fail(PathOperationFailure.Invalid);
@@ -145,7 +146,7 @@ public static class PathShapeOperations
                 continue;
             }
 
-            foreach (var leaf in found.Shape.Leaves())
+            foreach (var leaf in LeavesAndMasked(found.Shape))
             {
                 if (seen.Add(leaf.Id) && accepts(leaf) && document.FindShape(leaf.Id) is { IsEffectivelyVisible: true, IsEffectivelyLocked: false })
                 {
@@ -156,6 +157,10 @@ public static class PathShapeOperations
 
         return affected;
     }
+
+    // Like the leaves of the shape, but a mask group is walked into like a normal group, its mask included.
+    private static IEnumerable<Shape> LeavesAndMasked(Shape shape) =>
+        shape.Leaves().SelectMany(leaf => leaf is GroupShape { Mask: not null } masked ? masked.Children.SelectMany(LeavesAndMasked) : [leaf]);
 
     private static Document Change(Document document, IEnumerable<Guid> selectedIds, Func<Shape, bool> accepts, Func<Shape, Shape> change)
     {
@@ -177,7 +182,7 @@ public static class PathShapeOperations
         var operands = new List<(int Order, Operand Operand)>(ids.Count);
         foreach (var id in ids)
         {
-            if (ShapeTree.Find(document.Layers, id) is not { } found || !IsUsable(document, found))
+            if (ShapeTree.Find(document.Layers, id) is not { } found || !IsUsable(document, found) || ShapeTree.IsMaskObject(found))
             {
                 return null;
             }
@@ -245,7 +250,8 @@ public static class PathShapeOperations
         return PathOperationResult.Success(changed.RemoveShapes(others), [result.Id]);
     }
 
-    // The shape is replaced by the shapes, at its place among its siblings.
+    // The shape is replaced by the shapes, at its place among its siblings. In place of a mask several shapes become one group, or only the
+    // topmost of them would be the mask.
     internal static Document ReplaceInPlace(Document document, ShapeTree.Found found, IReadOnlyList<Shape> replacements)
     {
         var layer = document.Layers[found.LayerIndex];
@@ -253,7 +259,15 @@ public static class PathShapeOperations
         var index = siblings.IndexOf(found.Shape);
         var result = ImmutableArray.CreateBuilder<Shape>(siblings.Length - 1 + replacements.Count);
         result.AddRange(siblings.Take(index));
-        result.AddRange(replacements);
+        if (replacements.Count > 1 && ShapeTree.IsMaskObject(found))
+        {
+            result.Add(new GroupShape { Children = [.. replacements] });
+        }
+        else
+        {
+            result.AddRange(replacements);
+        }
+
         result.AddRange(siblings.Skip(index + 1));
         return GroupOperations.WithSiblings(document, found.LayerIndex, found.Parent, result.ToImmutable());
     }

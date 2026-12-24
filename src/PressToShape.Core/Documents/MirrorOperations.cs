@@ -121,9 +121,8 @@ public static class MirrorOperations
 
         var opacity = mirror.Appearance.Opacity;
         var shapes = MirrorGeometry.Complete(mirror, cancellationToken).Shapes
-            .Select(shape => shape with
+            .Select(shape => ShapeTree.Reidentify(shape, newId) with
             {
-                Id = newId(),
                 LiveOperation = PathOperationType.Union,
                 Appearance = shape.Appearance with { Opacity = shape.Appearance.Opacity * opacity },
             })

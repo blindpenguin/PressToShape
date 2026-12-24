@@ -278,6 +278,7 @@ Lets view models close the application without referencing Avalonia types.
 - Implemented by `PressToShape.App.Tests.LiveShapeCanvasTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.LiveShapeMenuTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MainWindowCloseTests.NoShutdown`
+- Implemented by `PressToShape.App.Tests.MaskMenuTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarSmartTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarSnapTests.NoShutdown`
 - Implemented by `PressToShape.App.Tests.MenuBarViewModelTests.FakeShutdown`
@@ -387,6 +388,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
+- Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 

@@ -48,6 +48,12 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is a mirror.</summary>
     public bool IsMirror => Type == ObjectRowType.Mirror;
 
+    /// <summary>Whether the row is a mask group that clips.</summary>
+    public bool IsClippingMask => Type == ObjectRowType.ClippingMask;
+
+    /// <summary>Whether the row is a mask group that fades.</summary>
+    public bool IsOpacityMask => Type == ObjectRowType.OpacityMask;
+
     /// <summary>Whether the row is a rectangle.</summary>
     public bool IsRectangle => Type == ObjectRowType.Rectangle;
 
@@ -61,7 +67,7 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     public bool IsText => Type == ObjectRowType.Text;
 
     /// <summary>Whether the row has an expander: layers and groups.</summary>
-    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror;
+    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror || IsClippingMask || IsOpacityMask;
 
     /// <summary>Whether the row can be renamed in the list. Every row can: layers, groups and shapes.</summary>
     public bool CanRename => true;
@@ -105,9 +111,13 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>The text of the rename field while <see cref="IsRenaming"/>.</summary>
     [ObservableProperty] public partial string EditText { get; set; } = string.Empty;
 
+    /// <summary>Whether the object is the mask of the mask group above it.</summary>
+    [ObservableProperty] public partial bool IsMask { get; private set; }
+
     /// <summary>Copies the display values. Called when the document changed.</summary>
-    public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked)
+    public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked, bool isMask)
     {
+        IsMask = isMask;
         Name = name;
         StoredName = storedName;
         IsVisible = isVisible;

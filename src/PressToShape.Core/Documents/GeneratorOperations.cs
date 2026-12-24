@@ -153,7 +153,9 @@ public static partial class GeneratorOperations
         foreach (var id in Stack(document.Layers.SelectMany(layer => layer.Shapes)).Where(wanted.Contains))
         {
             var found = ShapeTree.Find(document.Layers, id)!.Value;
-            if (!IsUsable(document, found) || found.Parents.Any(parent => !parent.IsPlain || wanted.Contains(parent.Id)))
+            if (!IsUsable(document, found)
+                || ShapeTree.IsMaskObject(found)
+                || found.Parents.Any(parent => !(parent.IsPlain || parent.Mask is not null) || wanted.Contains(parent.Id)))
             {
                 return null;
             }

@@ -53,7 +53,7 @@ internal sealed partial class CanvasInteraction
 
     // The distance labels of the box that a resize gives. A turned frame has no labels.
     private IReadOnlyList<SmartMarker> LabelsForResize(SelectionFrame frame, IReadOnlyList<PressToShape.Core.Shapes.Shape> resized) =>
-        Math.Abs(frame.Rotation % 360) <= 1e-9 && SelectionBounds.Union(resized) is { } box ? LabelsFor(box) : [];
+        Math.Abs(frame.Rotation % 360) <= 1e-9 && DraggedBox(resized) is { } box ? LabelsFor(box) : [];
 
     // The smart snaps of a resize: equal spacing of the gap on the side of the dragged edge (not when both edges move) and equal size.
     private List<SnapCandidate>? ResizeExtras(Bounds box, int directionX, int directionY, double x, double y, bool fromCenter)

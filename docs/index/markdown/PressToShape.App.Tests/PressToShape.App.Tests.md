@@ -1355,6 +1355,21 @@ _(no documentation)_
 - `public void Build_LiveShapeInsideAGroup_IsDrawnAmongItsSiblings()` - _(no documentation)_
 - `public void State_DocumentWithoutTheLiveShape_ForgetsItsResult()` - _(no documentation)_
 
+## CanvasSceneMaskTests (class)
+
+`public class CanvasSceneMaskTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasSceneMaskTests.cs:11-61`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_Clipping_PaintsMaskSolid()` - _(no documentation)_
+- `public void Build_Opacity_KeepsMaskPaint()` - _(no documentation)_
+- `public void Build_HiddenMask_HasNoMask()` - _(no documentation)_
+- `public void Build_MaskGroupInMirror_GivesEntriesForBothSides()` - _(no documentation)_
+
 ## CanvasScenePathTests (class)
 
 `public class CanvasScenePathTests`
@@ -1783,6 +1798,23 @@ _(no documentation)_
 - `public void Render_WithoutADocument_DrawsNothingAndDoesNotThrow()` - _(no documentation)_
 - `public void Properties_Default_GridIsOffWithSpacingTenAndNoGuides()` - _(no documentation)_
 
+## DocumentCanvasControlMaskTests (class)
+
+`public class DocumentCanvasControlMaskTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlMaskTests.cs:15-121`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Render_Clipping_ShowsContentInsideMaskOnly()` - _(no documentation)_
+- `public void Render_InvertedClipping_ShowsContentOutsideMask()` - _(no documentation)_
+- `public void Render_OpacityMask_UsesLuminance()` - _(no documentation)_
+- `public void Render_NestedMasks_AppliesBoth()` - _(no documentation)_
+- `public void Render_StrokeAtContentEdge_IsNotCutOff()` - _(no documentation)_
+- `public void Render_HiddenMask_ShowsAllContent()` - _(no documentation)_
+
 ## DocumentCanvasControlNodeTests (class)
 
 `public class DocumentCanvasControlNodeTests`
@@ -1835,7 +1867,7 @@ _(no documentation)_
 
 `public class DocumentCanvasControlRoundedTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentCanvasControlRoundedTests.cs:12-52`
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlRoundedTests.cs:12-51`
 
 _(no documentation)_
 
@@ -3100,7 +3132,7 @@ _(no documentation)_
 
 `internal static class HeadlessUi`
 
-Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:40-78`
+Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:40-79`
 
 Runs code on the one thread that owns the headless Avalonia platform. Avalonia must be used from a single thread, xUnit v2 uses many. The test classes that use it belong to the collection PressToShape.App.Tests.HeadlessUi.CollectionName, so they run one after the other: a test that lets the dispatcher run its jobs (to lay out a window) would otherwise also run the jobs of a test of another class, in the middle of its own steps.
 
@@ -3126,7 +3158,7 @@ The application of the headless UI tests: the real theme and control styles, but
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-246`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-247`
 
 _(no documentation)_
 
@@ -3653,6 +3685,121 @@ A clock that only moves when a test says so. One timestamp tick is one milliseco
 
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
+
+## MaskEditingTests (class)
+
+`public class MaskEditingTests`
+
+Source: `tests/PressToShape.App.Tests/MaskEditingTests.cs:10-63`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WithDrawnShape_EnteredMask_AddsBelowMask()` - _(no documentation)_
+- `public void Duplicate_Mask_PutsCopyBelowIt()` - _(no documentation)_
+- `public void CanGroupAndUngroup_WithMask_AreFalse()` - _(no documentation)_
+
+## MaskEditorTests (class)
+
+`public class MaskEditorTests`
+
+Source: `tests/PressToShape.App.Tests/MaskEditorTests.cs:13-109`
+
+_(no documentation)_
+
+**Members**
+
+- `public MaskEditorTests()` - _(no documentation)_
+- `public void CanMake_OneShape_IsFalse()` - _(no documentation)_
+- `public Task MakeAsync_Selection_SelectsClosedGroupAsOneStep()` - _(no documentation)_
+- `public Task RemoveAsync_TwoContentShapes_KeepsTheirOrderAboveTheGroup()` - _(no documentation)_
+- `public Task CanRemove_Mask_IsFalse()` - _(no documentation)_
+- `public Task Change_Settings_MakesOneStep()` - _(no documentation)_
+- `public Task ReleaseAsync_MaskGroup_SelectsAllShapes()` - _(no documentation)_
+
+## MaskLayersViewModelTests (class)
+
+`public class MaskLayersViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/MaskLayersViewModelTests.cs:12-58`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Rows_MaskGroup_HasTypeNameAndMarkedMask(MaskType type, string name)` - _(no documentation)_
+- `public void CanReorder_FromOrAboveTheMask_IsFalse()` - _(no documentation)_
+
+## MaskMenuTests (class)
+
+`public class MaskMenuTests`
+
+Source: `tests/PressToShape.App.Tests/MaskMenuTests.cs:9-57`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MakeClippingMaskCommand_FollowsTheSelectionAndRuns()` - _(no documentation)_
+- `public void ObjectMenu_HasTheMaskCommands()` - _(no documentation)_
+- `public void TabletOverflow_HasTheSameCommands()` - _(no documentation)_
+
+## MaskOutlineTests (class)
+
+`public class MaskOutlineTests`
+
+Source: `tests/PressToShape.App.Tests/MaskOutlineTests.cs:10-50`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_MaskGroupNotSelected_HasNoOutline()` - _(no documentation)_
+- `public void Build_MaskGroupSelectedOrEntered_OutlinesMask()` - _(no documentation)_
+- `public void Build_GroupAsMask_OutlinesItsShapes()` - _(no documentation)_
+- `public void Build_HiddenMask_HasNoOutline()` - _(no documentation)_
+
+## MaskPanelViewModelTests (class)
+
+`public class MaskPanelViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/MaskPanelViewModelTests.cs:11-59`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Selection_MaskGroup_ShowsItsSettings()` - _(no documentation)_
+- `public Task Setters_ChangeTheSettings()` - _(no documentation)_
+- `public Task Selection_Cleared_HidesThePanel()` - _(no documentation)_
+
+## MaskPixelsTests (class)
+
+`public class MaskPixelsTests`
+
+Source: `tests/PressToShape.App.Tests/MaskPixelsTests.cs:7-27`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToAlpha_Pixel_GivesWhiteWithAlpha(MaskType type, bool invert, bool isRgba, int expected)` - _(no documentation)_
+
+## MaskTransformTests (class)
+
+`public class MaskTransformTests`
+
+Source: `tests/PressToShape.App.Tests/MaskTransformTests.cs:11-66`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SelectedTransformLeaves_Linked_GivesContentAndMask()` - _(no documentation)_
+- `public void SelectedTransformLeaves_Unlinked_GivesContentOnly()` - _(no documentation)_
+- `public void SelectedTransformLeaves_UnlinkedInsideSelectedGroup_GivesAll()` - _(no documentation)_
+- `public void Move_UnlinkedMaskGroup_LeavesMaskInPlace()` - _(no documentation)_
 
 ## MemorySettingsStore (class)
 

@@ -8,6 +8,7 @@ using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 using static PressToShape.App.Localization.Localizer;
 
@@ -217,6 +218,13 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
 
         if (target.IsLayer)
         {
+            // A mask keeps its place, also when it is part of the selection that would move with the dragged row.
+            var moving = _state.SelectedShapeIds.Contains(dragged.Id) ? _state.SelectedShapeIds : [dragged.Id];
+            if (moving.Any(_state.Document.IsMaskObject))
+            {
+                return false;
+            }
+
             return IsOpenLayer(target.Id) && (_state.SelectedShapeIds.Contains(dragged.Id) || SelectionQueries.IsSelectable(_state.Document, dragged.Id));
         }
 
@@ -376,7 +384,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         for (var i = 0; i < _all.Count; i++)
         {
             var w = wanted[i];
-            _all[i].Update(w.Name, w.StoredName, w.IsVisible, w.IsLocked, w.EffectivelyHidden, w.EffectivelyLocked);
+            _all[i].Update(w.Name, w.StoredName, w.IsVisible, w.IsLocked, w.EffectivelyHidden, w.EffectivelyLocked, w.IsMask);
             _all[i].IsExpanded = _all[i].HasChildren && _expanded.Contains(_all[i].Id);
         }
 
@@ -431,7 +439,8 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         bool IsVisible,
         bool IsLocked,
         bool EffectivelyHidden,
-        bool EffectivelyLocked);
+        bool EffectivelyLocked,
+        bool IsMask = false);
 
     // The rows of the document, topmost first: a layer and then everything in it, a group before what is in it.
     private List<Described> Describe(Document document)
@@ -446,7 +455,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         return rows;
     }
 
-    private void AddShapes(List<Described> rows, IEnumerable<Shape> shapes, Guid parentId, int depth, bool hiddenAbove, bool lockedAbove)
+    private void AddShapes(List<Described> rows, IEnumerable<Shape> shapes, Guid parentId, int depth, bool hiddenAbove, bool lockedAbove, Guid? maskId = null)
     {
         foreach (var shape in shapes.Reverse())
         {
@@ -457,16 +466,18 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
                 GroupShape { IsLive: true } => ObjectRowType.LiveShape,
                 GroupShape { Generator: not null } => ObjectRowType.Generator,
                 GroupShape { Mirror: not null } => ObjectRowType.Mirror,
+                GroupShape { Mask.Type: MaskType.Clipping } => ObjectRowType.ClippingMask,
+                GroupShape { Mask: not null } => ObjectRowType.OpacityMask,
                 GroupShape => ObjectRowType.Group,
                 EllipseShape => ObjectRowType.Ellipse,
                 PathShape => ObjectRowType.Path,
                 TextShape => ObjectRowType.Text,
                 _ => ObjectRowType.Rectangle,
             };
-            rows.Add(new Described(shape.Id, type, depth, parentId, shape.Name.Length > 0 ? shape.Name : DefaultName(type), shape.Name, shape.IsVisible, shape.IsLocked, hidden, locked));
+            rows.Add(new Described(shape.Id, type, depth, parentId, shape.Name.Length > 0 ? shape.Name : DefaultName(type), shape.Name, shape.IsVisible, shape.IsLocked, hidden, locked, shape.Id == maskId));
             if (shape is GroupShape group)
             {
-                AddShapes(rows, group.Children, group.Id, depth + 1, hidden, locked);
+                AddShapes(rows, group.Children, group.Id, depth + 1, hidden, locked, group.Mask is null ? null : group.Children[^1].Id);
             }
         }
     }
@@ -481,6 +492,8 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         ObjectRowType.LiveShape => Localizer.T(N("Live shape")),
         ObjectRowType.Generator => Localizer.T(N("Generator")),
         ObjectRowType.Mirror => Localizer.T(N("Mirror")),
+        ObjectRowType.ClippingMask => Localizer.T(N("Clipping Mask")),
+        ObjectRowType.OpacityMask => Localizer.T(N("Opacity Mask")),
         _ => Localizer.T(N("Rectangle")),
     };
 }

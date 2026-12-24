@@ -184,7 +184,8 @@ internal sealed class SnapTargets
                 }
             }
 
-            if (shape is GroupShape { Generator: null } group)
+            // A mask group gives its box only, not what the mask cuts off. While something inside it is dragged, the other shapes in it do.
+            if (shape is GroupShape { Generator: null } group && (group.Mask is null || excludedIds.Contains(group.Id)))
             {
                 // A mirror shows its result, so that is what gives targets. While something inside it is dragged, the other sources do.
                 var children = group.Mirror is not null && !excludedIds.Contains(group.Id) ? MirrorGeometry.Of(group).Shapes : group.Children;

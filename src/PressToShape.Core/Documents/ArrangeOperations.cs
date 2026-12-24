@@ -6,7 +6,10 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
 
-/// <summary>Changes the stacking order of shapes among their siblings (the shapes of one layer or of one group). Nothing changes its parent.</summary>
+/// <summary>
+/// Changes the stacking order of shapes among their siblings (the shapes of one layer or of one group). Nothing changes its parent. The mask of
+/// a mask group stays on top.
+/// </summary>
 internal static class ArrangeOperations
 {
     /// <summary>
@@ -38,7 +41,7 @@ internal static class ArrangeOperations
             // Earlier changes may have rebuilt the parent, so it is looked up again in the current document.
             var siblings = SiblingsOf(result, layerIndex, parentId, out var parent);
             var selected = siblingIds.ToHashSet();
-            var arranged = Reorder(siblings, selected, type);
+            var arranged = parent?.Mask is null ? Reorder(siblings, selected, type) : ReorderContent(siblings, selected, type);
             if (arranged != siblings)
             {
                 result = GroupOperations.WithSiblings(result, layerIndex, parent, arranged);
@@ -64,6 +67,11 @@ internal static class ArrangeOperations
             throw new InvalidOperationException("A shape can only be moved among its own siblings.");
         }
 
+        if (ShapeTree.IsMaskObject(found) || ShapeTree.IsMaskObject(target))
+        {
+            return document;
+        }
+
         var siblings = SiblingsOf(document, found.LayerIndex, found.Parent?.Id, out var parent);
         var from = siblings.IndexOf(found.Shape);
         var without = siblings.RemoveAt(from);
@@ -82,6 +90,14 @@ internal static class ArrangeOperations
 
         parent = (GroupShape)ShapeTree.Find(document.Layers, parentId.Value)!.Value.Shape;
         return parent.Children;
+    }
+
+    // Only the content changes its order, the mask stays the last child.
+    private static ImmutableArray<Shape> ReorderContent(ImmutableArray<Shape> siblings, HashSet<Guid> selected, ArrangeType type)
+    {
+        var content = siblings[..^1];
+        var arranged = Reorder(content, selected, type);
+        return arranged == content ? siblings : arranged.Add(siblings[^1]);
     }
 
     // Returns the same array when the order does not change.

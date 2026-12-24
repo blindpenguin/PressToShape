@@ -162,6 +162,11 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MirrorDto? Mirror { get; set; }
 
+    // Only for a mask group, which is a group: its settings. The last child is the mask, and "opacity" is its own.
+    [JsonPropertyName("mask")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MaskDto? Mask { get; set; }
+
     // Only for a group: its children, bottom first. A group has no box and no rotation in the file, and an appearance only if it is live.
     [JsonPropertyName("children")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -235,6 +240,18 @@ internal sealed class MirrorDto
 
     [JsonPropertyName("keep2")]
     public string? Keep2 { get; set; }
+}
+
+internal sealed class MaskDto
+{
+    [JsonPropertyName("type")]
+    public string? Type { get; set; }
+
+    [JsonPropertyName("invert")]
+    public bool? Invert { get; set; }
+
+    [JsonPropertyName("linked")]
+    public bool? Linked { get; set; }
 }
 
 // The settings of a generator. Every entry but the origin is written only when it differs from the default.

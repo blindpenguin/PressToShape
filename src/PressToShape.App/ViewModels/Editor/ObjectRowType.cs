@@ -24,6 +24,12 @@ internal enum ObjectRowType
     /// <summary>A mirror, which has its sources below it.</summary>
     Mirror,
 
+    /// <summary>A mask group that clips, which has its content and its mask below it.</summary>
+    ClippingMask,
+
+    /// <summary>A mask group that fades, which has its content and its mask below it.</summary>
+    OpacityMask,
+
     /// <summary>A path.</summary>
     Path,
 

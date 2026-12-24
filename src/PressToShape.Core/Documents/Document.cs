@@ -245,8 +245,9 @@ public sealed record Document
     }
 
     /// <summary>
-    /// Returns a document with the shapes added above the existing shapes of a layer or of a group, in the given order.
-    /// The box of a group and of its enclosing groups follows. One pass, however many shapes.
+    /// Returns a document with the shapes added above the existing shapes of a layer or of a group, in the given order. In a mask group they
+    /// are added directly below the mask, which stays on top. The box of a group and of its enclosing groups follows. One pass, however many
+    /// shapes.
     /// </summary>
     /// <param name="containerId">The id of a layer or of a group.</param>
     /// <param name="shapes">The shapes to add.</param>
@@ -270,7 +271,7 @@ public sealed record Document
             throw new KeyNotFoundException($"No layer or group with id {containerId}.");
         }
 
-        var children = group.Children.AddRange(shapes);
+        var children = group.Children.InsertRange(group.Children.Length - (group.Mask is null ? 0 : 1), shapes);
         return children.Length == group.Children.Length
             ? this
             : UpdateShapes(new Dictionary<Guid, Shape> { [containerId] = group with { Children = children } });
@@ -355,6 +356,9 @@ public sealed record Document
     /// <summary>Returns a document without the shape.</summary>
     /// <exception cref="KeyNotFoundException">No shape has this id.</exception>
     public Document RemoveShape(Guid shapeId) => RemoveShapes(new HashSet<Guid> { shapeId });
+
+    /// <summary>Whether the id is that of the mask of a mask group (see <see cref="GroupShape.Mask"/>).</summary>
+    public bool IsMaskObject(Guid shapeId) => ShapeTree.Find(Layers, shapeId) is { } found && ShapeTree.IsMaskObject(found);
 
     /// <summary>Finds a shape or group, wherever it is, with its layer and its closest group. Returns <c>null</c> if no shape has this id.</summary>
     public ShapeLocation? FindShape(Guid shapeId)
