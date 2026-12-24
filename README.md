@@ -8,14 +8,22 @@ The project is in development. See the [feature gap](docs/feature-gap.md) for wh
 
 ## Screenshots
 
-The sample drawing was built with the PressToShape document model and opened in the app. The clouds are unions of circles and the frame is a difference of two rectangles, made with the path operations. You can open it yourself: [`docs/screenshots/landscape.p2s`](docs/screenshots/landscape.p2s) (File > Open).
+The sample drawing was built with the PressToShape document model and opened in the app. The clouds are live shapes (unions of circles that stay editable), the trees on the left are a generator with one source, the balloon is a mirror with only its left half drawn, and the frame is a difference of two rectangles. You can open it yourself: [`docs/screenshots/landscape.p2s`](docs/screenshots/landscape.p2s) (File > Open).
 
-![Desktop: a drawing with the sun selected, the Properties panel on the right](docs/screenshots/desktop-overview.png)
+![Desktop: a drawing with the sun selected, the Properties panel on the left and the Layers panel on the right](docs/screenshots/desktop-overview.png)
 
-| Desktop | Tablet |
+| Mirror | Generator |
 |---|---|
-| ![Two shapes selected: the Path Operations section appears in the Properties panel](docs/screenshots/desktop-path-operations.png) | ![Tablet layout: toolbar, tool column, canvas and status bar](docs/screenshots/tablet-overview.png) |
-| ![The Layers panel with named layers and shapes](docs/screenshots/desktop-layers.png) | ![Tablet layout with the floating Properties panel and the Path Operations section](docs/screenshots/tablet-path-operations.png) |
+| ![The balloon selected: its mirror axis with handles, and the Mirror settings](docs/screenshots/desktop-mirror.png) | ![The trees selected: generator handles, count steppers, the generator bar and its settings](docs/screenshots/desktop-generator.png) |
+
+| Live shape | Path operations |
+|---|---|
+| ![A cloud selected: the circles it is made of are outlined](docs/screenshots/desktop-live-shape.png) | ![Two shapes selected: the path operations in the toolbar can be used](docs/screenshots/desktop-path-operations.png) |
+
+| Editing inside a mirror | Tablet (older version) |
+|---|---|
+| ![The balloon opened in the Layers panel: its halves are edited while the rest of the drawing is dimmed](docs/screenshots/desktop-layers.png) | ![Tablet layout: toolbar, tool column, canvas and status bar](docs/screenshots/tablet-overview.png) |
+| | ![Tablet layout with the floating Properties panel and the Path Operations section](docs/screenshots/tablet-path-operations.png) |
 
 ## Structure
 
