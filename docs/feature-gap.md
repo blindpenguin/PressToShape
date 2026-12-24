@@ -46,7 +46,8 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Scale and rotate around a chosen origin | Missing | Unplanned |
 | Select same fill or stroke, select by type | Missing | Unplanned |
 | Lasso select | Missing | Unplanned |
-| Transform again, array / tiled clones | Missing | Unplanned |
+| Transform again | Missing | Unplanned |
+| Array / tiled clones | Done: generators (grid, circle and scatter layouts) | Unplanned |
 
 ## 3. Appearance
 
