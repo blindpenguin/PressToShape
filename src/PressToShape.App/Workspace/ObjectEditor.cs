@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -70,7 +71,8 @@ internal sealed class ObjectEditor
         && shape.Layer.Id == target.Layer.Id
         && shape.Parent?.Id == target.Parent?.Id
         && !_state.Document.IsMaskObject(id)
-        && !_state.Document.IsMaskObject(targetId);
+        // Above the base of a clip group is where its content starts.
+        && (!_state.Document.IsMaskObject(targetId) || target.Parent is { Mask.Type: MaskType.Base });
 
     /// <summary>Replaces the selected shapes by a new group, which becomes the selection. Does nothing if <see cref="CanGroup"/> is false.</summary>
     public void Group()

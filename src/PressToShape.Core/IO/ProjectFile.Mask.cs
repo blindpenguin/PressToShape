@@ -10,10 +10,16 @@ public static partial class ProjectFile
 {
     private const string ClippingMask = "clipping";
     private const string OpacityMask = "opacity";
+    private const string ClipGroup = "base";
 
     private static MaskDto ToDto(MaskSettings settings) => new()
     {
-        Type = settings.Type == MaskType.Clipping ? ClippingMask : OpacityMask,
+        Type = settings.Type switch
+        {
+            MaskType.Clipping => ClippingMask,
+            MaskType.Opacity => OpacityMask,
+            _ => ClipGroup,
+        },
         Invert = settings.Invert,
         Linked = settings.IsLinked,
     };
@@ -28,9 +34,15 @@ public static partial class ProjectFile
             return null;
         }
 
-        if (type is not (ClippingMask or OpacityMask) || children.Length < 2)
+        if (type is not (ClippingMask or OpacityMask or ClipGroup) || children.Length < 2)
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A mask group needs a known type, a mask and content.");
+            return null;
+        }
+
+        if (type == ClipGroup && (invert || !linked))
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A clip group is neither inverted nor unlinked.");
             return null;
         }
 
@@ -40,7 +52,12 @@ public static partial class ProjectFile
             {
                 Id = id,
                 Children = children,
-                Mask = new MaskSettings { Type = type == ClippingMask ? MaskType.Clipping : MaskType.Opacity, Invert = invert, IsLinked = linked },
+                Mask = new MaskSettings
+                {
+                    Type = type switch { ClippingMask => MaskType.Clipping, OpacityMask => MaskType.Opacity, _ => MaskType.Base },
+                    Invert = invert,
+                    IsLinked = linked,
+                },
                 Appearance = Appearance.Default with { Opacity = opacity },
                 Name = dto.Name ?? string.Empty,
                 IsVisible = dto.Visible ?? true,

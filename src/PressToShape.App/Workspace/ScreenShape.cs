@@ -59,7 +59,14 @@ internal sealed record ScreenMask(
     double X,
     double Y,
     double Width,
-    double Height);
+    double Height)
+{
+    /// <summary>What is drawn below the masked content: the fills of the base of a clip group, empty for a mask.</summary>
+    public IReadOnlyList<ScreenShape> Under { get; init; } = [];
+
+    /// <summary>What is drawn above the masked content: the strokes of the base of a clip group, empty for a mask.</summary>
+    public IReadOnlyList<ScreenShape> Over { get; init; } = [];
+}
 
 /// <summary>Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.</summary>
 /// <param name="Opacity">Opacity of the whole layer, 0 to 1.</param>

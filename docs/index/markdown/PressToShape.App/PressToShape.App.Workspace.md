@@ -968,7 +968,7 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-117`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-118`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1063,7 +1063,7 @@ Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving 
 
 `internal sealed record LiveChildOutline : IEquatable<LiveChildOutline>`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:26-26`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:27-27`
 
 The outline of one child of a live shape, in screen pixels, with its role. The shape has no fill and no stroke, only its geometry counts.
 
@@ -1081,7 +1081,7 @@ The outline of one child of a live shape, in screen pixels, with its role. The s
 
 `internal static class LiveChildOutlines`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:33-165`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:34-167`
 
 The outlines of the children of live shapes, drawn above the result so the user can see and pick what the shape is made of. Only live shapes that are selected, entered, have a selected child or have an empty result get them. The sources of an entered mirror and the mask of an entered or selected mask group are outlined the same way. Nothing of this is part of the document or an export.
 
@@ -1094,7 +1094,7 @@ The outlines of the children of live shapes, drawn above the result so the user 
 
 `internal enum LiveChildRole`
 
-Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:13-23`
+Source: `src/PressToShape.App/Workspace/LiveChildOutlines.cs:14-24`
 
 What a child does in its live shape, which decides how its outline is drawn.
 
@@ -1180,7 +1180,7 @@ Decides whether a press became a long press. The caller feeds it the pointer eve
 
 `internal sealed class MaskEditor`
 
-Source: `src/PressToShape.App/Workspace/MaskEditor.cs:19-157`
+Source: `src/PressToShape.App/Workspace/MaskEditor.cs:19-162`
 
 The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
 
@@ -1192,7 +1192,7 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for t
 - `public bool CanRemove { get; }` - Whether every selected shape is content that can be taken out of its mask group.
 - `public bool CanChange { get; }` - Whether one mask group that is shown and not locked is selected.
 - `public GroupShape? Selected { get; }` - The one selected mask group that is shown and not locked, or null.
-- `public Task MakeAsync(MaskType type)` - Replaces the selected shapes with a mask group. The topmost one becomes the mask.
+- `public Task MakeAsync(MaskType type)` - Replaces the selected shapes with a mask group, whose mask is the topmost one, or with a clip group (PressToShape.Core.Masking.MaskType.Base), whose base is the bottommost one.
 - `public Task AddAsync()` - Moves the selected shapes into the selected mask group.
 - `public Task RemoveAsync()` - Moves the selected content out of its mask group. It stays selected.
 - `public Task ReleaseAsync()` - Replaces the selected mask group with its content and its mask.
@@ -1443,7 +1443,7 @@ A path with selected nodes: the editable path (a rectangle or ellipse already co
 
 `internal sealed class ObjectEditor`
 
-Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:14-175`
+Source: `src/PressToShape.App/Workspace/ObjectEditor.cs:15-177`
 
 Edits of the structure of the drawing: group and ungroup, arrange, lock and hide single objects, and names. Each change of the document is one history step. A command that would change nothing records no step, and its Can... property is false.
 
@@ -2051,7 +2051,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:66-66`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:73-73`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2086,7 +2086,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:54-62`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:54-69`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -2101,6 +2101,8 @@ A mask group to compose: content and mask are drawn apart and then combined.
 - `public double Y { get; init; }` - Top edge of that area.
 - `public double Width { get; init; }` - Width of that area.
 - `public double Height { get; init; }` - Height of that area.
+- `public IReadOnlyList<ScreenShape> Under { get; init; }` - What is drawn below the masked content: the fills of the base of a clip group, empty for a mask.
+- `public IReadOnlyList<ScreenShape> Over { get; init; }` - What is drawn above the masked content: the strokes of the base of a clip group, empty for a mask.
 
 **Relationships**
 

@@ -157,6 +157,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         MaskCommands = new MaskMenuCommands(
             MakeClippingMaskCommand,
             MakeOpacityMaskCommand,
+            MakeClipGroupCommand,
             AddToMaskCommand,
             RemoveFromMaskCommand,
             ReleaseMaskCommand);

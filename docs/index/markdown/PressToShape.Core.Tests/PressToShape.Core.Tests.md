@@ -2,6 +2,61 @@
 
 Project: PressToShape.Core.Tests
 
+## ClipGroupModelTests (class)
+
+`public class ClipGroupModelTests`
+
+Source: `tests/PressToShape.Core.Tests/ClipGroupModelTests.cs:8-35`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MaskChild_ClipGroup_IsTheBottomChild()` - _(no documentation)_
+- `public void Bounds_ClipGroup_AreThoseOfTheBase()` - _(no documentation)_
+- `public void Covers_ClipGroup_FollowsTheBase(double x, double y, bool expected)` - _(no documentation)_
+- `public void Covers_HiddenBase_IsNothing()` - _(no documentation)_
+
+## ClipGroupOperationsTests (class)
+
+`public class ClipGroupOperationsTests`
+
+Source: `tests/PressToShape.Core.Tests/ClipGroupOperationsTests.cs:11-88`
+
+_(no documentation)_
+
+**Members**
+
+- `public ClipGroupOperationsTests()` - _(no documentation)_
+- `public void Make_Base_TakesTheBottommostShapeAsBase()` - _(no documentation)_
+- `public void Add_ClipGroup_PutsTheShapeOnTop()` - _(no documentation)_
+- `public void Remove_LastContent_KeepsTheBaseBelowIt()` - _(no documentation)_
+- `public void Remove_Base_Fails()` - _(no documentation)_
+- `public void Release_ClipGroup_KeepsTheOrder()` - _(no documentation)_
+- `public void SetSettings_ClipGroup_CannotChange(MaskType type, bool invert)` - _(no documentation)_
+- `public void Generator_ColorList_ColorsTheBaseOnly()` - _(no documentation)_
+
+## ClipGroupTreeTests (class)
+
+`public class ClipGroupTreeTests`
+
+Source: `tests/PressToShape.Core.Tests/ClipGroupTreeTests.cs:11-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public ClipGroupTreeTests()` - _(no documentation)_
+- `public void RemoveShapes_Base_LeavesTheContent()` - _(no documentation)_
+- `public void RemoveShapes_AllContent_LeavesTheBase()` - _(no documentation)_
+- `public void RemoveShapes_OneContent_KeepsTheGroup()` - _(no documentation)_
+- `public void Arrange_Content_StaysAboveTheBase()` - _(no documentation)_
+- `public void Arrange_Base_DoesNotMove()` - _(no documentation)_
+- `public void MoveAbove_TheBase_PutsContentAtTheBottomOfTheContent()` - _(no documentation)_
+- `public void AddShapes_ClipGroup_AddsOnTop()` - _(no documentation)_
+- `public void HitTest_InsideTheBase_GivesContentThenBase(double at, int hits)` - _(no documentation)_
+- `public void HitTest_OutsideTheBase_HitsNothing()` - _(no documentation)_
+
 ## CoreArchitectureTests (class)
 
 `public class CoreArchitectureTests`

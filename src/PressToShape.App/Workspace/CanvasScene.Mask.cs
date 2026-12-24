@@ -25,8 +25,15 @@ internal static partial class CanvasScene
         LiveShapeResults? liveResults)
     {
         var settings = masked.Mask!;
-        var mask = masked.Children[^1];
-        var source = masked.Children[..^1];
+        var mask = masked.MaskChild;
+        var source = masked.ContentChildren;
+        var isClipGroup = settings.Type == MaskType.Base;
+
+        // The content of a clip group belongs to its base.
+        if (isClipGroup && !mask.IsVisible)
+        {
+            return;
+        }
 
         List<ScreenShape> Drawn(IEnumerable<Shape> shapes)
         {
@@ -36,22 +43,31 @@ internal static partial class CanvasScene
         }
 
         var content = Drawn(source);
-        if (content.Count == 0)
+        if (content.Count == 0 && !isClipGroup)
         {
             return;
         }
 
         List<ScreenShape>? paint = null;
+        List<ScreenShape> under = [];
+        List<ScreenShape> over = [];
         if (mask.IsVisible)
         {
             paint = Drawn([mask]);
-            if (settings.Type == MaskType.Clipping)
+            if (isClipGroup)
+            {
+                // The base is drawn twice around the content: its fills below it, its strokes on top.
+                under = paint.Select(shape => Repainted(shape, entry => entry with { Stroke = null, StrokeWidth = 0 })).ToList();
+                over = paint.Select(shape => Repainted(shape, entry => entry with { Fill = null })).ToList();
+            }
+
+            if (settings.Type != MaskType.Opacity)
             {
                 paint = paint.Select(PaintedSolid).ToList();
             }
         }
 
-        var area = MaskGeometry.DrawnArea(source);
+        var area = source.IsEmpty ? default : MaskGeometry.DrawnArea(source);
         if (paint is not null && !settings.Invert)
         {
             area = Overlap(area, MaskGeometry.DrawnArea([mask]));
@@ -71,13 +87,30 @@ internal static partial class CanvasScene
             StrokeWidth: 0,
             masked.Appearance.Opacity,
             IsDimmed: dimmed,
-            Masked: new ScreenMask(content, paint, settings.Type, settings.Invert, x, y, area.Width * scale, area.Height * scale)));
+            Masked: new ScreenMask(content, paint, settings.Type, settings.Invert, x, y, area.Width * scale, area.Height * scale)
+            {
+                Under = under,
+                Over = over,
+            }));
     }
 
-    // The area of a clipping mask does not depend on how the mask is painted. A mask group in it keeps its own mask.
-    private static ScreenShape PaintedSolid(ScreenShape shape) => shape.Masked is { } inner
-        ? shape with { Opacity = 1, Layer = null, Masked = inner with { Content = [.. inner.Content.Select(PaintedSolid)] } }
-        : shape with { Fill = Solid, Stroke = null, StrokeWidth = 0, Opacity = 1, Layer = null };
+    // The area of a clipping mask does not depend on how the mask is painted.
+    private static ScreenShape PaintedSolid(ScreenShape shape) => shape.Masked is null
+        ? shape with { Fill = Solid, Stroke = null, StrokeWidth = 0, Opacity = 1, Layer = null }
+        : Repainted(shape, PaintedSolid) with { Opacity = 1, Layer = null };
+
+    // Changes the paint of every shape that is drawn. A mask group in it keeps its own mask.
+    private static ScreenShape Repainted(ScreenShape shape, Func<ScreenShape, ScreenShape> paint) => shape.Masked is { } inner
+        ? shape with
+        {
+            Masked = inner with
+            {
+                Under = [.. inner.Under.Select(entry => Repainted(entry, paint))],
+                Content = [.. inner.Content.Select(entry => Repainted(entry, paint))],
+                Over = [.. inner.Over.Select(entry => Repainted(entry, paint))],
+            },
+        }
+        : paint(shape);
 
     private static Bounds Overlap(Bounds first, Bounds second)
     {

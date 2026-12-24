@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -41,7 +42,7 @@ internal static class ArrangeOperations
             // Earlier changes may have rebuilt the parent, so it is looked up again in the current document.
             var siblings = SiblingsOf(result, layerIndex, parentId, out var parent);
             var selected = siblingIds.ToHashSet();
-            var arranged = parent?.Mask is null ? Reorder(siblings, selected, type) : ReorderContent(siblings, selected, type);
+            var arranged = parent?.Mask is null ? Reorder(siblings, selected, type) : ReorderContent(parent, selected, type);
             if (arranged != siblings)
             {
                 result = GroupOperations.WithSiblings(result, layerIndex, parent, arranged);
@@ -67,7 +68,8 @@ internal static class ArrangeOperations
             throw new InvalidOperationException("A shape can only be moved among its own siblings.");
         }
 
-        if (ShapeTree.IsMaskObject(found) || ShapeTree.IsMaskObject(target))
+        // Nothing goes above a mask. Above the base of a clip group is where its content is.
+        if (ShapeTree.IsMaskObject(found) || (ShapeTree.IsMaskObject(target) && target.Parent?.Mask?.Type != MaskType.Base))
         {
             return document;
         }
@@ -92,12 +94,17 @@ internal static class ArrangeOperations
         return parent.Children;
     }
 
-    // Only the content changes its order, the mask stays the last child.
-    private static ImmutableArray<Shape> ReorderContent(ImmutableArray<Shape> siblings, HashSet<Guid> selected, ArrangeType type)
+    // Only the content changes its order, the mask or the base stays where it is.
+    private static ImmutableArray<Shape> ReorderContent(GroupShape masked, HashSet<Guid> selected, ArrangeType type)
     {
-        var content = siblings[..^1];
+        var content = masked.ContentChildren;
         var arranged = Reorder(content, selected, type);
-        return arranged == content ? siblings : arranged.Add(siblings[^1]);
+        if (arranged == content)
+        {
+            return masked.Children;
+        }
+
+        return masked.Mask!.Type == MaskType.Base ? arranged.Insert(0, masked.MaskChild) : arranged.Add(masked.MaskChild);
     }
 
     // Returns the same array when the order does not change.

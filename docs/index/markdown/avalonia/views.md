@@ -159,22 +159,22 @@ _(no documentation)_
 
 ### LayersView
 
-`T:PressToShape.App.Views.Editor.LayersView` at src/PressToShape.App/Views/Editor/LayersView.axaml.cs:16. XAML: `src/PressToShape.App/Views/Editor/LayersView.axaml`, 42 bindings.
+`T:PressToShape.App.Views.Editor.LayersView` at src/PressToShape.App/Views/Editor/LayersView.axaml.cs:16. XAML: `src/PressToShape.App/Views/Editor/LayersView.axaml`, 44 bindings.
 The Layers tab. The view only turns pointer input into calls of the view model: a press selects, a double-tap renames, and a drag (after a long press for a finger) drops an object above another one of the same group or onto a layer, or a layer above another layer.
 
-- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/LayersView.axaml:1); 6 commands, 12 test classes
-- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewLayerTests.cs:35); 6 commands, 12 test classes
-- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewTests.cs:42); 6 commands, 12 test classes
-- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:244); 6 commands, 12 test classes
-- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), inferred: ViewLocator (registered in Application.DataTemplates at src/PressToShape.App/PressToShapeApp.axaml:10) picks views by name: 'ViewModel' is replaced by 'View' in the full type name, so PressToShape.App.ViewModels.Editor.LayersViewModel maps to PressToShape.App.Views.Editor.LayersView. Evidence: ContentControl Content binding at src/PressToShape.App/Views/Editor/InspectorView.axaml:26 (src/PressToShape.App/Views/Editor/InspectorView.axaml:26); 6 commands, 12 test classes
+- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/LayersView.axaml:1); 6 commands, 13 test classes
+- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewLayerTests.cs:35); 6 commands, 13 test classes
+- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewTests.cs:42); 6 commands, 13 test classes
+- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:244); 6 commands, 13 test classes
+- view model `LayersViewModel` (`T:PressToShape.App.ViewModels.Editor.LayersViewModel`), inferred: ViewLocator (registered in Application.DataTemplates at src/PressToShape.App/PressToShapeApp.axaml:10) picks views by name: 'ViewModel' is replaced by 'View' in the full type name, so PressToShape.App.ViewModels.Editor.LayersViewModel maps to PressToShape.App.Views.Editor.LayersView. Evidence: ContentControl Content binding at src/PressToShape.App/Views/Editor/InspectorView.axaml:26 (src/PressToShape.App/Views/Editor/InspectorView.axaml:26); 6 commands, 13 test classes
 
 ### MaskPanelView
 
 `T:PressToShape.App.Views.Editor.MaskPanelView` at src/PressToShape.App/Views/Editor/MaskPanelView.axaml.cs:6. XAML: `src/PressToShape.App/Views/Editor/MaskPanelView.axaml`, 5 bindings.
 The settings of a mask group in the Properties tab.
 
-- view model `MaskPanelViewModel` (`T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/MaskPanelView.axaml:1); 0 commands, 1 test classes
-- view model `MaskPanelViewModel` (`T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:368 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:368); 0 commands, 1 test classes
+- view model `MaskPanelViewModel` (`T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/MaskPanelView.axaml:1); 0 commands, 2 test classes
+- view model `MaskPanelViewModel` (`T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:368 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:368); 0 commands, 2 test classes
 
 ### MirrorPanelView
 

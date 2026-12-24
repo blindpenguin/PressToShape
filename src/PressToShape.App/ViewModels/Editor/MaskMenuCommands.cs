@@ -7,6 +7,7 @@ namespace PressToShape.App.ViewModels.Editor;
 internal sealed record MaskMenuCommands(
     ICommand MakeClipping,
     ICommand MakeOpacity,
+    ICommand MakeClipGroup,
     ICommand Add,
     ICommand Remove,
     ICommand Release)
@@ -17,6 +18,6 @@ internal sealed record MaskMenuCommands(
     private static MaskMenuCommands CreateDisabled()
     {
         ICommand None() => new RelayCommand(() => { }, () => false);
-        return new MaskMenuCommands(None(), None(), None(), None(), None());
+        return new MaskMenuCommands(None(), None(), None(), None(), None(), None());
     }
 }

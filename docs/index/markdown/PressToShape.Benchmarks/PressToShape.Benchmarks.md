@@ -36,9 +36,9 @@ How long the result of a live shape takes: four overlapping wavy outlines with t
 
 `public class MaskBenchmarks`
 
-Source: `tests/PressToShape.Benchmarks/MaskBenchmarks.cs:19-85`
+Source: `tests/PressToShape.Benchmarks/MaskBenchmarks.cs:19-91`
 
-One redraw of the canvas with a mask group that fills the window, with the real renderer. The budget of the requirements: 500 nodes at least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask is a fifth one.
+One redraw of the canvas with a mask group that fills the window, with the real renderer. The budget of the requirements: 500 nodes at least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask or base is a fifth one.
 
 **Members**
 

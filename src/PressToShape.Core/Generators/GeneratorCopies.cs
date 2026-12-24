@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
@@ -237,15 +238,19 @@ public static class GeneratorCopies
         var result = ImmutableArray.CreateBuilder<Shape>(parts.Shapes.Count);
 
         // One shape of the copy. A mask group places each shape in it; its mask keeps its own paint, so it shows the same as in the source.
+        // A clip group is colored the other way round: the base takes the color, the content that shades it keeps its paint.
         Shape Placed(Shape part, double opacity, double strokeFactor, ColorTargetType? colors)
         {
             if (part is GroupShape group)
             {
                 var masks = group.Mask is not null;
-                var children = group.Children.Select((child, index) =>
-                    masks && index == group.Children.Length - 1
-                        ? Placed(child, 1, 1, null)
-                        : Placed(child, masks ? 1 : opacity, strokeFactor, colors));
+                var isClipGroup = group.Mask?.Type == MaskType.Base;
+                var maskChild = masks ? group.MaskChild : null;
+                var children = group.Children.Select(child =>
+                    !masks ? Placed(child, opacity, strokeFactor, colors)
+                    : isClipGroup ? Placed(child, 1, strokeFactor, ReferenceEquals(child, maskChild) ? colors : null)
+                    : ReferenceEquals(child, maskChild) ? Placed(child, 1, 1, null)
+                    : Placed(child, 1, strokeFactor, colors));
                 return group with
                 {
                     Children = [.. children],

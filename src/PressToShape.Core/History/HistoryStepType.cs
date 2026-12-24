@@ -298,4 +298,7 @@ public enum HistoryStepType
 
     /// <summary>A mask group was released into its shapes.</summary>
     ReleaseMask,
+
+    /// <summary>A clip group was made from shapes.</summary>
+    MakeClipGroup,
 }

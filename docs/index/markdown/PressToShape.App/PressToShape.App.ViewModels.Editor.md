@@ -334,6 +334,7 @@ Autosave and recovery of the shell.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
+- `public IAsyncRelayCommand MakeClipGroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup.
 - `public IAsyncRelayCommand MakeClippingMaskCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClippingMask`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClippingMask.
 - `public IAsyncRelayCommand MakeGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeGenerator.
 - `public IAsyncRelayCommand MakeLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveDifference.
@@ -827,7 +828,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:23-499`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:23-504`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -895,15 +896,16 @@ What the items of the Live Shape submenu do. A command is disabled while it cann
 
 `internal sealed record MaskMenuCommands : IEquatable<MaskMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/MaskMenuCommands.cs:7-22`
+Source: `src/PressToShape.App/ViewModels/Editor/MaskMenuCommands.cs:7-23`
 
 What the items of the Mask menu do. A command is disabled while it cannot run.
 
 **Members**
 
-- `public MaskMenuCommands(ICommand MakeClipping, ICommand MakeOpacity, ICommand Add, ICommand Remove, ICommand Release)` - What the items of the Mask menu do. A command is disabled while it cannot run.
+- `public MaskMenuCommands(ICommand MakeClipping, ICommand MakeOpacity, ICommand MakeClipGroup, ICommand Add, ICommand Remove, ICommand Release)` - What the items of the Mask menu do. A command is disabled while it cannot run.
 - `public ICommand MakeClipping { get; init; }` - _(no documentation)_
 - `public ICommand MakeOpacity { get; init; }` - _(no documentation)_
+- `public ICommand MakeClipGroup { get; init; }` - _(no documentation)_
 - `public ICommand Add { get; init; }` - _(no documentation)_
 - `public ICommand Remove { get; init; }` - _(no documentation)_
 - `public ICommand Release { get; init; }` - _(no documentation)_
@@ -918,7 +920,7 @@ What the items of the Mask menu do. A command is disabled while it cannot run.
 
 `internal partial sealed class MaskPanelViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/MaskPanelViewModel.cs:11-86`
+Source: `src/PressToShape.App/ViewModels/Editor/MaskPanelViewModel.cs:11-89`
 
 The settings of the one selected mask group in the Properties tab. Every change is one history step.
 
@@ -926,7 +928,8 @@ The settings of the one selected mask group in the Properties tab. Every change 
 
 - `public MaskPanelViewModel(EditorState state, MaskEditor editor, ILocalizer localizer)` - _(no documentation)_
 - `public bool IsExpanded { get; set; }` - _(no documentation)_
-- `public bool IsShown { get; }` - Whether one mask group that can be edited is selected.
+- `public bool IsShown { get; }` - Whether one mask group that can be edited is selected. A clip group has no settings.
+- `public bool IsMaskGroupSelected { get; }` - Whether a mask group or clip group is selected: it has no paint of its own.
 - `public bool IsClipping { get; set; }` - _(no documentation)_
 - `public bool IsOpacity { get; set; }` - _(no documentation)_
 - `public bool Invert { get; set; }` - _(no documentation)_
@@ -1205,7 +1208,7 @@ What the Group, Arrange, Lock, Hide, Transform and Align items of the Object men
 
 `internal enum ObjectRowType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-38`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-41`
 
 What a row of the object list stands for. It decides the icon and the default name.
 
@@ -1220,6 +1223,7 @@ What a row of the object list stands for. It decides the icon and the default na
 - `public Mirror` - A mirror, which has its sources below it.
 - `public ClippingMask` - A mask group that clips, which has its content and its mask below it.
 - `public OpacityMask` - A mask group that fades, which has its content and its mask below it.
+- `public ClipGroup` - A clip group, which has its base and the content that is clipped to it below it.
 - `public Path` - A path.
 - `public Text` - A text.
 
@@ -1227,7 +1231,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-162`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-168`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -1251,6 +1255,7 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public bool IsMirror { get; }` - Whether the row is a mirror.
 - `public bool IsClippingMask { get; }` - Whether the row is a mask group that clips.
 - `public bool IsOpacityMask { get; }` - Whether the row is a mask group that fades.
+- `public bool IsClipGroup { get; }` - _(no documentation)_
 - `public bool IsRectangle { get; }` - Whether the row is a rectangle.
 - `public bool IsEllipse { get; }` - Whether the row is an ellipse.
 - `public bool IsPath { get; }` - Whether the row is a path.
@@ -1271,7 +1276,8 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public bool IsRenaming { get; private set; }` - _(no documentation)_
 - `public string EditText { get; set; }` - _(no documentation)_
 - `public bool IsMask { get; private set; }` - _(no documentation)_
-- `public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked, bool isMask)` - Copies the display values. Called when the document changed.
+- `public bool IsBase { get; private set; }` - _(no documentation)_
+- `public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked, bool isMask, bool isBase)` - Copies the display values. Called when the document changed.
 - `public void BeginRename()` - Starts editing the name.
 - `public void CommitRename()` - Gives the object or layer the typed name as one step and ends the editing. An empty name removes the name of an object, and a layer keeps its name.
 - `public void CancelRename()` - Ends the editing and keeps the old name.

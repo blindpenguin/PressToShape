@@ -9,14 +9,22 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.IO;
 
-// A mask group: a clipPath for a plain clip, a mask for an opacity mask, an inverted mask and a mask that holds a mask.
+// A mask group: a clipPath for a plain clip, a mask for an opacity mask, an inverted mask and a mask that holds a mask. A clip group is its
+// base without the strokes, the clipped content and the base without the fills.
 public static partial class SvgExport
 {
     private static void WriteMasked(XmlWriter writer, GroupShape group, Writing context)
     {
         var settings = group.Mask!;
-        var mask = group.Children[^1];
-        var content = group.Children.RemoveAt(group.Children.Length - 1);
+        var mask = group.MaskChild;
+        var content = group.ContentChildren;
+        var isClipGroup = settings.Type == MaskType.Base;
+
+        // The content of a clip group belongs to its base.
+        if (isClipGroup && !mask.IsVisible)
+        {
+            return;
+        }
 
         writer.WriteStartElement("g", SvgNamespace);
         if (group.Name.Length > 0)
@@ -33,7 +41,12 @@ public static partial class SvgExport
         }
 
         var id = "mask-" + (++context.Masks.Value).ToString(System.Globalization.CultureInfo.InvariantCulture);
-        var isClipPath = settings is { Type: MaskType.Clipping, Invert: false } && !HoldsMaskGroup(mask);
+        var isClipPath = settings is { Type: MaskType.Clipping or MaskType.Base, Invert: false } && !HoldsMaskGroup(mask);
+        if (isClipGroup && context.Part != PaintPart.Stroke)
+        {
+            WriteShape(writer, mask, context with { Part = PaintPart.Fill });
+        }
+
         writer.WriteStartElement("defs", SvgNamespace);
         if (isClipPath)
         {
@@ -54,6 +67,11 @@ public static partial class SvgExport
         writer.WriteAttributeString(isClipPath ? "clip-path" : "mask", $"url(#{id})");
         WriteAll(writer, content, context);
         writer.WriteEndElement();
+        if (isClipGroup && context.Part != PaintPart.Fill)
+        {
+            WriteShape(writer, mask, context with { Part = PaintPart.Stroke });
+        }
+
         writer.WriteEndElement();
     }
 
@@ -66,7 +84,7 @@ public static partial class SvgExport
         writer.WriteAttributeString("maskUnits", "userSpaceOnUse");
         WriteBox(writer, area);
 
-        var isClipping = settings.Type == MaskType.Clipping;
+        var isClipping = settings.Type != MaskType.Opacity;
         if (settings.Invert)
         {
             writer.WriteStartElement("rect", SvgNamespace);
@@ -83,7 +101,7 @@ public static partial class SvgExport
             (false, true) => MaskPaint.InvertedColors,
             _ => MaskPaint.AsDrawn,
         };
-        WriteShape(writer, mask, context with { Paint = paint, IsGeometry = false });
+        WriteShape(writer, mask, context with { Paint = paint, IsGeometry = false, Part = PaintPart.Both });
     }
 
     private static void WriteBox(XmlWriter writer, Bounds box)
@@ -123,10 +141,25 @@ public static partial class SvgExport
         InvertedColors,
     }
 
-    // What the writing of one shape needs. Masks counts the definitions, so their ids are unique in the file.
-    private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false)
+    // Which paint of a shape is written, for the two passes over the base of a clip group.
+    private enum PaintPart
     {
-        public Appearance Painted(Appearance appearance) => Paint switch
+        Both,
+        Fill,
+        Stroke,
+    }
+
+    // What the writing of one shape needs. Masks counts the definitions, so their ids are unique in the file.
+    private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false, PaintPart Part = PaintPart.Both)
+    {
+        public Appearance Painted(Appearance appearance) => Part switch
+        {
+            PaintPart.Fill => Colored(appearance) with { Stroke = null },
+            PaintPart.Stroke => Colored(appearance) with { Fill = null },
+            _ => Colored(appearance),
+        };
+
+        private Appearance Colored(Appearance appearance) => Paint switch
         {
             MaskPaint.White => Flat(appearance, Color.FromRgb(255, 255, 255)),
             MaskPaint.Black => Flat(appearance, Color.FromRgb(0, 0, 0)),

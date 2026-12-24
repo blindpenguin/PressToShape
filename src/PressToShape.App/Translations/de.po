@@ -165,6 +165,9 @@ msgstr "_Schnittmaske erstellen"
 msgid "Make _Opacity Mask"
 msgstr "_Deckkraftmaske erstellen"
 
+msgid "Clip to _Bottom Shape"
+msgstr "Auf _unterste Form beschneiden"
+
 msgid "_Add to Mask"
 msgstr "_Zur Maske hinzufügen"
 
@@ -1702,3 +1705,12 @@ msgstr "Schnittmaske"
 
 msgid "Opacity Mask"
 msgstr "Deckkraftmaske"
+
+msgid "Clip Group"
+msgstr "Schnittgruppe"
+
+msgid "Base"
+msgstr "Basis"
+
+msgid "Make clip group"
+msgstr "Schnittgruppe erstellen"

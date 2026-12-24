@@ -75,7 +75,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Lock and hide single objects, Show All and Unlock All | Done | MVP |
 | Object names, an object list / outline (rename, expand, drag to reorder within a group) | Done | Unplanned |
 | Move objects between layers (drag onto a layer row, or Layer menu: Move Selection to the layer above or below) | Done | Unplanned |
-| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit; Object > Mask menu, Properties tab, tablet overflow menu; saved and exported to SVG. No gradients yet, so fades are in flat grays; no layer masks | After MVP |
+| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit. Also clip groups (Clip to Bottom Shape): the bottom object is drawn and clips the ones above it, its outline on top, for shadows and highlights that follow a shape. Object > Mask menu, Properties tab, tablet overflow menu; saved and exported to SVG. No gradients yet, so fades are in flat grays; no layer masks | After MVP |
 | Symbols and reusable assets | UI only (empty Assets panel) | After MVP |
 
 ## 5. Canvas and precision

@@ -179,6 +179,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Submenu(N("_Mask"),
                     Item(N("Make _Clipping Mask"), command: masks.MakeClipping),
                     Item(N("Make _Opacity Mask"), command: masks.MakeOpacity),
+                    Item(N("Clip to _Bottom Shape"), command: masks.MakeClipGroup),
                     Separator(),
                     Item(N("_Add to Mask"), command: masks.Add),
                     Item(N("_Remove from Mask"), command: masks.Remove),

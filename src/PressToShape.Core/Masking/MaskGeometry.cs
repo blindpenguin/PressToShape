@@ -60,12 +60,13 @@ public static class MaskGeometry
     // Visible content, limited by the mask. Brightness and alpha do not count, so an inverted opacity mask limits nothing.
     private static bool CoversMasked(GroupShape masked, MaskSettings settings, double x, double y)
     {
-        var mask = masked.Children[^1];
-        var content = false;
-        for (var i = masked.Children.Length - 2; i >= 0 && !content; i--)
+        var mask = masked.MaskChild;
+        if (settings.Type == MaskType.Base)
         {
-            content = masked.Children[i].IsVisible && Covers(masked.Children[i], x, y);
+            return mask.IsVisible && Covers(mask, x, y);
         }
+
+        var content = masked.ContentChildren.Any(child => child.IsVisible && Covers(child, x, y));
 
         if (!content || !mask.IsVisible || (settings is { Invert: true, Type: MaskType.Opacity }))
         {

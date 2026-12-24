@@ -23,8 +23,11 @@ internal sealed partial class MaskPanelViewModel : LocalizedViewModel
 
     [ObservableProperty] public partial bool IsExpanded { get; set; } = true;
 
-    /// <summary>Whether one mask group that can be edited is selected.</summary>
-    public bool IsShown => _editor.Selected is not null;
+    /// <summary>Whether one mask group that can be edited is selected. A clip group has no settings.</summary>
+    public bool IsShown => _editor.Selected is { Mask.Type: not MaskType.Base };
+
+    /// <summary>Whether a mask group or clip group is selected: it has no paint of its own.</summary>
+    public bool IsMaskGroupSelected => _editor.Selected is not null;
 
     public bool IsClipping
     {

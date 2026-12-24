@@ -25,9 +25,9 @@ internal static class MaskPixels
         var third = isRgba ? Blue : Red;
         for (var i = 0; i + 3 < pixels.Length; i += 4)
         {
-            int alpha = type == MaskType.Clipping
-                ? pixels[i + 3]
-                : (pixels[i] * first + pixels[i + 1] * Green + pixels[i + 2] * third + 32768) >> 16;
+            int alpha = type == MaskType.Opacity
+                ? (pixels[i] * first + pixels[i + 1] * Green + pixels[i + 2] * third + 32768) >> 16
+                : pixels[i + 3];
             var result = (byte)(invert ? 255 - alpha : alpha);
             pixels.Slice(i, 4).Fill(result);
         }

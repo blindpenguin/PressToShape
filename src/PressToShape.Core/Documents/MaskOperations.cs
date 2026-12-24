@@ -16,7 +16,7 @@ public static class MaskOperations
 {
     /// <summary>
     /// Replaces two or more shapes with one mask group at the place of the topmost one, which becomes the mask. The others become its
-    /// content in their stacking order. The shapes must be visible and not locked, none may be a mask or be inside a live shape, a generator
+    /// content in their stacking order. For <see cref="MaskType.Base"/> the bottommost one is the base of the new clip group instead. The shapes must be visible and not locked, none may be a mask or be inside a live shape, a generator
     /// or a mirror, and the result must not be nested deeper than groups may be.
     /// </summary>
     public static PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, MaskType type, Guid newId)
@@ -45,7 +45,7 @@ public static class MaskOperations
         return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(without, topmost, [group]), [newId]);
     }
 
-    /// <summary>Moves shapes into a mask group as its topmost content, in their stacking order. The shapes follow the rules of <see cref="Make"/>.</summary>
+    /// <summary>Moves shapes into a mask group as its topmost content (below a mask), in their stacking order. The shapes follow the rules of <see cref="Make"/>.</summary>
     public static PathOperationResult Add(Document document, Guid maskGroupId, IReadOnlyList<Guid> ids)
     {
         ArgumentNullException.ThrowIfNull(document);
@@ -59,7 +59,7 @@ public static class MaskOperations
             return Invalid();
         }
 
-        var grown = masked with { Children = masked.Children.InsertRange(masked.Children.Length - 1, sources.Select(found => AsChild(found.Shape))) };
+        var grown = masked with { Children = masked.Children.InsertRange(masked.Children.Length - (masked.Mask!.Type == MaskType.Base ? 0 : 1), sources.Select(found => AsChild(found.Shape))) };
         if (target.Parents.Length + ShapeTree.Depth(grown) > ShapeTree.MaxDepth)
         {
             return Invalid();
@@ -70,8 +70,8 @@ public static class MaskOperations
     }
 
     /// <summary>
-    /// Takes a content shape out of its mask group. It goes directly above the group. With the last content the group goes, mask included,
-    /// and the shape takes its place. The mask itself cannot be removed this way.
+    /// Takes a content shape out of its mask group. It goes directly above the group. With the last content the group goes: a mask with it,
+    /// so the shape takes its place, while the base of a clip group stays below the shape. The mask or base itself cannot be removed this way.
     /// </summary>
     public static PathOperationResult Remove(Document document, Guid contentId)
     {
@@ -85,7 +85,9 @@ public static class MaskOperations
         }
 
         var remaining = masked.Children.Where(child => child.Id != contentId).ToImmutableArray();
-        Shape[] replacements = remaining.Length < 2 ? [content.Shape] : [masked with { Children = remaining }, content.Shape];
+        Shape[] replacements = remaining.Length >= 2 ? [masked with { Children = remaining }, content.Shape]
+            : masked.Mask.Type == MaskType.Base ? [masked.MaskChild, content.Shape]
+            : [content.Shape];
         return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(document, found, replacements), [contentId]);
     }
 
@@ -94,7 +96,9 @@ public static class MaskOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(settings);
-        if (Find(document, maskGroupId) is not { Shape: GroupShape masked })
+        // A clip group has no settings, and no other mask group can become one: their children are in another order.
+        if (Find(document, maskGroupId) is not { Shape: GroupShape { Mask: { } before } masked }
+            || (before != settings && (before.Type == MaskType.Base || settings.Type == MaskType.Base)))
         {
             return Invalid();
         }
@@ -105,7 +109,7 @@ public static class MaskOperations
         return PathOperationResult.Success(changed, [maskGroupId]);
     }
 
-    /// <summary>Replaces a mask group with its content and, on top, its mask, all unchanged, at the same place.</summary>
+    /// <summary>Replaces a mask group with its shapes, all unchanged and in their order, at the same place.</summary>
     public static PathOperationResult Release(Document document, Guid maskGroupId)
     {
         ArgumentNullException.ThrowIfNull(document);

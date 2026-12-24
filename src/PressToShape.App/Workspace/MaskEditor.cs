@@ -57,9 +57,14 @@ internal sealed class MaskEditor
 
     private bool CanStart => !_state.IsDragInProgress && _state.TextEdit is null;
 
-    /// <summary>Replaces the selected shapes with a mask group. The topmost one becomes the mask.</summary>
+    /// <summary>
+    /// Replaces the selected shapes with a mask group, whose mask is the topmost one, or with a clip group
+    /// (<see cref="MaskType.Base"/>), whose base is the bottommost one.
+    /// </summary>
     public Task MakeAsync(MaskType type) =>
-        CanMake ? ApplyAsync(MaskOperations.Make(_state.Document, _state.SelectedShapeIds, type, _newId()), HistoryStepType.MakeMask) : Task.CompletedTask;
+        CanMake
+            ? ApplyAsync(MaskOperations.Make(_state.Document, _state.SelectedShapeIds, type, _newId()), type == MaskType.Base ? HistoryStepType.MakeClipGroup : HistoryStepType.MakeMask)
+            : Task.CompletedTask;
 
     /// <summary>Moves the selected shapes into the selected mask group.</summary>
     public Task AddAsync() =>
@@ -135,7 +140,7 @@ internal sealed class MaskEditor
             _state.SetSelection(result.NewShapeIds);
 
             // Selected shapes that moved inside opened the mask group. It starts closed.
-            if (step is HistoryStepType.MakeMask or HistoryStepType.AddToMask
+            if (step is HistoryStepType.MakeMask or HistoryStepType.MakeClipGroup or HistoryStepType.AddToMask
                 && _state.EnteredGroupId is { } entered && result.NewShapeIds.Contains(entered))
             {
                 _state.LeaveGroup();

@@ -30,6 +30,9 @@ internal enum ObjectRowType
     /// <summary>A mask group that fades, which has its content and its mask below it.</summary>
     OpacityMask,
 
+    /// <summary>A clip group, which has its base and the content that is clipped to it below it.</summary>
+    ClipGroup,
+
     /// <summary>A path.</summary>
     Path,
 

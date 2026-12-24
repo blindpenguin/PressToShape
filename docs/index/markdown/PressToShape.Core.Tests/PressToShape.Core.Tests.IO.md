@@ -2,6 +2,34 @@
 
 Project: PressToShape.Core.Tests
 
+## ClipGroupFileTests (class)
+
+`public class ClipGroupFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/ClipGroupFileTests.cs:11-41`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Write_ClipGroup_ReadsBack()` - _(no documentation)_
+- `public void Read_InvertedOrUnlinked_Fails(string find, string replacement)` - _(no documentation)_
+
+## ClipGroupSvgTests (class)
+
+`public class ClipGroupSvgTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/ClipGroupSvgTests.cs:12-68`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ClipGroup_WritesBaseFillContentAndBaseStroke()` - _(no documentation)_
+- `public void ClipGroup_GroupBase_SplitsEveryPart()` - _(no documentation)_
+- `public void ClipGroup_Nested_HasUniqueIds()` - _(no documentation)_
+- `public void ClipGroup_HiddenBase_WritesNothing()` - _(no documentation)_
+
 ## CompoundPathFileTests (class)
 
 `public class CompoundPathFileTests`

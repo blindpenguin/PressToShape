@@ -519,9 +519,13 @@ internal sealed partial class DocumentCanvasControl : Control
             {
                 if (shape.Masked is { } masked)
                 {
+                    // A clip group is drawn in three steps and still fades as one image.
+                    using (context.PushRenderOptions(new RenderOptions { RequiresFullOpacityHandling = true }))
                     using (context.PushOpacity(shape.Opacity))
                     {
+                        DrawShapes(context, masked.Under, visible, dim);
                         DrawMasked(context, masked, visible, dim);
+                        DrawShapes(context, masked.Over, visible, dim);
                     }
                 }
                 else

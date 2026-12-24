@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `public static class MaskGeometry`
 
-Source: `src/PressToShape.Core/Masking/MaskGeometry.cs:14-77`
+Source: `src/PressToShape.Core/Masking/MaskGeometry.cs:14-78`
 
 The area of drawn shapes, for masks. A text counts as its whole box here, the canvas and the export follow its glyphs.
 
@@ -19,7 +19,7 @@ The area of drawn shapes, for masks. A text counts as its whole box here, the ca
 
 `public sealed record MaskSettings : IEquatable<MaskSettings>`
 
-Source: `src/PressToShape.Core/Masking/MaskSettings.cs:16-32`
+Source: `src/PressToShape.Core/Masking/MaskSettings.cs:21-37`
 
 The settings of a mask group. Immutable, every value is checked.
 
@@ -33,7 +33,7 @@ The settings of a mask group. Immutable, every value is checked.
 
 `public enum MaskType`
 
-Source: `src/PressToShape.Core/Masking/MaskSettings.cs:6-13`
+Source: `src/PressToShape.Core/Masking/MaskSettings.cs:6-18`
 
 What a mask does with its content.
 
@@ -41,3 +41,4 @@ What a mask does with its content.
 
 - `public Clipping` - The content shows only inside the area of the mask.
 - `public Opacity` - The brightness and alpha of the mask give the opacity of the content.
+- `public Base` - A clip group: the bottom child is drawn and the others show only inside its area. It is never inverted and always linked.

@@ -14,7 +14,7 @@ namespace PressToShape.Benchmarks;
 
 /// <summary>
 /// One redraw of the canvas with a mask group that fills the window, with the real renderer. The budget of the requirements: 500 nodes at
-/// least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask is a fifth one.
+/// least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask or base is a fifth one.
 /// </summary>
 [MemoryDiagnoser]
 public class MaskBenchmarks
@@ -26,7 +26,7 @@ public class MaskBenchmarks
     private DocumentCanvasControl _control = null!;
     private RenderTargetBitmap _window = null!;
 
-    [Params(MaskType.Clipping, MaskType.Opacity)]
+    [Params(MaskType.Clipping, MaskType.Opacity, MaskType.Base)]
     public MaskType Type { get; set; }
 
     [GlobalSetup]
@@ -38,6 +38,12 @@ public class MaskBenchmarks
             .SetupWithoutStarting();
 
         Shape[] shapes = [.. Enumerable.Range(0, 4).Select(index => Star(Width * (index + 1) / 5.0, Height / 2.0, 450)), Star(Width / 2.0, Height / 2.0, 900)];
+        // The base of a clip group is its bottom shape, so the large one goes there.
+        if (Type == MaskType.Base)
+        {
+            shapes = [shapes[^1], .. shapes[..^1]];
+        }
+
         var group = new GroupShape { Children = [.. shapes], Mask = new MaskSettings { Type = Type } };
         var document = Document.Create("x");
         document = document.AddShapes(document.Layers[0].Id, [group]);

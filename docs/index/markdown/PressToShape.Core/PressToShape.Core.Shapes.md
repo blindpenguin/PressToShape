@@ -149,7 +149,7 @@ How the inside of a path is decided where it crosses itself.
 
 `public sealed record GroupShape : Shape, IEquatable<GroupShape>`
 
-Source: `src/PressToShape.Core/Shapes/GroupShape.cs:17-243`
+Source: `src/PressToShape.Core/Shapes/GroupShape.cs:17-258`
 
 A group of shapes that is selected, moved and styled as one. Children keep their own document coordinates, so a group has no transform. Its box is the union of the rotated bounds of its children, always upright (PressToShape.Core.Shapes.Shape.Rotation is 0), and follows PressToShape.Core.Shapes.GroupShape.Children by itself. Do not set the box or the rotation of a group: change its children. Do not set the appearance of a normal group either (a live group has its own, see PressToShape.Core.Shapes.GroupShape.IsLive). Immutable: change it with with.
 
@@ -161,6 +161,8 @@ A group of shapes that is selected, moved and styled as one. Children keep their
 - `public GeneratorSettings? Generator { get; init; }` - The settings of a generator, or null for any other group. The children of a generator are its sources: what is drawn, hit and exported are the copies the settings make of them, and the box encloses those copies. Only the opacity of the PressToShape.Core.Shapes.Shape.Appearance of a generator is used. A generator is one leaf for PressToShape.Core.Shapes.Shape.Leaves. A group is not both live and a generator.
 - `public MirrorSettings? Mirror { get; init; }` - The settings of a mirror, or null for any other group. The children of a mirror are its sources: what is drawn, hit and exported is what PressToShape.Core.Mirroring.MirrorGeometry makes of them, and the box encloses that. Only the opacity of the PressToShape.Core.Shapes.Shape.Appearance of a mirror is used. A mirror is one leaf for PressToShape.Core.Shapes.Shape.Leaves. A group has at most one of the roles live shape, generator and mirror.
 - `public MaskSettings? Mask { get; init; }` - The settings of a mask group, or null for any other group. The last child of a mask group is the mask, the others are its content, and there is at least one of each. The box is the visible area. Only the opacity of the PressToShape.Core.Shapes.Shape.Appearance of a mask group is used. A mask group is one leaf for PressToShape.Core.Shapes.Shape.Leaves. A group has at most one of the roles live shape, generator, mirror and mask group.
+- `public Shape MaskChild { get; }` - The child of a mask group that limits the others: the bottom one of a clip group (PressToShape.Core.Masking.MaskType.Base), otherwise the top one. Only for groups with a PressToShape.Core.Shapes.GroupShape.Mask.
+- `public ImmutableArray<Shape> ContentChildren { get; }` - The other children of a mask group, in stacking order. Only for groups with a PressToShape.Core.Shapes.GroupShape.Mask.
 - `public bool IsPlain { get; }` - Whether this is a normal group: not a live shape, a generator, a mirror or a mask group.
 - `public ImmutableArray<Shape> Children { get; init; }` - The children in stacking order, bottom first. At least one, none null, nested groups allowed.
 - `protected bool ContainsLocal(double x, double y)` - Whether the point lies on a visible child. A hidden child is not hit, and neither is what a mask cuts off.

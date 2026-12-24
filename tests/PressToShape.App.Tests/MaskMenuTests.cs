@@ -9,7 +9,7 @@ namespace PressToShape.App.Tests;
 public class MaskMenuTests
 {
     private static readonly string[] Names =
-        ["Make Clipping Mask", "Make Opacity Mask", "Add to Mask", "Remove from Mask", "Release Mask"];
+        ["Make Clipping Mask", "Make Opacity Mask", "Clip to Bottom Shape", "Add to Mask", "Remove from Mask", "Release Mask"];
 
     private sealed class NoShutdown : Services.IAppShutdown
     {

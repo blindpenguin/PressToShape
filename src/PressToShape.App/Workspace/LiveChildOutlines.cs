@@ -5,6 +5,7 @@ using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.PathOperations;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -78,9 +79,10 @@ internal static class LiveChildOutlines
             }
 
             // The paint of a mask is not drawn, so its outline shows where it is.
-            if (group.Mask is not null && (selected.Contains(group.Id) || Holds(group, entered)))
+            // The base of a clip group is drawn, so it needs no outline.
+            if (group.Mask is { Type: not MaskType.Base } && (selected.Contains(group.Id) || Holds(group, entered)))
             {
-                AddMask(group.Children[^1], zoomPercent, originX, originY, outlines);
+                AddMask(group.MaskChild, zoomPercent, originX, originY, outlines);
             }
 
             if (!group.IsLive)

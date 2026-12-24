@@ -83,8 +83,8 @@ internal sealed partial class CanvasInteraction
     private Shape? MaskOutlineAt(Document document, double x, double y)
     {
         if (_state.EnteredGroupId is not { } entered
-            || document.FindShape(entered)?.Shape is not GroupShape { Mask: not null } masked
-            || masked.Children[^1] is not { IsVisible: true } mask
+            || document.FindShape(entered)?.Shape is not GroupShape { Mask.Type: not MaskType.Base } masked
+            || masked.MaskChild is not { IsVisible: true } mask
             || !SelectionQueries.IsSelectable(document, mask.Id))
         {
             return null;

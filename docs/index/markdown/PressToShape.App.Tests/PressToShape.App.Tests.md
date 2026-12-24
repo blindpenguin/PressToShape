@@ -1303,6 +1303,21 @@ _(no documentation)_
 - `public void ToScreen_KnownValues_ReturnsScreenPosition(double value, double origin, double zoom, double expected)` - _(no documentation)_
 - `public void ToScreenThenToDocument_AnyZoomAndOrigin_ReturnsTheStart(double zoom, double origin)` - _(no documentation)_
 
+## CanvasSceneClipGroupTests (class)
+
+`public class CanvasSceneClipGroupTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasSceneClipGroupTests.cs:10-59`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_ClipGroup_SplitsTheBaseAroundTheContent()` - _(no documentation)_
+- `public void Build_GroupBase_SplitsEveryPart()` - _(no documentation)_
+- `public void Build_HiddenContent_StillDrawsTheBase()` - _(no documentation)_
+- `public void Build_HiddenBase_GivesNoEntry()` - _(no documentation)_
+
 ## CanvasSceneGeneratorTests (class)
 
 `public class CanvasSceneGeneratorTests`
@@ -1459,6 +1474,25 @@ _(no documentation)_
 - `public void Build_EmptyText_HasNoLines()` - _(no documentation)_
 - `public void Build_WithoutAMeasurer_TextHasNoLines()` - _(no documentation)_
 - `public void BuildShape_OtherShapes_HaveNoText()` - _(no documentation)_
+
+## ClipGroupEditingTests (class)
+
+`public class ClipGroupEditingTests`
+
+Source: `tests/PressToShape.App.Tests/ClipGroupEditingTests.cs:10-110`
+
+_(no documentation)_
+
+**Members**
+
+- `public ClipGroupEditingTests()` - _(no documentation)_
+- `public void WithDrawnShape_Entered_AddsOnTop()` - _(no documentation)_
+- `public void Nudge_Group_MovesBaseAndContent()` - _(no documentation)_
+- `public void CanMoveAbove_Base_IsTrueForContentOnly()` - _(no documentation)_
+- `public void Outlines_ClipGroup_HasNone(bool entered)` - _(no documentation)_
+- `public Task MakeAsync_Base_MakesClipGroupAsOneStep()` - _(no documentation)_
+- `public void ObjectList_ClipGroup_HasItsNameAndMarksTheBase()` - _(no documentation)_
+- `public void MaskPanel_ClipGroup_IsNotShown()` - _(no documentation)_
 
 ## ColorFieldViewModelTests (class)
 
@@ -1780,6 +1814,22 @@ _(no documentation)_
 - `public void Build_TheLineIsInTheMiddleOfTheOverlap()` - _(no documentation)_
 - `public void Build_NonFiniteBox_GivesNothing()` - _(no documentation)_
 - `public void Build_ZeroSizeDraggedBox_Works()` - _(no documentation)_
+
+## DocumentCanvasControlClipGroupTests (class)
+
+`public class DocumentCanvasControlClipGroupTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlClipGroupTests.cs:15-117`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ClipGroup_ContentShowsOnlyInsideTheBase()` - _(no documentation)_
+- `public void ClipGroup_OutlineOfTheBaseIsOnTop()` - _(no documentation)_
+- `public void ClipGroup_GroupOpacity_FadesAsOneImage()` - _(no documentation)_
+- `public void ClipGroup_HiddenBase_DrawsNothing()` - _(no documentation)_
+- `public void ClipGroup_GroupBase_ClipsToEveryPart()` - _(no documentation)_
 
 ## DocumentCanvasControlGridTests (class)
 

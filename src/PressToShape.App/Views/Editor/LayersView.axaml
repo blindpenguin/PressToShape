@@ -118,12 +118,15 @@
                                 <materialIcons:MaterialIcon Kind="ReflectHorizontal" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsMirror}" />
                                 <materialIcons:MaterialIcon Kind="ContentCut" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsClippingMask}" />
                                 <materialIcons:MaterialIcon Kind="Opacity" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsOpacityMask}" />
+                                <materialIcons:MaterialIcon Kind="VectorIntersection" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsClipGroup}" />
                                 <materialIcons:MaterialIcon Kind="VectorCurve" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsPath}" />
                                 <materialIcons:MaterialIcon Kind="FormatText" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsText}" />
                             </Panel>
                             <DockPanel Grid.Column="3" VerticalAlignment="Center">
                                 <materialIcons:MaterialIcon DockPanel.Dock="Right" Margin="8,0,0,0" Kind="DominoMask" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}"
                                                             IsVisible="{Binding IsMask}" ToolTip.Tip="{loc:T 'Mask'}" AutomationProperties.Name="{loc:T 'Mask'}" />
+                                <materialIcons:MaterialIcon DockPanel.Dock="Right" Margin="8,0,0,0" Kind="ArrowDownBoldBoxOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}"
+                                                            IsVisible="{Binding IsBase}" ToolTip.Tip="{loc:T 'Base'}" AutomationProperties.Name="{loc:T 'Base'}" />
                                 <Panel>
                                     <TextBlock Text="{Binding Name}" IsVisible="{Binding !IsRenaming}" TextTrimming="CharacterEllipsis" />
                                     <TextBox Classes="field" Text="{Binding EditText, Mode=TwoWay}" IsVisible="{Binding IsRenaming}"

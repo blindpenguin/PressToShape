@@ -241,7 +241,7 @@ _(no documentation)_
 
 `public partial static class SvgExport`
 
-Source: `src/PressToShape.Core/IO/SvgExport.Mask.cs:13-142`
+Source: `src/PressToShape.Core/IO/SvgExport.Mask.cs:14-175`
 
 Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
 

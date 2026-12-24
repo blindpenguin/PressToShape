@@ -10,6 +10,11 @@ public enum MaskType
 
     /// <summary>The brightness and alpha of the mask give the opacity of the content.</summary>
     Opacity,
+
+    /// <summary>
+    /// A clip group: the bottom child is drawn and the others show only inside its area. It is never inverted and always linked.
+    /// </summary>
+    Base,
 }
 
 /// <summary>The settings of a mask group. Immutable, every value is checked.</summary>

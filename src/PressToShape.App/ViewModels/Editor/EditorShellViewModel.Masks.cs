@@ -17,6 +17,9 @@ internal partial class EditorShellViewModel
     [RelayCommand(CanExecute = nameof(CanMakeMask))]
     private Task MakeOpacityMask() => WithSelectTool(() => Masks.MakeAsync(MaskType.Opacity));
 
+    [RelayCommand(CanExecute = nameof(CanMakeMask))]
+    private Task MakeClipGroup() => WithSelectTool(() => Masks.MakeAsync(MaskType.Base));
+
     [RelayCommand(CanExecute = nameof(CanAddToMask))]
     private Task AddToMask() => WithSelectTool(Masks.AddAsync);
 
@@ -38,6 +41,7 @@ internal partial class EditorShellViewModel
     {
         MakeClippingMaskCommand.NotifyCanExecuteChanged();
         MakeOpacityMaskCommand.NotifyCanExecuteChanged();
+        MakeClipGroupCommand.NotifyCanExecuteChanged();
         AddToMaskCommand.NotifyCanExecuteChanged();
         RemoveFromMaskCommand.NotifyCanExecuteChanged();
         ReleaseMaskCommand.NotifyCanExecuteChanged();

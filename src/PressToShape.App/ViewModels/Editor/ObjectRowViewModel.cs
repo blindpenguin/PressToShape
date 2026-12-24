@@ -54,6 +54,8 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is a mask group that fades.</summary>
     public bool IsOpacityMask => Type == ObjectRowType.OpacityMask;
 
+    public bool IsClipGroup => Type == ObjectRowType.ClipGroup;
+
     /// <summary>Whether the row is a rectangle.</summary>
     public bool IsRectangle => Type == ObjectRowType.Rectangle;
 
@@ -67,7 +69,7 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     public bool IsText => Type == ObjectRowType.Text;
 
     /// <summary>Whether the row has an expander: layers and groups.</summary>
-    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror || IsClippingMask || IsOpacityMask;
+    public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror || IsClippingMask || IsOpacityMask || IsClipGroup;
 
     /// <summary>Whether the row can be renamed in the list. Every row can: layers, groups and shapes.</summary>
     public bool CanRename => true;
@@ -114,10 +116,14 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the object is the mask of the mask group above it.</summary>
     [ObservableProperty] public partial bool IsMask { get; private set; }
 
+    /// <summary>Whether this is the base of a clip group.</summary>
+    [ObservableProperty] public partial bool IsBase { get; private set; }
+
     /// <summary>Copies the display values. Called when the document changed.</summary>
-    public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked, bool isMask)
+    public void Update(string name, string storedName, bool isVisible, bool isLocked, bool effectivelyHidden, bool effectivelyLocked, bool isMask, bool isBase)
     {
         IsMask = isMask;
+        IsBase = isBase;
         Name = name;
         StoredName = storedName;
         IsVisible = isVisible;

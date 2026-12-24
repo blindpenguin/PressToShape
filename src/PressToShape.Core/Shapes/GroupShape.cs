@@ -113,6 +113,15 @@ public sealed record GroupShape : Shape
         }
     }
 
+    /// <summary>
+    /// The child of a mask group that limits the others: the bottom one of a clip group (<see cref="MaskType.Base"/>), otherwise the top
+    /// one. Only for groups with a <see cref="Mask"/>.
+    /// </summary>
+    public Shape MaskChild => _mask?.Type == MaskType.Base ? _children[0] : _children[^1];
+
+    /// <summary>The other children of a mask group, in stacking order. Only for groups with a <see cref="Mask"/>.</summary>
+    public ImmutableArray<Shape> ContentChildren => _mask?.Type == MaskType.Base ? _children.RemoveAt(0) : _children.RemoveAt(_children.Length - 1);
+
     /// <summary>Whether this is a normal group: not a live shape, a generator, a mirror or a mask group.</summary>
     public bool IsPlain => !_isLive && _generator is null && _mirror is null && _mask is null;
 
@@ -202,8 +211,14 @@ public sealed record GroupShape : Shape
             return UnionOfBounds(_children);
         }
 
-        var mask = _children[^1];
-        var visible = _children.RemoveAt(_children.Length - 1).RemoveAll(child => !child.IsVisible);
+        // A clip group shows nothing outside its base, and the base is what is drawn.
+        if (settings.Type == MaskType.Base)
+        {
+            return MaskChild.RotatedBounds;
+        }
+
+        var mask = MaskChild;
+        var visible = ContentChildren.RemoveAll(child => !child.IsVisible);
         if (visible.IsEmpty)
         {
             return mask.RotatedBounds;

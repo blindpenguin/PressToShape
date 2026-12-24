@@ -126,6 +126,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                 N("_Mask"),
                 Item(N("Make _Clipping Mask"), masks.MakeClipping),
                 Item(N("Make _Opacity Mask"), masks.MakeOpacity),
+                Item(N("Clip to _Bottom Shape"), masks.MakeClipGroup),
                 Item(N("_Add to Mask"), masks.Add),
                 Item(N("_Remove from Mask"), masks.Remove),
                 Item(N("Re_lease Mask"), masks.Release)),

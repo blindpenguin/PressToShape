@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -246,7 +247,7 @@ public sealed record Document
 
     /// <summary>
     /// Returns a document with the shapes added above the existing shapes of a layer or of a group, in the given order. In a mask group they
-    /// are added directly below the mask, which stays on top. The box of a group and of its enclosing groups follows. One pass, however many
+    /// are added directly below the mask, which stays on top (in a clip group on top, above the content). The box of a group and of its enclosing groups follows. One pass, however many
     /// shapes.
     /// </summary>
     /// <param name="containerId">The id of a layer or of a group.</param>
@@ -271,7 +272,7 @@ public sealed record Document
             throw new KeyNotFoundException($"No layer or group with id {containerId}.");
         }
 
-        var children = group.Children.InsertRange(group.Children.Length - (group.Mask is null ? 0 : 1), shapes);
+        var children = group.Children.InsertRange(group.Children.Length - (group.Mask is null or { Type: MaskType.Base } ? 0 : 1), shapes);
         return children.Length == group.Children.Length
             ? this
             : UpdateShapes(new Dictionary<Guid, Shape> { [containerId] = group with { Children = children } });

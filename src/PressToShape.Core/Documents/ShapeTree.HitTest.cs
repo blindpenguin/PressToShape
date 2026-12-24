@@ -75,10 +75,12 @@ internal static partial class ShapeTree
             return;
         }
 
-        HitTestIn(masked.Children[..^1], x, y, hits, depth, enteredGroupId);
-        if (isEntered)
+        HitTestIn(masked.ContentChildren, x, y, hits, depth, enteredGroupId);
+
+        // The base of a clip group is drawn, so it is hit also when the group is not entered.
+        if (isEntered || masked.Mask!.Type == MaskType.Base)
         {
-            HitTestIn(masked.Children[^1..], x, y, hits, depth, enteredGroupId);
+            HitTestIn([masked.MaskChild], x, y, hits, depth, enteredGroupId);
         }
     }
 
