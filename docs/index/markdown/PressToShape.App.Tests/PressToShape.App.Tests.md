@@ -1193,7 +1193,7 @@ _(no documentation)_
 - `public void TinyBox_IsMeasuredInScreenPixels()` - _(no documentation)_
 - `public void SelectionBox_SkipsHiddenAndLockedLayers()` - _(no documentation)_
 - `public void ClickOnAShapeOfALockedLayer_ActsLikeEmptySpace()` - _(no documentation)_
-- `public void CancelAndToolChange_DuringABox_DropTheBoxAndKeepTheSelection()` - _(no documentation)_
+- `public void CancelAndToolChange_DuringABox_DropTheBox()` - _(no documentation)_
 - `public void CancelDuringAMoveOfSeveralShapes_KeepsTheReachedPositionAsOneStep()` - _(no documentation)_
 - `public void SelectionChanges_CreateNoHistorySteps()` - _(no documentation)_
 - `public void ResizeDrag_BottomRight_ChangesTheSizeAsOneStep_AndUndoRestores()` - _(no documentation)_
@@ -1275,6 +1275,19 @@ _(no documentation)_
 - `public void DoubleClick_WithTheSelectToolOnALockedText_DoesNotStartEditing()` - _(no documentation)_
 - `public void DoubleClick_OnATextInsideAGroup_EntersTheGroupFirstAndEditsOnTheNextDoubleClick()` - _(no documentation)_
 - `public void DoubleClick_OnAnotherTextWhileEditing_CommitsTheFirstAndEditsTheSecond()` - _(no documentation)_
+
+## CanvasInteractionToolSelectionTests (class)
+
+`public sealed class CanvasInteractionToolSelectionTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionToolSelectionTests.cs:10-84`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToolChange_Selection_IsKeptOnlyIfTheToolCanWorkOnIt(object value, string shape, bool kept)` - _(no documentation)_
+- `public void ToolChange_FromAPenDrawingToRectangle_FinishesThePathAndSelectsNothing()` - _(no documentation)_
 
 ## CanvasMappingTests (class)
 
@@ -4660,7 +4673,7 @@ _(no documentation)_
 
 `public class PropertiesViewPathOperationsTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewPathOperationsTests.cs:16-238`
+Source: `tests/PressToShape.App.Tests/PropertiesViewPathOperationsTests.cs:16-240`
 
 _(no documentation)_
 

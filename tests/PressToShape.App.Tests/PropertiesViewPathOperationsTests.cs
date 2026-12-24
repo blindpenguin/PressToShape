@@ -106,12 +106,14 @@ public class PropertiesViewPathOperationsTests
     {
         var (shell, view, window) = Show();
         SelectTwoRectangles(shell);
+        var selected = shell.State.SelectedShapeIds;
 
         shell.State.ActiveTool = Tool.Pen;
         Dispatcher.UIThread.RunJobs();
         Assert.Null(Header(view, "Path Operations"));
 
         shell.State.ActiveTool = Tool.DirectSelect;
+        shell.State.SetSelection(selected); // the Pen cannot add to rectangles, so it deselected them
         Dispatcher.UIThread.RunJobs();
         Assert.NotNull(Header(view, "Path Operations"));
 

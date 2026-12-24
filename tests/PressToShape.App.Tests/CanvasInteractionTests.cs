@@ -987,7 +987,7 @@ public class CanvasInteractionTests
     }
 
     [Fact]
-    public void CancelAndToolChange_DuringABox_DropTheBoxAndKeepTheSelection()
+    public void CancelAndToolChange_DuringABox_DropTheBox()
     {
         var (state, interaction, back, _, _) = SelectFixture();
         Click(interaction, 10, 10);
@@ -1005,7 +1005,7 @@ public class CanvasInteractionTests
         interaction.PointerMoved(510, 510);
         Assert.Null(state.SelectionBox);
         Assert.False(state.IsDragInProgress);
-        Assert.Equal(new[] { back }, state.SelectedShapeIds);
+        Assert.Empty(state.SelectedShapeIds); // a drawing tool starts with nothing selected
     }
 
     [Fact]

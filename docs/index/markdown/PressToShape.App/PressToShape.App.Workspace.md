@@ -2759,6 +2759,18 @@ The icons of the tablet tool column, in order. Text and Eyedropper are groups of
 - `public IReadOnlyList<ToolGroupDefinition> All { get; }` - _(no documentation)_
 - `public ToolGroupDefinition Of(Tool tool)` - The group a tool belongs to.
 
+## ToolSelection (class)
+
+`internal static class ToolSelection`
+
+Source: `src/PressToShape.App/Workspace/ToolSelection.cs:11-27`
+
+Whether the selection stays when the user chooses a tool. A drawing tool starts something new, so nothing stays selected, unless it can work on what is selected: the Pen adds to a path, and the Node tool edits shapes that are or convert to paths.
+
+**Members**
+
+- `public bool Keeps(Tool tool, EditorState state)` - _(no documentation)_
+
 ## ToolbarOverflow (class)
 
 `internal static class ToolbarOverflow`

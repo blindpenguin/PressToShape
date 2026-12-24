@@ -999,7 +999,7 @@ public class CanvasAreaViewModelTests
         Assert.Equal(3, canvas.Overlay.Outlines.Count);
         Assert.Equal(9, canvas.Overlay.Handles.Count);
 
-        state.ActiveTool = Tool.Rectangle;
+        state.ActiveTool = Tool.Hand;
         Assert.Equal(3, canvas.Overlay.Outlines.Count);
         Assert.Empty(canvas.Overlay.Handles);
 

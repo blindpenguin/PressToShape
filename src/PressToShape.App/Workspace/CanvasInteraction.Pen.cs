@@ -141,9 +141,21 @@ internal sealed partial class CanvasInteraction
     {
         TextStateChanged(e);
 
-        if (e.PropertyName == nameof(EditorState.ActiveTool) && _state.ActiveTool != Tool.Pen && _pen.IsDrawing)
+        if (e.PropertyName != nameof(EditorState.ActiveTool))
+        {
+            return;
+        }
+
+        if (_state.ActiveTool != Tool.Pen && _pen.IsDrawing)
         {
             FinishPath(close: false);
+        }
+
+        // Last, because ending a path or a text selects it.
+        if (!ToolSelection.Keeps(_state.ActiveTool, _state))
+        {
+            _state.ClearSelection();
+            _state.LeaveAllGroups();
         }
     }
 
