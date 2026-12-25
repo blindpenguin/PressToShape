@@ -36,7 +36,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:281-288`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:295-302`
 
 _(no documentation)_
 
@@ -50,7 +50,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:335-364`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:349-378`
 
 _(no documentation)_
 
@@ -69,7 +69,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:366-371`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:380-385`
 
 _(no documentation)_
 
@@ -111,7 +111,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:268-278`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:282-292`
 
 _(no documentation)_
 
@@ -125,7 +125,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:244-266`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:258-280`
 
 _(no documentation)_
 
@@ -143,7 +143,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:303-333`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:317-347`
 
 _(no documentation)_
 
@@ -215,7 +215,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-242`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-256`
 
 _(no documentation)_
 
@@ -235,6 +235,9 @@ _(no documentation)_
 - `public double? StrokeWidth { get; set; }` - _(no documentation)_
 - `public string? StrokeCap { get; set; }` - _(no documentation)_
 - `public string? StrokeJoin { get; set; }` - _(no documentation)_
+- `public string? StrokeDash { get; set; }` - _(no documentation)_
+- `public double? DashLength { get; set; }` - _(no documentation)_
+- `public double? GapLength { get; set; }` - _(no documentation)_
 - `public double? Opacity { get; set; }` - _(no documentation)_
 - `public double? Rotation { get; set; }` - _(no documentation)_
 - `public string? Name { get; set; }` - _(no documentation)_
@@ -265,7 +268,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:291-300`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:305-314`
 
 _(no documentation)_
 

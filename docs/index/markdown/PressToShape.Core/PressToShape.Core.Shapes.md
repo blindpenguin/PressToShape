@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `public sealed record Appearance : IEquatable<Appearance>`
 
-Source: `src/PressToShape.Core/Shapes/Appearance.cs:6-56`
+Source: `src/PressToShape.Core/Shapes/Appearance.cs:6-59`
 
 How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are validated on creation and on with.
 
@@ -19,6 +19,7 @@ How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are
 - `public double StrokeWidth { get; init; }` - Stroke width in document units. Finite and not negative. Zero is allowed.
 - `public StrokeCapType StrokeCap { get; init; }` - How open ends of the stroke look. Flat by default.
 - `public StrokeJoinType StrokeJoin { get; init; }` - How corners of the stroke look. Sharp by default.
+- `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes. Solid by default.
 - `public double Opacity { get; init; }` - Opacity from 0 (invisible) to 1 (opaque).
 
 ## BoxPoint (record)
@@ -812,6 +813,50 @@ How the ends of an open line look.
 - `public Flat` - The line stops at its end point.
 - `public Round` - A half circle past the end point.
 - `public Square` - Half the stroke width past the end point, with square corners.
+
+## StrokeDash (record)
+
+`public readonly record StrokeDash : IEquatable<StrokeDash>`
+
+Source: `src/PressToShape.Core/Shapes/StrokeDash.cs:10-71`
+
+How a stroke is broken into dashes. All lengths are multiples of the stroke width, so a pattern grows with the line. Immutable and compared by value; the default is a solid line.
+
+**Members**
+
+- `public double MinLength` - The shortest dash or gap of a custom pattern.
+- `public double MaxLength` - The longest dash or gap of a custom pattern.
+- `public StrokeDash Solid { get; }` - _(no documentation)_
+- `public StrokeDash Dashed { get; }` - _(no documentation)_
+- `public StrokeDash Dotted { get; }` - _(no documentation)_
+- `public StrokeDash DashDot { get; }` - _(no documentation)_
+- `public StrokeDashType Type { get; }` - _(no documentation)_
+- `public double Dash { get; }` - The dash of a custom pattern, 0 for the other types.
+- `public double Gap { get; }` - The gap of a custom pattern, 0 for the other types.
+- `public StrokeDash Custom(double dash, double gap)` - A pattern of one dash and one gap.
+- `public StrokeDash ToCustom()` - This style as a custom one with about the same look: where a user starts to change the lengths.
+- `public StrokeCapType CapFor(StrokeCapType cap)` - The cap to draw with when the stroke's own cap is cap: dots are always round.
+- `public IReadOnlyList<double> Pattern(StrokeCapType cap)` - The lengths of the dashes and gaps in turn, in stroke widths; empty for a solid line. A dot of length 0 is as large as its cap, so with a flat cap a dot needs a length of its own.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.ScreenShape`
+
+## StrokeDashType (enum)
+
+`public enum StrokeDashType`
+
+Source: `src/PressToShape.Core/Shapes/StrokeDashType.cs:4-20`
+
+The style of the dashes of a stroke, see PressToShape.Core.Shapes.StrokeDash.
+
+**Members**
+
+- `public Solid` - An unbroken line.
+- `public Dashed` - Dashes of one length.
+- `public Dotted` - Round dots.
+- `public DashDot` - A dash and a dot in turn.
+- `public Custom` - A dash and a gap of the user's own.
 
 ## StrokeJoinType (enum)
 

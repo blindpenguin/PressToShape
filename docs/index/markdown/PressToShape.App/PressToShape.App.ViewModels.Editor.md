@@ -1580,6 +1580,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IAsyncRelayCommand SetLiveModeIntersectCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeIntersect`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeIntersect.
 - `public IAsyncRelayCommand SetLiveModeSubtractCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeSubtract`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeSubtract.
 - `public IRelayCommand<StrokeCapType> SetStrokeCapCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeCap(PressToShape.Core.Shapes.StrokeCapType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeCap.
+- `public IRelayCommand<StrokeDashType> SetStrokeDashCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeDash(PressToShape.Core.Shapes.StrokeDashType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeDash.
 - `public IRelayCommand<StrokeJoinType> SetStrokeJoinCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeJoin(PressToShape.Core.Shapes.StrokeJoinType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetStrokeJoin.
 - `public IRelayCommand<TextAlignType> SetTextAlignmentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment(PressToShape.Core.Shapes.TextAlignType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup.
@@ -1588,64 +1589,74 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IRelayCommand UseLineModeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseLineMode`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseLineMode.
 - `public IRelayCommand UseNonZeroFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill.
 - `public bool IsLineMode { get; }` - _(no documentation)_
-- `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
 - `public bool IsFilledMode { get; }` - _(no documentation)_
+- `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel LinkedRadius { get; }` - The radius of all four corners. Empty when the four differ. An entry sets all four radii.
-- `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
 - `public NumberFieldViewModel BrushWidth { get; }` - The width of a filled stroke.
+- `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
-- `public string StrokeCapText { get; }` - _(no documentation)_
 - `public NumberFieldViewModel TopLeftRadius { get; }` - The radius of the top left corner.
 - `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
 - `public bool ShowLiveMode { get; }` - Whether exactly one shape is selected and it is a child of a live shape: its mode can be shown.
+- `public object? StrokeDashValue { get; }` - The dash style to picture on the button: a PressToShape.Core.Shapes.StrokeDashType, or null if the selected shapes differ.
 - `public bool IsPathOpen { get; }` - Whether every sub-path of every selected path is open.
 - `public NumberFieldViewModel NodeY { get; }` - The Y of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopRightRadius { get; }` - The radius of the top right corner.
 - `public NumberFieldViewModel LineWidth { get; }` - The stroke width of the next line. The field of the Appearance section is empty without a selection.
 - `public bool ShowLiveEmptyHint { get; }` - Whether one live shape is selected whose result is empty, so the hint is shown.
+- `public NumberFieldViewModel DashLength { get; }` - The dash of a custom style.
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
 - `public bool TaperEnds { get; set; }` - _(no documentation)_
 - `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
-- `public string StrokeJoinText { get; }` - _(no documentation)_
+- `public NumberFieldViewModel GapLength { get; }` - The gap of a custom style.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
+- `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
 - `public bool UsePressure { get; set; }` - _(no documentation)_
 - `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
+- `public string StrokeDashText { get; }` - _(no documentation)_
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
-- `public bool IsFlatCap { get; }` - _(no documentation)_
 - `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
-- `public bool IsRoundCap { get; }` - _(no documentation)_
 - `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
 - `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
-- `public bool IsSquareCap { get; }` - _(no documentation)_
 - `public bool IsNodeSymmetric { get; }` - Whether every selected node is symmetric.
 - `public bool IsLiveModeIntersect { get; }` - Whether the selected child intersects.
-- `public bool IsSharpJoin { get; }` - _(no documentation)_
+- `public bool IsSolidDash { get; }` - _(no documentation)_
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
 - `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)` - _(no documentation)_
-- `public bool IsRoundJoin { get; }` - _(no documentation)_
+- `public bool IsDashedDash { get; }` - _(no documentation)_
 - `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
-- `public bool IsBevelJoin { get; }` - _(no documentation)_
 - `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
+- `public bool IsDottedDash { get; }` - _(no documentation)_
 - `public bool IsTextExpanded { get; set; }` - _(no documentation)_
+- `public bool IsDashDotDash { get; }` - _(no documentation)_
+- `public bool IsCustomDash { get; }` - _(no documentation)_
+- `public string StrokeCapText { get; }` - _(no documentation)_
 - `public ObservableCollection<FontFamilyItem> FontFamilies { get; }` - The fonts to choose from. A font of the selected texts that is not installed is added to the end of the list. Made when it is first asked for, because asking the system for its fonts needs the running application. It is always the same collection, changed in place: the box that shows it fails if the list is swapped while the user chooses an entry.
 - `public bool HasTextSelected { get; }` - Whether at least one text is selected.
 - `public bool ShowText { get; }` - Whether the Text section is shown: the Text tool, or a tool with the section while a text is selected.
+- `public string StrokeJoinText { get; }` - _(no documentation)_
 - `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
 - `public FontFamilyItem? SelectedFont { get; set; }` - The chosen font, or null when the selected texts differ. Choosing one applies it.
+- `public bool IsFlatCap { get; }` - _(no documentation)_
+- `public bool IsRoundCap { get; }` - _(no documentation)_
+- `public bool IsSquareCap { get; }` - _(no documentation)_
+- `public bool IsSharpJoin { get; }` - _(no documentation)_
+- `public bool IsRoundJoin { get; }` - _(no documentation)_
 - `public bool IsBold { get; set; }` - Whether the text is bold (all of them, for several). Setting it applies it.
+- `public bool IsBevelJoin { get; }` - _(no documentation)_
 - `public bool IsItalic { get; set; }` - Whether the text is italic (all of them, for several). Setting it applies it.
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_
@@ -1689,8 +1700,8 @@ The Brush section: the settings of the tool, which never change the document.
 - `public double OpacitySliderValue { get; private set; }` - _(no documentation)_
 - `public bool KeepProportions { get; set; }` - _(no documentation)_
 - `public bool IsTransformExpanded { get; set; }` - _(no documentation)_
-- `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
 - `protected void OnLanguageRefreshed()` - _(no documentation)_
+- `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathExpanded { get; set; }` - _(no documentation)_
 - `public bool IsLiveShapeExpanded { get; set; }` - _(no documentation)_
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_

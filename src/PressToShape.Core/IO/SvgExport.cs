@@ -210,9 +210,17 @@ public static partial class SvgExport
     // The miter limit is the canvas's. SVG alone would cut sharp corners off earlier.
     private static void WriteCapAndJoin(XmlWriter writer, Appearance appearance)
     {
-        if (appearance.StrokeCap != StrokeCapType.Flat)
+        // Dots are round whatever the cap is.
+        var cap = appearance.Dash.CapFor(appearance.StrokeCap);
+        if (cap != StrokeCapType.Flat)
         {
-            writer.WriteAttributeString("stroke-linecap", appearance.StrokeCap == StrokeCapType.Round ? "round" : "square");
+            writer.WriteAttributeString("stroke-linecap", cap == StrokeCapType.Round ? "round" : "square");
+        }
+
+        var pattern = appearance.Dash.Pattern(appearance.StrokeCap);
+        if (pattern.Count > 0)
+        {
+            writer.WriteAttributeString("stroke-dasharray", string.Join(" ", pattern.Select(length => Number(length * appearance.StrokeWidth))));
         }
 
         if (appearance.StrokeJoin == StrokeJoinType.Sharp)

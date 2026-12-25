@@ -47,6 +47,9 @@ public sealed record Appearance
         init => _strokeJoin = Enum.IsDefined(value) ? value : throw new ArgumentOutOfRangeException(nameof(StrokeJoin), value, "The join is not defined.");
     }
 
+    /// <summary>How the stroke is broken into dashes. Solid by default.</summary>
+    public StrokeDash Dash { get; init; }
+
     /// <summary>Opacity from 0 (invisible) to 1 (opaque).</summary>
     public double Opacity
     {

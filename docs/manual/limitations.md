@@ -11,7 +11,8 @@ PressToShape is in development. These are things you might expect that are not t
 
 ## Appearance
 
-- No dashed strokes, and the stroke cannot be moved to the inside or outside of an outline.
+- The stroke cannot be moved to the inside or outside of an outline.
+- A custom dash pattern has one dash and one gap.
 - No arrowheads, patterns, blend modes, blur or drop shadow.
 - One fill and one stroke per object.
 

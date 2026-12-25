@@ -91,7 +91,7 @@ public sealed class StrokeStyleTests
         return XDocument.Parse(Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF')).Descendants().Single(element => element.Name.LocalName == "rect" && element.Attribute("x") is not null);
     }
 
-    private static Appearance Styled => Appearance.Default with { StrokeCap = StrokeCapType.Square, StrokeJoin = StrokeJoinType.Bevel };
+    private static Appearance Styled => Appearance.Default with { StrokeCap = StrokeCapType.Square, StrokeJoin = StrokeJoinType.Bevel, Dash = StrokeDash.Custom(3, 2) };
 
     [Fact]
     public void ToPath_Shape_KeepsCapAndJoin()
@@ -126,6 +126,62 @@ public sealed class StrokeStyleTests
         Assert.All(shapes, shape => Assert.Equal(Styled, shape.Appearance));
         Assert.NotEmpty(shapes);
     }
+
+    public static TheoryData<StrokeDash> Dashes => [StrokeDash.Solid, StrokeDash.Dashed, StrokeDash.Dotted, StrokeDash.DashDot, StrokeDash.Custom(7.5, 0.1)];
+
+    [Theory]
+    [MemberData(nameof(Dashes))]
+    public void ProjectFile_Dash_SurvivesARoundTrip(StrokeDash dash)
+    {
+        var loaded = ProjectFile.Read(ProjectFile.Write(DocumentWith(Appearance.Default with { Dash = dash }))).Document;
+
+        Assert.Equal(dash, loaded!.Layers[0].Shapes.Single().Appearance.Dash);
+    }
+
+    [Fact]
+    public void ProjectFile_Solid_WritesNoDashEntries()
+    {
+        var json = Encoding.UTF8.GetString(ProjectFile.Write(DocumentWith(Appearance.Default)));
+
+        Assert.DoesNotContain("strokeDash", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("dashLength", json, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("\"custom\"", "\"wavy\"")]
+    [InlineData("\"dashLength\"", "\"other\"")]
+    [InlineData("\"gapLength\"", "\"other\"")]
+    public void ProjectFile_BrokenDash_IsInvalid(string written, string broken)
+    {
+        var bytes = ProjectFile.Write(DocumentWith(Appearance.Default with { Dash = StrokeDash.Custom(3, 2) }));
+        var json = Encoding.UTF8.GetString(bytes).Replace(written, broken, StringComparison.Ordinal);
+
+        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(json));
+
+        Assert.Equal(ProjectFileError.InvalidValue, result.Error);
+    }
+
+    [Theory]
+    [InlineData(StrokeDashType.Dashed, "8 4", null)]
+    [InlineData(StrokeDashType.Dotted, "0 6", "round")]
+    [InlineData(StrokeDashType.DashDot, "8 4 2 4", null)]
+    public void SvgExport_Dash_IsWrittenInStrokeWidths(StrokeDashType type, string pattern, string? linecap)
+    {
+        var dash = type switch
+        {
+            StrokeDashType.Dashed => StrokeDash.Dashed,
+            StrokeDashType.Dotted => StrokeDash.Dotted,
+            _ => StrokeDash.DashDot,
+        };
+
+        var rect = Exported(Appearance.Default with { StrokeWidth = 2, Dash = dash });
+
+        Assert.Equal(pattern, (string?)rect.Attribute("stroke-dasharray"));
+        Assert.Equal(linecap, (string?)rect.Attribute("stroke-linecap"));
+    }
+
+    [Fact]
+    public void SvgExport_Solid_HasNoDashArray() => Assert.Null(Exported(Appearance.Default).Attribute("stroke-dasharray"));
 
     private static Document DocumentWith(Appearance appearance)
     {

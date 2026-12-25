@@ -138,7 +138,8 @@ internal static partial class CanvasScene
             Corners: shape is RectangleShape { EffectiveRadii.IsZero: false } rectangle ? Scaled(rectangle.EffectiveRadii, scale) : null,
             Text: shape is TextShape text ? BuildText(text, scale, measurer) : null,
             StrokeCap: appearance.StrokeCap,
-            StrokeJoin: appearance.StrokeJoin);
+            StrokeJoin: appearance.StrokeJoin,
+            Dash: appearance.Dash);
     }
 
     // The lines are laid out at the size of the document and then scaled, so the line breaks do not change with the zoom.

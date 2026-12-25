@@ -1177,7 +1177,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-124`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-125`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -2393,7 +2393,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:77-77`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:79-79`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2428,7 +2428,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:58-73`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:60-75`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -2663,13 +2663,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:29-47`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:30-49`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp, StrokeDash Dash = default(StrokeDash))` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -2688,6 +2688,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public ScreenMask? Masked { get; init; }` - What a mask group draws. null for every type except PressToShape.App.Workspace.ScreenShapeType.Masked.
 - `public StrokeCapType StrokeCap { get; init; }` - How the open ends of the stroke look.
 - `public StrokeJoinType StrokeJoin { get; init; }` - How the corners of the stroke look.
+- `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes.
 
 **Relationships**
 
@@ -2696,6 +2697,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
 - Depends on (constructor) `PressToShape.Core.Shapes.Paint`
+- Depends on (constructor) `PressToShape.Core.Shapes.StrokeDash`
 - Injected into `PressToShape.App.Workspace.LiveChildOutline`
 
 ## ScreenShapeType (enum)
@@ -3020,13 +3022,13 @@ The math of resizing, rotating and moving the selection and of the Properties fi
 
 `internal sealed record SelectionValues : IEquatable<SelectionValues>`
 
-Source: `src/PressToShape.App/Workspace/SelectionValues.cs:56-96`
+Source: `src/PressToShape.App/Workspace/SelectionValues.cs:59-105`
 
 The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
 
 **Members**
 
-- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity, Mixed<StrokeCapType> StrokeCap, Mixed<StrokeJoinType> StrokeJoin)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
+- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity, Mixed<StrokeCapType> StrokeCap, Mixed<StrokeJoinType> StrokeJoin, Mixed<StrokeDashType> DashType, Mixed<double> DashLength, Mixed<double> GapLength)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
 - `public double X { get; init; }` - Left edge of the frame.
 - `public double Y { get; init; }` - Top edge of the frame.
 - `public double Width { get; init; }` - Width of the frame.
@@ -3039,6 +3041,9 @@ The values the Properties tab shows for a selection. Position and size are those
 - `public Mixed<double> Opacity { get; init; }` - Opacity from 0 to 1.
 - `public Mixed<StrokeCapType> StrokeCap { get; init; }` - How open ends of the stroke look.
 - `public Mixed<StrokeJoinType> StrokeJoin { get; init; }` - How corners of the stroke look.
+- `public Mixed<StrokeDashType> DashType { get; init; }` - The dash style of the stroke.
+- `public Mixed<double> DashLength { get; init; }` - The dash of a custom style, 0 for the other styles.
+- `public Mixed<double> GapLength { get; init; }` - The gap of a custom style, 0 for the other styles.
 - `public SelectionValues? From(IReadOnlyList<Shape> shapes)` - The values of the shapes, or null for an empty list.
 
 **Relationships**

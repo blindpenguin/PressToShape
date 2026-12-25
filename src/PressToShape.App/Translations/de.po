@@ -1883,3 +1883,30 @@ msgstr "Unten"
 
 msgid "Bottom right"
 msgstr "Unten rechts"
+
+msgid "Change stroke dashes"
+msgstr "Strichmuster ändern"
+
+msgid "Dashes"
+msgstr "Strichmuster"
+
+msgid "Solid"
+msgstr "Durchgezogen"
+
+msgid "Dashed"
+msgstr "Gestrichelt"
+
+msgid "Dotted"
+msgstr "Gepunktet"
+
+msgid "Dash-dot"
+msgstr "Strichpunkt"
+
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+msgid "Dash"
+msgstr "Strich"
+
+msgid "Gap"
+msgstr "Lücke"

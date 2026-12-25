@@ -377,8 +377,15 @@ public static partial class ProjectFile
             return false;
         }
 
+        if (!TryReadDash(dto, out var dash))
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has an unknown or invalid stroke dash.");
+            return false;
+        }
+
         appearance = new Appearance
         {
+            Dash = dash,
             Fill = fill,
             Stroke = stroke,
             StrokeWidth = dto.StrokeWidth.Value,
@@ -530,7 +537,45 @@ public static partial class ProjectFile
             StrokeJoinType.Bevel => "bevel",
             _ => null,
         };
+        dto.StrokeDash = appearance.Dash.Type switch
+        {
+            StrokeDashType.Dashed => "dashed",
+            StrokeDashType.Dotted => "dotted",
+            StrokeDashType.DashDot => "dashDot",
+            StrokeDashType.Custom => "custom",
+            _ => null,
+        };
+        if (appearance.Dash.Type == StrokeDashType.Custom)
+        {
+            (dto.DashLength, dto.GapLength) = (appearance.Dash.Dash, appearance.Dash.Gap);
+        }
+
         dto.Opacity = appearance.Opacity;
+    }
+
+    private static bool TryReadDash(ShapeDto dto, out StrokeDash dash)
+    {
+        dash = StrokeDash.Solid;
+        switch (dto.StrokeDash)
+        {
+            case null:
+                return true;
+            case "dashed":
+                dash = StrokeDash.Dashed;
+                return true;
+            case "dotted":
+                dash = StrokeDash.Dotted;
+                return true;
+            case "dashDot":
+                dash = StrokeDash.DashDot;
+                return true;
+            case "custom" when dto.DashLength is >= StrokeDash.MinLength and <= StrokeDash.MaxLength
+                && dto.GapLength is >= StrokeDash.MinLength and <= StrokeDash.MaxLength:
+                dash = StrokeDash.Custom(dto.DashLength.Value, dto.GapLength.Value);
+                return true;
+            default:
+                return false;
+        }
     }
 
     // Union is the default and is not written.

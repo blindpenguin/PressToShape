@@ -53,6 +53,86 @@ public class PropertiesViewModelTests
         new() { X = x, Y = y, Width = w, Height = h, Rotation = rotation, Appearance = appearance ?? Appearance.Default };
 
     [Fact]
+    public void SetStrokeDash_Selection_ChangesAllShapesInOneStep()
+    {
+        var f = new Fixture();
+        var ids = f.Add(Rect(), Rect(200));
+        var steps = f.Steps;
+
+        f.Properties.SetStrokeDashCommand.Execute(StrokeDashType.Dotted);
+
+        Assert.All(ids, id => Assert.Equal(StrokeDash.Dotted, f.Shape(id).Appearance.Dash));
+        Assert.Equal(steps + 1, f.Steps);
+        Assert.Equal(HistoryStepType.ChangeStrokeDash, f.LastStep);
+        Assert.True(f.Properties.IsDottedDash);
+        Assert.False(f.Properties.ShowDashFields);
+        Assert.Equal("Dashes: Dotted", f.Properties.StrokeDashText);
+    }
+
+    [Fact]
+    public void SetStrokeDash_Custom_StartsFromTheStyleOfEachShape_AndShowsMixedFields()
+    {
+        var f = new Fixture();
+        var ids = f.Add(
+            Rect(appearance: Appearance.Default with { Dash = StrokeDash.Dotted }),
+            Rect(200, appearance: Appearance.Default with { Dash = StrokeDash.Dashed }));
+        Assert.Null(f.Properties.StrokeDashValue);
+
+        f.Properties.SetStrokeDashCommand.Execute(StrokeDashType.Custom);
+
+        Assert.Equal([StrokeDash.Custom(1, 2), StrokeDash.Custom(4, 2)], ids.Select(id => f.Shape(id).Appearance.Dash));
+        Assert.True(f.Properties.ShowDashFields);
+        Assert.True(f.Properties.DashLength.IsMixed);
+        Assert.False(f.Properties.GapLength.IsMixed);
+        Assert.Equal("2", f.Properties.GapLength.Text);
+    }
+
+    [Fact]
+    public void GapField_ChangesOnlyTheGapOfEachShape_InOneStep()
+    {
+        var f = new Fixture();
+        var ids = f.Add(
+            Rect(appearance: Appearance.Default with { Dash = StrokeDash.Custom(1, 2) }),
+            Rect(200, appearance: Appearance.Default with { Dash = StrokeDash.Custom(5, 2) }));
+        var steps = f.Steps;
+
+        f.Properties.GapLength.Text = "7";
+        f.Properties.GapLength.Commit();
+
+        Assert.Equal([StrokeDash.Custom(1, 7), StrokeDash.Custom(5, 7)], ids.Select(id => f.Shape(id).Appearance.Dash));
+        Assert.Equal(steps + 1, f.Steps);
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("101")]
+    [InlineData("x")]
+    public void DashField_InvalidInput_KeepsThePreviousValue(string text)
+    {
+        var f = new Fixture();
+        var ids = f.Add(Rect(appearance: Appearance.Default with { Dash = StrokeDash.Custom(3, 2) }));
+
+        f.Properties.DashLength.Text = text;
+        f.Properties.DashLength.Commit();
+
+        Assert.Equal(StrokeDash.Custom(3, 2), f.Shape(ids[0]).Appearance.Dash);
+        Assert.Equal("3", f.Properties.DashLength.Text);
+    }
+
+    [Fact]
+    public void SetStrokeDash_NothingSelected_SetsTheStyleOfTheNextShapes()
+    {
+        var f = new Fixture();
+
+        f.Properties.SetStrokeDashCommand.Execute(StrokeDashType.Custom);
+        f.Properties.DashLength.Text = "9";
+        f.Properties.DashLength.Commit();
+
+        Assert.Equal(StrokeDash.Custom(9, 2), f.State.DefaultAppearance.Dash);
+        Assert.True(f.Properties.ShowDashFields);
+    }
+
+    [Fact]
     public void SetStrokeCap_Selection_ChangesAllShapesInOneStep()
     {
         var f = new Fixture();

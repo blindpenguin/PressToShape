@@ -165,6 +165,35 @@ public class DocumentExporterTests
     private static GroupShape Clipped() =>
         new() { Children = [Square(0, 0, 20), Square(0, 0, 10)], Mask = new MaskSettings { Type = MaskType.Clipping } };
 
+    // A line of width 4 from x = 0 to the right, so the lengths of a pattern are four times their number in pixels.
+    [Theory]
+    [InlineData((int)StrokeDashType.Dashed, (int)StrokeCapType.Flat, new[] { 8, 28 }, new[] { 20 })]
+    [InlineData((int)StrokeDashType.Dotted, (int)StrokeCapType.Flat, new[] { 0, 12, 24 }, new[] { 6, 18 })]
+    [InlineData((int)StrokeDashType.DashDot, (int)StrokeCapType.Flat, new[] { 8, 26, 44 }, new[] { 20, 32 })]
+    [InlineData((int)StrokeDashType.DashDot, (int)StrokeCapType.Round, new[] { 8, 23 }, new[] { 20, 28 })]
+    public void Picture_Dashes_HaveGaps_AndDotsAreDrawn(int type, int cap, int[] drawn, int[] empty)
+    {
+        var dash = (StrokeDashType)type switch
+        {
+            StrokeDashType.Dashed => StrokeDash.Dashed,
+            StrokeDashType.Dotted => StrokeDash.Dotted,
+            _ => StrokeDash.DashDot,
+        };
+        var line = new RectangleShape
+        {
+            Id = Guid.NewGuid(),
+            Y = 10,
+            Width = 60,
+            Height = 0,
+            Appearance = new Appearance { Stroke = Red, StrokeWidth = 4, StrokeCap = (StrokeCapType)cap, Dash = dash },
+        };
+        var document = Document.Create("Layer 1").WithArtboardSize(60, 20);
+        document = document.AddShape(document.Layers[0].Id, line);
+
+        Assert.All(drawn, x => Assert.Equal((x, RedPixel), (x, Pixel(document, 60, 20, true, x, 10))));
+        Assert.All(empty, x => Assert.Equal((x, Nothing), (x, Pixel(document, 60, 20, true, x, 10))));
+    }
+
     private static RectangleShape Square(double x, double y, double size) => new()
     {
         Id = Guid.NewGuid(),

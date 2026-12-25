@@ -115,6 +115,7 @@ internal static class HistoryStepNames
         HistoryStepType.MakeClipGroup => N("Make clip group"),
         HistoryStepType.DrawBrush => N("Brush stroke"),
         HistoryStepType.ChangeArtboardSize => N("Change artboard size"),
+        HistoryStepType.ChangeStrokeDash => N("Change stroke dashes"),
         HistoryStepType.RotateQuarter => N("Rotate 90°"),
         HistoryStepType.Flip => N("Flip"),
         HistoryStepType.AlignShapes => N("Align"),

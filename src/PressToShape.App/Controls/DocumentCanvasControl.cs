@@ -1004,7 +1004,9 @@ internal sealed partial class DocumentCanvasControl : Control
     private static ImmutablePen DocumentPen(IImmutableBrush? brush, ScreenShape shape) => new(
         brush,
         shape.StrokeWidth,
-        lineCap: shape.StrokeCap switch
+        // Avalonia's dash lengths are multiples of the pen width, as the lengths of a StrokeDash are.
+        dashStyle: shape.Dash.Pattern(shape.StrokeCap) is { Count: > 0 } pattern ? new ImmutableDashStyle(pattern, 0) : null,
+        lineCap: shape.Dash.CapFor(shape.StrokeCap) switch
         {
             StrokeCapType.Round => PenLineCap.Round,
             StrokeCapType.Square => PenLineCap.Square,

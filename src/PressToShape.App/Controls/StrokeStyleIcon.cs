@@ -6,8 +6,8 @@ using PressToShape.Core.Shapes;
 namespace PressToShape.App.Controls;
 
 /// <summary>
-/// Pictures a stroke cap as the end of a thick line, or a stroke join as its corner. Without a value it shows a dash, for shapes that
-/// differ. All measures are parts of the control's size.
+/// Pictures a stroke cap as the end of a thick line, a stroke join as its corner, or a dash style as a line. Without a value it shows a short
+/// dash, for shapes that differ. All measures are parts of the control's size.
 /// </summary>
 internal sealed class StrokeStyleIcon : Control
 {
@@ -19,7 +19,7 @@ internal sealed class StrokeStyleIcon : Control
 
     static StrokeStyleIcon() => AffectsRender<StrokeStyleIcon>(ValueProperty, ForegroundProperty, GuideProperty);
 
-    /// <summary>A <see cref="StrokeCapType"/>, a <see cref="StrokeJoinType"/> or <c>null</c>.</summary>
+    /// <summary>A <see cref="StrokeCapType"/>, a <see cref="StrokeJoinType"/>, a <see cref="StrokeDashType"/> or <c>null</c>.</summary>
     public object? Value
     {
         get => GetValue(ValueProperty);
@@ -60,9 +60,37 @@ internal sealed class StrokeStyleIcon : Control
                     _ => PenLineJoin.Miter,
                 }, new Point(size * 0.25, size), new Point(size * 0.25, size * 0.25), new Point(size, size * 0.25));
                 break;
+            case StrokeDashType type:
+                DrawDashes(context, type, size);
+                break;
             default:
                 context.DrawLine(new Pen(Foreground, size * 0.12), new Point(size * 0.25, size * 0.5), new Point(size * 0.75, size * 0.5));
                 break;
+        }
+    }
+
+    // Shorter patterns than the drawn ones, so that more than one dash fits the icon.
+    private void DrawDashes(DrawingContext context, StrokeDashType type, double size)
+    {
+        double[]? pattern = type switch
+        {
+            StrokeDashType.Dashed or StrokeDashType.Custom => [3, 2],
+            StrokeDashType.Dotted => [0, 2],
+            StrokeDashType.DashDot => [3, 1.5, 1, 1.5],
+            _ => null,
+        };
+        var cap = type == StrokeDashType.Dotted ? PenLineCap.Round : PenLineCap.Flat;
+        var pen = new Pen(Foreground, size * 0.12, pattern is null ? null : new DashStyle(pattern, 0), cap);
+        var y = type == StrokeDashType.Custom ? size * 0.35 : size * 0.5;
+        context.DrawLine(pen, new Point(size * 0.05, y), new Point(size * 0.95, y));
+
+        // Custom has a ruler below the dashes: the lengths are the user's.
+        if (type == StrokeDashType.Custom)
+        {
+            var guide = new Pen(Guide, 1);
+            context.DrawLine(guide, new Point(size * 0.05, size * 0.75), new Point(size * 0.95, size * 0.75));
+            context.DrawLine(guide, new Point(size * 0.05, size * 0.6), new Point(size * 0.05, size * 0.9));
+            context.DrawLine(guide, new Point(size * 0.95, size * 0.6), new Point(size * 0.95, size * 0.9));
         }
     }
 

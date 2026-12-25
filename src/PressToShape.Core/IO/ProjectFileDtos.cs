@@ -114,6 +114,20 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? StrokeJoin { get; set; }
 
+    // Optional: "dashed", "dotted", "dashDot" or "custom", written only when the stroke is not solid.
+    [JsonPropertyName("strokeDash")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? StrokeDash { get; set; }
+
+    // In stroke widths, both written for a custom dash only.
+    [JsonPropertyName("dashLength")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? DashLength { get; set; }
+
+    [JsonPropertyName("gapLength")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? GapLength { get; set; }
+
     [JsonPropertyName("opacity")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? Opacity { get; set; }

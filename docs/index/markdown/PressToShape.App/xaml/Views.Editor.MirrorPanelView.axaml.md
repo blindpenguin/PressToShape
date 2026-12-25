@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.MirrorPanelView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.MirrorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:405 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:405)
+- `T:PressToShape.App.ViewModels.Editor.MirrorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:436 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:436)
 - `T:PressToShape.App.ViewModels.Editor.MirrorPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/MirrorPanelView.axaml:1)
 
 ## Bindings

@@ -53,6 +53,9 @@ internal readonly record struct Mixed<T>(T Value, bool IsMixed)
 /// <param name="Opacity">Opacity from 0 to 1.</param>
 /// <param name="StrokeCap">How open ends of the stroke look.</param>
 /// <param name="StrokeJoin">How corners of the stroke look.</param>
+/// <param name="DashType">The dash style of the stroke.</param>
+/// <param name="DashLength">The dash of a custom style, 0 for the other styles.</param>
+/// <param name="GapLength">The gap of a custom style, 0 for the other styles.</param>
 internal sealed record SelectionValues(
     double X,
     double Y,
@@ -65,7 +68,10 @@ internal sealed record SelectionValues(
     Mixed<double> StrokeWidth,
     Mixed<double> Opacity,
     Mixed<StrokeCapType> StrokeCap,
-    Mixed<StrokeJoinType> StrokeJoin)
+    Mixed<StrokeJoinType> StrokeJoin,
+    Mixed<StrokeDashType> DashType,
+    Mixed<double> DashLength,
+    Mixed<double> GapLength)
 {
     /// <summary>The values of the shapes, or <c>null</c> for an empty list.</summary>
     public static SelectionValues? From(IReadOnlyList<Shape> shapes)
@@ -91,6 +97,9 @@ internal sealed record SelectionValues(
             Mixed<double>.Of(leaves.Select(s => s.Appearance.StrokeWidth)),
             Mixed<double>.Of(leaves.Select(s => s.Appearance.Opacity)),
             Mixed<StrokeCapType>.Of(leaves.Select(s => s.Appearance.StrokeCap)),
-            Mixed<StrokeJoinType>.Of(leaves.Select(s => s.Appearance.StrokeJoin)));
+            Mixed<StrokeJoinType>.Of(leaves.Select(s => s.Appearance.StrokeJoin)),
+            Mixed<StrokeDashType>.Of(leaves.Select(s => s.Appearance.Dash.Type)),
+            Mixed<double>.Of(leaves.Select(s => s.Appearance.Dash.Dash)),
+            Mixed<double>.Of(leaves.Select(s => s.Appearance.Dash.Gap)));
     }
 }

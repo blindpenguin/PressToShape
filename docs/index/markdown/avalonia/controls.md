@@ -163,7 +163,7 @@ none found
 ## StrokeStyleIcon
 
 `T:PressToShape.App.Controls.StrokeStyleIcon` at src/PressToShape.App/Controls/StrokeStyleIcon.cs:12, base `Control`.
-Pictures a stroke cap as the end of a thick line, or a stroke join as its corner. Without a value it shows a dash, for shapes that differ. All measures are parts of the control's size.
+Pictures a stroke cap as the end of a thick line, a stroke join as its corner, or a dash style as a line. Without a value it shows a short dash, for shapes that differ. All measures are parts of the control's size.
 
 **Properties**
 

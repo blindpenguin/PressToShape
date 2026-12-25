@@ -319,4 +319,7 @@ public enum HistoryStepType
 
     /// <summary>The size of the artboard was changed.</summary>
     ChangeArtboardSize,
+
+    /// <summary>The dashes of strokes were changed.</summary>
+    ChangeStrokeDash,
 }

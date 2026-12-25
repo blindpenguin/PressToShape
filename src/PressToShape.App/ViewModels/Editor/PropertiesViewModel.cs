@@ -72,6 +72,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Height = new NumberFieldViewModel(localizer, 0, MaxCoordinate, value => Transform(HistoryStepType.ChangeSize, (shapes, frame) => SelectionTransforms.SetSize(shapes, frame, null, value, KeepProportions)));
         Rotation = new NumberFieldViewModel(localizer, -MaxCoordinate, MaxCoordinate, value => Transform(HistoryStepType.ChangeRotation, (shapes, frame) => SelectionTransforms.SetRotation(shapes, frame, value)));
         StrokeWidth = new NumberFieldViewModel(localizer, 0, MaxStrokeWidth, value => _editor.Apply(HistoryStepType.ChangeStrokeWidth, shape => shape with { Appearance = shape.Appearance with { StrokeWidth = value } }));
+        DashLength = new NumberFieldViewModel(localizer, StrokeDash.MinLength, StrokeDash.MaxLength, value => SetDashLength(value, null));
+        GapLength = new NumberFieldViewModel(localizer, StrokeDash.MinLength, StrokeDash.MaxLength, value => SetDashLength(null, value));
         OpacityPercent = new NumberFieldViewModel(localizer, 0, 100, value => _editor.Apply(HistoryStepType.ChangeOpacity, shape => shape with { Appearance = shape.Appearance with { Opacity = value / 100 } }));
 
         LinkedRadius = new NumberFieldViewModel(localizer, 0, MaxCoordinate, value => SetRadius(null, value));
@@ -154,7 +156,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         Generator?.CommitPendingEdits();
         Mirror?.CommitPendingEdits();
-        foreach (var field in new[] { BrushWidth, BrushSmoothing, LineWidth, X, Y, Width, Height, Rotation, StrokeWidth, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
+        foreach (var field in new[] { BrushWidth, BrushSmoothing, LineWidth, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
             {
@@ -456,7 +458,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             Stroke.SetEnabled(true);
             Fill.SetValue(defaults.Fill, false);
             Stroke.SetValue(defaults.Stroke, false);
-            ShowStrokeStyle(defaults.StrokeCap, defaults.StrokeJoin);
+            ShowStrokeStyle(defaults.StrokeCap, defaults.StrokeJoin, defaults.Dash.Type, defaults.Dash.Dash, false, defaults.Dash.Gap, false);
             ResetTransformCommand.NotifyCanExecuteChanged();
             return;
         }
@@ -476,7 +478,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Stroke.SetEnabled(true);
         Fill.SetValue(values.Fill.Value, values.Fill.IsMixed);
         Stroke.SetValue(values.Stroke.Value, values.Stroke.IsMixed);
-        ShowStrokeStyle(values.StrokeCap.IsMixed ? null : values.StrokeCap.Value, values.StrokeJoin.IsMixed ? null : values.StrokeJoin.Value);
+        ShowStrokeStyle(
+            values.StrokeCap.IsMixed ? null : values.StrokeCap.Value,
+            values.StrokeJoin.IsMixed ? null : values.StrokeJoin.Value,
+            values.DashType.IsMixed ? null : values.DashType.Value,
+            values.DashLength.Value,
+            values.DashLength.IsMixed,
+            values.GapLength.Value,
+            values.GapLength.IsMixed);
         ResetTransformCommand.NotifyCanExecuteChanged();
     }
 

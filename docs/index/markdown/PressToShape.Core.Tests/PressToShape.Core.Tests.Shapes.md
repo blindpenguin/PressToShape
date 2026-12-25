@@ -607,11 +607,27 @@ _(no documentation)_
 - `public void RotatedBounds_ContainTheTurnedCorners()` - _(no documentation)_
 - `public void Document_HitTest_FindsARotatedShapeWhereItIs()` - _(no documentation)_
 
+## StrokeDashTests (class)
+
+`public sealed class StrokeDashTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/StrokeDashTests.cs:7-50`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Default_IsSolid_WithoutAPattern()` - _(no documentation)_
+- `public void DashDot_TheDotFollowsTheCap(StrokeCapType cap, double[] pattern)` - _(no documentation)_
+- `public void Dashed_AndDotted_HaveTheirPatterns_AndDotsAreRound()` - _(no documentation)_
+- `public void ToCustom_StartsWithTheLengthsOfTheStyleBefore()` - _(no documentation)_
+- `public void Custom_OutsideTheLimits_Throws(double dash, double gap)` - _(no documentation)_
+
 ## StrokeStyleTests (class)
 
 `public sealed class StrokeStyleTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/StrokeStyleTests.cs:14-136`
+Source: `tests/PressToShape.Core.Tests/Shapes/StrokeStyleTests.cs:14-192`
 
 _(no documentation)_
 
@@ -627,6 +643,12 @@ _(no documentation)_
 - `public void ToPath_Shape_KeepsCapAndJoin()` - _(no documentation)_
 - `public void GeneratorCopies_Source_KeepsCapAndJoin()` - _(no documentation)_
 - `public void MirrorGeometry_Source_KeepsCapAndJoin()` - _(no documentation)_
+- `public TheoryData<StrokeDash> Dashes { get; }` - _(no documentation)_
+- `public void ProjectFile_Dash_SurvivesARoundTrip(StrokeDash dash)` - _(no documentation)_
+- `public void ProjectFile_Solid_WritesNoDashEntries()` - _(no documentation)_
+- `public void ProjectFile_BrokenDash_IsInvalid(string written, string broken)` - _(no documentation)_
+- `public void SvgExport_Dash_IsWrittenInStrokeWidths(StrokeDashType type, string pattern, string? linecap)` - _(no documentation)_
+- `public void SvgExport_Solid_HasNoDashArray()` - _(no documentation)_
 
 ## TextShapeTests (class)
 

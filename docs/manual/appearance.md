@@ -4,11 +4,23 @@ The **Appearance** section of the Properties panel sets **Fill**, **Stroke**, **
 
 ## Line ends and corners
 
-The two buttons below **Stroke width** set **Stroke cap** (how open lines end: **Flat**, **Round** or **Square**) and **Stroke join** (how corners look: **Sharp**, **Round** or **Beveled**). A square end reaches half the stroke width past the end point, as a round one does. Each button pictures the current choice, or a dash if the selected shapes differ.
+The first two buttons below **Stroke width** set **Stroke cap** (how open lines end: **Flat**, **Round** or **Square**) and **Stroke join** (how corners look: **Sharp**, **Round** or **Beveled**). A square end reaches half the stroke width past the end point, as a round one does. Each button pictures the current choice, or a short dash if the selected shapes differ.
+
+The third button, **Dashes**, breaks the stroke up:
+
+| Choice | Looks |
+|---|---|
+| **Solid** | An unbroken line, as new shapes start. |
+| **Dashed** | Dashes four stroke widths long with gaps of two. |
+| **Dotted** | Round dots, two stroke widths apart, whatever the cap is. |
+| **Dash-dot** | A dash and a dot in turn. The dot is round with a round cap and square otherwise. |
+| **Custom** | Your own **Dash** and **Gap**, in the fields that appear below the buttons (0.1 to 100). |
+
+All lengths are multiples of the stroke width, so a thicker line keeps its look. A round or square cap also ends every dash, which makes the dashes longer and the gaps shorter.
 
 ## Copy and paste an appearance
 
-**Edit > Copy Appearance** (`Ctrl+Alt+C`) takes the look of the selected shape, text or live shape: fill, stroke, stroke width, cap, join and opacity. **Edit > Paste Appearance** (`Ctrl+Alt+V`) gives it to everything that is selected. In a group or mirror each shape inside gets it, and in a generator its source shapes. Locked and hidden objects stay as they are.
+**Edit > Copy Appearance** (`Ctrl+Alt+C`) takes the look of the selected shape, text or live shape: fill, stroke, stroke width, cap, join, dashes and opacity. **Edit > Paste Appearance** (`Ctrl+Alt+V`) gives it to everything that is selected. In a group or mirror each shape inside gets it, and in a generator its source shapes. Locked and hidden objects stay as they are.
 
 A group, mirror, generator or mask group has no single look to copy: double-click into it and select one shape. The copied look is kept apart from copied objects and stays until the app is closed. Both commands are in the desktop layout only.
 

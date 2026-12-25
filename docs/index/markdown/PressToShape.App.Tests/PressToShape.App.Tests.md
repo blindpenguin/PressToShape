@@ -2226,7 +2226,7 @@ _(no documentation)_
 
 `public class DocumentExporterTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentExporterTests.cs:22-225`
+Source: `tests/PressToShape.App.Tests/DocumentExporterTests.cs:22-254`
 
 _(no documentation)_
 
@@ -2244,6 +2244,7 @@ _(no documentation)_
 - `public void Pdf_HasOnePageOfTheArtboardSize()` - _(no documentation)_
 - `public void Pdf_MaskGroup_IsStoredAt300Dpi()` - _(no documentation)_
 - `public void Preview_GivesAPictureAndTheSizeOfTheFile(int type)` - _(no documentation)_
+- `public void Picture_Dashes_HaveGaps_AndDotsAreDrawn(int type, int cap, int[] drawn, int[] empty)` - _(no documentation)_
 
 ## DocumentFileServiceNewTests (class)
 
@@ -5838,12 +5839,17 @@ _(no documentation)_
 
 `public class PropertiesViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-848`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-928`
 
 _(no documentation)_
 
 **Members**
 
+- `public void SetStrokeDash_Selection_ChangesAllShapesInOneStep()` - _(no documentation)_
+- `public void SetStrokeDash_Custom_StartsFromTheStyleOfEachShape_AndShowsMixedFields()` - _(no documentation)_
+- `public void GapField_ChangesOnlyTheGapOfEachShape_InOneStep()` - _(no documentation)_
+- `public void DashField_InvalidInput_KeepsThePreviousValue(string text)` - _(no documentation)_
+- `public void SetStrokeDash_NothingSelected_SetsTheStyleOfTheNextShapes()` - _(no documentation)_
 - `public void SetStrokeCap_Selection_ChangesAllShapesInOneStep()` - _(no documentation)_
 - `public void StrokeJoin_ShapesDiffer_ShowsMixed()` - _(no documentation)_
 - `public void SetStrokeJoin_NothingSelected_ChangesTheDefaultWithoutAStep()` - _(no documentation)_

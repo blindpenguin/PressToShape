@@ -233,7 +233,7 @@
                 <controls:CollapsibleSection Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                         <!-- A grid of their own, so that no space is left when a generator hides them. -->
-                        <Grid Grid.Row="0" Grid.ColumnSpan="3" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8"
+                        <Grid Grid.Row="0" Grid.ColumnSpan="3" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8"
                               IsVisible="{Binding ShowFillAndStroke}">
                             <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Fill'}" />
                             <Button x:Name="FillSwatchButton" Grid.Row="0" Grid.Column="1" Classes="swatchButton" IsEnabled="{Binding Fill.IsEnabled}"
@@ -357,9 +357,40 @@
                                     <controls:StrokeStyleIcon Value="{Binding StrokeJoinValue}" Foreground="{DynamicResource TextPrimaryBrush}" Guide="{DynamicResource AppAccentBrush}"
                                                               Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                                 </Button>
+                                <Button Classes="icon" ToolTip.Tip="{Binding StrokeDashText}" AutomationProperties.Name="{Binding StrokeDashText}">
+                                    <Button.Flyout>
+                                        <MenuFlyout>
+                                            <MenuItem Header="{loc:T 'Solid'}" ToggleType="Radio" IsChecked="{Binding IsSolidDash, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeDashCommand}" CommandParameter="{x:Static coreShapes:StrokeDashType.Solid}" />
+                                            <MenuItem Header="{loc:T 'Dashed'}" ToggleType="Radio" IsChecked="{Binding IsDashedDash, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeDashCommand}" CommandParameter="{x:Static coreShapes:StrokeDashType.Dashed}" />
+                                            <MenuItem Header="{loc:T 'Dotted'}" ToggleType="Radio" IsChecked="{Binding IsDottedDash, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeDashCommand}" CommandParameter="{x:Static coreShapes:StrokeDashType.Dotted}" />
+                                            <MenuItem Header="{loc:T 'Dash-dot'}" ToggleType="Radio" IsChecked="{Binding IsDashDotDash, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeDashCommand}" CommandParameter="{x:Static coreShapes:StrokeDashType.DashDot}" />
+                                            <MenuItem Header="{loc:T 'Custom'}" ToggleType="Radio" IsChecked="{Binding IsCustomDash, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeDashCommand}" CommandParameter="{x:Static coreShapes:StrokeDashType.Custom}" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                    <controls:StrokeStyleIcon Value="{Binding StrokeDashValue}" Foreground="{DynamicResource TextPrimaryBrush}" Guide="{DynamicResource AppAccentBrush}"
+                                                              Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                </Button>
                             </StackPanel>
 
-                            <local:GradientView Grid.Row="4" Grid.ColumnSpan="3" DataContext="{Binding Gradient}" />
+                            <StackPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowDashFields}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="secondary" Text="{loc:T 'Dash'}" />
+                                    <TextBox Classes="field" Width="64" Text="{Binding DashLength.Text}" IsEnabled="{Binding DashLength.IsEnabled}" Tag="{Binding DashLength}"
+                                             AutomationProperties.Name="{loc:T 'Dash'}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="secondary" Text="{loc:T 'Gap'}" />
+                                    <TextBox Classes="field" Width="64" Text="{Binding GapLength.Text}" IsEnabled="{Binding GapLength.IsEnabled}" Tag="{Binding GapLength}"
+                                             AutomationProperties.Name="{loc:T 'Gap'}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <local:GradientView Grid.Row="5" Grid.ColumnSpan="3" DataContext="{Binding Gradient}" />
                         </Grid>
 
                         <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Palette'}" VerticalAlignment="Top" Margin="0,2,0,0" />
