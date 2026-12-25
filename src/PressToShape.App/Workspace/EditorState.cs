@@ -145,6 +145,9 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>The filled brush stroke that is being drawn, or <c>null</c>. A line stroke is shown as the <see cref="Draft"/>. Not part of the document.</summary>
     [ObservableProperty] public partial BrushPreview? BrushStroke { get; set; }
 
+    /// <summary>What the canvas shows instead of <see cref="Document"/> while a result is tried out, or <c>null</c>. Not part of the document.</summary>
+    [ObservableProperty] public partial Document? PreviewDocument { get; set; }
+
     /// <summary>The selection box that is being dragged, in document units, or <c>null</c>. Not part of the document.</summary>
     [ObservableProperty] public partial SelectionBox? SelectionBox { get; set; }
 

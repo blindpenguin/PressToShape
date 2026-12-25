@@ -94,7 +94,7 @@ Shows the new document dialog inside the layout. It is closed by Create, Open, C
 
 `internal sealed class OverflowMenuViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19-147`
+Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19-149`
 
 The "..." menu of the tablet toolbar: the file actions, the edit actions, group, arrange, the path operations, lock and hide, the preferences and the language. It uses the same texts as the desktop menus (so the translations are shared) and the same commands, shown without Alt keys and shortcut texts through PressToShape.App.ViewModels.Desktop.MenuItemViewModel.PlainHeader. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). An item without a command, or whose command cannot run, is disabled.
 
@@ -266,7 +266,7 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-184`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-189`
 
 Root of the tablet layout. Adds the compact toolbar with its overflow menu, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 

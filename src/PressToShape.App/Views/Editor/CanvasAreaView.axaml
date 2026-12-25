@@ -102,6 +102,7 @@
                 <local:CountStepperView DataContext="{Binding Steppers.Side}" />
                 <local:GeneratorBarView DataContext="{Binding Bar}" />
             </Canvas>
+            <local:SimplifyBarView DataContext="{Binding SimplifyBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
             <!-- The ring context menu. It fills the viewport while it is open, so the canvas does not get pointer input then. -->
             <controls:RingMenuControl x:Name="RingMenu"
                                       DataContext="{Binding Ring}"

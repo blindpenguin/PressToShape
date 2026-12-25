@@ -83,6 +83,8 @@ internal static class HistoryStepNames
         HistoryStepType.Combine => N("Combine"),
         HistoryStepType.BreakApart => N("Break apart"),
         HistoryStepType.ConvertToPath => N("Convert to path"),
+        HistoryStepType.StrokeToPath => N("Stroke to path"),
+        HistoryStepType.SimplifyPath => N("Simplify path"),
         HistoryStepType.ReverseDirection => N("Reverse direction"),
         HistoryStepType.CreateText => N("Create text"),
         HistoryStepType.EditText => N("Edit text"),

@@ -1910,3 +1910,21 @@ msgstr "Strich"
 
 msgid "Gap"
 msgstr "Lücke"
+
+msgid "_Stroke to Path"
+msgstr "_Kontur in Pfad umwandeln"
+
+msgid "Stroke to path"
+msgstr "Kontur in Pfad"
+
+msgid "Simplify path"
+msgstr "Pfad vereinfachen"
+
+msgid "Si_mplify"
+msgstr "Verein_fachen"
+
+msgid "Strength"
+msgstr "Stärke"
+
+msgid "Nodes: {0} → {1}"
+msgstr "Knoten: {0} → {1}"

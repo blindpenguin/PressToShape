@@ -1,3 +1,4 @@
+using PressToShape.Core.History;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,6 +30,17 @@ internal static class Shots
         new("mirrors", "landscape.p2s", Select("Balloon")),
         new("generators", "landscape.p2s", Select("Left trees")),
         new("files-export", "landscape.p2s", Dialog: ExportDialog),
+        new("drawing-simplify", "landscape.p2s", shell =>
+        {
+            // A line with many nodes, as the Brush draws them.
+            var line = PathShape.Create([.. Enumerable.Range(0, 80).Select(i => new DocumentNode(100 + i * 13, 180 + 70 * Math.Sin(i / 9.0)))]) with
+            {
+                Appearance = Appearance.Default with { Fill = null, StrokeWidth = 6 },
+            };
+            shell.State.Edit(HistoryStepType.DrawBrush, document => document.AddShape(shell.State.ActiveLayerId, line));
+            shell.State.SetSelection([line.Id]);
+            _ = shell.Simplification.StartAsync();
+        }),
         new("files-document-settings", "landscape.p2s", Dialog: DocumentSettingsDialog),
     ];
 

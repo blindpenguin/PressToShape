@@ -42,7 +42,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <param name="time">The clock for the double-tap of a finger. Defaults to the system clock, tests pass their own.</param>
     /// <param name="ring">The ring context menu of the canvas. The shell passes it (it needs the localizer). Without one the canvas has no ring menu.</param>
     /// <param name="localizer">Gives the number format of the labels. Without one the numbers are formatted without a language.</param>
-    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null)
+    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null)
     {
         Ring = ring;
         TextMeasurer = textMeasurer;
@@ -54,6 +54,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _interaction = new CanvasInteraction(_state, textMeasurer);
         Steppers = new CountSteppersViewModel(_state, this, localizer);
         Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
+        SimplifyBar = simplify is not null && localizer is not null ? new SimplifyBarViewModel(simplify, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
         _state.Brush.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
@@ -88,8 +89,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The floating bar of a selected generator, or <c>null</c> when the canvas was made without one.</summary>
     public GeneratorBarViewModel? Bar { get; }
 
+    public SimplifyBarViewModel? SimplifyBar { get; }
+
     /// <summary>The document the canvas draws.</summary>
-    public Document Document => _state.Document;
+    public Document Document => _state.PreviewDocument ?? _state.Document;
 
     /// <summary>The shape that is being drawn, in screen space, or <c>null</c>.</summary>
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
@@ -593,6 +596,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return OpenContextMenuFromKeyboard();
         }
 
+        if (key == CanvasKey.Escape && SimplifyBar?.TryCancel() == true)
+        {
+            return true;
+        }
+
         if (key == CanvasKey.Escape && Steppers.CancelHold())
         {
             return true;
@@ -903,6 +911,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.ColorPick):
                 OnPropertyChanged(nameof(CursorType));
+                break;
+            case nameof(EditorState.PreviewDocument):
+                OnPropertyChanged(nameof(Document));
                 break;
             case nameof(EditorState.BrushStroke):
                 OnPropertyChanged(nameof(BrushStroke));

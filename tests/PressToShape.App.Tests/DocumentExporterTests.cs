@@ -162,6 +162,62 @@ public class DocumentExporterTests
         Assert.Equal(new PixelSize(1024, 1024), preview.Picture!.PixelSize);
     }
 
+    // Stroke to Path must look like the drawn stroke: the same corners, ends and places of the dashes.
+    [Theory]
+    [InlineData("rectangle")]
+    [InlineData("rounded")]
+    [InlineData("ellipse")]
+    public void Picture_StrokeTurnedIntoAPath_LooksLikeTheStroke(string type)
+    {
+        var appearance = new Appearance { Stroke = Red, StrokeWidth = 6, Dash = StrokeDash.Custom(3, 2) };
+        Shape shape = type switch
+        {
+            "ellipse" => new EllipseShape { Id = Guid.NewGuid(), X = 20, Y = 20, Width = 160, Height = 100, Appearance = appearance },
+            _ => new RectangleShape
+            {
+                Id = Guid.NewGuid(),
+                X = 20,
+                Y = 20,
+                Width = 160,
+                Height = 100,
+                Radii = type == "rounded" ? new CornerRadii(30, 30, 30, 30) : default,
+                Appearance = appearance,
+            },
+        };
+        var document = Document.Create("Layer 1").WithArtboardSize(200, 140);
+        document = document.AddShape(document.Layers[0].Id, shape);
+        var outlined = PathShapeOperations.StrokeToPath(document, [shape.Id], Guid.NewGuid).Document!;
+
+        var (different, painted) = Compare(document, outlined, 200, 140);
+
+        // Only the soft pixels along the edges may differ.
+        Assert.True(different < painted / 20, $"{different} of {painted} pixels differ");
+    }
+
+    // The number of pixels that are clearly different, and of those the first picture paints.
+    private static (int Different, int Painted) Compare(Document first, Document second, int width, int height)
+    {
+        var options = new ExportOptions(ExportFormat.Png, width, height, true, 100);
+        var (a, b) = (Export(first, options), Export(second, options));
+        return HeadlessUi.Run(() =>
+        {
+            using var one = new Bitmap(new MemoryStream(a));
+            using var two = new Bitmap(new MemoryStream(b));
+            var (different, painted) = (0, 0);
+            for (var y = 0; y < height; y++)
+            {
+                for (var x = 0; x < width; x++)
+                {
+                    var (before, after) = (Read(one, x, y).A, Read(two, x, y).A);
+                    painted += before > 127 ? 1 : 0;
+                    different += Math.Abs(before - after) > 127 ? 1 : 0;
+                }
+            }
+
+            return (different, painted);
+        });
+    }
+
     private static GroupShape Clipped() =>
         new() { Children = [Square(0, 0, 20), Square(0, 0, 10)], Mask = new MaskSettings { Type = MaskType.Clipping } };
 

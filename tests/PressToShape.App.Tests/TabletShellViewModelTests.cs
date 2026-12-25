@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using PressToShape.Core.History;
+using PressToShape.Core.Shapes;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels;
@@ -345,6 +347,23 @@ public class TabletShellViewModelTests
         Assert.False(left);
         Assert.False(f.Shell.Column.HasOpenFlyout);
         Assert.True(f.Shell.Panel.IsOpen);
+        Assert.Empty(f.Messages.Questions);
+        Assert.Equal(0, f.Shutdown.Calls);
+    }
+
+    [Fact]
+    public async Task Back_WhileSimplifyIsOpen_ClosesOnlyTheBar()
+    {
+        var f = new Fixture();
+        var path = PathShape.Create([new DocumentNode(0, 0), new DocumentNode(5, 0), new DocumentNode(10, 0)]);
+        f.Shell.State.Edit(HistoryStepType.DrawPath, d => d.AddShape(f.Shell.State.ActiveLayerId, path));
+        f.Shell.State.SetSelection([path.Id]);
+        await f.Shell.Simplification.StartAsync();
+
+        var left = await f.Shell.RequestBackAsync();
+
+        Assert.False(left);
+        Assert.False(f.Shell.Simplification.IsOpen);
         Assert.Empty(f.Messages.Questions);
         Assert.Equal(0, f.Shutdown.Calls);
     }

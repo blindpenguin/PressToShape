@@ -357,6 +357,20 @@ The settings with the category list at the side. Used in the desktop window.
 - `public SettingsView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## SimplifyBarView (class)
+
+`public partial class SimplifyBarView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/SimplifyBarView.axaml.cs:7-24`
+
+_(no documentation)_
+
+**Members**
+
+- `public SimplifyBarView()` - _(no documentation)_
+- `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## SnappingSettingsPageView (class)
 
 `public partial class SnappingSettingsPageView : UserControl`

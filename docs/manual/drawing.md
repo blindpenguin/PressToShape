@@ -71,6 +71,25 @@ Choose **Node / Curve** (`N`) or **Direct Select** (`A`) and click a path. Its n
 
 A rectangle or an ellipse turns into a path the first time you edit its nodes.
 
+## Simplify a path
+
+A path drawn by hand often has more nodes than it needs. Select one or more paths and choose **Path > Simplify**. A bar appears over the canvas:
+
+![The Simplify bar over the canvas, with the strength slider and the node count](images/drawing-simplify.png)
+
+- Drag the slider to remove more. The canvas shows the result and the bar the number of nodes before and after. The strongest setting lets a line move by 2% of the path's size.
+- **Apply** keeps the result, **Cancel** or `Escape` leaves the paths as they were. Selecting something else or changing the tool also cancels.
+
+Sharp corners and the ends of open lines stay where they are.
+
+## Turn a stroke into a shape
+
+**Path > Stroke to Path** turns the stroke of a rectangle, ellipse or path into a filled path with the same look, including its width, caps, corners and dashes. You can then edit its outline or use it with the [boolean operations](booleans.md).
+
+- A shape without fill is replaced by the outline.
+- A shape with fill becomes a group: the shape without its stroke, with the outline on top. If the shape is transparent, the outline is cut out of the lower part, so it looks as before.
+- A text needs **Convert Text to Path** first, and a live shape or generator needs **Expand**.
+
 ## Text
 
 With the Text tool, **click** to write text that grows as you type, or **drag a box** to write text that wraps inside it. Press `Escape` or click outside to finish. Double-click a text with the Select tool to edit it again.

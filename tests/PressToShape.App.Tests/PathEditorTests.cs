@@ -46,6 +46,33 @@ public class PathEditorTests
             ]);
 
     [Fact]
+    public async Task StrokeToPathAsync_StrokedShape_ReplacesItInOneStepAndSelectsIt()
+    {
+        var rect = Rect(0, 0) with { Appearance = Appearance.Default with { Fill = null, StrokeWidth = 2 } };
+        var f = new Fixture(rect);
+        f.Select(rect);
+        var steps = f.State.History.Steps.Count;
+
+        await f.Editor.StrokeToPathAsync();
+
+        Assert.IsType<PathShape>(Assert.Single(f.Shapes));
+        Assert.Equal(steps + 1, f.State.History.Steps.Count);
+        Assert.Equal(rect.Id, Assert.Single(f.State.SelectedShapeIds));
+    }
+
+    [Fact]
+    public void CanStrokeToPath_NoStrokeOrNothingSelected_IsFalse()
+    {
+        var rect = Rect(0, 0) with { Appearance = Appearance.Default with { StrokeWidth = 0 } };
+        var f = new Fixture(rect);
+        Assert.False(f.Editor.CanStrokeToPath);
+
+        f.Select(rect);
+
+        Assert.False(f.Editor.CanStrokeToPath);
+    }
+
+    [Fact]
     public void CanBoolean_TwoRectanglesSelected_IsTrue()
     {
         var a = Rect(0, 0);

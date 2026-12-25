@@ -12,7 +12,7 @@ namespace PressToShape.Core.Documents;
 /// The path operations on a document: the boolean operations, Combine, Break Apart, and converting shapes to paths and reversing paths. Every method checks the shapes first and returns
 /// a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 /// </summary>
-public static class PathShapeOperations
+public static partial class PathShapeOperations
 {
     /// <summary>
     /// Replaces the shapes with one path that is the result of the operation. The operands are rectangles, ellipses and closed paths that

@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:loc="using:PressToShape.App.Localization"
+             x:Class="PressToShape.App.Views.Editor.SimplifyBarView"
+             x:DataType="vm:SimplifyBarViewModel"
+             IsVisible="{Binding IsVisible, FallbackValue=False}">
+
+    <Border Classes="floatingBar">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,0,0,0">
+            <Slider Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" Value="{Binding Strength, Mode=TwoWay}"
+                    Width="{DynamicResource SimplifySliderWidth}" VerticalAlignment="Center" AutomationProperties.Name="{loc:T 'Strength'}" />
+            <TextBlock Text="{Binding NodesText}" VerticalAlignment="Center" />
+            <Button Content="{loc:T 'Apply'}" Command="{Binding ApplyCommand}" VerticalAlignment="Center" />
+            <Button Content="{loc:T 'Cancel'}" Command="{Binding CancelCommand}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+
+</UserControl>

@@ -2226,7 +2226,7 @@ _(no documentation)_
 
 `public class DocumentExporterTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentExporterTests.cs:22-254`
+Source: `tests/PressToShape.App.Tests/DocumentExporterTests.cs:22-310`
 
 _(no documentation)_
 
@@ -2244,6 +2244,7 @@ _(no documentation)_
 - `public void Pdf_HasOnePageOfTheArtboardSize()` - _(no documentation)_
 - `public void Pdf_MaskGroup_IsStoredAt300Dpi()` - _(no documentation)_
 - `public void Preview_GivesAPictureAndTheSizeOfTheFile(int type)` - _(no documentation)_
+- `public void Picture_StrokeTurnedIntoAPath_LooksLikeTheStroke(string type)` - _(no documentation)_
 - `public void Picture_Dashes_HaveGaps_AndDotsAreDrawn(int type, int cap, int[] drawn, int[] empty)` - _(no documentation)_
 
 ## DocumentFileServiceNewTests (class)
@@ -5203,7 +5204,7 @@ _(no documentation)_
 
 `public class OverflowMenuViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/OverflowMenuViewModelTests.cs:11-303`
+Source: `tests/PressToShape.App.Tests/OverflowMenuViewModelTests.cs:11-307`
 
 _(no documentation)_
 
@@ -5211,7 +5212,7 @@ _(no documentation)_
 
 - `public void Items_AreTheFileActions_TheEditActions_TheObjectAndPathActions_AndTheLanguage_InOrder()` - _(no documentation)_
 - `public void TheArrangeSubmenu_HasTheFourArrangeCommands()` - _(no documentation)_
-- `public void ThePathSubmenu_HasTheNinePathCommandsInOrderAndRunsThem()` - _(no documentation)_
+- `public void ThePathSubmenu_HasThePathCommandsInOrderAndRunsThem()` - _(no documentation)_
 - `public void ThePathSubmenu_ConvertAndReverseItems_FollowTheirCommands_AndAreDisabledWithoutCommands()` - _(no documentation)_
 - `public void ThePathSubmenu_ItemsFollowTheirCommands()` - _(no documentation)_
 - `public void Items_HaveNoQuitAndNoRecentFiles()` - _(no documentation)_
@@ -5381,12 +5382,14 @@ _(no documentation)_
 
 `public class PathEditorTests`
 
-Source: `tests/PressToShape.App.Tests/PathEditorTests.cs:14-270`
+Source: `tests/PressToShape.App.Tests/PathEditorTests.cs:14-297`
 
 _(no documentation)_
 
 **Members**
 
+- `public Task StrokeToPathAsync_StrokedShape_ReplacesItInOneStepAndSelectsIt()` - _(no documentation)_
+- `public void CanStrokeToPath_NoStrokeOrNothingSelected_IsFalse()` - _(no documentation)_
 - `public void CanBoolean_TwoRectanglesSelected_IsTrue()` - _(no documentation)_
 - `public void CanBoolean_NothingOrOneShapeSelected_IsFalseForEveryCommand()` - _(no documentation)_
 - `public void CanBoolean_GroupInTheSelection_IsFalse()` - _(no documentation)_
@@ -6856,6 +6859,37 @@ _(no documentation)_
 - `public void MenuTable_HasExactlyTheMenuShortcuts()` - _(no documentation)_
 - `public void ToolTable_HasExactlyTheToolKeys()` - _(no documentation)_
 
+## SimplifyBarTests (class)
+
+`public class SimplifyBarTests`
+
+Source: `tests/PressToShape.App.Tests/SimplifyBarTests.cs:16-86`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task ViewModel_ShowsTheNodeCountAndThePreview()` - _(no documentation)_
+- `public Task EscapeOnTheCanvas_ClosesTheBar()` - _(no documentation)_
+- `public void View_ShowsOverTheCanvas_AndEscapeOnItClosesIt()` - _(no documentation)_
+
+## SimplifySessionTests (class)
+
+`public class SimplifySessionTests`
+
+Source: `tests/PressToShape.App.Tests/SimplifySessionTests.cs:13-131`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Start_ShowsTheResultWithoutChangingTheDocument()` - _(no documentation)_
+- `public Task Apply_RecordsOneStepAndCloses()` - _(no documentation)_
+- `public Task Apply_NothingRemoved_RecordsNoStep()` - _(no documentation)_
+- `public Task CancelOrAChange_ClosesWithoutSimplifying(string change)` - _(no documentation)_
+- `public Task SetStrength_LargePaths_OnlyTheLatestResultCounts()` - _(no documentation)_
+- `public void CanStart_NoPathSelected_IsFalse()` - _(no documentation)_
+
 ## SmartSnapSizeTests (class)
 
 `public sealed class SmartSnapSizeTests`
@@ -7282,7 +7316,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:13-482`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:15-501`
 
 _(no documentation)_
 
@@ -7309,6 +7343,7 @@ _(no documentation)_
 - `public Task TryBack_WithoutChanges_LeavesTheApp()` - _(no documentation)_
 - `public Task TryBack_TheUnsavedQuestionFails_StaysAndShowsOneError()` - _(no documentation)_
 - `public Task Back_WhileAToolFlyoutIsOpen_ClosesOnlyTheFlyout()` - _(no documentation)_
+- `public Task Back_WhileSimplifyIsOpen_ClosesOnlyTheBar()` - _(no documentation)_
 - `public Task Back_WhileThePanelIsOpen_ClosesOnlyThePanel_EvenWithUnsavedChanges()` - _(no documentation)_
 - `public Task Back_WithNothingOpen_LeavesLikeBefore()` - _(no documentation)_
 - `public Task Back_WithNothingOpenAndUnsavedChanges_Asks()` - _(no documentation)_

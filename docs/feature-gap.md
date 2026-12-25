@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Status: **first draft** (2026-11-15), updated 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, Document Settings, dashed strokes, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
+Status: **first draft** (2026-11-15), updated 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, Document Settings, dashed strokes, Stroke to Path and Simplify, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
 
 Columns:
 - **Done**: works in the app now.
@@ -104,13 +104,13 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Feature | State | Stage |
 |---|---|---|
 | Convert object to path | Done: rectangles and ellipses (also inside selected groups) become paths that look the same, one undo step, `Ctrl+Shift+O` on the desktop, also in the tablet Path submenu | After MVP |
-| Stroke to path | Missing | After MVP |
+| Stroke to path | Done: rectangles, ellipses and paths, with width, cap, join and dashes, within 0.1 px; a filled shape becomes a group of fill and outline | After MVP |
 | Union, difference, intersection, exclusion | Done: on rectangles, ellipses and closed paths, curves are kept where unchanged, one undo step, large inputs run in the background | After MVP |
 | Live shapes | Done: a group can be made live, each child is added, subtracted, intersected or excluded, the result updates while shapes move, Expand makes a plain path, Release gives the shapes back, saved in the project file and exported to SVG as one path | After MVP |
 | Generators | Done: shapes become the sources of copies in a grid, circle or scatter layout, with start, end and random values for size, rotation, opacity and more, an own color list, shuffle, canvas handles, Expand and Release, saved in the project file and exported to SVG | After MVP |
 | Combine, break apart | Done: compound paths with holes (even-odd), Break Apart keeps rotation and place | After MVP |
 | Reverse direction | Done: paths (also inside selected groups), every sub-path reversed in place, one undo step | After MVP |
-| Simplify | Missing | After MVP |
+| Simplify | Done: selected paths, strength slider with preview and node count, corners and ends stay | After MVP |
 | Offset path, inset and outset | Missing | Unplanned |
 | Path effects, trace bitmap | Missing | Unplanned |
 | Blend and envelope distort | Missing | Unplanned |

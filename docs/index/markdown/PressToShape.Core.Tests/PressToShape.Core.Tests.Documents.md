@@ -611,6 +611,24 @@ _(no documentation)_
 - `public void ReverseDirections_Twice_GivesTheOriginalFirstNode()` - _(no documentation)_
 - `public void ReverseDirections_DoesNotChangeTheInput_AndNullsThrow()` - _(no documentation)_
 
+## PathShapeOperationsStrokeTests (class)
+
+`public class PathShapeOperationsStrokeTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/PathShapeOperationsStrokeTests.cs:10-151`
+
+_(no documentation)_
+
+**Members**
+
+- `public void StrokeToPath_NoFill_ReplacesTheShapeWithItsOutline()` - _(no documentation)_
+- `public void StrokeToPath_Filled_GivesAGroupOfShapeAndOutline()` - _(no documentation)_
+- `public void StrokeToPath_HalfTransparent_CutsTheOutlineOutOfTheFill()` - _(no documentation)_
+- `public void StrokeToPath_RotatedOpenPath_StaysInPlace()` - _(no documentation)_
+- `public void StrokeToPath_GradientStroke_KeepsTheColorsInPlace()` - _(no documentation)_
+- `public void StrokeToPath_Group_ReachesInsideAndKeepsTheSelection()` - _(no documentation)_
+- `public void StrokeToPath_HiddenLockedOrUnstroked_FailsWithoutChange()` - _(no documentation)_
+
 ## ShapeTreeTests (class)
 
 `public class ShapeTreeTests`

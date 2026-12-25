@@ -63,6 +63,19 @@ The boolean operation that combines the outlines of shapes.
 - `public Intersection` - The area covered by every operand.
 - `public Exclusion` - The area covered by an odd number of operands.
 
+## PathSimplifier (class)
+
+`public static class PathSimplifier`
+
+Source: `src/PressToShape.Core/PathOperations/PathSimplifier.cs:14-129`
+
+Draws a path with fewer nodes: each sub-path is sampled and fitted anew. Sharp corners and the ends of open sub-paths stay.
+
+**Members**
+
+- `public double Distance(PathShape path, double strength)` - How far the line may move at this strength, in document units.
+- `public PathShape Simplify(PathShape path, double strength, CancellationToken cancellationToken = default(CancellationToken))` - The path with fewer nodes, or the same instance if none can be removed.
+
 ## SourceCurves (class)
 
 `internal sealed class SourceCurves`
@@ -76,3 +89,16 @@ The curves of the operands of a boolean operation, flattened, with an index by p
 - `public Cubic? Curve(int operand, int segment)` - The cubic of a curved segment, or null if the segment is straight or unknown.
 - `public void Add(int operand, int firstSegment, IReadOnlyList<Cubic> segments, IReadOnlyList<FlatPoint> points)` - Adds one sub-path: its segments (see PressToShape.Core.Geometry.Flattening.Flatten) and the flattened points of them.
 - `public IReadOnlyList<(int Operand, int Segment, double T)> Matches(double x, double y)` - Where a point lies on the flattened curves: for every curved segment that has an edge within reach of the point, the segment and the t of the nearest such point of the edge.
+
+## StrokeOutliner (class)
+
+`public partial static class StrokeOutliner`
+
+Source: `src/PressToShape.Core/PathOperations/StrokeOutliner.Pieces.cs:8-134`
+
+The area that the stroke of some sub-paths covers, as closed sub-paths that are filled with the non-zero rule. The curves are flattened, a dash pattern cuts the lines into dashes, and convex pieces for the segments, joins and caps are united. Clipper2's own offsetting is not used, because it squares off long miters where the canvas and SVG bevel them.
+
+**Members**
+
+- `public IReadOnlyList<DocumentSubPath> Outline(IReadOnlyList<DocumentSubPath> subPaths, Appearance appearance, CancellationToken cancellationToken = default(CancellationToken))` - The outline of the stroke of the sub-paths. Empty if the stroke covers no area.
+- `internal DocumentSubPath Straightened(DocumentSubPath path)` - _(no documentation)_

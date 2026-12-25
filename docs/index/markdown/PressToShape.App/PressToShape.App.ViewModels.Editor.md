@@ -65,7 +65,7 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 - `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush, or line while the Brush draws lines. Does nothing with another tool or during a drag.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
-- `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null)` - _(no documentation)_
+- `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null)` - _(no documentation)_
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
@@ -78,6 +78,7 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
 - `public CountSteppersViewModel Steppers { get; }` - The count steppers of a selected generator.
 - `public GeneratorBarViewModel? Bar { get; }` - The floating bar of a selected generator, or null when the canvas was made without one.
+- `public SimplifyBarViewModel? SimplifyBar { get; }` - _(no documentation)_
 - `public Document Document { get; }` - The document the canvas draws.
 - `public ScreenShape? Draft { get; }` - The shape that is being drawn, in screen space, or null.
 - `public SelectionOverlay Overlay { get; }` - Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.
@@ -133,6 +134,7 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
+- Depends on (constructor) `PressToShape.App.Workspace.SimplifySession`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
@@ -440,6 +442,8 @@ Autosave and recovery of the shell.
 - `public IRelayCommand SendToBackCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack.
 - `public IRelayCommand ShowAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShowAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShowAll.
 - `public IAsyncRelayCommand ShuffleGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShuffleGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ShuffleGenerator.
+- `public IAsyncRelayCommand SimplifyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Simplify`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Simplify.
+- `public IAsyncRelayCommand StrokeToPathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.StrokeToPath`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.StrokeToPath.
 - `public IAsyncRelayCommand SwapMirrorFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorFirst.
 - `public IAsyncRelayCommand SwapMirrorSecondCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorSecond`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SwapMirrorSecond.
 - `public IRelayCommand UndoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Undo`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Undo.
@@ -462,6 +466,7 @@ Autosave and recovery of the shell.
 - `public SelectionEditor Editor { get; }` - The selection edits (copy, paste, nudge, property changes). One instance, shared by the canvas, the inspector and the menus.
 - `public ObjectEditor Objects { get; }` - The edits of the structure: group, arrange, lock, hide, rename. One instance, shared by the menus and the object list.
 - `public PathEditor PathEditing { get; }` - The path operations (boolean operations, Combine, Break Apart) on the selection. One instance, shared by the menus.
+- `public SimplifySession Simplification { get; }` - _(no documentation)_
 - `public LayerEditor LayerEditing { get; }` - The editor for the layers. The Layers panel and the Layer menu share it.
 - `public PathMenuCommands PathCommands { get; }` - The commands of the boolean, Combine and Break Apart items of the Path menu.
 - `public LiveShapeMenuCommands LiveShapeCommands { get; }` - The commands on live shapes, for the Path menu.
@@ -1514,13 +1519,13 @@ The swatches saved with the document, shown in the Appearance section. Adding an
 
 `internal sealed record PathMenuCommands : IEquatable<PathMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PathMenuCommands.cs:10-29`
+Source: `src/PressToShape.App/ViewModels/Editor/PathMenuCommands.cs:10-31`
 
-What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection and ConvertTextToPath are optional: a caller without them gets disabled items.
+What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath and Simplify are optional: a caller without them gets disabled items.
 
 **Members**
 
-- `public PathMenuCommands(ICommand Union, ICommand Difference, ICommand Intersection, ICommand Exclusion, ICommand Combine, ICommand BreakApart, ICommand? ConvertToPath = null, ICommand? ReverseDirection = null, ICommand? ConvertTextToPath = null)` - What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection and ConvertTextToPath are optional: a caller without them gets disabled items.
+- `public PathMenuCommands(ICommand Union, ICommand Difference, ICommand Intersection, ICommand Exclusion, ICommand Combine, ICommand BreakApart, ICommand? ConvertToPath = null, ICommand? ReverseDirection = null, ICommand? ConvertTextToPath = null, ICommand? StrokeToPath = null, ICommand? Simplify = null)` - What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath and Simplify are optional: a caller without them gets disabled items.
 - `public ICommand Union { get; init; }` - _(no documentation)_
 - `public ICommand Difference { get; init; }` - _(no documentation)_
 - `public ICommand Intersection { get; init; }` - _(no documentation)_
@@ -1530,6 +1535,8 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 - `public ICommand? ConvertToPath { get; init; }` - _(no documentation)_
 - `public ICommand? ReverseDirection { get; init; }` - _(no documentation)_
 - `public ICommand? ConvertTextToPath { get; init; }` - _(no documentation)_
+- `public ICommand? StrokeToPath { get; init; }` - _(no documentation)_
+- `public ICommand? Simplify { get; init; }` - _(no documentation)_
 - `public PathMenuCommands Disabled { get; }` - Six commands that can never run, for a view that has no real ones (a test, or a caller that does not offer the path operations).
 
 **Relationships**
@@ -1949,6 +1956,30 @@ The content of the settings window: a copy of the user settings that the user ed
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasSettingsPageViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneralSettingsPageViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SnappingSettingsPageViewModel`
+
+## SimplifyBarViewModel (class)
+
+`internal partial sealed class SimplifyBarViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/SimplifyBarViewModel.cs:10-57`
+
+The bar over the canvas while Simplify is open: the strength, the node count, Apply and Cancel.
+
+**Members**
+
+- `public IAsyncRelayCommand ApplyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel.Apply`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.SimplifyBarViewModel.Apply.
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.SimplifyBarViewModel.Cancel.
+- `public SimplifyBarViewModel(SimplifySession session, ILocalizer localizer)` - _(no documentation)_
+- `public bool IsVisible { get; }` - _(no documentation)_
+- `public double Strength { get; set; }` - The strength in percent, as the slider holds it.
+- `public string NodesText { get; }` - _(no documentation)_
+- `public bool TryCancel()` - Closes the bar without a change. False if it was not open.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.SimplifySession`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
 ## SnappingSettingsPageViewModel (class)
 

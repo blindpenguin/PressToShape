@@ -126,6 +126,11 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
             return Task.FromResult(false);
         }
 
+        if (Canvas.SimplifyBar?.TryCancel() == true)
+        {
+            return Task.FromResult(false);
+        }
+
         return RequestLeaveAsync();
     }
 

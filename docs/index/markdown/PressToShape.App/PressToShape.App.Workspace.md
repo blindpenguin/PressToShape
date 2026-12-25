@@ -766,6 +766,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
 - `public Appearance? CopiedAppearance { get; set; }` - _(no documentation)_
 - `public BrushPreview? BrushStroke { get; set; }` - _(no documentation)_
+- `public Document? PreviewDocument { get; set; }` - _(no documentation)_
 - `public SelectionBox? SelectionBox { get; set; }` - _(no documentation)_
 - `public double ArtboardWidth { get; }` - Artboard width of the current document.
 - `public double ArtboardHeight { get; }` - Artboard height of the current document.
@@ -858,6 +859,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 - Injected into `PressToShape.App.Workspace.SelectionEditor`
+- Injected into `PressToShape.App.Workspace.SimplifySession`
 
 ## FlipAxis (enum)
 
@@ -1177,7 +1179,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-125`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-127`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1812,7 +1814,7 @@ What a PressToShape.App.Workspace.PathCommand does.
 
 `internal sealed class PathEditor`
 
-Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-221`
+Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-249`
 
 The path operations on the selection: the boolean operations, Combine and Break Apart. Each success is one history step and the new shapes become the selection. A result that is empty or an operation that fails changes nothing and tells the user why. A command that cannot run has its Can... property false.
 
@@ -1826,6 +1828,8 @@ The path operations on the selection: the boolean operations, Combine and Break 
 - `public bool CanBreakApart { get; }` - Whether a path with several sub-paths that is shown and not locked is selected.
 - `public bool CanConvert { get; }` - Whether a rectangle, an ellipse or a text is selected, also inside a selected group, that is shown and not locked. False while busy or while a drag is going on.
 - `public bool CanConvertText { get; }` - Whether a text is selected, also inside a selected group, that is shown, not locked and not empty. False while busy or while a drag is going on, and without an outliner. Whether the font gives outlines is only found out when the text is converted, because asking for the outlines of every selected text each time the selection changes would be slow.
+- `public bool CanStrokeToPath { get; }` - Whether a rectangle, ellipse or path with a drawn stroke is selected, also inside a selected group, that is shown and not locked. False while busy or while a drag is going on.
+- `public Task StrokeToPathAsync()` - Turns the strokes of the selection into filled paths, as one step, and selects the results.
 - `public void ConvertTextToPath()` - Converts the selected texts to paths, as one step. The selection stays.
 - `public bool CanReverse { get; }` - Whether a path is selected, also inside a selected group, that is shown and not locked. False while busy or while a drag is going on.
 - `public void ConvertToPath()` - Converts the selected rectangles, ellipses and texts to paths, as one step. The selection stays.
@@ -3067,6 +3071,35 @@ The shapes that were copied or cut. A copy kept by the app: nothing goes to the 
 - `public void Set(IEnumerable<Shape> shapes)` - Replaces the content. The next paste starts at the first offset again.
 - `public void Clear()` - Empties the clipboard.
 - `public double NextPasteOffset()` - The offset for the next paste: 10 units for the first paste, 20 for the second, and so on.
+
+## SimplifySession (class)
+
+`internal sealed class SimplifySession`
+
+Source: `src/PressToShape.App/Workspace/SimplifySession.cs:18-161`
+
+Simplify while its bar is open: the paths of the selection are tried out at a strength and shown on the canvas. The document only changes with PressToShape.App.Workspace.SimplifySession.ApplyAsync. A change of the document, the selection or the tool closes the session.
+
+**Members**
+
+- `public double StartStrength` - The strength every session starts with: gentle, so the first preview barely changes the shape.
+- `public SimplifySession(EditorState state, Func<Func<Dictionary<Guid, Shape>>, Task<Dictionary<Guid, Shape>>>? background = null)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised when the session opens or closes and when its numbers change.
+- `public bool IsOpen { get; }` - _(no documentation)_
+- `public double Strength { get; private set; }` - From 0, the gentlest, to 1.
+- `public int NodesBefore { get; private set; }` - _(no documentation)_
+- `public int NodesAfter { get; private set; }` - The nodes of the shown result.
+- `public bool CanStart { get; }` - Whether a path is selected, also inside a selected group, that is shown and not locked, and no drag is going on.
+- `public Task StartAsync()` - Opens the session for the selected paths and shows the first result.
+- `public Task SetStrengthAsync(double strength)` - Tries the strength. Of several calls that overlap only the last one is shown.
+- `public Task ApplyAsync()` - Makes the shown result the drawing, as one step, and closes. Nothing is recorded if no node is removed.
+- `public void Close()` - Closes the session without a change.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.SimplifyBarViewModel`
 
 ## SizeText (class)
 

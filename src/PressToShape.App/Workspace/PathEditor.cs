@@ -18,6 +18,9 @@ namespace PressToShape.App.Workspace;
 /// </summary>
 internal sealed class PathEditor
 {
+    // A path with more nodes than this has its stroke outlined off the UI thread.
+    private const int StrokeNodeLimit = 500;
+
     private readonly EditorState _state;
     private readonly CommandRunner _runner;
     private readonly Func<Guid> _newId;
@@ -81,6 +84,31 @@ internal sealed class PathEditor
     /// the outlines of every selected text each time the selection changes would be slow.
     /// </summary>
     public bool CanConvertText => CanStart && HasTextToConvert();
+
+    /// <summary>
+    /// Whether a rectangle, ellipse or path with a drawn stroke is selected, also inside a selected group, that is shown and not locked.
+    /// False while busy or while a drag is going on.
+    /// </summary>
+    public bool CanStrokeToPath => CanStart && PathShapeOperations.StrokedShapeIds(_state.Document, _state.SelectedShapeIds).Count > 0;
+
+    /// <summary>Turns the strokes of the selection into filled paths, as one step, and selects the results.</summary>
+    public async Task StrokeToPathAsync()
+    {
+        if (!CanStrokeToPath)
+        {
+            return;
+        }
+
+        var document = _state.Document;
+        var ids = _state.SelectedShapeIds.ToList();
+
+        // Dashes can make a long line into very many pieces, however few nodes it has.
+        var background = PathShapeOperations.StrokedShapeIds(document, ids)
+            .Select(id => document.FindShape(id)!.Shape)
+            .Any(shape => shape.Appearance.Dash.Type != StrokeDashType.Solid || shape is PathShape { NodeCount: > StrokeNodeLimit });
+        await _runner.RunAsync(document, () => PathShapeOperations.StrokeToPath(document, ids, _newId), HistoryStepType.StrokeToPath, background)
+            .ConfigureAwait(true);
+    }
 
     /// <summary>Converts the selected texts to paths, as one step. The selection stays.</summary>
     public void ConvertTextToPath()

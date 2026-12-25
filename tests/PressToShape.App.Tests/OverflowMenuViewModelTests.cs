@@ -86,7 +86,11 @@ public class OverflowMenuViewModelTests
 
         public SwitchableCommand ConvertTextToPath { get; } = new(true);
 
-        public PathMenuCommands Paths => new(Union, Difference, Intersection, Exclusion, Combine, BreakApart, ConvertToPath, ReverseDirection, ConvertTextToPath);
+        public SwitchableCommand StrokeToPath { get; } = new(true);
+
+        public SwitchableCommand Simplify { get; } = new(true);
+
+        public PathMenuCommands Paths => new(Union, Difference, Intersection, Exclusion, Combine, BreakApart, ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath, Simplify);
     }
 
     private static OverflowMenuViewModel Create(Commands commands, ILocalizer? localizer = null) =>
@@ -125,13 +129,13 @@ public class OverflowMenuViewModelTests
     }
 
     [Fact]
-    public void ThePathSubmenu_HasTheNinePathCommandsInOrderAndRunsThem()
+    public void ThePathSubmenu_HasThePathCommandsInOrderAndRunsThem()
     {
         var commands = new Commands();
         var path = Find(Create(commands), "Path");
 
         Assert.Equal(
-            ["Convert Object to Path", "Convert Text to Path", "-", "Combine", "Break Apart", "-", "Union", "Difference", "Intersection", "Exclusion", "-", "Live Shape", "-", "Reverse Direction"],
+            ["Convert Object to Path", "Convert Text to Path", "Stroke to Path", "-", "Combine", "Break Apart", "-", "Union", "Difference", "Intersection", "Exclusion", "-", "Live Shape", "-", "Reverse Direction", "Simplify"],
             path.Children.Select(c => c.IsSeparator ? "-" : c.PlainHeader));
         foreach (var item in path.Children.Where(c => !c.IsSeparator && c.Children.Count == 0))
         {
@@ -139,8 +143,8 @@ public class OverflowMenuViewModelTests
         }
 
         Assert.Equal(
-            [1, 1, 1, 1, 1, 1, 1, 1, 1],
-            new[] { commands.ConvertToPath, commands.ConvertTextToPath, commands.Combine, commands.BreakApart, commands.Union, commands.Difference, commands.Intersection, commands.Exclusion, commands.ReverseDirection }.Select(c => c.Executions));
+            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+            new[] { commands.ConvertToPath, commands.ConvertTextToPath, commands.StrokeToPath, commands.Combine, commands.BreakApart, commands.Union, commands.Difference, commands.Intersection, commands.Exclusion, commands.ReverseDirection, commands.Simplify }.Select(c => c.Executions));
         Assert.True(path.IsEnabled);
     }
 

@@ -322,4 +322,6 @@ public enum HistoryStepType
 
     /// <summary>The dashes of strokes were changed.</summary>
     ChangeStrokeDash,
+    StrokeToPath,
+    SimplifyPath,
 }

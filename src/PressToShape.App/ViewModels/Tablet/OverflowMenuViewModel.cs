@@ -72,6 +72,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                 N("_Path"),
                 Item(N("_Convert Object to Path"), paths.ConvertToPath),
                 Item(N("Convert Text to _Path"), paths.ConvertTextToPath),
+                Item(N("_Stroke to Path"), paths.StrokeToPath),
                 MenuItemViewModel.Separator(localizer),
                 Item(N("Com_bine"), paths.Combine),
                 Item(N("Break _Apart"), paths.BreakApart),
@@ -102,7 +103,8 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
                     Item(N("_Expand"), liveShapes.Expand),
                     Item(N("Re_lease"), liveShapes.Release)),
                 MenuItemViewModel.Separator(localizer),
-                Item(N("_Reverse Direction"), paths.ReverseDirection)),
+                Item(N("_Reverse Direction"), paths.ReverseDirection),
+                Item(N("Si_mplify"), paths.Simplify)),
             MenuItemViewModel.Submenu(
                 localizer,
                 N("_Generator"),

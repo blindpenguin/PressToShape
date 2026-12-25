@@ -80,7 +80,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         LayerEditing = new LayerEditor(State, localizer);
         var ring = new RingMenuViewModel(localizer);
         BarPreferences = new GeneratorBarPreferences(services.Settings);
-        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences);
+        Simplification = new SimplifySession(State);
+        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification);
         PathCommands = new PathMenuCommands(
             UnionShapesCommand,
             DifferenceShapesCommand,
@@ -90,7 +91,9 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             BreakApartPathCommand,
             ConvertShapesToPathsCommand,
             ReversePathDirectionCommand,
-            ConvertTextToPathCommand);
+            ConvertTextToPathCommand,
+            StrokeToPathCommand,
+            SimplifyCommand);
         ObjectCommands = new ObjectMenuCommands(
             GroupCommand,
             UngroupCommand,
@@ -208,6 +211,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     /// <summary>The path operations (boolean operations, Combine, Break Apart) on the selection. One instance, shared by the menus.</summary>
     public PathEditor PathEditing { get; }
+
+    public SimplifySession Simplification { get; }
 
     /// <summary>The editor for the layers. The Layers panel and the Layer menu share it.</summary>
     public LayerEditor LayerEditing { get; }
@@ -379,6 +384,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         BreakApartPathCommand.NotifyCanExecuteChanged();
         ConvertShapesToPathsCommand.NotifyCanExecuteChanged();
         ReversePathDirectionCommand.NotifyCanExecuteChanged();
+        StrokeToPathCommand.NotifyCanExecuteChanged();
+        SimplifyCommand.NotifyCanExecuteChanged();
         ConvertTextToPathCommand.NotifyCanExecuteChanged();
         MakeLiveUnionCommand.NotifyCanExecuteChanged();
         MakeLiveDifferenceCommand.NotifyCanExecuteChanged();
@@ -503,6 +510,12 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanConvert))]
     private void ConvertShapesToPaths() => PathEditing.ConvertToPath();
 
+    [RelayCommand(CanExecute = nameof(CanStrokeToPath))]
+    private Task StrokeToPath() => PathEditing.StrokeToPathAsync();
+
+    [RelayCommand(CanExecute = nameof(CanSimplify))]
+    private Task Simplify() => Simplification.StartAsync();
+
     [RelayCommand(CanExecute = nameof(CanReverse))]
     private void ReversePathDirection() => PathEditing.ReverseDirection();
 
@@ -556,6 +569,10 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private bool CanConvertText() => PathEditing.CanConvertText;
 
     private bool CanConvert() => PathEditing.CanConvert;
+
+    private bool CanStrokeToPath() => PathEditing.CanStrokeToPath;
+
+    private bool CanSimplify() => !PathEditing.IsBusy && Simplification.CanStart;
 
     private bool CanReverse() => PathEditing.CanReverse;
 

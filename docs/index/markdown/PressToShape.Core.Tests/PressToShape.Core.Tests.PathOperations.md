@@ -93,3 +93,37 @@ _(no documentation)_
 - `public void Fit_ChordAcrossABigArc_IsALine()` - _(no documentation)_
 - `public void Fit_PolygonWithoutAnySource_IsLines()` - _(no documentation)_
 - `public void Fit_KeptCurveNodes_HaveTheTypeTheirHandlesGive()` - _(no documentation)_
+
+## PathSimplifierTests (class)
+
+`public class PathSimplifierTests`
+
+Source: `tests/PressToShape.Core.Tests/PathOperations/PathSimplifierTests.cs:11-88`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Simplify_ManyNodes_RemovesThemAndStaysClose(double strength)` - _(no documentation)_
+- `public void Simplify_Corners_StayInPlace()` - _(no documentation)_
+- `public void Simplify_OpenCompoundPath_KeepsEveryPartAndItsEnds()` - _(no documentation)_
+- `public void Simplify_NothingToRemove_ReturnsTheSamePath()` - _(no documentation)_
+
+## StrokeOutlinerTests (class)
+
+`public class StrokeOutlinerTests`
+
+Source: `tests/PressToShape.Core.Tests/PathOperations/StrokeOutlinerTests.cs:10-139`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Outline_Line_EndsAsTheCapSays(StrokeCapType cap, double left, double right)` - _(no documentation)_
+- `public void Outline_Corner_LooksAsTheJoinSays(StrokeJoinType join, double cornerAlongDiagonal)` - _(no documentation)_
+- `public void Outline_VerySharpMiter_IsBeveled()` - _(no documentation)_
+- `public void Outline_Circle_StaysHalfTheWidthFromTheLineWithFewNodes()` - _(no documentation)_
+- `public void Outline_Dashed_GivesEveryDash(StrokeCapType cap, int dashes)` - _(no documentation)_
+- `public void Outline_Dotted_GivesRoundDots()` - _(no documentation)_
+- `public void Outline_ClosedDashed_JoinsTheDashOverTheStart()` - _(no documentation)_
+- `public void Outline_NoWidth_IsEmpty()` - _(no documentation)_
