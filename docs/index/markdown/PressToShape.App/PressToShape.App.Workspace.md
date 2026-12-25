@@ -245,7 +245,7 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:16-141`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:16-145`
 
 The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 

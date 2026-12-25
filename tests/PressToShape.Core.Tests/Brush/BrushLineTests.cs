@@ -26,6 +26,30 @@ public sealed class BrushLineTests
         Assert.All(samples, sample => Assert.InRange(DistanceTo(line, sample.X, sample.Y), 0, 6));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(50)]
+    [InlineData(100)]
+    public void LinePreview_WhileDrawing_KeepsWhatIsAlreadyDrawn(double smoothing)
+    {
+        // A wave, as a mouse reports it: whole pixels, a few apart.
+        var samples = Enumerable.Range(0, 160).Select(i => new BrushSample(i * 4, Math.Round(60 * Math.Sin(i / 14.0)))).ToList();
+        DocumentSubPath? before = null;
+        var drawn = 0;
+        for (var count = 20; count <= samples.Count; count += 7)
+        {
+            var preview = BrushStrokes.LinePreview(samples.Take(count).ToList(), smoothing, 1, Close)!;
+            if (before is not null)
+            {
+                // Only the newest end may still settle: the smoothing and corner window behind the pointer.
+                var settled = samples.Take(drawn).SkipLast(40).Where((_, i) => i % 4 == 0);
+                Assert.All(settled, sample => Assert.InRange(Math.Abs(DistanceTo(preview, sample.X, sample.Y) - DistanceTo(before, sample.X, sample.Y)), 0, 0.3));
+            }
+
+            (before, drawn) = (preview, count);
+        }
+    }
+
     [Fact]
     public void Line_WholePixelPositionsWithoutSmoothing_StillHasFewNodes()
     {

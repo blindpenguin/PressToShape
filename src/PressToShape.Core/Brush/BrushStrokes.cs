@@ -43,6 +43,19 @@ public static partial class BrushStrokes
         return CubicFitter.Fit([.. points.Select(point => (point.X, point.Y))], corners, closed, tolerance);
     }
 
+    /// <summary>
+    /// The smoothed movement as straight pieces, or null when there is no movement: what <see cref="Line"/> is fitted to, for showing
+    /// a stroke that is still being drawn. Curves fitted anew after every move would shift parts that are already drawn.
+    /// </summary>
+    /// <inheritdoc cref="Line" path="/param"/>
+    public static DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)
+    {
+        var (points, _, closed) = Center(samples, smoothing, pixelSize, closeDistance);
+        return points.Count < 2
+            ? null
+            : new DocumentSubPath([.. points.Select(point => new DocumentNode(point.X, point.Y, null, null, null, null, NodeType.Corner))], closed);
+    }
+
     // The smoothed movement with its corners, and whether it closes on itself.
     private static (List<BrushSample> Points, List<int> Corners, bool Closed) Center(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)
     {

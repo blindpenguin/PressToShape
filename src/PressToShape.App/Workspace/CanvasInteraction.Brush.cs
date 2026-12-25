@@ -99,14 +99,18 @@ internal sealed partial class CanvasInteraction
 
     private PathShape? BrushLine() =>
         BrushStrokes.Line(_brushSamples, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize) is { } line
-            ? PathShape.Create([line]) with { Appearance = _state.DefaultAppearance with { Fill = null } }
+            ? LineShape(line)
             : null;
+
+    private PathShape LineShape(DocumentSubPath line) =>
+        PathShape.Create([line]) with { Appearance = _state.DefaultAppearance with { Fill = null } };
 
     private void ShowBrush()
     {
         if (_state.Brush.Mode == BrushModeType.Line)
         {
-            _state.Draft = BrushLine() is { } line ? WithReflections(line) : null;
+            var preview = BrushStrokes.LinePreview(_brushSamples, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize);
+            _state.Draft = preview is null ? null : WithReflections(LineShape(preview));
             return;
         }
 

@@ -25,13 +25,14 @@ _(no documentation)_
 
 `public sealed class BrushLineTests`
 
-Source: `tests/PressToShape.Core.Tests/Brush/BrushLineTests.cs:11-143`
+Source: `tests/PressToShape.Core.Tests/Brush/BrushLineTests.cs:11-167`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Line_ArcWithShake_FollowsItWithFewNodes(double smoothing)` - _(no documentation)_
+- `public void LinePreview_WhileDrawing_KeepsWhatIsAlreadyDrawn(double smoothing)` - _(no documentation)_
 - `public void Line_WholePixelPositionsWithoutSmoothing_StillHasFewNodes()` - _(no documentation)_
 - `public void Line_SharpTurn_KeepsACornerNode()` - _(no documentation)_
 - `public void Line_EndingAtItsStart_Closes()` - _(no documentation)_
