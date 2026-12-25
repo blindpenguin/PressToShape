@@ -5,6 +5,8 @@
 
     <ItemGroup>
         <AvaloniaResource Include="Assets\**"/>
+        <!-- The app icon of the packaging, for the About dialog. -->
+        <AvaloniaResource Include="..\..\packaging\presstoshape.png" Link="Assets\Icon.png"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -29,6 +31,12 @@
     <ItemGroup>
         <InternalsVisibleTo Include="PressToShape.App.Tests"/>
         <InternalsVisibleTo Include="PressToShape.Benchmarks"/>
+        <InternalsVisibleTo Include="PressToShape.Screenshots"/>
+    </ItemGroup>
+
+    <!-- Only the nightly workflow passes NightlyTag. The About dialog shows it as the version. -->
+    <ItemGroup Condition="'$(NightlyTag)' != ''">
+        <AssemblyMetadata Include="NightlyTag" Value="$(NightlyTag)"/>
     </ItemGroup>
 
     <!-- Translations: the .po files are the only committed sources. They are compiled to .mo with msgfmt

@@ -6,8 +6,8 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 23: creates `JsonFileSettingsStore` (line 26), `Localizer` (line 27), `EmbeddedCatalogSource` (line 28)
-- `OnFrameworkInitializationCompleted` at line 36: creates `LocalRecoveryStore` (line 43)
+- `Initialize` at line 33: creates `JsonFileSettingsStore` (line 36), `Localizer` (line 37), `EmbeddedCatalogSource` (line 38)
+- `OnFrameworkInitializationCompleted` at line 46: creates `LocalRecoveryStore` (line 53)
 
 ### HeadlessUiApp
 

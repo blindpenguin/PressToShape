@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:loc="using:PressToShape.App.Localization"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:PressToShape.App.ViewModels.Desktop"
+        mc:Ignorable="d" d:DesignWidth="440" d:DesignHeight="320"
+        x:Class="PressToShape.App.Views.Desktop.AboutWindow"
+        x:DataType="vm:AboutViewModel"
+        Title="{loc:T 'About PressToShape'}"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Width="440" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="12">
+        <Image Source="avares://PressToShape.App/Assets/Icon.png" Width="96" Height="96" />
+        <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimaryBrush}" />
+        <SelectableTextBlock Text="{Binding Version}" HorizontalAlignment="Center"
+                             Foreground="{DynamicResource TextPrimaryBrush}" />
+        <TextBlock Text="{Binding License}" TextWrapping="Wrap" TextAlignment="Center"
+                   Foreground="{DynamicResource TextPrimaryBrush}" />
+        <StackPanel HorizontalAlignment="Center" Spacing="4">
+            <HyperlinkButton Content="{loc:T 'Source code'}" Command="{Binding OpenRepositoryCommand}" HorizontalAlignment="Center" />
+            <HyperlinkButton Content="{loc:T 'User manual'}" Command="{Binding OpenManualCommand}" HorizontalAlignment="Center" />
+            <HyperlinkButton Content="{loc:T 'Third-party notices'}" Command="{Binding OpenNoticesCommand}" HorizontalAlignment="Center" />
+        </StackPanel>
+        <Button x:Name="CloseButton" Content="{loc:T 'Close'}" IsDefault="True" IsCancel="True" Click="OnCloseClick"
+                HorizontalAlignment="Right" HorizontalContentAlignment="Center" MinWidth="88" />
+    </StackPanel>
+
+</Window>

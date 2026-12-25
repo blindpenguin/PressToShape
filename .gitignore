@@ -17,3 +17,10 @@ riderModule.iml
 # spec-workflow dashboard audit log (written to the working directory)
 audit.log
 BenchmarkDotNet.Artifacts/
+
+# Build output of the user manual
+site/
+.cache/
+
+# Virtual environment for building the user manual
+.venv-manual/

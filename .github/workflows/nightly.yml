@@ -49,6 +49,8 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -58,6 +60,9 @@ jobs:
         with:
           ref: master
           fetch-depth: 0
+      # The manual is published from the commit built here, even if master moves on.
+      - id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
@@ -73,7 +78,7 @@ jobs:
         run: |
           for rid in linux-x64 win-x64; do
             dotnet publish src/PressToShape.Desktop -c Release -r "$rid" --self-contained \
-              -p:DebugType=None -p:DebugSymbols=false -o "publish/$rid"
+              -p:DebugType=None -p:DebugSymbols=false -p:NightlyTag='${{ needs.check.outputs.tag }}' -o "publish/$rid"
           done
       - uses: actions/setup-java@v5
         with:
@@ -136,3 +141,16 @@ jobs:
             --prerelease \
             --title "Nightly $(date -u +%Y-%m-%d)" \
             --notes-file notes.md
+
+  # Runs after the release, so a failure here does not stop it. "Re-run failed jobs" publishes the same commit again.
+  manual:
+    name: Publish the manual
+    needs: release
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/manual.yml
+    with:
+      ref: ${{ needs.release.outputs.sha }}
+      deploy: true

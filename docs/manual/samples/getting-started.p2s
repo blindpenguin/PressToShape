@@ -1,0 +1,57 @@
+{
+  "format": "PressToShape",
+  "version": 2,
+  "artboard": {
+    "width": 800,
+    "height": 600
+  },
+  "layers": [
+    {
+      "id": "e075516d-16bf-4e43-a9a6-dc52fc7b6833",
+      "name": "Layer 1",
+      "visible": true,
+      "locked": false,
+      "shapes": [
+        {
+          "type": "rectangle",
+          "id": "00000000-0000-0000-0000-000000000001",
+          "x": 120,
+          "y": 110,
+          "width": 560,
+          "height": 380,
+          "fill": "#ffdcaeff",
+          "stroke": null,
+          "strokeWidth": 1,
+          "opacity": 1,
+          "name": "Card"
+        },
+        {
+          "type": "ellipse",
+          "id": "00000000-0000-0000-0000-000000000002",
+          "x": 440,
+          "y": 160,
+          "width": 160,
+          "height": 160,
+          "fill": "#ff8f5aff",
+          "stroke": null,
+          "strokeWidth": 1,
+          "opacity": 1,
+          "name": "Sun"
+        },
+        {
+          "type": "rectangle",
+          "id": "00000000-0000-0000-0000-000000000003",
+          "x": 120,
+          "y": 390,
+          "width": 560,
+          "height": 100,
+          "fill": "#4a8c64ff",
+          "stroke": null,
+          "strokeWidth": 1,
+          "opacity": 1,
+          "name": "Ground"
+        }
+      ]
+    }
+  ]
+}

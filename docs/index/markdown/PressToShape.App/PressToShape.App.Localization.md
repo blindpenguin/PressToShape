@@ -82,6 +82,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Localization.LocalizedTextObservable`
 - Injected into `PressToShape.App.Services.AvaloniaFileDialogs`
 - Injected into `PressToShape.App.Services.AvaloniaMessageDialogs`
+- Injected into `PressToShape.App.Services.LinkOpener`
 - Injected into `PressToShape.App.Services.OverlayMessageDialogs`
 - Injected into `PressToShape.App.Tests.EditorShellTransformCommandsTests.BareShell`
 - Injected into `PressToShape.App.Tests.EditorShellViewModelRingTests.BareShell`
@@ -91,6 +92,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Tests.RingMenuControlTests.BareShell`
 - Injected into `PressToShape.App.Tests.RingMenuControlTests.Scene`
 - Injected into `PressToShape.App.Tests.TestShell`
+- Injected into `PressToShape.App.ViewModels.Desktop.AboutViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuItemViewModel`

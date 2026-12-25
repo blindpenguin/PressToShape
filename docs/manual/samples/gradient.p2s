@@ -1,0 +1,56 @@
+{
+  "format": "PressToShape",
+  "version": 2,
+  "artboard": {
+    "width": 800,
+    "height": 600
+  },
+  "layers": [
+    {
+      "id": "5ab070c2-e85d-46d5-8a8e-42ce9e5cac63",
+      "name": "Layer 1",
+      "visible": true,
+      "locked": false,
+      "shapes": [
+        {
+          "type": "rectangle",
+          "id": "00000000-0000-0000-0000-000000000001",
+          "x": 100,
+          "y": 90,
+          "width": 600,
+          "height": 420,
+          "fill": null,
+          "stroke": null,
+          "fillGradient": {
+            "type": "linear",
+            "stops": [
+              {
+                "position": 0,
+                "color": "#5b7ba6ff"
+              },
+              {
+                "position": 0.6,
+                "color": "#ffdcaeff"
+              },
+              {
+                "position": 1,
+                "color": "#ff8f5aff"
+              }
+            ],
+            "start": [
+              0.5,
+              0
+            ],
+            "end": [
+              0.5,
+              1
+            ]
+          },
+          "strokeWidth": 1,
+          "opacity": 1,
+          "name": "Sky"
+        }
+      ]
+    }
+  ]
+}

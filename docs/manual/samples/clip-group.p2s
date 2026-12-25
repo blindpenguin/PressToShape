@@ -1,0 +1,72 @@
+{
+  "format": "PressToShape",
+  "version": 2,
+  "artboard": {
+    "width": 800,
+    "height": 600
+  },
+  "layers": [
+    {
+      "id": "858f9f4f-0f4b-46c8-9e32-2b38ee7f1609",
+      "name": "Layer 1",
+      "visible": true,
+      "locked": false,
+      "shapes": [
+        {
+          "type": "group",
+          "id": "00000000-0000-0000-0000-000000000009",
+          "fill": null,
+          "stroke": null,
+          "opacity": 1,
+          "mask": {
+            "type": "base",
+            "invert": false,
+            "linked": true
+          },
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "00000000-0000-0000-0000-000000000001",
+              "x": 210,
+              "y": 110,
+              "width": 380,
+              "height": 380,
+              "fill": "#6ec2d5ff",
+              "stroke": null,
+              "strokeWidth": 1,
+              "opacity": 1,
+              "name": "Window"
+            },
+            {
+              "type": "rectangle",
+              "id": "00000000-0000-0000-0000-000000000002",
+              "x": 130,
+              "y": 320,
+              "width": 540,
+              "height": 90,
+              "fill": "#4a8c64ff",
+              "stroke": null,
+              "strokeWidth": 1,
+              "opacity": 1,
+              "rotation": 345,
+              "name": "Band"
+            },
+            {
+              "type": "ellipse",
+              "id": "00000000-0000-0000-0000-000000000003",
+              "x": 430,
+              "y": 150,
+              "width": 200,
+              "height": 200,
+              "fill": "#e95d5dff",
+              "stroke": null,
+              "strokeWidth": 1,
+              "opacity": 1,
+              "name": "Dot"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

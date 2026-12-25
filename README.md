@@ -4,6 +4,8 @@ A vector drawing program for hobbyists, in the spirit of Inkscape and Illustrato
 
 This is an experimental project to find out how far AI agents can be pushed in building a real application. It is worked on only occasionally, so expect gaps and uneven progress.
 
+The [user manual](https://blindpenguin.github.io/PressToShape/) describes the desktop app; in the app it is under Help > User Manual (F1).
+
 The project is in development. See the [feature gap](docs/feature-gap.md) for what works today and what is still missing.
 
 ## Screenshots
@@ -35,6 +37,7 @@ The sample drawing was built with the PressToShape document model and opened in 
 | `src/PressToShape.Android` | Android head |
 | `tests/PressToShape.*.Tests` | xUnit tests |
 | `tests/PressToShape.Benchmarks` | BenchmarkDotNet performance benchmarks (not run by `dotnet test`) |
+| `tools/PressToShape.Screenshots` | Developer tool: renders the screenshots of the user manual (not part of the app) |
 | `tools/PressToShape.CodeIndex` | Developer tool: builds the searchable code index in `docs/index/` (not part of the app) |
 
 Dependencies point one way: `Desktop/Android -> App -> Core`. A GUI mockup is in `docs/mockup/`.
@@ -82,6 +85,19 @@ The app is available in English (default) and German. Texts in the code are writ
 - **Language choice:** the saved choice, otherwise German on a German system, otherwise English. Change it in the app with View > Language. The choice is saved in `settings.json` in the application-data folder (`~/.config/PressToShape/` on Linux, `%APPDATA%\PressToShape\` on Windows), for example `{ "Language": "de" }`.
 - **Add or change a text:** write `T("English")` or, in data tables, `N("English")` in C#, or `{loc:T 'English'}` in XAML. Add `msgid` and `msgstr` to `de.po`. `dotnet test` fails until every text has a German translation and until `de.po` has no unused entries. Keep Alt-key mnemonics (an underscore before a letter in menu texts) unique within a menu.
 - **Add a language:** copy `de.po` to `<code>.po` (for example `fr.po`) and set `Language:` in its header, translate the entries, add one `LanguageInfo` entry for it in `SupportedLanguages.cs`, and add its test case to the consistency tests. Rebuild.
+
+## User manual
+
+The pages are in `docs/manual/` and are built with [Zensical](https://zensical.org/) (Python). The nightly workflow publishes them to GitHub Pages; pushes that touch the manual are only checked.
+
+```bash
+python3 -m venv .venv-manual && . .venv-manual/bin/activate
+pip install -r docs/requirements-manual.txt
+zensical serve                  # preview while writing
+zensical build --strict         # what the workflow runs; output in site/
+python3 scripts/check-manual.py # missing images
+dotnet run --project tools/PressToShape.Screenshots -- generate   # render the screenshots again after UI changes
+```
 
 ## Code index for coding agents
 

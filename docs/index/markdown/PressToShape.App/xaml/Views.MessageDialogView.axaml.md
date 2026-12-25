@@ -10,7 +10,7 @@ Class: `PressToShape.App.Views.MessageDialogView`.
 
 ## Bindings
 
-- line 11: TextBlock.Text = Binding `Message` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Message` (verified)
+- line 11: SelectableTextBlock.Text = Binding `Message` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Message` (verified)
 - line 15: ItemsControl.ItemsSource = Binding `Buttons` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Buttons` (verified)
 - line 23: Button.Content = Binding `Text` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Text` (verified)
 - line 24: Button.Command = Binding `Command` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Command` (verified), command
@@ -19,7 +19,7 @@ Class: `PressToShape.App.Views.MessageDialogView`.
 
 ## Resource references
 
-- line 13: TextBlock.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
+- line 13: SelectableTextBlock.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
 
 ## Templates
 

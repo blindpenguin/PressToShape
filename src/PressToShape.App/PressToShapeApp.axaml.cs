@@ -12,7 +12,17 @@ public partial class PressToShapeApp : Application
 {
     // Keeps the language preference (which saves the language on change) alive for the app's lifetime.
     private LanguagePreference? _languagePreference;
-    private JsonFileSettingsStore? _settingsStore;
+    private ISettingsStore? _settingsStore;
+
+    public PressToShapeApp()
+    {
+    }
+
+    /// <summary>For tools that run the real application without touching the user's settings file.</summary>
+    internal PressToShapeApp(ISettingsStore settingsStore)
+    {
+        _settingsStore = settingsStore ?? throw new ArgumentNullException(nameof(settingsStore));
+    }
 
     /// <summary>
     /// Ends the app. The Android head sets it to the call that finishes the activity. It is read when the user leaves the app, so the head
@@ -23,7 +33,7 @@ public partial class PressToShapeApp : Application
     public override void Initialize()
     {
         // The localizer must exist before the XAML is loaded, because {loc:T} extensions read it while loading.
-        _settingsStore = new JsonFileSettingsStore(JsonFileSettingsStore.DefaultPath);
+        _settingsStore ??= new JsonFileSettingsStore(JsonFileSettingsStore.DefaultPath);
         var localizer = new Localizer(
             new EmbeddedCatalogSource(),
             LanguagePreference.ChooseStartLanguage(_settingsStore, CultureInfo.CurrentUICulture));

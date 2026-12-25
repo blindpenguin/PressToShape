@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Desktop.MenuBarView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Desktop.MenuBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:37 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:37)
+- `T:PressToShape.App.ViewModels.Desktop.MenuBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:39 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:39)
 - `T:PressToShape.App.ViewModels.Desktop.MenuBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/MenuBarView.axaml:1)
 
 ## Bindings

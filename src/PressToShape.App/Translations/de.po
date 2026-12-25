@@ -1747,3 +1747,30 @@ msgstr "Stopp löschen"
 
 msgid "Position"
 msgstr "Position"
+
+msgid "The page could not be opened. You can copy its address: {0}"
+msgstr "Die Seite konnte nicht geöffnet werden. Sie können die Adresse kopieren: {0}"
+
+msgid "development build"
+msgstr "Entwicklungsversion"
+
+msgid "Version: {0}"
+msgstr "Version: {0}"
+
+msgid "Free software under the GNU General Public License v3.0. It comes without any warranty."
+msgstr "Freie Software unter der GNU General Public License v3.0. Sie kommt ohne jede Gewährleistung."
+
+msgid "Source code"
+msgstr "Quellcode"
+
+msgid "User manual"
+msgstr "Benutzerhandbuch"
+
+msgid "Third-party notices"
+msgstr "Hinweise zu Drittkomponenten"
+
+msgid "About PressToShape"
+msgstr "Über PressToShape"
+
+msgid "User _Manual"
+msgstr "Benutzer_handbuch"

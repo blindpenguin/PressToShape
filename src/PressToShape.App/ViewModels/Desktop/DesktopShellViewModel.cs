@@ -1,4 +1,5 @@
 using System;
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
@@ -14,7 +15,7 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
 {
     private readonly IAppShutdown _shutdown;
 
-    public DesktopShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services)
+    public DesktopShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, HelpServices? help = null)
         : base(localizer, services)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
@@ -25,10 +26,13 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
         Inspector.ShowTab(InspectorTab.Layers);
         Toolbar = new ToolbarViewModel(State, localizer, UndoCommand, RedoCommand, ObjectCommands, PathCommands, MirrorCommands);
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
-        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, Panels, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands);
+        MenuBar = new MenuBarViewModel(State, shutdown, localizer, Inspector.ShowTab, Panels, FitToWindow, FileCommands, EditCommands, ObjectCommands, LayerCommands, PathCommands, Recent, UndoCommand, RedoCommand, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands, CreateHelpCommands(help, services, localizer));
     }
 
     public MenuBarViewModel MenuBar { get; }
+
+    /// <summary>Opens the manual (menu item and F1). <c>null</c> without help services.</summary>
+    public ICommand? UserManualCommand { get; private set; }
 
     /// <summary>Visibility and wanted width of the Properties panel.</summary>
     public PanelPreferences Panels { get; }
@@ -52,6 +56,21 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
 
     [RelayCommand]
     private void ToggleProperties() => Panels.ShowProperties = !Panels.ShowProperties;
+
+    private HelpMenuCommands? CreateHelpCommands(HelpServices? help, FileServices services, ILocalizer localizer)
+    {
+        if (help is null)
+        {
+            return null;
+        }
+
+        var links = new LinkOpener(help.Launcher, services.Messages, localizer);
+        UserManualCommand = new AsyncRelayCommand(() => links.OpenAsync(AppLinks.Manual));
+        return new HelpMenuCommands(
+            UserManualCommand,
+            new AsyncRelayCommand(() => links.OpenAsync(AppLinks.Shortcuts)),
+            new AsyncRelayCommand(() => help.AboutDialogs.ShowAsync(new AboutViewModel(localizer, links, AppVersion.NightlyTag))));
+    }
 
     [RelayCommand]
     private void ToggleRulers() => State.Snapping.ShowRulers = !State.Snapping.ShowRulers;

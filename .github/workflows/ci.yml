@@ -44,12 +44,14 @@ jobs:
           dotnet build tests/PressToShape.App.Tests -c Release
           dotnet build tests/PressToShape.CodeIndex.Tests -c Release
           dotnet build tests/PressToShape.CursorImages.Tests -c Release
+          dotnet build tests/PressToShape.Screenshots.Tests -c Release
       - name: Test
         run: |
           dotnet test tests/PressToShape.Core.Tests -c Release --no-build
           dotnet test tests/PressToShape.App.Tests -c Release --no-build
           dotnet test tests/PressToShape.CodeIndex.Tests -c Release --no-build
           dotnet test tests/PressToShape.CursorImages.Tests -c Release --no-build
+          dotnet test tests/PressToShape.Screenshots.Tests -c Release --no-build
       # A format check of the whole solution would also load the Android project, so each project without it is checked on its own.
       - name: Check formatting
         run: |
@@ -59,10 +61,12 @@ jobs:
             src/PressToShape.Desktop \
             tools/PressToShape.CodeIndex \
             tools/PressToShape.CursorImages \
+            tools/PressToShape.Screenshots \
             tests/PressToShape.Core.Tests \
             tests/PressToShape.App.Tests \
             tests/PressToShape.CodeIndex.Tests \
-            tests/PressToShape.CursorImages.Tests; do
+            tests/PressToShape.CursorImages.Tests \
+            tests/PressToShape.Screenshots.Tests; do
             echo "::group::dotnet format $project"
             dotnet format "$project" --verify-no-changes
             echo "::endgroup::"

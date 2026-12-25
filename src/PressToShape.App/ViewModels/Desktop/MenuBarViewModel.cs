@@ -14,7 +14,7 @@ using static PressToShape.App.Localization.Localizer;
 namespace PressToShape.App.ViewModels.Desktop;
 
 /// <summary>
-/// The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items and the languages have behavior.
+/// The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items the languages and, where the layout passes them, the Help items have behavior.
 /// Everything else has no command and is therefore disabled until its feature exists.
 /// </summary>
 internal sealed class MenuBarViewModel : ViewModelBase
@@ -36,7 +36,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
         ICommand redo,
         ICommand? preferences = null,
         LiveShapeMenuCommands? liveShapes = null,
-        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null)
+        GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, HelpMenuCommands? help = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(state);
@@ -272,8 +272,9 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("_Assets"), command: ShowTab(InspectorTab.Assets)),
                 Item(N("_History"), command: ShowTab(InspectorTab.History))),
             Submenu(N("_Help"),
-                Item(N("_Keyboard Shortcuts")),
-                Item(N("_About PressToShape"))),
+                Item(N("User _Manual"), "F1", help?.UserManual),
+                Item(N("_Keyboard Shortcuts"), command: help?.Shortcuts),
+                Item(N("_About PressToShape"), command: help?.About)),
         ];
     }
 

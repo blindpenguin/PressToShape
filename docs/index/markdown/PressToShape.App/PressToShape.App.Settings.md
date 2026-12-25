@@ -50,6 +50,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Implemented by `PressToShape.App.Workspace.AlignPreferences.NoStore`
 - Implemented by `PressToShape.App.Workspace.SnapPreferences.NoStore`
 - Injected into `PressToShape.App.Localization.LanguagePreference`
+- Injected into `PressToShape.App.PressToShapeApp`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.AlignPreferences`
 - Injected into `PressToShape.App.Workspace.AutosavePreferences`

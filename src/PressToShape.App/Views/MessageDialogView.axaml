@@ -8,9 +8,9 @@
              x:DataType="vm:MessageDialogViewModel">
 
     <StackPanel Margin="20" Spacing="20">
-        <TextBlock Text="{Binding Message}"
-                   TextWrapping="Wrap"
-                   Foreground="{DynamicResource TextPrimaryBrush}" />
+        <SelectableTextBlock Text="{Binding Message}"
+                             TextWrapping="Wrap"
+                             Foreground="{DynamicResource TextPrimaryBrush}" />
 
         <ItemsControl ItemsSource="{Binding Buttons}" HorizontalAlignment="Right">
             <ItemsControl.ItemsPanel>

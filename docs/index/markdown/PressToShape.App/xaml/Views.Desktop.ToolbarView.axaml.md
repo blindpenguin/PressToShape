@@ -6,7 +6,7 @@ Class: `PressToShape.App.Views.Desktop.ToolbarView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Desktop.ToolbarViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/ToolbarViewTests.cs:22)
-- `T:PressToShape.App.ViewModels.Desktop.ToolbarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:40 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:40)
+- `T:PressToShape.App.ViewModels.Desktop.ToolbarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:42 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:42)
 - `T:PressToShape.App.ViewModels.Desktop.ToolbarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/ToolbarView.axaml:1)
 
 ## Bindings

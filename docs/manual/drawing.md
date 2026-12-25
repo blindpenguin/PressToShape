@@ -1,0 +1,61 @@
+# Drawing and editing
+
+## Tools
+
+Each tool has a key.
+
+| Tool | Key | What it does |
+|---|---|---|
+| Select | `V` | Select, move, resize and rotate objects |
+| Direct Select | `A` | Select nodes, and single shapes inside groups |
+| Pen | `P` | Draw paths |
+| Node / Curve | `N` | Edit nodes and curves |
+| Text | `T` | Add text |
+| Rectangle | `M` | Draw rectangles |
+| Ellipse | `L` | Draw ellipses |
+| Eyedropper | `I` | Pick a color from the drawing |
+| Gradient | `G` | Set gradients on the canvas |
+| Hand | `H` | Move the view |
+| Zoom | `Z` | Click to zoom in, `Alt`+click to zoom out |
+
+## Select and transform
+
+Click an object to select it. `Shift`+click adds or removes one. Drag on empty space to select everything the box touches.
+
+- Drag a selected object to move it, or use the arrow keys (`Shift` for larger steps).
+- Drag a handle to resize. `Shift` keeps the proportions, `Alt` keeps the center in place.
+- Drag the round handle to rotate. `Shift` turns in steps of 15 degrees.
+- Type exact values for **X**, **Y**, **W** (width), **H** (height) and the rotation in the **Transform** section of the Properties panel.
+
+With the Select tool, a right-click opens a ring menu with **Group**, **Ungroup**, **Duplicate**, **Delete**, **Lock**, **Hide** and **Arrange**. On empty canvas it offers **Paste** and **Select All**.
+
+## Rounded corners
+
+A selected rectangle has a handle near each corner. Drag one to round all corners; hold `Shift` to round only that corner. The Properties panel has the same values as numbers, with **Link corners**.
+
+## Draw a path with the Pen
+
+- Click to add a corner point. Drag to add a smooth point with curve handles.
+- Click the first point to close the path.
+- Press `Enter` or double-click to finish an open path. `Escape` throws the unfinished path away.
+- To continue an open path, select it and click one of its ends.
+- With the path selected, click a segment to add a point, or click a point to delete it.
+
+## Edit nodes
+
+Choose **Node / Curve** (`N`) or **Direct Select** (`A`) and click a path. Its nodes appear as squares.
+
+![The Node / Curve tool on a path, with the Node section in the Properties panel](images/drawing-nodes.png)
+
+- Drag a node or a handle. `Alt`+drag moves one handle on its own and makes the node a corner.
+- Drag a segment with **Node / Curve** to bend it.
+- Choose **Corner**, **Smooth** or **Symmetric** for the selected nodes. A double-click on a node switches between corner and smooth.
+- Press `Delete` to remove the selected nodes.
+
+A rectangle or an ellipse turns into a path the first time you edit its nodes.
+
+## Text
+
+With the Text tool, **click** to write text that grows as you type, or **drag a box** to write text that wraps inside it. Press `Escape` or click outside to finish. Double-click a text with the Select tool to edit it again.
+
+Font, size, bold, italic, alignment, line spacing and letter spacing are in the Properties panel. They apply to the whole text object. **Text > Convert Text to Path** turns the letters into shapes.

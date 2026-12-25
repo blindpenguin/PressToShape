@@ -100,7 +100,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Editor.EditorShellViewModel`. Autosave and recovery of the shell.
 
 - used by: `TabletToolbarViewModel`
-- created at `DesktopShellViewModel.DesktopShellViewModel` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:18), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:23)
+- created at `DesktopShellViewModel.DesktopShellViewModel` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:19), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:23)
 
 ### EditorState (class)
 
@@ -121,7 +121,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.FileServices`. What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 - used by: `DesktopShellViewModel`, `EditorShellViewModel`, `TabletShellViewModel`
-- created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:34), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:82)
+- created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:34), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:86)
 
 ### Found (class)
 
@@ -158,20 +158,41 @@ Types that other types take as constructor parameters, and where they are provid
 - used by: `Run`, `ShapeLocation`
 - created at `ContainerOperations.Expand` (src/PressToShape.Core/Documents/ContainerOperations.cs:141), `GeneratorOperations.Expand` (src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:31), `GeneratorOperations.Make` (src/PressToShape.Core/Documents/GeneratorOperations.cs:52), `GroupOperations.Group` (src/PressToShape.Core/Documents/GroupOperations.cs:48), `LiveShapeOperations.Make` (src/PressToShape.Core/Documents/LiveShapeOperations.cs:57), `MaskOperations.Make` (src/PressToShape.Core/Documents/MaskOperations.cs:31), `MirrorOperations.Make` (src/PressToShape.Core/Documents/MirrorOperations.cs:35), `PathShapeOperations.ReplaceInPlace` (src/PressToShape.Core/Documents/PathShapeOperations.cs:264), `ShapeTree.RemoveIn` (src/PressToShape.Core/Documents/ShapeTree.cs:275), `ProjectFile.BuildGenerator` (src/PressToShape.Core/IO/ProjectFile.Generator.cs:90), `ProjectFile.BuildMask` (src/PressToShape.Core/IO/ProjectFile.Mask.cs:51), `ProjectFile.BuildMirror` (src/PressToShape.Core/IO/ProjectFile.Mirror.cs:51), `ProjectFile.BuildGroup` (src/PressToShape.Core/IO/ProjectFile.cs:322), `GeneratorBenchmarks.Setup` (tests/PressToShape.Benchmarks/GeneratorBenchmarks.cs:33), `GeneratorBenchmarks.Setup` (tests/PressToShape.Benchmarks/GeneratorBenchmarks.cs:42), `LiveShapeBenchmarks.NewShape` (tests/PressToShape.Benchmarks/LiveShapeBenchmarks.cs:61), `MaskBenchmarks.Setup` (tests/PressToShape.Benchmarks/MaskBenchmarks.cs:47), `MirrorBenchmarks.Setup` (tests/PressToShape.Benchmarks/MirrorBenchmarks.cs:37)
 
+### HelpMenuCommands (class)
+
+`T:PressToShape.App.ViewModels.Editor.HelpMenuCommands`. What the Help menu items do. A layout without them leaves the items disabled.
+
+- used by: `MenuBarViewModel`
+- created at `DesktopShellViewModel.CreateHelpCommands` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:69)
+
+### HelpServices (class)
+
+`T:PressToShape.App.Services.HelpServices`. What the Help menu needs from the outside: the browser and the About dialog.
+
+- used by: `DesktopShellViewModel`
+- created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:49)
+
+### IAboutDialogs (interface)
+
+`T:PressToShape.App.Services.IAboutDialogs`. Shows the About dialog.
+
+- used by: `HelpServices`
+- implemented by `AvaloniaAboutDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:49)
+
 ### IAppShutdown (interface)
 
 `T:PressToShape.App.Services.IAppShutdown`. Lets view models close the application without referencing Avalonia types.
 
 - used by: `DesktopShellViewModel`, `MenuBarViewModel`, `TabletShellViewModel`
-- implemented by `DelegateAppShutdown`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:92)
-- implemented by `DesktopAppShutdown`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:45)
+- implemented by `DelegateAppShutdown`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:96)
+- implemented by `DesktopAppShutdown`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:46)
 
 ### ICatalogSource (interface)
 
 `T:PressToShape.App.Localization.ICatalogSource`. Finds the translation catalog of a language. English has no catalog, because the source text is English.
 
 - used by: `Localizer`
-- implemented by `EmbeddedCatalogSource`, created at `EmbeddedCatalogSource.EmbeddedCatalogSource` (src/PressToShape.App/Localization/EmbeddedCatalogSource.cs:20), `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:28)
+- implemented by `EmbeddedCatalogSource`, created at `EmbeddedCatalogSource.EmbeddedCatalogSource` (src/PressToShape.App/Localization/EmbeddedCatalogSource.cs:20), `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:38)
 - implemented by `NoCatalogSource`, created at `LocalizationHost.Localizer` (src/PressToShape.App/Localization/LocalizationHost.cs:14)
 
 ### IFileDialogs (interface)
@@ -179,7 +200,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.IFileDialogs`. The file pickers. Each returns a local file path, or null if the user cancelled.
 
 - used by: `DocumentFileService`, `FileServices`
-- implemented by `AvaloniaFileDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:37), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:85)
+- implemented by `AvaloniaFileDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:37), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:89)
 
 ### IFileStore (interface)
 
@@ -187,7 +208,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `DocumentFileService`, `FileServices`
 - implemented by `LocalFileStore`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:36)
-- implemented by `StorageFileStore`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:84)
+- implemented by `StorageFileStore`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:88)
 
 ### IFontCatalog (interface)
 
@@ -200,16 +221,16 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.Localization.ILocalizer`. Translates user-visible texts. The English source text is the message id.
 
-- used by: `AlignTargetViewModel`, `AutosaveController`, `AvaloniaFileDialogs`, `AvaloniaMessageDialogs`, `CanvasAreaViewModel`, `CommandRunner`, `CountSteppersViewModel`, `DesktopShellViewModel`, `DocumentFileService`, `EditorShellViewModel`, `GeneratorBarViewModel`, `GeneratorColorsViewModel`, `GeneratorEditor`, `GeneratorPanelViewModel`, `GeneratorVariationViewModel`, `GradientViewModel`, `HistoryItemViewModel`, `HistoryViewModel`, `InspectorViewModel`, `LanguagePreference`, `LayerEditor`, `LayersViewModel`, `LiveShapeEditor`, `LocalizedTextObservable`, `LocalizedViewModel`, `MaskEditor`, `MaskPanelViewModel`, `MenuBarViewModel`, `MenuItemViewModel`, `MirrorEditor`, `MirrorPanelViewModel`, `NewDocumentPresetGroupViewModel`, `NewDocumentPresetViewModel`, `NewDocumentViewModel`, `NumberFieldViewModel`, `OverflowMenuViewModel`, `OverlayMessageDialogs`, `PanelButtonViewModel`, `PathEditor`, `PlaceholderPanelViewModel`, `PropertiesViewModel`, `RecoveryViewModel`, `RingMenuViewModel`, `RingSlotViewModel`, `SettingsCategoryViewModel`, `SettingsViewModel`, `StatusBarViewModel`, `TabletColorSwatchViewModel`, `TabletPanelViewModel`, `TabletShellViewModel`, `TabletToolColumnViewModel`, `TabletToolbarViewModel`, `ToolGroupViewModel`, `ToolItemViewModel`, `ToolbarButtonViewModel`, `ToolbarViewModel`, `ToolboxViewModel`, `ZoomViewModel`
-- implemented by `Localizer`, created at `LocalizationHost.Localizer` (src/PressToShape.App/Localization/LocalizationHost.cs:14), `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:27)
+- used by: `AboutViewModel`, `AlignTargetViewModel`, `AutosaveController`, `AvaloniaFileDialogs`, `AvaloniaMessageDialogs`, `CanvasAreaViewModel`, `CommandRunner`, `CountSteppersViewModel`, `DesktopShellViewModel`, `DocumentFileService`, `EditorShellViewModel`, `GeneratorBarViewModel`, `GeneratorColorsViewModel`, `GeneratorEditor`, `GeneratorPanelViewModel`, `GeneratorVariationViewModel`, `GradientViewModel`, `HistoryItemViewModel`, `HistoryViewModel`, `InspectorViewModel`, `LanguagePreference`, `LayerEditor`, `LayersViewModel`, `LinkOpener`, `LiveShapeEditor`, `LocalizedTextObservable`, `LocalizedViewModel`, `MaskEditor`, `MaskPanelViewModel`, `MenuBarViewModel`, `MenuItemViewModel`, `MirrorEditor`, `MirrorPanelViewModel`, `NewDocumentPresetGroupViewModel`, `NewDocumentPresetViewModel`, `NewDocumentViewModel`, `NumberFieldViewModel`, `OverflowMenuViewModel`, `OverlayMessageDialogs`, `PanelButtonViewModel`, `PathEditor`, `PlaceholderPanelViewModel`, `PropertiesViewModel`, `RecoveryViewModel`, `RingMenuViewModel`, `RingSlotViewModel`, `SettingsCategoryViewModel`, `SettingsViewModel`, `StatusBarViewModel`, `TabletColorSwatchViewModel`, `TabletPanelViewModel`, `TabletShellViewModel`, `TabletToolColumnViewModel`, `TabletToolbarViewModel`, `ToolGroupViewModel`, `ToolItemViewModel`, `ToolbarButtonViewModel`, `ToolbarViewModel`, `ToolboxViewModel`, `ZoomViewModel`
+- implemented by `Localizer`, created at `LocalizationHost.Localizer` (src/PressToShape.App/Localization/LocalizationHost.cs:14), `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:37)
 
 ### IMessageDialogs (interface)
 
 `T:PressToShape.App.Services.IMessageDialogs`. The questions and messages shown to the user. The texts are translated by the caller.
 
-- used by: `AutosaveController`, `CommandRunner`, `DocumentFileService`, `FileServices`, `GeneratorEditor`, `LiveShapeEditor`, `MaskEditor`, `MirrorEditor`, `PathEditor`
+- used by: `AutosaveController`, `CommandRunner`, `DocumentFileService`, `FileServices`, `GeneratorEditor`, `LinkOpener`, `LiveShapeEditor`, `MaskEditor`, `MirrorEditor`, `PathEditor`
 - implemented by `AvaloniaMessageDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:38)
-- implemented by `OverlayMessageDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:86)
+- implemented by `OverlayMessageDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:90)
 
 ### INewDocumentDialogs (interface)
 
@@ -217,7 +238,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `DocumentFileService`, `FileServices`
 - implemented by `AvaloniaNewDocumentDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:40)
-- implemented by `OverlayNewDocumentDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:89)
+- implemented by `OverlayNewDocumentDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:93)
 
 ### IOrphanedCopy (interface)
 
@@ -232,7 +253,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `FileServices`
 - implemented by `AvaloniaRecoveryDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:42)
-- implemented by `OverlayRecoveryDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:91)
+- implemented by `OverlayRecoveryDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:95)
 
 ### IRecoverySlot (interface)
 
@@ -246,7 +267,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.IRecoveryStore`. Where the recovery copies are kept. Lets autosave be tested without a real file system.
 
 - used by: `FileServices`
-- implemented by `LocalRecoveryStore`, created at `PressToShapeApp.OnFrameworkInitializationCompleted` (src/PressToShape.App/PressToShapeApp.axaml.cs:43)
+- implemented by `LocalRecoveryStore`, created at `PressToShapeApp.OnFrameworkInitializationCompleted` (src/PressToShape.App/PressToShapeApp.axaml.cs:53)
 
 ### ISettingsDialogs (interface)
 
@@ -254,14 +275,14 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `FileServices`
 - implemented by `AvaloniaSettingsDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:39)
-- implemented by `OverlaySettingsDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:88)
+- implemented by `OverlaySettingsDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:92)
 
 ### ISettingsStore (interface)
 
 `T:PressToShape.App.Settings.ISettingsStore`. Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 
-- used by: `AlignPreferences`, `AutosavePreferences`, `FileServices`, `GeneratorBarPreferences`, `LanguagePreference`, `PanelPreferences`, `RecentFiles`, `SnapPreferences`
-- implemented by `JsonFileSettingsStore`, created at `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:26)
+- used by: `AlignPreferences`, `AutosavePreferences`, `FileServices`, `GeneratorBarPreferences`, `LanguagePreference`, `PanelPreferences`, `PressToShapeApp`, `RecentFiles`, `SnapPreferences`
+- implemented by `JsonFileSettingsStore`, created at `PressToShapeApp.Initialize` (src/PressToShape.App/PressToShapeApp.axaml.cs:36)
 - implemented by `NoStore`, created at `AlignPreferences.InMemory` (src/PressToShape.App/Workspace/AlignPreferences.cs:66)
 - implemented by `NoStore`, created at `SnapPreferences.InMemory` (src/PressToShape.App/Workspace/SnapPreferences.cs:67)
 
@@ -278,6 +299,13 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `FileServices`, `PathEditor`
 - implemented by `AvaloniaTextOutliner`, created at `EditorShellViewModel.EditorShellViewModel` (src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs:42)
+
+### IUriLauncher (interface)
+
+`T:PressToShape.App.Services.IUriLauncher`. Opens an address in the system's browser.
+
+- used by: `HelpServices`, `LinkOpener`
+- implemented by `AvaloniaUriLauncher`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:49)
 
 ### InspectorViewModel (class)
 
@@ -314,6 +342,13 @@ Types that other types take as constructor parameters, and where they are provid
 - used by: `ObjectRowViewModel`
 - created at `InspectorViewModel.InspectorViewModel` (src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:30)
 
+### LinkOpener (class)
+
+`T:PressToShape.App.Services.LinkOpener`. Opens a web address, and shows it in a message when that fails, so it can be copied.
+
+- used by: `AboutViewModel`
+- created at `DesktopShellViewModel.CreateHelpCommands` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:67)
+
 ### LiveShapeEditor (class)
 
 `T:PressToShape.App.Workspace.LiveShapeEditor`. The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive) for the selection: make one, add to it, take children out, expand it into a path, release it into its children and change the mode of a child. Each success is one history step and sets the selection. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
@@ -347,7 +382,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.MessageDialogHost`. Shows message dialogs inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.MessageDialogHost.Current over everything else while it is not null. Only one dialog is shown at a time: a second request waits until the first is closed.
 
 - used by: `OverlayMessageDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:77)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:81)
 
 ### MirrorEditor (class)
 
@@ -375,7 +410,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`. Shows the new document dialog inside the layout. It is closed by Create, Open, Cancel or the Back button (dismiss).
 
 - used by: `OverlayNewDocumentDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:79), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:28)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:83), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:28)
 
 ### NumberFieldViewModel (class)
 
@@ -424,7 +459,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Workspace.PanelPreferences`. Whether the Properties panel of the desktop layout is shown and how wide the user wants it, kept in the settings file. The stored values are untrusted: a missing or damaged value gives the default and a width outside the limits gives the nearest limit, without touching the file. Every real change is saved at once and raises PressToShape.App.Workspace.PanelPreferences.Changed.
 
 - used by: `MenuBarViewModel`
-- created at `DesktopShellViewModel.DesktopShellViewModel` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:23)
+- created at `DesktopShellViewModel.DesktopShellViewModel` (src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:24)
 
 ### PathEditor (class)
 
@@ -480,7 +515,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`. Shows the recovery dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
 
 - used by: `OverlayRecoveryDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:80), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:29)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:84), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:29)
 
 ### RecoveryHeader (class)
 
@@ -564,7 +599,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.SettingsDialogHost`. Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
 
 - used by: `OverlaySettingsDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:78), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:27)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:82), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:27)
 
 ### SettingsViewModel (class)
 
@@ -599,7 +634,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.StorageFileRegistry`. Remembers the files that the platform's file picker returned, and hands out a text reference for each. The rest of the app works with file paths as text, but the Android picker gives no path, only a handle. A reference looks like storage:<id>/<file name>, so code that shows "the name after the last slash" shows the real file name. References only live as long as the app runs.
 
 - used by: `AvaloniaFileDialogs`, `StorageFileStore`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:76)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:80)
 
 ### TabletColorSwatchViewModel (class)
 
@@ -652,4 +687,4 @@ Types that other types take as constructor parameters, and where they are provid
 
 ## Container registrations
 
-no container registrations found; services are created by hand in `AlignPreferences.InMemory`, `AppLayout.Choose`, `AppLayout.CreateTabletShell`, `AutosaveController.Prepare`, `AxisJoin.Loop`, `AxisJoin.Reflected`, `AxisJoin.Seam`, `AxisSplit.Cut`, `AxisSplit.Joint`, `AxisSplit.OnAxisExactly`, `Bezier.ExtremaBounds`, `Bezier.Split`, `CanvasAreaViewModel.CanvasAreaViewModel`, `CanvasAreaViewModel.WithGeneratorHint`, `CanvasAreaViewModel.WithMirrorHint`, `CanvasInteraction.ResizedBox`, `CanvasInteraction.SnappedDrawPoint`, `CanvasInteraction.SnappedHandle`, `CanvasInteraction.SnappedMove`, `CanvasScene.AddCopies`, `CanvasScene.AddMasked`, `CanvasScene.AddMirrored`, `CanvasScene.BuildPath`, `CanvasScene.BuildShape`, `CanvasScene.BuildText`, `CanvasScene.Overlap`, `Color.FromRgb`, `ContainerOperations.Expand`, `CoreColorConverter.ToCore`, `CurveFitting.Build`, `CurveFitting.Curve`, `CurveFitting.Lines`, `DesktopShellViewModel.DesktopShellViewModel`, `Document.Create`, `DocumentPresets.Groups`, `EditorShellViewModel.EditorShellViewModel`, `EditorShellViewModel.Load`, `EditorShellViewModel.OpenSettingsAsync`, `EmbeddedCatalogSource.EmbeddedCatalogSource`, `GeneratorBenchmarks.Setup`, `GeneratorColors.Blend`, `GeneratorColorsViewModel.CreateItem`, `GeneratorCopies.BoundsOf`, `GeneratorMenuCommands.CreateDisabled`, `GeneratorOperations.Expand`, `GeneratorOperations.Make`, `GeneratorPanelViewModel.CountField`, `GeneratorPanelViewModel.Field`, `GradientBenchmarks.Setup`, `GradientGeometry.ColorOfStops`, `GradientHandles.BoxOf`, `GradientViewModel.GradientViewModel`, `GroupOperations.Group`, `GroupShape.BoxOfGroup`, `GroupShape.BoxOfMask`, `GroupShape.UnionOfBounds`, `InspectorViewModel.InspectorViewModel`, `LayerEditor.Add`, `LayersViewModel.LayersViewModel`, `LiveShapeBenchmarks.NewShape`, `LiveShapeBenchmarks.Nodes`, `LiveShapeBenchmarks.Wavy`, `LiveShapeGeometry.OutlineOf`, `LiveShapeGradients.Turned`, `LiveShapeMenuCommands.CreateDisabled`, `LiveShapeOperations.Make`, `LocalRecoveryStore.ClaimOrphans`, `LocalRecoveryStore.CreateSlot`, `LocalizationHost.Localizer`, `MaskBenchmarks.Setup`, `MaskBenchmarks.Star`, `MaskGeometry.DrawnArea`, `MaskMenuCommands.CreateDisabled`, `MaskOperations.Make`, `MirrorBenchmarks.Setup`, `MirrorGeometry.BoundsOf`, `MirrorMenuCommands.CreateDisabled`, `MirrorOperations.Make`, `MirrorPanelViewModel.Field`, `Mixed.Of`, `NodeBuilder.ToNode`, `ObjectMenuCommands.CreateDisabled`, `PaintBrushes.Create`, `PathEditing.Continue`, `PathEditing.Fitted`, `PathEditing.InsertNode`, `PathEditing.WithIn`, `PathEditing.WithOut`, `PathMenuCommands.CreateDisabled`, `PathNodeEditing.Aligned`, `PathNodeEditing.BendSegment`, `PathNodeEditing.CurveSegment`, `PathNodeEditing.MoveHandle`, `PathNodeEditing.MoveNodes`, `PathNodeEditing.StraightenSegment`, `PathNodeEditing.WithType`, `PathOperationBenchmarks.Wavy`, `PathReversal.Swapped`, `PathShape.BuildSegments`, `PathShape.Create`, `PathShape.TightBounds`, `PathShape.ToDocumentNodes`, `PathShape.WithRotationApplied`, `PathShapeOperations.Operands`, `PathShapeOperations.ReplaceInPlace`, `PenDrawing.Drag`, `PenDrawing.Press`, `PenDrawing.PreviewShape`, `PressToShapeApp.Initialize`, `PressToShapeApp.OnFrameworkInitializationCompleted`, `ProjectFile.Build`, `ProjectFile.BuildGenerator`, `ProjectFile.BuildGroup`, `ProjectFile.BuildMask`, `ProjectFile.BuildMirror`, `ProjectFile.BuildPath`, `ProjectFile.BuildText`, `ProjectFile.TryParseColor`, `PropertiesViewModel.PropertiesViewModel`, `RecoveryFile.Read`, `RingSlotDefinition.WithChildren`, `RingSlotDefinition.WithCommand`, `ScreenPolygon.FromBox`, `SelectionAlignment.SelectionBounds`, `SelectionBounds.Union`, `SelectionEditor.AlignSelection`, `SelectionOverlay.Build`, `SelectionOverlay.BuildGradients`, `SelectionOverlay.BuildRadiusHandles`, `SelectionOverlay.BuildSelection`, `Shape.Bounds`, `Shape.RotatedBounds`, `ShapeConversion.FromEllipse`, `ShapeConversion.FromRectangle`, `ShapeOperationBenchmarks.Setup`, `ShapeTree.Find`, `ShapeTree.RemoveIn`, `SmartSnap.Add`, `SmartSnap.EqualSize`, `SnapPreferences.InMemory`, `StatusBarViewModel.StatusBarViewModel`, `SvgExport.WriteFillOrStroke`, `TabletShellViewModel.TabletShellViewModel`, `TextDefaults.NewText`, `ToolDefinitions.All`, `ToolGroups.All`, `Writing.Inverted`.
+no container registrations found; services are created by hand in `AlignPreferences.InMemory`, `AppLayout.Choose`, `AppLayout.CreateTabletShell`, `AutosaveController.Prepare`, `AxisJoin.Loop`, `AxisJoin.Reflected`, `AxisJoin.Seam`, `AxisSplit.Cut`, `AxisSplit.Joint`, `AxisSplit.OnAxisExactly`, `Bezier.ExtremaBounds`, `Bezier.Split`, `CanvasAreaViewModel.CanvasAreaViewModel`, `CanvasAreaViewModel.WithGeneratorHint`, `CanvasAreaViewModel.WithMirrorHint`, `CanvasInteraction.ResizedBox`, `CanvasInteraction.SnappedDrawPoint`, `CanvasInteraction.SnappedHandle`, `CanvasInteraction.SnappedMove`, `CanvasScene.AddCopies`, `CanvasScene.AddMasked`, `CanvasScene.AddMirrored`, `CanvasScene.BuildPath`, `CanvasScene.BuildShape`, `CanvasScene.BuildText`, `CanvasScene.Overlap`, `Color.FromRgb`, `ContainerOperations.Expand`, `CoreColorConverter.ToCore`, `CurveFitting.Build`, `CurveFitting.Curve`, `CurveFitting.Lines`, `DesktopShellViewModel.CreateHelpCommands`, `DesktopShellViewModel.DesktopShellViewModel`, `Document.Create`, `DocumentPresets.Groups`, `EditorShellViewModel.EditorShellViewModel`, `EditorShellViewModel.Load`, `EditorShellViewModel.OpenSettingsAsync`, `EmbeddedCatalogSource.EmbeddedCatalogSource`, `GeneratorBenchmarks.Setup`, `GeneratorColors.Blend`, `GeneratorColorsViewModel.CreateItem`, `GeneratorCopies.BoundsOf`, `GeneratorMenuCommands.CreateDisabled`, `GeneratorOperations.Expand`, `GeneratorOperations.Make`, `GeneratorPanelViewModel.CountField`, `GeneratorPanelViewModel.Field`, `GradientBenchmarks.Setup`, `GradientGeometry.ColorOfStops`, `GradientHandles.BoxOf`, `GradientViewModel.GradientViewModel`, `GroupOperations.Group`, `GroupShape.BoxOfGroup`, `GroupShape.BoxOfMask`, `GroupShape.UnionOfBounds`, `InspectorViewModel.InspectorViewModel`, `LayerEditor.Add`, `LayersViewModel.LayersViewModel`, `LiveShapeBenchmarks.NewShape`, `LiveShapeBenchmarks.Nodes`, `LiveShapeBenchmarks.Wavy`, `LiveShapeGeometry.OutlineOf`, `LiveShapeGradients.Turned`, `LiveShapeMenuCommands.CreateDisabled`, `LiveShapeOperations.Make`, `LocalRecoveryStore.ClaimOrphans`, `LocalRecoveryStore.CreateSlot`, `LocalizationHost.Localizer`, `MaskBenchmarks.Setup`, `MaskBenchmarks.Star`, `MaskGeometry.DrawnArea`, `MaskMenuCommands.CreateDisabled`, `MaskOperations.Make`, `MirrorBenchmarks.Setup`, `MirrorGeometry.BoundsOf`, `MirrorMenuCommands.CreateDisabled`, `MirrorOperations.Make`, `MirrorPanelViewModel.Field`, `Mixed.Of`, `NodeBuilder.ToNode`, `ObjectMenuCommands.CreateDisabled`, `PaintBrushes.Create`, `PathEditing.Continue`, `PathEditing.Fitted`, `PathEditing.InsertNode`, `PathEditing.WithIn`, `PathEditing.WithOut`, `PathMenuCommands.CreateDisabled`, `PathNodeEditing.Aligned`, `PathNodeEditing.BendSegment`, `PathNodeEditing.CurveSegment`, `PathNodeEditing.MoveHandle`, `PathNodeEditing.MoveNodes`, `PathNodeEditing.StraightenSegment`, `PathNodeEditing.WithType`, `PathOperationBenchmarks.Wavy`, `PathReversal.Swapped`, `PathShape.BuildSegments`, `PathShape.Create`, `PathShape.TightBounds`, `PathShape.ToDocumentNodes`, `PathShape.WithRotationApplied`, `PathShapeOperations.Operands`, `PathShapeOperations.ReplaceInPlace`, `PenDrawing.Drag`, `PenDrawing.Press`, `PenDrawing.PreviewShape`, `PressToShapeApp.Initialize`, `PressToShapeApp.OnFrameworkInitializationCompleted`, `ProjectFile.Build`, `ProjectFile.BuildGenerator`, `ProjectFile.BuildGroup`, `ProjectFile.BuildMask`, `ProjectFile.BuildMirror`, `ProjectFile.BuildPath`, `ProjectFile.BuildText`, `ProjectFile.TryParseColor`, `PropertiesViewModel.PropertiesViewModel`, `RecoveryFile.Read`, `RingSlotDefinition.WithChildren`, `RingSlotDefinition.WithCommand`, `ScreenPolygon.FromBox`, `SelectionAlignment.SelectionBounds`, `SelectionBounds.Union`, `SelectionEditor.AlignSelection`, `SelectionOverlay.Build`, `SelectionOverlay.BuildGradients`, `SelectionOverlay.BuildRadiusHandles`, `SelectionOverlay.BuildSelection`, `Shape.Bounds`, `Shape.RotatedBounds`, `ShapeConversion.FromEllipse`, `ShapeConversion.FromRectangle`, `ShapeOperationBenchmarks.Setup`, `ShapeTree.Find`, `ShapeTree.RemoveIn`, `SmartSnap.Add`, `SmartSnap.EqualSize`, `SnapPreferences.InMemory`, `StatusBarViewModel.StatusBarViewModel`, `SvgExport.WriteFillOrStroke`, `TabletShellViewModel.TabletShellViewModel`, `TextDefaults.NewText`, `ToolDefinitions.All`, `ToolGroups.All`, `Writing.Inverted`.

@@ -7,7 +7,7 @@ Class: `PressToShape.App.Views.Desktop.StatusBarView`.
 
 - `T:PressToShape.App.ViewModels.Editor.StatusBarViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/StatusBarSnapViewTests.cs:24)
 - `T:PressToShape.App.ViewModels.Editor.StatusBarViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:210)
-- `T:PressToShape.App.ViewModels.Editor.StatusBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:58 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:58)
+- `T:PressToShape.App.ViewModels.Editor.StatusBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:60 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:60)
 - `T:PressToShape.App.ViewModels.Editor.StatusBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/StatusBarView.axaml:1)
 
 ## Bindings

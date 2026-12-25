@@ -94,6 +94,7 @@ _(no documentation)_
 
 **Relationships**
 
+- Inherited by `PressToShape.App.ViewModels.Desktop.AboutViewModel`
 - Inherited by `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Inherited by `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`

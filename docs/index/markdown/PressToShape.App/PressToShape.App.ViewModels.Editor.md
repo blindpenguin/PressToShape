@@ -757,6 +757,25 @@ The gradient controls of the Properties tab: the type of the fill and of the str
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
+## HelpMenuCommands (record)
+
+`internal sealed record HelpMenuCommands : IEquatable<HelpMenuCommands>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/HelpMenuCommands.cs:6-6`
+
+What the Help menu items do. A layout without them leaves the items disabled.
+
+**Members**
+
+- `public HelpMenuCommands(ICommand UserManual, ICommand Shortcuts, ICommand About)` - What the Help menu items do. A layout without them leaves the items disabled.
+- `public ICommand About { get; init; }` - _(no documentation)_
+- `public ICommand Shortcuts { get; init; }` - _(no documentation)_
+- `public ICommand UserManual { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+
 ## HistoryItemViewModel (class)
 
 `internal partial sealed class HistoryItemViewModel : LocalizedViewModel`

@@ -2,11 +2,35 @@
 
 Project: PressToShape.App
 
+## AboutViewModel (class)
+
+`internal partial sealed class AboutViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Desktop/AboutViewModel.cs:12-40`
+
+The content of the About dialog. The texts are read once, because the dialog is short-lived and nothing can change the language while it is open.
+
+**Members**
+
+- `public IAsyncRelayCommand OpenManualCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenManualAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenManualAsync.
+- `public IAsyncRelayCommand OpenNoticesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenNoticesAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenNoticesAsync.
+- `public IAsyncRelayCommand OpenRepositoryCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenRepositoryAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenRepositoryAsync.
+- `public AboutViewModel(ILocalizer localizer, LinkOpener links, string? nightlyTag)` - _(no documentation)_
+- `public string Name { get; }` - The product name, which is not translated.
+- `public string Version { get; }` - _(no documentation)_
+- `public string License { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.LinkOpener`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
 ## DesktopShellViewModel (class)
 
 `internal partial sealed class DesktopShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:13-58`
+Source: `src/PressToShape.App/ViewModels/Desktop/DesktopShellViewModel.cs:14-80`
 
 Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel).
 
@@ -16,10 +40,12 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 - `public IRelayCommand FitArtboardCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.FitArtboard`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.FitArtboard.
 - `public IRelayCommand QuitCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.Quit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.Quit.
 - `public IRelayCommand TogglePropertiesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleProperties`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleProperties.
+- `public IRelayCommand ToggleRulersCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleRulers`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ToggleRulers.
 - `public IRelayCommand ZoomInCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomIn`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomIn.
 - `public IRelayCommand ZoomOutCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomOut`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.ZoomOut.
-- `public DesktopShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services)` - _(no documentation)_
+- `public DesktopShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, HelpServices? help = null)` - _(no documentation)_
 - `public MenuBarViewModel MenuBar { get; }` - _(no documentation)_
+- `public ICommand? UserManualCommand { get; private set; }` - Opens the manual (menu item and F1). null without help services.
 - `public PanelPreferences Panels { get; }` - Visibility and wanted width of the Properties panel.
 - `public ToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - _(no documentation)_
@@ -28,6 +54,7 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Services.FileServices`
+- Depends on (constructor) `PressToShape.App.Services.HelpServices`
 - Depends on (constructor) `PressToShape.App.Services.IAppShutdown`
 - Inherits `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
 
@@ -35,13 +62,13 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 
 `internal sealed class MenuBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-284`
+Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-285`
 
-The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items and the languages have behavior. Everything else has no command and is therefore disabled until its feature exists.
+The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items the languages and, where the layout passes them, the Help items have behavior. Everything else has no command and is therefore disabled until its feature exists.
 
 **Members**
 
-- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, PanelPreferences panels, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null)` - _(no documentation)_
+- `public MenuBarViewModel(EditorState state, IAppShutdown shutdown, ILocalizer localizer, Action<InspectorTab> showTab, PanelPreferences panels, Action fitToWindow, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, LayerMenuCommands layers, PathMenuCommands paths, RecentFiles recent, ICommand undo, ICommand redo, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, HelpMenuCommands? help = null)` - _(no documentation)_
 - `public IReadOnlyList<MenuItemViewModel> Menus { get; }` - _(no documentation)_
 
 **Relationships**
@@ -51,6 +78,7 @@ The complete menu structure. The File actions, the Edit actions, the group, arra
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.EditMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.FileMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.GeneratorMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.HelpMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.LayerMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.LiveShapeMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`

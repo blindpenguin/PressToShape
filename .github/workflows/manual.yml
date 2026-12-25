@@ -1,0 +1,68 @@
+name: Manual
+
+# Builds the user manual. On pushes and pull requests it only checks. The nightly workflow calls it to publish to GitHub Pages.
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - "docs/manual/**"
+      - "docs/requirements-manual.txt"
+      - "mkdocs.yml"
+      - "scripts/check-manual.py"
+      - ".github/workflows/manual.yml"
+  pull_request:
+    branches: [master]
+    paths: *paths
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build
+        type: string
+        required: true
+      deploy:
+        description: Publish to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the manual
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install the site generator
+        run: pip install -r docs/requirements-manual.txt
+      - name: Check images
+        run: python3 scripts/check-manual.py
+      - name: Build
+        run: zensical build --strict --clean
+      - if: inputs.deploy
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: Publish the manual
+    needs: build
+    if: inputs.deploy
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

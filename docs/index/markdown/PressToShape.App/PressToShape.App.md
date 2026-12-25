@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class AppLayout`
 
-Source: `src/PressToShape.App/AppLayout.cs:19-95`
+Source: `src/PressToShape.App/AppLayout.cs:19-99`
 
 Chooses the layout, in this one place, by the kind of application: an application with a window (Linux, Windows) shows the desktop layout, an Android activity shows the tablet layout. The two layouts share the document, the tools and the file logic, and differ in the shell around them. The choice takes what it needs as arguments, so it can be tested without the real settings file.
 
@@ -20,15 +20,21 @@ Chooses the layout, in this one place, by the kind of application: an applicatio
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:11-47`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:11-57`
 
 _(no documentation)_
 
 **Members**
 
+- `public PressToShapeApp()` - _(no documentation)_
+- `internal PressToShapeApp(ISettingsStore settingsStore)` - For tools that run the real application without touching the user's settings file.
 - `public Action? ExitRequested { get; set; }` - Ends the app. The Android head sets it to the call that finishes the activity. It is read when the user leaves the app, so the head can set it after the layout was created. The desktop layout closes its window and does not use it.
 - `public void Initialize()` - _(no documentation)_
 - `public void OnFrameworkInitializationCompleted()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 
 ## ViewLocator (class)
 

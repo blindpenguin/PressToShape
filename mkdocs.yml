@@ -1,0 +1,39 @@
+# The user manual. Built with Zensical (version pinned in docs/requirements-manual.txt).
+site_name: PressToShape User Manual
+site_url: https://blindpenguin.github.io/PressToShape/
+repo_url: https://github.com/blindpenguin/PressToShape
+docs_dir: docs/manual
+site_dir: site
+strict: true
+
+theme:
+  language: en
+  features:
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Files: files.md
+  - Drawing and editing: drawing.md
+  - Appearance: appearance.md
+  - Organizing: organizing.md
+  - Boolean operations and live shapes: booleans.md
+  - Masks and clip groups: masks.md
+  - Mirrors: mirrors.md
+  - Generators: generators.md
+  - Keyboard and mouse shortcuts: shortcuts.md
+  - Current limitations: limitations.md

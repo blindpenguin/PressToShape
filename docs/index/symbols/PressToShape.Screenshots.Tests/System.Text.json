@@ -1,0 +1,3 @@
+{"SchemaVersion":3,"Project":"PressToShape.Screenshots.Tests","Namespace":"System.Text","Symbols":[
+{"Id":"N:System.Text","Name":"Text","QualifiedName":"System.Text","SymbolType":"Namespace","Accessibility":"public","Modifiers":["static"],"ContainingId":"N:System","Namespace":"System.Text","Project":"PressToShape.Screenshots.Tests","File":"generated/RegexGenerator.g.cs","StartLine":25,"EndLine":25,"Parameters":[],"Attributes":[],"Interfaces":[],"IsGenerated":true,"Doc":{"HasDocumentation":false,"Params":{},"Exceptions":[]}}
+]}

@@ -2,6 +2,20 @@
 
 Project: PressToShape.App
 
+## AboutWindow (class)
+
+`public partial class AboutWindow : Window`
+
+Source: `src/PressToShape.App/Views/Desktop/AboutWindow.axaml.cs:6-14`
+
+_(no documentation)_
+
+**Members**
+
+- `public AboutWindow()` - _(no documentation)_
+- `internal Button CloseButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## CheckableToggleTypeConverter (class)
 
 `internal sealed class CheckableToggleTypeConverter : IValueConverter`

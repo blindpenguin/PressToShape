@@ -1,0 +1,21 @@
+# Appearance
+
+The **Appearance** section of the Properties panel sets **Fill**, **Stroke**, **Stroke width** and **Opacity** of the selection. With nothing selected, it sets what new shapes get.
+
+## Colors
+
+Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency), reuse one of the **Recent colors**, or use **Pick from canvas**.
+
+The **Palette** belongs to the document. **Add to palette** keeps the current color. Click a swatch to use it as fill, or `Shift`+click to use it as stroke.
+
+## Eyedropper
+
+Choose the Eyedropper (`I`) and click a shape to give the selection its fill color. `Shift`+click sets the stroke instead. `Ctrl`+click takes the whole gradient of a shape.
+
+## Gradients
+
+Set **Fill type** or **Stroke type** to **Linear gradient** or **Radial gradient**. Then edit the colors on the stop bar: add, move, recolor and delete stops.
+
+![A linear gradient: its line on the canvas and its stops in the Properties panel](images/appearance-gradient.png)
+
+With the **Gradient** tool (`G`), drag across a selected shape to set the direction, or drag the handles. `Shift` keeps the line in steps of 45 degrees. The **Gradient of** switch chooses between fill and stroke.

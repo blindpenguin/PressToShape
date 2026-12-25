@@ -2,6 +2,32 @@
 
 Project: PressToShape.App.Tests
 
+## AboutViewModelTests (class)
+
+`public class AboutViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/AboutViewModelTests.cs:7-31`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Version_WithATag_ShowsTheTag()` - _(no documentation)_
+- `public void Links_EachOpensItsFixedAddress()` - _(no documentation)_
+
+## AboutWindowTests (class)
+
+`public class AboutWindowTests`
+
+Source: `tests/PressToShape.App.Tests/AboutWindowTests.cs:14-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Window_Shown_HasTheIconAndThreeLinks()` - _(no documentation)_
+- `public void Escape_ClosesTheWindow()` - _(no documentation)_
+
 ## AlignPreferencesTests (class)
 
 `public sealed class AlignPreferencesTests`
@@ -57,6 +83,19 @@ _(no documentation)_
 - `public void TheTabletLayout_ShowsItsDialogsInsideTheLayout_NotInAWindow()` - _(no documentation)_
 - `public void TheTabletLayout_UsesTheGivenSettings_ForTheLanguageAndNotTheRealFile()` - _(no documentation)_
 - `public void NullArguments_Throw()` - _(no documentation)_
+
+## AppVersionTests (class)
+
+`public class AppVersionTests`
+
+Source: `tests/PressToShape.App.Tests/AppVersionTests.cs:6-17`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Text_WithANightlyTag_IsTheTag()` - _(no documentation)_
+- `public void Text_WithoutATag_IsDevelopmentBuild(string? tag)` - _(no documentation)_
 
 ## AutosaveControllerTests (class)
 
@@ -1698,6 +1737,33 @@ _(no documentation)_
 - `public void Shutdown_ReadsTheTargetWhenCalled_SoALateAssignmentWorks()` - _(no documentation)_
 - `public void Constructor_NullDelegate_Throws()` - _(no documentation)_
 
+## DesktopShellHelpKeyTests (class)
+
+`public class DesktopShellHelpKeyTests`
+
+Source: `tests/PressToShape.App.Tests/DesktopShellHelpKeyTests.cs:12-33`
+
+_(no documentation)_
+
+**Members**
+
+- `public void F1_Pressed_OpensTheManual()` - _(no documentation)_
+
+## DesktopShellHelpTests (class)
+
+`public class DesktopShellHelpTests`
+
+Source: `tests/PressToShape.App.Tests/DesktopShellHelpTests.cs:11-66`
+
+_(no documentation)_
+
+**Members**
+
+- `public void HelpItems_WithHelpServices_AreEnabled()` - _(no documentation)_
+- `public void HelpItems_WithoutHelpServices_AreDisabled()` - _(no documentation)_
+- `public void ManualAndShortcuts_Chosen_OpenTheirPages()` - _(no documentation)_
+- `public void About_Chosen_ShowsTheDialog()` - _(no documentation)_
+
 ## DesktopShellKeyBindingTests (class)
 
 `public class DesktopShellKeyBindingTests`
@@ -1732,6 +1798,18 @@ _(no documentation)_
 - `public void NarrowWindow_ShrinksThePanelsButKeepsTheWantedWidth()` - _(no documentation)_
 - `public void SplitterKeys_SaveTheNewWidth()` - _(no documentation)_
 - `public void SplitterDrag_SavesTheWidthAndStopsBeforeTheCanvasGetsTooNarrow()` - _(no documentation)_
+
+## DesktopShellRulerKeyTests (class)
+
+`public class DesktopShellRulerKeyTests`
+
+Source: `tests/PressToShape.App.Tests/DesktopShellRulerKeyTests.cs:11-31`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CtrlR_Pressed_TogglesTheRulers()` - _(no documentation)_
 
 ## DesktopShellViewModelTests (class)
 
@@ -2805,6 +2883,24 @@ _(no documentation)_
 
 - Implements `PressToShape.App.Services.IRecoverySlot`
 
+## FakeUriLauncher (class)
+
+`internal sealed class FakeUriLauncher : IUriLauncher`
+
+Source: `tests/PressToShape.App.Tests/LinkOpenerTests.cs:35-46`
+
+Records the addresses instead of opening a browser.
+
+**Members**
+
+- `public bool Succeeds { get; init; }` - _(no documentation)_
+- `public List<Uri> Opened { get; }` - _(no documentation)_
+- `public Task<bool> OpenAsync(Uri uri)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IUriLauncher`
+
 ## GeneratorBarPlacementTests (class)
 
 `public class GeneratorBarPlacementTests`
@@ -3642,6 +3738,19 @@ _(no documentation)_
 - `public void View_WithTheTouchSizes_EveryButtonIsAtLeast48()` - _(no documentation)_
 - `public void Inspector_ShowsTheLayersTabThroughTheViewLocator()` - _(no documentation)_
 - `public void TabletPanel_ShowsTheLayersListForTheLayersTab()` - _(no documentation)_
+
+## LinkOpenerTests (class)
+
+`public class LinkOpenerTests`
+
+Source: `tests/PressToShape.App.Tests/LinkOpenerTests.cs:9-32`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task OpenAsync_Succeeds_ShowsNoMessage()` - _(no documentation)_
+- `public Task OpenAsync_Fails_ShowsTheAddress()` - _(no documentation)_
 
 ## LiveChildOutlinesTests (class)
 
@@ -6359,6 +6468,19 @@ _(no documentation)_
 - `public void GridSpacingText_Valid_ClearsTheError(string language, string text)` - _(no documentation)_
 - `public void Apply_InvalidSpacing_KeepsTheOldSpacingAndStillAppliesTheRest()` - _(no documentation)_
 - `public void GridSpacingText_Changed_RaisesPropertyChangedForTheErrorAndCanApply()` - _(no documentation)_
+
+## ShortcutPageTests (class)
+
+`public class ShortcutPageTests`
+
+Source: `tests/PressToShape.App.Tests/ShortcutPageTests.cs:14-66`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MenuTable_HasExactlyTheMenuShortcuts()` - _(no documentation)_
+- `public void ToolTable_HasExactlyTheToolKeys()` - _(no documentation)_
 
 ## SmartSnapSizeTests (class)
 

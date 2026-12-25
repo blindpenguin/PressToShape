@@ -2,6 +2,51 @@
 
 Project: PressToShape.App
 
+## AppLinks (class)
+
+`internal static class AppLinks`
+
+Source: `src/PressToShape.App/Services/AppLinks.cs:6-15`
+
+The only web addresses the app opens. None is ever taken from a document or a settings file.
+
+**Members**
+
+- `public Uri Manual { get; }` - _(no documentation)_
+- `public Uri Shortcuts { get; }` - _(no documentation)_
+- `public Uri Repository { get; }` - _(no documentation)_
+- `public Uri ThirdPartyNotices { get; }` - _(no documentation)_
+
+## AppVersion (class)
+
+`internal static class AppVersion`
+
+Source: `src/PressToShape.App/Services/AppVersion.cs:9-21`
+
+The version shown to the user. Only the nightly workflow stamps one into the build (MSBuild property NightlyTag).
+
+**Members**
+
+- `public string? NightlyTag { get; }` - The tag stamped into this build, or null.
+- `public string Text(string? nightlyTag, ILocalizer localizer)` - _(no documentation)_
+
+## AvaloniaAboutDialogs (class)
+
+`internal sealed class AvaloniaAboutDialogs : IAboutDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaAboutDialogs.cs:10-31`
+
+Shows the About dialog as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaAboutDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(AboutViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IAboutDialogs`
+
 ## AvaloniaFileDialogs (class)
 
 `internal sealed class AvaloniaFileDialogs : IFileDialogs`
@@ -158,6 +203,23 @@ A font collection file (TTC) is read as its first font, so glyphs of the other f
 
 - Implements `PressToShape.Core.Shapes.ITextOutliner`
 
+## AvaloniaUriLauncher (class)
+
+`internal sealed class AvaloniaUriLauncher : IUriLauncher`
+
+Source: `src/PressToShape.App/Services/AvaloniaUriLauncher.cs:8-36`
+
+Opens addresses through the launcher of the main window.
+
+**Members**
+
+- `public AvaloniaUriLauncher(Func<Window?> owner)` - _(no documentation)_
+- `public Task<bool> OpenAsync(Uri uri)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IUriLauncher`
+
 ## DelegateAppShutdown (class)
 
 `internal sealed class DelegateAppShutdown : IAppShutdown`
@@ -248,6 +310,44 @@ Reads the contours of a Skia path (the outline of a glyph) into sub-paths of the
 **Members**
 
 - `public IReadOnlyList<DocumentSubPath> FromPath(SKPath path, double offsetX, double offsetY)` - The contours of the path, moved by the offset. Every contour is closed: it ends at its start, or a closing line joins it. Quadratic curves become cubic ones, conic curves are cut into quadratic ones. A contour with fewer than two points is left out.
+
+## HelpServices (record)
+
+`internal sealed record HelpServices : IEquatable<HelpServices>`
+
+Source: `src/PressToShape.App/Services/HelpServices.cs:4-4`
+
+What the Help menu needs from the outside: the browser and the About dialog.
+
+**Members**
+
+- `public HelpServices(IUriLauncher Launcher, IAboutDialogs AboutDialogs)` - What the Help menu needs from the outside: the browser and the About dialog.
+- `public IAboutDialogs AboutDialogs { get; init; }` - _(no documentation)_
+- `public IUriLauncher Launcher { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IAboutDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
+- Injected into `PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`
+
+## IAboutDialogs (interface)
+
+`internal interface IAboutDialogs`
+
+Source: `src/PressToShape.App/Services/IAboutDialogs.cs:7-11`
+
+Shows the About dialog.
+
+**Members**
+
+- `public Task ShowAsync(AboutViewModel viewModel)` - Shows the dialog and returns when it is closed.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaAboutDialogs`
+- Implemented by `PressToShape.App.Tests.DesktopShellHelpTests.FakeAboutDialogs`
+- Injected into `PressToShape.App.Services.HelpServices`
 
 ## IAppShutdown (interface)
 
@@ -355,6 +455,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Implemented by `PressToShape.App.Services.OverlayMessageDialogs`
 - Implemented by `PressToShape.App.Tests.FakeMessageDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.Services.LinkOpener`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
@@ -498,6 +599,45 @@ Shows the settings window: a modal window on the desktop, an overlay inside the 
 - Implemented by `PressToShape.App.Services.OverlaySettingsDialogs`
 - Implemented by `PressToShape.App.Tests.FakeSettingsDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+
+## IUriLauncher (interface)
+
+`internal interface IUriLauncher`
+
+Source: `src/PressToShape.App/Services/IUriLauncher.cs:7-11`
+
+Opens an address in the system's browser.
+
+**Members**
+
+- `public Task<bool> OpenAsync(Uri uri)` - Returns false when the system could not open the address. It does not throw.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaUriLauncher`
+- Implemented by `PressToShape.App.Tests.FakeUriLauncher`
+- Injected into `PressToShape.App.Services.HelpServices`
+- Injected into `PressToShape.App.Services.LinkOpener`
+
+## LinkOpener (class)
+
+`internal sealed class LinkOpener`
+
+Source: `src/PressToShape.App/Services/LinkOpener.cs:8-33`
+
+Opens a web address, and shows it in a message when that fails, so it can be copied.
+
+**Members**
+
+- `public LinkOpener(IUriLauncher launcher, IMessageDialogs messages, ILocalizer localizer)` - _(no documentation)_
+- `public Task OpenAsync(Uri uri)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
+- Injected into `PressToShape.App.ViewModels.Desktop.AboutViewModel`
 
 ## LocalFileStore (class)
 
