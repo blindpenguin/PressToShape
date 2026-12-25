@@ -23,6 +23,12 @@ internal sealed partial class CanvasInteraction
     /// <summary>A selection box smaller than this in both directions is a click on empty space.</summary>
     private const double ClickPixels = 3;
 
+    // How far, in screen pixels, the pointer must travel before a press on a shape, handle or node becomes a drag. A finger and a pen
+    // wobble while they tap.
+    private const double MouseSlopPixels = 3;
+    private const double StylusSlopPixels = 6;
+    private const double TouchSlopPixels = 10;
+
     private readonly EditorState _state;
     private readonly ITextMeasurer? _textMeasurer;
 
@@ -38,6 +44,14 @@ internal sealed partial class CanvasInteraction
     private Document? _startDocument;
     private SelectionFrame? _startFrame;
     private HandleType _handle;
+    private InputPointerType _pressType;
+    private double _slopPixels = MouseSlopPixels;
+
+    // The shape that a finger or a pen pressed while it was not selected. A tap selects it, a drag draws a selection box without it.
+    private Guid? _pressedUnselected;
+
+    // Whether the current drag has not travelled far enough to change anything yet.
+    private bool _isDragHeld;
     private double _grabOffsetX;
     private double _grabOffsetY;
 
@@ -100,6 +114,13 @@ internal sealed partial class CanvasInteraction
     {
         _suspendSnap = suspendSnap;
         Cancel();
+        _pressType = inputType;
+        _slopPixels = inputType switch
+        {
+            InputPointerType.Touch => TouchSlopPixels,
+            InputPointerType.Pen => StylusSlopPixels,
+            _ => MouseSlopPixels,
+        };
         (_pressedMarker, _closedCopy) = (CopyEndType.None, CopyEndType.None);
 
         // A press ends the editing of a text, whatever it hits. The text tool can then start a new one with the same press.
@@ -170,11 +191,12 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
-        if (!ContinueDrag())
+        if (!ContinueDrag() || IsStillHeld(x, y))
         {
             return;
         }
 
+        _isDragHeld = false;
         if (_shiftHandleClick.Pending)
         {
             if (PointMath.Distance(_startX, _startY, x, y) * _state.ZoomPercent / 100 < ClickPixels)
@@ -258,6 +280,12 @@ internal sealed partial class CanvasInteraction
         NodeToolReleased();
         if (!ContinueDrag())
         {
+            return;
+        }
+
+        if (IsStillHeld(x, y))
+        {
+            EndHeldDrag();
             return;
         }
 
@@ -350,6 +378,7 @@ internal sealed partial class CanvasInteraction
         {
             var box = BoxTo(x, y);
             var nodeBox = _nodeMarquee;
+            var skipped = _pressedUnselected;
             EndDrag();
             if (nodeBox)
             {
@@ -357,7 +386,7 @@ internal sealed partial class CanvasInteraction
             }
             else
             {
-                SelectInBox(box);
+                SelectInBox(box, skipped);
             }
 
             return;
@@ -493,6 +522,16 @@ internal sealed partial class CanvasInteraction
 
             if (!_state.SelectedShapeIds.Contains(target.Id))
             {
+                // A finger or a pen moves only what is selected already, so a wobbly tap cannot move a shape.
+                if (_pressType != InputPointerType.Mouse)
+                {
+                    _startShift = false;
+                    BeginDrag(DragType.Marquee, x, y);
+                    _pressedUnselected = target.Id;
+                    _isDragHeld = true;
+                    return;
+                }
+
                 _state.SelectOnly(target.Id);
             }
 
@@ -529,7 +568,7 @@ internal sealed partial class CanvasInteraction
     private SelectionBox BoxTo(double x, double y) =>
         new(Math.Min(_startX, x), Math.Min(_startY, y), Math.Abs(x - _startX), Math.Abs(y - _startY));
 
-    private void SelectInBox(SelectionBox box)
+    private void SelectInBox(SelectionBox box, Guid? skipped)
     {
         var scale = _state.ZoomPercent / 100;
         if (box.Width * scale < ClickPixels && box.Height * scale < ClickPixels)
@@ -538,7 +577,8 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
-        var touched = SelectionQueries.ShapesTouching(_state.Document, box.X, box.Y, box.Width, box.Height, _state.EnteredGroupId).Select(s => s.Id);
+        var touched = SelectionQueries.ShapesTouching(_state.Document, box.X, box.Y, box.Width, box.Height, _state.EnteredGroupId).Select(s => s.Id)
+            .Where(id => id != skipped);
         _state.SetSelection(_startShift ? _state.SelectedShapeIds.Concat(touched) : touched);
     }
 
@@ -548,7 +588,41 @@ internal sealed partial class CanvasInteraction
         _dragTool = _state.ActiveTool;
         _startX = x;
         _startY = y;
+        _isDragHeld = drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle
+            or DragType.Bending;
         _state.IsDragInProgress = true;
+    }
+
+    private bool IsStillHeld(double x, double y) =>
+        _isDragHeld && PointMath.Distance(_startX, _startY, x, y) * _state.ZoomPercent / 100 < _slopPixels;
+
+    // The button went up before the drag started: a click. Nothing is shown or snapped, only what a click does happens.
+    private void EndHeldDrag()
+    {
+        if (_pressedUnselected is { } pressed)
+        {
+            EndDrag();
+            _state.SelectOnly(pressed);
+            return;
+        }
+
+        if (_drag == DragType.Moving && TryEndAsCopyClick(_startX, _startY))
+        {
+            return;
+        }
+
+        if (_shiftHandleClick is (var target, true))
+        {
+            Abort();
+            if (target is { } id)
+            {
+                _state.ToggleSelected(id);
+            }
+
+            return;
+        }
+
+        EndDrag();
     }
 
     // A drag only goes on while the tool is the one it started with.
@@ -590,6 +664,7 @@ internal sealed partial class CanvasInteraction
         _shiftHandleClick = default;
         ClearSnap();
         _nodeMarquee = false;
+        _pressedUnselected = null;
         _state.Draft = null;
         _state.BrushStroke = null;
         _brushSamples.Clear();

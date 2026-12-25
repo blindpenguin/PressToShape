@@ -759,6 +759,24 @@ _(no documentation)_
 - `public void SelectForContextMenu_OnAHandleOfTheSelection_KeepsTheSelection()` - _(no documentation)_
 - `public void SelectForContextMenu_AddsNoHistoryStep()` - _(no documentation)_
 
+## CanvasInteractionDragToleranceTests (class)
+
+`public class CanvasInteractionDragToleranceTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionDragToleranceTests.cs:10-130`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Press_MovedWithinTolerance_SelectsWithoutMoving(int type, double distance)` - _(no documentation)_
+- `public void PressOnSelected_MovedByTolerance_MovesByTheWholeDistance(int type, double distance)` - _(no documentation)_
+- `public void Press_DraggedBackNearTheStart_KeepsMoving()` - _(no documentation)_
+- `public void Press_ZoomedIn_ToleranceIsInScreenPixels()` - _(no documentation)_
+- `public void PressOnUnselected_Dragged_DrawsABoxThatLeavesThatShapeOut(int type)` - _(no documentation)_
+- `public void PressOnUnselected_WithTheMouse_MovesAtOnce()` - _(no documentation)_
+- `public void PressOnResizeHandle_MovedWithinTolerance_DoesNotResize()` - _(no documentation)_
+
 ## CanvasInteractionGroupTests (class)
 
 `public class CanvasInteractionGroupTests`
@@ -1082,7 +1100,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionSmartLabelTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionSmartLabelTests.cs:10-174`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionSmartLabelTests.cs:10-176`
 
 _(no documentation)_
 

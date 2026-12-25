@@ -122,6 +122,7 @@ public sealed class CanvasInteractionSmartLabelTests
         var scene = Create(true, turned);
         scene.Interaction.PointerPressed(550, 110);
 
+        scene.Interaction.PointerMoved(560, 110);
         scene.Interaction.PointerMoved(551, 110);
 
         // The outline of the turned shape is 20 wide and 100 high around the center (550, 110): it spans x 540..560 and y 60..160.
@@ -150,6 +151,7 @@ public sealed class CanvasInteractionSmartLabelTests
         var scene = Create();
         Press(scene);
 
+        scene.Interaction.PointerMoved(135, 125);
         scene.Interaction.PointerMoved(125, 125);
 
         // Nothing is left or above A, and A itself is not a neighbour of itself: only B (right) and C (below) give labels.
