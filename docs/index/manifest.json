@@ -5,15 +5,15 @@
     {
       "Name": "PressToShape.Android",
       "Path": "src/PressToShape.Android/PressToShape.Android.csproj",
-      "SymbolCount": 8,
-      "RelationshipCount": 1,
+      "SymbolCount": 10,
+      "RelationshipCount": 2,
       "XamlFileCount": 0
     },
     {
       "Name": "PressToShape.App",
       "Path": "src/PressToShape.App/PressToShape.App.csproj",
-      "SymbolCount": 6405,
-      "RelationshipCount": 25394,
+      "SymbolCount": 6406,
+      "RelationshipCount": 25395,
       "XamlFileCount": 47
     },
     {
@@ -73,7 +73,7 @@
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 16799,
-  "RelationshipCount": 104560,
+  "SymbolCount": 16802,
+  "RelationshipCount": 104562,
   "Warnings": []
 }

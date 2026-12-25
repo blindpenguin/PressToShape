@@ -14,13 +14,13 @@ Regenerate with `dotnet run --project tools/PressToShape.CodeIndex -- generate`.
 
 ## PressToShape.Android
 
-Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 8 symbols, 1 relationships.
+Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 10 symbols, 2 relationships.
 
 - [PressToShape.Android](PressToShape.Android/PressToShape.Android.md) (3 types)
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 6405 symbols, 25394 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 6406 symbols, 25395 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (3 types)

@@ -19,13 +19,14 @@ _(no documentation)_
 
 `public class MainActivity : AvaloniaMainActivity`
 
-Source: `src/PressToShape.Android/MainActivity.cs:10-28`
+Source: `src/PressToShape.Android/MainActivity.cs:11-51`
 
 _(no documentation)_
 
 **Members**
 
 - `protected void OnCreate(Bundle? savedInstanceState)` - _(no documentation)_
+- `public void OnWindowFocusChanged(bool hasFocus)` - _(no documentation)_
 
 ## Resource (class)
 

@@ -1,3 +1,4 @@
 {"SchemaVersion":3,"Project":"PressToShape.Android","Relationships":[
-{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.ExitRequested","File":"src/PressToShape.Android/MainActivity.cs","Line":25,"Confidence":"Verified"}
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.ExitRequested","File":"src/PressToShape.Android/MainActivity.cs","Line":26,"Confidence":"Verified"},
+{"Type":"Calls","FromId":"M:PressToShape.Android.MainActivity.OnWindowFocusChanged(System.Boolean)","ToId":"M:PressToShape.Android.MainActivity.HideSystemBars","File":"src/PressToShape.Android/MainActivity.cs","Line":36,"Confidence":"Verified"}
 ]}

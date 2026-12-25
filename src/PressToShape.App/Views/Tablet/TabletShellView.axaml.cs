@@ -192,11 +192,22 @@ public partial class TabletShellView : UserControl
         }
     }
 
+    // The padding is the area of the system bars. In fullscreen the navigation bar comes back under the keyboard, so it can change while
+    // the keyboard is open.
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == PaddingProperty)
+        {
+            UpdateKeyboardGap();
+        }
+    }
+
     private void OnInputPaneStateChanged(object? sender, Avalonia.Controls.Platform.InputPaneStateEventArgs e) => UpdateKeyboardGap();
 
     private void UpdateKeyboardGap()
     {
-        if (_topLevel?.InputPane is not { } inputPane || this.TranslatePoint(new Point(0, Bounds.Height), _topLevel) is not { } bottom)
+        if (_topLevel?.InputPane is not { } inputPane || this.TranslatePoint(new Point(0, Bounds.Height - Padding.Bottom), _topLevel) is not { } bottom)
         {
             return;
         }
