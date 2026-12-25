@@ -669,15 +669,18 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-206`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-259`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Release_LineMode_AddsAnUnselectedPathWithoutFill()` - _(no documentation)_
-- `public void Release_FilledMode_FillsWithTheStrokeColor()` - _(no documentation)_
-- `public void Release_FilledModeWithoutStrokeColor_UsesTheFillOrTheDefault(bool hasFill)` - _(no documentation)_
+- `public void Release_FilledMode_FillsWithTheFillColor()` - _(no documentation)_
+- `public void Release_FilledModeWithAGradientFill_UsesTheGradient()` - _(no documentation)_
+- `public void Release_FilledModeWithoutFill_UsesTheStrokeColorOrTheDefault(bool hasStroke)` - _(no documentation)_
+- `public void Release_FilledClick_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)` - _(no documentation)_
+- `public void Release_FilledDragOutsideTheArtboard_AddsTheStroke()` - _(no documentation)_
 - `public void Release_Stroke_IsOneUndoStep()` - _(no documentation)_
 - `public void Release_Click_AddsADotOnlyWhenFilled(int mode, int shapes)` - _(no documentation)_
 - `public void Drag_ShowsTheStrokeWithoutChangingTheDocument()` - _(no documentation)_
@@ -1005,6 +1008,24 @@ _(no documentation)_
 - `public void Press_WithTwoShapesSelected_StartsNoRadiusDrag()` - _(no documentation)_
 - `public void DragARadiusHandle_OnARotatedRectangle_UsesTheRotatedFrame()` - _(no documentation)_
 - `public void DragARadiusHandle_ZoomedIn_FollowsTheScreenInset()` - _(no documentation)_
+
+## CanvasInteractionShiftHandleTests (class)
+
+`public sealed class CanvasInteractionShiftHandleTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionShiftHandleTests.cs:9-132`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ShiftClick_OnAResizeHandle_AddsAndRemovesTheObjectUnderIt()` - _(no documentation)_
+- `public void ShiftClick_OnTheHandleOfTheOnlyObjectThere_RemovesIt()` - _(no documentation)_
+- `public void ShiftClick_OnTheRotateHandle_AddsTheObjectUnderIt()` - _(no documentation)_
+- `public void ShiftClick_OnAHandleOverNothing_KeepsTheSelection()` - _(no documentation)_
+- `public void ShiftClick_WithJitter_ChangesNoShape()` - _(no documentation)_
+- `public void ShiftDrag_OnAHandle_ResizesAlsoWhenItComesBack()` - _(no documentation)_
+- `public void Cancel_DuringAShiftPressOnAHandle_DoesNotToggleLater()` - _(no documentation)_
 
 ## CanvasInteractionSmartLabelTests (class)
 

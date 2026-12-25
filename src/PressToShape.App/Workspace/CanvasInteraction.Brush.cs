@@ -28,7 +28,7 @@ internal sealed partial class CanvasInteraction
     private BrushOptions BrushOptions => new(_state.Brush.Width, _state.Brush.TaperEnds, _state.Brush.UsePressure);
 
     private Paint BrushFill =>
-        _state.DefaultAppearance.Stroke ?? _state.DefaultAppearance.Fill ?? Appearance.Default.Stroke!;
+        _state.DefaultAppearance.Fill ?? _state.DefaultAppearance.Stroke ?? Appearance.Default.Stroke!;
 
     private void PressWithBrush(double x, double y, double? pressure)
     {
@@ -69,19 +69,33 @@ internal sealed partial class CanvasInteraction
     // The path of the recorded stroke, or null if it makes none.
     private PathShape? BrushShape()
     {
-        var first = _brushSamples[0];
-        var reach = MinimumDragPixels * PixelSize;
-        var isClick = _brushSamples.All(sample => PointMath.Distance(first.X, first.Y, sample.X, sample.Y) < reach);
+        var isClick = IsBrushClick();
         if (_state.Brush.Mode == BrushModeType.Line)
         {
             return isClick ? null : BrushLine();
         }
 
-        var outline = BrushStrokes.Filled(isClick ? [first] : _brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize);
+        if (isClick && IsOffArtboard(_brushSamples[0]))
+        {
+            return null;
+        }
+
+        var outline = BrushStrokes.Filled(isClick ? [_brushSamples[0]] : _brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize);
         return outline.Count == 0
             ? null
             : PathShape.Create(outline) with { Appearance = _state.DefaultAppearance with { Fill = BrushFill, Stroke = null } };
     }
+
+    private bool IsBrushClick()
+    {
+        var first = _brushSamples[0];
+        var reach = MinimumDragPixels * PixelSize;
+        return _brushSamples.All(sample => PointMath.Distance(first.X, first.Y, sample.X, sample.Y) < reach);
+    }
+
+    // A click beside the artboard would leave a dot that is easy to miss, so it makes none.
+    private bool IsOffArtboard(BrushSample sample) =>
+        sample.X < 0 || sample.Y < 0 || sample.X > _state.Document.ArtboardWidth || sample.Y > _state.Document.ArtboardHeight;
 
     private PathShape? BrushLine() =>
         BrushStrokes.Line(_brushSamples, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize) is { } line
@@ -93,6 +107,12 @@ internal sealed partial class CanvasInteraction
         if (_state.Brush.Mode == BrushModeType.Line)
         {
             _state.Draft = BrushLine() is { } line ? WithReflections(line) : null;
+            return;
+        }
+
+        if (IsOffArtboard(_brushSamples[0]) && IsBrushClick())
+        {
+            _state.BrushStroke = null;
             return;
         }
 

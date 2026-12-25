@@ -21,7 +21,7 @@ Each tool has a key.
 
 ## Select and transform
 
-Click an object to select it. `Shift`+click adds or removes one. Drag on empty space to select everything the box touches.
+Click an object to select it. `Shift`+click adds or removes one, also where a handle of the selection lies on it. Drag on empty space to select everything the box touches.
 
 - Drag a selected object to move it, or use the arrow keys (`Shift` for larger steps).
 - Drag a handle to resize. `Shift` keeps the proportions, `Alt` keeps the center in place.
@@ -47,7 +47,7 @@ A selected rectangle has a handle near each corner. Drag one to round all corner
 Choose the **Brush** (`B`) and drag. The **Brush** section of the Properties panel has two modes:
 
 - **Line** draws a path along your movement with the stroke color, stroke width, cap, join and opacity, and no fill. If you end close to where you started, the path closes. A single click draws nothing.
-- **Filled outline** draws a filled shape in the stroke color, like a real brush stroke. **Taper ends** makes it start and end thin, and **Use pressure** makes it wider the harder you press with a stylus. A mouse always draws at the full **Width**. A single click makes a dot.
+- **Filled outline** draws a filled shape in the fill color (in the stroke color when **Fill** is **None**), like a real brush stroke. **Taper ends** makes it start and end thin, and **Use pressure** makes it wider the harder you press with a stylus. A mouse always draws at the full **Width**. A single click on the artboard makes a dot; a click beside it adds nothing.
 
 ![The Brush with its settings in the Properties panel](images/drawing-brush.png)
 

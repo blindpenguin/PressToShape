@@ -46,31 +46,84 @@ public sealed class CanvasInteractionBrushTests
     }
 
     [Fact]
-    public void Release_FilledMode_FillsWithTheStrokeColor()
+    public void Release_FilledMode_FillsWithTheFillColor()
     {
         var (state, canvas) = Create(BrushModeType.Filled);
+        var defaults = state.DefaultAppearance;
 
         Stroke(canvas);
 
         var path = Single(state);
-        Assert.Equal(Appearance.Default.Stroke, path.Appearance.Fill);
+        Assert.Equal(Appearance.Default.Fill, path.Appearance.Fill);
         Assert.Null(path.Appearance.Stroke);
         Assert.All(path.SubPaths, subPath => Assert.True(subPath.IsClosed));
+        Assert.Equal(defaults, state.DefaultAppearance);
         Assert.Null(state.BrushStroke);
+    }
+
+    [Fact]
+    public void Release_FilledModeWithAGradientFill_UsesTheGradient()
+    {
+        var (state, canvas) = Create(BrushModeType.Filled);
+        Paint gradient = new LinearGradientPaint { Stops = [new(0, Color.FromRgb(200, 0, 0)), new(1, Color.FromRgb(0, 0, 200))], Start = new(0, 0), End = new(1, 0) };
+        state.DefaultAppearance = state.DefaultAppearance with { Fill = gradient };
+
+        canvas.PointerPressed(100, 100);
+        canvas.PointerMoved(200, 100);
+        var preview = state.BrushStroke!.Fill;
+        canvas.PointerReleased(200, 100);
+
+        Assert.Equal(gradient, preview);
+        Assert.Equal(gradient, Single(state).Appearance.Fill);
     }
 
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void Release_FilledModeWithoutStrokeColor_UsesTheFillOrTheDefault(bool hasFill)
+    public void Release_FilledModeWithoutFill_UsesTheStrokeColorOrTheDefault(bool hasStroke)
     {
         var (state, canvas) = Create(BrushModeType.Filled);
-        var fill = hasFill ? Color.FromRgb(200, 0, 0) : (Color?)null;
-        state.DefaultAppearance = state.DefaultAppearance with { Fill = fill, Stroke = null };
+        var stroke = hasStroke ? Color.FromRgb(200, 0, 0) : (Color?)null;
+        state.DefaultAppearance = state.DefaultAppearance with { Fill = null, Stroke = stroke };
 
         Stroke(canvas);
 
-        Assert.Equal((Paint?)fill ?? Appearance.Default.Stroke, Single(state).Appearance.Fill);
+        Assert.Equal((Paint?)stroke ?? Appearance.Default.Stroke, Single(state).Appearance.Fill);
+    }
+
+    // The artboard of a new document is 1200 by 800.
+    [Theory]
+    [InlineData(-5, 100, 0)]
+    [InlineData(100, 805, 0)]
+    [InlineData(1201, 100, 0)]
+    [InlineData(0, 0, 1)]
+    [InlineData(1200, 800, 1)]
+    public void Release_FilledClick_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)
+    {
+        var (state, canvas) = Create(BrushModeType.Filled);
+        var steps = state.History.Steps.Count;
+
+        canvas.PointerPressed(x, y);
+        var previewShown = state.BrushStroke is not null;
+        canvas.PointerReleased(x, y);
+
+        Assert.Equal(shapes == 1, previewShown);
+        Assert.Equal(shapes, state.Document.Layers[0].Shapes.Length);
+        Assert.Equal(steps + shapes, state.History.Steps.Count);
+    }
+
+    [Fact]
+    public void Release_FilledDragOutsideTheArtboard_AddsTheStroke()
+    {
+        var (state, canvas) = Create(BrushModeType.Filled);
+
+        canvas.PointerPressed(-200, -100);
+        canvas.PointerMoved(-100, -100);
+        var previewShown = state.BrushStroke is not null;
+        canvas.PointerReleased(-50, -100);
+
+        Assert.True(previewShown);
+        Single(state);
     }
 
     [Fact]

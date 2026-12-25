@@ -4,6 +4,7 @@ using System.Linq;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 
@@ -30,6 +31,9 @@ internal sealed partial class CanvasInteraction
     private double _startX;
     private double _startY;
     private bool _startShift;
+
+    // A Shift press on a handle that has not moved yet: released like that it is a click on the object under it, if there is one.
+    private (Guid? Target, bool Pending) _shiftHandleClick;
     private IReadOnlyList<Shape> _startShapes = [];
     private Document? _startDocument;
     private SelectionFrame? _startFrame;
@@ -168,6 +172,16 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
+        if (_shiftHandleClick.Pending)
+        {
+            if (PointMath.Distance(_startX, _startY, x, y) * _state.ZoomPercent / 100 < ClickPixels)
+            {
+                return;
+            }
+
+            _shiftHandleClick = default;
+        }
+
         switch (_drag)
         {
             case DragType.Brushing:
@@ -295,6 +309,18 @@ internal sealed partial class CanvasInteraction
             // The final position counts, then the whole drag is recorded as one step.
             Show(TransformedShapes(x, y, shift, alt));
             EndDrag();
+            return;
+        }
+
+        if (_drag is DragType.Resizing or DragType.Rotating && _shiftHandleClick is (var target, true))
+        {
+            // Nothing was shown, so there is nothing to record: the document stays and only the selection changes.
+            Abort();
+            if (target is { } id)
+            {
+                _state.ToggleSelected(id);
+            }
+
             return;
         }
 
@@ -445,7 +471,9 @@ internal sealed partial class CanvasInteraction
         if (withHandles && CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize) is { } handle)
         {
             _pressedMarker = CopyEndType.None;
+            var under = shift ? SelectableTargetAt(document, x, y)?.Id : null;
             BeginHandleDrag(frame, handle, x, y);
+            _shiftHandleClick = (under, shift);
             return;
         }
 
@@ -556,6 +584,7 @@ internal sealed partial class CanvasInteraction
             _ => (HistoryStepType?)null,
         };
         _drag = DragType.None;
+        _shiftHandleClick = default;
         ClearSnap();
         _nodeMarquee = false;
         _state.Draft = null;
