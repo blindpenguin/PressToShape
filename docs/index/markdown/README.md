@@ -20,21 +20,21 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 8 symbols,
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5808 symbols, 23169 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 6021 symbols, 23745 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (3 types)
-- [PressToShape.App.Controls](PressToShape.App/PressToShape.App.Controls.md) (17 types)
+- [PressToShape.App.Controls](PressToShape.App/PressToShape.App.Controls.md) (18 types)
 - [PressToShape.App.Localization](PressToShape.App/PressToShape.App.Localization.md) (13 types)
-- [PressToShape.App.Services](PressToShape.App/PressToShape.App.Services.md) (45 types)
+- [PressToShape.App.Services](PressToShape.App/PressToShape.App.Services.md) (56 types)
 - [PressToShape.App.Settings](PressToShape.App/PressToShape.App.Settings.md) (3 types)
 - [PressToShape.App.ViewModels](PressToShape.App/PressToShape.App.ViewModels.md) (4 types)
 - [PressToShape.App.ViewModels.Desktop](PressToShape.App/PressToShape.App.ViewModels.Desktop.md) (6 types)
-- [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (64 types)
-- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (14 types)
+- [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (66 types)
+- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (15 types)
 - [PressToShape.App.Views](PressToShape.App/PressToShape.App.Views.md) (3 types)
-- [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (10 types)
-- [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (26 types)
+- [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (11 types)
+- [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (27 types)
 - [PressToShape.App.Views.Tablet](PressToShape.App/PressToShape.App.Views.Tablet.md) (8 types)
 - [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (187 types)
 - [PressToShapeApp.axaml](PressToShape.App/xaml/PressToShapeApp.axaml.md) (XAML, 0 bindings)
@@ -42,6 +42,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5808 symbols, 2316
 - [Theme.axaml](PressToShape.App/xaml/Styles.Theme.axaml.md) (XAML, 0 bindings)
 - [AboutWindow.axaml](PressToShape.App/xaml/Views.Desktop.AboutWindow.axaml.md) (XAML, 6 bindings)
 - [DesktopShellView.axaml](PressToShape.App/xaml/Views.Desktop.DesktopShellView.axaml.md) (XAML, 25 bindings)
+- [ExportWindow.axaml](PressToShape.App/xaml/Views.Desktop.ExportWindow.axaml.md) (XAML, 0 bindings)
 - [MenuBarView.axaml](PressToShape.App/xaml/Views.Desktop.MenuBarView.axaml.md) (XAML, 13 bindings)
 - [NewDocumentWindow.axaml](PressToShape.App/xaml/Views.Desktop.NewDocumentWindow.axaml.md) (XAML, 0 bindings)
 - [RecoveryWindow.axaml](PressToShape.App/xaml/Views.Desktop.RecoveryWindow.axaml.md) (XAML, 0 bindings)
@@ -51,6 +52,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5808 symbols, 2316
 - [CanvasAreaView.axaml](PressToShape.App/xaml/Views.Editor.CanvasAreaView.axaml.md) (XAML, 49 bindings)
 - [CanvasSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.CanvasSettingsPageView.axaml.md) (XAML, 6 bindings)
 - [CountStepperView.axaml](PressToShape.App/xaml/Views.Editor.CountStepperView.axaml.md) (XAML, 11 bindings)
+- [ExportView.axaml](PressToShape.App/xaml/Views.Editor.ExportView.axaml.md) (XAML, 18 bindings)
 - [GeneralSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.GeneralSettingsPageView.axaml.md) (XAML, 5 bindings)
 - [GeneratorBarView.axaml](PressToShape.App/xaml/Views.Editor.GeneratorBarView.axaml.md) (XAML, 17 bindings)
 - [GeneratorPanelView.axaml](PressToShape.App/xaml/Views.Editor.GeneratorPanelView.axaml.md) (XAML, 127 bindings)
@@ -75,17 +77,17 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5808 symbols, 2316
 - [TabletNewDocumentView.axaml](PressToShape.App/xaml/Views.Tablet.TabletNewDocumentView.axaml.md) (XAML, 0 bindings)
 - [TabletPanelView.axaml](PressToShape.App/xaml/Views.Tablet.TabletPanelView.axaml.md) (XAML, 3 bindings)
 - [TabletSettingsView.axaml](PressToShape.App/xaml/Views.Tablet.TabletSettingsView.axaml.md) (XAML, 13 bindings)
-- [TabletShellView.axaml](PressToShape.App/xaml/Views.Tablet.TabletShellView.axaml.md) (XAML, 14 bindings)
+- [TabletShellView.axaml](PressToShape.App/xaml/Views.Tablet.TabletShellView.axaml.md) (XAML, 16 bindings)
 - [TabletStatusBarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletStatusBarView.axaml.md) (XAML, 18 bindings)
 - [TabletToolColumnView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolColumnView.axaml.md) (XAML, 18 bindings)
 - [TabletToolbarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolbarView.axaml.md) (XAML, 34 bindings)
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 5484 symbols, 50975 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 5558 symbols, 51412 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (354 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (358 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 
 ## PressToShape.Benchmarks
@@ -105,7 +107,7 @@ Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.c
 
 ## PressToShape.Core
 
-Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1498 symbols, 6526 relationships.
+Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1498 symbols, 6531 relationships.
 
 - [PressToShape.Core](PressToShape.Core/PressToShape.Core.md) (1 types)
 - [PressToShape.Core.Documents](PressToShape.Core/PressToShape.Core.Documents.md) (27 types)

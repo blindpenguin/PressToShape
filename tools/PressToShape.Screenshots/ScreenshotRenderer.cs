@@ -9,6 +9,7 @@ using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Desktop;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Views;
 
 namespace PressToShape.Screenshots;
@@ -42,7 +43,7 @@ internal static class ScreenshotRenderer
     }
 
     /// <summary>Shows a fresh window, lets <paramref name="setup"/> arrange it and returns the picture.</summary>
-    public static Bitmap Render(Action<DesktopShellViewModel> setup)
+    public static Bitmap Render(Action<DesktopShellViewModel> setup, Func<DesktopShellViewModel, Window>? dialog = null)
     {
         ArgumentNullException.ThrowIfNull(setup);
 
@@ -61,7 +62,7 @@ internal static class ScreenshotRenderer
             Settle();
             setup(shell);
             Settle();
-            return window.CaptureRenderedFrame() ?? throw new InvalidOperationException("Nothing was rendered.");
+            return dialog is null ? Capture(window) : RenderDialog(dialog(shell));
         }
         finally
         {
@@ -69,6 +70,35 @@ internal static class ScreenshotRenderer
             Settle();
         }
     }
+
+    private static Bitmap RenderDialog(Window dialog)
+    {
+        try
+        {
+            dialog.Show();
+            Settle();
+
+            // The export dialog makes its preview on other threads.
+            if (dialog.DataContext is ExportViewModel export)
+            {
+                export.Start();
+                while (export.IsUpdating)
+                {
+                    Settle();
+                }
+            }
+
+            Settle();
+            return Capture(dialog);
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
+
+    private static Bitmap Capture(Window window) =>
+        window.CaptureRenderedFrame() ?? throw new InvalidOperationException("Nothing was rendered.");
 
     // Layout and rendering post further work, so a few rounds are needed.
     private static void Settle()
@@ -81,7 +111,7 @@ internal static class ScreenshotRenderer
     }
 
     // The defaults of a fresh installation, in English on every machine.
-    private sealed class FixedSettingsStore : ISettingsStore
+    internal sealed class FixedSettingsStore : ISettingsStore
     {
         public AppSettings Load() => new() { Language = "en" };
 

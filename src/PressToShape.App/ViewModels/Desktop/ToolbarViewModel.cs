@@ -64,7 +64,7 @@ internal sealed class ToolbarViewModel : ViewModelBase
         [
             Button(localizer, N("Distribute horizontally"), MaterialIconKind.DistributeHorizontalCenter, objects.DistributeHorizontally),
             Button(localizer, N("Distribute vertically"), MaterialIconKind.DistributeVerticalCenter, objects.DistributeVertically),
-            Button(localizer, N("Export"), MaterialIconKind.ExportVariant, files?.ExportSvg),
+            Button(localizer, N("Export"), MaterialIconKind.ExportVariant, files?.Export),
         ];
         PathActions =
         [

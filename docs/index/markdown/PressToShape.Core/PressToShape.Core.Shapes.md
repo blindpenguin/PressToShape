@@ -278,6 +278,7 @@ Measures and wraps a text. The model has no text engine, so the app implements t
 
 - Implemented by `PressToShape.App.Services.AvaloniaTextMeasurer`
 - Implemented by `PressToShape.Core.Tests.FakeTextMeasurer`
+- Injected into `PressToShape.App.Services.DocumentExporter`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`

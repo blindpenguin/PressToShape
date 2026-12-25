@@ -119,6 +119,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 **Relationships**
 
+- Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
 - Injected into `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.Workspace.RecoveryContent`
 - Injected into `PressToShape.Core.Documents.PathOperationResult`

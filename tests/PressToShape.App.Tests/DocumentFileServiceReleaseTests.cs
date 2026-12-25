@@ -24,7 +24,7 @@ public sealed class DocumentFileServiceReleaseTests
         {
             State = new EditorState(Document.Create("Layer 1"));
             Session = new DocumentSession(State);
-            Service = new DocumentFileService(State, Session, new RecentFiles(new MemorySettingsStore()), Store, Dialogs, Messages, FakeLocalizer.Create(), new FakeTextMeasurer(), () => { });
+            Service = new DocumentFileService(State, Session, new RecentFiles(new MemorySettingsStore()), Store, Dialogs, Messages, FakeLocalizer.Create(), new FakeTextMeasurer(), () => { }, export: new FakeExportDialogs().Services());
         }
 
         public EditorState State { get; }
@@ -200,36 +200,36 @@ public sealed class DocumentFileServiceReleaseTests
     }
 
     [Fact]
-    public async Task ExportSvg_ReleasesTheChosenFileAndKeepsTheCurrent()
+    public async Task Export_ReleasesTheChosenFileAndKeepsTheCurrent()
     {
         var s = new Setup();
         await s.OpenAsync(A);
         s.Dialogs.ExportAnswers.Enqueue("storage:x/x.svg");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Equal(A, s.Session.Path);
         Assert.Equal(["storage:x/x.svg"], s.Store.Released);
     }
 
     [Fact]
-    public async Task ExportSvg_WriteFails_StillReleasesTheChosenFile()
+    public async Task Export_WriteFails_StillReleasesTheChosenFile()
     {
         var s = new Setup();
         s.Dialogs.ExportAnswers.Enqueue("storage:x/x.svg");
         s.Store.WriteFailure = new IOException("full");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Equal(["storage:x/x.svg"], s.Store.Released);
     }
 
     [Fact]
-    public async Task ExportSvg_Cancelled_ReleasesNothing()
+    public async Task Export_Cancelled_ReleasesNothing()
     {
         var s = new Setup();
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Empty(s.Store.Released);
     }

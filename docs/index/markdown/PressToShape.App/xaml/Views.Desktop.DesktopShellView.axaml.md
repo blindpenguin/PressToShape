@@ -32,7 +32,7 @@ Class: `PressToShape.App.Views.Desktop.DesktopShellView`.
 - line 28: KeyBinding.Command = Binding `OpenCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenCommand` (verified), command
 - line 29: KeyBinding.Command = Binding `SaveCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveCommand` (verified), command
 - line 30: KeyBinding.Command = Binding `SaveAsCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsCommand` (verified), command
-- line 31: KeyBinding.Command = Binding `ExportSvgCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgCommand` (verified), command
+- line 31: KeyBinding.Command = Binding `ExportCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportCommand` (verified), command
 - line 32: KeyBinding.Command = Binding `ConvertShapesToPathsCommand` -> `P:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConvertShapesToPathsCommand` (verified), command
 - line 39: desktop:MenuBarView.DataContext = Binding `MenuBar` -> `P:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.MenuBar` (verified)
 - line 42: desktop:ToolbarView.DataContext = Binding `Toolbar` -> `P:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel.Toolbar` (verified)

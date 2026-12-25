@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-501` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-549` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -23,6 +23,20 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs Paint` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Paint" generated properties.
 - `public PropertyChangedEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangedEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangedEventArgs FormatIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "FormatIndex" generated properties.
+- `public PropertyChangedEventArgs Format` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Format" generated properties.
+- `public PropertyChangedEventArgs ShowsSize` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsSize" generated properties.
+- `public PropertyChangedEventArgs ShowsTransparent` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsTransparent" generated properties.
+- `public PropertyChangedEventArgs ShowsQuality` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsQuality" generated properties.
+- `public PropertyChangedEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthText" generated properties.
+- `public PropertyChangedEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HeightText" generated properties.
+- `public PropertyChangedEventArgs Transparent` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Transparent" generated properties.
+- `public PropertyChangedEventArgs Quality` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Quality" generated properties.
+- `public PropertyChangedEventArgs QualityText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "QualityText" generated properties.
+- `public PropertyChangedEventArgs State` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "State" generated properties.
+- `public PropertyChangedEventArgs StatusText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "StatusText" generated properties.
+- `public PropertyChangedEventArgs IsUpdating` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsUpdating" generated properties.
+- `public PropertyChangedEventArgs Picture` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Picture" generated properties.
 - `public PropertyChangedEventArgs Name` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Name" generated properties.
 - `public PropertyChangedEventArgs IsActive` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsActive" generated properties.
 - `public PropertyChangedEventArgs IsVisible` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsVisible" generated properties.
@@ -44,12 +58,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangedEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangedEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedGroup" generated properties.
-- `public PropertyChangedEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthText" generated properties.
 - `public PropertyChangedEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthError" generated properties.
 - `public PropertyChangedEventArgs HasWidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasWidthError" generated properties.
 - `public PropertyChangedEventArgs IsLandscape` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsLandscape" generated properties.
 - `public PropertyChangedEventArgs IsPortrait` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPortrait" generated properties.
-- `public PropertyChangedEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HeightText" generated properties.
 - `public PropertyChangedEventArgs HeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HeightError" generated properties.
 - `public PropertyChangedEventArgs HasHeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasHeightError" generated properties.
 - `public PropertyChangedEventArgs SelectedUnitIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedUnitIndex" generated properties.
@@ -138,7 +150,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-501` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-549` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -155,6 +167,20 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs Paint` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Paint" generated properties.
 - `public PropertyChangingEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangingEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangingEventArgs FormatIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "FormatIndex" generated properties.
+- `public PropertyChangingEventArgs Format` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Format" generated properties.
+- `public PropertyChangingEventArgs ShowsSize` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsSize" generated properties.
+- `public PropertyChangingEventArgs ShowsTransparent` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsTransparent" generated properties.
+- `public PropertyChangingEventArgs ShowsQuality` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsQuality" generated properties.
+- `public PropertyChangingEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthText" generated properties.
+- `public PropertyChangingEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HeightText" generated properties.
+- `public PropertyChangingEventArgs Transparent` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Transparent" generated properties.
+- `public PropertyChangingEventArgs Quality` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Quality" generated properties.
+- `public PropertyChangingEventArgs QualityText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "QualityText" generated properties.
+- `public PropertyChangingEventArgs State` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "State" generated properties.
+- `public PropertyChangingEventArgs StatusText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "StatusText" generated properties.
+- `public PropertyChangingEventArgs IsUpdating` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsUpdating" generated properties.
+- `public PropertyChangingEventArgs Picture` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Picture" generated properties.
 - `public PropertyChangingEventArgs Name` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Name" generated properties.
 - `public PropertyChangingEventArgs IsActive` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsActive" generated properties.
 - `public PropertyChangingEventArgs IsVisible` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsVisible" generated properties.
@@ -176,12 +202,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangingEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangingEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedGroup" generated properties.
-- `public PropertyChangingEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthText" generated properties.
 - `public PropertyChangingEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthError" generated properties.
 - `public PropertyChangingEventArgs HasWidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasWidthError" generated properties.
 - `public PropertyChangingEventArgs IsLandscape` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsLandscape" generated properties.
 - `public PropertyChangingEventArgs IsPortrait` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPortrait" generated properties.
-- `public PropertyChangingEventArgs HeightText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HeightText" generated properties.
 - `public PropertyChangingEventArgs HeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HeightError" generated properties.
 - `public PropertyChangingEventArgs HasHeightError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasHeightError" generated properties.
 - `public PropertyChangingEventArgs SelectedUnitIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedUnitIndex" generated properties.

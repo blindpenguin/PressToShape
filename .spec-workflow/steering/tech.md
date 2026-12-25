@@ -31,7 +31,7 @@ Cross-platform vector drawing application (desktop and tablet GUI) targeting Lin
 ### Data Storage
 - **Primary storage**: local files. No database, no cloud.
 - **Native project format**: PressToShape's own format, separate from SVG. The concrete format (for example JSON-based) is decided in a spec.
-- **Export**: SVG only, for now. SVG import is planned after the MVP.
+- **Export**: the artboard as PNG, JPEG, WebP, SVG or PDF (decided 2026-12-25). SVG import is planned after the MVP.
 - **User settings**: a small JSON file `settings.json` in the user's application-data folder (`PressToShape/settings.json`, found through the .NET special-folder API). It currently holds the chosen language. It is read as untrusted input, written atomically, and unknown entries are preserved.
 - **Translations**: `.po` files in `PressToShape.App/Translations/` are the committed sources. The build compiles them to `.mo` with `msgfmt` and embeds them in the app, so no file access is needed at runtime.
 - **Caching**: in-memory only unless a spec shows a need.

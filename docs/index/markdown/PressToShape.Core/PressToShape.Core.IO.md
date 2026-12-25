@@ -280,8 +280,8 @@ _(no documentation)_
 
 Source: `src/PressToShape.Core/IO/SvgExport.Gradient.cs:9-72`
 
-Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background and the output holds no scripts, links or external references.
+Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and the output holds no scripts, links or external references.
 
 **Members**
 
-- `public byte[] ToUtf8(Document document, ITextMeasurer measurer)` - Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area text are the ones of the editor and not left to the viewer.
+- `public byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false)` - Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area text are the ones of the editor and not left to the viewer.

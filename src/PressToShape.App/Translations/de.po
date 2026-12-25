@@ -33,9 +33,6 @@ msgstr "_Speichern"
 msgid "Save _As…"
 msgstr "Speichern _unter…"
 
-msgid "_Export as SVG…"
-msgstr "_Exportieren als SVG…"
-
 msgid "_Document Settings…"
 msgstr "_Dokumenteinstellungen…"
 
@@ -710,9 +707,6 @@ msgstr "Zeichnung öffnen"
 
 msgid "Save drawing"
 msgstr "Zeichnung speichern"
-
-msgid "Export as SVG"
-msgstr "Als SVG exportieren"
 
 msgid "PressToShape drawing"
 msgstr "PressToShape-Zeichnung"
@@ -1811,3 +1805,45 @@ msgstr "Aussehen ei_nfügen"
 
 msgid "Paste appearance"
 msgstr "Aussehen einfügen"
+
+msgid "PNG image"
+msgstr "PNG-Bild"
+
+msgid "Transparent background"
+msgstr "Transparenter Hintergrund"
+
+msgid "The picture could not be made. Try a smaller size."
+msgstr "Das Bild konnte nicht erstellt werden. Versuchen Sie eine kleinere Größe."
+
+msgid "_Export…"
+msgstr "_Exportieren…"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Quality"
+msgstr "Qualität"
+
+msgid "Updating preview…"
+msgstr "Vorschau wird aktualisiert…"
+
+msgid "No preview available."
+msgstr "Keine Vorschau verfügbar."
+
+msgid "File size: {0}"
+msgstr "Dateigröße: {0}"
+
+msgid "JPEG image"
+msgstr "JPEG-Bild"
+
+msgid "WebP image"
+msgstr "WebP-Bild"
+
+msgid "PDF document"
+msgstr "PDF-Dokument"
+
+msgid "The file could not be made."
+msgstr "Die Datei konnte nicht erstellt werden."

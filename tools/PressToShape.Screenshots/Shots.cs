@@ -1,7 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using PressToShape.App.Localization;
+using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
+using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Views.Desktop;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Shapes;
 
@@ -21,7 +27,19 @@ internal static class Shots
         new("masks-clip-group", "clip-group.p2s", shell => shell.State.SetSelection(shell.State.Document.Layers[0].Shapes.Select(shape => shape.Id))),
         new("mirrors", "landscape.p2s", Select("Balloon")),
         new("generators", "landscape.p2s", Select("Left trees")),
+        new("files-export", "landscape.p2s", Dialog: ExportDialog),
     ];
+
+    private static Window ExportDialog(DesktopShellViewModel shell) => new ExportWindow
+    {
+        // No waiting before the preview: the picture must not depend on time.
+        DataContext = new ExportViewModel(
+            LocalizationHost.Localizer,
+            new ScreenshotRenderer.FixedSettingsStore(),
+            new DocumentExporter(new AvaloniaTextMeasurer()),
+            shell.State.Document,
+            (_, _) => Task.CompletedTask),
+    };
 
     private static Action<DesktopShellViewModel> Select(params string[] names) => Select(Tool.Select, names);
 

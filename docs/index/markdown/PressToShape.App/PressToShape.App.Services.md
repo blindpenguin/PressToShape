@@ -47,11 +47,28 @@ Shows the About dialog as a modal window over the main window.
 
 - Implements `PressToShape.App.Services.IAboutDialogs`
 
+## AvaloniaExportDialogs (class)
+
+`internal sealed class AvaloniaExportDialogs : IExportDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaExportDialogs.cs:10-26`
+
+Shows the export dialog as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaExportDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(ExportViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IExportDialogs`
+
 ## AvaloniaFileDialogs (class)
 
 `internal sealed class AvaloniaFileDialogs : IFileDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:16-88`
+Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:16-99`
 
 The platform's file pickers, opened over the main window. A picker that is not available gives null, which the callers treat like Cancel. A picked file with a local path gives that path. A file without one (Android) gives a reference from the PressToShape.App.Services.StorageFileRegistry, or null if there is no registry.
 
@@ -60,7 +77,7 @@ The platform's file pickers, opened over the main window. A picker that is not a
 - `public AvaloniaFileDialogs(Func<TopLevel?> owner, ILocalizer localizer, StorageFileRegistry? registry = null)` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
-- `public Task<string?> PickSvgToExportAsync(string suggestedFileName)` - _(no documentation)_
+- `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - _(no documentation)_
 - `internal FilePickerSaveOptions BuildSaveOptions(string title, string suggestedFileName, string extension, FilePickerFileType fileType)` - The options of the save picker. The default extension is left out when the suggested name has it already, because the Android picker adds it a second time ("plan.p2s.p2s").
 - `internal string? ChooseReference(string? localPath, Func<string>? register)` - The local path if there is one, otherwise the registry reference if there is a registry, otherwise null.
 
@@ -253,17 +270,134 @@ Closes the application when it runs with a classic desktop lifetime. Does nothin
 
 - Implements `PressToShape.App.Services.IAppShutdown`
 
+## DocumentExporter (class)
+
+`internal sealed class DocumentExporter : IDocumentExporter`
+
+Source: `src/PressToShape.App/Services/DocumentExporter.cs:26-230`
+
+Exports the artboard. Pictures and PDF are drawn with the drawing code of the canvas, so that they look like the editor shows them; SVG is written from the document.
+
+**Members**
+
+- `public int PreviewSide` - The largest width or height of the preview picture in pixels.
+- `public DocumentExporter(ITextMeasurer measurer)` - _(no documentation)_
+- `public Task<byte[]> ExportAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+- `public Task<ExportPreview> PreviewAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
+- Implements `PressToShape.App.Services.IDocumentExporter`
+
+## ExportFailedException (class)
+
+`internal sealed class ExportFailedException : Exception`
+
+Source: `src/PressToShape.App/Services/IDocumentExporter.cs:24-30`
+
+An export could not be made.
+
+**Members**
+
+- `public ExportFailedException(Exception inner)` - _(no documentation)_
+
+## ExportFormat (enum)
+
+`internal enum ExportFormat`
+
+Source: `src/PressToShape.App/Services/ExportOptions.cs:4-11`
+
+The file formats a drawing can be exported to, in the order the dialog lists them.
+
+**Members**
+
+- `public Png` - _(no documentation)_
+- `public Jpeg` - _(no documentation)_
+- `public Webp` - _(no documentation)_
+- `public Svg` - _(no documentation)_
+- `public Pdf` - _(no documentation)_
+
+## ExportFormats (class)
+
+`internal static class ExportFormats`
+
+Source: `src/PressToShape.App/Services/ExportOptions.cs:21-48`
+
+What the formats differ in.
+
+**Members**
+
+- `public string Name(this ExportFormat format)` - _(no documentation)_
+- `public string Extension(this ExportFormat format)` - The file ending with its dot.
+- `public bool HasSize(this ExportFormat format)` - Whether the format is a picture of pixels, so it has a size.
+- `public bool HasTransparency(this ExportFormat format)` - _(no documentation)_
+- `public bool HasQuality(this ExportFormat format)` - _(no documentation)_
+
+## ExportOptions (record)
+
+`internal sealed record ExportOptions : IEquatable<ExportOptions>`
+
+Source: `src/PressToShape.App/Services/ExportOptions.cs:18-18`
+
+What to export. A format that has no use for a value ignores it.
+
+**Members**
+
+- `public ExportOptions(ExportFormat Format, int Width, int Height, bool Transparent, int Quality)` - What to export. A format that has no use for a value ignores it.
+- `public ExportFormat Format { get; init; }` - _(no documentation)_
+- `public int Height { get; init; }` - The height of a picture in pixels.
+- `public int Quality { get; init; }` - From 1 to 100, for JPEG and WebP.
+- `public bool Transparent { get; init; }` - Whether the background is left empty instead of white. JPEG is always white.
+- `public int Width { get; init; }` - The width of a picture in pixels.
+
+## ExportPreview (record)
+
+`internal sealed record ExportPreview : IEquatable<ExportPreview>`
+
+Source: `src/PressToShape.App/Services/IDocumentExporter.cs:10-10`
+
+How an export would look, and how large its file would be.
+
+**Members**
+
+- `public ExportPreview(Bitmap? Picture, long FileSize)` - How an export would look, and how large its file would be.
+- `public long FileSize { get; init; }` - _(no documentation)_
+- `public Bitmap? Picture { get; init; }` - _(no documentation)_
+
+## ExportServices (record)
+
+`internal sealed record ExportServices : IEquatable<ExportServices>`
+
+Source: `src/PressToShape.App/Services/ExportServices.cs:6-6`
+
+What export needs besides the file services: its dialog, the exporter and the settings for the last choices.
+
+**Members**
+
+- `public ExportServices(IExportDialogs Dialogs, IDocumentExporter Exporter, ISettingsStore Settings)` - What export needs besides the file services: its dialog, the exporter and the settings for the last choices.
+- `public IExportDialogs Dialogs { get; init; }` - _(no documentation)_
+- `public IDocumentExporter Exporter { get; init; }` - _(no documentation)_
+- `public ISettingsStore Settings { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
+- Depends on (constructor) `PressToShape.App.Services.IExportDialogs`
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.Workspace.DocumentFileService`
+
 ## FileServices (record)
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:17-30`
+Source: `src/PressToShape.App/Services/FileServices.cs:19-34`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -277,9 +411,13 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public IRecoveryStore? Recovery { get; init; }` - Keeps the recovery copies. null turns autosave and recovery off.
 - `public IRecoveryDialogs? RecoveryDialogs { get; init; }` - Offers the waiting copies at start. null offers none.
 - `public TimeProvider? Time { get; init; }` - The clock of autosave. null uses the system clock, tests pass their own.
+- `public IExportDialogs? ExportDialogs { get; init; }` - _(no documentation)_
+- `public IDocumentExporter? DocumentExporter { get; init; }` - Makes the exported files. null draws with Avalonia, tests pass a fake.
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
+- Depends on (constructor) `PressToShape.App.Services.IExportDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
@@ -370,6 +508,48 @@ Lets view models close the application without referencing Avalonia types.
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
+## IDocumentExporter (interface)
+
+`internal interface IDocumentExporter`
+
+Source: `src/PressToShape.App/Services/IDocumentExporter.cs:13-21`
+
+Turns a document into the bytes of an exported file. Call it on the UI thread.
+
+**Members**
+
+- `public Task<byte[]> ExportAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - The file with the artboard.
+- `public Task<ExportPreview> PreviewAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.DocumentExporter`
+- Implemented by `PressToShape.App.Tests.ExportServiceTests.FailingExporter`
+- Implemented by `PressToShape.App.Tests.ExportViewModelTests.FakeExporter`
+- Injected into `PressToShape.App.Services.ExportServices`
+- Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
+
+## IExportDialogs (interface)
+
+`internal interface IExportDialogs`
+
+Source: `src/PressToShape.App/Services/IExportDialogs.cs:7-14`
+
+Shows the export dialog: a modal window on the desktop, an overlay inside the layout where there are no windows.
+
+**Members**
+
+- `public Task ShowAsync(ExportViewModel viewModel)` - Shows the dialog, starts its preview and returns when it is closed. PressToShape.App.ViewModels.Editor.ExportViewModel.IsConfirmed says whether to export; a dialog that cannot be shown or is closed in any other way leaves it false.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaExportDialogs`
+- Implemented by `PressToShape.App.Services.OverlayExportDialogs`
+- Implemented by `PressToShape.App.Tests.FakeExportDialogs`
+- Injected into `PressToShape.App.Services.ExportServices`
+- Injected into `PressToShape.App.Services.FileServices`
+
 ## IFileDialogs (interface)
 
 `internal interface IFileDialogs`
@@ -382,7 +562,7 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 
 - `public Task<string?> PickProjectToOpenAsync()` - Lets the user pick a project file (.p2s) to open.
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - Lets the user choose where to save a project file. The suggested name includes the .p2s ending.
-- `public Task<string?> PickSvgToExportAsync(string suggestedFileName)` - Lets the user choose where to export the SVG. The suggested name includes the .svg ending.
+- `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - Lets the user choose where to export the SVG. The suggested name includes the .svg ending.
 
 **Relationships**
 
@@ -675,6 +855,24 @@ Recovery copies as files: <id>.p2r with the copy and <id>.lock, which the owner 
 **Relationships**
 
 - Implements `PressToShape.App.Services.IRecoveryStore`
+
+## OverlayExportDialogs (class)
+
+`internal sealed class OverlayExportDialogs : IExportDialogs`
+
+Source: `src/PressToShape.App/Services/OverlayExportDialogs.cs:9-22`
+
+Shows the export dialog for a platform without windows: inside the layout, through an PressToShape.App.ViewModels.Tablet.ExportDialogHost.
+
+**Members**
+
+- `public OverlayExportDialogs(ExportDialogHost host)` - _(no documentation)_
+- `public Task ShowAsync(ExportViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ExportDialogHost`
+- Implements `PressToShape.App.Services.IExportDialogs`
 
 ## OverlayMessageDialogs (class)
 

@@ -22,7 +22,7 @@ internal static class ShotRenderer
         ArgumentNullException.ThrowIfNull(samplesFolder);
 
         var document = ReadSample(Path.Combine(samplesFolder, shot.Sample));
-        using var picture = ScreenshotRenderer.Render(shell =>
+        using var picture = ScreenshotRenderer.Render(dialog: shot.Dialog, setup: shell =>
         {
             shell.State.ReplaceDocument(document);
             shell.FitToWindow();

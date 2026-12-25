@@ -17,7 +17,7 @@ namespace PressToShape.Core.IO;
 /// Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group
 /// (marked as an Inkscape layer), every shape a <c>rect</c>, <c>ellipse</c> or <c>path</c> and every group a <c>g</c> around its children.
 /// A live shape is one <c>path</c> with its result.
-/// Hidden shapes and the shapes below hidden groups are left out. There is no background and
+/// Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and
 /// the output holds no scripts, links or external references.
 /// </summary>
 public static partial class SvgExport
@@ -29,7 +29,7 @@ public static partial class SvgExport
     /// Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area
     /// text are the ones of the editor and not left to the viewer.
     /// </summary>
-    public static byte[] ToUtf8(Document document, ITextMeasurer measurer)
+    public static byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(measurer);
@@ -53,6 +53,15 @@ public static partial class SvgExport
             writer.WriteAttributeString("width", Number(document.ArtboardWidth));
             writer.WriteAttributeString("height", Number(document.ArtboardHeight));
             writer.WriteAttributeString("viewBox", $"0 0 {Number(document.ArtboardWidth)} {Number(document.ArtboardHeight)}");
+
+            if (whiteBackground)
+            {
+                writer.WriteStartElement("rect", SvgNamespace);
+                writer.WriteAttributeString("width", Number(document.ArtboardWidth));
+                writer.WriteAttributeString("height", Number(document.ArtboardHeight));
+                writer.WriteAttributeString("fill", "#ffffff");
+                writer.WriteEndElement();
+            }
 
             for (var i = 0; i < document.Layers.Length; i++)
             {

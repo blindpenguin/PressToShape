@@ -55,6 +55,9 @@ internal sealed class AppSettings
     /// <summary>Position, size and maximized state of the desktop window (raw JSON value).</summary>
     public JsonElement? WindowPlacement { get; set; }
 
+    /// <summary>The size factor and background of the last PNG export.</summary>
+    public JsonElement? Export { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

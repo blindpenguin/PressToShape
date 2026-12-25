@@ -83,14 +83,39 @@ internal sealed class FakeFileDialogs : IFileDialogs
         return Next(SaveAnswers);
     }
 
-    public Task<string?> PickSvgToExportAsync(string suggestedFileName)
+    public List<ExportFormat> AskedFormats { get; } = [];
+
+    public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)
     {
         SuggestedExportNames.Add(suggestedFileName);
+        AskedFormats.Add(format);
         return Next(ExportAnswers);
     }
 
     private Task<string?> Next(Queue<string?> answers) =>
         Failure is not null ? throw Failure : Task.FromResult(answers.Count > 0 ? answers.Dequeue() : null);
+}
+
+/// <summary>Chooses a format in the export dialog and confirms it, or cancels.</summary>
+internal sealed class FakeExportDialogs : IExportDialogs
+{
+    public ExportFormat Format { get; set; } = ExportFormat.Svg;
+
+    public bool Transparent { get; set; } = true;
+
+    public bool Confirms { get; set; } = true;
+
+    public Task ShowAsync(ExportViewModel viewModel)
+    {
+        viewModel.FormatIndex = (int)Format;
+        viewModel.Transparent = Transparent;
+        (Confirms ? viewModel.ExportCommand : (System.Windows.Input.ICommand)viewModel.CancelCommand).Execute(null);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Services that export through the real exporter, which needs no window for SVG.</summary>
+    public ExportServices Services(ISettingsStore? settings = null) =>
+        new(this, new DocumentExporter(new PressToShape.Core.Tests.FakeTextMeasurer()), settings ?? new MemorySettingsStore());
 }
 
 /// <summary>Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.</summary>
@@ -158,7 +183,8 @@ internal static class TestFileServices
         ISettingsStore? settings = null,
         ISettingsDialogs? settingsDialogs = null,
         IRecoveryStore? recovery = null,
-        IRecoveryDialogs? recoveryDialogs = null) =>
+        IRecoveryDialogs? recoveryDialogs = null,
+        IExportDialogs? exportDialogs = null) =>
         new(
             settings ?? new MemorySettingsStore(),
             files ?? new FakeFileStore(),
@@ -168,7 +194,8 @@ internal static class TestFileServices
             TextMeasurer: new FakeTextMeasurer(),
             TextOutliner: new FakeTextOutliner(),
             Recovery: recovery,
-            RecoveryDialogs: recoveryDialogs);
+            RecoveryDialogs: recoveryDialogs,
+            ExportDialogs: exportDialogs);
 }
 
 /// <summary>A settings window that stays open until the test closes it.</summary>

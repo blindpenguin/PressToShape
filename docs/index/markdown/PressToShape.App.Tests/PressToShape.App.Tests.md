@@ -2135,6 +2135,29 @@ _(no documentation)_
 - `public void Render_EmptyTextAndTextWithEmptyLines_DoesNotThrow()` - _(no documentation)_
 - `public void Render_NoNeedForAMeasurerToBeSet_DoesNotThrow()` - _(no documentation)_
 
+## DocumentExporterTests (class)
+
+`public class DocumentExporterTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentExporterTests.cs:22-225`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Picture_Background_IsWhiteOrTransparent(int type)` - _(no documentation)_
+- `public void Picture_Jpeg_IsWhiteEvenIfTransparencyIsAsked()` - _(no documentation)_
+- `public void Picture_LowerQuality_GivesASmallerFile(int type)` - _(no documentation)_
+- `public void Picture_Size_ScalesTheDrawing()` - _(no documentation)_
+- `public void Picture_ShapeReachingOutside_IsCutAtTheArtboard()` - _(no documentation)_
+- `public void Picture_HiddenShape_IsLeftOut()` - _(no documentation)_
+- `public void Picture_ClipGroup_ShowsContentInsideTheMaskOnly()` - _(no documentation)_
+- `public void Picture_MaskGroupAtAHigherResolution_LooksTheSame()` - _(no documentation)_
+- `public void Picture_Generator_DrawsItsCopies()` - _(no documentation)_
+- `public void Pdf_HasOnePageOfTheArtboardSize()` - _(no documentation)_
+- `public void Pdf_MaskGroup_IsStoredAt300Dpi()` - _(no documentation)_
+- `public void Preview_GivesAPictureAndTheSizeOfTheFile(int type)` - _(no documentation)_
+
 ## DocumentFileServiceNewTests (class)
 
 `public sealed class DocumentFileServiceNewTests`
@@ -2180,9 +2203,9 @@ _(no documentation)_
 - `public Task Save_CurrentFileWriteFails_DoesNotReleaseIt()` - _(no documentation)_
 - `public Task New_AfterOpeningAFile_ReleasesIt()` - _(no documentation)_
 - `public Task New_WithoutAFile_ReleasesNothing()` - _(no documentation)_
-- `public Task ExportSvg_ReleasesTheChosenFileAndKeepsTheCurrent()` - _(no documentation)_
-- `public Task ExportSvg_WriteFails_StillReleasesTheChosenFile()` - _(no documentation)_
-- `public Task ExportSvg_Cancelled_ReleasesNothing()` - _(no documentation)_
+- `public Task Export_ReleasesTheChosenFileAndKeepsTheCurrent()` - _(no documentation)_
+- `public Task Export_WriteFails_StillReleasesTheChosenFile()` - _(no documentation)_
+- `public Task Export_Cancelled_ReleasesNothing()` - _(no documentation)_
 
 ## DocumentFileServiceRestoreTests (class)
 
@@ -2205,7 +2228,7 @@ _(no documentation)_
 
 `public sealed class DocumentFileServiceTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceTests.cs:19-819`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceTests.cs:19-820`
 
 _(no documentation)_
 
@@ -2670,6 +2693,46 @@ _(no documentation)_
 - `public void Edit_WithExtend_MergesIntoTheLastStepOfTheSameType()` - _(no documentation)_
 - `public void SelectionRepair_OnALargeDocument_KeepsAllSelectedShapes()` - _(no documentation)_
 
+## ExportServiceTests (class)
+
+`public class ExportServiceTests`
+
+Source: `tests/PressToShape.App.Tests/ExportServiceTests.cs:13-111`
+
+_(no documentation)_
+
+**Members**
+
+- `public ExportServiceTests()` - _(no documentation)_
+- `public Task Export_Confirmed_WritesTheFileAndLeavesTheDocument()` - _(no documentation)_
+- `public Task Export_DialogCancelled_AsksForNoFile()` - _(no documentation)_
+- `public Task Export_FileSelectionCancelled_MakesNothing()` - _(no documentation)_
+- `public Task Export_Fails_SaysSoAndWritesNothing()` - _(no documentation)_
+- `public Task Export_Svg_HasAWhiteBackgroundUnlessTransparent()` - _(no documentation)_
+
+## ExportViewModelTests (class)
+
+`public class ExportViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/ExportViewModelTests.cs:13-208`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Start_NothingSaved_OffersPngOfTheArtboardOnWhite()` - _(no documentation)_
+- `public void Format_ShowsItsOptions(int type, bool size, bool transparent, bool quality)` - _(no documentation)_
+- `public void Options_Jpeg_IsNeverTransparent()` - _(no documentation)_
+- `public void TypingASide_SetsTheOtherInProportion()` - _(no documentation)_
+- `public void SizeAboveTheLimit_IsBroughtDownToFit()` - _(no documentation)_
+- `public void InvalidSize_BlocksExportOfPicturesOnly(string text)` - _(no documentation)_
+- `public void Export_RemembersTheChoices_CancelDoesNot()` - _(no documentation)_
+- `public void Start_InvalidSetting_UsesTheDefaults(string json)` - _(no documentation)_
+- `public Task Preview_AfterTheOptionsRest_ShowsTheFileSize()` - _(no documentation)_
+- `public Task Preview_OptionChanged_ReplacesTheWaitingOne()` - _(no documentation)_
+- `public Task Preview_Fails_SaysSoAndExportStaysPossible()` - _(no documentation)_
+- `public Task Stop_CancelsTheWaitingPreview()` - _(no documentation)_
+
 ## EyedropperTests (class)
 
 `public class EyedropperTests`
@@ -2743,11 +2806,31 @@ A catalog source for tests: one dictionary per language code. Counts the loads.
 
 - Implements `PressToShape.App.Localization.ICatalogSource`
 
+## FakeExportDialogs (class)
+
+`internal sealed class FakeExportDialogs : IExportDialogs`
+
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:100-119`
+
+Chooses a format in the export dialog and confirms it, or cancels.
+
+**Members**
+
+- `public ExportFormat Format { get; set; }` - _(no documentation)_
+- `public bool Transparent { get; set; }` - _(no documentation)_
+- `public bool Confirms { get; set; }` - _(no documentation)_
+- `public Task ShowAsync(ExportViewModel viewModel)` - _(no documentation)_
+- `public ExportServices Services(ISettingsStore? settings = null)` - Services that export through the real exporter, which needs no window for SVG.
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IExportDialogs`
+
 ## FakeFileDialogs (class)
 
 `internal sealed class FakeFileDialogs : IFileDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-94`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-97`
 
 Returns queued answers instead of showing pickers, and records what it was asked.
 
@@ -2762,7 +2845,8 @@ Returns queued answers instead of showing pickers, and records what it was asked
 - `public Exception? Failure { get; set; }` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
-- `public Task<string?> PickSvgToExportAsync(string suggestedFileName)` - _(no documentation)_
+- `public List<ExportFormat> AskedFormats { get; }` - _(no documentation)_
+- `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - _(no documentation)_
 
 **Relationships**
 
@@ -2809,7 +2893,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:97-132`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:122-157`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -2901,7 +2985,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:175-216`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:202-243`
 
 A settings window that stays open until the test closes it.
 
@@ -4228,7 +4312,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:135-149`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:160-174`
 
 Settings kept in memory.
 
@@ -7176,13 +7260,13 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:152-172`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:177-199`
 
 Creates the file services of the shell from fakes.
 
 **Members**
 
-- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null, IRecoveryStore? recovery = null, IRecoveryDialogs? recoveryDialogs = null)` - _(no documentation)_
+- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null, IRecoveryStore? recovery = null, IRecoveryDialogs? recoveryDialogs = null, IExportDialogs? exportDialogs = null)` - _(no documentation)_
 
 ## TestSelection (class)
 

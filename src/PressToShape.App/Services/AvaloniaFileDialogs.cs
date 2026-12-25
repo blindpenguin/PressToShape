@@ -46,8 +46,8 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
     public Task<string?> PickProjectToSaveAsync(string suggestedFileName) =>
         PickToSaveAsync(_localizer.T("Save drawing"), suggestedFileName, "p2s", ProjectFileType());
 
-    public Task<string?> PickSvgToExportAsync(string suggestedFileName) =>
-        PickToSaveAsync(_localizer.T("Export as SVG"), suggestedFileName, "svg", SvgFileType());
+    public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format) =>
+        PickToSaveAsync(_localizer.T("Export"), suggestedFileName, format.Extension()[1..], ExportFileType(format));
 
     private async Task<string?> PickToSaveAsync(string title, string suggestedFileName, string extension, FilePickerFileType fileType)
     {
@@ -82,7 +82,18 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
 
     private FilePickerFileType ProjectFileType() => new(_localizer.T("PressToShape drawing")) { Patterns = ["*.p2s"] };
 
-    private FilePickerFileType SvgFileType() => new(_localizer.T("SVG image")) { Patterns = ["*.svg"] };
+    private FilePickerFileType ExportFileType(ExportFormat format)
+    {
+        var (name, mimeType) = format switch
+        {
+            ExportFormat.Jpeg => (_localizer.T("JPEG image"), "image/jpeg"),
+            ExportFormat.Webp => (_localizer.T("WebP image"), "image/webp"),
+            ExportFormat.Svg => (_localizer.T("SVG image"), "image/svg+xml"),
+            ExportFormat.Pdf => (_localizer.T("PDF document"), "application/pdf"),
+            _ => (_localizer.T("PNG image"), "image/png"),
+        };
+        return new(name) { Patterns = ["*" + format.Extension()], MimeTypes = [mimeType] };
+    }
 
     private FilePickerFileType AllFilesType() => new(_localizer.T("All files")) { Patterns = ["*"] };
 }

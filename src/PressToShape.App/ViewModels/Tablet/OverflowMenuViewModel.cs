@@ -46,7 +46,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
             Item(N("_Open…"), files.Open),
             Item(N("_Save"), files.Save),
             Item(N("Save _As…"), files.SaveAs),
-            Item(N("_Export as SVG…"), files.ExportSvg),
+            Item(N("_Export…"), files.Export),
             MenuItemViewModel.Separator(localizer),
             Item(N("Cu_t"), edit.Cut),
             Item(N("_Copy"), edit.Copy),

@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-61`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-64`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -27,6 +27,7 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? PropertiesPanelWidth { get; set; }` - The wanted width of the Properties panel of the desktop layout (raw JSON value).
 - `public JsonElement? ShowGeneratorBar { get; set; }` - Whether the floating bar of a generator is shown (raw JSON value). Missing means shown.
 - `public JsonElement? WindowPlacement { get; set; }` - Position, size and maximized state of the desktop window (raw JSON value).
+- `public JsonElement? Export { get; set; }` - The size factor and background of the last PNG export.
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## ISettingsStore (interface)
@@ -52,7 +53,9 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Implemented by `PressToShape.App.Workspace.SnapPreferences.NoStore`
 - Injected into `PressToShape.App.Localization.LanguagePreference`
 - Injected into `PressToShape.App.PressToShapeApp`
+- Injected into `PressToShape.App.Services.ExportServices`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
 - Injected into `PressToShape.App.Workspace.AlignPreferences`
 - Injected into `PressToShape.App.Workspace.AutosavePreferences`
 - Injected into `PressToShape.App.Workspace.GeneratorBarPreferences`

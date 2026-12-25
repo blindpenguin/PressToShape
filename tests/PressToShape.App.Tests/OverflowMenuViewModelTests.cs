@@ -20,7 +20,7 @@ public class OverflowMenuViewModelTests
 
         public SwitchableCommand SaveAs { get; } = new(true);
 
-        public SwitchableCommand ExportSvg { get; } = new(true);
+        public SwitchableCommand Export { get; } = new(true);
 
         public SwitchableCommand Cut { get; } = new(true);
 
@@ -40,7 +40,7 @@ public class OverflowMenuViewModelTests
 
         public SwitchableCommand Preferences { get; } = new(true);
 
-        public FileMenuCommands File => new(New, Open, Save, SaveAs, ExportSvg, _ => new SwitchableCommand(true));
+        public FileMenuCommands File => new(New, Open, Save, SaveAs, Export, _ => new SwitchableCommand(true));
 
         public EditMenuCommands Edit => new(Cut, Copy, Paste, PasteInPlace, new SwitchableCommand(true), new SwitchableCommand(true), Duplicate, Delete, SelectAll, Deselect);
 
@@ -102,7 +102,7 @@ public class OverflowMenuViewModelTests
         Assert.Equal(
             new[]
             {
-                "New", "Open…", "Save", "Save As…", "Export as SVG…", "-",
+                "New", "Open…", "Save", "Save As…", "Export…", "-",
                 "Cut", "Copy", "Paste", "Paste in Place", "Duplicate", "Delete", "Select All", "Deselect", "-",
                 "Group", "Ungroup", "Arrange", "Path", "Generator", "Mirror", "Mask", "Lock", "Unlock All", "Hide", "Show All", "Generator Bar", "-",
                 "Preferences…", "Language",
@@ -204,7 +204,7 @@ public class OverflowMenuViewModelTests
         var expected = new (string Header, SwitchableCommand Command)[]
         {
             ("New", commands.New), ("Open…", commands.Open), ("Save", commands.Save), ("Save As…", commands.SaveAs),
-            ("Export as SVG…", commands.ExportSvg), ("Cut", commands.Cut), ("Copy", commands.Copy), ("Paste", commands.Paste),
+            ("Export…", commands.Export), ("Cut", commands.Cut), ("Copy", commands.Copy), ("Paste", commands.Paste),
             ("Paste in Place", commands.PasteInPlace), ("Duplicate", commands.Duplicate), ("Delete", commands.Delete),
             ("Select All", commands.SelectAll), ("Deselect", commands.Deselect),
             ("Group", commands.Group), ("Ungroup", commands.Ungroup), ("Lock", commands.Lock), ("Unlock All", commands.UnlockAll),

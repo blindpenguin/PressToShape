@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             x:Class="PressToShape.App.Views.Editor.ExportView"
+             x:DataType="vm:ExportViewModel">
+
+    <Grid RowDefinitions="Auto,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto" Margin="{DynamicResource SettingsPagePadding}">
+
+            <!-- The checkerboard is behind the picture only, and shows where the picture is transparent. -->
+            <Panel Grid.Column="0" Width="{DynamicResource ExportPreviewSize}" Height="{DynamicResource ExportPreviewSize}">
+                <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource CheckerboardBrush}"
+                        IsVisible="{Binding Picture, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Image Name="PreviewImage" Source="{Binding Picture}" Stretch="Uniform" StretchDirection="DownOnly" MaxWidth="{DynamicResource ExportPreviewSize}"
+                           MaxHeight="{DynamicResource ExportPreviewSize}"
+                           AutomationProperties.Name="{loc:T 'Preview'}" />
+                </Border>
+            </Panel>
+
+            <StackPanel Grid.Column="1" Margin="{DynamicResource ExportOptionsMargin}" Spacing="{DynamicResource SettingsRowSpacing}"
+                        Width="{DynamicResource ExportOptionsWidth}">
+                <TextBlock Classes="section-header" Text="{loc:T 'Export'}" />
+                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Formats}" SelectedIndex="{Binding FormatIndex}"
+                          AutomationProperties.Name="{loc:T 'Format'}" />
+
+                <StackPanel IsVisible="{Binding ShowsSize}" Spacing="{DynamicResource SettingsRowSpacing}">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource PanelSpacing}">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Classes="secondary" Text="{loc:T 'Width'}" />
+                            <TextBox Classes="field px" LostFocus="OnSizeLostFocus" Text="{Binding WidthText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T 'Width'}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <TextBlock Classes="secondary" Text="{loc:T 'Height'}" />
+                            <TextBox Classes="field px" LostFocus="OnSizeLostFocus" Text="{Binding HeightText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T 'Height'}" />
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Classes="choice" Content="1x" Command="{Binding UseFactorCommand}" CommandParameter="1" />
+                        <Button Classes="choice" Content="2x" Command="{Binding UseFactorCommand}" CommandParameter="2" />
+                        <Button Classes="choice" Content="4x" Command="{Binding UseFactorCommand}" CommandParameter="4" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ShowsQuality}" Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Classes="secondary" Text="{loc:T 'Quality'}" />
+                        <TextBlock Grid.Column="1" Text="{Binding QualityText}" />
+                    </Grid>
+                    <Slider Minimum="1" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding Quality}" AutomationProperties.Name="{loc:T 'Quality'}" />
+                </StackPanel>
+
+                <CheckBox Content="{loc:T 'Transparent background'}" IsChecked="{Binding Transparent}" IsVisible="{Binding ShowsTransparent}" />
+
+                <TextBlock Classes="secondary" Text="{Binding StatusText}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                Background="{DynamicResource PanelBackgroundBrush}" Padding="{DynamicResource PanelPadding}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource PanelSpacing}">
+                <Button Classes="dialogButton" Content="{loc:T 'Export'}" IsDefault="True" Command="{Binding ExportCommand}" />
+                <Button Classes="dialogButton" Content="{loc:T 'Cancel'}" IsCancel="True" Command="{Binding CancelCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</UserControl>

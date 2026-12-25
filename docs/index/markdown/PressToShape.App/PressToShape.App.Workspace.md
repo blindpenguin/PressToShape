@@ -500,13 +500,13 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-404`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-432`
 
-The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export as SVG, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
+The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
 **Members**
 
-- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null)` - _(no documentation)_
+- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
 - `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
 - `public Task ShowNewDocumentDialogAsync()` - Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up). A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog service or while the dialog is open.
@@ -515,11 +515,12 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - `public void Restore(Document document, string? path, string? fileHash)` - Shows a recovered drawing: unsaved, with a fresh history, belonging to the given file if there is one.
 - `public Task<bool> SaveAsync()` - Saves to the document's file, or asks for one if it has none. Returns whether the document was saved.
 - `public Task<bool> SaveAsAsync()` - Asks for a file and saves to it. Returns whether the document was saved (false if cancelled or failed).
-- `public Task ExportSvgAsync()` - Asks for a file and writes the SVG export to it. The document's file and unsaved state do not change.
+- `public Task ExportAsync()` - Asks what to export, then for a file, and writes the artboard to it. The document's file and unsaved state do not change.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.ExportServices`
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`

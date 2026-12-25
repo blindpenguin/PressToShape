@@ -331,7 +331,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand ExpandGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator.
 - `public IAsyncRelayCommand ExpandLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape.
 - `public IAsyncRelayCommand ExpandMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror.
-- `public IAsyncRelayCommand ExportSvgCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportSvgAsync.
+- `public IAsyncRelayCommand ExportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportAsync.
 - `public IRelayCommand FlipHorizontalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal.
 - `public IRelayCommand FlipVerticalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical.
 - `internal GeneratorEditor Generators { get; }` - _(no documentation)_
@@ -428,6 +428,56 @@ Autosave and recovery of the shell.
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 
+## ExportViewModel (class)
+
+`internal partial sealed class ExportViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:30-354`
+
+The export dialog: the format, its options and a preview. The size in pixels keeps the proportions of the artboard, with no side larger than PressToShape.App.ViewModels.Editor.ExportViewModel.MaxSide, and is remembered as a multiple of the artboard's size.
+
+**Members**
+
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ExportViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.ExportViewModel.Cancel.
+- `public IRelayCommand ExportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ExportViewModel.Export`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.ExportViewModel.Export.
+- `public IRelayCommand<string?> UseFactorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ExportViewModel.UseFactor(System.String)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.ExportViewModel.UseFactor.
+- `public int MaxSide` - The largest width or height of a picture in pixels.
+- `public int DefaultQuality` - The quality of JPEG and WebP unless another one was chosen.
+- `public TimeSpan PreviewDelay` - How long the options have to rest before the preview is made.
+- `public ExportViewModel(ILocalizer localizer, ISettingsStore settings, IDocumentExporter exporter, Document document, Func<TimeSpan, CancellationToken, Task>? delay = null)` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised once, when the dialog should close.
+- `public bool IsConfirmed { get; private set; }` - Whether the user chose Export.
+- `public IReadOnlyList<string> Formats { get; }` - The names of the formats, in the order of PressToShape.App.Services.ExportFormat.
+- `public int FormatIndex { get; set; }` - _(no documentation)_
+- `public string WidthText { get; set; }` - _(no documentation)_
+- `public string HeightText { get; set; }` - _(no documentation)_
+- `public bool Transparent { get; set; }` - _(no documentation)_
+- `public double Quality { get; set; }` - _(no documentation)_
+- `public PreviewState State { get; private set; }` - _(no documentation)_
+- `public Bitmap? Picture { get; private set; }` - _(no documentation)_
+- `public ExportFormat Format { get; }` - _(no documentation)_
+- `public bool ShowsSize { get; }` - _(no documentation)_
+- `public bool ShowsTransparent { get; }` - _(no documentation)_
+- `public bool ShowsQuality { get; }` - _(no documentation)_
+- `public string QualityText { get; }` - _(no documentation)_
+- `public bool IsUpdating { get; }` - _(no documentation)_
+- `public string StatusText { get; }` - The size of the file, or why there is none yet.
+- `public int Width { get; }` - The width of the picture in pixels.
+- `public int Height { get; }` - The height of the picture in pixels.
+- `public ExportOptions Options { get; }` - What Export would write.
+- `internal Task Preview { get; private set; }` - The preview that is being made, for tests.
+- `public void Start()` - Makes the first preview; from then on every change of an option makes a new one.
+- `public void Stop()` - Stops the preview. Called when the dialog is gone.
+- `public void Normalize()` - Shows the sizes that will be used, for example after a value above the limit was typed and the box is left.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Depends on (constructor) `PressToShape.Core.Documents.Document`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
 ## FileMenuCommands (record)
 
 `internal sealed record FileMenuCommands : IEquatable<FileMenuCommands>`
@@ -438,12 +488,12 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 
 **Members**
 
-- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand ExportSvg, Func<string, ICommand> OpenRecent)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
+- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand Export, Func<string, ICommand> OpenRecent)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 - `public ICommand New { get; init; }` - _(no documentation)_
 - `public ICommand Open { get; init; }` - _(no documentation)_
 - `public ICommand Save { get; init; }` - _(no documentation)_
 - `public ICommand SaveAs { get; init; }` - _(no documentation)_
-- `public ICommand ExportSvg { get; init; }` - _(no documentation)_
+- `public ICommand Export { get; init; }` - _(no documentation)_
 - `public Func<string, ICommand> OpenRecent { get; init; }` - _(no documentation)_
 
 **Relationships**
@@ -1439,6 +1489,20 @@ An inspector tab that only shows an empty-state message (Assets). Title and mess
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## PreviewState (enum)
+
+`internal enum PreviewState`
+
+Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:19-24`
+
+Where the preview of an export stands.
+
+**Members**
+
+- `public Updating` - _(no documentation)_
+- `public Ready` - _(no documentation)_
+- `public Failed` - _(no documentation)_
 
 ## PropertiesViewModel (class)
 

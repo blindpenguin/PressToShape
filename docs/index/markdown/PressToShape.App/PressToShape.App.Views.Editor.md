@@ -115,6 +115,20 @@ A number with an arrow button on each side, centered on the point it is placed a
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 
+## ExportView (class)
+
+`public partial class ExportView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/ExportView.axaml.cs:7-15`
+
+_(no documentation)_
+
+**Members**
+
+- `public ExportView()` - _(no documentation)_
+- `internal Image PreviewImage` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## GeneralSettingsPageView (class)
 
 `public partial class GeneralSettingsPageView : UserControl`

@@ -126,7 +126,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Separator(),
                 Item(N("_Save"), "Ctrl+S", files.Save),
                 Item(N("Save _As…"), "Ctrl+Shift+S", files.SaveAs),
-                Item(N("_Export as SVG…"), "Ctrl+Shift+E", files.ExportSvg),
+                Item(N("_Export…"), "Ctrl+E", files.Export),
                 Separator(),
                 Item(N("_Document Settings…")),
                 Separator(),

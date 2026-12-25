@@ -13,7 +13,7 @@ using PressToShape.Core.Shapes;
 namespace PressToShape.App.Workspace;
 
 /// <summary>
-/// The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export as SVG, and the question what to do
+/// The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do
 /// with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI.
 /// Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it.
 /// State changes happen on the calling context.
@@ -21,7 +21,6 @@ namespace PressToShape.App.Workspace;
 internal sealed class DocumentFileService
 {
     private const string ProjectExtension = ".p2s";
-    private const string SvgExtension = ".svg";
 
     private readonly EditorState _state;
     private readonly DocumentSession _session;
@@ -34,6 +33,7 @@ internal sealed class DocumentFileService
     private readonly Action _fitToWindow;
     private readonly Action? _finishEditing;
     private readonly INewDocumentDialogs? _newDocumentDialogs;
+    private readonly ExportServices? _export;
     private bool _newDialogOpen;
 
     public DocumentFileService(
@@ -47,7 +47,8 @@ internal sealed class DocumentFileService
         ITextMeasurer measurer,
         Action fitToWindow,
         INewDocumentDialogs? newDocumentDialogs = null,
-        Action? finishEditing = null)
+        Action? finishEditing = null,
+        ExportServices? export = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _session = session ?? throw new ArgumentNullException(nameof(session));
@@ -60,6 +61,7 @@ internal sealed class DocumentFileService
         _fitToWindow = fitToWindow ?? throw new ArgumentNullException(nameof(fitToWindow));
         _newDocumentDialogs = newDocumentDialogs;
         _finishEditing = finishEditing;
+        _export = export;
     }
 
     /// <summary>
@@ -245,22 +247,48 @@ internal sealed class DocumentFileService
         return chosen is not null && await WriteProjectAsync(WithExtension(chosen, ProjectExtension));
     }
 
-    /// <summary>Asks for a file and writes the SVG export to it. The document's file and unsaved state do not change.</summary>
-    public async Task ExportSvgAsync()
+    /// <summary>
+    /// Asks what to export, then for a file, and writes the artboard to it. The document's file and unsaved state do not change.
+    /// </summary>
+    public async Task ExportAsync()
     {
-        var suggested = SuggestedName(SvgExtension);
-        var chosen = await PickAsync(() => _dialogs.PickSvgToExportAsync(suggested));
+        if (_export is not { } export)
+        {
+            return;
+        }
+
+        // A text that is still being typed belongs into the export.
+        _finishEditing?.Invoke();
+        var document = _state.Document;
+        var dialog = new ExportViewModel(_localizer, export.Settings, export.Exporter, document);
+        await export.Dialogs.ShowAsync(dialog);
+        dialog.Stop();
+        if (!dialog.IsConfirmed)
+        {
+            return;
+        }
+
+        var options = dialog.Options;
+        var extension = options.Format.Extension();
+        var suggested = SuggestedName(extension);
+        var chosen = await PickAsync(() => _dialogs.PickExportAsync(suggested, options.Format));
         if (chosen is null)
         {
             return;
         }
 
-        var path = WithExtension(chosen, SvgExtension);
-        var document = _state.Document;
+        var path = WithExtension(chosen, extension);
         try
         {
-            var bytes = await Task.Run(() => SvgExport.ToUtf8(document, _measurer));
+            var bytes = await export.Exporter.ExportAsync(document, options);
             await _files.WriteAllBytesAtomicAsync(path, bytes);
+        }
+        catch (ExportFailedException)
+        {
+            var reason = options.Format.HasSize()
+                ? _localizer.T("The picture could not be made. Try a smaller size.")
+                : _localizer.T("The file could not be made.");
+            await _messages.ShowErrorAsync(Format(_localizer.T("Could not export “{0}”. {1}"), FileName(path), reason));
         }
         catch (Exception ex) when (IsFileFailure(ex))
         {

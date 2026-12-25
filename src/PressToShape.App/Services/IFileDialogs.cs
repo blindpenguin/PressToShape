@@ -12,5 +12,5 @@ internal interface IFileDialogs
     Task<string?> PickProjectToSaveAsync(string suggestedFileName);
 
     /// <summary>Lets the user choose where to export the SVG. The suggested name includes the .svg ending.</summary>
-    Task<string?> PickSvgToExportAsync(string suggestedFileName);
+    Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format);
 }

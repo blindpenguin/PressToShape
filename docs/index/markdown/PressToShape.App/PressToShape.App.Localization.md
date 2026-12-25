@@ -102,6 +102,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`

@@ -27,7 +27,7 @@ Drag a shape to move it, or drag a handle to resize it. The round handle above t
 ## 4. Save and export
 
 - **File > Save** (`Ctrl+S`) saves the drawing in PressToShape's own format, which keeps everything editable.
-- **File > Export as SVG…** (`Ctrl+Shift+E`) writes an SVG file for browsers and other programs.
+- **File > Export…** (`Ctrl+E`) writes a PNG, JPEG, WebP, SVG or PDF file, with a preview.
 
 See [Files](files.md) for more.
 

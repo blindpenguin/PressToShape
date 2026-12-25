@@ -19,7 +19,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <param name="localizer">The translator.</param>
     /// <param name="services">Files, pickers and dialogs. On the tablet the dialogs are shown through <paramref name="dialogs"/>.</param>
     /// <param name="dialogs">Holds the message dialog that the layout shows over everything else.</param>
-    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null)
+    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null, ExportDialogHost? exportHost = null)
         : base(localizer, services, showRulersByDefault: false)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
@@ -27,6 +27,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         SettingsHost = settingsHost ?? new SettingsDialogHost();
         NewDocumentHost = newDocumentHost ?? new NewDocumentDialogHost();
         RecoveryHost = recoveryHost ?? new RecoveryDialogHost();
+        ExportHost = exportHost ?? new ExportDialogHost();
 
         OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands);
         Panel = new TabletPanelViewModel(Inspector, localizer);
@@ -57,6 +58,9 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <summary>The new document dialog that is shown over the layout, or nothing. The same host is given to <see cref="Services.OverlayNewDocumentDialogs"/>.</summary>
     public NewDocumentDialogHost NewDocumentHost { get; }
 
+    /// <summary>The export dialog that is shown over the layout, or nothing. The same host is given to <see cref="Services.OverlayExportDialogs"/>.</summary>
+    public ExportDialogHost ExportHost { get; }
+
     /// <summary>The recovery dialog that is shown over the layout, or nothing. The same host is given to <see cref="Services.OverlayRecoveryDialogs"/>.</summary>
     public RecoveryDialogHost RecoveryHost { get; }
 
@@ -80,6 +84,12 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
             RecoveryHost.Abandon();
             _shutdown.Shutdown();
             return Task.FromResult(true);
+        }
+
+        if (ExportHost.IsOpen)
+        {
+            ExportHost.Dismiss();
+            return Task.FromResult(false);
         }
 
         if (NewDocumentHost.IsOpen)
@@ -126,6 +136,12 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         if (Dialogs.IsOpen)
         {
             Dialogs.Dismiss();
+            return false;
+        }
+
+        if (ExportHost.IsOpen)
+        {
+            ExportHost.Dismiss();
             return false;
         }
 

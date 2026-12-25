@@ -27,6 +27,7 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 
 - `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
 - `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
+- `public void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1)` - Draws the shapes of a scene, and nothing of the editor, into a context whose pixels are the screen pixels of the scene. Unlike the canvas it throws if something cannot be drawn.
 - `public StyledProperty<double> OriginXProperty` - Position of the artboard's left edge in this control, in screen pixels.
 - `public StyledProperty<double> OriginYProperty` - Position of the artboard's top edge in this control, in screen pixels.
 - `public StyledProperty<ScreenShape?> DraftProperty` - The shape that is being drawn, in screen space. It is not part of the document.
@@ -235,6 +236,19 @@ The brush for a paint on a shape whose box is given in the coordinates that are 
 
 - `public IImmutableBrush? Create(Paint? paint, Rect box, Point origin = default(Point))` - The brush, or null for no paint.
 - `public IImmutableBrush? CreateSwatch(Paint? paint)` - A brush for a swatch of any size: a gradient relative to the area that is painted, without the turn of a radial one.
+
+## PictureControl (class)
+
+`internal sealed class PictureControl : Control`
+
+Source: `src/PressToShape.App/Controls/PictureControl.cs:10-41`
+
+A drawing without anything of the editor, scaled. It is not shown: it is drawn onto a page of an exported file.
+
+**Members**
+
+- `public PictureControl(IReadOnlyList<ScreenShape> shapes, Size size, double scale, double maskScaling, bool transparent)` - _(no documentation)_
+- `public void Render(DrawingContext context)` - _(no documentation)_
 
 ## RingMenuControl (class)
 

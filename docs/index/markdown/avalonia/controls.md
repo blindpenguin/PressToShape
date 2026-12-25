@@ -111,6 +111,20 @@ A row of control groups. Groups that do not fit move, as whole controls, from th
 none found
 
 
+## PictureControl
+
+`T:PressToShape.App.Controls.PictureControl` at src/PressToShape.App/Controls/PictureControl.cs:10, base `Control`.
+A drawing without anything of the editor, scaled. It is not shown: it is drawn onto a page of an exported file.
+
+**Properties**
+
+none found
+
+**Events**
+
+none found
+
+
 ## RingMenuControl
 
 `T:PressToShape.App.Controls.RingMenuControl` at src/PressToShape.App/Controls/RingMenuControl.cs:23, base `Panel`.

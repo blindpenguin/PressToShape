@@ -152,7 +152,7 @@ public class MenuBarViewModelTests
 
         var expected = new[]
         {
-            "New", "Open…", "Save", "Save As…", "Export as SVG…",
+            "New", "Open…", "Save", "Save As…", "Export…",
             "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)",
             "Properties", "Layers", "Assets", "History",
             "English", "Deutsch",
@@ -560,7 +560,7 @@ public class MenuBarViewModelTests
     [InlineData("Open…", "open")]
     [InlineData("Save", "save")]
     [InlineData("Save As…", "save as")]
-    [InlineData("Export as SVG…", "export")]
+    [InlineData("Export…", "export")]
     public void FileItems_ExecuteTheirCommands(string header, string expected)
     {
         var f = new Fixture();
@@ -579,7 +579,7 @@ public class MenuBarViewModelTests
         Assert.Equal("Ctrl+O", Find(f, "Open…").Gesture);
         Assert.Equal("Ctrl+S", Find(f, "Save").Gesture);
         Assert.Equal("Ctrl+Shift+S", Find(f, "Save As…").Gesture);
-        Assert.Equal("Ctrl+Shift+E", Find(f, "Export as SVG…").Gesture);
+        Assert.Equal("Ctrl+E", Find(f, "Export…").Gesture);
     }
 
     [Fact]

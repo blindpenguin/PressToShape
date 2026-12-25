@@ -9,7 +9,7 @@
 | File > Open… | `Ctrl+O` |
 | File > Save | `Ctrl+S` |
 | File > Save As… | `Ctrl+Shift+S` |
-| File > Export as SVG… | `Ctrl+Shift+E` |
+| File > Export… | `Ctrl+E` |
 | File > Quit | `Ctrl+Q` |
 | Edit > Undo | `Ctrl+Z` |
 | Edit > Redo | `Ctrl+Shift+Z` |

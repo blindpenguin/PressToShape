@@ -9,5 +9,5 @@ internal sealed record FileMenuCommands(
     ICommand Open,
     ICommand Save,
     ICommand SaveAs,
-    ICommand ExportSvg,
+    ICommand Export,
     Func<string, ICommand> OpenRecent);

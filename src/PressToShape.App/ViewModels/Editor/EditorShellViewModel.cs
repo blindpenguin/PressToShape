@@ -47,7 +47,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
         _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs,
-            () => Canvas!.CommitTextEditCommand.Execute(null));
+            () => Canvas!.CommitTextEditCommand.Execute(null),
+            services.ExportDialogs is null ? null : new ExportServices(services.ExportDialogs, services.DocumentExporter ?? new DocumentExporter(TextMeasurer), services.Settings));
         Autosave = new AutosavePreferences(services.Settings);
         _recovery = services.Recovery;
         _recoveryDialogs = services.RecoveryDialogs;
@@ -115,7 +116,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             OpenCommand,
             SaveCommand,
             SaveAsCommand,
-            ExportSvgCommand,
+            ExportCommand,
             path => new AsyncRelayCommand(() => _files.OpenRecentAsync(path)));
         EditCommands = new EditMenuCommands(
             CutCommand,
@@ -291,7 +292,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private async Task SaveAsAsync() => await _files.SaveAsAsync();
 
     [RelayCommand]
-    private Task ExportSvgAsync() => _files.ExportSvgAsync();
+    private Task ExportAsync() => _files.ExportAsync();
 
     // Undo and redo. The menu items, the toolbar buttons and the keyboard shortcuts all use these commands.
     [RelayCommand(CanExecute = nameof(CanUndo))]

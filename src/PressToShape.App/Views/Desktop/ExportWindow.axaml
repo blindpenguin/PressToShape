@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:loc="using:PressToShape.App.Localization"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+        xmlns:editor="using:PressToShape.App.Views.Editor"
+        x:Class="PressToShape.App.Views.Desktop.ExportWindow"
+        x:DataType="vm:ExportViewModel"
+        Title="{loc:T 'Export'}"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        SizeToContent="WidthAndHeight"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <editor:ExportView />
+
+</Window>

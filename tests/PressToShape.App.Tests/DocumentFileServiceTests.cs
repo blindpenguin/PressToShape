@@ -44,7 +44,8 @@ public sealed class DocumentFileServiceTests : IDisposable
             State = new EditorState(Document.Create("Layer 1"));
             Session = new DocumentSession(State);
             Recent = new RecentFiles(new MemorySettingsStore());
-            Service = new DocumentFileService(State, Session, Recent, Files, Dialogs, Messages, Localizer, new FakeTextMeasurer(), () => FitCount++);
+            Service = new DocumentFileService(State, Session, Recent, Files, Dialogs, Messages, Localizer, new FakeTextMeasurer(), () => FitCount++,
+                export: new FakeExportDialogs().Services());
         }
 
         public Localizer Localizer { get; }
@@ -144,7 +145,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         var s = new Setup();
         s.Dialogs.ExportAnswers.Enqueue("storage:0123/image");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.True(s.Fake.Files.ContainsKey("storage:0123/image"));
     }
@@ -271,7 +272,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         s.Edit();
         s.Dialogs.ExportAnswers.Enqueue("/out/picture");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         var svg = XDocument.Parse(Encoding.UTF8.GetString(s.Fake.Files["/out/picture.svg"]));
         Assert.Equal("svg", svg.Root!.Name.LocalName);
@@ -288,7 +289,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         s.State.Edit(HistoryStepType.DrawRectangle, d => d.AddShape(s.State.ActiveLayerId, new TextShape { Text = "Hi\nthere", FontSize = 10 }));
         s.Dialogs.ExportAnswers.Enqueue("/out/text");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         XNamespace ns = "http://www.w3.org/2000/svg";
         var svg = XDocument.Parse(Encoding.UTF8.GetString(s.Fake.Files["/out/text.svg"]));
@@ -304,7 +305,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         await s.Service.SaveAsync();
         s.Dialogs.ExportAnswers.Enqueue("/out/x.SVG");
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Equal("drawing.svg", s.Dialogs.SuggestedExportNames[0]);
         Assert.True(s.Fake.Files.ContainsKey("/out/x.SVG"));
@@ -319,7 +320,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         var s = new Setup();
         s.Dialogs.ExportAnswers.Enqueue(null);
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Empty(s.Fake.Files);
         Assert.Empty(s.Messages.Errors);
@@ -332,7 +333,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         s.Dialogs.ExportAnswers.Enqueue("/out/x.svg");
         s.Fake.WriteFailure = new IOException();
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Contains("“x.svg”", Assert.Single(s.Messages.Errors), StringComparison.Ordinal);
         Assert.Empty(s.Fake.Files);
@@ -344,7 +345,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         var s = new Setup();
         s.Dialogs.Failure = new InvalidOperationException();
 
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Single(s.Messages.Errors);
     }
@@ -811,7 +812,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         s.Dialogs.ExportAnswers.Enqueue("/out/a.svg");
 
         await s.Service.SaveAsAsync();
-        await s.Service.ExportSvgAsync();
+        await s.Service.ExportAsync();
 
         Assert.Single(s.State.History.Steps);
         Assert.True(s.State.CanUndo);

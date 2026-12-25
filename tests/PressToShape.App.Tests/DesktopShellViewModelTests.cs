@@ -264,7 +264,7 @@ public class DesktopShellViewModelTests
     {
         public FileShell(Localizer? localizer = null)
         {
-            Shell = new DesktopShellViewModel(new FakeShutdown(), localizer ?? FakeLocalizer.Create(), TestFileServices.Create(Files, Dialogs, Messages, Settings));
+            Shell = new DesktopShellViewModel(new FakeShutdown(), localizer ?? FakeLocalizer.Create(), TestFileServices.Create(Files, Dialogs, Messages, Settings, exportDialogs: new FakeExportDialogs()));
         }
 
         public FakeFileStore Files { get; } = new();
@@ -353,7 +353,7 @@ public class DesktopShellViewModelTests
         Assert.Empty(f.Shell.State.Document.Layers[0].Shapes);
 
         f.Dialogs.ExportAnswers.Enqueue("/out/x.svg");
-        await f.Shell.ExportSvgCommand.ExecuteAsync(null);
+        await f.Shell.ExportCommand.ExecuteAsync(null);
         Assert.True(f.Files.Files.ContainsKey("/out/x.svg"));
 
         f.Dialogs.SaveAnswers.Enqueue("/work/s.p2s");

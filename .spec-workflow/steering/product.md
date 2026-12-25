@@ -22,7 +22,7 @@ Scope is staged. The first usable version (MVP) comes first.
 4. **Layers and organization**: layers, groups, visibility and locking.
 5. **Canvas**: zoom, pan, rulers, snapping.
 6. **History**: undo and redo.
-7. **File I/O**: save and load documents in PressToShape's own project format, and export to SVG.
+7. **File I/O**: save and load documents in PressToShape's own project format, export the artboard as PNG, JPEG, WebP, SVG or PDF (decided 2026-12-25).
 8. **Two adaptive layouts**: a desktop layout (menu, toolbar, tool column, Properties panel, canvas, tabbed panel with Layers, Assets and History, status bar) and a tablet landscape layout (compact toolbar with the actions and the panel icons, one tool column with grouped tools, a canvas that takes the space between them and a slim status bar with the selection summary and the zoom controls, and panels that float over the canvas only while asked for). The tablet layout deliberately differs from the desktop one to save space; the tablet half of the GUI mockup in `docs/mockup/` is only a starting point.
 
 ### After the MVP
@@ -49,7 +49,7 @@ No numeric targets have been set. Proposed qualitative checks, to be refined by 
 3. **Touch and stylus are first-class**: large targets and editable fields on tablets, not a desktop UI shrunk down.
 4. **Precision when wanted**: numeric transform, alignment and snapping are available for users who need exactness.
 5. **Non-destructive and safe**: undo and redo everywhere, and no lost work.
-6. **Open formats**: SVG is the interchange format.
+6. **Open formats**: SVG is the interchange format. PNG, JPEG, WebP and PDF are for sharing and printing finished work.
 
 ## Out of Scope
 - Raster image editing
@@ -58,7 +58,7 @@ No numeric targets have been set. Proposed qualitative checks, to be refined by 
 - Collaboration and multi-user editing
 - Cloud sync and cloud storage
 - Platforms other than Linux, Windows and Android (macOS, iOS and web are not targeted)
-- Export formats other than SVG, for now (no PDF, PNG, AI or EPS)
+- Export formats other than PNG, JPEG, WebP, SVG and PDF, for now (no AI or EPS)
 
 ## Monitoring & Visibility
 Not applicable. This is a standalone desktop and tablet application with no dashboard or telemetry.
@@ -66,7 +66,7 @@ Not applicable. This is a standalone desktop and tablet application with no dash
 ## Future Vision
 Possible later work, none of it committed:
 
-- More export and import formats (PDF, PNG raster export, further interchange formats).
+- More export and import formats.
 - A richer effects and appearance system.
 - Extensibility such as plugins or scripting.
 - Additional platforms, if demand appears.
