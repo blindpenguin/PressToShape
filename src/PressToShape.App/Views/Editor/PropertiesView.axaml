@@ -294,11 +294,33 @@
                                      AutomationProperties.Name="{loc:T 'Stroke width'}" />
 
                             <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="2">
-                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke cap'}" AutomationProperties.Name="{loc:T 'Stroke cap'}">
-                                    <materialIcons:MaterialIcon Kind="VectorLine" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                <Button Classes="icon" ToolTip.Tip="{Binding StrokeCapText}" AutomationProperties.Name="{Binding StrokeCapText}">
+                                    <Button.Flyout>
+                                        <MenuFlyout>
+                                            <MenuItem Header="{loc:T 'Flat'}" ToggleType="Radio" IsChecked="{Binding IsFlatCap, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeCapCommand}" CommandParameter="{x:Static coreShapes:StrokeCapType.Flat}" />
+                                            <MenuItem Header="{loc:T 'Round'}" ToggleType="Radio" IsChecked="{Binding IsRoundCap, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeCapCommand}" CommandParameter="{x:Static coreShapes:StrokeCapType.Round}" />
+                                            <MenuItem Header="{loc:T 'Square', Context='stroke cap'}" ToggleType="Radio" IsChecked="{Binding IsSquareCap, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeCapCommand}" CommandParameter="{x:Static coreShapes:StrokeCapType.Square}" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                    <controls:StrokeStyleIcon Value="{Binding StrokeCapValue}" Foreground="{DynamicResource TextPrimaryBrush}" Guide="{DynamicResource AppAccentBrush}"
+                                                              Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                                 </Button>
-                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke join'}" AutomationProperties.Name="{loc:T 'Stroke join'}">
-                                    <materialIcons:MaterialIcon Kind="VectorPolyline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                <Button Classes="icon" ToolTip.Tip="{Binding StrokeJoinText}" AutomationProperties.Name="{Binding StrokeJoinText}">
+                                    <Button.Flyout>
+                                        <MenuFlyout>
+                                            <MenuItem Header="{loc:T 'Sharp'}" ToggleType="Radio" IsChecked="{Binding IsSharpJoin, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeJoinCommand}" CommandParameter="{x:Static coreShapes:StrokeJoinType.Sharp}" />
+                                            <MenuItem Header="{loc:T 'Round'}" ToggleType="Radio" IsChecked="{Binding IsRoundJoin, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeJoinCommand}" CommandParameter="{x:Static coreShapes:StrokeJoinType.Round}" />
+                                            <MenuItem Header="{loc:T 'Beveled'}" ToggleType="Radio" IsChecked="{Binding IsBevelJoin, Mode=OneWay}"
+                                                      Command="{Binding SetStrokeJoinCommand}" CommandParameter="{x:Static coreShapes:StrokeJoinType.Bevel}" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                    <controls:StrokeStyleIcon Value="{Binding StrokeJoinValue}" Foreground="{DynamicResource TextPrimaryBrush}" Guide="{DynamicResource AppAccentBrush}"
+                                                              Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                                 </Button>
                                 <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke alignment'}" AutomationProperties.Name="{loc:T 'Stroke alignment'}">
                                     <materialIcons:MaterialIcon Kind="FormatLineStyle" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />

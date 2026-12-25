@@ -104,6 +104,16 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? StrokeWidth { get; set; }
 
+    // Optional: "round" or "square", written only when the cap is not flat.
+    [JsonPropertyName("strokeCap")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? StrokeCap { get; set; }
+
+    // Optional: "round" or "bevel", written only when the join is not sharp.
+    [JsonPropertyName("strokeJoin")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? StrokeJoin { get; set; }
+
     [JsonPropertyName("opacity")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? Opacity { get; set; }

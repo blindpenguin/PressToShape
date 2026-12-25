@@ -23,41 +23,41 @@ Draws the shapes of a document. It only draws: PressToShape.App.Workspace.Canvas
 
 **Properties**
 
-- `DimOpacity` (Styled, `double`, default 0.35) at line 103
-- `Document` (Styled, `Document?`, default not set) at line 19
-- `Draft` (Styled, `ScreenShape?`, default not set) at line 35
-- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 99
-- `GridBrush` (Styled, `IBrush?`, default not set) at line 115
-- `GridSpacing` (Styled, `double`, default 10) at line 111
-- `GuideBrush` (Styled, `IBrush?`, default not set) at line 123
-- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 95
-- `HiddenShapeId` (Styled, `Guid?`, default not set) at line 51
-- `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 67
-- `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 71
-- `LiveOutlineDash` (Styled, `double`, default 4) at line 83
-- `LiveOutlineThickness` (Styled, `double`, default 1) at line 79
-- `LiveOutlines` (Styled, `IReadOnlyList<LiveChildOutline>?`, default not set) at line 63
-- `LiveResults` (Styled, `LiveShapeResults?`, default not set) at line 59
-- `MirrorAxisBrush` (Styled, `IBrush?`, default not set) at line 75
-- `NodeOverlay` (Styled, `ScreenNodeOverlay?`, default not set) at line 47
-- `OriginX` (Styled, `double`, default not set) at line 27
-- `OriginY` (Styled, `double`, default not set) at line 31
-- `Overlay` (Styled, `SelectionOverlay?`, default not set) at line 39
-- `PenOverlay` (Styled, `ScreenPenOverlay?`, default not set) at line 43
-- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 143
-- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 135
-- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 139
-- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 127
-- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 87
-- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 91
-- `ShowGrid` (Styled, `bool`, default not set) at line 107
-- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 147
-- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 155
-- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 151
-- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 131
-- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 119
-- `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 55
-- `ZoomPercent` (Styled, `double`, default 100) at line 23
+- `DimOpacity` (Styled, `double`, default 0.35) at line 106
+- `Document` (Styled, `Document?`, default not set) at line 22
+- `Draft` (Styled, `ScreenShape?`, default not set) at line 38
+- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 102
+- `GridBrush` (Styled, `IBrush?`, default not set) at line 118
+- `GridSpacing` (Styled, `double`, default 10) at line 114
+- `GuideBrush` (Styled, `IBrush?`, default not set) at line 126
+- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 98
+- `HiddenShapeId` (Styled, `Guid?`, default not set) at line 54
+- `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 70
+- `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 74
+- `LiveOutlineDash` (Styled, `double`, default 4) at line 86
+- `LiveOutlineThickness` (Styled, `double`, default 1) at line 82
+- `LiveOutlines` (Styled, `IReadOnlyList<LiveChildOutline>?`, default not set) at line 66
+- `LiveResults` (Styled, `LiveShapeResults?`, default not set) at line 62
+- `MirrorAxisBrush` (Styled, `IBrush?`, default not set) at line 78
+- `NodeOverlay` (Styled, `ScreenNodeOverlay?`, default not set) at line 50
+- `OriginX` (Styled, `double`, default not set) at line 30
+- `OriginY` (Styled, `double`, default not set) at line 34
+- `Overlay` (Styled, `SelectionOverlay?`, default not set) at line 42
+- `PenOverlay` (Styled, `ScreenPenOverlay?`, default not set) at line 46
+- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 146
+- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 138
+- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 142
+- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 130
+- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 90
+- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 94
+- `ShowGrid` (Styled, `bool`, default not set) at line 110
+- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 150
+- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 158
+- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 154
+- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 134
+- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 122
+- `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 58
+- `ZoomPercent` (Styled, `double`, default 100) at line 26
 
 **Events**
 
@@ -136,6 +136,22 @@ A horizontal or vertical ruler. It asks PressToShape.App.Workspace.RulerTicks fo
 - `Orientation` (Styled, `Orientation`, default Orientation.Horizontal) at line 16
 - `OriginPx` (Styled, `double`, default not set) at line 24
 - `ZoomPercent` (Styled, `double`, default 100) at line 20
+
+**Events**
+
+none found
+
+
+## StrokeStyleIcon
+
+`T:PressToShape.App.Controls.StrokeStyleIcon` at src/PressToShape.App/Controls/StrokeStyleIcon.cs:12, base `Control`.
+Pictures a stroke cap as the end of a thick line, or a stroke join as its corner. Without a value it shows a dash, for shapes that differ. All measures are parts of the control's size.
+
+**Properties**
+
+- `Foreground` (Styled, `IBrush?`, default not set) at line 16
+- `Guide` (Styled, `IBrush?`, default not set) at line 18
+- `Value` (Styled, `object?`, default not set) at line 14
 
 **Events**
 

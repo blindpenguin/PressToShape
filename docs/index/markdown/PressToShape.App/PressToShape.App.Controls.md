@@ -283,6 +283,24 @@ A horizontal or vertical ruler. It asks PressToShape.App.Workspace.RulerTicks fo
 - `public double OriginPx { get; set; }` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
 
+## StrokeStyleIcon (class)
+
+`internal sealed class StrokeStyleIcon : Control`
+
+Source: `src/PressToShape.App/Controls/StrokeStyleIcon.cs:12-86`
+
+Pictures a stroke cap as the end of a thick line, or a stroke join as its corner. Without a value it shows a dash, for shapes that differ. All measures are parts of the control's size.
+
+**Members**
+
+- `public StyledProperty<object?> ValueProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> ForegroundProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> GuideProperty` - _(no documentation)_
+- `public object? Value { get; set; }` - A PressToShape.Core.Shapes.StrokeCapType, a PressToShape.Core.Shapes.StrokeJoinType or null.
+- `public IBrush? Foreground { get; set; }` - _(no documentation)_
+- `public IBrush? Guide { get; set; }` - The color of the line through the middle, which shows where the drawn path runs and ends.
+- `public void Render(DrawingContext context)` - _(no documentation)_
+
 ## TextEditorControl (class)
 
 `internal sealed class TextEditorControl : Canvas`

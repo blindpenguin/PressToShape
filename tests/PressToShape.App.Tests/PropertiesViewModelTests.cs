@@ -52,6 +52,47 @@ public class PropertiesViewModelTests
     private static RectangleShape Rect(double x = 10, double y = 20, double w = 100, double h = 50, double rotation = 0, Appearance? appearance = null) =>
         new() { X = x, Y = y, Width = w, Height = h, Rotation = rotation, Appearance = appearance ?? Appearance.Default };
 
+    [Fact]
+    public void SetStrokeCap_Selection_ChangesAllShapesInOneStep()
+    {
+        var f = new Fixture();
+        var ids = f.Add(Rect(), Rect(200));
+        var steps = f.Steps;
+
+        f.Properties.SetStrokeCapCommand.Execute(StrokeCapType.Round);
+
+        Assert.All(ids, id => Assert.Equal(StrokeCapType.Round, f.Shape(id).Appearance.StrokeCap));
+        Assert.Equal(steps + 1, f.Steps);
+        Assert.Equal(HistoryStepType.ChangeStrokeCap, f.LastStep);
+        Assert.True(f.Properties.IsRoundCap);
+        Assert.Equal("Stroke cap: Round", f.Properties.StrokeCapText);
+    }
+
+    [Fact]
+    public void StrokeJoin_ShapesDiffer_ShowsMixed()
+    {
+        var f = new Fixture();
+
+        f.Add(Rect(), Rect(200, appearance: Appearance.Default with { StrokeJoin = StrokeJoinType.Bevel }));
+
+        Assert.Null(f.Properties.StrokeJoinValue);
+        Assert.False(f.Properties.IsSharpJoin || f.Properties.IsRoundJoin || f.Properties.IsBevelJoin);
+        Assert.Equal("Stroke join: Mixed", f.Properties.StrokeJoinText);
+    }
+
+    [Fact]
+    public void SetStrokeJoin_NothingSelected_ChangesTheDefaultWithoutAStep()
+    {
+        var f = new Fixture();
+        var steps = f.Steps;
+
+        f.Properties.SetStrokeJoinCommand.Execute(StrokeJoinType.Round);
+
+        Assert.Equal(StrokeJoinType.Round, f.State.DefaultAppearance.StrokeJoin);
+        Assert.Equal(steps, f.Steps);
+        Assert.True(f.Properties.IsRoundJoin);
+    }
+
     private static void Type(NumberFieldViewModel field, string text)
     {
         field.Text = text;

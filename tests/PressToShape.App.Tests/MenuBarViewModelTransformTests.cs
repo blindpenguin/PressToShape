@@ -36,7 +36,7 @@ public class MenuBarViewModelTransformTests
             new PanelPreferences(new MemorySettingsStore()),
             () => { },
             new FileMenuCommands(none, none, none, none, none, _ => none),
-            new EditMenuCommands(none, none, none, none, none, none, none, none),
+            new EditMenuCommands(none, none, none, none, none, none, none, none, none, none),
             objects,
             new LayerMenuCommands(new LayerEditor(state, localizer)),
             new PathMenuCommands(none, none, none, none, none, none),

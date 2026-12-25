@@ -40,7 +40,7 @@ public class MenuBarViewModelTests
 
         public LayerEditor Layers { get; }
 
-        public Dictionary<string, SwitchableCommand> EditCommandsByName { get; } = new[] { "cut", "copy", "paste", "paste in place", "duplicate", "delete", "select all", "deselect" }
+        public Dictionary<string, SwitchableCommand> EditCommandsByName { get; } = new[] { "cut", "copy", "paste", "paste in place", "copy appearance", "paste appearance", "duplicate", "delete", "select all", "deselect" }
             .ToDictionary(name => name, _ => new SwitchableCommand(false));
 
         public Dictionary<string, SwitchableCommand> ObjectCommandsByName { get; } = new[]
@@ -93,6 +93,8 @@ public class MenuBarViewModelTests
             EditCommandsByName["copy"],
             EditCommandsByName["paste"],
             EditCommandsByName["paste in place"],
+            EditCommandsByName["copy appearance"],
+            EditCommandsByName["paste appearance"],
             EditCommandsByName["duplicate"],
             EditCommandsByName["delete"],
             EditCommandsByName["select all"],
@@ -722,6 +724,7 @@ public class MenuBarViewModelTests
         var items = new (string Header, string Command)[]
         {
             ("Cut", "cut"), ("Copy", "copy"), ("Paste", "paste"), ("Paste in Place", "paste in place"),
+            ("Copy Appearance", "copy appearance"), ("Paste Appearance", "paste appearance"),
             ("Duplicate", "duplicate"), ("Delete", "delete"), ("Select All", "select all"), ("Deselect", "deselect"),
         };
 
@@ -748,6 +751,8 @@ public class MenuBarViewModelTests
         Assert.Equal("Ctrl+V", Find(f, "Paste").Gesture);
         Assert.Equal("Ctrl+Shift+V", Find(f, "Paste in Place").Gesture);
         Assert.Equal("Ctrl+D", Find(f, "Duplicate").Gesture);
+        Assert.Equal("Ctrl+Alt+C", Find(f, "Copy Appearance").Gesture);
+        Assert.Equal("Ctrl+Alt+V", Find(f, "Paste Appearance").Gesture);
         Assert.Equal("Delete", Find(f, "Delete").Gesture);
         Assert.Equal("Ctrl+A", Find(f, "Select All").Gesture);
         Assert.Equal("Ctrl+Shift+A", Find(f, "Deselect").Gesture);

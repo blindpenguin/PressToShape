@@ -8,6 +8,8 @@ internal sealed record EditMenuCommands(
     ICommand Copy,
     ICommand Paste,
     ICommand PasteInPlace,
+    ICommand CopyAppearance,
+    ICommand PasteAppearance,
     ICommand Duplicate,
     ICommand Delete,
     ICommand SelectAll,

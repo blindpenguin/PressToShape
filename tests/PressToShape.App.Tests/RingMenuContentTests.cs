@@ -16,7 +16,7 @@ public class RingMenuContentTests
         Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
 
     private readonly EditMenuCommands _edit = new(
-        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
+        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
 
     private static ICommand Command() => new RelayCommand(() => { });
 

@@ -1780,3 +1780,34 @@ msgstr "Benutzer_handbuch"
 
 msgid "Hex color"
 msgstr "Hex-Farbe"
+
+msgid "Flat"
+msgstr "Flach"
+
+msgctxt "stroke cap"
+msgid "Square"
+msgstr "Eckig"
+
+msgid "Sharp"
+msgstr "Spitz"
+
+msgid "Beveled"
+msgstr "Abgeschrägt"
+
+msgid "Change stroke cap"
+msgstr "Linienenden ändern"
+
+msgid "Change stroke join"
+msgstr "Linienecken ändern"
+
+msgid "Round"
+msgstr "Rund"
+
+msgid "Cop_y Appearance"
+msgstr "Aussehen ko_pieren"
+
+msgid "Paste Appeara_nce"
+msgstr "Aussehen ei_nfügen"
+
+msgid "Paste appearance"
+msgstr "Aussehen einfügen"

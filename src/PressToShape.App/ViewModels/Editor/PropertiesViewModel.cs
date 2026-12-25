@@ -445,6 +445,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             Stroke.SetEnabled(true);
             Fill.SetValue(defaults.Fill, false);
             Stroke.SetValue(defaults.Stroke, false);
+            ShowStrokeStyle(defaults.StrokeCap, defaults.StrokeJoin);
             ResetTransformCommand.NotifyCanExecuteChanged();
             return;
         }
@@ -464,6 +465,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Stroke.SetEnabled(true);
         Fill.SetValue(values.Fill.Value, values.Fill.IsMixed);
         Stroke.SetValue(values.Stroke.Value, values.Stroke.IsMixed);
+        ShowStrokeStyle(values.StrokeCap.IsMixed ? null : values.StrokeCap.Value, values.StrokeJoin.IsMixed ? null : values.StrokeJoin.Value);
         ResetTransformCommand.NotifyCanExecuteChanged();
     }
 

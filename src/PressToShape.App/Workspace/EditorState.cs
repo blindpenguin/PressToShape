@@ -132,6 +132,12 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.</summary>
     public ShapeClipboard Clipboard { get; } = new();
 
+    /// <summary>
+    /// The look that Copy Appearance took, or <c>null</c>. Kept by the app like the <see cref="Clipboard"/> and apart from it, so it
+    /// stays when another document is opened.
+    /// </summary>
+    [ObservableProperty] public partial Appearance? CopiedAppearance { get; set; }
+
     /// <summary>The selection box that is being dragged, in document units, or <c>null</c>. Not part of the document.</summary>
     [ObservableProperty] public partial SelectionBox? SelectionBox { get; set; }
 

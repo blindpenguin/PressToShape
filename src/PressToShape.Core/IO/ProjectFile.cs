@@ -357,7 +357,35 @@ public static partial class ProjectFile
             return false;
         }
 
-        appearance = new Appearance { Fill = fill, Stroke = stroke, StrokeWidth = dto.StrokeWidth.Value, Opacity = dto.Opacity.Value };
+        StrokeCapType? cap = dto.StrokeCap switch
+        {
+            null => StrokeCapType.Flat,
+            "round" => StrokeCapType.Round,
+            "square" => StrokeCapType.Square,
+            _ => null,
+        };
+        StrokeJoinType? join = dto.StrokeJoin switch
+        {
+            null => StrokeJoinType.Sharp,
+            "round" => StrokeJoinType.Round,
+            "bevel" => StrokeJoinType.Bevel,
+            _ => null,
+        };
+        if (cap is null || join is null)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has an unknown stroke cap or join.");
+            return false;
+        }
+
+        appearance = new Appearance
+        {
+            Fill = fill,
+            Stroke = stroke,
+            StrokeWidth = dto.StrokeWidth.Value,
+            StrokeCap = cap.Value,
+            StrokeJoin = join.Value,
+            Opacity = dto.Opacity.Value,
+        };
         return true;
     }
 
@@ -490,6 +518,18 @@ public static partial class ProjectFile
         (dto.Fill, dto.FillGradient) = ToDto(appearance.Fill);
         (dto.Stroke, dto.StrokeGradient) = ToDto(appearance.Stroke);
         dto.StrokeWidth = appearance.StrokeWidth;
+        dto.StrokeCap = appearance.StrokeCap switch
+        {
+            StrokeCapType.Round => "round",
+            StrokeCapType.Square => "square",
+            _ => null,
+        };
+        dto.StrokeJoin = appearance.StrokeJoin switch
+        {
+            StrokeJoinType.Round => "round",
+            StrokeJoinType.Bevel => "bevel",
+            _ => null,
+        };
         dto.Opacity = appearance.Opacity;
     }
 

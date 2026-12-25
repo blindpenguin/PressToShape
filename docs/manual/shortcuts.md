@@ -17,6 +17,8 @@
 | Edit > Copy | `Ctrl+C` |
 | Edit > Paste | `Ctrl+V` |
 | Edit > Paste in Place | `Ctrl+Shift+V` |
+| Edit > Copy Appearance | `Ctrl+Alt+C` |
+| Edit > Paste Appearance | `Ctrl+Alt+V` |
 | Edit > Duplicate | `Ctrl+D` |
 | Edit > Delete | `Delete` |
 | Edit > Select All | `Ctrl+A` |

@@ -101,6 +101,17 @@ public class CanvasSceneTests
     }
 
     [Fact]
+    public void BuildShape_CapAndJoin_ArePassedOn()
+    {
+        var shape = Rect(Shape1) with { Appearance = Appearance.Default with { StrokeCap = StrokeCapType.Round, StrokeJoin = StrokeJoinType.Bevel } };
+
+        var drawn = CanvasScene.BuildShape(shape, 100, 0, 0);
+
+        Assert.Equal(StrokeCapType.Round, drawn.StrokeCap);
+        Assert.Equal(StrokeJoinType.Bevel, drawn.StrokeJoin);
+    }
+
+    [Fact]
     public void Build_StrokeWidth_IsScaledWithTheZoom()
     {
         var shape = Rect(Shape1) with { Appearance = Appearance.Default with { StrokeWidth = 4 } };

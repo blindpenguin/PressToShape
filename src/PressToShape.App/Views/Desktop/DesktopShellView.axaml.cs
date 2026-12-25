@@ -202,6 +202,8 @@ public partial class DesktopShellView : UserControl
         (KeyModifiers.Control, Key.C) => shell.CopyCommand,
         (KeyModifiers.Control, Key.V) => shell.PasteCommand,
         (KeyModifiers.Control | KeyModifiers.Shift, Key.V) => shell.PasteInPlaceCommand,
+        (KeyModifiers.Control | KeyModifiers.Alt, Key.C) => shell.CopyAppearanceCommand,
+        (KeyModifiers.Control | KeyModifiers.Alt, Key.V) => shell.PasteAppearanceCommand,
         (KeyModifiers.Control, Key.D) => shell.DuplicateCommand,
         (KeyModifiers.Control, Key.A) => shell.SelectAllCommand,
         (KeyModifiers.Control | KeyModifiers.Shift, Key.A) => shell.DeselectCommand,

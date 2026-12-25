@@ -139,6 +139,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("_Copy"), "Ctrl+C", edit.Copy),
                 Item(N("_Paste"), "Ctrl+V", edit.Paste),
                 Item(N("Paste in Plac_e"), "Ctrl+Shift+V", edit.PasteInPlace),
+                Item(N("Cop_y Appearance"), "Ctrl+Alt+C", edit.CopyAppearance),
+                Item(N("Paste Appeara_nce"), "Ctrl+Alt+V", edit.PasteAppearance),
                 Item(N("_Duplicate"), "Ctrl+D", edit.Duplicate),
                 Item(N("De_lete"), "Delete", edit.Delete),
                 Separator(),

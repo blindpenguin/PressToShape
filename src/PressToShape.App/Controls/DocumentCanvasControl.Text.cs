@@ -95,7 +95,7 @@ internal sealed partial class DocumentCanvasControl
                 continue;
             }
 
-            var pen = new ImmutablePen(PaintBrushes.Create(shape.Stroke, box, new Point(x, top.Y)), shape.StrokeWidth);
+            var pen = DocumentPen(PaintBrushes.Create(shape.Stroke, box, new Point(x, top.Y)), shape);
             using (context.PushTransform(Matrix.CreateTranslation(x, top.Y)))
             {
                 context.DrawGeometry(null, pen, glyphRun.BuildGeometry());

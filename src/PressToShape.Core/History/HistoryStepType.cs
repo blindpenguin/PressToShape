@@ -66,6 +66,15 @@ public enum HistoryStepType
     /// <summary>The stroke width of shapes was changed.</summary>
     ChangeStrokeWidth,
 
+    /// <summary>A copied appearance was given to shapes.</summary>
+    PasteAppearance,
+
+    /// <summary>The stroke cap of shapes was changed.</summary>
+    ChangeStrokeCap,
+
+    /// <summary>The stroke join of shapes was changed.</summary>
+    ChangeStrokeJoin,
+
     /// <summary>The opacity of shapes was changed.</summary>
     ChangeOpacity,
 

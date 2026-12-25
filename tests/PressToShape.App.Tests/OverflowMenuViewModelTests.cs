@@ -42,7 +42,7 @@ public class OverflowMenuViewModelTests
 
         public FileMenuCommands File => new(New, Open, Save, SaveAs, ExportSvg, _ => new SwitchableCommand(true));
 
-        public EditMenuCommands Edit => new(Cut, Copy, Paste, PasteInPlace, Duplicate, Delete, SelectAll, Deselect);
+        public EditMenuCommands Edit => new(Cut, Copy, Paste, PasteInPlace, new SwitchableCommand(true), new SwitchableCommand(true), Duplicate, Delete, SelectAll, Deselect);
 
         public SwitchableCommand Group { get; } = new(true);
 

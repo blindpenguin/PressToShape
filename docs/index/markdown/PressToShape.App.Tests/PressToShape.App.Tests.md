@@ -97,6 +97,26 @@ _(no documentation)_
 - `public void Text_WithANightlyTag_IsTheTag()` - _(no documentation)_
 - `public void Text_WithoutATag_IsDevelopmentBuild(string? tag)` - _(no documentation)_
 
+## AppearanceEditorTests (class)
+
+`public class AppearanceEditorTests`
+
+Source: `tests/PressToShape.App.Tests/AppearanceEditorTests.cs:13-157`
+
+_(no documentation)_
+
+**Members**
+
+- `public AppearanceEditorTests()` - _(no documentation)_
+- `public void Paste_SeveralShapes_GivesThemAllValuesInOneStep()` - _(no documentation)_
+- `public void Paste_ShapesHaveItAlready_RecordsNoStep()` - _(no documentation)_
+- `public void CanCopy_SeveralShapesOrAContainer_IsFalse()` - _(no documentation)_
+- `public void Copy_LiveGroup_TakesItsOwnAppearance()` - _(no documentation)_
+- `public void Paste_GroupGeneratorAndMirror_ReachTheShapesInside()` - _(no documentation)_
+- `public void Paste_HiddenOrLockedShapesInAGroup_StayAsTheyAre()` - _(no documentation)_
+- `public void CanPaste_NothingCopiedOrNothingSelected_IsFalse()` - _(no documentation)_
+- `public void Copy_Shape_LeavesTheDocumentAndTheObjectClipboardAlone()` - _(no documentation)_
+
 ## AutosaveControllerTests (class)
 
 `public class AutosaveControllerTests`
@@ -1464,7 +1484,7 @@ _(no documentation)_
 
 `public class CanvasSceneTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasSceneTests.cs:10-246`
+Source: `tests/PressToShape.App.Tests/CanvasSceneTests.cs:10-257`
 
 _(no documentation)_
 
@@ -1477,6 +1497,7 @@ _(no documentation)_
 - `public void Build_LockedLayer_IsDrawn()` - _(no documentation)_
 - `public void Build_EmptyLayerBetweenFilledLayers_DrawsOnlyTheShapes()` - _(no documentation)_
 - `public void Build_Zoom_ScalesPositionAndSizeFromTheOrigin(double zoom, double originX, double originY, double x, double y, double expectedWidth, double expectedHeight)` - _(no documentation)_
+- `public void BuildShape_CapAndJoin_ArePassedOn()` - _(no documentation)_
 - `public void Build_StrokeWidth_IsScaledWithTheZoom()` - _(no documentation)_
 - `public void Build_NoFill_StaysNull()` - _(no documentation)_
 - `public void Build_NoStroke_GivesNullStrokeAndZeroWidth()` - _(no documentation)_
@@ -1854,7 +1875,7 @@ _(no documentation)_
 
 `public class DesktopShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-965`
+Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-972`
 
 _(no documentation)_
 
@@ -4264,7 +4285,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-779`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-784`
 
 _(no documentation)_
 
@@ -5556,12 +5577,15 @@ _(no documentation)_
 
 `public class PropertiesViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-807`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-848`
 
 _(no documentation)_
 
 **Members**
 
+- `public void SetStrokeCap_Selection_ChangesAllShapesInOneStep()` - _(no documentation)_
+- `public void StrokeJoin_ShapesDiffer_ShowsMixed()` - _(no documentation)_
+- `public void SetStrokeJoin_NothingSelected_ChangesTheDefaultWithoutAStep()` - _(no documentation)_
 - `public void CommitPendingEdits_AppliesOnlyTheFieldsBeingEdited_AsOneStepEach()` - _(no documentation)_
 - `public void NothingSelected_DisablesEverything_AndShowsTheHeader()` - _(no documentation)_
 - `public void NothingSelected_ColorFieldsStayEnabled_AndShowTheDefaults()` - _(no documentation)_

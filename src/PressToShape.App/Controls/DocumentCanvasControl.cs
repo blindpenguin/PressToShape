@@ -5,6 +5,9 @@ using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using Appearance = PressToShape.Core.Shapes.Appearance;
+using StrokeCapType = PressToShape.Core.Shapes.StrokeCapType;
+using StrokeJoinType = PressToShape.Core.Shapes.StrokeJoinType;
 using CoreColor = PressToShape.Core.Shapes.Color;
 using CoreFillRule = PressToShape.Core.Shapes.FillRule;
 
@@ -888,7 +891,7 @@ internal sealed partial class DocumentCanvasControl : Control
 
         var bounds = new Rect(shape.X, shape.Y, shape.Width, shape.Height);
         var fill = PaintBrushes.Create(shape.Fill, bounds);
-        IPen? pen = PaintBrushes.Create(shape.Stroke, bounds) is { } stroke ? new ImmutablePen(stroke, shape.StrokeWidth) : null;
+        IPen? pen = PaintBrushes.Create(shape.Stroke, bounds) is { } stroke ? DocumentPen(stroke, shape) : null;
 
         if (shape.Type == ScreenShapeType.Ellipse)
         {
@@ -921,7 +924,7 @@ internal sealed partial class DocumentCanvasControl : Control
 
         if (PaintBrushes.Create(shape.Stroke, bounds) is { } stroke)
         {
-            var pen = new ImmutablePen(stroke, shape.StrokeWidth);
+            var pen = DocumentPen(stroke, shape);
             context.DrawGeometry(null, pen, ToGeometry(outline, shape, forFill: false));
         }
     }
@@ -986,10 +989,28 @@ internal sealed partial class DocumentCanvasControl : Control
         }
 
         context.DrawLine(
-            new ImmutablePen(brush, shape.StrokeWidth),
+            DocumentPen(brush, shape),
             new Point(shape.X, shape.Y),
             new Point(shape.X + shape.Width, shape.Y + shape.Height));
     }
+
+    // The pen of a stroke of the drawing, not of the editor's outlines and handles. The miter limit is the same as in the SVG export.
+    private static ImmutablePen DocumentPen(IImmutableBrush? brush, ScreenShape shape) => new(
+        brush,
+        shape.StrokeWidth,
+        lineCap: shape.StrokeCap switch
+        {
+            StrokeCapType.Round => PenLineCap.Round,
+            StrokeCapType.Square => PenLineCap.Square,
+            _ => PenLineCap.Flat,
+        },
+        lineJoin: shape.StrokeJoin switch
+        {
+            StrokeJoinType.Round => PenLineJoin.Round,
+            StrokeJoinType.Bevel => PenLineJoin.Bevel,
+            _ => PenLineJoin.Miter,
+        },
+        miterLimit: Appearance.MiterLimit);
 
     internal static Color ToAvalonia(CoreColor color) => Color.FromArgb(color.A, color.R, color.G, color.B);
 }

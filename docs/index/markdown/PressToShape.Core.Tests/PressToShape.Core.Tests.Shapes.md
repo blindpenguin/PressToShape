@@ -607,6 +607,27 @@ _(no documentation)_
 - `public void RotatedBounds_ContainTheTurnedCorners()` - _(no documentation)_
 - `public void Document_HitTest_FindsARotatedShapeWhereItIs()` - _(no documentation)_
 
+## StrokeStyleTests (class)
+
+`public sealed class StrokeStyleTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/StrokeStyleTests.cs:14-136`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Appearance_NewShape_HasFlatCapsAndSharpJoins()` - _(no documentation)_
+- `public void Appearance_UndefinedCapOrJoin_Throws()` - _(no documentation)_
+- `public void ProjectFile_CapAndJoin_SurviveARoundTrip(StrokeCapType cap, StrokeJoinType join)` - _(no documentation)_
+- `public void ProjectFile_Defaults_AreNotWritten()` - _(no documentation)_
+- `public void ProjectFile_UnknownCapOrJoin_IsInvalid(string written, string broken)` - _(no documentation)_
+- `public void SvgExport_CapAndJoin_AreWritten(StrokeCapType cap, StrokeJoinType join, string? linecap, string? linejoin, string? miterLimit)` - _(no documentation)_
+- `public void SvgExport_NoStroke_HasNoCapOrJoinAttributes()` - _(no documentation)_
+- `public void ToPath_Shape_KeepsCapAndJoin()` - _(no documentation)_
+- `public void GeneratorCopies_Source_KeepsCapAndJoin()` - _(no documentation)_
+- `public void MirrorGeometry_Source_KeepsCapAndJoin()` - _(no documentation)_
+
 ## TextShapeTests (class)
 
 `public class TextShapeTests`

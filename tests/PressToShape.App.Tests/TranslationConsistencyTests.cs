@@ -132,7 +132,7 @@ public class TranslationConsistencyTests
     private static EditMenuCommands NoEditCommands()
     {
         var none = new CommunityToolkit.Mvvm.Input.RelayCommand(() => { });
-        return new EditMenuCommands(none, none, none, none, none, none, none, none);
+        return new EditMenuCommands(none, none, none, none, none, none, none, none, none, none);
     }
 
     private static FileMenuCommands NoFileCommands()

@@ -927,6 +927,13 @@ public class DesktopShellViewModelTests
         shell.SelectAllCommand.Execute(null);
         Assert.Equal(4, shell.State.SelectedCount);
 
+        Assert.False(shell.PasteAppearanceCommand.CanExecute(null));
+        shell.State.SetSelection([shell.State.Document.Layers.SelectMany(l => l.Shapes).First().Id]);
+        shell.CopyAppearanceCommand.Execute(null);
+        Assert.True(shell.PasteAppearanceCommand.CanExecute(null));
+        shell.SelectAllCommand.Execute(null);
+        Assert.False(shell.CopyAppearanceCommand.CanExecute(null));
+
         shell.CutCommand.Execute(null);
         Assert.Empty(shell.State.Document.Layers.SelectMany(l => l.Shapes));
         Assert.True(shell.PasteCommand.CanExecute(null));

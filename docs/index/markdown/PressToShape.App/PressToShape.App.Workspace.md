@@ -57,6 +57,26 @@ The edge or center that the Align commands line up.
 - `public Middle` - The vertical centers.
 - `public Bottom` - The bottom edges.
 
+## AppearanceEditor (class)
+
+`internal sealed class AppearanceEditor`
+
+Source: `src/PressToShape.App/Workspace/AppearanceEditor.cs:10-67`
+
+Copy Appearance and Paste Appearance: takes the look of one object and gives it to the selected ones.
+
+**Members**
+
+- `public AppearanceEditor(EditorState state)` - _(no documentation)_
+- `public bool CanCopy { get; }` - Whether exactly one object with an appearance of its own is selected: a shape, a text or a live group.
+- `public bool CanPaste { get; }` - Whether an appearance was copied and a selected object can take it.
+- `public void Copy()` - _(no documentation)_
+- `public void Paste()` - Gives every target the copied appearance, as one step. No step if they all have it already.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+
 ## AutosaveController (class)
 
 `internal sealed class AutosaveController : IDisposable`
@@ -677,6 +697,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public Appearance DefaultAppearance { get; set; }` - _(no documentation)_
 - `public bool LinkCornerRadii { get; set; }` - _(no documentation)_
 - `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
+- `public Appearance? CopiedAppearance { get; set; }` - _(no documentation)_
 - `public SelectionBox? SelectionBox { get; set; }` - _(no documentation)_
 - `public double ArtboardWidth { get; }` - Artboard width of the current document.
 - `public double ArtboardHeight { get; }` - Artboard height of the current document.
@@ -753,6 +774,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Injected into `PressToShape.App.Workspace.AppearanceEditor`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
@@ -1086,7 +1108,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-119`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-122`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -2268,7 +2290,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:73-73`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:77-77`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2303,7 +2325,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:54-69`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:58-73`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -2538,13 +2560,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:27-43`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:29-47`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -2561,6 +2583,8 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public ScreenText? Text { get; init; }` - The laid-out lines and the font of a text. null for every type except PressToShape.App.Workspace.ScreenShapeType.Text.
 - `public ScreenLayer? Layer { get; init; }` - The layer the shape is part of, or null.
 - `public ScreenMask? Masked { get; init; }` - What a mask group draws. null for every type except PressToShape.App.Workspace.ScreenShapeType.Masked.
+- `public StrokeCapType StrokeCap { get; init; }` - How the open ends of the stroke look.
+- `public StrokeJoinType StrokeJoin { get; init; }` - How the corners of the stroke look.
 
 **Relationships**
 
@@ -2893,13 +2917,13 @@ The math of resizing, rotating and moving the selection and of the Properties fi
 
 `internal sealed record SelectionValues : IEquatable<SelectionValues>`
 
-Source: `src/PressToShape.App/Workspace/SelectionValues.cs:54-90`
+Source: `src/PressToShape.App/Workspace/SelectionValues.cs:56-96`
 
 The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
 
 **Members**
 
-- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
+- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity, Mixed<StrokeCapType> StrokeCap, Mixed<StrokeJoinType> StrokeJoin)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
 - `public double X { get; init; }` - Left edge of the frame.
 - `public double Y { get; init; }` - Top edge of the frame.
 - `public double Width { get; init; }` - Width of the frame.
@@ -2910,6 +2934,8 @@ The values the Properties tab shows for a selection. Position and size are those
 - `public Mixed<Paint?> Stroke { get; init; }` - Stroke color or gradient, null inside means no stroke.
 - `public Mixed<double> StrokeWidth { get; init; }` - Stroke width.
 - `public Mixed<double> Opacity { get; init; }` - Opacity from 0 to 1.
+- `public Mixed<StrokeCapType> StrokeCap { get; init; }` - How open ends of the stroke look.
+- `public Mixed<StrokeJoinType> StrokeJoin { get; init; }` - How corners of the stroke look.
 - `public SelectionValues? From(IReadOnlyList<Shape> shapes)` - The values of the shapes, or null for an empty list.
 
 **Relationships**

@@ -6,16 +6,19 @@ Project: PressToShape.Core
 
 `public sealed record Appearance : IEquatable<Appearance>`
 
-Source: `src/PressToShape.Core/Shapes/Appearance.cs:4-35`
+Source: `src/PressToShape.Core/Shapes/Appearance.cs:6-56`
 
 How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are validated on creation and on with.
 
 **Members**
 
+- `public double MiterLimit` - A sharp corner is cut off when it would reach further than this many half stroke widths.
 - `public Appearance Default { get; }` - The appearance of a new shape: a blue fill, a dark gray stroke of width 1 and full opacity.
 - `public Paint? Fill { get; init; }` - What fills the shape, or null for no fill.
 - `public Paint? Stroke { get; init; }` - What strokes the shape, or null for no stroke.
 - `public double StrokeWidth { get; init; }` - Stroke width in document units. Finite and not negative. Zero is allowed.
+- `public StrokeCapType StrokeCap { get; init; }` - How open ends of the stroke look. Flat by default.
+- `public StrokeJoinType StrokeJoin { get; init; }` - How corners of the stroke look. Sharp by default.
 - `public double Opacity { get; init; }` - Opacity from 0 (invisible) to 1 (opaque).
 
 ## BoxPoint (record)
@@ -792,6 +795,34 @@ A flat color.
 
 - Depends on (constructor) `PressToShape.Core.Shapes.Color`
 - Inherits `PressToShape.Core.Shapes.Paint`
+
+## StrokeCapType (enum)
+
+`public enum StrokeCapType`
+
+Source: `src/PressToShape.Core/Shapes/StrokeCapType.cs:4-14`
+
+How the ends of an open line look.
+
+**Members**
+
+- `public Flat` - The line stops at its end point.
+- `public Round` - A half circle past the end point.
+- `public Square` - Half the stroke width past the end point, with square corners.
+
+## StrokeJoinType (enum)
+
+`public enum StrokeJoinType`
+
+Source: `src/PressToShape.Core/Shapes/StrokeJoinType.cs:4-14`
+
+How the corners of a stroke look.
+
+**Members**
+
+- `public Sharp` - The outer edges run on until they meet, up to the miter limit.
+- `public Round` - A rounded corner.
+- `public Bevel` - A cut-off corner.
 
 ## SubPath (record)
 

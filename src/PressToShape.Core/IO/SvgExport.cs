@@ -198,6 +198,24 @@ public static partial class SvgExport
         writer.WriteEndElement();
     }
 
+    // The miter limit is the canvas's. SVG alone would cut sharp corners off earlier.
+    private static void WriteCapAndJoin(XmlWriter writer, Appearance appearance)
+    {
+        if (appearance.StrokeCap != StrokeCapType.Flat)
+        {
+            writer.WriteAttributeString("stroke-linecap", appearance.StrokeCap == StrokeCapType.Round ? "round" : "square");
+        }
+
+        if (appearance.StrokeJoin == StrokeJoinType.Sharp)
+        {
+            writer.WriteAttributeString("stroke-miterlimit", Number(Appearance.MiterLimit));
+        }
+        else
+        {
+            writer.WriteAttributeString("stroke-linejoin", appearance.StrokeJoin == StrokeJoinType.Round ? "round" : "bevel");
+        }
+    }
+
     private static void WriteAppearance(XmlWriter writer, Appearance appearance, PaintValue? fill, PaintValue? stroke)
     {
         if (fill is { } filled)
@@ -214,6 +232,7 @@ public static partial class SvgExport
         {
             writer.WriteAttributeString("stroke", stroked.Value);
             writer.WriteAttributeString("stroke-width", Number(appearance.StrokeWidth));
+            WriteCapAndJoin(writer, appearance);
             WriteAlpha(writer, "stroke-opacity", stroked.Alpha);
         }
 

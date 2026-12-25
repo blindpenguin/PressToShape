@@ -21,6 +21,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private readonly ILocalizer _localizer;
     private readonly DocumentSession _session;
     private readonly DocumentFileService _files;
+    private readonly AppearanceEditor _appearance;
     private readonly ISettingsDialogs? _settingsDialogs;
     private readonly bool _showRulersByDefault;
     private bool _initialFitDone;
@@ -63,6 +64,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         }
         Toolbox = new ToolboxViewModel(State, localizer);
         Editor = new SelectionEditor(State);
+        _appearance = new AppearanceEditor(State);
         Objects = new ObjectEditor(State);
         PathEditing = new PathEditor(State, services.Messages, localizer, textOutliner: TextOutliner);
         LiveShapes = new LiveShapeEditor(State, services.Messages, localizer);
@@ -120,6 +122,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             CopyCommand,
             PasteCommand,
             PasteInPlaceCommand,
+            CopyAppearanceCommand,
+            PasteAppearanceCommand,
             DuplicateCommand,
             DeleteCommand,
             SelectAllCommand,
@@ -302,6 +306,13 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     private void OnStateHistoryAvailabilityChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName is nameof(EditorState.SelectedShapeIds) or nameof(EditorState.Document) or nameof(EditorState.IsDragInProgress)
+            or nameof(EditorState.TextEdit) or nameof(EditorState.CopiedAppearance))
+        {
+            CopyAppearanceCommand.NotifyCanExecuteChanged();
+            PasteAppearanceCommand.NotifyCanExecuteChanged();
+        }
+
         switch (e.PropertyName)
         {
             case nameof(EditorState.CanUndo):
@@ -395,6 +406,16 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     [RelayCommand(CanExecute = nameof(CanPaste))]
     private void PasteInPlace() => Editor.Paste(inPlace: true);
+
+    [RelayCommand(CanExecute = nameof(CanCopyAppearance))]
+    private void CopyAppearance() => _appearance.Copy();
+
+    [RelayCommand(CanExecute = nameof(CanPasteAppearance))]
+    private void PasteAppearance() => _appearance.Paste();
+
+    private bool CanCopyAppearance() => _appearance.CanCopy;
+
+    private bool CanPasteAppearance() => _appearance.CanPaste;
 
     [RelayCommand(CanExecute = nameof(CanDuplicate))]
     private void Duplicate() => Editor.Duplicate();

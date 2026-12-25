@@ -24,6 +24,8 @@ namespace PressToShape.App.Workspace;
 /// <param name="Layer">The layer the shape is part of, or <c>null</c>.</param>
 /// <param name="Text">The laid-out lines and the font of a text. <c>null</c> for every type except <see cref="ScreenShapeType.Text"/>.</param>
 /// <param name="Masked">What a mask group draws. <c>null</c> for every type except <see cref="ScreenShapeType.Masked"/>.</param>
+/// <param name="StrokeCap">How the open ends of the stroke look.</param>
+/// <param name="StrokeJoin">How the corners of the stroke look.</param>
 internal readonly record struct ScreenShape(
     ScreenShapeType Type,
     double X,
@@ -40,7 +42,9 @@ internal readonly record struct ScreenShape(
     CornerRadii? Corners = null,
     ScreenText? Text = null,
     ScreenLayer? Layer = null,
-    ScreenMask? Masked = null);
+    ScreenMask? Masked = null,
+    StrokeCapType StrokeCap = StrokeCapType.Flat,
+    StrokeJoinType StrokeJoin = StrokeJoinType.Sharp);
 
 /// <summary>A mask group to compose: content and mask are drawn apart and then combined.</summary>
 /// <param name="Content">The shapes of the content, in drawing order.</param>
