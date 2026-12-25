@@ -22,6 +22,7 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Desktop.MenuItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Desktop.ToolbarButtonViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.AlignTargetViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.CropBarViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.DocumentAnchorViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ExportViewModel`

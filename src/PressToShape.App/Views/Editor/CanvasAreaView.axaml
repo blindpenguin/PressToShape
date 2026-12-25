@@ -59,6 +59,7 @@
                                             BrushCursorBrush="{DynamicResource BrushCursorBrush}"
                                             BrushCursorHaloBrush="{DynamicResource BrushCursorHaloBrush}"
                                             Overlay="{Binding Overlay}"
+                                            CropOverlay="{Binding CropOverlay}"
                                             PenOverlay="{Binding PenOverlay}"
                                             NodeOverlay="{Binding NodeOverlay}"
                                             HiddenShapeId="{Binding HiddenShapeId}"
@@ -86,6 +87,7 @@
                                             SmartGuideBrush="{DynamicResource SmartGuideBrush}"
                                             SmartGuideTextBrush="{DynamicResource SmartGuideTextBrush}"
                                             SmartGuideLabelBackgroundBrush="{DynamicResource SmartGuideLabelBackgroundBrush}"
+                                            ImagePlaceholderBrush="{DynamicResource ImagePlaceholderBrush}"
                                             SelectionBrush="{DynamicResource SelectionOutlineBrush}"
                                             SelectionHandleFillBrush="{DynamicResource SelectionHandleFillBrush}" />
             <!-- The editor of the text that is typed on the canvas. It sits over the canvas and is empty when no text is edited. -->
@@ -103,6 +105,7 @@
                 <local:GeneratorBarView DataContext="{Binding Bar}" />
             </Canvas>
             <local:SimplifyBarView DataContext="{Binding SimplifyBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
+            <local:CropBarView DataContext="{Binding CropBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
             <!-- The ring context menu. It fills the viewport while it is open, so the canvas does not get pointer input then. -->
             <controls:RingMenuControl x:Name="RingMenu"
                                       DataContext="{Binding Ring}"

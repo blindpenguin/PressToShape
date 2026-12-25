@@ -480,6 +480,7 @@ internal sealed partial class EditorState : ObservableObject
 
     partial void OnDocumentChanged(Document value)
     {
+        CancelCrop();
         PruneNodeSelection(value);
         if (SelectedGuideId is { } guideId && value.FindGuide(guideId) is null)
         {

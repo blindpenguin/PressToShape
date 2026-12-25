@@ -29,5 +29,6 @@ PressToShape is in development. These are things you might expect that are not t
 
 - One artboard per document. Changing its size does not scale the drawing.
 - Pixels are the only unit in the editor.
-- No SVG import and no pictures (raster images) in a drawing.
+- No SVG import. Pictures can be [imported](images.md) as PNG, JPEG and WebP only, not as HEIC, GIF or BMP.
+- No editing of the pixels of a picture, and no linked pictures.
 - No symbols or reusable assets.

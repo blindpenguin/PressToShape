@@ -17,6 +17,7 @@ internal sealed partial class EditorState
         ResetPen();
         ClearNodeSelection();
         EditedCopy = CopyEndType.None;
+        CancelCrop();
     }
 
     private void ResetPen()

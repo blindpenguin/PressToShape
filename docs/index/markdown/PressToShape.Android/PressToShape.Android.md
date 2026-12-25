@@ -6,7 +6,7 @@ Project: PressToShape.Android
 
 `public class Application : AvaloniaAndroidApplication<PressToShapeApp>`
 
-Source: `src/PressToShape.Android/Application.cs:9-21`
+Source: `src/PressToShape.Android/Application.cs:9-23`
 
 _(no documentation)_
 
@@ -15,17 +15,33 @@ _(no documentation)_
 - `protected Application(nint javaReference, JniHandleOwnership transfer)` - _(no documentation)_
 - `protected AppBuilder CustomizeAppBuilder(AppBuilder builder)` - _(no documentation)_
 
+## Camera (class)
+
+`internal static class Camera`
+
+Source: `src/PressToShape.Android/Camera.cs:14-63`
+
+A photo by the camera app, which writes it into a file in the cache. The app declares no camera permission, and needs none for this.
+
+**Members**
+
+- `public bool IsAvailable(Context context)` - _(no documentation)_
+- `public void Start(Activity activity, int requestCode)` - Opens the camera app. The result arrives in the activity result.
+- `public SharedPicture? Finish(Context context, Result result)` - Reads the photo and removes its file. null if the user cancelled.
+
 ## MainActivity (class)
 
 `public class MainActivity : AvaloniaMainActivity`
 
-Source: `src/PressToShape.Android/MainActivity.cs:11-68`
+Source: `src/PressToShape.Android/MainActivity.cs:14-142`
 
 _(no documentation)_
 
 **Members**
 
 - `protected void OnCreate(Bundle? savedInstanceState)` - _(no documentation)_
+- `protected void OnNewIntent(Intent? intent)` - _(no documentation)_
+- `protected void OnActivityResult(int requestCode, Result resultCode, Intent? data)` - _(no documentation)_
 - `protected void OnSaveInstanceState(Bundle outState)` - _(no documentation)_
 - `public void OnWindowFocusChanged(bool hasFocus)` - _(no documentation)_
 
@@ -36,3 +52,16 @@ _(no documentation)_
 Source: `src/PressToShape.Android/obj/Debug/net10.0-android/__Microsoft.Android.Resource.Designer.cs:15-16`
 
 Android Resource Designer class. Exposes the Android Resource designer assembly into the project Namespace.
+
+## SharedPictures (class)
+
+`internal static class SharedPictures`
+
+Source: `src/PressToShape.Android/SharedPictures.cs:13-94`
+
+Reads what another app shares with SEND or SEND_MULTIPLE.
+
+**Members**
+
+- `public IReadOnlyList<Uri> UrisOf(Intent? intent)` - The shared files of the intent. Empty if it shares nothing.
+- `public SharedPicture Read(ContentResolver resolver, Uri uri)` - Reads the file. Only content of another app's provider is taken: a file address could name a file of this app.

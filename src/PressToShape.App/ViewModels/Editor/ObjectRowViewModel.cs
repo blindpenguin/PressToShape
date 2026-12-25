@@ -62,6 +62,9 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is an ellipse.</summary>
     public bool IsEllipse => Type == ObjectRowType.Ellipse;
 
+    /// <summary>Whether the row is an image.</summary>
+    public bool IsImage => Type == ObjectRowType.Image;
+
     /// <summary>Whether the row is a path.</summary>
     public bool IsPath => Type == ObjectRowType.Path;
 

@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class CanvasAreaView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-507`
+Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.Drop.cs:10-39`
 
 _(no documentation)_
 
@@ -114,6 +114,20 @@ A number with an arrow button on each side, centered on the point it is placed a
 - `protected void OnPointerMoved(PointerEventArgs e)` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
+
+## CropBarView (class)
+
+`public partial class CropBarView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/CropBarView.axaml.cs:7-24`
+
+_(no documentation)_
+
+**Members**
+
+- `public CropBarView()` - _(no documentation)_
+- `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## DocumentSettingsView (class)
 

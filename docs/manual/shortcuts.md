@@ -72,8 +72,8 @@
 | Keys or mouse | What it does |
 |---|---|
 | Arrow keys | Move the selection or the selected nodes; with `Shift`, ten times as far |
-| `Escape` | Cancel a drag, leave a group, or clear the selection |
-| `Enter` | Finish an open path with the Pen |
+| `Escape` | Cancel a drag or a crop, leave a group, or clear the selection |
+| `Enter` | Finish an open path with the Pen, or confirm a crop |
 | `[` and `]` | Make the Brush narrower or wider |
 | `Menu` key or `Shift+F10` | Open the ring menu |
 | Right-click (Select tool) | Open the ring menu |
@@ -83,7 +83,7 @@
 | `Shift`+click | Add to or remove from the selection |
 | `Shift` while drawing | Square or circle |
 | `Alt` while drawing | Draw from the center |
-| `Shift` while resizing | Keep the proportions |
+| `Shift` while resizing | Keep the proportions; for a picture, resize freely from a corner |
 | `Alt` while resizing | Keep the center in place |
 | `Shift` while rotating | Steps of 15 degrees |
 | `Shift` while dragging nodes | Only horizontally or vertically |

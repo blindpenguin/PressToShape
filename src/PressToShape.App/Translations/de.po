@@ -2013,3 +2013,69 @@ msgstr "Zeichnung nicht gespeichert"
 
 msgid "Save a _Copy…"
 msgstr "_Kopie speichern…"
+
+msgid "The drawing would get too large to be saved."
+msgstr "Die Zeichnung würde zu groß zum Speichern."
+
+msgid "These pictures were not imported:"
+msgstr "Diese Bilder wurden nicht importiert:"
+
+msgid "The file cannot be read."
+msgstr "Die Datei kann nicht gelesen werden."
+
+msgid "The picture is too large."
+msgstr "Das Bild ist zu groß."
+
+msgid "The picture is damaged."
+msgstr "Das Bild ist beschädigt."
+
+msgid "This is not a PNG, JPEG or WebP picture."
+msgstr "Das ist kein PNG-, JPEG- oder WebP-Bild."
+
+msgid "Import Image"
+msgstr "Bild importieren"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Import _Image…"
+msgstr "Bild _importieren…"
+
+msgid "Import image"
+msgstr "Bild importieren"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Crop image"
+msgstr "Bild zuschneiden"
+
+msgid "Confirm"
+msgstr "Bestätigen"
+
+msgid "Crop Image"
+msgstr "Bild zuschneiden"
+
+msgid "Crop _Image"
+msgstr "Bild _zuschneiden"
+
+msgid "Clipboard picture"
+msgstr "Bild aus der Zwischenablage"
+
+msgid "Drawings and pictures"
+msgstr "Zeichnungen und Bilder"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "The pictures were not added, because the active layer is locked or hidden."
+msgstr "Die Bilder wurden nicht hinzugefügt, weil die aktive Ebene gesperrt oder ausgeblendet ist."
+
+msgid "Take _Photo"
+msgstr "_Foto aufnehmen"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Picture"
+msgstr "Bild"

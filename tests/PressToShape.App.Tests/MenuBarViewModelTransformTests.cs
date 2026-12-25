@@ -26,7 +26,7 @@ public class MenuBarViewModelTransformTests
             none, none, none, none, none, none, none, none, none, none,
             commands["rotate cw"], commands["rotate ccw"], commands["flip h"], commands["flip v"],
             commands["align left"], commands["align center"], commands["align right"], commands["align top"], commands["align middle"], commands["align bottom"],
-            commands["distribute h"], commands["distribute v"]);
+            commands["distribute h"], commands["distribute v"], ObjectMenuCommands.Disabled.CropImage);
         var state = new EditorState();
         var menu = new MenuBarViewModel(
             state,
@@ -35,7 +35,7 @@ public class MenuBarViewModelTransformTests
             _ => { },
             new PanelPreferences(new MemorySettingsStore()),
             () => { },
-            new FileMenuCommands(none, none, none, none, none, none, _ => none),
+            new FileMenuCommands(none, none, none, none, none, none, _ => none, none),
             new EditMenuCommands(none, none, none, none, none, none, none, none, none, none),
             objects,
             new LayerMenuCommands(new LayerEditor(state, localizer)),

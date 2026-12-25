@@ -117,6 +117,7 @@ internal static partial class CanvasScene
             EllipseShape => ScreenShapeType.Ellipse,
             PathShape => ScreenShapeType.Path,
             TextShape => ScreenShapeType.Text,
+            ImageShape => ScreenShapeType.Image,
             _ => throw new NotSupportedException($"Shape type {shape.GetType().Name} cannot be drawn."),
         };
 
@@ -139,7 +140,8 @@ internal static partial class CanvasScene
             Text: shape is TextShape text ? BuildText(text, scale, measurer) : null,
             StrokeCap: appearance.StrokeCap,
             StrokeJoin: appearance.StrokeJoin,
-            Dash: appearance.Dash);
+            Dash: appearance.Dash,
+            Image: shape is ImageShape image ? new ScreenImage(image.Picture, image.Crop, image.IsFlipped) : null);
     }
 
     // The lines are laid out at the size of the document and then scaled, so the line breaks do not change with the zoom.

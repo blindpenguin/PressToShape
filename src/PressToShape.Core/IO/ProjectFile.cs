@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Images;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
@@ -18,8 +19,11 @@ namespace PressToShape.Core.IO;
 /// </summary>
 public static partial class ProjectFile
 {
-    /// <summary>The format version this code writes and reads.</summary>
-    public const int FormatVersion = 2;
+    /// <summary>The newest format version this code reads. It is written for a drawing with images.</summary>
+    public const int FormatVersion = 3;
+
+    // Written for a drawing without images, so that older versions of the app can still read it.
+    private const int FormatVersionWithoutImages = 2;
 
     /// <summary>The largest content <see cref="Read"/> accepts, in bytes.</summary>
     public const long MaxBytes = 64L * 1024 * 1024;
@@ -30,6 +34,7 @@ public static partial class ProjectFile
     private const string GroupType = "group";
     private const string PathType = "path";
     private const string TextType = "text";
+    private const string ImageType = "image";
     private const string UnionName = "union";
     private const string DifferenceName = "difference";
     private const string IntersectionName = "intersection";
@@ -51,10 +56,12 @@ public static partial class ProjectFile
     {
         ArgumentNullException.ThrowIfNull(document);
 
+        var images = ImagesOf(document);
         var file = new FileDto
         {
             Format = FormatName,
-            Version = FormatVersion,
+            Version = images is null ? FormatVersionWithoutImages : FormatVersion,
+            Images = images,
             Artboard = new ArtboardDto { Width = document.ArtboardWidth, Height = document.ArtboardHeight },
             Layers = new List<LayerDto?>(document.Layers.Select(ToDto)),
             Palette = document.Palette.IsEmpty ? null : new List<string?>(document.Palette.Select(color => ToText(color))),
@@ -112,6 +119,11 @@ public static partial class ProjectFile
             return ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Missing artboard or layers.");
         }
 
+        if (!TryReadImages(file, out var pictures, out var imageFailure))
+        {
+            return imageFailure!;
+        }
+
         var layers = ImmutableArray.CreateBuilder<Layer>();
         foreach (var layerDto in file.Layers)
         {
@@ -128,7 +140,7 @@ public static partial class ProjectFile
             var shapes = ImmutableArray.CreateBuilder<Shape>();
             foreach (var shapeDto in layerDto.Shapes)
             {
-                var shape = BuildShape(shapeDto, 0, inLiveShape: false, out var failure);
+                var shape = BuildShape(shapeDto, 0, inLiveShape: false, pictures, out var failure);
                 if (shape is null)
                 {
                     return failure!;
@@ -198,7 +210,7 @@ public static partial class ProjectFile
         return guides.ToImmutable();
     }
 
-    private static Shape? BuildShape(ShapeDto? dto, int groupDepth, bool inLiveShape, out ProjectFileResult? failure)
+    private static Shape? BuildShape(ShapeDto? dto, int groupDepth, bool inLiveShape, Dictionary<string, PictureData> pictures, out ProjectFileResult? failure)
     {
         failure = null;
         if (dto is null || dto.Type is null)
@@ -255,7 +267,7 @@ public static partial class ProjectFile
             return null;
         }
 
-        var shape = dto.Type == GroupType ? BuildGroup(dto, id, groupDepth, out failure) : BuildPlainShape(dto, id, out failure);
+        var shape = dto.Type == GroupType ? BuildGroup(dto, id, groupDepth, pictures, out failure) : BuildPlainShape(dto, id, pictures, out failure);
         if (shape is not null && dto.Number is { } number)
         {
             shape = shape with { Number = number };
@@ -264,7 +276,7 @@ public static partial class ProjectFile
         return shape is null || operation == PathOperationType.Union ? shape : shape with { LiveOperation = operation };
     }
 
-    private static GroupShape? BuildGroup(ShapeDto dto, Guid id, int groupDepth, out ProjectFileResult? failure)
+    private static GroupShape? BuildGroup(ShapeDto dto, Guid id, int groupDepth, Dictionary<string, PictureData> pictures, out ProjectFileResult? failure)
     {
         failure = null;
         if (dto.Children is null)
@@ -304,7 +316,7 @@ public static partial class ProjectFile
         var children = ImmutableArray.CreateBuilder<Shape>(dto.Children.Count);
         foreach (var childDto in dto.Children)
         {
-            var child = BuildShape(childDto, groupDepth + 1, live, out failure);
+            var child = BuildShape(childDto, groupDepth + 1, live, pictures, out failure);
             if (child is null)
             {
                 return null;
@@ -396,7 +408,7 @@ public static partial class ProjectFile
         return true;
     }
 
-    private static Shape? BuildPlainShape(ShapeDto dto, Guid id, out ProjectFileResult? failure)
+    private static Shape? BuildPlainShape(ShapeDto dto, Guid id, Dictionary<string, PictureData> pictures, out ProjectFileResult? failure)
     {
         failure = null;
         if (dto.X is null || dto.Y is null || dto.Width is null || dto.Height is null)
@@ -429,6 +441,8 @@ public static partial class ProjectFile
                 return BuildPath(dto, id, appearance, name, visible, locked, out failure);
             case TextType:
                 return BuildText(dto, id, appearance, name, visible, locked, out failure);
+            case ImageType:
+                return BuildImage(dto, id, appearance, name, visible, locked, pictures, out failure);
             default:
                 failure = ProjectFileResult.Failure(ProjectFileError.UnknownShapeType, "Unknown shape type: " + dto.Type);
                 return null;
@@ -493,6 +507,7 @@ public static partial class ProjectFile
             EllipseShape => EllipseType,
             PathShape => PathType,
             TextShape => TextType,
+            ImageShape => ImageType,
             _ => throw new NotSupportedException($"Shape type {shape.GetType().Name} cannot be saved."),
         };
         dto.X = shape.X;
@@ -515,6 +530,11 @@ public static partial class ProjectFile
         if (shape is TextShape text)
         {
             AddTextData(dto, text);
+        }
+
+        if (shape is ImageShape image)
+        {
+            AddImageData(dto, image);
         }
 
         return dto;

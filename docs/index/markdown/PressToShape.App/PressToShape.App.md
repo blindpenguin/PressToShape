@@ -6,26 +6,27 @@ Project: PressToShape.App
 
 `internal static class AppLayout`
 
-Source: `src/PressToShape.App/AppLayout.cs:20-107`
+Source: `src/PressToShape.App/AppLayout.cs:21-114`
 
 Chooses the layout, in this one place, by the kind of application: an application with a window (Linux, Windows) shows the desktop layout, an Android activity shows the tablet layout. The two layouts share the document, the tools and the file logic, and differ in the shell around them. The choice takes what it needs as arguments, so it can be tested without the real settings file.
 
 **Members**
 
-- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null)` - _(no documentation)_
-- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
-- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)` - _(no documentation)_
+- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null)` - _(no documentation)_
+- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
+- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null)` - _(no documentation)_
 
 ## PressToShapeApp (class)
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:12-74`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:16-118`
 
 _(no documentation)_
 
 **Members**
 
+- `public long MaxPictureBytes` - The largest picture file that is taken. A head need not read more of one.
 - `public PressToShapeApp()` - _(no documentation)_
 - `internal PressToShapeApp(ISettingsStore settingsStore)` - For tools that run the real application without touching the user's settings file.
 - `public Action? ExitRequested { get; set; }` - Ends the app. The Android head sets it to the call that finishes the activity. It is read when the user leaves the app, so the head can set it after the layout was created. The desktop layout closes its window and does not use it.
@@ -33,10 +34,27 @@ _(no documentation)_
 - `public Func<string?>? CaptureResumeState { get; private set; }` - Gives the text for the Android head to keep, or null when there is nothing to come back to.
 - `public void Initialize()` - _(no documentation)_
 - `public void OnFrameworkInitializationCompleted()` - _(no documentation)_
+- `public Func<Task<SharedPicture?>>? TakePhoto { get; set; }` - Takes a photo. The Android head sets it before the layout is created, if there is a camera app. The result is null if the user cancelled.
+- `public void ReceivePictures(IReadOnlyList<SharedPicture> pictures)` - The Android head hands over pictures that another app shared. They wait until the layout can take them. Called on the UI thread.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+
+## SharedPicture (record)
+
+`public sealed record SharedPicture : IEquatable<SharedPicture>`
+
+Source: `src/PressToShape.App/SharedPicture.cs:7-7`
+
+A picture that another app shared, as a platform head read it.
+
+**Members**
+
+- `public SharedPicture(string Name, byte[]? Content, bool IsTooLarge = false)` - A picture that another app shared, as a platform head read it.
+- `public byte[]? Content { get; init; }` - The content of the file, or null if it could not be read.
+- `public bool IsTooLarge { get; init; }` - Whether it was not read because it is larger than PressToShape.App.PressToShapeApp.MaxPictureBytes.
+- `public string Name { get; init; }` - The file name, or an empty text if there is none.
 
 ## ViewLocator (class)
 

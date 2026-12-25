@@ -32,7 +32,7 @@ public class PropertiesViewTransformTests
             none, none, none, none, none, none, none, none, none, none,
             commands["rotate cw"], commands["rotate ccw"], commands["flip h"], commands["flip v"],
             commands["align left"], commands["align center"], commands["align right"], commands["align top"], commands["align middle"], commands["align bottom"],
-            commands["distribute h"], commands["distribute v"]);
+            commands["distribute h"], commands["distribute v"], ObjectMenuCommands.Disabled.CropImage);
         var shapes = Enumerable.Range(0, 3).Select(i => new RectangleShape { X = i * 50, Width = 10, Height = 10 }).ToArray();
         var document = Document.Create("x");
         var state = new EditorState(document.AddShapes(document.Layers[0].Id, shapes));

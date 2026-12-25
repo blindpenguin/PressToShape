@@ -112,6 +112,7 @@
                                 <materialIcons:MaterialIcon Kind="LayersOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsLayer}" />
                                 <materialIcons:MaterialIcon Kind="RectangleOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsRectangle}" />
                                 <materialIcons:MaterialIcon Kind="EllipseOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsEllipse}" />
+                                <materialIcons:MaterialIcon Kind="ImageOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsImage}" />
                                 <materialIcons:MaterialIcon Kind="SelectGroup" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsGroup}" />
                                 <materialIcons:MaterialIcon Kind="VectorDifference" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsLiveShape}" />
                                 <materialIcons:MaterialIcon Kind="ShapePlus" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsGenerator}" />

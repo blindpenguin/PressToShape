@@ -71,6 +71,17 @@ internal sealed class FakeFileDialogs : IFileDialogs
 
     public Exception? Failure { get; set; }
 
+    public Queue<string[]> ImageAnswers { get; } = new();
+
+    public Task<IReadOnlyList<string>> PickImagesAsync() =>
+        Task.FromResult<IReadOnlyList<string>>(ImageAnswers.Count > 0 ? ImageAnswers.Dequeue() : []);
+
+    /// <summary>For an import of several files. Without one, the next open answer is the one file that is picked.</summary>
+    public Queue<string[]> ImportAnswers { get; } = new();
+
+    public async Task<IReadOnlyList<string>> PickImportAsync() =>
+        ImportAnswers.Count > 0 ? ImportAnswers.Dequeue() : await PickProjectToOpenAsync() is { } path ? [path] : [];
+
     public Task<string?> PickProjectToOpenAsync()
     {
         OpenCount++;

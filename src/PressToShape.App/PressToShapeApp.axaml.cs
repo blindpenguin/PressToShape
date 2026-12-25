@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Markup.Xaml;
 using PressToShape.App.Localization;
@@ -14,6 +18,11 @@ public partial class PressToShapeApp : Application
     // Keeps the language preference (which saves the language on change) alive for the app's lifetime.
     private LanguagePreference? _languagePreference;
     private ISettingsStore? _settingsStore;
+
+    /// <summary>The largest picture file that is taken. A head need not read more of one.</summary>
+    public const long MaxPictureBytes = PictureImporter.MaxFileBytes;
+
+    private readonly IncomingPictures _incoming = new();
 
     public PressToShapeApp()
     {
@@ -60,10 +69,45 @@ public partial class PressToShapeApp : Application
             LocalizationHost.Localizer,
             () => ExitRequested,
             new LocalRecoveryStore(LocalRecoveryStore.DefaultFolder),
-            new ResumeHooks(TakeResumeState, capture => CaptureResumeState = capture));
+            new ResumeHooks(TakeResumeState, capture => CaptureResumeState = capture),
+            _incoming,
+            new HeadCamera(() => TakePhoto));
 
         base.OnFrameworkInitializationCompleted();
     }
+
+    /// <summary>
+    /// Takes a photo. The Android head sets it before the layout is created, if there is a camera app. The result is <c>null</c> if the
+    /// user cancelled.
+    /// </summary>
+    public Func<Task<SharedPicture?>>? TakePhoto { get; set; }
+
+    /// <summary>
+    /// The Android head hands over pictures that another app shared. They wait until the layout can take them. Called on the UI thread.
+    /// </summary>
+    public void ReceivePictures(IReadOnlyList<SharedPicture> pictures)
+    {
+        ArgumentNullException.ThrowIfNull(pictures);
+
+        _incoming.Add([.. pictures.Select(SourceOf)]);
+    }
+
+    private static PictureSource SourceOf(SharedPicture picture) => new(picture.Name, () => Read(picture));
+
+    private sealed class HeadCamera(Func<Func<Task<SharedPicture?>>?> take) : ICamera
+    {
+        public bool IsAvailable => take() is not null;
+
+        public async Task<PictureSource?> TakePhotoAsync() =>
+            take() is { } takePhoto && await takePhoto() is { } photo ? SourceOf(photo) : null;
+    }
+
+    private static Task<byte[]> Read(SharedPicture picture) => picture switch
+    {
+        { IsTooLarge: true } => Task.FromException<byte[]>(new InvalidDataException("The file is too large.")),
+        { Content: { } content } => Task.FromResult(content),
+        _ => Task.FromException<byte[]>(new IOException("The shared file could not be read.")),
+    };
 
     private string? TakeResumeState()
     {

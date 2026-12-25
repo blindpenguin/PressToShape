@@ -126,7 +126,7 @@ public class TranslationConsistencyTests
     private static ObjectMenuCommands NoObjectCommands()
     {
         var none = new CommunityToolkit.Mvvm.Input.RelayCommand(() => { });
-        return new ObjectMenuCommands(none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none);
+        return new ObjectMenuCommands(none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, ObjectMenuCommands.Disabled.CropImage);
     }
 
     private static EditMenuCommands NoEditCommands()
@@ -138,7 +138,7 @@ public class TranslationConsistencyTests
     private static FileMenuCommands NoFileCommands()
     {
         var none = new CommunityToolkit.Mvvm.Input.RelayCommand(() => { });
-        return new FileMenuCommands(none, none, none, none, none, none, _ => none);
+        return new FileMenuCommands(none, none, none, none, none, none, _ => none, none);
     }
 
     private static void CheckLevel(string level, IReadOnlyList<MenuItemViewModel> items, List<string> problems)

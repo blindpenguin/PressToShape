@@ -477,6 +477,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
     private static ObjectRowType RowTypeOf(ObjectType type) => type switch
     {
         ObjectType.Ellipse => ObjectRowType.Ellipse,
+        ObjectType.Image => ObjectRowType.Image,
         ObjectType.Path => ObjectRowType.Path,
         ObjectType.Text => ObjectRowType.Text,
         ObjectType.Group => ObjectRowType.Group,
@@ -497,6 +498,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
     private string DefaultName(ObjectRowType type) => type switch
     {
         ObjectRowType.Ellipse => Localizer.T(N("Ellipse")),
+        ObjectRowType.Image => Localizer.T(N("Image")),
         ObjectRowType.Path => Localizer.T(N("Path")),
         ObjectRowType.Text => Localizer.T(N("Text")),
         ObjectRowType.Group => Localizer.TC("object name", "Group"),

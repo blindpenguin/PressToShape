@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using PressToShape.App.Services;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Shapes;
@@ -36,22 +38,31 @@ internal sealed partial class CanvasInteraction
         }
     }
 
-    // The topmost visible shape gives its fill, or its stroke if it has no fill. The shape's own opacity does not count.
+    // The topmost visible shape gives its fill, or its stroke if it has no fill. An image gives the color of its picture, and where that
+    // is fully transparent the object below is taken. The shape's own opacity does not count.
     private void PickAt(double x, double y, bool wholePaint)
     {
-        var hit = _state.Document.HitTest(x, y, _state.EnteredGroupId).FirstOrDefault();
-
-        // A hit on a generator that is not entered gives its source. The color to take is that of the copy at the point.
-        var parent = hit is null ? null : _state.Document.FindShape(hit.Id)?.Parent;
-        while (parent is { Generator: null, Mirror: null })
+        Shape? shape = null;
+        Paint? paint = null;
+        foreach (var candidate in ShapesToPickFrom(x, y))
         {
-            parent = _state.Document.FindShape(parent.Id)?.Parent;
-        }
+            if (candidate is ImageShape image)
+            {
+                if (PictureSampler.ColorAt(image, x, y) is not { } pixel)
+                {
+                    continue;
+                }
 
-        var shape = parent is not null && parent.Id != _state.EnteredGroupId
-            ? (parent.Mirror is not null ? MirrorGeometry.ShapeAt(parent, x, y) : GeneratorCopies.ShapeAt(parent, x, y)) ?? hit
-            : hit;
-        var paint = shape?.Appearance.Fill ?? shape?.Appearance.Stroke;
+                paint = pixel;
+            }
+            else
+            {
+                paint = candidate.Appearance.Fill ?? candidate.Appearance.Stroke;
+            }
+
+            shape = candidate;
+            break;
+        }
 
         // A stop takes one color only.
         if (wholePaint && _state.ColorPick != ColorPickTarget.Stop)
@@ -61,5 +72,40 @@ internal sealed partial class CanvasInteraction
         }
 
         _state.CompleteColorPick(paint is null ? null : GradientGeometry.ColorAt(paint, GradientHandles.BoxOf(shape!), shape!.Rotation, x, y));
+    }
+
+    // The shapes painted at the point, topmost first.
+    private IEnumerable<Shape> ShapesToPickFrom(double x, double y)
+    {
+        foreach (var hit in _state.Document.HitTest(x, y, _state.EnteredGroupId))
+        {
+            // A hit on a generator that is not entered gives its source. The color to take is that of the copy at the point.
+            var parent = _state.Document.FindShape(hit.Id)?.Parent;
+            while (parent is { Generator: null, Mirror: null })
+            {
+                parent = _state.Document.FindShape(parent.Id)?.Parent;
+            }
+
+            if (parent is null || parent.Id == _state.EnteredGroupId)
+            {
+                yield return hit;
+                continue;
+            }
+
+            var painted = parent.Mirror is not null
+                ? MirrorGeometry.Of(parent).Shapes.AsEnumerable()
+                : GeneratorCopies.Of(parent).Copies.SelectMany(copy => copy);
+            var found = false;
+            foreach (var copy in painted.Reverse().Where(copy => copy.Contains(x, y)))
+            {
+                found = true;
+                yield return copy;
+            }
+
+            if (!found)
+            {
+                yield return hit;
+            }
+        }
     }
 }

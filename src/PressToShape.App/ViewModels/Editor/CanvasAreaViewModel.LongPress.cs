@@ -45,6 +45,13 @@ internal sealed partial class CanvasAreaViewModel
     private void WatchLongPress(double screenX, double screenY, InputPointerType inputType)
     {
         _longPress.Cancel();
+
+        // In crop mode a finger may rest on a handle before it drags.
+        if (_state.Crop is not null)
+        {
+            return;
+        }
+
         var picks = _state.ActiveTool == Tool.Eyedropper || _state.ColorPick is ColorPickTarget.Fill or ColorPickTarget.Stroke;
         if (inputType == InputPointerType.Mouse
             || (!picks && (Ring is not { IsOpen: false } || _state.ActiveTool != Tool.Select || _state.ColorPick != ColorPickTarget.None)))

@@ -14,8 +14,8 @@ namespace PressToShape.App.Controls;
 // Mask groups. Content and mask are drawn into bitmaps of their own, the mask becomes an alpha channel and cuts the content.
 internal sealed partial class DocumentCanvasControl
 {
-    // Whether a mask group that cannot be composed is an error. On the canvas it is left out.
-    private bool _failsOnMaskError;
+    // Whether a mask group that cannot be composed, or a picture that cannot be decoded, is an error. On the canvas it is left out.
+    private bool _failsOnError;
 
     private const int MaxMaskSide = 8192;
 
@@ -26,7 +26,7 @@ internal sealed partial class DocumentCanvasControl
     /// canvas it throws if something cannot be drawn.
     /// </summary>
     public static void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1) =>
-        new DocumentCanvasControl { _failsOnMaskError = true, _maskScaling = maskScaling }.DrawShapes(context, shapes, area, dim: 1);
+        new DocumentCanvasControl { _failsOnError = true, _maskScaling = maskScaling }.DrawShapes(context, shapes, area, dim: 1);
 
     // The part of a mask group that is inside the visible rectangle is composed at the resolution of the screen. A failure leaves the group
     // out, so that the rest of the drawing stays usable.
@@ -65,7 +65,7 @@ internal sealed partial class DocumentCanvasControl
             // The source rectangle of an image is in pixels, the destination in layout units. They differ unless the scaling is 1.
             context.DrawImage(content, new Rect(content.PixelSize.ToSize(1)), target);
         }
-        catch (Exception ex) when (!_failsOnMaskError)
+        catch (Exception ex) when (!_failsOnError)
         {
             // The graphics backends report a failed bitmap with exceptions of several types.
             Trace.TraceWarning("Could not draw a mask group of {0} x {1} pixels: {2}", size.Width, size.Height, ex.Message);

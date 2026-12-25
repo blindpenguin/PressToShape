@@ -35,6 +35,7 @@ internal static class RingMenuContent
                     RingSlotDefinition.WithCommand(Localizer.N("Send Backward"), MaterialIconKind.ArrangeSendBackward, objects.SendBackward),
                     RingSlotDefinition.WithCommand(Localizer.N("Send to Back"), MaterialIconKind.ArrangeSendToBack, objects.SendToBack),
                 ]),
+            RingSlotDefinition.WithCommand(Localizer.N("Crop Image"), MaterialIconKind.Crop, objects.CropImage),
         ];
 
         IReadOnlyList<RingSlotDefinition> emptyCanvas =

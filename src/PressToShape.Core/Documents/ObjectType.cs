@@ -18,6 +18,7 @@ public enum ObjectType
     ClippingMask,
     OpacityMask,
     ClipGroup,
+    Image,
 }
 
 /// <summary>Tells the <see cref="ObjectType"/> of a shape.</summary>
@@ -38,6 +39,7 @@ public static class ObjectTypes
             EllipseShape => ObjectType.Ellipse,
             PathShape => ObjectType.Path,
             TextShape => ObjectType.Text,
+            ImageShape => ObjectType.Image,
             _ => ObjectType.Rectangle,
         };
     }

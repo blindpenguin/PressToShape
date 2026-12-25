@@ -15,12 +15,14 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
     private readonly ZoomViewModel _zoom;
 
     private readonly PathEditor? _pathEditing;
+    private readonly ImageImport? _images;
 
     /// <param name="state">The editor state.</param>
     /// <param name="localizer">Translates the texts.</param>
     /// <param name="fitToWindow">Fits the artboard to the window.</param>
     /// <param name="pathEditing">The path operations, to show a text while one runs in the background. Optional.</param>
-    public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null)
+    /// <param name="images">The image import, to show the same text while pictures are read. Optional.</param>
+    public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null, ImageImport? images = null)
         : base(localizer)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
@@ -30,6 +32,16 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
         GridSpacingField.SetValue(_state.Snapping.GridSpacing);
         _state.Snapping.Changed += OnSnappingChanged;
         _pathEditing = pathEditing;
+        _images = images;
+        if (images is not null)
+        {
+            images.BusyChanged += (_, _) =>
+            {
+                OnPropertyChanged(nameof(IsBusy));
+                OnPropertyChanged(nameof(BusyText));
+            };
+        }
+
         _state.LiveResults.BusyChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(IsBusy));
@@ -45,8 +57,8 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
         }
     }
 
-    /// <summary>Whether a path operation or the result of a live shape is being computed in the background.</summary>
-    public bool IsBusy => _pathEditing?.IsBusy == true || _state.LiveResults.IsBusy;
+    /// <summary>Whether pictures, a path operation or the result of a live shape are being worked on in the background.</summary>
+    public bool IsBusy => _pathEditing?.IsBusy == true || _images?.IsBusy == true || _state.LiveResults.IsBusy;
 
     /// <summary>The translated text shown while <see cref="IsBusy"/>.</summary>
     public string BusyText => Localizer.T("Working…");

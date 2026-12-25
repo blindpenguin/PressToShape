@@ -184,7 +184,7 @@ public class EditorShellViewModelRingTests
         shell.Canvas.Ring!.Open(RingMenuMode.Selection, 0, 0);
 
         Assert.True(shell.Canvas.Ring.IsOpen);
-        Assert.Equal(7, shell.Canvas.Ring.Slots.Count);
+        Assert.Equal(8, shell.Canvas.Ring.Slots.Count);
     }
 
     [Fact]

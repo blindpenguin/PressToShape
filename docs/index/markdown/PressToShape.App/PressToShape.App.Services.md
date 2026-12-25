@@ -85,7 +85,7 @@ Shows the export dialog as a modal window over the main window.
 
 `internal sealed class AvaloniaFileDialogs : IFileDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:16-99`
+Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:16-144`
 
 The platform's file pickers, opened over the main window. A picker that is not available gives null, which the callers treat like Cancel. A picked file with a local path gives that path. A file without one (Android) gives a reference from the PressToShape.App.Services.StorageFileRegistry, or null if there is no registry.
 
@@ -93,6 +93,8 @@ The platform's file pickers, opened over the main window. A picker that is not a
 
 - `public AvaloniaFileDialogs(Func<TopLevel?> owner, ILocalizer localizer, StorageFileRegistry? registry = null)` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
+- `public Task<IReadOnlyList<string>> PickImagesAsync()` - _(no documentation)_
+- `public Task<IReadOnlyList<string>> PickImportAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - _(no documentation)_
 - `internal FilePickerSaveOptions BuildSaveOptions(string title, string suggestedFileName, string extension, FilePickerFileType fileType)` - The options of the save picker. The default extension is left out when the suggested name has it already, because the Android picker adds it a second time ("plan.p2s.p2s").
@@ -190,6 +192,26 @@ Shows the settings as a modal window over the main window.
 **Relationships**
 
 - Implements `PressToShape.App.Services.ISettingsDialogs`
+
+## AvaloniaSystemClipboard (class)
+
+`internal sealed class AvaloniaSystemClipboard : ISystemClipboard`
+
+Source: `src/PressToShape.App/Services/AvaloniaSystemClipboard.cs:18-97`
+
+The clipboard of the window or view that owner gives.
+
+**Members**
+
+- `public AvaloniaSystemClipboard(Func<TopLevel?> owner, ILocalizer localizer)` - The clipboard of the window or view that owner gives.
+- `public Task WriteMarkerAsync(string id)` - _(no documentation)_
+- `public Task<bool> HasPictureAsync()` - _(no documentation)_
+- `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Implements `PressToShape.App.Services.ISystemClipboard`
 
 ## AvaloniaTextLayouts (class)
 
@@ -291,7 +313,7 @@ Closes the application when it runs with a classic desktop lifetime. Does nothin
 
 `internal sealed class DocumentExporter : IDocumentExporter`
 
-Source: `src/PressToShape.App/Services/DocumentExporter.cs:26-230`
+Source: `src/PressToShape.App/Services/DocumentExporter.cs:26-231`
 
 Exports the artboard. Pictures and PDF are drawn with the drawing code of the canvas, so that they look like the editor shows them; SVG is written from the document.
 
@@ -429,13 +451,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:20-36`
+Source: `src/PressToShape.App/Services/FileServices.cs:23-42`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -452,9 +474,13 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public IExportDialogs? ExportDialogs { get; init; }` - _(no documentation)_
 - `public IDocumentExporter? DocumentExporter { get; init; }` - Makes the exported files. null draws with Avalonia, tests pass a fake.
 - `public IDocumentSettingsDialogs? DocumentSettingsDialogs { get; init; }` - Shows the Document Settings dialog. null where there is none: the menu item is then disabled.
+- `public IPictureImporter? PictureImporter { get; init; }` - Turns files into pictures. null uses SkiaSharp, tests pass their own.
+- `public ISystemClipboard? SystemClipboard { get; init; }` - The clipboard of the system, for pasting pictures. null keeps Paste to the copied objects.
+- `public ICamera? Camera { get; init; }` - The camera of the device, or null where photos are not taken.
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Services.ICamera`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentSettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IExportDialogs`
@@ -463,9 +489,11 @@ What the file actions need from the outside: settings, files, file pickers and m
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.INewDocumentDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
 - Depends on (constructor) `PressToShape.App.Services.ISettingsDialogs`
+- Depends on (constructor) `PressToShape.App.Services.ISystemClipboard`
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextOutliner`
@@ -547,6 +575,25 @@ Lets view models close the application without referencing Avalonia types.
 - Injected into `PressToShape.App.ViewModels.Desktop.DesktopShellViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
+## ICamera (interface)
+
+`internal interface ICamera`
+
+Source: `src/PressToShape.App/Services/ICamera.cs:8-15`
+
+Takes a photo with the camera app of the device.
+
+**Members**
+
+- `public bool IsAvailable { get; }` - Whether there is a camera app. Without one, taking a photo is not offered.
+- `public Task<PictureSource?> TakePhotoAsync()` - The photo, or null if the user cancelled.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.PressToShapeApp.HeadCamera`
+- Implemented by `PressToShape.App.Tests.CameraTests.Camera`
+- Injected into `PressToShape.App.Services.FileServices`
 
 ## IDocumentExporter (interface)
 
@@ -646,7 +693,7 @@ Shows the export dialog: a modal window on the desktop, an overlay inside the la
 
 `internal interface IFileDialogs`
 
-Source: `src/PressToShape.App/Services/IFileDialogs.cs:6-16`
+Source: `src/PressToShape.App/Services/IFileDialogs.cs:7-23`
 
 The file pickers. Each returns a local file path, or null if the user cancelled.
 
@@ -655,6 +702,8 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - `public Task<string?> PickProjectToOpenAsync()` - Lets the user pick a project file (.p2s) to open.
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - Lets the user choose where to save a project file. The suggested name includes the .p2s ending.
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - Lets the user choose where to export the SVG. The suggested name includes the .svg ending.
+- `public Task<IReadOnlyList<string>> PickImagesAsync()` - Lets the user pick pictures to import. Empty if the user cancelled.
+- `public Task<IReadOnlyList<string>> PickImportAsync()` - Lets the user pick drawings and pictures to import into the gallery. Empty if the user cancelled.
 
 **Relationships**
 
@@ -709,6 +758,25 @@ The font families the user can choose for a text. A small interface of ours, so 
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
+## IIncomingPictures (interface)
+
+`internal interface IIncomingPictures`
+
+Source: `src/PressToShape.App/Services/IIncomingPictures.cs:8-18`
+
+Pictures that the platform hands to the app, for example ones shared by another app. They wait here until the layout takes them.
+
+**Members**
+
+- `public EventHandler? Arrived` - Raised when pictures were added.
+- `public bool HasPictures { get; }` - Whether pictures are waiting.
+- `public IReadOnlyList<PictureSource> Take()` - Removes and returns the waiting pictures, the oldest first.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.IncomingPictures`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
 ## IMessageDialogs (interface)
 
 `internal interface IMessageDialogs`
@@ -736,6 +804,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
+- Injected into `PressToShape.App.Workspace.ImageImport`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
@@ -801,6 +870,31 @@ A file that the user picked, seen through the two things the app needs from it: 
 
 - Implemented by `PressToShape.App.Services.PickedStorageFile`
 - Implemented by `PressToShape.App.Tests.FakePickedFile`
+
+## IPictureImporter (interface)
+
+`internal interface IPictureImporter`
+
+Source: `src/PressToShape.App/Services/IPictureImporter.cs:29-36`
+
+Turns the content of a file into a picture as a drawing stores it.
+
+**Members**
+
+- `public Task<PictureImportResult> ImportAsync(byte[] file, CancellationToken cancellation = default(CancellationToken))` - The picture of the file: upright, at most PressToShape.Core.Images.PictureData.MaxSide pixels on a side and without descriptive data. The work runs on a pool thread.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.PictureImporter`
+- Implemented by `PressToShape.App.Tests.CameraTests.Importer`
+- Implemented by `PressToShape.App.Tests.GalleryImageImportTests.Importer`
+- Implemented by `PressToShape.App.Tests.ImageDropTests.Importer`
+- Implemented by `PressToShape.App.Tests.ImageImportTests.FakeImporter`
+- Implemented by `PressToShape.App.Tests.IncomingPicturesTests.Importer`
+- Implemented by `PressToShape.App.Tests.PasteImageTests.Importer`
+- Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
+- Injected into `PressToShape.App.Workspace.ImageImport`
 
 ## IRecoveryDialogs (interface)
 
@@ -878,6 +972,26 @@ Shows the settings window: a modal window on the desktop, an overlay inside the 
 - Implemented by `PressToShape.App.Tests.FakeSettingsDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 
+## ISystemClipboard (interface)
+
+`internal interface ISystemClipboard`
+
+Source: `src/PressToShape.App/Services/ISystemClipboard.cs:11-21`
+
+The clipboard of the system, as far as images need it. Copied objects stay in the app (PressToShape.App.Workspace.ShapeClipboard). The system clipboard only gets a marker then, so that a picture copied before does not count as the newest any more.
+
+**Members**
+
+- `public Task WriteMarkerAsync(string id)` - Replaces the content by the marker of a copy of objects. A clipboard that cannot be written stays as it is.
+- `public Task<bool> HasPictureAsync()` - Whether a picture or picture files are on the clipboard. False if it cannot be read.
+- `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - The picture or the picture files on the clipboard. Empty if there are none or it cannot be read.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaSystemClipboard`
+- Implemented by `PressToShape.App.Tests.PasteImageTests.FakeClipboard`
+- Injected into `PressToShape.App.Services.FileServices`
+
 ## IUriLauncher (interface)
 
 `internal interface IUriLauncher`
@@ -896,6 +1010,25 @@ Opens an address in the system's browser.
 - Implemented by `PressToShape.App.Tests.FakeUriLauncher`
 - Injected into `PressToShape.App.Services.HelpServices`
 - Injected into `PressToShape.App.Services.LinkOpener`
+
+## IncomingPictures (class)
+
+`internal sealed class IncomingPictures : IIncomingPictures`
+
+Source: `src/PressToShape.App/Services/IncomingPictures.cs:8-34`
+
+The queue of the incoming pictures. Used from the UI thread only.
+
+**Members**
+
+- `public EventHandler? Arrived` - _(no documentation)_
+- `public bool HasPictures { get; }` - _(no documentation)_
+- `public void Add(IReadOnlyList<PictureSource> pictures)` - _(no documentation)_
+- `public IReadOnlyList<PictureSource> Take()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IIncomingPictures`
 
 ## LinkOpener (class)
 
@@ -1088,6 +1221,18 @@ The user's answer to the question what to do when the file to save to has change
 - `public SaveAs` - Choose another file.
 - `public Cancel` - Do not save.
 
+## PickedPictures (class)
+
+`internal static class PickedPictures`
+
+Source: `src/PressToShape.App/Services/PickedPictures.cs:9-32`
+
+Picture sources for files that the system hands over as objects: from the clipboard or a drop.
+
+**Members**
+
+- `public PictureSource Source(IStorageFile file)` - _(no documentation)_
+
 ## PickedStorageFile (class)
 
 `internal sealed class PickedStorageFile : IPickedFile`
@@ -1106,6 +1251,70 @@ A file from the platform's file picker, as an PressToShape.App.Services.IPickedF
 **Relationships**
 
 - Implements `PressToShape.App.Services.IPickedFile`
+
+## PictureImportError (enum)
+
+`internal enum PictureImportError`
+
+Source: `src/PressToShape.App/Services/IPictureImporter.cs:8-18`
+
+Why a file cannot become a picture of a drawing.
+
+**Members**
+
+- `public Unsupported` - The content is not a PNG, JPEG or WebP file.
+- `public Damaged` - The content starts like a picture but cannot be decoded.
+- `public TooLarge` - The file or the picture is larger than the app accepts, or there is not enough memory for it.
+
+## PictureImportResult (record)
+
+`internal readonly record PictureImportResult : IEquatable<PictureImportResult>`
+
+Source: `src/PressToShape.App/Services/IPictureImporter.cs:21-26`
+
+A picture, or why there is none.
+
+**Members**
+
+- `public PictureImportResult(PictureData? Picture, PictureImportError? Error)` - A picture, or why there is none.
+- `public PictureImportError? Error { get; init; }` - _(no documentation)_
+- `public PictureData? Picture { get; init; }` - _(no documentation)_
+- `public PictureImportResult Success(PictureData picture)` - _(no documentation)_
+- `public PictureImportResult Failure(PictureImportError error)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Images.PictureData`
+
+## PictureImporter (class)
+
+`internal sealed class PictureImporter : IPictureImporter`
+
+Source: `src/PressToShape.App/Services/PictureImporter.cs:13-166`
+
+Imports pictures with SkiaSharp. A file that is upright and small enough keeps its bytes, only without its descriptive data, so it loses no quality. Another one is decoded, turned, scaled and encoded again in its own format.
+
+**Members**
+
+- `public int MaxFileBytes` - The largest file that is looked at, in bytes.
+- `public int MaxSourceSide` - The largest width or height of a picture that is decoded to be scaled down.
+- `public Task<PictureImportResult> ImportAsync(byte[] file, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IPictureImporter`
+
+## PictureSampler (class)
+
+`internal static class PictureSampler`
+
+Source: `src/PressToShape.App/Services/PictureSampler.cs:11-55`
+
+Reads the color of a picture as an image shows it.
+
+**Members**
+
+- `public Color? ColorAt(ImageShape image, double x, double y)` - The color of the image at a point of the document, with crop, flip and rotation applied. null where the picture is fully transparent, and for a picture that cannot be decoded. A point outside the box takes the nearest pixel of the edge.
 
 ## StorageFileRegistry (class)
 

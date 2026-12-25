@@ -35,9 +35,11 @@ internal sealed class AppearanceEditor
             return;
         }
 
+        // An image keeps no fill and no stroke, so it is compared after the paste: it may already look the same.
         var replacements = Targets()
-            .Where(shape => shape.Appearance != appearance)
-            .ToDictionary(shape => shape.Id, shape => shape with { Appearance = appearance });
+            .Select(shape => (Old: shape, New: shape with { Appearance = appearance }))
+            .Where(pair => pair.New.Appearance != pair.Old.Appearance)
+            .ToDictionary(pair => pair.Old.Id, pair => pair.New);
         if (replacements.Count > 0)
         {
             _state.Edit(HistoryStepType.PasteAppearance, document => document.UpdateShapes(replacements));

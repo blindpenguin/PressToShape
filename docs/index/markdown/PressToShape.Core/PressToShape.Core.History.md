@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-327`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-333`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -150,3 +150,5 @@ What a step of the history did. The app turns each value into a translated name.
 - `public ChangeStrokeDash` - The dashes of strokes were changed.
 - `public StrokeToPath` - _(no documentation)_
 - `public SimplifyPath` - _(no documentation)_
+- `public ImportImage` - Pictures were imported as images.
+- `public CropImage` - The visible part of an image was changed.

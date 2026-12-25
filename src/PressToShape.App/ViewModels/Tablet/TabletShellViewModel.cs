@@ -18,7 +18,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// in-layout message dialog to what every shell has (see <see cref="EditorShellViewModel"/>). The Back button goes through
 /// <see cref="RequestBackAsync"/>.
 /// </summary>
-internal sealed class TabletShellViewModel : EditorShellViewModel
+internal sealed partial class TabletShellViewModel : EditorShellViewModel
 {
     private readonly IAppShutdown _shutdown;
     private readonly ILocalizer _localizer;
@@ -43,7 +43,8 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <param name="documentSettingsHost">Holds the Document Settings dialog that the layout shows.</param>
     /// <param name="oldCopies">The recovery copies of earlier versions, which become drawings at the start.</param>
     /// <param name="takeResume">Gives the <see cref="ResumeState"/> text the platform kept, or <c>null</c>.</param>
-    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null)
+    /// <param name="incoming">The pictures the platform hands over, or <c>null</c> where there are none.</param>
+    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null)
         : base(localizer, services, showRulersByDefault: false, handleLayout: HandleLayout.Touch)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
@@ -60,7 +61,9 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
             {
                 await FileService.SaveCopyAsync();
                 return false;
-            })));
+            })),
+            services.Camera is { IsAvailable: true } ? TakePhotoCommand : null);
+        _camera = services.Camera;
         _localizer = localizer;
         _library = library ?? throw new ArgumentNullException(nameof(library));
         _oldCopies = oldCopies;
@@ -70,7 +73,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         _saver = new DrawingSaver(State, library, TextMeasurer, time, services.Messages, localizer);
         Gallery = new GalleryViewModel(
             localizer, library, services.Files, services.Dialogs, services.Messages, dialogs,
-            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync);
+            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter);
         FileService.NameWithoutFile = () => _saver.Name;
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel, new AsyncRelayCommand(() => GuardAsync(CloseDrawingAsync)));
         // The panel and the column live as long as the shell, so this subscription is never removed.
@@ -79,10 +82,12 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
             if (e.PropertyName == nameof(ActionsPanelViewModel.IsOpen) && Actions.IsOpen)
             {
                 Column.CloseFlyouts();
+                TakePhotoCommand.NotifyCanExecuteChanged();
             }
         };
         Canvas.PropertyChanged += OnCanvasSized;
-        StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
+        StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing, Images);
+        AttachIncoming(incoming, services.PictureImporter);
     }
 
     public TabletToolbarViewModel Toolbar { get; }
@@ -160,6 +165,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <summary>Saves the drawing and lets go of the old copies, when this shell is replaced by another one in the same process.</summary>
     public override void ReleaseAutosave()
     {
+        DetachIncoming();
         FlushAutosave();
         _saver.Stop();
         Gallery.ReleaseCopies();
@@ -204,6 +210,10 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         {
             await ReportFailureAsync();
         }
+
+        // Pictures that were shared to start the app have been waiting.
+        _ready = true;
+        ReceiveWaiting();
     }
 
     /// <summary>New: asks for the size, closes the open drawing and shows an empty one.</summary>
@@ -378,6 +388,8 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         {
             _switching = false;
         }
+
+        ReceiveWaiting();
     }
 
     // Returns false when the drawing cannot be saved and the user wants to stay with it.
@@ -472,6 +484,11 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         if (Column.HasOpenFlyout)
         {
             Column.CloseFlyouts();
+            return Task.FromResult(false);
+        }
+
+        if (Canvas.CropBar?.TryCancel() == true)
+        {
             return Task.FromResult(false);
         }
 

@@ -221,7 +221,7 @@ _(no documentation)_
 - `public void Read_VersionOneFile_HasNoGuides()` - _(no documentation)_
 - `public void Read_DamagedGuides_AreSkippedAndTheRestLoads()` - _(no documentation)_
 - `public void Read_GuidesEntryNull_MeansNoGuides()` - _(no documentation)_
-- `public void FormatVersion_StaysTwo_AndANewerFileStillGivesTheError()` - _(no documentation)_
+- `public void FormatVersion_IsThreeForImages_AndANewerFileStillGivesTheError()` - _(no documentation)_
 - `public void SvgExport_IgnoresGuides()` - _(no documentation)_
 - `public void WriteThenRead_ShapesAndPaletteAreUnaffectedByGuides()` - _(no documentation)_
 

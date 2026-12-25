@@ -16,7 +16,9 @@ namespace PressToShape.Android
         protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
         {
             return base.CustomizeAppBuilder(builder)
-            .WithInterFont();
+            .WithInterFont()
+            // A picture of 4096 pixels is some 60 MB as a texture. With the small default cache every frame uploads it again.
+            .With(new SkiaOptions { MaxGpuResourceSizeBytes = 384L * 1024 * 1024 });
         }
     }
 }

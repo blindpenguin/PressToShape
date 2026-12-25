@@ -26,9 +26,13 @@ The filled brush stroke being drawn, and the ring at the pointer of the Brush.
 **Members**
 
 - `public StyledProperty<ScreenBrushStroke?> BrushStrokeProperty` - _(no documentation)_
+- `public StyledProperty<CropOverlay?> CropOverlayProperty` - _(no documentation)_
 - `public StyledProperty<ScreenBrushRing?> BrushRingProperty` - _(no documentation)_
+- `public CropOverlay? CropOverlay { get; set; }` - _(no documentation)_
+- `public StyledProperty<IBrush?> ImagePlaceholderBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> BrushCursorBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> BrushCursorHaloBrushProperty` - _(no documentation)_
+- `public IBrush? ImagePlaceholderBrush { get; set; }` - _(no documentation)_
 - `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
 - `public ScreenBrushStroke? BrushStroke { get; set; }` - _(no documentation)_
 - `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
@@ -244,6 +248,19 @@ The brush for a paint on a shape whose box is given in the coordinates that are 
 
 - `public IImmutableBrush? Create(Paint? paint, Rect box, Point origin = default(Point))` - The brush, or null for no paint.
 - `public IImmutableBrush? CreateSwatch(Paint? paint)` - A brush for a swatch of any size: a gradient relative to the area that is painted, without the turn of a radial one.
+
+## PictureBitmaps (class)
+
+`internal static class PictureBitmaps`
+
+Source: `src/PressToShape.App/Controls/PictureBitmaps.cs:20-52`
+
+The decoded bitmaps of the pictures, decoded once for as long as the picture lives. Static state for the same reason as the memo of the live shapes: the drawing code of canvas and export is static. A bitmap is null for a picture that cannot be decoded.
+
+**Members**
+
+- `public Task<Bitmap?> LoadAsync(PictureData picture)` - The bitmap of the picture. It is decoded on a pool thread, so waiting for it never needs the UI thread.
+- `public Task LoadAllAsync(Document document)` - Decodes every picture that the visible layers show.
 
 ## PictureControl (class)
 

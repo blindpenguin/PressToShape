@@ -310,6 +310,51 @@ Turns a text into the closed contours of its glyphs. The app implements this wit
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 
+## ImageCrop (record)
+
+`public sealed record ImageCrop : IEquatable<ImageCrop>`
+
+Source: `src/PressToShape.Core/Shapes/ImageCrop.cs:9-39`
+
+The part of a picture that an image shows, as fractions of the picture: the left and the top edge of the picture are 0, the right and the bottom edge are 1. The fractions are of the stored picture, so a flipped image shows the same part mirrored.
+
+**Members**
+
+- `public ImageCrop(double left, double top, double right, double bottom)` - _(no documentation)_
+- `public ImageCrop Full { get; }` - The whole picture.
+- `public double Left { get; }` - _(no documentation)_
+- `public double Top { get; }` - _(no documentation)_
+- `public double Right { get; }` - _(no documentation)_
+- `public double Bottom { get; }` - _(no documentation)_
+- `public double Width { get; }` - The visible width as a fraction of the picture's width.
+- `public double Height { get; }` - The visible height as a fraction of the picture's height.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.CropSession`
+- Injected into `PressToShape.App.Workspace.ScreenImage`
+
+## ImageShape (record)
+
+`public sealed record ImageShape : Shape, IEquatable<ImageShape>`
+
+Source: `src/PressToShape.Core/Shapes/ImageShape.cs:10-42`
+
+A picture placed in the drawing. The box holds the visible part of the picture (see PressToShape.Core.Shapes.ImageShape.Crop), stretched to the box. An image has no fill and no stroke: of its appearance only the opacity is used, and a fill or stroke that is set is dropped.
+
+**Members**
+
+- `public ImageShape()` - _(no documentation)_
+- `public PictureData Picture { get; init; }` - _(no documentation)_
+- `public ImageCrop Crop { get; init; }` - The part of the picture that is shown. The default is the whole picture.
+- `public bool IsFlipped { get; init; }` - Whether the picture is shown mirrored left to right, before the rotation.
+- `public Appearance Appearance { get; init; }` - Fill, stroke and opacity.
+- `protected bool ContainsLocal(double x, double y)` - Whether the point lies inside the shape's geometry before any rotation is applied.
+
+**Relationships**
+
+- Inherits `PressToShape.Core.Shapes.Shape`
+
 ## LaidOutLine (record)
 
 `public readonly record LaidOutLine : IEquatable<LaidOutLine>`
@@ -750,6 +795,7 @@ A drawable shape with a position, a size and an appearance. Immutable: change it
 
 - Inherited by `PressToShape.Core.Shapes.EllipseShape`
 - Inherited by `PressToShape.Core.Shapes.GroupShape`
+- Inherited by `PressToShape.Core.Shapes.ImageShape`
 - Inherited by `PressToShape.Core.Shapes.PathShape`
 - Inherited by `PressToShape.Core.Shapes.RectangleShape`
 - Inherited by `PressToShape.Core.Shapes.TextShape`
@@ -774,13 +820,13 @@ Turns shapes into paths without changing how they look, so they can be edited no
 
 `public static class ShapeMirroring`
 
-Source: `src/PressToShape.Core/Shapes/ShapeMirroring.cs:7-66`
+Source: `src/PressToShape.Core/Shapes/ShapeMirroring.cs:7-67`
 
 Mirrors a single shape left to right in its own frame, before its rotation.
 
 **Members**
 
-- `public Shape MirrorX(Shape shape)` - The shape mirrored on the vertical axis through the middle of its own, unrotated box. The box, the rotation, the id, the appearance but for the geometry of gradients, the name and the flags stay as they are, so the caller decides where the shape sits and how it is turned. A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the same, and a text is not mirrored, because its glyphs must stay readable.
+- `public Shape MirrorX(Shape shape)` - The shape mirrored on the vertical axis through the middle of its own, unrotated box. The box, the rotation, the id, the appearance but for the geometry of gradients, the name and the flags stay as they are, so the caller decides where the shape sits and how it is turned. A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the same, an image shows its picture mirrored, and a text is not mirrored, because its glyphs must stay readable.
 
 ## SolidPaint (record)
 

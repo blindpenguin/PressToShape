@@ -134,6 +134,8 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 
 26. **A drawing library on the tablet** (spec `tablet-gallery`): the tablet keeps its drawings in the app's data folder, one folder per drawing with a plain `.p2s` file, a small `info.json` and a thumbnail, and saves them by itself. A gallery is the start screen; there is no Open or Save, only Import and Save a Copy. No database: listing reads only the info files. The desktop keeps its files, its Save command and its recovery copies. Chosen by the owner.
 
+27. **Pictures inside the drawing** (spec `image-import`): an image is an `ImageShape`, its PNG, JPEG or WebP data stored once in the `.p2s` file (format version 3, only when there are pictures), so a drawing stays one file. Import limits the longer side to 4096 px and removes metadata; decoding and re-encoding use SkiaSharp, which Avalonia already ships. The Android head raises Skia's GPU cache to 384 MB, without which dragging with several large photos on the tablet fell to about 7 frames per second. Chosen by the owner, except the cache size, which was measured during implementation.
+
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.
 - The Android app is run on a real tablet over `adb`, not on an emulator (the development machine cannot run one). `adb` can inject only one finger, so two-finger gestures, stylus use and the feel of touch sizes are checked by the owner. Portrait orientation is not a goal: the layout is made and checked for landscape.

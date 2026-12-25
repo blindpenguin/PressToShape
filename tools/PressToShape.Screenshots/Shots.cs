@@ -42,6 +42,12 @@ internal static class Shots
             _ = shell.Simplification.StartAsync();
         }),
         new("files-document-settings", "landscape.p2s", Dialog: DocumentSettingsDialog),
+        new("images-crop", "image.p2s", shell =>
+        {
+            Select("Photo")(shell);
+            shell.State.BeginCrop();
+            shell.State.SetCropFrame(new ImageCrop(0.15, 0.1, 0.9, 0.85));
+        }),
     ];
 
     private static Window ExportDialog(DesktopShellViewModel shell) => new ExportWindow

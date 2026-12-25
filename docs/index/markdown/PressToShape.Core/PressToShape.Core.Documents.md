@@ -225,6 +225,19 @@ The direction of a guide line.
 - `public Horizontal` - A line across the drawing at a y position.
 - `public Vertical` - A line up and down the drawing at an x position.
 
+## ImageOperations (class)
+
+`public static class ImageOperations`
+
+Source: `src/PressToShape.Core/Documents/ImageOperations.cs:9-66`
+
+The commands on images. The result is a new document, the input is never changed.
+
+**Members**
+
+- `public ImageShape Crop(ImageShape image, ImageCrop crop)` - The image showing another part of its picture. Every pixel stays where it is on the screen: the box shrinks or grows around the pixels that are shown before and after, also for a turned or flipped image.
+- `public Document SetCrop(Document document, Guid imageId, ImageCrop crop)` - Returns a document in which the image shows this part of its picture, see PressToShape.Core.Documents.ImageOperations.Crop. Returns the same document if it does already.
+
 ## Layer (record)
 
 `public sealed record Layer : IEquatable<Layer>`
@@ -330,7 +343,7 @@ Gives every object of a document a number that tells it apart from the others of
 
 `public enum ObjectType`
 
-Source: `src/PressToShape.Core/Documents/ObjectType.cs:8-21`
+Source: `src/PressToShape.Core/Documents/ObjectType.cs:8-22`
 
 What the user sees an object as. Objects are numbered per type.
 
@@ -347,12 +360,13 @@ What the user sees an object as. Objects are numbered per type.
 - `public ClippingMask` - _(no documentation)_
 - `public OpacityMask` - _(no documentation)_
 - `public ClipGroup` - _(no documentation)_
+- `public Image` - _(no documentation)_
 
 ## ObjectTypes (class)
 
 `public static class ObjectTypes`
 
-Source: `src/PressToShape.Core/Documents/ObjectType.cs:24-44`
+Source: `src/PressToShape.Core/Documents/ObjectType.cs:25-46`
 
 Tells the PressToShape.Core.Documents.ObjectType of a shape.
 

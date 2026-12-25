@@ -1,4 +1,7 @@
+using System.Linq;
+using System.Threading.Tasks;
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.View;
@@ -13,10 +16,18 @@ namespace PressToShape.Android;
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,
+    Exported = true,
+    // One activity: a share goes to the drawing that is open, not to a second copy of the app.
+    LaunchMode = LaunchMode.SingleTask,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
+[IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
+[IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
 public class MainActivity : AvaloniaMainActivity
 {
     private const string ResumeKey = "resume";
+    private const int PhotoRequest = 0x5043;
+
+    private TaskCompletionSource<SharedPicture?>? _photo;
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
@@ -24,6 +35,8 @@ public class MainActivity : AvaloniaMainActivity
         if (Avalonia.Application.Current is PressToShapeApp starting)
         {
             starting.ResumeState = savedInstanceState?.GetString(ResumeKey);
+            // The layout also reads whether there is a camera.
+            starting.TakePhoto = Camera.IsAvailable(this) ? TakePhotoAsync : null;
         }
 
         base.OnCreate(savedInstanceState);
@@ -33,6 +46,67 @@ public class MainActivity : AvaloniaMainActivity
         {
             app.ExitRequested = Finish;
         }
+
+        // An intent is handled once: not again when the activity is created anew, or started from the list of recent apps.
+        if (savedInstanceState is null && Intent is { } intent && !intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory))
+        {
+            Receive(intent);
+        }
+    }
+
+    protected override void OnNewIntent(Intent? intent)
+    {
+        base.OnNewIntent(intent);
+        if (intent is not null)
+        {
+            Receive(intent);
+        }
+    }
+
+    private Task<SharedPicture?> TakePhotoAsync()
+    {
+        _photo?.TrySetResult(null);
+        _photo = new TaskCompletionSource<SharedPicture?>();
+        var task = _photo.Task;
+        Camera.Start(this, PhotoRequest);
+        return task;
+    }
+
+    protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
+    {
+        base.OnActivityResult(requestCode, resultCode, data);
+        if (requestCode != PhotoRequest)
+        {
+            return;
+        }
+
+        var photo = Camera.Finish(this, resultCode);
+        if (_photo is { } waiting)
+        {
+            _photo = null;
+            waiting.TrySetResult(photo);
+        }
+        else if (photo is not null)
+        {
+            // Android ended the app while the camera was open: the photo arrives like a shared picture.
+            (Avalonia.Application.Current as PressToShapeApp)?.ReceivePictures([photo]);
+        }
+    }
+
+    // The permission to read is temporary, so the content is read at once, off the UI thread.
+    private void Receive(Intent intent)
+    {
+        var uris = SharedPictures.UrisOf(intent);
+        if (uris.Count == 0 || ContentResolver is not { } resolver)
+        {
+            return;
+        }
+
+        _ = Task.Run(() =>
+        {
+            var pictures = uris.Select(uri => SharedPictures.Read(resolver, uri)).ToList();
+            RunOnUiThread(() => (Avalonia.Application.Current as PressToShapeApp)?.ReceivePictures(pictures));
+        });
     }
 
     protected override void OnSaveInstanceState(Bundle outState)

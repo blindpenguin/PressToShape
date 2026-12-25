@@ -26,7 +26,11 @@ internal sealed partial class EditorState
     [ObservableProperty] public partial Guid? StopShapeId { get; set; }
 
     // The stop belonged to the old selection: Delete must not remove it from a shape that is selected again later.
-    partial void OnSelectedShapeIdsChanged(ImmutableArray<Guid> value) => StopShapeId = null;
+    partial void OnSelectedShapeIdsChanged(ImmutableArray<Guid> value)
+    {
+        StopShapeId = null;
+        CancelCrop();
+    }
 
     partial void OnGradientSlotChanged(PaintSlot value) => SelectedStop = 0;
 }

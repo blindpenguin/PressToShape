@@ -18,7 +18,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// </summary>
 internal sealed partial class ActionsPanelViewModel : ViewModelBase
 {
-    public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null, ICommand? saveCopy = null)
+    public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null, ICommand? saveCopy = null, ICommand? takePhoto = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -40,6 +40,9 @@ internal sealed partial class ActionsPanelViewModel : ViewModelBase
             bar.Changed += (_, _) => barItem.RefreshChecked();
         }
 
+        // Offered only where there is a camera.
+        MenuItemViewModel[] photo = takePhoto is null ? [] : [Item(N("Take _Photo"), takePhoto)];
+
         ActionsTabViewModel Tab(Func<ILocalizer, string> title, params ActionsSectionDefinition[] sections) => new(localizer, title, Close, sections);
 
         Tabs =
@@ -48,10 +51,12 @@ internal sealed partial class ActionsPanelViewModel : ViewModelBase
                 l => l.T("_File"),
                 new(
                     l => l.T("Document"),
-                    Item(N("_New"), files.New),
+                    [Item(N("_New"), files.New),
                     Item(N("Save a _Copy…"), saveCopy),
+                    Item(N("Import _Image…"), files.ImportImage),
+                    .. photo,
                     Item(N("_Export…"), files.Export),
-                    Item(N("_Document Settings…"), files.DocumentSettings)),
+                    Item(N("_Document Settings…"), files.DocumentSettings)]),
                 new(l => l.T("App"), Item(N("Pre_ferences…"), preferences)),
                 new(l => l.T("Language"), MenuItemViewModel.LanguageItems(localizer))),
             Tab(

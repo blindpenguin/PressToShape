@@ -295,6 +295,19 @@ _(no documentation)_
 - `public void Constructor_DamagedValues_GivesTheDefaults()` - _(no documentation)_
 - `public void Step_GrowsWithTheWidth(double width, bool wider, double expected)` - _(no documentation)_
 
+## CameraTests (class)
+
+`public class CameraTests`
+
+Source: `tests/PressToShape.App.Tests/CameraTests.cs:12-61`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Actions_OfferThePhoto_OnlyWithACamera(bool available)` - _(no documentation)_
+- `public Task TakePhoto_AddsItToTheDrawing_AndCancelChangesNothing()` - _(no documentation)_
+
 ## CanvasAreaViewBrushTests (class)
 
 `public sealed class CanvasAreaViewBrushTests`
@@ -1848,6 +1861,59 @@ _(no documentation)_
 - `public void Release_AfterTheArrowReachedItsLimit_EndsTheHold()` - _(no documentation)_
 - `public void Press_OnTheNumber_DoesNotReachTheCanvas()` - _(no documentation)_
 
+## CropControlTests (class)
+
+`public class CropControlTests`
+
+Source: `tests/PressToShape.App.Tests/CropControlTests.cs:15-46`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Bar_IsShownInCropModeAndItsButtonsEndIt()` - _(no documentation)_
+
+## CropSessionTests (class)
+
+`public class CropSessionTests`
+
+Source: `tests/PressToShape.App.Tests/CropSessionTests.cs:9-228`
+
+_(no documentation)_
+
+**Members**
+
+- `public CropSessionTests()` - _(no documentation)_
+- `public void BeginCrop_WithoutOneImage_DoesNothing()` - _(no documentation)_
+- `public void Drag_Corner_MovesTheFrameAndLeavesTheDocument(bool touch)` - _(no documentation)_
+- `public void Drag_Side_MovesOneEdge()` - _(no documentation)_
+- `public void Drag_PastThePicture_StaysInside()` - _(no documentation)_
+- `public void Drag_PastTheOtherEdge_LeavesOnePixel()` - _(no documentation)_
+- `public void Drag_FlippedImage_MovesTheMirroredEdge()` - _(no documentation)_
+- `public void Drag_RotatedImage_FollowsTheTurnedHandles()` - _(no documentation)_
+- `public void Confirm_AppliesOneStepThatUndoes()` - _(no documentation)_
+- `public void Crop_Again_CanShowTheWholePicture()` - _(no documentation)_
+- `public void Confirm_WithoutAChange_AddsNoStep()` - _(no documentation)_
+- `public void Cancel_ChangesNothing()` - _(no documentation)_
+- `public void Abort_DuringADrag_RestoresTheFrame()` - _(no documentation)_
+- `public void Press_AwayFromTheHandles_KeepsTheSelectionAndTheMode()` - _(no documentation)_
+- `public void Crop_IsDiscarded_WhenSomethingElseChanges(string what)` - _(no documentation)_
+
+## CropViewTests (class)
+
+`public class CropViewTests`
+
+Source: `tests/PressToShape.App.Tests/CropViewTests.cs:11-81`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CropImageCommand_StartsCropModeWithBarAndOverlay()` - _(no documentation)_
+- `public void KeyPressed_InCropMode_EndsIt(bool confirm)` - _(no documentation)_
+- `public void KeyPressed_ArrowInCropMode_DoesNotMoveTheImage()` - _(no documentation)_
+- `public void Scene_InCropMode_LeavesOutTheImageAlsoInsideAGroup()` - _(no documentation)_
+
 ## CursorImageFilesTests (class)
 
 `public class CursorImageFilesTests`
@@ -2176,6 +2242,25 @@ _(no documentation)_
 - `public void Render_GuidesDrawn_DoesNotThrow()` - _(no documentation)_
 - `public void Render_WithoutADocument_DrawsNothingAndDoesNotThrow()` - _(no documentation)_
 - `public void Properties_Default_GridIsOffWithSpacingTenAndNoGuides()` - _(no documentation)_
+
+## DocumentCanvasControlImageTests (class)
+
+`public class DocumentCanvasControlImageTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlImageTests.cs:22-172`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Render_Image_DrawsThePicture()` - _(no documentation)_
+- `public Task Render_Flipped_MirrorsThePicture()` - _(no documentation)_
+- `public Task Render_Cropped_StretchesTheShownPartToTheBox()` - _(no documentation)_
+- `public Task Render_Turned_TurnsThePicture()` - _(no documentation)_
+- `public Task Render_ImageAsClippingMask_ShowsTheContentInItsBox()` - _(no documentation)_
+- `public Task Render_DamagedPicture_DrawsThePlaceholder()` - _(no documentation)_
+- `public Task Render_CropMode_DimsWhatIsCutOff()` - _(no documentation)_
+- `public void Export_Png_HoldsThePicture()` - _(no documentation)_
 
 ## DocumentCanvasControlMaskTests (class)
 
@@ -2962,6 +3047,23 @@ _(no documentation)_
 - `public Task Preview_Fails_SaysSoAndExportStaysPossible()` - _(no documentation)_
 - `public Task Stop_CancelsTheWaitingPreview()` - _(no documentation)_
 
+## EyedropperImageTests (class)
+
+`public class EyedropperImageTests`
+
+Source: `tests/PressToShape.App.Tests/EyedropperImageTests.cs:12-105`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Pick_Image_TakesThePixelAtThePoint()` - _(no documentation)_
+- `public void Pick_FlippedImage_TakesTheMirroredPixel()` - _(no documentation)_
+- `public void Pick_CroppedImage_TakesThePixelOfTheShownPart()` - _(no documentation)_
+- `public void Pick_RotatedImage_TakesThePixelUnderThePoint()` - _(no documentation)_
+- `public void Pick_TransparentPart_TakesWhatLiesBelow()` - _(no documentation)_
+- `public void Pick_ImageInAMirror_TakesThePixelOrWhatLiesBelow(double x, bool onPicture)` - _(no documentation)_
+
 ## EyedropperTests (class)
 
 `public class EyedropperTests`
@@ -3085,7 +3187,7 @@ _(no documentation)_
 
 `internal sealed class FakeExportDialogs : IExportDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:100-119`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:111-130`
 
 Chooses a format in the export dialog and confirms it, or cancels.
 
@@ -3105,7 +3207,7 @@ Chooses a format in the export dialog and confirms it, or cancels.
 
 `internal sealed class FakeFileDialogs : IFileDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-97`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-108`
 
 Returns queued answers instead of showing pickers, and records what it was asked.
 
@@ -3118,6 +3220,10 @@ Returns queued answers instead of showing pickers, and records what it was asked
 - `public List<string> SuggestedExportNames { get; }` - _(no documentation)_
 - `public int OpenCount { get; private set; }` - _(no documentation)_
 - `public Exception? Failure { get; set; }` - _(no documentation)_
+- `public Queue<string[]> ImageAnswers { get; }` - _(no documentation)_
+- `public Task<IReadOnlyList<string>> PickImagesAsync()` - _(no documentation)_
+- `public Queue<string[]> ImportAnswers { get; }` - For an import of several files. Without one, the next open answer is the one file that is picked.
+- `public Task<IReadOnlyList<string>> PickImportAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
 - `public List<ExportFormat> AskedFormats { get; }` - _(no documentation)_
@@ -3168,7 +3274,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:122-157`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:133-168`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3260,7 +3366,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:202-243`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:213-254`
 
 A settings window that stays open until the test closes it.
 
@@ -3351,6 +3457,20 @@ Records the addresses instead of opening a browser.
 **Relationships**
 
 - Implements `PressToShape.App.Services.IUriLauncher`
+
+## GalleryImageImportTests (class)
+
+`public class GalleryImageImportTests`
+
+Source: `tests/PressToShape.App.Tests/GalleryImageImportTests.cs:14-66`
+
+_(no documentation)_
+
+**Members**
+
+- `public GalleryImageImportTests()` - _(no documentation)_
+- `public Task Import_Picture_MakesADrawingInItsSizeNamedAfterTheFile()` - _(no documentation)_
+- `public Task Import_Mixed_EachBecomesADrawingAndFailuresAreNamed()` - _(no documentation)_
 
 ## GalleryViewModelTests (class)
 
@@ -3994,6 +4114,77 @@ _(no documentation)_
 - `public void MoreThanTheLimit_KeepsAtMostOneHundredOneRows()` - _(no documentation)_
 - `public void Names_AreTranslatedAndFollowALanguageSwitch()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## ImageDropTests (class)
+
+`public class ImageDropTests`
+
+Source: `tests/PressToShape.App.Tests/ImageDropTests.cs:12-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public ImageDropTests()` - _(no documentation)_
+- `public Task DropPictures_CentersTheImageOnTheDropPoint()` - _(no documentation)_
+- `public Task DropPictures_FileThatIsNoPicture_IsNamed()` - _(no documentation)_
+
+## ImageEditingTests (class)
+
+`public class ImageEditingTests`
+
+Source: `tests/PressToShape.App.Tests/ImageEditingTests.cs:13-121`
+
+_(no documentation)_
+
+**Members**
+
+- `public TheoryData<IReadOnlyList<Shape>> WithImage { get; }` - _(no documentation)_
+- `public void Resize_CornerOfSelectionWithImage_KeepsProportionsUnlessShift(IReadOnlyList<Shape> shapes)` - _(no documentation)_
+- `public void Resize_SideOfSelectionWithImage_Stretches(IReadOnlyList<Shape> shapes)` - _(no documentation)_
+- `public void KeepsProportions_WithoutImage_FollowsShift(bool shift, bool expected)` - _(no documentation)_
+- `public void SetSize_SelectionWithImage_KeepsProportions(IReadOnlyList<Shape> shapes)` - _(no documentation)_
+- `public void SelectionValues_ImageAndShape_TakeFillFromTheShapeOnly()` - _(no documentation)_
+- `public void PasteAppearance_ImageThatLooksTheSame_AddsNoStep()` - _(no documentation)_
+- `public void ShapeCommands_ForImages_AreUnavailable()` - _(no documentation)_
+
+## ImageImportTests (class)
+
+`public class ImageImportTests`
+
+Source: `tests/PressToShape.App.Tests/ImageImportTests.cs:16-151`
+
+_(no documentation)_
+
+**Members**
+
+- `public ImageImportTests()` - _(no documentation)_
+- `internal byte[] Png(int width, int height, int filler = 1)` - _(no documentation)_
+- `public Task ImportAsync_SmallPicture_IsCenteredAtItsSizeAndSelected()` - _(no documentation)_
+- `public Task ImportAsync_PictureLargerThanTheArtboard_IsScaledToFit()` - _(no documentation)_
+- `public Task ImportAsync_SeveralPictures_AreOffsetAndOneStep()` - _(no documentation)_
+- `public Task ImportAsync_SomeFail_ImportsTheRestAndNamesThem()` - _(no documentation)_
+- `public Task ImportAsync_NothingImportable_LeavesTheDocument()` - _(no documentation)_
+- `public Task ImportAsync_PastTheFileLimit_RefusesThePicture()` - _(no documentation)_
+- `public Task ImportAsync_LayerLockedOrHidden_DoesNothing(bool locked, bool hidden)` - _(no documentation)_
+- `public Task ImportAsync_WhileReading_IsBusyAndCountsAsADrag()` - _(no documentation)_
+
+## IncomingPicturesTests (class)
+
+`public class IncomingPicturesTests`
+
+Source: `tests/PressToShape.App.Tests/IncomingPicturesTests.cs:14-104`
+
+_(no documentation)_
+
+**Members**
+
+- `public IncomingPicturesTests()` - _(no documentation)_
+- `public Task Arrive_WithoutAName_TheFailureStillSaysWhat()` - _(no documentation)_
+- `public Task Arrive_BeforeTheLayoutStarted_WaitAndThenMakeOneDrawing()` - _(no documentation)_
+- `public Task Arrive_WithAnOpenDrawing_AreAddedToIt()` - _(no documentation)_
+- `public Task Arrive_WhileADialogIsOpen_WaitUntilItCloses()` - _(no documentation)_
+- `public Task Arrive_NothingReadable_NamesThemAndStaysInTheGallery()` - _(no documentation)_
 
 ## InspectorViewModelTests (class)
 
@@ -4669,7 +4860,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:160-174`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:171-185`
 
 Settings kept in memory.
 
@@ -4726,7 +4917,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-775`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-777`
 
 _(no documentation)_
 
@@ -5508,6 +5699,22 @@ _(no documentation)_
 
 - `public void Fit_Widths_KeepTheCanvasWhileThePanelsCanGiveWay(double available, double left, double right, bool showLeft, double expectedLeft, double expectedRight)` - _(no documentation)_
 
+## PasteImageTests (class)
+
+`public class PasteImageTests`
+
+Source: `tests/PressToShape.App.Tests/PasteImageTests.cs:14-105`
+
+_(no documentation)_
+
+**Members**
+
+- `public PasteImageTests()` - _(no documentation)_
+- `public void Copy_WritesAMarkerOfItsOwn()` - _(no documentation)_
+- `public Task Paste_PictureCopiedAfterTheObjects_ImportsIt()` - _(no documentation)_
+- `public Task Paste_ObjectsCopiedAfterThePicture_PastesThem()` - _(no documentation)_
+- `public Task Paste_NothingCopiedButAPicture_IsEnabledAfterRefreshAndImports()` - _(no documentation)_
+
 ## PathEditingFeaturesTests (class)
 
 `public class PathEditingFeaturesTests`
@@ -5719,6 +5926,21 @@ _(no documentation)_
 - `public void Drag_BackUnderTheThreshold_IsACornerAgain()` - _(no documentation)_
 - `public void Finish_KeepsTheTypesOfTheNodes()` - _(no documentation)_
 - `public void Begin_WithTypedNodes_KeepsTheirTypesThroughFinish()` - _(no documentation)_
+
+## PictureImporterTests (class)
+
+`public class PictureImporterTests`
+
+Source: `tests/PressToShape.App.Tests/PictureImporterTests.cs:11-102`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task ImportAsync_SmallUprightPicture_KeepsItsBytes(SKEncodedImageFormat encoded, PictureFormat format)` - _(no documentation)_
+- `public Task ImportAsync_TurnedPhoto_IsStoredUprightWithoutItsData(int orientation, int width, int height, bool right, bool bottom)` - _(no documentation)_
+- `public Task ImportAsync_LargePicture_IsScaledDown(SKEncodedImageFormat format, int width, int height, int storedWidth, int storedHeight)` - _(no documentation)_
+- `public Task ImportAsync_OtherOrDamagedContent_GivesTheReason()` - _(no documentation)_
 
 ## PoEntry (record)
 
@@ -6423,7 +6645,7 @@ _(no documentation)_
 
 **Members**
 
-- `public void Selection_HasTheSevenSlotsInOrder()` - _(no documentation)_
+- `public void Selection_HasTheEightSlotsInOrder()` - _(no documentation)_
 - `public void Selection_Slots_RunTheCommandsOfTheMenus()` - _(no documentation)_
 - `public void Selection_ArrangeSlot_IsASubmenuWithTheFourArrangeCommands()` - _(no documentation)_
 - `public void EmptyCanvas_HasPasteAndSelectAll()` - _(no documentation)_
@@ -6441,7 +6663,7 @@ _(no documentation)_
 
 **Members**
 
-- `public void RightClickOnAShape_ShowsTheSevenWedgesOfASelection()` - _(no documentation)_
+- `public void RightClickOnAShape_ShowsTheEightWedgesOfASelection()` - _(no documentation)_
 - `public void RightClickOnEmptyCanvas_ShowsTheTwoWedgesOfTheEmptyCanvas()` - _(no documentation)_
 - `public void ClickOnAWedge_RunsItsCommandAndClosesTheRing()` - _(no documentation)_
 - `public void ClickOnAnUnavailableWedge_DoesNothingAndKeepsTheRingOpen()` - _(no documentation)_
@@ -7716,7 +7938,7 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:177-199`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:188-210`
 
 Creates the file services of the shell from fakes.
 

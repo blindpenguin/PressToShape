@@ -46,7 +46,7 @@ public class MenuBarViewModelTests
         public Dictionary<string, SwitchableCommand> ObjectCommandsByName { get; } = new[]
             {
                 "group", "ungroup", "front", "forward", "backward", "back", "lock", "unlock all", "hide", "show all",
-                "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom", "distribute h", "distribute v",
+                "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom", "distribute h", "distribute v", "crop",
             }
             .ToDictionary(name => name, _ => new SwitchableCommand(false));
 
@@ -86,7 +86,8 @@ public class MenuBarViewModelTests
             ObjectCommandsByName["align middle"],
             ObjectCommandsByName["align bottom"],
             ObjectCommandsByName["distribute h"],
-            ObjectCommandsByName["distribute v"]);
+            ObjectCommandsByName["distribute v"],
+            ObjectCommandsByName["crop"]);
 
         private EditMenuCommands EditCommands() => new(
             EditCommandsByName["cut"],
@@ -116,7 +117,8 @@ public class MenuBarViewModelTests
                 new RelayCommand(() => FileCalls.Add("save as")),
                 new RelayCommand(() => FileCalls.Add("export")),
                 new RelayCommand(() => FileCalls.Add("document settings")),
-                path => new RelayCommand(() => FileCalls.Add("recent " + path)));
+                path => new RelayCommand(() => FileCalls.Add("recent " + path)),
+                new RelayCommand(() => FileCalls.Add("import image")));
             Layers = new LayerEditor(State, Localizer);
             Menu = new MenuBarViewModel(State, Shutdown, Localizer, ShownTabs.Add, Panels, () => FitCalls++, files, EditCommands(), ObjectCommands(), new LayerMenuCommands(Layers), PathCommands(), Recent, Undo, Redo, Preferences);
         }
@@ -153,7 +155,7 @@ public class MenuBarViewModelTests
 
         var expected = new[]
         {
-            "New", "Open…", "Save", "Save As…", "Export…", "Document Settings…",
+            "New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…",
             "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)",
             "Properties", "Layers", "History",
             "English", "Deutsch",

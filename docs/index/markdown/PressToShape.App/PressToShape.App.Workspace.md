@@ -61,7 +61,7 @@ The edge or center that the Align commands line up.
 
 `internal sealed class AppearanceEditor`
 
-Source: `src/PressToShape.App/Workspace/AppearanceEditor.cs:10-67`
+Source: `src/PressToShape.App/Workspace/AppearanceEditor.cs:10-69`
 
 Copy Appearance and Paste Appearance: takes the look of one object and gives it to the selected ones.
 
@@ -253,8 +253,8 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 
 - `public RingMenuMode SelectForContextMenu(double x, double y, double grabSize = 10)` - Prepares the selection for the ring menu at this document position, with the same hit rules as a click. A selected object, or a handle of the selection, keeps the selection as it is. Another object that can be selected (a group counts as one object, and inside an entered group a member counts) becomes the only selected one. Empty canvas, and objects that are hidden or locked, clear the selection. Returns which slots the ring shows. The selection changes, but no history step is recorded.
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
-- `public bool HasPendingPick { get; }` - Whether a finger is down that picks when it goes up.
 - `public bool IsRadiusDragging { get; }` - Whether a radius handle is being dragged.
+- `public bool HasPendingPick { get; }` - Whether a finger is down that picks when it goes up.
 - `public bool IsMirrorDragging { get; }` - Whether an axis handle is being dragged.
 - `public void DoubleClicked(double x, double y, InputPointerType inputType = Mouse)` - A double-click at this document position. With the Node tool on a node it changes the type of the node (see PressToShape.App.Workspace.CanvasInteraction.NodeDoubleClicked). With the Select tool on a group it enters the group and selects what is under the pointer; on a shape of an entered group that is a group itself it enters that group. On a text (one that is not inside a group that is not entered) it starts editing the text. On empty space it leaves the entered group by one level. Ends a drag that is in progress without a result.
 - `public void PickPendingPaint()` - Takes the whole paint at the point the finger is down on (a long press). Does nothing without a pending pick.
@@ -287,10 +287,10 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
-- `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
-- `public HandleLayout HandleLayout { get; init; }` - The layout the handles are hit in. It must be the one they are drawn with.
+- `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
+- `public HandleLayout HandleLayout { get; init; }` - The layout the handles are hit in. It must be the one they are drawn with.
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
 - `public GroupShape? SelectedGenerator()` - The one selected generator that can be edited, or null.
 - `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved to this document position. Does nothing without a drag.
@@ -521,6 +521,46 @@ Which number of a generator a stepper changes.
 - `public Rows` - _(no documentation)_
 - `public CircleCount` - _(no documentation)_
 - `public ScatterCount` - _(no documentation)_
+
+## CropOverlay (record)
+
+`internal sealed record CropOverlay : IEquatable<CropOverlay>`
+
+Source: `src/PressToShape.App/Workspace/CropOverlay.cs:14-41`
+
+What the canvas shows in crop mode, in screen pixels.
+
+**Members**
+
+- `public CropOverlay(ScreenShape Whole, ScreenShape Kept, ScreenPolygon Frame, IReadOnlyList<ScreenHandle> Handles)` - What the canvas shows in crop mode, in screen pixels.
+- `public ScreenPolygon Frame { get; init; }` - The outline around the part that stays.
+- `public IReadOnlyList<ScreenHandle> Handles { get; init; }` - Its eight handles.
+- `public ScreenShape Kept { get; init; }` - The part that stays, drawn over it.
+- `public ScreenShape Whole { get; init; }` - The whole picture, drawn faded.
+- `public CropOverlay Build(ImageShape image, ImageCrop crop, double zoomPercent, double originX, double originY)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPolygon`
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenShape`
+
+## CropSession (record)
+
+`internal sealed record CropSession : IEquatable<CropSession>`
+
+Source: `src/PressToShape.App/Workspace/EditorState.Crop.cs:10-10`
+
+Crop mode: the image that is being cropped and the part of its picture that would be shown.
+
+**Members**
+
+- `public CropSession(Guid ImageId, ImageCrop Frame)` - Crop mode: the image that is being cropped and the part of its picture that would be shown.
+- `public ImageCrop Frame { get; init; }` - _(no documentation)_
+- `public Guid ImageId { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.ImageCrop`
 
 ## CursorImages (class)
 
@@ -762,18 +802,22 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public Guid? PenContinuedId { get; set; }` - _(no documentation)_
 - `public TextDefaults TextDefaults { get; set; }` - _(no documentation)_
 - `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
+- `public CropSession? Crop { get; private set; }` - _(no documentation)_
 - `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
 - `public Guid? EnteredGroupId { get; private set; }` - _(no documentation)_
 - `public PaintSlot GradientSlot { get; set; }` - _(no documentation)_
 - `public ImmutableHashSet<NodeRef> SelectedNodes { get; private set; }` - _(no documentation)_
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
+- `public bool CanCrop { get; }` - Whether exactly one image is selected, shown and not locked, and nothing else is going on.
 - `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
 - `public int SelectedStop { get; set; }` - _(no documentation)_
 - `public void RememberTextFormat(TextFormatChange change)` - Remembers the values of a format change for the next text. Call it when the user changes the formatting.
+- `public ImageShape? CroppedImage { get; }` - The image that is being cropped, as the document has it.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
+- `public void BeginCrop()` - Starts crop mode for the selected image. Does nothing when PressToShape.App.Workspace.EditorState.CanCrop is false.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
@@ -781,11 +825,13 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public void ClearGuideSelection()` - Clears the guide selection.
+- `public void SetCropFrame(ImageCrop frame)` - Shows another part while cropping.
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
 - `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
+- `public void ConfirmCrop()` - Applies the crop as one step and ends crop mode. No step if the frame is the one the image has.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
@@ -793,6 +839,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
 - `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
+- `public void CancelCrop()` - Ends crop mode without a change.
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
@@ -875,6 +922,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.CropBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel`
@@ -899,6 +947,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.DocumentSession`
 - Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
+- Injected into `PressToShape.App.Workspace.ImageImport`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`
@@ -1241,7 +1290,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-127`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-129`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1273,6 +1322,34 @@ A node on the screen with the handles that are shown for it.
 
 - Implemented by `PressToShape.App.Workspace.ScreenOverlayNode`
 - Implemented by `PressToShape.App.Workspace.ScreenPathNode`
+
+## ImageImport (class)
+
+`internal sealed class ImageImport`
+
+Source: `src/PressToShape.App/Workspace/ImageImport.cs:25-185`
+
+Puts pictures into the drawing, from wherever they come: each becomes an image on the active layer, all of them as one history step, and they are selected. What cannot be imported is named in one message and leaves the drawing as it was. While it runs, the editor state counts it as a drag in progress, which keeps other edits from running.
+
+**Members**
+
+- `public double Offset` - The distance in document units between pictures that are imported together.
+- `public ImageImport(EditorState state, IPictureImporter importer, IMessageDialogs messages, ILocalizer localizer)` - _(no documentation)_
+- `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.ImageImport.IsBusy changes.
+- `public bool IsBusy { get; private set; }` - _(no documentation)_
+- `public bool CanImport { get; }` - Whether pictures can be imported now: the active layer is visible and not locked, and nothing else is going on.
+- `public Task<bool> ImportAsync(IReadOnlyList<PictureSource> sources, (double X, double Y)? center = null)` - Imports the pictures. Does nothing when PressToShape.App.Workspace.ImageImport.CanImport is false.
+- `public string NameOf(ILocalizer localizer, PictureSource source)` - What to call a picture in a message. A shared file may come without a name.
+- `public string ReasonOf(ILocalizer localizer, PictureImportError error)` - Why a picture was not imported, in the user's language.
+- `internal ImageShape Placed(PictureData picture, Document document, (double X, double Y)? center, double offset)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 
 ## InputPointerType (enum)
 
@@ -2033,6 +2110,32 @@ What a press with the Pen did to the unfinished path.
 - `public ClosedPath` - The press hit the first node of a path with at least three nodes: the path is to be finished as closed.
 - `public FinishedPath` - The press landed on the last node (a double click or double tap): the path is to be finished as open.
 
+## PictureDrawing (class)
+
+`internal static class PictureDrawing`
+
+Source: `src/PressToShape.App/Workspace/PictureDrawing.cs:10-24`
+
+A new drawing that starts from pictures.
+
+**Members**
+
+- `public Document Create(string layerName, IReadOnlyList<PictureData> pictures)` - A drawing with the artboard in the size of the first picture, holding all of them as images.
+
+## PictureSource (record)
+
+`internal sealed record PictureSource : IEquatable<PictureSource>`
+
+Source: `src/PressToShape.App/Workspace/ImageImport.cs:18-18`
+
+A picture that is about to be imported: the name the user knows it by, and how to get its content.
+
+**Members**
+
+- `public PictureSource(string Name, Func<Task<byte[]>> Read)` - A picture that is about to be imported: the name the user knows it by, and how to get its content.
+- `public string Name { get; init; }` - _(no documentation)_
+- `public Func<Task<byte[]>> Read { get; init; }` - _(no documentation)_
+
 ## PresetGroup (record)
 
 `internal sealed record PresetGroup : IEquatable<PresetGroup>`
@@ -2510,6 +2613,27 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
 
+## ScreenImage (record)
+
+`internal sealed record ScreenImage : IEquatable<ScreenImage>`
+
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:58-58`
+
+The picture that fills the box of an image.
+
+**Members**
+
+- `public ScreenImage(PictureData Picture, ImageCrop Crop, bool IsFlipped)` - The picture that fills the box of an image.
+- `public ImageCrop Crop { get; init; }` - The part of it that is shown.
+- `public bool IsFlipped { get; init; }` - Whether it is mirrored left to right.
+- `public PictureData Picture { get; init; }` - The picture.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Images.PictureData`
+- Depends on (constructor) `PressToShape.Core.Shapes.ImageCrop`
+- Injected into `PressToShape.App.Workspace.ScreenShape`
+
 ## ScreenLabel (record)
 
 `internal sealed record ScreenLabel : IEquatable<ScreenLabel>`
@@ -2532,7 +2656,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:79-79`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:88-88`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2567,7 +2691,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:60-75`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:69-84`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -2745,6 +2869,7 @@ A closed shape of straight lines in screen pixels, for example the turned outlin
 
 **Relationships**
 
+- Injected into `PressToShape.App.Workspace.CropOverlay`
 - Injected into `PressToShape.App.Workspace.SelectionOverlay`
 
 ## ScreenRadiusHandle (record)
@@ -2802,13 +2927,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:30-49`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:32-52`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp, StrokeDash Dash = default(StrokeDash))` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp, StrokeDash Dash = default(StrokeDash), ScreenImage? Image = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -2828,22 +2953,25 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public StrokeCapType StrokeCap { get; init; }` - How the open ends of the stroke look.
 - `public StrokeJoinType StrokeJoin { get; init; }` - How the corners of the stroke look.
 - `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes.
+- `public ScreenImage? Image { get; init; }` - The picture of an image. null for every type except PressToShape.App.Workspace.ScreenShapeType.Image.
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenImage`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenLayer`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenMask`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenPath`
 - Depends on (constructor) `PressToShape.App.Workspace.ScreenText`
 - Depends on (constructor) `PressToShape.Core.Shapes.Paint`
 - Depends on (constructor) `PressToShape.Core.Shapes.StrokeDash`
+- Injected into `PressToShape.App.Workspace.CropOverlay`
 - Injected into `PressToShape.App.Workspace.LiveChildOutline`
 
 ## ScreenShapeType (enum)
 
 `internal enum ScreenShapeType`
 
-Source: `src/PressToShape.App/Workspace/ScreenShapeType.cs:4-17`
+Source: `src/PressToShape.App/Workspace/ScreenShapeType.cs:4-20`
 
 The geometry a PressToShape.App.Workspace.ScreenShape is drawn with.
 
@@ -2854,6 +2982,7 @@ The geometry a PressToShape.App.Workspace.ScreenShape is drawn with.
 - `public Path` - A path of lines and curves. The shape's PressToShape.App.Workspace.ScreenShape.Path holds its outline.
 - `public Text` - A text. The shape's PressToShape.App.Workspace.ScreenShape.Text holds its lines.
 - `public Masked` - A mask group, see PressToShape.App.Workspace.ScreenShape.Masked.
+- `public Image` - A picture, see PressToShape.App.Workspace.ScreenShape.Image.
 
 ## ScreenSmartMarker (record)
 
@@ -3149,11 +3278,13 @@ The math of resizing, rotating and moving the selection and of the Properties fi
 - `public bool HasPointText(IReadOnlyList<Shape> shapes)` - Whether a point text is among the shapes. Its size is its font, so a selection with one scales uniformly.
 - `public bool NeedsUniformScale(IReadOnlyList<Shape> shapes)` - Whether the shapes can only scale uniformly: a point text or a generator is among them.
 - `public IReadOnlyList<Shape> Flip(IReadOnlyList<Shape> shapes, SelectionFrame frame, FlipAxis axis)` - Mirrors the shapes on the line through the center of the frame, as one unit. Rectangles, ellipses and paths look mirrored: the shape is mirrored in its own frame and its center and rotation follow the mirror. A text is not mirrored, so it stays readable: its box takes the mirrored place and its rotation is mirrored, on both axes.
+- `public bool HasImage(IReadOnlyList<Shape> shapes)` - Whether an image is among the shapes, also inside a group. A corner handle and the size boxes then keep the proportions, so that pictures are not distorted by accident. Unlike PressToShape.App.Workspace.SelectionTransforms.NeedsUniformScale the side handles still stretch.
+- `public bool KeepsProportions(IReadOnlyList<Shape> shapes, HandleType handle, bool shift)` - Whether dragging this handle keeps the ratio of width to height, as far as Shift and images decide it: Shift keeps it, except for a corner handle of a selection with an image, where it is the other way round.
 - `public IReadOnlyList<Shape> Resize(IReadOnlyList<Shape> startShapes, SelectionFrame frame, HandleType handle, double pointerX, double pointerY, bool keepProportions, bool fromCenter)` - Resizes by dragging a handle to the pointer. A single shape scales in its turned frame, several shapes scale in the upright frame, each shape through the same scale. If a rotated shape is among several, the scale is uniform.
 - `public IReadOnlyList<Shape> Rotate(IReadOnlyList<Shape> startShapes, SelectionFrame frame, double startX, double startY, double pointerX, double pointerY, bool snap)` - Rotates by dragging the rotate handle. A single shape gets the angle of the pointer around its center; with snap the resulting angle is a multiple of 15 degrees. Several shapes turn around the frame center by the angle the pointer moved (snapped in steps of 15 degrees), and each shape's own rotation changes by the same angle.
 - `public IReadOnlyList<Shape> Move(IReadOnlyList<Shape> startShapes, double dx, double dy)` - Moves every shape by the distance.
 - `public IReadOnlyList<Shape> SetPosition(IReadOnlyList<Shape> shapes, SelectionFrame frame, double? x, double? y)` - Moves the selection so the top left corner of its frame (the unturned box of a single shape, or the box around several) is at the given place. A null coordinate stays as it is.
-- `public IReadOnlyList<Shape> SetSize(IReadOnlyList<Shape> shapes, SelectionFrame frame, double? width, double? height, bool keepProportions)` - Sets the width and height of the frame, keeping its top left corner in place (in the turned frame for a rotated single shape). A null value stays as it is. With keepProportions the other side follows the ratio of the frame. Several shapes scale together, uniformly if one of them is rotated. Negative sizes are treated as 0.
+- `public IReadOnlyList<Shape> SetSize(IReadOnlyList<Shape> shapes, SelectionFrame frame, double? width, double? height, bool keepProportions)` - Sets the width and height of the frame, keeping its top left corner in place (in the turned frame for a rotated single shape). A null value stays as it is. With keepProportions, or with an image among the shapes, the other side follows the ratio of the frame. Several shapes scale together, uniformly if one of them is rotated. Negative sizes are treated as 0.
 - `public IReadOnlyList<Shape> SetRotation(IReadOnlyList<Shape> shapes, SelectionFrame frame, double angle)` - Sets the rotation to the angle. A single shape gets the angle itself. Several shapes turn together around the frame center by the angle (their frame counts as 0 degrees).
 - `public IReadOnlyList<Shape> ResetRotation(IReadOnlyList<Shape> shapes)` - Sets the rotation of every shape to 0, each around its own center.
 
@@ -3161,13 +3292,13 @@ The math of resizing, rotating and moving the selection and of the Properties fi
 
 `internal sealed record SelectionValues : IEquatable<SelectionValues>`
 
-Source: `src/PressToShape.App/Workspace/SelectionValues.cs:59-105`
+Source: `src/PressToShape.App/Workspace/SelectionValues.cs:59-108`
 
-The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
+The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ. Images count for the opacity only.
 
 **Members**
 
-- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity, Mixed<StrokeCapType> StrokeCap, Mixed<StrokeJoinType> StrokeJoin, Mixed<StrokeDashType> DashType, Mixed<double> DashLength, Mixed<double> GapLength)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ.
+- `public SelectionValues(double X, double Y, double Width, double Height, double Rotation, bool IsSingle, Mixed<Paint?> Fill, Mixed<Paint?> Stroke, Mixed<double> StrokeWidth, Mixed<double> Opacity, Mixed<StrokeCapType> StrokeCap, Mixed<StrokeJoinType> StrokeJoin, Mixed<StrokeDashType> DashType, Mixed<double> DashLength, Mixed<double> GapLength)` - The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box, several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and are mixed when they differ. Images count for the opacity only.
 - `public double X { get; init; }` - Left edge of the frame.
 - `public double Y { get; init; }` - Top edge of the frame.
 - `public double Width { get; init; }` - Width of the frame.

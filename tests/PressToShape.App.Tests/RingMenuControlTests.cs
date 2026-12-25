@@ -122,14 +122,14 @@ public class RingMenuControlTests
     }
 
     [Fact]
-    public void RightClickOnAShape_ShowsTheSevenWedgesOfASelection() => HeadlessUi.Run(() =>
+    public void RightClickOnAShape_ShowsTheEightWedgesOfASelection() => HeadlessUi.Run(() =>
     {
         var scene = new Scene(touch: false);
 
         scene.RightClickShape(0);
 
         Assert.True(scene.Ring.IsVisible);
-        Assert.Equal(7, scene.Wedges.Count);
+        Assert.Equal(8, scene.Wedges.Count);
         Assert.Equal([scene.Shapes[0].Id], scene.Shell.State.SelectedShapeIds.ToArray());
         scene.Window.Close();
     });
@@ -192,7 +192,7 @@ public class RingMenuControlTests
         Assert.True(scene.Ring.IsVisible);
 
         scene.Click(scene.CenterInWindow());
-        Assert.Equal(7, scene.Wedges.Count);
+        Assert.Equal(8, scene.Wedges.Count);
         Assert.True(scene.Ring.IsVisible);
         scene.Window.Close();
     });
@@ -206,7 +206,7 @@ public class RingMenuControlTests
         Assert.Equal(4, scene.Wedges.Count);
 
         scene.Press(Key.Escape);
-        Assert.Equal(7, scene.Wedges.Count);
+        Assert.Equal(8, scene.Wedges.Count);
         scene.Press(Key.Escape);
 
         Assert.False(scene.Ring.IsVisible);
@@ -262,7 +262,7 @@ public class RingMenuControlTests
         var center = scene.Ring.GetVisualDescendants().OfType<Ellipse>().Single();
         Assert.Equal("Close", AutomationProperties.GetName(center));
         var names = scene.Wedges.Select(AutomationProperties.GetName).ToList();
-        Assert.Equal(["Group", "Ungroup", "Duplicate", "Delete", "Lock", "Hide", "Arrange"], names);
+        Assert.Equal(["Group", "Ungroup", "Duplicate", "Delete", "Lock", "Hide", "Arrange", "Crop Image"], names);
         Assert.False(scene.Wedges[0].IsEnabled);
         Assert.True(scene.Wedges[3].IsEnabled);
 

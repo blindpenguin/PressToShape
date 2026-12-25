@@ -45,6 +45,7 @@ public partial class CanvasAreaView : UserControl
         AttachRuler(VerticalRuler, GuideOrientation.Vertical);
 
         _longPressTimer.Tick += OnLongPressTick;
+        AttachDrop();
 
         // The bars only report what the user did. The view model decides what that means.
         HorizontalBar.Scroll += (_, e) =>

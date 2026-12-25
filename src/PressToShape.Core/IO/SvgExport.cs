@@ -18,7 +18,7 @@ namespace PressToShape.Core.IO;
 /// (marked as an Inkscape layer), every shape a <c>rect</c>, <c>ellipse</c> or <c>path</c> and every group a <c>g</c> around its children.
 /// A live shape is one <c>path</c> with its result.
 /// Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and
-/// the output holds no scripts, links or external references.
+/// the output holds no scripts and no external references: each picture is in the file once, as data.
 /// </summary>
 public static partial class SvgExport
 {
@@ -45,10 +45,15 @@ public static partial class SvgExport
 
         using (var writer = XmlWriter.Create(stream, settings))
         {
-            var context = new Writing(measurer, new StrongBox<int>(), new StrongBox<int>());
+            var context = new Writing(measurer, new StrongBox<int>(), new StrongBox<int>()) { Pictures = PictureIds(document) };
             writer.WriteStartDocument();
             writer.WriteStartElement("svg", SvgNamespace);
             writer.WriteAttributeString("xmlns", "inkscape", null, InkscapeNamespace);
+            if (context.Pictures.Count > 0)
+            {
+                writer.WriteAttributeString("xmlns", "xlink", null, XlinkNamespace);
+            }
+
             writer.WriteAttributeString("version", "1.1");
             writer.WriteAttributeString("width", Number(document.ArtboardWidth));
             writer.WriteAttributeString("height", Number(document.ArtboardHeight));
@@ -63,6 +68,7 @@ public static partial class SvgExport
                 writer.WriteEndElement();
             }
 
+            WritePictures(writer, context);
             for (var i = 0; i < document.Layers.Length; i++)
             {
                 WriteLayer(writer, document.Layers[i], i + 1, context);
@@ -136,6 +142,12 @@ public static partial class SvgExport
         if (shape is GroupShape plain)
         {
             WriteGroup(writer, plain, context);
+            return;
+        }
+
+        if (shape is ImageShape image)
+        {
+            WriteImage(writer, image, context);
             return;
         }
 

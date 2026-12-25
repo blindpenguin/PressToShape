@@ -16,6 +16,9 @@ namespace PressToShape.App.Services;
 /// <param name="DocumentExporter">Makes the exported files. <c>null</c> draws with Avalonia, tests pass a fake.</param>
 /// <param name="DocumentSettingsDialogs">Shows the Document Settings dialog. <c>null</c> where there is none: the menu item is then disabled.</param>
 /// <param name="Time">The clock of autosave. <c>null</c> uses the system clock, tests pass their own.</param>
+/// <param name="PictureImporter">Turns files into pictures. <c>null</c> uses SkiaSharp, tests pass their own.</param>
+/// <param name="SystemClipboard">The clipboard of the system, for pasting pictures. <c>null</c> keeps Paste to the copied objects.</param>
+/// <param name="Camera">The camera of the device, or <c>null</c> where photos are not taken.</param>
 /// <param name="FontCatalog">The font families to choose from. <c>null</c> uses the fonts of the system, tests pass a fake.</param>
 internal sealed record FileServices(
     ISettingsStore Settings,
@@ -33,4 +36,7 @@ internal sealed record FileServices(
     TimeProvider? Time = null,
     IExportDialogs? ExportDialogs = null,
     IDocumentExporter? DocumentExporter = null,
-    IDocumentSettingsDialogs? DocumentSettingsDialogs = null);
+    IDocumentSettingsDialogs? DocumentSettingsDialogs = null,
+    IPictureImporter? PictureImporter = null,
+    ISystemClipboard? SystemClipboard = null,
+    ICamera? Camera = null);

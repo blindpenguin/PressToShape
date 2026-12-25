@@ -30,7 +30,7 @@ public class ActionsPanelViewModelTests
     }
 
     [Theory]
-    [InlineData(0, "Document: New|Save a Copy…|Export…|Document Settings…;App: Preferences…;Language: English|Deutsch")]
+    [InlineData(0, "Document: New|Save a Copy…|Import Image…|Export…|Document Settings…;App: Preferences…;Language: English|Deutsch")]
     [InlineData(1, "Clipboard: Cut|Copy|Paste|Paste in Place|Copy Appearance|Paste Appearance|Duplicate|Delete;Selection: Select All|Deselect")]
     [InlineData(2, "Group: Group|Ungroup;Arrange: Bring to Front|Bring Forward|Send Backward|Send to Back;Move to layer: To Layer Above|To Layer Below;Lock and hide: Lock|Unlock All|Hide|Show All")]
     [InlineData(3, "Convert: Convert Object to Path|Convert Text to Path|Stroke to Path;Boolean: Union|Difference|Intersection|Exclusion;Combine: Combine|Break Apart;Edit path: Reverse Direction|Simplify")]
@@ -54,11 +54,11 @@ public class ActionsPanelViewModelTests
 
         var map = new Dictionary<string, SwitchableCommand>();
         var other = new SwitchableCommand(true);
-        var files = new FileMenuCommands(Next(map, "0:New"), other, other, other, Next(map, "0:Export…"), Next(map, "0:Document Settings…"), _ => other);
+        var files = new FileMenuCommands(Next(map, "0:New"), other, other, other, Next(map, "0:Export…"), Next(map, "0:Document Settings…"), _ => other, other);
         var saveCopy = Next(map, "0:Save a Copy…");
         var edit = new EditMenuCommands(Next(map, "1:Cut"), Next(map, "1:Copy"), Next(map, "1:Paste"), Next(map, "1:Paste in Place"), Next(map, "1:Copy Appearance"), Next(map, "1:Paste Appearance"), Next(map, "1:Duplicate"), Next(map, "1:Delete"), Next(map, "1:Select All"), Next(map, "1:Deselect"));
         var unused = new SwitchableCommand(false);
-        var objects = new ObjectMenuCommands(Next(map, "2:Group"), Next(map, "2:Ungroup"), Next(map, "2:Bring to Front"), Next(map, "2:Bring Forward"), Next(map, "2:Send Backward"), Next(map, "2:Send to Back"), Next(map, "2:Lock"), Next(map, "2:Unlock All"), Next(map, "2:Hide"), Next(map, "2:Show All"), unused, unused, unused, unused, unused, unused, unused, unused, unused, unused, unused, unused);
+        var objects = new ObjectMenuCommands(Next(map, "2:Group"), Next(map, "2:Ungroup"), Next(map, "2:Bring to Front"), Next(map, "2:Bring Forward"), Next(map, "2:Send Backward"), Next(map, "2:Send to Back"), Next(map, "2:Lock"), Next(map, "2:Unlock All"), Next(map, "2:Hide"), Next(map, "2:Show All"), unused, unused, unused, unused, unused, unused, unused, unused, unused, unused, unused, unused, ObjectMenuCommands.Disabled.CropImage);
         var paths = new PathMenuCommands(Next(map, "3:Union"), Next(map, "3:Difference"), Next(map, "3:Intersection"), Next(map, "3:Exclusion"), Next(map, "3:Combine"), Next(map, "3:Break Apart"), Next(map, "3:Convert Object to Path"), Next(map, "3:Reverse Direction"), Next(map, "3:Convert Text to Path"), Next(map, "3:Stroke to Path"), Next(map, "3:Simplify"));
         var panel = new ActionsPanelViewModel(FakeLocalizer.Create(), files, edit, objects, paths, saveCopy: saveCopy);
 
@@ -130,7 +130,7 @@ public class ActionsPanelViewModelTests
     {
         var bar = new GeneratorBarPreferences(new MemorySettingsStore());
         var none = new SwitchableCommand(false);
-        var files = new FileMenuCommands(none, none, none, none, none, none, _ => none);
+        var files = new FileMenuCommands(none, none, none, none, none, none, _ => none, none);
         var edit = new EditMenuCommands(none, none, none, none, none, none, none, none, none, none);
         var panel = new ActionsPanelViewModel(FakeLocalizer.Create(), files, edit, ObjectMenuCommands.Disabled, PathMenuCommands.Disabled, bar: bar);
         var before = bar.ShowBar;

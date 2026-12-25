@@ -22,7 +22,7 @@ public class ToolbarViewModelTransformTests
             none, none, none, none, none, none, none, none, none, none,
             commands["rotate cw"], commands["rotate ccw"], commands["flip h"], commands["flip v"],
             commands["align left"], commands["align center"], commands["align right"], commands["align top"], commands["align middle"], commands["align bottom"],
-            commands["distribute h"], commands["distribute v"]);
+            commands["distribute h"], commands["distribute v"], ObjectMenuCommands.Disabled.CropImage);
         return (new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), none, none, objects, PathMenuCommands.Disabled), commands);
     }
 
@@ -79,7 +79,7 @@ public class ToolbarViewModelTransformTests
         var none = new SwitchableCommand(false);
         var objects = new ObjectMenuCommands(
             all["Group"], all["Ungroup"], none, none, none, none, none, none, none, none,
-            none, none, none, none, none, none, none, none, none, none, none, none);
+            none, none, none, none, none, none, none, none, none, none, none, none, ObjectMenuCommands.Disabled.CropImage);
         var paths = new PathMenuCommands(all["Union"], all["Difference"], all["Intersection"], all["Exclusion"], all["Combine"], none);
         var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), none, none, objects, paths);
         var button = toolbar.PathActions.Concat(toolbar.GroupActions).Single(b => b.Name == name);

@@ -32,7 +32,7 @@ One button of the actions panel. It takes its text, availability and check state
 
 `internal partial sealed class ActionsPanelViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/ActionsPanelViewModel.cs:19-194`
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsPanelViewModel.cs:19-199`
 
 The actions panel of the tablet layout, opened by the "..." button: six tabs with headings and buttons that run the commands of the desktop menus. There is no Open and Save (the drawings are kept in the gallery), no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). The tab that was used last is kept while the app runs.
 
@@ -40,7 +40,7 @@ The actions panel of the tablet layout, opened by the "..." button: six tabs wit
 
 - `public IRelayCommand<ActionsTabViewModel> SelectTabCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.SelectTab(PressToShape.App.ViewModels.Tablet.ActionsTabViewModel)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.SelectTab.
 - `public IRelayCommand ToggleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.Toggle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.Toggle.
-- `public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null, ICommand? saveCopy = null)` - _(no documentation)_
+- `public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null, ICommand? saveCopy = null, ICommand? takePhoto = null)` - _(no documentation)_
 - `public IReadOnlyList<ActionsTabViewModel> Tabs { get; }` - _(no documentation)_
 - `public ActionsTabViewModel CurrentTab { get; private set; }` - _(no documentation)_
 - `public bool IsOpen { get; private set; }` - _(no documentation)_
@@ -208,7 +208,7 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:22-408`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:23-455`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
@@ -217,13 +217,14 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - `public IAsyncRelayCommand ImportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync.
 - `public int ThumbnailSide` - The longer side of a thumbnail in pixels.
-- `public GalleryViewModel(ILocalizer localizer, IDrawingLibrary library, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, MessageDialogHost questions, IDocumentExporter exporter, Func<Guid, string, Task> open, Func<Task> create, RenameDialogHost? renameHost = null)` - _(no documentation)_
+- `public GalleryViewModel(ILocalizer localizer, IDrawingLibrary library, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, MessageDialogHost questions, IDocumentExporter exporter, Func<Guid, string, Task> open, Func<Task> create, RenameDialogHost? renameHost = null, IPictureImporter? pictures = null)` - _(no documentation)_
 - `public bool IsOpen { get; set; }` - _(no documentation)_
 - `public ObservableCollection<GalleryItemViewModel> Items { get; }` - _(no documentation)_
 - `public bool IsEmpty { get; }` - _(no documentation)_
 - `public RenameDialogHost RenameHost { get; }` - _(no documentation)_
 - `public Task Thumbnails { get; private set; }` - Done when the thumbnails of the last listing are made.
 - `public string NextUntitledName()` - The name for a new drawing: "Untitled", "Untitled 2", and so on.
+- `public string UniqueName(string wanted)` - The wanted name for a new drawing, with a number if another drawing has it already.
 - `public void AddUnreadableCopies(IEnumerable<UnreadableCopy> copies)` - Shows these recovery copies as drawings that can only be deleted, from the next listing on.
 - `public void ReleaseCopies()` - Lets go of the recovery copies and keeps them.
 - `public Task RefreshAsync()` - Lists the drawings again. Thumbnails that are missing are made afterwards, see PressToShape.App.ViewModels.Tablet.GalleryViewModel.Thumbnails.
@@ -237,6 +238,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RenameDialogHost`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
@@ -445,15 +447,17 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 ## TabletShellViewModel (class)
 
-`internal sealed class TabletShellViewModel : EditorShellViewModel`
+`internal partial sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:21-549`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-177`
 
 Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
 **Members**
 
-- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null)` - _(no documentation)_
+- `public IAsyncRelayCommand TakePhotoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync.
+- `public Task Receiving { get; private set; }` - Done when the pictures that arrived last were dealt with, or are left waiting.
+- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
@@ -485,6 +489,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - Depends on (constructor) `PressToShape.App.Services.FileServices`
 - Depends on (constructor) `PressToShape.App.Services.IAppShutdown`
 - Depends on (constructor) `PressToShape.App.Services.IDrawingLibrary`
+- Depends on (constructor) `PressToShape.App.Services.IIncomingPictures`
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ExportDialogHost`

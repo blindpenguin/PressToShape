@@ -201,6 +201,7 @@ internal sealed partial class DocumentCanvasControl : Control
             SelectionBrushProperty,
             SelectionHandleFillBrushProperty,
             HandleSizeProperty,
+            CropOverlayProperty,
             EnteredGroupIdProperty,
             DimOpacityProperty,
             ShowGridProperty,
@@ -485,6 +486,8 @@ internal sealed partial class DocumentCanvasControl : Control
         {
             DrawOverlay(context, overlay, brush);
         }
+
+        DrawCrop(context, dim);
 
         if (PenOverlay is { } penOverlay && SelectionBrush is { } penBrush)
         {
@@ -843,7 +846,7 @@ internal sealed partial class DocumentCanvasControl : Control
         return geometry;
     }
 
-    private static void DrawWithOpacity(DrawingContext context, ScreenShape shape)
+    private void DrawWithOpacity(DrawingContext context, ScreenShape shape)
     {
         if (shape.RotationDegrees != 0)
         {
@@ -875,8 +878,14 @@ internal sealed partial class DocumentCanvasControl : Control
         }
     }
 
-    private static void DrawShape(DrawingContext context, ScreenShape shape)
+    private void DrawShape(DrawingContext context, ScreenShape shape)
     {
+        if (shape.Image is { } image)
+        {
+            DrawImageShape(context, shape, image);
+            return;
+        }
+
         if (shape.Type == ScreenShapeType.Text)
         {
             DrawText(context, shape);

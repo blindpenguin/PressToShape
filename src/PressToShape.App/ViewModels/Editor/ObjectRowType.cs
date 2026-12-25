@@ -12,6 +12,9 @@ internal enum ObjectRowType
     /// <summary>An ellipse.</summary>
     Ellipse,
 
+    /// <summary>An imported picture.</summary>
+    Image,
+
     /// <summary>A group, which has rows of its own below it.</summary>
     Group,
 

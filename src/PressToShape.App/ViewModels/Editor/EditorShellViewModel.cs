@@ -80,10 +80,14 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Mirrors = new MirrorEditor(State, services.Messages, localizer);
         Masks = new MaskEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer);
+        Images = new ImageImport(State, services.PictureImporter ?? new PictureImporter(), services.Messages, localizer);
+        _imageFiles = services.Files;
+        _imageDialogs = services.Dialogs;
+        _systemClipboard = services.SystemClipboard;
         var ring = new RingMenuViewModel(localizer);
         BarPreferences = new GeneratorBarPreferences(services.Settings);
         Simplification = new SimplifySession(State);
-        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification, handleLayout: handleLayout);
+        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification, handleLayout: handleLayout) { Images = Images };
         PathCommands = new PathMenuCommands(
             UnionShapesCommand,
             DifferenceShapesCommand,
@@ -118,7 +122,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             AlignMiddleCommand,
             AlignBottomCommand,
             DistributeHorizontallyCommand,
-            DistributeVerticallyCommand);
+            DistributeVerticallyCommand,
+            CropImageCommand);
 
         MaskCommands = new MaskMenuCommands(
             MakeClippingMaskCommand,
@@ -136,7 +141,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             SaveAsCommand,
             ExportCommand,
             DocumentSettingsCommand,
-            path => new AsyncRelayCommand(() => _files.OpenRecentAsync(path)));
+            path => new AsyncRelayCommand(() => _files.OpenRecentAsync(path)),
+            ImportImageCommand);
         EditCommands = new EditMenuCommands(
             CutCommand,
             CopyCommand,
@@ -191,7 +197,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Canvas.PropertyChanged += OnCanvasPropertyChanged;
         _session.PropertyChanged += (_, _) => NotifyDocumentNameChanged();
         State.PropertyChanged += OnStateHistoryAvailabilityChanged;
-        State.Clipboard.Changed += (_, _) => NotifyPasteCommands();
+        State.Clipboard.Changed += OnObjectsCopied;
         localizer.LanguageChanged += (_, _) => NotifyDocumentNameChanged();
     }
 
@@ -359,11 +365,17 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             case nameof(EditorState.SelectedShapeIds):
             case nameof(EditorState.IsDragInProgress):
                 DocumentSettingsCommand.NotifyCanExecuteChanged();
+                ImportImageCommand.NotifyCanExecuteChanged();
+                NotifyPasteCommands();
                 NotifyObjectCommands();
                 LayerCommands.NotifyCanExecuteChanged();
                 break;
             case nameof(EditorState.TextEdit):
                 NotifyTransformCommands();
+                CropImageCommand.NotifyCanExecuteChanged();
+                break;
+            case nameof(EditorState.Crop):
+                CropImageCommand.NotifyCanExecuteChanged();
                 break;
             case nameof(EditorState.ActiveLayerId):
                 NotifyPasteCommands();
@@ -410,12 +422,16 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         NotifyMirrorCommands();
         NotifyMaskCommands();
         NotifyTransformCommands();
+        CropImageCommand.NotifyCanExecuteChanged();
     }
 
     private void NotifyPasteCommands()
     {
         PasteCommand.NotifyCanExecuteChanged();
         PasteInPlaceCommand.NotifyCanExecuteChanged();
+
+        // Both put shapes on the active layer.
+        ImportImageCommand.NotifyCanExecuteChanged();
     }
 
     // Selection and clipboard actions. The Edit menu items and the keyboard shortcuts use these commands.
@@ -424,12 +440,6 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     [RelayCommand(CanExecute = nameof(CanCopy))]
     private void Copy() => Editor.Copy();
-
-    [RelayCommand(CanExecute = nameof(CanPaste))]
-    private void Paste() => Editor.Paste(inPlace: false);
-
-    [RelayCommand(CanExecute = nameof(CanPaste))]
-    private void PasteInPlace() => Editor.Paste(inPlace: true);
 
     [RelayCommand(CanExecute = nameof(CanCopyAppearance))]
     private void CopyAppearance() => _appearance.Copy();
@@ -456,8 +466,6 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private bool CanCut() => Editor.CanCut;
 
     private bool CanCopy() => Editor.CanCopy;
-
-    private bool CanPaste() => Editor.CanPaste;
 
     private bool CanDuplicate() => Editor.CanDuplicate;
 

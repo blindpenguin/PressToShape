@@ -97,6 +97,10 @@
                                     ToolTip.Tip="{loc:T 'Flip Vertical'}" AutomationProperties.Name="{loc:T 'Flip Vertical'}">
                                 <materialIcons:MaterialIcon Kind="FlipVertical" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                             </Button>
+                            <Button Classes="icon" Command="{Binding TransformCommands.CropImage}" IsVisible="{Binding ShowCrop}"
+                                    ToolTip.Tip="{loc:T 'Crop Image'}" AutomationProperties.Name="{loc:T 'Crop Image'}">
+                                <materialIcons:MaterialIcon Kind="Crop" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
                         </StackPanel>
                     </Grid>
                 </controls:CollapsibleSection>

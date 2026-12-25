@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.Images;
 using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
@@ -152,6 +154,9 @@ public static partial class SvgExport
     // What the writing of one shape needs. Masks counts the definitions, so their ids are unique in the file.
     private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, StrongBox<int> Gradients, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false, PaintPart Part = PaintPart.Both)
     {
+        /// <summary>The id of the definition of each picture that is shown.</summary>
+        public IReadOnlyDictionary<PictureData, string> Pictures { get; init; } = new Dictionary<PictureData, string>();
+
         public Appearance Painted(Appearance appearance) => Part switch
         {
             PaintPart.Fill => Colored(appearance) with { Stroke = null },

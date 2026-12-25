@@ -50,6 +50,7 @@ internal sealed class DocumentExporter : IDocumentExporter
 
             // The canvas may show old or partial results of large live shapes. An export must not, so they are computed first.
             await Task.Run(() => ComputeAll(document), cancellation);
+            await PictureBitmaps.LoadAllAsync(document);
             cancellation.ThrowIfCancellationRequested();
             return options.Format == ExportFormat.Pdf
                 ? await DrawPdfAsync(document, options.Transparent)

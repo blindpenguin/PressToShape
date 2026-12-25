@@ -11,6 +11,7 @@ using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Images;
 using PressToShape.Core.IO;
 
 namespace PressToShape.App.ViewModels.Tablet;
@@ -32,6 +33,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     private readonly IMessageDialogs _messages;
     private readonly MessageDialogHost _questions;
     private readonly IDocumentExporter _exporter;
+    private readonly IPictureImporter _pictures;
     private readonly Func<Guid, string, Task> _open;
     private readonly Func<Task> _create;
     private readonly List<UnreadableCopy> _copies = [];
@@ -47,7 +49,8 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         IDocumentExporter exporter,
         Func<Guid, string, Task> open,
         Func<Task> create,
-        RenameDialogHost? renameHost = null)
+        RenameDialogHost? renameHost = null,
+        IPictureImporter? pictures = null)
         : base(localizer)
     {
         _library = library ?? throw new ArgumentNullException(nameof(library));
@@ -59,6 +62,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         _open = open ?? throw new ArgumentNullException(nameof(open));
         _create = create ?? throw new ArgumentNullException(nameof(create));
         RenameHost = renameHost ?? new RenameDialogHost();
+        _pictures = pictures ?? new PictureImporter();
     }
 
     /// <summary>Whether the gallery covers the editor.</summary>
@@ -84,6 +88,19 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         catch (Exception ex) when (IsStorageFailure(ex))
         {
             return Localizer.T("Untitled");
+        }
+    }
+
+    /// <summary>The wanted name for a new drawing, with a number if another drawing has it already.</summary>
+    public string UniqueName(string wanted)
+    {
+        try
+        {
+            return DrawingNames.Unique(wanted, Names(null));
+        }
+        catch (Exception ex) when (IsStorageFailure(ex))
+        {
+            return wanted;
         }
     }
 
@@ -161,10 +178,10 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     [RelayCommand]
     private async Task ImportAsync()
     {
-        string? path;
+        IReadOnlyList<string> paths;
         try
         {
-            path = await _dialogs.PickProjectToOpenAsync();
+            paths = await _dialogs.PickImportAsync();
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -172,22 +189,21 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             return;
         }
 
-        if (path is null)
+        foreach (var path in paths)
         {
-            return;
-        }
-
-        try
-        {
-            await ImportFileAsync(path);
-        }
-        finally
-        {
-            // The picked file is only read once.
-            _files.Release(path);
+            try
+            {
+                await ImportFileAsync(path);
+            }
+            finally
+            {
+                // The picked file is only read once.
+                _files.Release(path);
+            }
         }
     }
 
+    // What the file is decides its content, not its name: a picture becomes a new drawing, everything else must be a drawing.
     private async Task ImportFileAsync(string path)
     {
         var fileName = path[(path.LastIndexOfAny(['/', '\\']) + 1)..];
@@ -195,7 +211,25 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         ProjectFileResult result;
         try
         {
-            bytes = await _files.ReadAllBytesAsync(path, ProjectFile.MaxBytes);
+            bytes = await _files.ReadAllBytesAsync(path, PictureImporter.MaxFileBytes);
+            var picture = await _pictures.ImportAsync(bytes);
+            if (picture.Picture is { } data)
+            {
+                await ImportPictureAsync(fileName, data);
+                return;
+            }
+
+            if (picture.Error != PictureImportError.Unsupported)
+            {
+                await ShowOpenErrorAsync(fileName, ImageImport.ReasonOf(Localizer, picture.Error!.Value));
+                return;
+            }
+
+            if (bytes.LongLength > ProjectFile.MaxBytes)
+            {
+                throw new InvalidDataException("The file is too large.");
+            }
+
             result = await Task.Run(() => ProjectFile.Read(bytes));
         }
         catch (InvalidDataException)
@@ -216,12 +250,25 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         }
 
         var wanted = fileName.EndsWith(ProjectExtension, StringComparison.OrdinalIgnoreCase) ? fileName[..^ProjectExtension.Length] : fileName;
-        if (string.IsNullOrWhiteSpace(wanted))
+        await AddAsync(wanted, bytes);
+    }
+
+    private async Task ImportPictureAsync(string fileName, PictureData picture)
+    {
+        var bytes = await Task.Run(() => ProjectFile.Write(PictureDrawing.Create(Localizer.T("Layer 1"), [picture])));
+        if (bytes.LongLength > ProjectFile.MaxBytes)
         {
-            wanted = Localizer.T("Untitled");
+            await ShowOpenErrorAsync(fileName, Localizer.T("The drawing would get too large to be saved."));
+            return;
         }
 
-        await ChangeLibraryAsync(() => _library.Create(DrawingNames.Unique(wanted, Names(null)), bytes));
+        await AddAsync(Path.GetFileNameWithoutExtension(fileName), bytes);
+    }
+
+    private Task AddAsync(string wanted, byte[] bytes)
+    {
+        var name = string.IsNullOrWhiteSpace(wanted) ? Localizer.T("Untitled") : wanted;
+        return ChangeLibraryAsync(() => _library.Create(DrawingNames.Unique(name, Names(null)), bytes));
     }
 
     private GalleryItemViewModel ItemOf(UnreadableCopy copy)

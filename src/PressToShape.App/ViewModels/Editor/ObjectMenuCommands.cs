@@ -29,7 +29,8 @@ internal sealed record ObjectMenuCommands(
     ICommand AlignMiddle,
     ICommand AlignBottom,
     ICommand DistributeHorizontally,
-    ICommand DistributeVertically)
+    ICommand DistributeVertically,
+    ICommand CropImage)
 {
     /// <summary>Commands that can never run, for a view that has no real ones (a test, or a caller that does not offer the Object menu commands).</summary>
     public static ObjectMenuCommands Disabled { get; } = CreateDisabled();
@@ -39,6 +40,6 @@ internal sealed record ObjectMenuCommands(
         ICommand None() => new RelayCommand(() => { }, () => false);
         return new ObjectMenuCommands(
             None(), None(), None(), None(), None(), None(), None(), None(), None(), None(),
-            None(), None(), None(), None(), None(), None(), None(), None(), None(), None(), None(), None());
+            None(), None(), None(), None(), None(), None(), None(), None(), None(), None(), None(), None(), None());
     }
 }

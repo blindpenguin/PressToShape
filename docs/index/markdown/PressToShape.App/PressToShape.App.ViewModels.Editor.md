@@ -47,10 +47,13 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 
 **Members**
 
+- `public ImageImport? Images { get; set; }` - Imports dropped pictures. The shell sets it. Without one nothing can be dropped.
 - `public bool IsEditingText { get; }` - Whether a text is being edited on the canvas.
 - `public bool ShowGrid { get; }` - Whether the grid is drawn.
+- `public bool CanDropPictures { get; }` - _(no documentation)_
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
+- `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
@@ -71,14 +74,16 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
 - `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
-- `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
+- `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
 - `public CountSteppersViewModel Steppers { get; }` - The count steppers of a selected generator.
 - `public GeneratorBarViewModel? Bar { get; }` - The floating bar of a selected generator, or null when the canvas was made without one.
 - `public SimplifyBarViewModel? SimplifyBar { get; }` - _(no documentation)_
+- `public CropBarViewModel? CropBar { get; }` - The Confirm and Cancel bar of crop mode. null without a localizer.
+- `public CropOverlay? CropOverlay { get; }` - The picture and the frame of crop mode, or null.
 - `public Document Document { get; }` - The document the canvas draws.
 - `public ScreenShape? Draft { get; }` - The shape that is being drawn, in screen space, or null.
 - `public SelectionOverlay Overlay { get; }` - Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.
@@ -265,6 +270,28 @@ The count steppers of the one selected generator (Select tool). A click is one h
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
 
+## CropBarViewModel (class)
+
+`internal partial sealed class CropBarViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/CropBarViewModel.cs:10-50`
+
+The bar over the canvas in crop mode: Confirm and Cancel.
+
+**Members**
+
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CropBarViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CropBarViewModel.Cancel.
+- `public IRelayCommand ConfirmCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CropBarViewModel.Confirm`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CropBarViewModel.Confirm.
+- `public CropBarViewModel(EditorState state, ILocalizer localizer)` - _(no documentation)_
+- `public bool IsVisible { get; }` - _(no documentation)_
+- `public bool TryCancel()` - Ends crop mode without a change. False if it was not on.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
 ## DocumentAnchorViewModel (class)
 
 `internal partial sealed class DocumentAnchorViewModel : LocalizedViewModel`
@@ -387,6 +414,7 @@ Autosave and recovery of the shell.
 - `public IRelayCommand ConvertTextToPathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConvertTextToPath`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConvertTextToPath.
 - `public IRelayCommand CopyAppearanceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.CopyAppearance`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.CopyAppearance.
 - `public IRelayCommand CopyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Copy`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Copy.
+- `public IRelayCommand CropImageCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.CropImage`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.CropImage.
 - `public IRelayCommand CutCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Cut`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Cut.
 - `public IRelayCommand DeleteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Delete`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Delete.
 - `public IRelayCommand DeselectCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Deselect`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Deselect.
@@ -405,6 +433,7 @@ Autosave and recovery of the shell.
 - `internal GeneratorEditor Generators { get; }` - _(no documentation)_
 - `public IRelayCommand GroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
+- `public IAsyncRelayCommand ImportImageCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
 - `public IAsyncRelayCommand MakeCenteredMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror.
@@ -421,8 +450,8 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand OpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync.
 - `public IAsyncRelayCommand OpenSettingsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync.
 - `public IRelayCommand PasteAppearanceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteAppearance`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteAppearance.
-- `public IRelayCommand PasteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Paste`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Paste.
-- `public IRelayCommand PasteInPlaceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlace`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlace.
+- `public IAsyncRelayCommand PasteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteAsync.
+- `public IAsyncRelayCommand PasteInPlaceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlaceAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.PasteInPlaceAsync.
 - `public IRelayCommand RedoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Redo.
 - `public IAsyncRelayCommand ReleaseGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseGenerator.
 - `public IAsyncRelayCommand ReleaseLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ReleaseLiveShape.
@@ -452,6 +481,9 @@ Autosave and recovery of the shell.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
 - `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
 - `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
+- `public Task RefreshClipboardAsync()` - Looks at the system clipboard again. The layout calls it when the app comes to the front.
+- `public ImageImport Images { get; }` - Puts pictures into the drawing. Paste, drop and the platform hooks use it too.
+- `public Task<bool> ImportImagesAsync(IReadOnlyList<string> paths, (double X, double Y)? center = null)` - Imports the files of these paths. Each path is released when it was read.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
@@ -558,13 +590,13 @@ The export dialog: the format, its options and a preview. The size in pixels kee
 
 `internal sealed record FileMenuCommands : IEquatable<FileMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/FileMenuCommands.cs:7-14`
+Source: `src/PressToShape.App/ViewModels/Editor/FileMenuCommands.cs:7-15`
 
 What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 
 **Members**
 
-- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand Export, ICommand DocumentSettings, Func<string, ICommand> OpenRecent)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
+- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand Export, ICommand DocumentSettings, Func<string, ICommand> OpenRecent, ICommand ImportImage)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 - `public ICommand New { get; init; }` - _(no documentation)_
 - `public ICommand Open { get; init; }` - _(no documentation)_
 - `public ICommand Save { get; init; }` - _(no documentation)_
@@ -572,6 +604,7 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 - `public ICommand Export { get; init; }` - _(no documentation)_
 - `public ICommand DocumentSettings { get; init; }` - _(no documentation)_
 - `public Func<string, ICommand> OpenRecent { get; init; }` - _(no documentation)_
+- `public ICommand ImportImage { get; init; }` - _(no documentation)_
 
 **Relationships**
 
@@ -1020,7 +1053,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:24-511`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:24-513`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -1361,13 +1394,13 @@ Parses the numbers that the user types into a number box.
 
 `internal sealed record ObjectMenuCommands : IEquatable<ObjectMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectMenuCommands.cs:10-44`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectMenuCommands.cs:10-45`
 
 What the Group, Arrange, Lock, Hide, Transform and Align items of the Object menu do. A command is disabled while it would change nothing, and while a drag, a text edit or a background computation is in progress (the transform and align commands).
 
 **Members**
 
-- `public ObjectMenuCommands(ICommand Group, ICommand Ungroup, ICommand BringToFront, ICommand BringForward, ICommand SendBackward, ICommand SendToBack, ICommand Lock, ICommand UnlockAll, ICommand Hide, ICommand ShowAll, ICommand RotateClockwise, ICommand RotateCounterclockwise, ICommand FlipHorizontal, ICommand FlipVertical, ICommand AlignLeft, ICommand AlignCenter, ICommand AlignRight, ICommand AlignTop, ICommand AlignMiddle, ICommand AlignBottom, ICommand DistributeHorizontally, ICommand DistributeVertically)` - What the Group, Arrange, Lock, Hide, Transform and Align items of the Object menu do. A command is disabled while it would change nothing, and while a drag, a text edit or a background computation is in progress (the transform and align commands).
+- `public ObjectMenuCommands(ICommand Group, ICommand Ungroup, ICommand BringToFront, ICommand BringForward, ICommand SendBackward, ICommand SendToBack, ICommand Lock, ICommand UnlockAll, ICommand Hide, ICommand ShowAll, ICommand RotateClockwise, ICommand RotateCounterclockwise, ICommand FlipHorizontal, ICommand FlipVertical, ICommand AlignLeft, ICommand AlignCenter, ICommand AlignRight, ICommand AlignTop, ICommand AlignMiddle, ICommand AlignBottom, ICommand DistributeHorizontally, ICommand DistributeVertically, ICommand CropImage)` - What the Group, Arrange, Lock, Hide, Transform and Align items of the Object menu do. A command is disabled while it would change nothing, and while a drag, a text edit or a background computation is in progress (the transform and align commands).
 - `public ICommand Group { get; init; }` - _(no documentation)_
 - `public ICommand Ungroup { get; init; }` - _(no documentation)_
 - `public ICommand BringToFront { get; init; }` - _(no documentation)_
@@ -1390,6 +1423,7 @@ What the Group, Arrange, Lock, Hide, Transform and Align items of the Object men
 - `public ICommand AlignBottom { get; init; }` - _(no documentation)_
 - `public ICommand DistributeHorizontally { get; init; }` - _(no documentation)_
 - `public ICommand DistributeVertically { get; init; }` - _(no documentation)_
+- `public ICommand CropImage { get; init; }` - _(no documentation)_
 - `public ObjectMenuCommands Disabled { get; }` - Commands that can never run, for a view that has no real ones (a test, or a caller that does not offer the Object menu commands).
 
 **Relationships**
@@ -1404,7 +1438,7 @@ What the Group, Arrange, Lock, Hide, Transform and Align items of the Object men
 
 `internal enum ObjectRowType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-41`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowType.cs:4-44`
 
 What a row of the object list stands for. It decides the icon and the default name.
 
@@ -1413,6 +1447,7 @@ What a row of the object list stands for. It decides the icon and the default na
 - `public Layer` - A layer. The row is a header with the layer's name, and has no toggles.
 - `public Rectangle` - A rectangle.
 - `public Ellipse` - An ellipse.
+- `public Image` - An imported picture.
 - `public Group` - A group, which has rows of its own below it.
 - `public LiveShape` - A live shape, which has rows for its children below it.
 - `public Generator` - A generator, which has its sources below it.
@@ -1427,7 +1462,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-168`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-171`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -1454,6 +1489,7 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public bool IsClipGroup { get; }` - _(no documentation)_
 - `public bool IsRectangle { get; }` - Whether the row is a rectangle.
 - `public bool IsEllipse { get; }` - Whether the row is an ellipse.
+- `public bool IsImage { get; }` - Whether the row is an image.
 - `public bool IsPath { get; }` - Whether the row is a path.
 - `public bool IsText { get; }` - Whether the row is a text.
 - `public bool HasChildren { get; }` - Whether the row has an expander: layers and groups.
@@ -1697,7 +1733,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public MaskPanelViewModel? Mask { get; }` - The settings of a selected mask group. null without an editor for masks.
 - `public MaskMenuCommands MaskCommands { get; }` - The mask commands behind the Mask button of the quick actions, shared with the menus.
 - `public bool ShowMask { get; }` - _(no documentation)_
-- `public bool ShowFillAndStroke { get; }` - A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it.
+- `public bool ShowFillAndStroke { get; }` - A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it. Images have neither.
 - `public bool ShowTransform { get; }` - _(no documentation)_
 - `public bool ShowAppearance { get; }` - _(no documentation)_
 - `public bool ShowPath { get; }` - _(no documentation)_
@@ -1707,14 +1743,15 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool ShowPathOperations { get; }` - Whether the Path Operations section is shown: the tool has it and two or more objects are selected.
 - `public PathMenuCommands PathOperations { get; }` - The commands of the buttons of the Path Operations section. Each can run only when the same item of the Path menu can.
 - `public ObjectMenuCommands TransformCommands { get; }` - The commands behind the rotate, flip, align and distribute buttons.
+- `public bool ShowCrop { get; }` - Whether the Crop button is shown: one image is selected.
 - `public AlignTargetViewModel AlignTo { get; }` - The "Align to" dropdown.
 - `public bool ShowHeader { get; }` - Whether the selection header is shown: any tool that has at least one section.
 - `public bool ShowNoPropertiesHint { get; }` - Whether the active tool has no properties, so a hint replaces the sections.
 - `public string Header { get; }` - "Nothing selected", "1 selected" or "N selected".
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public double OpacitySliderValue { get; private set; }` - _(no documentation)_
 - `public bool KeepProportions { get; set; }` - _(no documentation)_
 - `public bool IsTransformExpanded { get; set; }` - _(no documentation)_
-- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathExpanded { get; set; }` - _(no documentation)_
 - `public bool IsLiveShapeExpanded { get; set; }` - _(no documentation)_
@@ -1810,7 +1847,7 @@ The content of the recovery dialog: the copies that are waiting, newest first. I
 
 `internal static class RingMenuContent`
 
-Source: `src/PressToShape.App/ViewModels/Editor/RingMenuContent.cs:13-48`
+Source: `src/PressToShape.App/ViewModels/Editor/RingMenuContent.cs:13-49`
 
 The fixed slot tables of the ring menu. Every slot runs a command that the menus already have, so the history entries and the rules for when a command is available are the same. The order and the place of the slots never change, so users can learn them.
 
@@ -2011,15 +2048,15 @@ The page of the settings window for the Snapping category. It only gives its vie
 
 `internal partial sealed class StatusBarViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:12-150`
+Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:12-162`
 
 Status bar of both layouts: selection summary and the busy text on the left, zoom controls on the right.
 
 **Members**
 
 - `public IRelayCommand ActivateHandToolCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.StatusBarViewModel.ActivateHandTool`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.StatusBarViewModel.ActivateHandTool.
-- `public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null)` - _(no documentation)_
-- `public bool IsBusy { get; }` - Whether a path operation or the result of a live shape is being computed in the background.
+- `public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null, ImageImport? images = null)` - _(no documentation)_
+- `public bool IsBusy { get; }` - Whether pictures, a path operation or the result of a live shape are being worked on in the background.
 - `public string BusyText { get; }` - The translated text shown while PressToShape.App.ViewModels.Editor.StatusBarViewModel.IsBusy.
 - `public bool ShowGrid { get; set; }` - Whether the grid is shown. Setting it changes the user setting, so the menu and the other status bar follow.
 - `public bool SnapToGrid { get; set; }` - Whether points snap to the grid lines.
@@ -2043,6 +2080,7 @@ Status bar of both layouts: selection summary and the busy text on the left, zoo
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.ImageImport`
 - Depends on (constructor) `PressToShape.App.Workspace.PathEditor`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 

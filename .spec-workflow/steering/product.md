@@ -27,6 +27,7 @@ Scope is staged. The first usable version (MVP) comes first.
 
 ### After the MVP
 - Generators (decided 2026-12-19): an object that draws many varied copies of source shapes in a grid, circle or scatter layout, for abstract art and ornaments. It is not a parametric shape (see Out of Scope).
+- Pictures (decided 2026-12-25): raster images imported into a drawing, to look at, trace or use as part of the artwork. They can be cropped and masked; changing their pixels stays out of scope.
 - Text, masks and clipping, boolean path operations, align and distribute, gradients, effects, an assets panel, and SVG import.
 
 ## Business Objectives

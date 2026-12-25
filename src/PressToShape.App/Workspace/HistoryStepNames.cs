@@ -122,6 +122,8 @@ internal static class HistoryStepNames
         HistoryStepType.Flip => N("Flip"),
         HistoryStepType.AlignShapes => N("Align"),
         HistoryStepType.DistributeShapes => N("Distribute"),
+        HistoryStepType.ImportImage => N("Import image"),
+        HistoryStepType.CropImage => N("Crop image"),
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown history step type."),
     };
 }

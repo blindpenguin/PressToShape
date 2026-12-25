@@ -76,7 +76,7 @@ public abstract record Shape
     }
 
     /// <summary>Fill, stroke and opacity.</summary>
-    public Appearance Appearance
+    public virtual Appearance Appearance
     {
         get => _appearance;
         init => _appearance = value ?? throw new ArgumentNullException(nameof(Appearance));

@@ -15,6 +15,11 @@ internal sealed class FileDto
 
     [JsonPropertyName("layers")] public List<LayerDto?>? Layers { get; set; }
 
+    // Optional: the pictures of the images, each stored once. Written only for a drawing with images.
+    [JsonPropertyName("images")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ImageDto?>? Images { get; set; }
+
     // Optional: written only for a document with swatches, and missing means an empty palette.
     [JsonPropertyName("palette")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -253,6 +258,30 @@ internal sealed class ShapeDto
     [JsonPropertyName("letterSpacing")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? LetterSpacing { get; set; }
+
+    // Only for an image: the id of its picture in the list of the file.
+    [JsonPropertyName("image")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Image { get; set; }
+
+    // Only for an image: left, top, right and bottom of the visible part as fractions, written only when a part is cut off.
+    [JsonPropertyName("crop")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double[]? Crop { get; set; }
+
+    // Only for an image: written only when mirrored.
+    [JsonPropertyName("flipped")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Flipped { get; set; }
+}
+
+internal sealed class ImageDto
+{
+    // The SHA-256 of the picture file, by which the shapes refer to it.
+    [JsonPropertyName("id")] public string? Id { get; set; }
+
+    // The picture file in base64.
+    [JsonPropertyName("data")] public string? Data { get; set; }
 }
 
 internal sealed class MirrorDto

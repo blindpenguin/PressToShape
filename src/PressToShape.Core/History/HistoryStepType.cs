@@ -324,4 +324,10 @@ public enum HistoryStepType
     ChangeStrokeDash,
     StrokeToPath,
     SimplifyPath,
+
+    /// <summary>Pictures were imported as images.</summary>
+    ImportImage,
+
+    /// <summary>The visible part of an image was changed.</summary>
+    CropImage,
 }

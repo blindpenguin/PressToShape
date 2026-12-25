@@ -87,6 +87,7 @@ public partial class TabletShellView : UserControl
         if (Application.Current?.TryGetFeature<IActivatableLifetime>() is { } activatable)
         {
             activatable.Deactivated += OnDeactivated;
+            activatable.Activated += OnActivated;
         }
 
         _topLevel = TopLevel.GetTopLevel(this);
@@ -96,6 +97,7 @@ public partial class TabletShellView : UserControl
         }
 
         _topLevel.BackRequested += OnBackRequested;
+        OnActivated(this, new ActivatedEventArgs(ActivationKind.Background));
         if (_topLevel.InputPane is { } inputPane)
         {
             inputPane.StateChanged += OnInputPaneStateChanged;
@@ -109,6 +111,7 @@ public partial class TabletShellView : UserControl
         if (Application.Current?.TryGetFeature<IActivatableLifetime>() is { } activatable)
         {
             activatable.Deactivated -= OnDeactivated;
+            activatable.Activated -= OnActivated;
         }
 
         if (_topLevel is not null)
@@ -133,6 +136,9 @@ public partial class TabletShellView : UserControl
             await shell.AutosaveTickAsync();
         }
     }
+
+    // Another app may have copied a picture meanwhile.
+    private void OnActivated(object? sender, ActivatedEventArgs e) => _ = (DataContext as TabletShellViewModel)?.RefreshClipboardAsync();
 
     // Android may end an app in the background without another word.
     private void OnDeactivated(object? sender, ActivatedEventArgs e)
@@ -173,12 +179,18 @@ public partial class TabletShellView : UserControl
         }
     }
 
-    // Escape closes the actions panel before the canvas sees the key.
+    // Escape closes the actions panel, or ends crop mode, before the canvas sees the key.
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape && DataContext is TabletShellViewModel { Actions.IsOpen: true } shell)
         {
             shell.Actions.Close();
+            _backGuard.NoteClosed(Environment.TickCount64);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && DataContext is TabletShellViewModel cropping && cropping.Canvas.CropBar?.TryCancel() == true)
+        {
+            // The back request of the same press must not go on to leave the drawing.
             _backGuard.NoteClosed(Environment.TickCount64);
             e.Handled = true;
         }

@@ -39,7 +39,7 @@ internal readonly record struct Mixed<T>(T Value, bool IsMixed)
 /// <summary>
 /// The values the Properties tab shows for a selection. Position and size are those of the selection frame (one shape: its own box,
 /// several or a group: the box around all of them, with rotation 0). Appearance values are those of the shapes below the groups and
-/// are mixed when they differ.
+/// are mixed when they differ. Images count for the opacity only.
 /// </summary>
 /// <param name="X">Left edge of the frame.</param>
 /// <param name="Y">Top edge of the frame.</param>
@@ -85,6 +85,9 @@ internal sealed record SelectionValues(
 
         // Position and size are those of the frame, which holds groups as a whole. The appearance is that of the shapes below the groups.
         var leaves = shapes.SelectMany(shape => shape.Leaves()).ToList();
+
+        // Images have no fill and no stroke, so they take no part in those values.
+        var painted = leaves.Where(leaf => leaf is not ImageShape).ToList();
         return new SelectionValues(
             frame.CenterX - frame.Width / 2,
             frame.CenterY - frame.Height / 2,
@@ -92,14 +95,14 @@ internal sealed record SelectionValues(
             frame.Height,
             frame.Rotation,
             frame.IsSingle,
-            Mixed<Paint?>.Of(leaves.Select(s => s.Appearance.Fill)),
-            Mixed<Paint?>.Of(leaves.Select(s => s.Appearance.Stroke)),
-            Mixed<double>.Of(leaves.Select(s => s.Appearance.StrokeWidth)),
+            Mixed<Paint?>.Of(painted.Select(s => s.Appearance.Fill)),
+            Mixed<Paint?>.Of(painted.Select(s => s.Appearance.Stroke)),
+            Mixed<double>.Of(painted.Select(s => s.Appearance.StrokeWidth)),
             Mixed<double>.Of(leaves.Select(s => s.Appearance.Opacity)),
-            Mixed<StrokeCapType>.Of(leaves.Select(s => s.Appearance.StrokeCap)),
-            Mixed<StrokeJoinType>.Of(leaves.Select(s => s.Appearance.StrokeJoin)),
-            Mixed<StrokeDashType>.Of(leaves.Select(s => s.Appearance.Dash.Type)),
-            Mixed<double>.Of(leaves.Select(s => s.Appearance.Dash.Dash)),
-            Mixed<double>.Of(leaves.Select(s => s.Appearance.Dash.Gap)));
+            Mixed<StrokeCapType>.Of(painted.Select(s => s.Appearance.StrokeCap)),
+            Mixed<StrokeJoinType>.Of(painted.Select(s => s.Appearance.StrokeJoin)),
+            Mixed<StrokeDashType>.Of(painted.Select(s => s.Appearance.Dash.Type)),
+            Mixed<double>.Of(painted.Select(s => s.Appearance.Dash.Dash)),
+            Mixed<double>.Of(painted.Select(s => s.Appearance.Dash.Gap)));
     }
 }

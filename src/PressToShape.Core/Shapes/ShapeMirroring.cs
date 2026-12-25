@@ -11,7 +11,7 @@ public static class ShapeMirroring
     /// name and the flags stay as they are, so the caller decides where the shape sits and how it is turned.
     /// A rectangle swaps the radii of its left and right corners. A path mirrors every anchor and handle point inside its box (the nodes keep
     /// their order and types, so the path runs the other way round on the screen, which no fill rule or stroke can show). An ellipse looks the
-    /// same, and a text is not mirrored, because its glyphs must stay readable.
+    /// same, an image shows its picture mirrored, and a text is not mirrored, because its glyphs must stay readable.
     /// </summary>
     /// <param name="shape">A shape that is not a group.</param>
     /// <exception cref="ArgumentException">The shape is a group. Mirror the shapes below it.</exception>
@@ -24,6 +24,7 @@ public static class ShapeMirroring
             GroupShape => throw new ArgumentException("A group cannot be mirrored as one shape, mirror the shapes below it.", nameof(shape)),
             RectangleShape rectangle => rectangle with { Radii = Swapped(rectangle.Radii) },
             PathShape path => path with { SubPaths = Mirrored(path.SubPaths) },
+            ImageShape image => image with { IsFlipped = !image.IsFlipped },
             _ => shape,
         };
 

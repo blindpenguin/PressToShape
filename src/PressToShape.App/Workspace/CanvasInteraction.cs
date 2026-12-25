@@ -90,6 +90,7 @@ internal sealed partial class CanvasInteraction
         CreatingText,
         Gradient,
         Brushing,
+        Cropping,
     }
 
     /// <summary>Whether a drag is in progress.</summary>
@@ -127,6 +128,14 @@ internal sealed partial class CanvasInteraction
         CommitTextEdit();
 
         _pendingPick = null;
+
+        // While an image is cropped, the pointer only moves the frame.
+        if (_state.Crop is not null)
+        {
+            PressOnCrop(x, y, inputType);
+            return;
+        }
+
         if (_state.ColorPick != ColorPickTarget.None)
         {
             PressToPick(x, y, inputType);
@@ -211,6 +220,9 @@ internal sealed partial class CanvasInteraction
         {
             case DragType.Brushing:
                 MoveBrush(x, y, pressure);
+                break;
+            case DragType.Cropping:
+                ShowCropDrag(x, y);
                 break;
             case DragType.MovingGuide:
             case DragType.CreatingGuide:
@@ -362,6 +374,13 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
+        if (_drag == DragType.Cropping)
+        {
+            ShowCropDrag(x, y);
+            EndDrag();
+            return;
+        }
+
         if (_drag == DragType.Brushing)
         {
             ReleaseBrush(x, y);
@@ -439,6 +458,11 @@ internal sealed partial class CanvasInteraction
             _state.Preview(original);
         }
 
+        if (_drag == DragType.Cropping && _cropAtPress is { } frame)
+        {
+            _state.SetCropFrame(frame);
+        }
+
         EndDrag();
     }
 
@@ -486,6 +510,11 @@ internal sealed partial class CanvasInteraction
     /// </summary>
     public HandleType? HoverHandle(double x, double y)
     {
+        if (!IsDragging && _state.Crop is not null)
+        {
+            return HoverCropHandle(x, y);
+        }
+
         if (IsDragging || _state.ActiveTool != Tool.Select || _state.EditedCopy != CopyEndType.None || CurrentFrame() is not { } frame)
         {
             return null;
@@ -687,9 +716,10 @@ internal sealed partial class CanvasInteraction
         switch (_drag)
         {
             case DragType.Resizing when _startFrame is { } frame:
-                var keepsRatio = shift || (!frame.IsSingle && _startShapes.Any(s => s.Rotation != 0)) || SelectionTransforms.NeedsUniformScale(_startShapes);
+                var proportional = SelectionTransforms.KeepsProportions(_startShapes, _handle, shift);
+                var keepsRatio = proportional || (!frame.IsSingle && _startShapes.Any(s => s.Rotation != 0)) || SelectionTransforms.NeedsUniformScale(_startShapes);
                 var (handleX, handleY) = SnappedHandle(frame, x + _grabOffsetX, y + _grabOffsetY, keepsRatio, alt);
-                var resized = FitPointTexts(SelectionTransforms.Resize(_startShapes, frame, _handle, handleX, handleY, shift, alt));
+                var resized = FitPointTexts(SelectionTransforms.Resize(_startShapes, frame, _handle, handleX, handleY, proportional, alt));
                 ShowSmart([.. _resizeMarkers, .. LabelsForResize(frame, resized)]);
                 return resized;
             case DragType.Rotating when _startFrame is { } frame:

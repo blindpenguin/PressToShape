@@ -13,7 +13,7 @@ public class RingMenuContentTests
 {
     private readonly ObjectMenuCommands _objects = new(
         Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(),
-        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
+        Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
 
     private readonly EditMenuCommands _edit = new(
         Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
@@ -23,11 +23,11 @@ public class RingMenuContentTests
     private Func<RingMenuMode, IReadOnlyList<RingSlotDefinition>> Create() => RingMenuContent.Create(_objects, _edit);
 
     [Fact]
-    public void Selection_HasTheSevenSlotsInOrder()
+    public void Selection_HasTheEightSlotsInOrder()
     {
         var slots = Create()(RingMenuMode.Selection);
 
-        Assert.Equal(["Group", "Ungroup", "Duplicate", "Delete", "Lock", "Hide", "Arrange"], slots.Select(s => s.Name));
+        Assert.Equal(["Group", "Ungroup", "Duplicate", "Delete", "Lock", "Hide", "Arrange", "Crop Image"], slots.Select(s => s.Name));
     }
 
     [Fact]

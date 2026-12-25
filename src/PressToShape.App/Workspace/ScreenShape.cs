@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using PressToShape.Core.Images;
 using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
 
@@ -27,6 +28,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="StrokeCap">How the open ends of the stroke look.</param>
 /// <param name="StrokeJoin">How the corners of the stroke look.</param>
 /// <param name="Dash">How the stroke is broken into dashes.</param>
+/// <param name="Image">The picture of an image. <c>null</c> for every type except <see cref="ScreenShapeType.Image"/>.</param>
 internal readonly record struct ScreenShape(
     ScreenShapeType Type,
     double X,
@@ -46,7 +48,14 @@ internal readonly record struct ScreenShape(
     ScreenMask? Masked = null,
     StrokeCapType StrokeCap = StrokeCapType.Flat,
     StrokeJoinType StrokeJoin = StrokeJoinType.Sharp,
-    StrokeDash Dash = default);
+    StrokeDash Dash = default,
+    ScreenImage? Image = null);
+
+/// <summary>The picture that fills the box of an image.</summary>
+/// <param name="Picture">The picture.</param>
+/// <param name="Crop">The part of it that is shown.</param>
+/// <param name="IsFlipped">Whether it is mirrored left to right.</param>
+internal sealed record ScreenImage(PictureData Picture, ImageCrop Crop, bool IsFlipped);
 
 /// <summary>A mask group to compose: content and mask are drawn apart and then combined.</summary>
 /// <param name="Content">The shapes of the content, in drawing order.</param>

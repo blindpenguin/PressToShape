@@ -43,6 +43,45 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
         return files.Select(ResultOf).FirstOrDefault(p => p is not null);
     }
 
+    public async Task<IReadOnlyList<string>> PickImagesAsync()
+    {
+        if (_owner()?.StorageProvider is not { CanOpen: true } storage)
+        {
+            return [];
+        }
+
+        var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = _localizer.T("Import Image"),
+            AllowMultiple = true,
+            FileTypeFilter = [PictureFileType(), AllFilesType()],
+        });
+
+        return [.. files.Select(ResultOf).OfType<string>()];
+    }
+
+    // No MIME types: Android would filter by them, and a drawing has none, so it could not be picked.
+    public async Task<IReadOnlyList<string>> PickImportAsync()
+    {
+        if (_owner()?.StorageProvider is not { CanOpen: true } storage)
+        {
+            return [];
+        }
+
+        var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = _localizer.T("Import"),
+            AllowMultiple = true,
+            FileTypeFilter =
+            [
+                new(_localizer.T("Drawings and pictures")) { Patterns = ["*.p2s", "*.png", "*.jpg", "*.jpeg", "*.webp"] },
+                AllFilesType(),
+            ],
+        });
+
+        return [.. files.Select(ResultOf).OfType<string>()];
+    }
+
     public Task<string?> PickProjectToSaveAsync(string suggestedFileName) =>
         PickToSaveAsync(_localizer.T("Save drawing"), suggestedFileName, "p2s", ProjectFileType());
 
@@ -94,6 +133,12 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
         };
         return new(name) { Patterns = ["*" + format.Extension()], MimeTypes = [mimeType] };
     }
+
+    private FilePickerFileType PictureFileType() => new(_localizer.T("Pictures"))
+    {
+        Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp"],
+        MimeTypes = ["image/png", "image/jpeg", "image/webp"],
+    };
 
     private FilePickerFileType AllFilesType() => new(_localizer.T("All files")) { Patterns = ["*"] };
 }

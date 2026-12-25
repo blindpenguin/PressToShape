@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `internal sealed class ArtboardDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:40-49`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:45-54`
 
 _(no documentation)_
 
@@ -19,7 +19,7 @@ _(no documentation)_
 
 `internal sealed class FileDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:8-27`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:8-32`
 
 _(no documentation)_
 
@@ -29,6 +29,7 @@ _(no documentation)_
 - `public int? Version { get; set; }` - _(no documentation)_
 - `public ArtboardDto? Artboard { get; set; }` - _(no documentation)_
 - `public List<LayerDto?>? Layers { get; set; }` - _(no documentation)_
+- `public List<ImageDto?>? Images { get; set; }` - _(no documentation)_
 - `public List<string?>? Palette { get; set; }` - _(no documentation)_
 - `public List<GuideDto?>? Guides { get; set; }` - _(no documentation)_
 
@@ -36,7 +37,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:295-302`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:324-331`
 
 _(no documentation)_
 
@@ -50,7 +51,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:349-378`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:378-407`
 
 _(no documentation)_
 
@@ -69,7 +70,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:380-385`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:409-414`
 
 _(no documentation)_
 
@@ -82,7 +83,7 @@ _(no documentation)_
 
 `internal sealed class GuideDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:29-38`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:34-43`
 
 _(no documentation)_
 
@@ -91,11 +92,24 @@ _(no documentation)_
 - `public string? Orientation { get; set; }` - _(no documentation)_
 - `public double? Position { get; set; }` - _(no documentation)_
 
+## ImageDto (class)
+
+`internal sealed class ImageDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:278-285`
+
+_(no documentation)_
+
+**Members**
+
+- `public string? Id { get; set; }` - _(no documentation)_
+- `public string? Data { get; set; }` - _(no documentation)_
+
 ## LayerDto (class)
 
 `internal sealed class LayerDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:51-62`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:56-67`
 
 _(no documentation)_
 
@@ -111,7 +125,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:282-292`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:311-321`
 
 _(no documentation)_
 
@@ -125,7 +139,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:258-280`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:287-309`
 
 _(no documentation)_
 
@@ -143,7 +157,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:317-347`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:346-376`
 
 _(no documentation)_
 
@@ -168,7 +182,7 @@ PressToShape's own project format: UTF-8 JSON with a format name and a version n
 **Members**
 
 - `public int MaxPathNodes` - The most nodes one path in a file may have, over all its sub-paths together.
-- `public int FormatVersion` - The format version this code writes and reads.
+- `public int FormatVersion` - The newest format version this code reads. It is written for a drawing with images.
 - `public long MaxBytes` - The largest content PressToShape.Core.IO.ProjectFile.Read accepts, in bytes.
 - `public byte[] Write(Document document)` - Writes the document as UTF-8 JSON without a byte order mark.
 - `public ProjectFileResult Read(ReadOnlySpan<byte> utf8)` - Reads a document. Returns an error result for anything that is not a valid project file.
@@ -215,7 +229,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-256`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:69-276`
 
 _(no documentation)_
 
@@ -263,12 +277,15 @@ _(no documentation)_
 - `public string? Align { get; set; }` - _(no documentation)_
 - `public double? LineSpacing { get; set; }` - _(no documentation)_
 - `public double? LetterSpacing { get; set; }` - _(no documentation)_
+- `public string? Image { get; set; }` - _(no documentation)_
+- `public double[]? Crop { get; set; }` - _(no documentation)_
+- `public bool? Flipped { get; set; }` - _(no documentation)_
 
 ## SubPathDto (class)
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:305-314`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:334-343`
 
 _(no documentation)_
 
@@ -283,7 +300,7 @@ _(no documentation)_
 
 Source: `src/PressToShape.Core/IO/SvgExport.Gradient.cs:9-72`
 
-Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and the output holds no scripts, links or external references.
+Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and the output holds no scripts and no external references: each picture is in the file once, as data.
 
 **Members**
 

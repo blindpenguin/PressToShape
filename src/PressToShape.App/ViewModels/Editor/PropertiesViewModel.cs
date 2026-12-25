@@ -188,8 +188,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     public bool ShowMask => Sections.HasFlag(PropertiesSection.Appearance) && Mask?.IsShown == true;
 
-    /// <summary>A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it.</summary>
-    public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true && Mask?.IsMaskGroupSelected != true;
+    /// <summary>
+    /// A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it. Images
+    /// have neither.
+    /// </summary>
+    public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true && Mask?.IsMaskGroupSelected != true && !HasOnlyImagesSelected;
+
+    private bool HasOnlyImagesSelected =>
+        SelectedShapes() is { Count: > 0 } shapes && shapes.All(shape => shape.Leaves().All(leaf => leaf is ImageShape));
 
     public bool ShowTransform => Sections.HasFlag(PropertiesSection.Transform);
 
@@ -227,6 +233,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     /// <summary>The commands behind the rotate, flip, align and distribute buttons.</summary>
     public ObjectMenuCommands TransformCommands => _objectCommands;
+
+    /// <summary>Whether the Crop button is shown: one image is selected.</summary>
+    public bool ShowCrop => SelectedShapes() is [ImageShape];
 
     /// <summary>The "Align to" dropdown.</summary>
     public AlignTargetViewModel AlignTo { get; }
@@ -438,6 +447,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(ShowMirror));
         OnPropertyChanged(nameof(ShowMask));
         OnPropertyChanged(nameof(ShowFillAndStroke));
+        OnPropertyChanged(nameof(ShowCrop));
         RefreshLiveShapeValues();
         RefreshPathValues();
         RefreshNodeValues();

@@ -37,6 +37,27 @@ internal static partial class SelectionTransforms
         return HasPointText(shapes) || shapes.Any(shape => shape is GroupShape { Generator: not null } or GroupShape { Mirror: not null });
     }
 
+    /// <summary>
+    /// Whether an image is among the shapes, also inside a group. A corner handle and the size boxes then keep the proportions, so that
+    /// pictures are not distorted by accident. Unlike <see cref="NeedsUniformScale"/> the side handles still stretch.
+    /// </summary>
+    public static bool HasImage(IReadOnlyList<Shape> shapes)
+    {
+        ArgumentNullException.ThrowIfNull(shapes);
+
+        return shapes.Any(shape => shape.Leaves().Any(leaf => leaf is ImageShape));
+    }
+
+    /// <summary>
+    /// Whether dragging this handle keeps the ratio of width to height, as far as Shift and images decide it: Shift keeps it, except for
+    /// a corner handle of a selection with an image, where it is the other way round.
+    /// </summary>
+    public static bool KeepsProportions(IReadOnlyList<Shape> shapes, HandleType handle, bool shift)
+    {
+        var (dx, dy) = SelectionGeometry.Direction(handle);
+        return dx != 0 && dy != 0 && HasImage(shapes) ? !shift : shift;
+    }
+
     // A generator has no box of its own to move: its sources and the frame of its layout move.
     private static Shape Shifted(Shape shape, double dx, double dy) => shape switch
     {
@@ -54,7 +75,7 @@ internal static partial class SelectionTransforms
     /// <param name="handle">The dragged handle. <see cref="HandleType.Rotate"/> does not resize.</param>
     /// <param name="pointerX">Pointer in document units.</param>
     /// <param name="pointerY">Pointer in document units.</param>
-    /// <param name="keepProportions">Keeps the ratio of width to height (Shift).</param>
+    /// <param name="keepProportions">Keeps the ratio of width to height, see <see cref="KeepsProportions"/>.</param>
     /// <param name="fromCenter">Keeps the center fixed instead of the opposite edge or corner (Alt).</param>
     public static IReadOnlyList<Shape> Resize(
         IReadOnlyList<Shape> startShapes,
@@ -234,7 +255,7 @@ internal static partial class SelectionTransforms
 
     /// <summary>
     /// Sets the width and height of the frame, keeping its top left corner in place (in the turned frame for a rotated single shape).
-    /// A <c>null</c> value stays as it is. With <paramref name="keepProportions"/> the other side follows the ratio of the frame.
+    /// A <c>null</c> value stays as it is. With <paramref name="keepProportions"/>, or with an image among the shapes, the other side follows the ratio of the frame.
     /// Several shapes scale together, uniformly if one of them is rotated. Negative sizes are treated as 0.
     /// </summary>
     public static IReadOnlyList<Shape> SetSize(IReadOnlyList<Shape> shapes, SelectionFrame frame, double? width, double? height, bool keepProportions)
@@ -255,7 +276,7 @@ internal static partial class SelectionTransforms
 
         var newWidth = Math.Max(0, width ?? frame.Width);
         var newHeight = Math.Max(0, height ?? frame.Height);
-        var uniform = keepProportions || (!frame.IsSingle && shapes.Any(s => s.Rotation != 0)) || NeedsUniformScale(shapes);
+        var uniform = keepProportions || HasImage(shapes) || (!frame.IsSingle && shapes.Any(s => s.Rotation != 0)) || NeedsUniformScale(shapes);
         if (uniform && frame.Width > 0 && frame.Height > 0)
         {
             if (width is not null)

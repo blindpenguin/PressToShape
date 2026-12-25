@@ -56,6 +56,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         Steppers = new CountSteppersViewModel(_state, this, localizer);
         Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
         SimplifyBar = simplify is not null && localizer is not null ? new SimplifyBarViewModel(simplify, localizer) : null;
+        CropBar = localizer is not null ? new CropBarViewModel(_state, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
         _state.Brush.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
@@ -92,6 +93,15 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     public SimplifyBarViewModel? SimplifyBar { get; }
 
+    /// <summary>The Confirm and Cancel bar of crop mode. <c>null</c> without a localizer.</summary>
+    public CropBarViewModel? CropBar { get; }
+
+    /// <summary>The picture and the frame of crop mode, or <c>null</c>.</summary>
+    public CropOverlay? CropOverlay =>
+        _state.CroppedImage is { } image && _state.Crop is { } session
+            ? Workspace.CropOverlay.Build(image, session.Frame, ZoomPercent, OriginX, OriginY)
+            : null;
+
     /// <summary>The document the canvas draws.</summary>
     public Document Document => _state.PreviewDocument ?? _state.Document;
 
@@ -99,7 +109,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
 
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
-    public SelectionOverlay Overlay => WithMirrorHint(WithGeneratorHint(
+    public SelectionOverlay Overlay => _state.Crop is not null ? SelectionOverlay.Empty : WithMirrorHint(WithGeneratorHint(
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
             _state.GradientSlot, _state.SelectedStop, _state.StopShapeId, _interaction.HandleLayout)));
 
@@ -122,7 +132,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// The shape that the canvas leaves out because something else shows it: the path that the Pen is continuing (the draft shows it), or the
     /// text that is being edited (the editor shows it). <c>null</c> when none is.
     /// </summary>
-    public Guid? HiddenShapeId => _state.PenContinuedId ?? (_state.TextEdit is { IsNew: false } edit ? edit.TextId : null);
+    public Guid? HiddenShapeId => _state.Crop?.ImageId ?? _state.PenContinuedId ?? (_state.TextEdit is { IsNew: false } edit ? edit.TextId : null);
 
     /// <summary>
     /// The pointer shape: a closed hand while the view is being dragged, a resize or rotate cursor over or while dragging a handle,
@@ -356,6 +366,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         && _state.ActiveTool == Tool.Select
         && _state.ColorPick == ColorPickTarget.None
         && !_state.IsDragInProgress
+        && _state.Crop is null
         && !_panning
         && !_touch.IsGestureActive;
 
@@ -365,7 +376,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// </summary>
     public void DoubleClick(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false)
     {
-        if (_state.ActiveTool is Tool.Select or Tool.Node && _state.ColorPick == ColorPickTarget.None)
+        if (_state.ActiveTool is Tool.Select or Tool.Node && _state.ColorPick == ColorPickTarget.None && _state.Crop is null)
         {
             IsAltHeld = alt;
             _interaction.DoubleClicked(ToDocumentX(screenX), ToDocumentY(screenY), inputType);
@@ -592,6 +603,22 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <returns>Whether the key did something, so the caller marks it as handled.</returns>
     public bool KeyPressed(CanvasKey key, bool shift)
     {
+        // In crop mode the keys end it, and nothing else reacts to them.
+        if (_state.Crop is not null)
+        {
+            if (key == CanvasKey.Escape)
+            {
+                _interaction.Abort();
+                _state.CancelCrop();
+            }
+            else if (key == CanvasKey.Enter)
+            {
+                _state.ConfirmCrop();
+            }
+
+            return true;
+        }
+
         if (key == CanvasKey.ContextMenu)
         {
             return OpenContextMenuFromKeyboard();
@@ -853,6 +880,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         OnPropertyChanged(nameof(Draft));
         NotifyBrushChanged();
         OnPropertyChanged(nameof(Overlay));
+        OnPropertyChanged(nameof(CropOverlay));
         OnPropertyChanged(nameof(LiveOutlines));
         OnPropertyChanged(nameof(PenOverlay));
         OnPropertyChanged(nameof(NodeOverlay));
@@ -909,6 +937,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.IsDragInProgress):
                 Bar?.Refresh();
+                break;
+            case nameof(EditorState.Crop):
+                SetHover(null);
+                OnPropertyChanged(nameof(HiddenShapeId));
+                NotifyOverlayChanged();
                 break;
             case nameof(EditorState.ColorPick):
                 OnPropertyChanged(nameof(CursorType));

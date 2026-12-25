@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.SimplifyBarView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:105 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:105)
+- `T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107)
 - `T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/SimplifyBarView.axaml:1)
 
 ## Bindings

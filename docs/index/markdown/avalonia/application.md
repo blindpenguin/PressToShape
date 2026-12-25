@@ -6,8 +6,8 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 42: creates `JsonFileSettingsStore` (line 45), `Localizer` (line 46), `EmbeddedCatalogSource` (line 47)
-- `OnFrameworkInitializationCompleted` at line 55: creates `LocalRecoveryStore` (line 62), `ResumeHooks` (line 63)
+- `Initialize` at line 51: creates `JsonFileSettingsStore` (line 54), `Localizer` (line 55), `EmbeddedCatalogSource` (line 56)
+- `OnFrameworkInitializationCompleted` at line 64: creates `LocalRecoveryStore` (line 71), `ResumeHooks` (line 72), `HeadCamera` (line 74)
 
 ### HeadlessUiApp
 
@@ -41,11 +41,11 @@
 - `vm:NewDocumentRecentEntry` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:28
 - `vm:NewDocumentPresetGroupViewModel` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:56
 - `vm:NewDocumentPresetViewModel` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:72
-- `vm:FontFamilyItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:133
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:257
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:301
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:403
-- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:535
+- `vm:FontFamilyItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:137
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:261
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:305
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:407
+- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:539
 - `vm:RecoveryEntryViewModel` at src/PressToShape.App/Views/Editor/RecoveryView.axaml:23
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Editor/SettingsView.axaml:20
 - `vm:ToolItemViewModel` at src/PressToShape.App/Views/Editor/ToolboxView.axaml:15

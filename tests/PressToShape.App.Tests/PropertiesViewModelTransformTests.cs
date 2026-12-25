@@ -77,7 +77,7 @@ public class PropertiesViewModelTransformTests
         var rotate = new SwitchableCommand(true);
         var commands = new ObjectMenuCommands(
             none, none, none, none, none, none, none, none, none, none,
-            rotate, none, none, none, none, none, none, none, none, none, none, none);
+            rotate, none, none, none, none, none, none, none, none, none, none, none, ObjectMenuCommands.Disabled.CropImage);
 
         var properties = Create(new EditorState(), commands);
 

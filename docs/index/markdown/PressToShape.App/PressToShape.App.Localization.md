@@ -82,6 +82,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Localization.LocalizedTextObservable`
 - Injected into `PressToShape.App.Services.AvaloniaFileDialogs`
 - Injected into `PressToShape.App.Services.AvaloniaMessageDialogs`
+- Injected into `PressToShape.App.Services.AvaloniaSystemClipboard`
 - Injected into `PressToShape.App.Services.LinkOpener`
 - Injected into `PressToShape.App.Services.OverlayMessageDialogs`
 - Injected into `PressToShape.App.Tests.EditorShellTransformCommandsTests.BareShell`
@@ -101,6 +102,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.AlignTargetViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.CropBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.DocumentAnchorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
@@ -150,6 +152,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
+- Injected into `PressToShape.App.Workspace.ImageImport`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`

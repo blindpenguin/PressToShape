@@ -27,6 +27,7 @@ The filled brush stroke being drawn, and the ring at the pointer of the Brush.
 - `BrushCursorHaloBrush` (Styled, `IBrush?`, default not set) at line 20
 - `BrushRing` (Styled, `ScreenBrushRing?`, default not set) at line 14
 - `BrushStroke` (Styled, `ScreenBrushStroke?`, default not set) at line 11
+- `CropOverlay` (Styled, `CropOverlay?`, default not set) at line 11
 - `DimOpacity` (Styled, `double`, default 0.35) at line 106
 - `Document` (Styled, `Document?`, default not set) at line 22
 - `Draft` (Styled, `ScreenShape?`, default not set) at line 38
@@ -36,6 +37,7 @@ The filled brush stroke being drawn, and the ring at the pointer of the Brush.
 - `GuideBrush` (Styled, `IBrush?`, default not set) at line 126
 - `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 98
 - `HiddenShapeId` (Styled, `Guid?`, default not set) at line 54
+- `ImagePlaceholderBrush` (Styled, `IBrush?`, default not set) at line 15
 - `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 70
 - `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 74
 - `LiveOutlineDash` (Styled, `double`, default 4) at line 86

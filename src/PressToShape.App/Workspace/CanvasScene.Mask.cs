@@ -58,7 +58,7 @@ internal static partial class CanvasScene
             {
                 // The base is drawn twice around the content: its fills below it, its strokes on top.
                 under = paint.Select(shape => Repainted(shape, entry => entry with { Stroke = null, StrokeWidth = 0 })).ToList();
-                over = paint.Select(shape => Repainted(shape, entry => entry with { Fill = null })).ToList();
+                over = paint.Select(shape => Repainted(shape, entry => WithoutPicture(entry) with { Fill = null })).ToList();
             }
 
             if (settings.Type != MaskType.Opacity)
@@ -96,8 +96,12 @@ internal static partial class CanvasScene
 
     // The area of a clipping mask does not depend on how the mask is painted.
     private static ScreenShape PaintedSolid(ScreenShape shape) => shape.Masked is null
-        ? shape with { Fill = Solid, Stroke = null, StrokeWidth = 0, Opacity = 1, Layer = null }
+        ? WithoutPicture(shape) with { Fill = Solid, Stroke = null, StrokeWidth = 0, Opacity = 1, Layer = null }
         : Repainted(shape, PaintedSolid) with { Opacity = 1, Layer = null };
+
+    // Where only the area or the stroke of a shape counts, an image is its box.
+    private static ScreenShape WithoutPicture(ScreenShape shape) =>
+        shape.Image is null ? shape : shape with { Type = ScreenShapeType.Rectangle, Image = null };
 
     // Changes the paint of every shape that is drawn. A mask group in it keeps its own mask.
     private static ScreenShape Repainted(ScreenShape shape, Func<ScreenShape, ScreenShape> paint) => shape.Masked is { } inner

@@ -56,6 +56,7 @@
 
             <!-- Grid and snap guide lines on the canvas -->
             <SolidColorBrush x:Key="GridLineBrush">#40A0A0B0</SolidColorBrush>
+            <SolidColorBrush x:Key="ImagePlaceholderBrush">#60808080</SolidColorBrush>
             <SolidColorBrush x:Key="BrushCursorBrush">#202020</SolidColorBrush>
             <SolidColorBrush x:Key="BrushCursorHaloBrush">#E6FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="SnapGuideBrush">#FF4FB3</SolidColorBrush>
@@ -141,6 +142,7 @@
 
             <!-- Grid and snap guide lines on the canvas -->
             <SolidColorBrush x:Key="GridLineBrush">#40606070</SolidColorBrush>
+            <SolidColorBrush x:Key="ImagePlaceholderBrush">#60808080</SolidColorBrush>
             <SolidColorBrush x:Key="BrushCursorBrush">#202020</SolidColorBrush>
             <SolidColorBrush x:Key="BrushCursorHaloBrush">#E6FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="SnapGuideBrush">#E0208A</SolidColorBrush>
