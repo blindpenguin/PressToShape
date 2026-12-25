@@ -14,16 +14,19 @@ PressToShape/
 │   └── PressToShape.Android/      # Android head: platform startup only
 ├── tools/
 │   ├── PressToShape.CodeIndex/    # Developer tool: Roslyn code index and query commands (not shipped)
+│   ├── PressToShape.Screenshots/  # Developer tool: renders the screenshots of the user manual (not shipped)
 │   └── PressToShape.CursorImages/ # Developer tool: renders the canvas cursor PNGs from the Lucide SVGs (not shipped)
 ├── tests/
 │   ├── PressToShape.Core.Tests/   # Unit tests for the core
 │   ├── PressToShape.App.Tests/    # View model tests, plus headless UI tests where needed
 │   ├── PressToShape.CodeIndex.Tests/  # Tests for the code index tool
 │   ├── PressToShape.CursorImages.Tests/  # Tests for the cursor image tool
+│   ├── PressToShape.Screenshots.Tests/  # Tests for the screenshot tool
 │   └── PressToShape.Benchmarks/   # BenchmarkDotNet performance benchmarks
 ├── assets-src/
 │   └── cursors/                   # Source artwork of the canvas cursors (Lucide SVGs, ISC licence) and the cursor table
 ├── docs/
+│   ├── manual/                    # User manual: pages, rendered images and sample drawings (site settings in mkdocs.yml)
 │   ├── mockup/                    # GUI mockup images (design reference)
 │   └── index/                     # Generated code index of the C# source and the XAML (JSON and Markdown, with xaml/ per XAML file and markdown/avalonia/ pages for views, controls, converters, styles, services and the application), committed, never edited by hand
 ├── scripts/                       # Utility scripts (e.g. spec-dashboard.sh)

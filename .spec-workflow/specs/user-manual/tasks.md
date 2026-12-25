@@ -132,7 +132,7 @@
   - _Requirements: R7.1, R7.2_
   - _Prompt: Implement the task for spec user-manual, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Documentation engineer | Task: Add the rule (user-visible desktop changes update the page and screenshots) and README text: link, local build, rendering screenshots (requirements R7.1, R7.2) | Restrictions: Keep it short. Do not commit unless asked | _Leverage: Existing rule files | _Requirements: R7.1, R7.2 | Success: Commands in the README work as written. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
 
-- [-] 23. Update the steering documents
+- [x] 23. Update the steering documents
   - Files: .spec-workflow/steering/tech.md, .spec-workflow/steering/structure.md
   - _Leverage: design.md_
   - _Requirements: R2.1, R3.5_
