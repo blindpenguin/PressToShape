@@ -70,7 +70,7 @@ What tells one type of container object apart for PressToShape.Core.Documents.Co
 
 `public sealed record Document : IEquatable<Document>`
 
-Source: `src/PressToShape.Core/Documents/Document.cs:14-469`
+Source: `src/PressToShape.Core/Documents/Document.cs:14-504`
 
 A drawing: an artboard and a stack of layers. Immutable: every edit method returns a new document and leaves this one unchanged. Unchanged layers are shared between the two. A document always has at least one layer.
 
@@ -83,6 +83,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 - `public ImmutableArray<Guide> Guides { get; init; }` - The guides that were dragged out of the rulers, in the order they were made. Positions are finite and ids are unique.
 - `public Document Create(string firstLayerName)` - Creates a 1200 x 800 document with one visible, unlocked layer.
 - `public Document WithArtboardSize(double width, double height)` - Returns a document with a new artboard size.
+- `public Document ResizeArtboard(double width, double height, double anchorX, double anchorY)` - Returns a document with a new artboard size in which the content keeps its distance to the anchor: every shape, hidden and locked ones too, and every guide moves along. Nothing is scaled. Returns this document if the size is the same.
 - `public Document AddGuide(Guide guide)` - Returns a document with the guide added at the end.
 - `public Document MoveGuide(Guid guideId, double position)` - Returns a document in which the guide is at this position. Returns this document if there is no such guide or it is there already.
 - `public Document RemoveGuide(Guid guideId)` - Returns a document without the guide. Returns this document if there is no such guide.

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
+using PressToShape.App.Settings;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.PathOperations;
@@ -23,6 +24,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     private readonly DocumentFileService _files;
     private readonly AppearanceEditor _appearance;
     private readonly ISettingsDialogs? _settingsDialogs;
+    private readonly IDocumentSettingsDialogs? _documentSettingsDialogs;
+    private readonly ISettingsStore _settings;
     private readonly bool _showRulersByDefault;
     private bool _initialFitDone;
 
@@ -38,6 +41,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(services);
 
         _settingsDialogs = services.SettingsDialogs;
+        _documentSettingsDialogs = services.DocumentSettingsDialogs;
+        _settings = services.Settings;
         _messages = services.Messages;
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
@@ -125,6 +130,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             SaveCommand,
             SaveAsCommand,
             ExportCommand,
+            DocumentSettingsCommand,
             path => new AsyncRelayCommand(() => _files.OpenRecentAsync(path)));
         EditCommands = new EditMenuCommands(
             CutCommand,
@@ -339,6 +345,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
                 break;
             case nameof(EditorState.SelectedShapeIds):
             case nameof(EditorState.IsDragInProgress):
+                DocumentSettingsCommand.NotifyCanExecuteChanged();
                 NotifyObjectCommands();
                 LayerCommands.NotifyCanExecuteChanged();
                 break;

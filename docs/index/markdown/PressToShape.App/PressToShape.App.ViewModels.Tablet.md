@@ -2,6 +2,24 @@
 
 Project: PressToShape.App
 
+## DocumentSettingsDialogHost (class)
+
+`internal sealed class DocumentSettingsDialogHost : OverlayDialogHost<DocumentSettingsViewModel>`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/DocumentSettingsDialogHost.cs:7-15`
+
+Shows the Document Settings dialog inside the layout. It is closed by Apply, Cancel or the Back button (dismiss).
+
+**Members**
+
+- `protected IDisposable Subscribe(DocumentSettingsViewModel viewModel, Action close)` - _(no documentation)_
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
+- Injected into `PressToShape.App.Services.OverlayDocumentSettingsDialogs`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
 ## EventSubscription (class)
 
 `internal sealed class EventSubscription : IDisposable`
@@ -76,7 +94,7 @@ Shows the new document dialog inside the layout. It is closed by Create, Open, C
 
 `internal sealed class OverflowMenuViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19-146`
+Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19-147`
 
 The "..." menu of the tablet toolbar: the file actions, the edit actions, group, arrange, the path operations, lock and hide, the preferences and the language. It uses the same texts as the desktop menus (so the translations are shared) and the same commands, shown without Alt keys and shortcut texts through PressToShape.App.ViewModels.Desktop.MenuItemViewModel.PlainHeader. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). An item without a command, or whose command cannot run, is disabled.
 
@@ -118,6 +136,7 @@ Shows a dialog inside the layout, for a platform without windows. The layout sho
 
 **Relationships**
 
+- Inherited by `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ExportDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
@@ -247,13 +266,13 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-168`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:14-184`
 
 Root of the tablet layout. Adds the compact toolbar with its overflow menu, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
 **Members**
 
-- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null, ExportDialogHost? exportHost = null)` - _(no documentation)_
+- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public OverflowMenuViewModel OverflowMenu { get; }` - The "..." menu. It is also reachable as PressToShape.App.ViewModels.Tablet.TabletShellViewModel.Toolbar.OverflowMenu.
@@ -263,6 +282,7 @@ Root of the tablet layout. Adds the compact toolbar with its overflow menu, the 
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.
 - `public NewDocumentDialogHost NewDocumentHost { get; }` - The new document dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayNewDocumentDialogs.
 - `public ExportDialogHost ExportHost { get; }` - The export dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayExportDialogs.
+- `public DocumentSettingsDialogHost DocumentSettingsHost { get; }` - The Document Settings dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayDocumentSettingsDialogs.
 - `public RecoveryDialogHost RecoveryHost { get; }` - The recovery dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayRecoveryDialogs.
 - `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a toolbar menu, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then a tool group flyout, then the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
@@ -273,6 +293,7 @@ Root of the tablet layout. Adds the compact toolbar with its overflow menu, the 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Services.FileServices`
 - Depends on (constructor) `PressToShape.App.Services.IAppShutdown`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ExportDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`

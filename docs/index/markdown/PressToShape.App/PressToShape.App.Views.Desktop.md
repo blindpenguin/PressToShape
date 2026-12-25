@@ -50,6 +50,21 @@ _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `protected void OnKeyDown(KeyEventArgs e)` - Single-key tool shortcuts. The view only decides whether the key press is meant for the shell (no modifiers, no text field focused). The view model decides which tool it selects.
 
+## DocumentSettingsWindow (class)
+
+`public partial class DocumentSettingsWindow : Window`
+
+Source: `src/PressToShape.App/Views/Desktop/DocumentSettingsWindow.axaml.cs:7-45`
+
+_(no documentation)_
+
+**Members**
+
+- `public DocumentSettingsWindow()` - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnClosed(EventArgs e)` - _(no documentation)_
+
 ## ExportWindow (class)
 
 `public partial class ExportWindow : Window`

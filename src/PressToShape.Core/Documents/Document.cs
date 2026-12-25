@@ -74,6 +74,41 @@ public sealed record Document
     public Document WithArtboardSize(double width, double height) =>
         this with { ArtboardWidth = width, ArtboardHeight = height };
 
+    /// <summary>
+    /// Returns a document with a new artboard size in which the content keeps its distance to the anchor: every shape, hidden and locked ones
+    /// too, and every guide moves along. Nothing is scaled. Returns this document if the size is the same.
+    /// </summary>
+    /// <param name="width">The new width.</param>
+    /// <param name="height">The new height.</param>
+    /// <param name="anchorX">The side that stays put: 0 the left, 0.5 the middle, 1 the right.</param>
+    /// <param name="anchorY">The side that stays put: 0 the top, 0.5 the middle, 1 the bottom.</param>
+    public Document ResizeArtboard(double width, double height, double anchorX, double anchorY)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(anchorX, 0);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(anchorX, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(anchorY, 0);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(anchorY, 1);
+
+        if (width == ArtboardWidth && height == ArtboardHeight)
+        {
+            return this;
+        }
+
+        var resized = WithArtboardSize(width, height);
+        var dx = (width - ArtboardWidth) * anchorX;
+        var dy = (height - ArtboardHeight) * anchorY;
+        if (dx == 0 && dy == 0)
+        {
+            return resized;
+        }
+
+        return resized with
+        {
+            Layers = [.. _layers.Select(layer => layer with { Shapes = [.. layer.Shapes.Select(shape => ShapeTree.Translate(shape, dx, dy))] })],
+            Guides = [.. _guides.Select(guide => guide with { Position = guide.Position + (guide.Orientation == GuideOrientation.Vertical ? dx : dy) })],
+        };
+    }
+
     /// <summary>Returns a document with the guide added at the end.</summary>
     /// <exception cref="ArgumentException">A guide with this id exists already.</exception>
     public Document AddGuide(Guide guide)

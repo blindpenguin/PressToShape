@@ -316,4 +316,7 @@ public enum HistoryStepType
 
     /// <summary>A stroke was drawn with the brush.</summary>
     DrawBrush,
+
+    /// <summary>The size of the artboard was changed.</summary>
+    ChangeArtboardSize,
 }

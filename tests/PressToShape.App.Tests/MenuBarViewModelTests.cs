@@ -115,6 +115,7 @@ public class MenuBarViewModelTests
                 new RelayCommand(() => FileCalls.Add("save")),
                 new RelayCommand(() => FileCalls.Add("save as")),
                 new RelayCommand(() => FileCalls.Add("export")),
+                new RelayCommand(() => FileCalls.Add("document settings")),
                 path => new RelayCommand(() => FileCalls.Add("recent " + path)));
             Layers = new LayerEditor(State, Localizer);
             Menu = new MenuBarViewModel(State, Shutdown, Localizer, ShownTabs.Add, Panels, () => FitCalls++, files, EditCommands(), ObjectCommands(), new LayerMenuCommands(Layers), PathCommands(), Recent, Undo, Redo, Preferences);
@@ -152,7 +153,7 @@ public class MenuBarViewModelTests
 
         var expected = new[]
         {
-            "New", "Open…", "Save", "Save As…", "Export…",
+            "New", "Open…", "Save", "Save As…", "Export…", "Document Settings…",
             "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)",
             "Properties", "Layers", "History",
             "English", "Deutsch",

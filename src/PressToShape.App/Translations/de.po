@@ -1841,3 +1841,45 @@ msgstr "Spitz auslaufende Enden"
 
 msgid "Use pressure"
 msgstr "Stiftdruck verwenden"
+
+msgid "Change artboard size"
+msgstr "Größe der Zeichenfläche ändern"
+
+msgid "_Document Settings…"
+msgstr "_Dokumenteinstellungen…"
+
+msgid "Document Settings"
+msgstr "Dokumenteinstellungen"
+
+msgid "Anchor"
+msgstr "Ankerpunkt"
+
+msgid "Apply"
+msgstr "Übernehmen"
+
+msgid "Top left"
+msgstr "Oben links"
+
+msgid "Top"
+msgstr "Oben"
+
+msgid "Top right"
+msgstr "Oben rechts"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Center"
+msgstr "Mitte"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Bottom left"
+msgstr "Unten links"
+
+msgid "Bottom"
+msgstr "Unten"
+
+msgid "Bottom right"
+msgstr "Unten rechts"

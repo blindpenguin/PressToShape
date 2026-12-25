@@ -115,6 +115,20 @@ A number with an arrow button on each side, centered on the point it is placed a
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 
+## DocumentSettingsView (class)
+
+`public partial class DocumentSettingsView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/DocumentSettingsView.axaml.cs:5-11`
+
+_(no documentation)_
+
+**Members**
+
+- `public DocumentSettingsView()` - _(no documentation)_
+- `internal ItemsControl AnchorGrid` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## ExportView (class)
 
 `public partial class ExportView : UserControl`

@@ -23,6 +23,7 @@
 
 - `vm:ToolbarButtonViewModel` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:15
 - `editor:AlignTargetItem` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:92
+- `vm:DocumentAnchorViewModel` at src/PressToShape.App/Views/Editor/DocumentSettingsView.axaml:50
 - `loc:LanguageInfo` at src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml:20
 - `vm:GeneratorBarChoiceViewModel` at src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:19
 - `vm:GeneratorBarActionViewModel` at src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:28

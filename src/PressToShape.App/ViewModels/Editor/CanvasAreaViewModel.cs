@@ -578,6 +578,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         SetGuideHover(null);
     }
 
+    /// <summary>Finishes a path the Pen is drawing, as Enter does. Does nothing without one.</summary>
+    public void FinishPen() => _interaction.FinishPen();
+
     /// <summary>
     /// A key went down on the canvas. The arrow keys move the selection by 1 unit, with <paramref name="shift"/> by 10. Escape leaves the entered group, or clears
     /// the selection, or ends a pick from the canvas, or cancels the drag of a radius handle. Nothing else happens during a drag.

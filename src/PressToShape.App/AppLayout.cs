@@ -40,7 +40,8 @@ internal static class AppLayout
                 NewDocumentDialogs: new AvaloniaNewDocumentDialogs(() => desktop.MainWindow),
                 ExportDialogs: new AvaloniaExportDialogs(() => desktop.MainWindow),
                 Recovery: recovery,
-                RecoveryDialogs: new AvaloniaRecoveryDialogs(() => desktop.MainWindow));
+                RecoveryDialogs: new AvaloniaRecoveryDialogs(() => desktop.MainWindow),
+                DocumentSettingsDialogs: new AvaloniaDocumentSettingsDialogs(() => desktop.MainWindow));
             var window = new MainWindow
             {
                 DataContext = new DesktopShellViewModel(
@@ -86,6 +87,7 @@ internal static class AppLayout
         var newDocumentHost = new NewDocumentDialogHost();
         var recoveryHost = new RecoveryDialogHost();
         var exportHost = new ExportDialogHost();
+        var documentSettingsHost = new DocumentSettingsDialogHost();
         var view = new TabletShellView();
         var services = new FileServices(
             settings,
@@ -97,8 +99,9 @@ internal static class AppLayout
             NewDocumentDialogs: new OverlayNewDocumentDialogs(newDocumentHost),
             Recovery: recovery,
             RecoveryDialogs: new OverlayRecoveryDialogs(recoveryHost),
-            ExportDialogs: new OverlayExportDialogs(exportHost));
-        view.DataContext = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, settingsHost, newDocumentHost, recoveryHost, exportHost);
+            ExportDialogs: new OverlayExportDialogs(exportHost),
+            DocumentSettingsDialogs: new OverlayDocumentSettingsDialogs(documentSettingsHost));
+        view.DataContext = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, settingsHost, newDocumentHost, recoveryHost, exportHost, documentSettingsHost);
         return view;
     }
 }

@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             x:Class="PressToShape.App.Views.Editor.DocumentSettingsView"
+             x:DataType="vm:DocumentSettingsViewModel">
+
+    <Grid RowDefinitions="Auto,Auto">
+        <StackPanel Grid.Row="0" Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">
+            <TextBlock Classes="section-header" Text="{loc:T 'Document Settings'}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SettingsRowSpacing}">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="secondary" Text="{loc:T 'Width'}" />
+                    <TextBox Classes="field" Width="{DynamicResource SettingsFieldWidth}" Text="{Binding WidthText, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="{loc:T 'Width'}" />
+                    <TextBlock Classes="error" Text="{Binding WidthError}" IsVisible="{Binding HasWidthError}" TextWrapping="Wrap"
+                               MaxWidth="{DynamicResource SettingsFieldWidth}" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="secondary" Text="{loc:T 'Height'}" />
+                    <TextBox Classes="field" Width="{DynamicResource SettingsFieldWidth}" Text="{Binding HeightText, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="{loc:T 'Height'}" />
+                    <TextBlock Classes="error" Text="{Binding HeightError}" IsVisible="{Binding HasHeightError}" TextWrapping="Wrap"
+                               MaxWidth="{DynamicResource SettingsFieldWidth}" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="secondary" Text="{loc:T 'Unit'}" />
+                    <ComboBox Width="{DynamicResource NewDocumentUnitWidth}" ItemsSource="{Binding UnitNames}" SelectedIndex="{Binding SelectedUnitIndex}"
+                              AutomationProperties.Name="{loc:T 'Unit'}" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Classes="choice" Classes.selected="{Binding IsPortrait}" Content="{loc:T 'Portrait'}"
+                        Command="{Binding SetOrientationCommand}" CommandParameter="{x:False}" />
+                <Button Classes="choice" Classes.selected="{Binding IsLandscape}" Content="{loc:T 'Landscape'}"
+                        Command="{Binding SetOrientationCommand}" CommandParameter="{x:True}" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Classes="secondary" Text="{loc:T 'Anchor'}" />
+                <ItemsControl x:Name="AnchorGrid" ItemsSource="{Binding Anchors}" HorizontalAlignment="Left">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DocumentAnchorViewModel">
+                            <RadioButton Classes="anchor" GroupName="DocumentAnchor" IsChecked="{Binding IsSelected}"
+                                         ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                Background="{DynamicResource PanelBackgroundBrush}" Padding="{DynamicResource PanelPadding}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource PanelSpacing}">
+                <Button Classes="dialogButton" Content="{loc:T 'Apply'}" IsDefault="True" Command="{Binding ApplyCommand}" />
+                <Button Classes="dialogButton" Content="{loc:T 'Cancel'}" IsCancel="True" Command="{Binding CancelCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</UserControl>

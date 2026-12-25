@@ -58,6 +58,9 @@ internal sealed class AppSettings
     /// <summary>The size factor and background of the last PNG export.</summary>
     public JsonElement? Export { get; set; }
 
+    /// <summary>The unit last applied in Document Settings: "px", "mm" or "in" (raw JSON value). Missing or unknown means px.</summary>
+    public JsonElement? DocumentSettingsUnit { get; set; }
+
     /// <summary>The mode of the brush: the text "line" or "filled" (raw JSON value). Missing or unknown means a line.</summary>
     public JsonElement? BrushMode { get; set; }
 

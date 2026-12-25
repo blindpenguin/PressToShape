@@ -376,6 +376,11 @@
         <Setter Property="Kind" Value="ChevronUp" />
     </Style>
 
+    <!-- The nine anchors of Document Settings sit close together, without the room a label would take. -->
+    <Style Selector="RadioButton.anchor">
+        <Setter Property="MinWidth" Value="0" />
+    </Style>
+
     <!--
         Touch: the tablet layout has the class "touch" on its root. Every control of these types below it is at least 48 dp high. Rules like this
         come last in the file, so they win over the sizes set above. The desktop has no such class and is not affected.

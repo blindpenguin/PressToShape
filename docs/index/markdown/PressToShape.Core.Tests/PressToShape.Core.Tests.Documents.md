@@ -202,6 +202,24 @@ _(no documentation)_
 - `public void Palette_DefaultArray_BecomesEmpty()` - _(no documentation)_
 - `public void Palette_DuplicateColorsInInit_AreRemoved()` - _(no documentation)_
 
+## DocumentResizeArtboardTests (class)
+
+`public sealed class DocumentResizeArtboardTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/DocumentResizeArtboardTests.cs:11-102`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ResizeArtboard_Grow_KeepsTheDistanceToTheAnchor(double anchorX, double anchorY, double x, double y)` - _(no documentation)_
+- `public void ResizeArtboard_Shrink_MovesBack_AndKeepsWhatFallsOutside()` - _(no documentation)_
+- `public void ResizeArtboard_MovesHiddenAndLockedShapes_OfEveryLayer()` - _(no documentation)_
+- `public void ResizeArtboard_MovesGroups_WithTheirMirrorAndGenerator()` - _(no documentation)_
+- `public void ResizeArtboard_MovesEachGuideAlongItsAxis()` - _(no documentation)_
+- `public void ResizeArtboard_SameSize_ReturnsTheSameDocument()` - _(no documentation)_
+- `public void ResizeArtboard_AnchorOutside_Throws(double anchorX, double anchorY)` - _(no documentation)_
+
 ## DocumentShapeTests (class)
 
 `public class DocumentShapeTests`

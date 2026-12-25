@@ -138,7 +138,7 @@ public class TranslationConsistencyTests
     private static FileMenuCommands NoFileCommands()
     {
         var none = new CommunityToolkit.Mvvm.Input.RelayCommand(() => { });
-        return new FileMenuCommands(none, none, none, none, none, _ => none);
+        return new FileMenuCommands(none, none, none, none, none, none, _ => none);
     }
 
     private static void CheckLevel(string level, IReadOnlyList<MenuItemViewModel> items, List<string> problems)

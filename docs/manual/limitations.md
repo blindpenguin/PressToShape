@@ -26,7 +26,7 @@ PressToShape is in development. These are things you might expect that are not t
 
 ## Document and files
 
-- One artboard per document. Its size is set when the document is made and cannot be changed afterwards.
+- One artboard per document. Changing its size does not scale the drawing.
 - Pixels are the only unit in the editor.
 - No SVG import and no pictures (raster images) in a drawing.
 - No symbols or reusable assets.

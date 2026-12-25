@@ -2413,6 +2413,55 @@ _(no documentation)_
 - `public void Save_ThenUndo_IsDirty_AndRedoIsCleanAgain()` - _(no documentation)_
 - `public void Save_DoesNotTouchTheHistory()` - _(no documentation)_
 
+## DocumentSettingsShellTests (class)
+
+`public class DocumentSettingsShellTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentSettingsShellTests.cs:13-129`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Apply_NewSize_IsOneUndoStep_MovesTheContent_AndFitsTheView()` - _(no documentation)_
+- `public Task UnchangedSizeOrCancel_LeavesTheDocument(bool apply)` - _(no documentation)_
+- `public void Command_WithoutDialogs_IsDisabled()` - _(no documentation)_
+- `public void Command_DuringADrag_IsDisabled()` - _(no documentation)_
+- `public Task Command_FinishesAPenPathFirst_SoItMovesWithTheContent()` - _(no documentation)_
+- `public Task TabletBackOrLeave_ClosesOnlyTheDialog(bool back)` - _(no documentation)_
+
+## DocumentSettingsViewModelTests (class)
+
+`public class DocumentSettingsViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentSettingsViewModelTests.cs:9-123`
+
+_(no documentation)_
+
+**Members**
+
+- `public void New_ShowsTheSizeInPx_WithTheCenterAnchor()` - _(no documentation)_
+- `public void Apply_UntouchedValuesInAnotherUnit_StayExact()` - _(no documentation)_
+- `public void Apply_TypedValue_IsConvertedFromTheUnit_AndTheOtherStaysExact()` - _(no documentation)_
+- `public void UnitChange_ConvertsATypedValue()` - _(no documentation)_
+- `public void SetOrientation_SwapsTheExactSizes()` - _(no documentation)_
+- `public void InvalidWidth_DisablesApply(string text)` - _(no documentation)_
+- `public void SizeOfTheDocumentOutsideTheLimits_CanStillBeApplied()` - _(no documentation)_
+- `public void Apply_RemembersTheUnit_AndCancelDoesNot()` - _(no documentation)_
+- `public void Anchor_IsTheSelectedOne()` - _(no documentation)_
+
+## DocumentSettingsViewTests (class)
+
+`public class DocumentSettingsViewTests`
+
+Source: `tests/PressToShape.App.Tests/DocumentSettingsViewTests.cs:13-40`
+
+_(no documentation)_
+
+**Members**
+
+- `public void View_HasNineNamedAnchors_AndDefaultAndCancelButtons()` - _(no documentation)_
+
 ## DocumentSizeTests (class)
 
 `public sealed class DocumentSizeTests`
@@ -4455,7 +4504,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-774`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-775`
 
 _(no documentation)_
 

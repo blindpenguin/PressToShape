@@ -1177,7 +1177,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-123`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-124`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -3062,6 +3062,21 @@ The shapes that were copied or cut. A copy kept by the app: nothing goes to the 
 - `public void Set(IEnumerable<Shape> shapes)` - Replaces the content. The next paste starts at the first offset again.
 - `public void Clear()` - Empties the clipboard.
 - `public double NextPasteOffset()` - The offset for the next paste: 10 units for the first paste, 20 for the second, and so on.
+
+## SizeText (class)
+
+`internal static class SizeText`
+
+Source: `src/PressToShape.App/Workspace/SizeText.cs:8-37`
+
+An artboard size as the text of a number field in a unit: what New Document and Document Settings have in common.
+
+**Members**
+
+- `public bool TryGetPx(string text, SizeUnit unit, CultureInfo culture, out double px)` - _(no documentation)_
+- `public string Format(double px, SizeUnit unit, CultureInfo culture)` - _(no documentation)_
+- `public string Convert(string text, SizeUnit from, SizeUnit to, CultureInfo culture)` - The text in another unit. A value that is not a number is left as the user typed it.
+- `public string? Error(string text, SizeUnit unit, ILocalizer localizer)` - The error under a field, or null. An empty field shows none.
 
 ## SizeUnit (enum)
 

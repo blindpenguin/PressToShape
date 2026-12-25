@@ -48,6 +48,11 @@
                 <editor:ExportView DataContext="{Binding ExportHost.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
 
+            <!-- The Document Settings dialog, in the middle of the layout. -->
+            <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding DocumentSettingsHost.IsOpen}" Background="{DynamicResource WindowBackgroundBrush}">
+                <editor:DocumentSettingsView DataContext="{Binding DocumentSettingsHost.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+
             <!-- The recovery dialog is shown at start, before the new document dialog. -->
             <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding RecoveryHost.IsOpen}" Background="{DynamicResource WindowBackgroundBrush}">
                 <editor:RecoveryView DataContext="{Binding RecoveryHost.Current}" />

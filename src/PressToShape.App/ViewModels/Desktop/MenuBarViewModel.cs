@@ -128,6 +128,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("Save _As…"), "Ctrl+Shift+S", files.SaveAs),
                 Item(N("_Export…"), "Ctrl+E", files.Export),
                 Separator(),
+                Item(N("_Document Settings…"), command: files.DocumentSettings),
+                Separator(),
                 Item(N("_Quit"), "Ctrl+Q", quit)),
             Submenu(N("_Edit"),
                 Item(N("_Undo"), "Ctrl+Z", undo),

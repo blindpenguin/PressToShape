@@ -119,6 +119,7 @@ What the canvas shows for the Brush: the filled stroke being drawn and the ring 
 - `public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up. The position is in screen pixels of the canvas area.
 - `public void PointerHover(double screenX, double screenY)` - The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.
 - `public void PointerLeft()` - The pointer left the canvas: no handle is hovered any more.
+- `public void FinishPen()` - Finishes a path the Pen is drawing, as Enter does. Does nothing without one.
 - `public bool KeyPressed(CanvasKey key, bool shift)` - A key went down on the canvas. The arrow keys move the selection by 1 unit, with shift by 10. Escape leaves the entered group, or clears the selection, or ends a pick from the canvas, or cancels the drag of a radius handle. Nothing else happens during a drag.
 - `public void Cancel()` - Ends a drag without a result, for example when the pointer capture is lost.
 - `public bool Wheel(double deltaX, double deltaY, bool control, bool shift, double screenX, double screenY)` - The wheel (or a touchpad scroll) turned over the canvas. With Ctrl it zooms around the pointer, otherwise it moves the view, Shift moving it horizontally. A positive delta moves the view toward the top or the left.
@@ -262,6 +263,65 @@ The count steppers of the one selected generator (Select tool). A click is one h
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
 
+## DocumentAnchorViewModel (class)
+
+`internal partial sealed class DocumentAnchorViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/DocumentAnchorViewModel.cs:7-31`
+
+One of the nine places of the artboard that can stay put when its size changes.
+
+**Members**
+
+- `public DocumentAnchorViewModel(ILocalizer localizer, string name, double x, double y)` - _(no documentation)_
+- `public double X { get; }` - _(no documentation)_
+- `public double Y { get; }` - _(no documentation)_
+- `public string Name { get; }` - _(no documentation)_
+- `public bool IsSelected { get; set; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## DocumentSettingsViewModel (class)
+
+`internal partial sealed class DocumentSettingsViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/DocumentSettingsViewModel.cs:18-203`
+
+The Document Settings dialog: the artboard size in a unit and the anchor that stays put. A side the user has not typed in keeps the exact size of the document, whatever the unit shows.
+
+**Members**
+
+- `public IRelayCommand ApplyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.Apply`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.Apply.
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.Cancel.
+- `public IRelayCommand<bool> SetOrientationCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.SetOrientation(System.Boolean)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.SetOrientation.
+- `public DocumentSettingsViewModel(ILocalizer localizer, ISettingsStore settings, double width, double height)` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised when the dialog should close.
+- `public bool IsConfirmed { get; private set; }` - Whether the dialog was closed by Apply.
+- `public double Width { get; private set; }` - The wanted width in px. Valid when PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.IsConfirmed.
+- `public double Height { get; private set; }` - The wanted height in px. Valid when PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.IsConfirmed.
+- `public IReadOnlyList<DocumentAnchorViewModel> Anchors { get; }` - The nine anchors, row by row from the top left.
+- `public DocumentAnchorViewModel Anchor { get; }` - _(no documentation)_
+- `public IReadOnlyList<string> UnitNames { get; }` - The unit names for the unit box. Units are not translated.
+- `public string WidthText { get; set; }` - _(no documentation)_
+- `public string HeightText { get; set; }` - _(no documentation)_
+- `public int SelectedUnitIndex { get; set; }` - _(no documentation)_
+- `public SizeUnit SelectedUnit { get; }` - _(no documentation)_
+- `public bool IsLandscape { get; }` - _(no documentation)_
+- `public bool IsPortrait { get; }` - _(no documentation)_
+- `public string? WidthError { get; }` - _(no documentation)_
+- `public string? HeightError { get; }` - _(no documentation)_
+- `public bool HasWidthError { get; }` - _(no documentation)_
+- `public bool HasHeightError { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
 ## EditMenuCommands (record)
 
 `internal sealed record EditMenuCommands : IEquatable<EditMenuCommands>`
@@ -331,6 +391,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand DifferenceShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.DifferenceShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.DifferenceShapes.
 - `public IRelayCommand DistributeHorizontallyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.DistributeHorizontally`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.DistributeHorizontally.
 - `public IRelayCommand DistributeVerticallyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.DistributeVertically`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.DistributeVertically.
+- `public IAsyncRelayCommand DocumentSettingsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.DocumentSettingsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.DocumentSettingsAsync.
 - `public IRelayCommand DuplicateCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Duplicate`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Duplicate.
 - `public IAsyncRelayCommand ExcludeShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExcludeShapes.
 - `public IAsyncRelayCommand ExpandGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandGenerator.
@@ -487,18 +548,19 @@ The export dialog: the format, its options and a preview. The size in pixels kee
 
 `internal sealed record FileMenuCommands : IEquatable<FileMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/FileMenuCommands.cs:7-13`
+Source: `src/PressToShape.App/ViewModels/Editor/FileMenuCommands.cs:7-14`
 
 What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 
 **Members**
 
-- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand Export, Func<string, ICommand> OpenRecent)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
+- `public FileMenuCommands(ICommand New, ICommand Open, ICommand Save, ICommand SaveAs, ICommand Export, ICommand DocumentSettings, Func<string, ICommand> OpenRecent)` - What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 - `public ICommand New { get; init; }` - _(no documentation)_
 - `public ICommand Open { get; init; }` - _(no documentation)_
 - `public ICommand Save { get; init; }` - _(no documentation)_
 - `public ICommand SaveAs { get; init; }` - _(no documentation)_
 - `public ICommand Export { get; init; }` - _(no documentation)_
+- `public ICommand DocumentSettings { get; init; }` - _(no documentation)_
 - `public Func<string, ICommand> OpenRecent { get; init; }` - _(no documentation)_
 
 **Relationships**
@@ -1198,7 +1260,7 @@ A recent file in the list of the dialog.
 
 `internal partial sealed class NewDocumentViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-326`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-307`
 
 The content of the new document dialog: the presets, the custom size with its unit and orientation, the recent files and the Open button. The dialog ends with an PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome. Opening a file is done by the callbacks of the creator, because that needs the file service.
 

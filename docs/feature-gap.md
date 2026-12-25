@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Status: **first draft** (2026-11-15), updated 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
+Status: **first draft** (2026-11-15), updated 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, Document Settings, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
 
 Columns:
 - **Done**: works in the app now.
@@ -96,7 +96,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Smart guides for rows of evenly spaced objects, snap to segment middles for moves | Missing | Unplanned |
 | Outline / wireframe view | Missing | Unplanned |
 | Multiple artboards | Missing | Unplanned |
-| Document settings (artboard size, units, color mode) | Missing: the size is set in the New Document dialog only | Unplanned |
+| Document settings (artboard size, units, color mode) | Done for the artboard size (px, mm or in, with an anchor; content is not scaled). Color mode and editor units are missing | Unplanned |
 | Units other than px | Missing | Unplanned |
 
 ## 6. Path operations

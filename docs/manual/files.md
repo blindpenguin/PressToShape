@@ -6,6 +6,18 @@
 - **File > Open…** (`Ctrl+O`) opens a PressToShape file.
 - **File > Open Recent** lists the files you used last.
 
+## Artboard size
+
+**File > Document Settings…** (on the tablet in the overflow menu) changes the size of the artboard of the open document.
+
+![The Document Settings dialog](images/files-document-settings.png)
+
+- Enter **Width** and **Height** in `px`, `mm` or `in`, or turn the artboard with **Portrait** and **Landscape**. A value you do not touch keeps its exact size. The dialog remembers the unit you applied last.
+- The **Anchor** picks what stays put. With the center, the artboard grows or shrinks evenly on all sides; with **Top left**, only at the right and bottom.
+- The drawing and the guides move along. Nothing is scaled, cut off or deleted, so what lies outside a smaller artboard is still there.
+
+**Apply** is one undo step, and the view then shows the whole artboard.
+
 ## Save and export
 
 - **File > Save** (`Ctrl+S`) and **File > Save As…** (`Ctrl+Shift+S`) write a PressToShape file (`.p2s`). It keeps layers, groups, live shapes, generators, mirrors and masks editable.

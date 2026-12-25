@@ -10,4 +10,5 @@ internal sealed record FileMenuCommands(
     ICommand Save,
     ICommand SaveAs,
     ICommand Export,
+    ICommand DocumentSettings,
     Func<string, ICommand> OpenRecent);

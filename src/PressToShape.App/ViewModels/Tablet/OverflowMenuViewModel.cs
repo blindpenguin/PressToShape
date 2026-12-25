@@ -47,6 +47,7 @@ internal sealed class OverflowMenuViewModel : ViewModelBase
             Item(N("_Save"), files.Save),
             Item(N("Save _As…"), files.SaveAs),
             Item(N("_Export…"), files.Export),
+            Item(N("_Document Settings…"), files.DocumentSettings),
             MenuItemViewModel.Separator(localizer),
             Item(N("Cu_t"), edit.Cut),
             Item(N("_Copy"), edit.Copy),

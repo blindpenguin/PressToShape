@@ -29,6 +29,7 @@ internal static class Shots
         new("mirrors", "landscape.p2s", Select("Balloon")),
         new("generators", "landscape.p2s", Select("Left trees")),
         new("files-export", "landscape.p2s", Dialog: ExportDialog),
+        new("files-document-settings", "landscape.p2s", Dialog: DocumentSettingsDialog),
     ];
 
     private static Window ExportDialog(DesktopShellViewModel shell) => new ExportWindow
@@ -40,6 +41,15 @@ internal static class Shots
             new DocumentExporter(new AvaloniaTextMeasurer()),
             shell.State.Document,
             (_, _) => Task.CompletedTask),
+    };
+
+    private static Window DocumentSettingsDialog(DesktopShellViewModel shell) => new DocumentSettingsWindow
+    {
+        DataContext = new DocumentSettingsViewModel(
+            LocalizationHost.Localizer,
+            new ScreenshotRenderer.FixedSettingsStore(),
+            shell.State.Document.ArtboardWidth,
+            shell.State.Document.ArtboardHeight),
     };
 
     private static Action<DesktopShellViewModel> Select(params string[] names) => Select(Tool.Select, names);

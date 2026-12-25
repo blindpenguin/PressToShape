@@ -51,7 +51,7 @@ public class ToolbarViewModelTests
     public void FileAndExportButtons_RunTheFileCommands()
     {
         var commands = Enumerable.Range(0, 5).Select(_ => new SwitchableCommand(true)).ToArray();
-        var files = new FileMenuCommands(commands[0], commands[1], commands[2], commands[3], commands[4], _ => commands[0]);
+        var files = new FileMenuCommands(commands[0], commands[1], commands[2], commands[3], commands[4], commands[0], _ => commands[0]);
 
         var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled, files: files);
 

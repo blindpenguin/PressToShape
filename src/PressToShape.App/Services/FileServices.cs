@@ -14,6 +14,7 @@ namespace PressToShape.App.Services;
 /// <param name="RecoveryDialogs">Offers the waiting copies at start. <c>null</c> offers none.</param>
 /// <param name="ExportPngDialogs">Asks what to export. <c>null</c> where there is none: nothing is exported then.</param>
 /// <param name="DocumentExporter">Makes the exported files. <c>null</c> draws with Avalonia, tests pass a fake.</param>
+/// <param name="DocumentSettingsDialogs">Shows the Document Settings dialog. <c>null</c> where there is none: the menu item is then disabled.</param>
 /// <param name="Time">The clock of autosave. <c>null</c> uses the system clock, tests pass their own.</param>
 /// <param name="FontCatalog">The font families to choose from. <c>null</c> uses the fonts of the system, tests pass a fake.</param>
 internal sealed record FileServices(
@@ -31,4 +32,5 @@ internal sealed record FileServices(
     IRecoveryDialogs? RecoveryDialogs = null,
     TimeProvider? Time = null,
     IExportDialogs? ExportDialogs = null,
-    IDocumentExporter? DocumentExporter = null);
+    IDocumentExporter? DocumentExporter = null,
+    IDocumentSettingsDialogs? DocumentSettingsDialogs = null);

@@ -47,6 +47,23 @@ Shows the About dialog as a modal window over the main window.
 
 - Implements `PressToShape.App.Services.IAboutDialogs`
 
+## AvaloniaDocumentSettingsDialogs (class)
+
+`internal sealed class AvaloniaDocumentSettingsDialogs : IDocumentSettingsDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaDocumentSettingsDialogs.cs:10-25`
+
+Shows the Document Settings dialog as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaDocumentSettingsDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(DocumentSettingsViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IDocumentSettingsDialogs`
+
 ## AvaloniaExportDialogs (class)
 
 `internal sealed class AvaloniaExportDialogs : IExportDialogs`
@@ -391,13 +408,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:19-34`
+Source: `src/PressToShape.App/Services/FileServices.cs:20-36`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -413,10 +430,12 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public TimeProvider? Time { get; init; }` - The clock of autosave. null uses the system clock, tests pass their own.
 - `public IExportDialogs? ExportDialogs { get; init; }` - _(no documentation)_
 - `public IDocumentExporter? DocumentExporter { get; init; }` - Makes the exported files. null draws with Avalonia, tests pass a fake.
+- `public IDocumentSettingsDialogs? DocumentSettingsDialogs { get; init; }` - Shows the Document Settings dialog. null where there is none: the menu item is then disabled.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
+- Depends on (constructor) `PressToShape.App.Services.IDocumentSettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IExportDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
@@ -529,6 +548,25 @@ Turns a document into the bytes of an exported file. Call it on the UI thread.
 - Injected into `PressToShape.App.Services.ExportServices`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
+
+## IDocumentSettingsDialogs (interface)
+
+`internal interface IDocumentSettingsDialogs`
+
+Source: `src/PressToShape.App/Services/IDocumentSettingsDialogs.cs:7-14`
+
+Shows the Document Settings dialog: a modal window on the desktop, an overlay inside the layout where there are no windows.
+
+**Members**
+
+- `public Task ShowAsync(DocumentSettingsViewModel viewModel)` - Shows the dialog and returns when it is closed. PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel.IsConfirmed says whether to apply; a dialog that cannot be shown or is closed in any other way leaves it false.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaDocumentSettingsDialogs`
+- Implemented by `PressToShape.App.Services.OverlayDocumentSettingsDialogs`
+- Implemented by `PressToShape.App.Tests.DocumentSettingsShellTests.FakeDialogs`
+- Injected into `PressToShape.App.Services.FileServices`
 
 ## IExportDialogs (interface)
 
@@ -855,6 +893,24 @@ Recovery copies as files: <id>.p2r with the copy and <id>.lock, which the owner 
 **Relationships**
 
 - Implements `PressToShape.App.Services.IRecoveryStore`
+
+## OverlayDocumentSettingsDialogs (class)
+
+`internal sealed class OverlayDocumentSettingsDialogs : IDocumentSettingsDialogs`
+
+Source: `src/PressToShape.App/Services/OverlayDocumentSettingsDialogs.cs:9-16`
+
+Shows the Document Settings dialog for a platform without windows: inside the layout, through a PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost.
+
+**Members**
+
+- `public OverlayDocumentSettingsDialogs(DocumentSettingsDialogHost host)` - _(no documentation)_
+- `public Task ShowAsync(DocumentSettingsViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
+- Implements `PressToShape.App.Services.IDocumentSettingsDialogs`
 
 ## OverlayExportDialogs (class)
 

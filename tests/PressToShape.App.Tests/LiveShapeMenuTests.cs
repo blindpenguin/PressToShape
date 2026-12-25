@@ -75,7 +75,7 @@ public class LiveShapeMenuTests
         var shell = new TestShell();
         var menu = new OverflowMenuViewModel(
             FakeLocalizer.Create(),
-            new FileMenuCommands(new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), _ => new SwitchableCommand(true)),
+            new FileMenuCommands(new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), _ => new SwitchableCommand(true)),
             shell.EditCommandsForTests,
             shell.ObjectCommandsForTests,
             shell.PathCommandsForTests,

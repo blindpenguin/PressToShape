@@ -40,7 +40,7 @@ public class OverflowMenuViewModelTests
 
         public SwitchableCommand Preferences { get; } = new(true);
 
-        public FileMenuCommands File => new(New, Open, Save, SaveAs, Export, _ => new SwitchableCommand(true));
+        public FileMenuCommands File => new(New, Open, Save, SaveAs, Export, new SwitchableCommand(true), _ => new SwitchableCommand(true));
 
         public EditMenuCommands Edit => new(Cut, Copy, Paste, PasteInPlace, new SwitchableCommand(true), new SwitchableCommand(true), Duplicate, Delete, SelectAll, Deselect);
 
@@ -102,7 +102,7 @@ public class OverflowMenuViewModelTests
         Assert.Equal(
             new[]
             {
-                "New", "Open…", "Save", "Save As…", "Export…", "-",
+                "New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "-",
                 "Cut", "Copy", "Paste", "Paste in Place", "Duplicate", "Delete", "Select All", "Deselect", "-",
                 "Group", "Ungroup", "Arrange", "Path", "Generator", "Mirror", "Mask", "Lock", "Unlock All", "Hide", "Show All", "Generator Bar", "-",
                 "Preferences…", "Language",

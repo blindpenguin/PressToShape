@@ -297,30 +297,11 @@ internal sealed partial class NewDocumentViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(SelectedPreset));
     }
 
-    private string? ErrorFor(string text) =>
-        string.IsNullOrWhiteSpace(text) || TryGetPx(text, SelectedUnit, out _)
-            ? null
-            : string.Format(
-                Localizer.Culture,
-                Localizer.T("Enter a size from {0} to {1} px."),
-                DocumentSize.MinPx.ToString("0", Localizer.Culture),
-                DocumentSize.MaxPx.ToString("0", Localizer.Culture));
+    private string? ErrorFor(string text) => SizeText.Error(text, SelectedUnit, Localizer);
 
-    private bool TryGetPx(string text, SizeUnit unit, out double px)
-    {
-        px = 0;
-        if (!NumberParsing.TryParse(text, Localizer.Culture, out var value))
-        {
-            return false;
-        }
+    private bool TryGetPx(string text, SizeUnit unit, out double px) => SizeText.TryGetPx(text, unit, Localizer.Culture, out px);
 
-        px = DocumentSize.ToPx(value, unit);
-        return DocumentSize.IsValidPx(px);
-    }
+    private string Format(double px, SizeUnit unit) => SizeText.Format(px, unit, Localizer.Culture);
 
-    private string Format(double px, SizeUnit unit) => DocumentSize.FromPx(px, unit).ToString("0.##", Localizer.Culture);
-
-    // A value that is not a number is left as the user typed it.
-    private string Convert(string text, SizeUnit from, SizeUnit to) =>
-        NumberParsing.TryParse(text, Localizer.Culture, out var value) ? Format(DocumentSize.ToPx(value, from), to) : text;
+    private string Convert(string text, SizeUnit from, SizeUnit to) => SizeText.Convert(text, from, to, Localizer.Culture);
 }
