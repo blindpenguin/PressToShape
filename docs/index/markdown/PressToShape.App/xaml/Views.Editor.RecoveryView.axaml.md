@@ -5,7 +5,6 @@ Class: `PressToShape.App.Views.Editor.RecoveryView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.RecoveryViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63)
 - `T:PressToShape.App.ViewModels.Editor.RecoveryViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/RecoveryView.axaml:1)
 
 ## Bindings

@@ -566,7 +566,7 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-432`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-488`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
@@ -575,12 +575,17 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
 - `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
+- `public Func<string?>? NameWithoutFile { get; set; }` - Gives the name of a document without a file, for the suggested file names. Without it the name is "Untitled".
+- `public Task<(double Width, double Height)?> AskNewSizeAsync()` - Shows the new document dialog for a size only, without "Open file" and the recent files. Returns the chosen size, or null when the dialog was closed or is open already. Nothing changes.
+- `public void Show(Document document)` - Shows a document that has no file, as saved and with a fresh history.
 - `public Task ShowNewDocumentDialogAsync()` - Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up). A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog service or while the dialog is open.
+- `public void ReplaceWithNewDocument((double Width, double Height)? size)` - Shows an empty document with a single layer, of the default size when no size is given.
 - `public Task OpenAsync()` - Asks for a project file and opens it, after the unsaved-changes question.
 - `public Task OpenRecentAsync(string path)` - Opens a file from the recent list, after the unsaved-changes question.
 - `public void Restore(Document document, string? path, string? fileHash)` - Shows a recovered drawing: unsaved, with a fresh history, belonging to the given file if there is one.
 - `public Task<bool> SaveAsync()` - Saves to the document's file, or asks for one if it has none. Returns whether the document was saved.
 - `public Task<bool> SaveAsAsync()` - Asks for a file and saves to it. Returns whether the document was saved (false if cancelled or failed).
+- `public Task SaveCopyAsync()` - Asks for a file and writes the document to it. The document does not become connected to that file.
 - `public Task ExportAsync()` - Asks what to export, then for a file, and writes the artboard to it. The document's file and unsaved state do not change.
 
 **Relationships**
@@ -684,6 +689,47 @@ Recognises a double-tap: two taps close in time and place. It holds no clock: th
 - `public double MaxDistance` - The most distance, in screen pixels, between two taps of a double-tap, and the most a finger may move during one tap.
 - `public bool Tap(long timeMilliseconds, double x, double y)` - A tap ended at this place and time. Returns whether it completes a double-tap. A completed double-tap uses up both taps, so a third tap right after does not count as another one.
 - `public void Reset()` - The last tap does not count any more: something else happened (a drag, two fingers, another tool).
+
+## DrawingNames (class)
+
+`internal static class DrawingNames`
+
+Source: `src/PressToShape.App/Workspace/DrawingNames.cs:7-24`
+
+The names of the drawings in the gallery. They are unique without regard to case.
+
+**Members**
+
+- `public string Unique(string wanted, IEnumerable<string> taken)` - wanted if no drawing has it, otherwise with the next free number: "Logo 2", "Logo 3".
+
+## DrawingSaver (class)
+
+`internal sealed class DrawingSaver`
+
+Source: `src/PressToShape.App/Workspace/DrawingSaver.cs:18-226`
+
+Keeps the open drawing of the gallery saved. A tick about once a second looks for changes, and PressToShape.App.Workspace.AutosaveSchedule says when they are written. A new drawing gets its place in the library with its first change. All members are called on the UI context; writing runs on a pool thread, and an older write never replaces a newer one.
+
+**Members**
+
+- `public DrawingSaver(EditorState state, IDrawingLibrary library, ITextMeasurer? measurer, TimeProvider time, IMessageDialogs messages, ILocalizer localizer)` - _(no documentation)_
+- `public bool IsActive { get; }` - Whether a drawing is open.
+- `public Guid? Id { get; }` - The open drawing, or null when none is open or it was not stored yet.
+- `public string? Name { get; }` - The name of the open drawing, or null when none is open.
+- `public bool HasUnsaved { get; }` - Whether the open drawing has changes that are not written.
+- `public void Start(Guid? id, string name)` - The editor now shows this drawing, as it is stored. id is null for a new one.
+- `public void Stop()` - No drawing is open any more. What was not saved is dropped.
+- `public Task TickAsync()` - Looks for changes and writes them when they are due.
+- `public Task<bool> SaveNowAsync()` - Writes what is not saved yet, without waiting for the schedule. The result is whether everything is saved now.
+- `public void FlushNow()` - Writes what is not saved yet before returning. For the moment the system may end the app.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IDrawingLibrary`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 
 ## EditablePath (class)
 
@@ -851,6 +897,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.CommandRunner`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DocumentSession`
+- Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
@@ -1468,6 +1515,20 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for t
 - Injected into `PressToShape.App.ViewModels.Editor.MaskPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
+## MigrationResult (record)
+
+`internal sealed record MigrationResult : IEquatable<MigrationResult>`
+
+Source: `src/PressToShape.App/Workspace/RecoveryMigration.cs:19-19`
+
+_(no documentation)_
+
+**Members**
+
+- `public MigrationResult(IReadOnlyList<UnreadableCopy> Unreadable, bool Failed)` - _(no documentation)_
+- `public bool Failed { get; init; }` - Whether a readable copy could not be stored. It is kept and tried again at the next start.
+- `public IReadOnlyList<UnreadableCopy> Unreadable { get; init; }` - The copies to show as drawings that can only be deleted.
+
 ## MirrorEditor (class)
 
 `internal sealed class MirrorEditor`
@@ -1990,6 +2051,18 @@ A titled group of presets. The name is the English text, translated when it is s
 
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetGroupViewModel`
 
+## ProjectFileReasons (class)
+
+`internal static class ProjectFileReasons`
+
+Source: `src/PressToShape.App/Workspace/ProjectFileReasons.cs:7-17`
+
+Why a project file cannot be opened, in the words of the user.
+
+**Members**
+
+- `public string Of(ILocalizer localizer, ProjectFileError? error)` - _(no documentation)_
+
 ## PropertiesSection (enum)
 
 `internal enum PropertiesSection`
@@ -2137,6 +2210,50 @@ What a recovery copy says about its drawing.
 **Relationships**
 
 - Injected into `PressToShape.App.Workspace.RecoveryContent`
+
+## RecoveryMigration (class)
+
+`internal static class RecoveryMigration`
+
+Source: `src/PressToShape.App/Workspace/RecoveryMigration.cs:22-92`
+
+Turns the recovery copies of earlier versions into drawings of the library. A copy is only removed once its drawing is stored.
+
+**Members**
+
+- `public MigrationResult Run(IRecoveryStore store, IDrawingLibrary library, ILocalizer localizer)` - _(no documentation)_
+
+## ResumeHooks (record)
+
+`internal sealed record ResumeHooks : IEquatable<ResumeHooks>`
+
+Source: `src/PressToShape.App/Workspace/ResumeState.cs:34-34`
+
+How the shell and the platform hand the PressToShape.App.Workspace.ResumeState text to each other.
+
+**Members**
+
+- `public ResumeHooks(Func<string?> Take, Action<Func<string?>> OnCapture)` - How the shell and the platform hand the PressToShape.App.Workspace.ResumeState text to each other.
+- `public Action<Func<string?>> OnCapture { get; init; }` - Receives the call that gives the text to keep.
+- `public Func<string?> Take { get; init; }` - Gives the text the platform kept, once, or null.
+
+## ResumeState (record)
+
+`internal sealed record ResumeState : IEquatable<ResumeState>`
+
+Source: `src/PressToShape.App/Workspace/ResumeState.cs:10-29`
+
+Where the user was when the system may end the app: the open drawing and the view on it. The platform keeps it as a short text and gives it back only when it ended the app itself. The text is untrusted.
+
+**Members**
+
+- `public ResumeState(Guid Id, double Zoom, double PanX, double PanY)` - Where the user was when the system may end the app: the open drawing and the view on it. The platform keeps it as a short text and gives it back only when it ended the app itself. The text is untrusted.
+- `public Guid Id { get; init; }` - _(no documentation)_
+- `public double PanX { get; init; }` - _(no documentation)_
+- `public double PanY { get; init; }` - _(no documentation)_
+- `public double Zoom { get; init; }` - _(no documentation)_
+- `public string Write()` - _(no documentation)_
+- `public ResumeState? Read(string? text)` - Returns null for a missing or damaged text.
 
 ## RingGeometry (class)
 
@@ -3749,6 +3866,25 @@ Decides what the fingers on the canvas mean. One finger acts with the active too
 - `public TouchGestureStep PointerMove(int id, double x, double y)` - _(no documentation)_
 - `public TouchGestureStep PointerUp(int id, double x, double y)` - _(no documentation)_
 - `public TouchGestureStep Cancel()` - The system took the fingers away (for example the pointer capture was lost). Forgets every finger. A running one-finger action must be cancelled.
+
+## UnreadableCopy (record)
+
+`internal sealed record UnreadableCopy : IEquatable<UnreadableCopy>`
+
+Source: `src/PressToShape.App/Workspace/RecoveryMigration.cs:15-15`
+
+A recovery copy that cannot be read. It stays where it is, held, until the user deletes it.
+
+**Members**
+
+- `public UnreadableCopy(IOrphanedCopy Copy, string? Name, DateTimeOffset? WrittenAt)` - A recovery copy that cannot be read. It stays where it is, held, until the user deletes it.
+- `public IOrphanedCopy Copy { get; init; }` - The copy.
+- `public string? Name { get; init; }` - The name of the drawing's file, or null when it is not known.
+- `public DateTimeOffset? WrittenAt { get; init; }` - When the copy was written, or null when it is not known.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IOrphanedCopy`
 
 ## ViewGeometry (class)
 

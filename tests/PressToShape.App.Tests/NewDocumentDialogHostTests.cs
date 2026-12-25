@@ -33,7 +33,7 @@ public sealed class NewDocumentDialogHostTests
             RemembersRecentFiles: false,
             NewDocumentDialogs: new OverlayNewDocumentDialogs(host));
         var shutdown = new FakeShutdown();
-        return (new TabletShellViewModel(shutdown, localizer, services, messages, newDocumentHost: host), host, shutdown);
+        return (new TabletShellViewModel(shutdown, localizer, services, messages, new FakeDrawingLibrary(), newDocumentHost: host), host, shutdown);
     }
 
     [Fact]
@@ -158,7 +158,7 @@ public sealed class NewDocumentDialogHostTests
     });
 
     [Fact]
-    public void TabletShellView_Loaded_ShowsTheStartDialogInTheOverlay() => HeadlessUi.Run(() =>
+    public void TabletShellView_Loaded_ShowsTheGallery_AndNewShowsTheDialogOverIt() => HeadlessUi.Run(() =>
     {
         var (shell, host, _) = CreateShell();
         var window = new Window { Width = 1280, Height = 720, Content = new TabletShellView { DataContext = shell } };
@@ -166,7 +166,13 @@ public sealed class NewDocumentDialogHostTests
         window.Show();
         Dispatcher.UIThread.RunJobs();
 
-        Assert.True(host.IsOpen);
+        Assert.True(shell.Gallery.IsOpen);
+        Assert.False(host.IsOpen);
+        Assert.Contains(window.GetVisualDescendants().OfType<GalleryView>(), v => v.IsEffectivelyVisible);
+
+        shell.Gallery.NewCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
         Assert.Contains(window.GetVisualDescendants().OfType<TabletNewDocumentView>(), v => v.IsEffectivelyVisible);
         host.Dismiss();
         Dispatcher.UIThread.RunJobs();

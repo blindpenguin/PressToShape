@@ -29,7 +29,7 @@ public class ActionsPanelViewTests
     {
         var localizer = new Localizer(new EmbeddedCatalogSource(), language);
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new FakeMessageDialogs());
-        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, new MessageDialogHost(), new FakeDrawingLibrary());
         shell.Actions.ToggleCommand.Execute(null);
         return shell.Actions;
     }

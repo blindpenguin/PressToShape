@@ -32,7 +32,7 @@ _(no documentation)_
 
 `public class ActionsPanelViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs:12-147`
+Source: `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs:12-149`
 
 _(no documentation)_
 
@@ -118,7 +118,7 @@ _(no documentation)_
 
 `public class AppLayoutTests`
 
-Source: `tests/PressToShape.App.Tests/AppLayoutTests.cs:17-145`
+Source: `tests/PressToShape.App.Tests/AppLayoutTests.cs:17-144`
 
 _(no documentation)_
 
@@ -2320,12 +2320,14 @@ _(no documentation)_
 
 `public sealed class DocumentFileServiceNewTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceNewTests.cs:15-272`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceNewTests.cs:15-309`
 
 _(no documentation)_
 
 **Members**
 
+- `public Task AskNewSize_Created_GivesTheSizeAndChangesNothing()` - _(no documentation)_
+- `public Task New_Desktop_DialogOffersFiles()` - _(no documentation)_
 - `public Task New_Created_ReplacesTheDocumentWithTheChosenSize()` - _(no documentation)_
 - `public Task New_UnsavedChanges_AsksBeforeTheDialogAndCancelSkipsIt()` - _(no documentation)_
 - `public Task New_NoUnsavedChanges_ShowsTheDialogWithoutAQuestion()` - _(no documentation)_
@@ -2567,11 +2569,32 @@ _(no documentation)_
 - `public void Reset_ForgetsTheLastTap()` - _(no documentation)_
 - `public void Tap_TimeGoingBackwards_IsNotADoubleTap()` - _(no documentation)_
 
+## DrawingSaverTests (class)
+
+`public class DrawingSaverTests`
+
+Source: `tests/PressToShape.App.Tests/DrawingSaverTests.cs:14-141`
+
+_(no documentation)_
+
+**Members**
+
+- `public DrawingSaverTests()` - _(no documentation)_
+- `public Task Tick_NoChange_StoresNothing()` - _(no documentation)_
+- `public Task Tick_FirstChange_CreatesTheDrawingAfterTheQuietTime()` - _(no documentation)_
+- `public Task Tick_ChangesKeepComing_SavesAfterTheLongestWait()` - _(no documentation)_
+- `public Task SaveNow_TextBeingTyped_IsIncludedAndTheEditGoesOn()` - _(no documentation)_
+- `public Task SaveNow_ExistingDrawing_ReplacesIt()` - _(no documentation)_
+- `public Task Tick_WriteFails_ReportsOnceAndTriesAgain()` - _(no documentation)_
+- `public Task SaveNow_WriteFails_SaysSo()` - _(no documentation)_
+- `public void FlushNow_UnsavedChange_IsStoredAtOnce()` - _(no documentation)_
+- `public void Unique_TakenName_GetsTheNextFreeNumber(string wanted, string expected)` - _(no documentation)_
+
 ## EditorShellAutosaveTests (class)
 
 `public class EditorShellAutosaveTests`
 
-Source: `tests/PressToShape.App.Tests/EditorShellAutosaveTests.cs:14-169`
+Source: `tests/PressToShape.App.Tests/EditorShellAutosaveTests.cs:14-144`
 
 _(no documentation)_
 
@@ -2580,7 +2603,6 @@ _(no documentation)_
 - `public Task Start_CopyRestored_ShowsItAndTakesItOver()` - _(no documentation)_
 - `public Task Start_OwnCopyCannotBeWritten_KeepsTheOldOneUntilDiscarded()` - _(no documentation)_
 - `public Task Start_UnreadableCopyClosed_KeepsIt()` - _(no documentation)_
-- `public Task Back_WhileRecoveryIsOffered_LeavesAndKeepsTheCopy()` - _(no documentation)_
 - `public Task ConfirmClose_UnsavedWork_RemovesTheCopyOnlyWhenDiscarded(bool discard)` - _(no documentation)_
 - `public void ReleaseAutosave_KeepsTheCopy()` - _(no documentation)_
 - `public Task TextStillBeingTyped_CloseOrNew_AsksAboutIt(bool close)` - _(no documentation)_
@@ -3013,6 +3035,52 @@ A catalog source for tests: one dictionary per language code. Counts the loads.
 
 - Implements `PressToShape.App.Localization.ICatalogSource`
 
+## FakeDrawingLibrary (class)
+
+`internal sealed class FakeDrawingLibrary : IDrawingLibrary`
+
+Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:10-105`
+
+Drawings in memory. Every change gets a later time than the one before.
+
+**Members**
+
+- `public Dictionary<Guid, Stored> Drawings { get; }` - _(no documentation)_
+- `public int WriteCount { get; private set; }` - _(no documentation)_
+- `public Exception? Failure { get; set; }` - _(no documentation)_
+- `public bool HasReopenMarker { get; set; }` - _(no documentation)_
+- `public Guid Add(string? name, byte[] bytes, bool readable = true)` - _(no documentation)_
+- `public IReadOnlyList<DrawingEntry> List()` - _(no documentation)_
+- `public byte[] Read(Guid id)` - _(no documentation)_
+- `public Guid Create(string name, byte[] bytes)` - _(no documentation)_
+- `public void Write(Guid id, byte[] bytes)` - _(no documentation)_
+- `public void SetName(Guid id, string name)` - _(no documentation)_
+- `public Guid Duplicate(Guid id, string name)` - _(no documentation)_
+- `public void Delete(Guid id)` - _(no documentation)_
+- `public byte[]? ReadThumbnail(Guid id)` - _(no documentation)_
+- `public void WriteThumbnail(Guid id, byte[] png, DateTimeOffset changedAt)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IDrawingLibrary`
+
+### FakeDrawingLibrary.Stored (class)
+
+`internal sealed class FakeDrawingLibrary.Stored`
+
+Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:91-104`
+
+_(no documentation)_
+
+**Members**
+
+- `public string? Name { get; set; }` - _(no documentation)_
+- `public byte[] Bytes { get; set; }` - _(no documentation)_
+- `public DateTimeOffset ChangedAt { get; set; }` - _(no documentation)_
+- `public DateTimeOffset? ThumbnailAt { get; set; }` - _(no documentation)_
+- `public byte[]? Thumbnail { get; set; }` - _(no documentation)_
+- `public bool IsReadable { get; set; }` - _(no documentation)_
+
 ## FakeExportDialogs (class)
 
 `internal sealed class FakeExportDialogs : IExportDialogs`
@@ -3248,6 +3316,24 @@ _(no documentation)_
 
 - Implements `PressToShape.App.Services.IRecoverySlot`
 
+## FakeThumbnails (class)
+
+`internal sealed class FakeThumbnails : IDocumentExporter`
+
+Source: `tests/PressToShape.App.Tests/FakeThumbnails.cs:10-22`
+
+Stands in for the renderer, which must only be used on the thread of the headless UI.
+
+**Members**
+
+- `public int Count { get; private set; }` - _(no documentation)_
+- `public Task<byte[]> ExportAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+- `public Task<ExportPreview> PreviewAsync(Document document, ExportOptions options, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IDocumentExporter`
+
 ## FakeUriLauncher (class)
 
 `internal sealed class FakeUriLauncher : IUriLauncher`
@@ -3265,6 +3351,47 @@ Records the addresses instead of opening a browser.
 **Relationships**
 
 - Implements `PressToShape.App.Services.IUriLauncher`
+
+## GalleryViewModelTests (class)
+
+`public class GalleryViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/GalleryViewModelTests.cs:17-222`
+
+_(no documentation)_
+
+**Members**
+
+- `public GalleryViewModelTests()` - _(no documentation)_
+- `public Task Refresh_ListsTheLastChangedFirstWithThumbnails()` - _(no documentation)_
+- `public Task Refresh_NoDrawings_IsEmpty()` - _(no documentation)_
+- `public Task Refresh_LostName_GetsTheNextUntitled()` - _(no documentation)_
+- `public Task Refresh_BrokenDrawing_OffersDeleteOnly()` - _(no documentation)_
+- `public Task Open_AndNew_AreLeftToTheShell()` - _(no documentation)_
+- `public Task Rename_TakenName_GetsANumber()` - _(no documentation)_
+- `public Task Duplicate_AddsACopyAsTheNewest()` - _(no documentation)_
+- `public Task Delete_AsksFirst(int answer, int left)` - _(no documentation)_
+- `public Task SaveCopy_WritesTheDrawingToThePickedFile()` - _(no documentation)_
+- `public Task Import_AddsACopyNamedAfterTheFile()` - _(no documentation)_
+- `public Task Import_BadFile_ShowsTheReasonAndAddsNothing()` - _(no documentation)_
+- `public Task Refresh_StorageFails_ShowsAnErrorAndNothing()` - _(no documentation)_
+- `public Task UnreadableCopy_IsATileWhoseDeleteRemovesTheCopy()` - _(no documentation)_
+
+## GalleryViewTests (class)
+
+`public class GalleryViewTests`
+
+Source: `tests/PressToShape.App.Tests/GalleryViewTests.cs:20-136`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Tiles_AreShownWithTargetsLargeEnough()` - _(no documentation)_
+- `public void NoDrawings_SaysSoAndOffersNewAndImport()` - _(no documentation)_
+- `public void ManyDrawings_ScrollUnderNewAndImport()` - _(no documentation)_
+- `public void Tile_ClickOpens_AndTheMoreButtonShowsTheMenu()` - _(no documentation)_
+- `public void Tile_AfterTheMenuWasAskedFor_TheReleaseDoesNotOpen()` - _(no documentation)_
 
 ## GeneratorBarPlacementTests (class)
 
@@ -4280,6 +4407,26 @@ _(no documentation)_
 - `public void Flip_LiveShape_MirrorsTheGradient()` - _(no documentation)_
 - `public void SetRotation_HalfTurn_TurnsTheGradient()` - _(no documentation)_
 
+## LocalDrawingLibraryTests (class)
+
+`public sealed class LocalDrawingLibraryTests : IDisposable`
+
+Source: `tests/PressToShape.App.Tests/LocalDrawingLibraryTests.cs:8-127`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Dispose()` - _(no documentation)_
+- `public void Create_ThenList_GivesTheEntryAndItsBytes()` - _(no documentation)_
+- `public void Write_Later_ReplacesBytesAndTimeAndOutdatesTheThumbnail()` - _(no documentation)_
+- `public void SetName_KeepsTheTime()` - _(no documentation)_
+- `public void Duplicate_ThenDelete_LeavesTheCopy()` - _(no documentation)_
+- `public void WriteThumbnail_AfterDelete_DoesNotBringTheDrawingBack()` - _(no documentation)_
+- `public void List_BrokenInfo_GivesAnEntryWithoutName()` - _(no documentation)_
+- `public void List_MissingDrawing_IsUnreadable()` - _(no documentation)_
+- `public void List_LeftoversOfACutOffWrite_AreIgnored()` - _(no documentation)_
+
 ## LocalFileStoreTests (class)
 
 `public sealed class LocalFileStoreTests : IDisposable`
@@ -4944,7 +5091,7 @@ _(no documentation)_
 
 `public sealed class NewDocumentDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-176`
+Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-182`
 
 _(no documentation)_
 
@@ -4958,7 +5105,7 @@ _(no documentation)_
 - `public Task Leave_WhileTheDialogIsOpen_ClosesOnlyTheDialog()` - _(no documentation)_
 - `public Task StartDialog_ShownThroughTheShell_AppearsInTheHost()` - _(no documentation)_
 - `public void TabletView_Builds_AndItsControlsHaveTouchSize()` - _(no documentation)_
-- `public void TabletShellView_Loaded_ShowsTheStartDialogInTheOverlay()` - _(no documentation)_
+- `public void TabletShellView_Loaded_ShowsTheGallery_AndNewShowsTheDialogOverIt()` - _(no documentation)_
 
 ## NewDocumentViewHeadlessTests (class)
 
@@ -6164,6 +6311,20 @@ _(no documentation)_
 - `public void Read_DamagedHeader_IsUnreadableWithoutHeader(string text)` - _(no documentation)_
 - `public void Read_DamagedProjectOrNewerVersion_KeepsTheHeader(int version, string project)` - _(no documentation)_
 
+## RecoveryMigrationTests (class)
+
+`public class RecoveryMigrationTests`
+
+Source: `tests/PressToShape.App.Tests/RecoveryMigrationTests.cs:11-70`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Run_ReadableCopies_BecomeDrawingsAndAreRemoved()` - _(no documentation)_
+- `public void Run_UnreadableOrTooLargeCopy_IsKeptAndReported(bool tooLarge)` - _(no documentation)_
+- `public void Run_StoringFails_KeepsTheCopy()` - _(no documentation)_
+
 ## RecoveryViewModelTests (class)
 
 `public class RecoveryViewModelTests`
@@ -6205,6 +6366,24 @@ Finds files in the repository, relative to the solution root, without hardcoded 
 - `public string Root { get; }` - _(no documentation)_
 - `public string Combine(string relativePath)` - _(no documentation)_
 - `public string Combine(string relativePath)` - _(no documentation)_
+
+## ResumeStateTests (class)
+
+`public class ResumeStateTests`
+
+Source: `tests/PressToShape.App.Tests/ResumeStateTests.cs:12-111`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WriteAndRead_RoundTrip()` - _(no documentation)_
+- `public void Read_BadText_IsNothing(string? text)` - _(no documentation)_
+- `public Task Capture_DrawingOpen_GivesItsViewAndSavesIt()` - _(no documentation)_
+- `public Task Capture_InTheGallery_IsNothing()` - _(no documentation)_
+- `public Task Start_Resumes_TheDrawingWithItsView_AndClearsTheMarkerAfterATick()` - _(no documentation)_
+- `public Task Start_CanvasNotSizedYet_AppliesTheViewWhenItIs()` - _(no documentation)_
+- `public Task Start_LastReopenFailedOrDrawingGone_ShowsTheGallery(bool marker)` - _(no documentation)_
 
 ## RingGeometryTests (class)
 
@@ -7373,7 +7552,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-547`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-618`
 
 _(no documentation)_
 
@@ -7387,27 +7566,29 @@ _(no documentation)_
 - `public void ASelection_ShowsInThePropertiesTab()` - _(no documentation)_
 - `public void TheZoomOfTheStatusBar_IsTheZoomOfTheEditor()` - _(no documentation)_
 - `public void TheToolbar_HasNoZoom_AndTheStatusBarIsMadeWithThePathEditor()` - _(no documentation)_
-- `public Task Leave_WithoutChanges_EndsTheAppWithoutAQuestion()` - _(no documentation)_
-- `public Task Leave_WithChanges_Save_SavesAndEndsTheApp()` - _(no documentation)_
-- `public Task Leave_WithChanges_DontSave_EndsTheAppWithoutSaving()` - _(no documentation)_
-- `public Task Leave_WithChanges_Cancel_KeepsTheAppAndTheDrawing()` - _(no documentation)_
-- `public Task Leave_WithChanges_SaveFailing_KeepsTheAppAndShowsTheError()` - _(no documentation)_
+- `public Task Start_ShowsTheGallery_WithoutADialog()` - _(no documentation)_
+- `public Task Start_OldCopies_BecomeDrawings()` - _(no documentation)_
+- `public Task OpenATile_ShowsTheDrawingWithAFreshHistory()` - _(no documentation)_
+- `public Task LeavingADrawing_SavesItAndShowsTheGallery(bool back)` - _(no documentation)_
+- `public Task LeavingAnUnchangedNewDrawing_StoresNothing()` - _(no documentation)_
+- `public Task Leaving_SaveFails_Asks(string answer, bool left)` - _(no documentation)_
+- `public Task New_SavesTheOpenDrawingAndStartsTheNext()` - _(no documentation)_
+- `public Task New_Cancelled_StaysInTheGallery()` - _(no documentation)_
+- `public Task SaveACopy_WritesAFileWithoutConnectingIt()` - _(no documentation)_
+- `public Task Preferences_HaveTheAutosaveSwitchOnTheDesktopOnly(bool desktop)` - _(no documentation)_
+- `public Task Flush_WritesTheOpenDrawing()` - _(no documentation)_
+- `public Task Leave_InTheGallery_EndsTheApp()` - _(no documentation)_
 - `public Task Leave_WhileADialogIsOpen_ClosesItAsCancel_AndTheAppStays()` - _(no documentation)_
-- `public Task Leave_WithTheOverlayDialog_DontSaveEndsTheApp()` - _(no documentation)_
-- `public Task Leave_WithTheOverlayDialog_BackWhileTheQuestionIsOpen_CancelsIt()` - _(no documentation)_
-- `public Task Leave_ARequestAfterACancel_AsksAgain()` - _(no documentation)_
 - `public Task Back_WhileADialogIsOpen_ClosesOnlyTheDialog()` - _(no documentation)_
 - `public Task TryBack_WhileThePanelIsOpen_ClosesThePanelWithoutAMessage()` - _(no documentation)_
-- `public Task TryBack_WithoutChanges_LeavesTheApp()` - _(no documentation)_
-- `public Task TryBack_TheUnsavedQuestionFails_StaysAndShowsOneError()` - _(no documentation)_
+- `public Task TryBack_InTheGallery_LeavesTheApp()` - _(no documentation)_
+- `public Task Back_WhileTheRenameDialogIsOpen_ClosesOnlyIt()` - _(no documentation)_
 - `public Task Back_WhileAToolFlyoutIsOpen_ClosesOnlyTheFlyout()` - _(no documentation)_
 - `public Task Back_WhileSimplifyIsOpen_ClosesOnlyTheBar()` - _(no documentation)_
 - `public Task Back_WhileThePanelIsOpen_ClosesOnlyThePanel_EvenWithUnsavedChanges()` - _(no documentation)_
-- `public Task Back_WithNothingOpen_LeavesLikeBefore()` - _(no documentation)_
-- `public Task Back_WithNothingOpenAndUnsavedChanges_Asks()` - _(no documentation)_
 - `public Task Back_WhileTheActionsPanelIsOpen_ClosesOnlyThePanel()` - _(no documentation)_
 - `public void OpeningTheActionsPanel_ClosesAToolFlyout()` - _(no documentation)_
-- `public Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenAsks()` - _(no documentation)_
+- `public Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenTheDrawing()` - _(no documentation)_
 - `public Task NewDocument_WhileTheLayersPanelIsOpen_KeepsThePanelAndShowsTheNewDocument()` - _(no documentation)_
 - `public Task RecentFiles_AreKept_ByDefault()` - _(no documentation)_
 - `public Task RecentFiles_AreNotKept_WhenTheServicesSayNo()` - _(no documentation)_
@@ -7452,14 +7633,14 @@ _(no documentation)_
 
 `public class TabletToolbarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletToolbarViewModelTests.cs:10-228`
+Source: `tests/PressToShape.App.Tests/TabletToolbarViewModelTests.cs:10-226`
 
 _(no documentation)_
 
 **Members**
 
 - `public void NewDocument_IsShownAsUntitled_WithoutAStar()` - _(no documentation)_
-- `public void AnEdit_PutsAStarInFront_AndNotifies()` - _(no documentation)_
+- `public void AnEdit_PutsNoStarInFront()` - _(no documentation)_
 - `public Task AfterSaveAs_TheTitleIsTheFileName_WithoutAStar()` - _(no documentation)_
 - `public void TheTitle_FollowsTheLanguage()` - _(no documentation)_
 - `public void UndoAndRedoButtons_AreNamed_AndDisabledWithoutHistory()` - _(no documentation)_
@@ -7479,21 +7660,20 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-937`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-927`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Toolbar_BuildsAndShowsTheTitle_AndHasNoZoom()` - _(no documentation)_
-- `public void Toolbar_FollowsTheDocument_StarAndUndo()` - _(no documentation)_
+- `public void Toolbar_FollowsTheDocument_NameAndUndo()` - _(no documentation)_
 - `public void Toolbar_TheButtonsHaveAccessibleNames()` - _(no documentation)_
 - `public void Toolbar_WithTheTouchSizes_EveryControlIsAtLeast48()` - _(no documentation)_
 - `public void Toolbar_TheMoreButton_OpensAndClosesThePanel_AndShowsThatItIsOpen()` - _(no documentation)_
 - `public void Shell_APressOutsideTheActionsPanel_ClosesIt_AndDoesNotReachWhatIsBelow()` - _(no documentation)_
 - `public void Shell_APressOnAnUnavailableAction_KeepsThePanelOpen()` - _(no documentation)_
 - `public void Shell_Escape_ClosesTheActionsPanel()` - _(no documentation)_
-- `public void Toolbar_ShowsTheGermanTitleAfterALanguageChange()` - _(no documentation)_
 - `public void Toolbar_HasThePanelIconsInOrder_AndTheOpenOneIsChecked()` - _(no documentation)_
 - `public void Toolbar_DuplicateAndDelete_AreDisabledWithoutASelection_AndActOnIt()` - _(no documentation)_
 - `public void Toolbar_FitsInOneRow_AtTheTabletWidths(int width)` - _(no documentation)_

@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:tablet="using:PressToShape.App.Views.Tablet"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             x:Class="PressToShape.App.Views.Tablet.GalleryView"
+             x:DataType="vm:GalleryViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.galleryAction">
+            <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.tile">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Background="{DynamicResource WindowBackgroundBrush}" RowDefinitions="Auto,*">
+
+        <!-- The title, New and Import stay while the drawings scroll. -->
+        <Border Grid.Row="0" Background="{DynamicResource ToolbarBackgroundBrush}" BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource BorderSubtleBrush}" Height="{DynamicResource ToolbarHeight}">
+            <DockPanel Margin="12,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="NewButton" Classes="galleryAction" Command="{Binding NewCommand}" Content="{loc:T 'New'}" />
+                    <Button x:Name="ImportButton" Classes="galleryAction" Command="{Binding ImportCommand}" Content="{loc:T 'Import…'}" />
+                </StackPanel>
+                <TextBlock Classes="section-header" VerticalAlignment="Center" Text="{loc:T 'Gallery'}" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock x:Name="EmptyText" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextSecondaryBrush}" IsVisible="{Binding IsEmpty}" Text="{loc:T 'No drawings yet.'}" />
+
+        <ScrollViewer x:Name="Scroller" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl Margin="{DynamicResource GalleryPadding}" ItemsSource="{Binding Items}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:GalleryItemViewModel">
+                        <Panel x:Name="Tile" Width="{DynamicResource GalleryTileWidth}" Margin="{DynamicResource GalleryTileMargin}">
+                            <Panel.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="{loc:T 'Rename…'}" Command="{Binding RenameCommand}" />
+                                    <MenuItem Header="{loc:T 'Duplicate'}" Command="{Binding DuplicateCommand}" />
+                                    <MenuItem Header="{loc:T 'Save a Copy…'}" Command="{Binding SaveCopyCommand}" />
+                                    <MenuItem Header="{loc:T 'Delete'}" Command="{Binding DeleteCommand}" />
+                                </MenuFlyout>
+                            </Panel.ContextFlyout>
+
+                            <Button Classes="tile" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Name}" Click="OnTileClick">
+                                <StackPanel Spacing="4">
+                                    <Border Height="{DynamicResource GalleryThumbnailHeight}" Background="{DynamicResource CanvasBackgroundBrush}">
+                                        <Panel>
+                                            <Image Stretch="Uniform" Source="{Binding Thumbnail, Converter={x:Static tablet:PngToBitmapConverter.Instance}}" />
+                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" IsVisible="{Binding !IsReadable}"
+                                                       Text="{loc:T 'Cannot be read'}" />
+                                        </Panel>
+                                    </Border>
+                                    <TextBlock Margin="0,0,52,0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                                    <TextBlock Margin="0,0,52,0" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding DateText}" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="MoreButton" Classes="tool" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4"
+                                    Width="{DynamicResource ToolbarButtonSize}" Height="{DynamicResource ToolbarButtonSize}"
+                                    AutomationProperties.Name="{loc:T 'More options'}" ToolTip.Tip="{loc:T 'More options'}" Click="OnMoreClick">
+                                <icons:MaterialIcon Kind="DotsVertical" />
+                            </Button>
+                        </Panel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

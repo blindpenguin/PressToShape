@@ -41,7 +41,7 @@ public class MaskMenuTests
     [Fact]
     public void TabletPanel_HasTheSameCommands()
     {
-        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
+        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost(), new FakeDrawingLibrary());
 
         var section = shell.Actions.Tabs.SelectMany(tab => tab.Sections).Single(s => s.Title == "Mask");
 

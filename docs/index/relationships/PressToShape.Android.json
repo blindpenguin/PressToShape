@@ -1,4 +1,8 @@
 {"SchemaVersion":3,"Project":"PressToShape.Android","Relationships":[
-{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.ExitRequested","File":"src/PressToShape.Android/MainActivity.cs","Line":26,"Confidence":"Verified"},
-{"Type":"Calls","FromId":"M:PressToShape.Android.MainActivity.OnWindowFocusChanged(System.Boolean)","ToId":"M:PressToShape.Android.MainActivity.HideSystemBars","File":"src/PressToShape.Android/MainActivity.cs","Line":36,"Confidence":"Verified"}
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"F:PressToShape.Android.MainActivity.ResumeKey","File":"src/PressToShape.Android/MainActivity.cs","Line":26,"Confidence":"Verified"},
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.ExitRequested","File":"src/PressToShape.Android/MainActivity.cs","Line":34,"Confidence":"Verified"},
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnCreate(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.ResumeState","File":"src/PressToShape.Android/MainActivity.cs","Line":26,"Confidence":"Verified"},
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnSaveInstanceState(Android.OS.Bundle)","ToId":"F:PressToShape.Android.MainActivity.ResumeKey","File":"src/PressToShape.Android/MainActivity.cs","Line":43,"Confidence":"Verified"},
+{"Type":"References","FromId":"M:PressToShape.Android.MainActivity.OnSaveInstanceState(Android.OS.Bundle)","ToId":"P:PressToShape.App.PressToShapeApp.CaptureResumeState","File":"src/PressToShape.Android/MainActivity.cs","Line":41,"Confidence":"Verified"},
+{"Type":"Calls","FromId":"M:PressToShape.Android.MainActivity.OnWindowFocusChanged(System.Boolean)","ToId":"M:PressToShape.Android.MainActivity.HideSystemBars","File":"src/PressToShape.Android/MainActivity.cs","Line":53,"Confidence":"Verified"}
 ]}

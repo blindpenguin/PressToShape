@@ -6,21 +6,21 @@ Project: PressToShape.App
 
 `internal static class AppLayout`
 
-Source: `src/PressToShape.App/AppLayout.cs:19-107`
+Source: `src/PressToShape.App/AppLayout.cs:20-107`
 
 Chooses the layout, in this one place, by the kind of application: an application with a window (Linux, Windows) shows the desktop layout, an Android activity shows the tablet layout. The two layouts share the document, the tools and the file logic, and differ in the shell around them. The choice takes what it needs as arguments, so it can be tested without the real settings file.
 
 **Members**
 
-- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - _(no documentation)_
-- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
-- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)` - _(no documentation)_
+- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null)` - _(no documentation)_
+- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
+- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)` - _(no documentation)_
 
 ## PressToShapeApp (class)
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:11-57`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:12-74`
 
 _(no documentation)_
 
@@ -29,6 +29,8 @@ _(no documentation)_
 - `public PressToShapeApp()` - _(no documentation)_
 - `internal PressToShapeApp(ISettingsStore settingsStore)` - For tools that run the real application without touching the user's settings file.
 - `public Action? ExitRequested { get; set; }` - Ends the app. The Android head sets it to the call that finishes the activity. It is read when the user leaves the app, so the head can set it after the layout was created. The desktop layout closes its window and does not use it.
+- `public string? ResumeState { get; set; }` - The text the Android head kept when the system ended the app, or null. It is taken once, when the layout starts.
+- `public Func<string?>? CaptureResumeState { get; private set; }` - Gives the text for the Android head to keep, or null when there is nothing to come back to.
 - `public void Initialize()` - _(no documentation)_
 - `public void OnFrameworkInitializationCompleted()` - _(no documentation)_
 

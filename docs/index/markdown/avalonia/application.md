@@ -6,8 +6,8 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 33: creates `JsonFileSettingsStore` (line 36), `Localizer` (line 37), `EmbeddedCatalogSource` (line 38)
-- `OnFrameworkInitializationCompleted` at line 46: creates `LocalRecoveryStore` (line 53)
+- `Initialize` at line 42: creates `JsonFileSettingsStore` (line 45), `Localizer` (line 46), `EmbeddedCatalogSource` (line 47)
+- `OnFrameworkInitializationCompleted` at line 55: creates `LocalRecoveryStore` (line 62), `ResumeHooks` (line 63)
 
 ### HeadlessUiApp
 
@@ -53,10 +53,11 @@
 - `vm:ActionsTabViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:74
 - `vm:ActionsSectionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:89
 - `vm:ActionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:100
+- `vm:GalleryItemViewModel` at src/PressToShape.App/Views/Tablet/GalleryView.axaml:55
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Tablet/TabletSettingsView.axaml:30
 - `vm:ToolGroupViewModel` at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:29
 - `editorVm:ToolItemViewModel` at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:56
-- `vm:PanelButtonViewModel` at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:57
+- `vm:PanelButtonViewModel` at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:62
 
 ## Content hosts
 

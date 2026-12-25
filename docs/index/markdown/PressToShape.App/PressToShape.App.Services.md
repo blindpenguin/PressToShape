@@ -307,6 +307,27 @@ Exports the artboard. Pictures and PDF are drawn with the drawing code of the ca
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Implements `PressToShape.App.Services.IDocumentExporter`
 
+## DrawingEntry (record)
+
+`internal sealed record DrawingEntry : IEquatable<DrawingEntry>`
+
+Source: `src/PressToShape.App/Services/IDrawingLibrary.cs:12-12`
+
+What the library knows about a drawing without reading it.
+
+**Members**
+
+- `public DrawingEntry(Guid Id, string? Name, DateTimeOffset ChangedAt, bool IsThumbnailCurrent, bool IsReadable)` - What the library knows about a drawing without reading it.
+- `public DateTimeOffset ChangedAt { get; init; }` - When the drawing was last written.
+- `public Guid Id { get; init; }` - The drawing.
+- `public bool IsReadable { get; init; }` - Whether there is a file that can be tried to open. Its content is only checked when it is read.
+- `public bool IsThumbnailCurrent { get; init; }` - Whether there is a thumbnail of the drawing as it is now.
+- `public string? Name { get; init; }` - Its name, or null when it was lost.
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
+
 ## ExportFailedException (class)
 
 `internal sealed class ExportFailedException : Exception`
@@ -545,9 +566,11 @@ Turns a document into the bytes of an exported file. Call it on the UI thread.
 - Implemented by `PressToShape.App.Services.DocumentExporter`
 - Implemented by `PressToShape.App.Tests.ExportServiceTests.FailingExporter`
 - Implemented by `PressToShape.App.Tests.ExportViewModelTests.FakeExporter`
+- Implemented by `PressToShape.App.Tests.FakeThumbnails`
 - Injected into `PressToShape.App.Services.ExportServices`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 
 ## IDocumentSettingsDialogs (interface)
 
@@ -567,6 +590,37 @@ Shows the Document Settings dialog: a modal window on the desktop, an overlay in
 - Implemented by `PressToShape.App.Services.OverlayDocumentSettingsDialogs`
 - Implemented by `PressToShape.App.Tests.DocumentSettingsShellTests.FakeDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+
+## IDrawingLibrary (interface)
+
+`internal interface IDrawingLibrary`
+
+Source: `src/PressToShape.App/Services/IDrawingLibrary.cs:19-51`
+
+The drawings that the app keeps itself, for the gallery. A drawing is a project file with a name and a thumbnail. Every write replaces a file only once the new content is complete. The content is untrusted. Safe to use from any thread.
+
+All members throw System.IO.IOException or System.UnauthorizedAccessException when the storage fails.
+
+**Members**
+
+- `public IReadOnlyList<DrawingEntry> List()` - All drawings, in no particular order.
+- `public bool HasReopenMarker { get; set; }` - A mark that stays over a restart. It is set while a drawing is reopened, to notice a reopening that ended the app.
+- `public byte[] Read(Guid id)` - The project file of a drawing.
+- `public Guid Create(string name, byte[] bytes)` - Adds a drawing and returns its id.
+- `public void Write(Guid id, byte[] bytes)` - Replaces the project file of a drawing and notes the time.
+- `public void SetName(Guid id, string name)` - Renames a drawing. The time of the last change stays.
+- `public Guid Duplicate(Guid id, string name)` - Adds a copy of a drawing, changed now, and returns its id.
+- `public void Delete(Guid id)` - Removes a drawing for good.
+- `public byte[]? ReadThumbnail(Guid id)` - The thumbnail as PNG, or null when there is none.
+- `public void WriteThumbnail(Guid id, byte[] png, DateTimeOffset changedAt)` - Stores the thumbnail of the drawing as it was at changedAt.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LocalDrawingLibrary`
+- Implemented by `PressToShape.App.Tests.FakeDrawingLibrary`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+- Injected into `PressToShape.App.Workspace.DrawingSaver`
 
 ## IExportDialogs (interface)
 
@@ -607,6 +661,7 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - Implemented by `PressToShape.App.Services.AvaloniaFileDialogs`
 - Implemented by `PressToShape.App.Tests.FakeFileDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
 ## IFileStore (interface)
@@ -630,6 +685,7 @@ Reads and writes whole files. Lets the file actions be tested without a real fil
 - Implemented by `PressToShape.App.Tests.FakeFileStore`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Tests.DocumentFileServiceTests.Setup`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
 ## IFontCatalog (interface)
@@ -674,9 +730,11 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Implemented by `PressToShape.App.Tests.FakeMessageDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Services.LinkOpener`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`
@@ -701,6 +759,7 @@ Shows the new document dialog: a modal window on the desktop, an overlay inside 
 - Implemented by `PressToShape.App.Services.OverlayNewDocumentDialogs`
 - Implemented by `PressToShape.App.Tests.DocumentFileServiceNewTests.FakeNewDocumentDialogs`
 - Implemented by `PressToShape.App.Tests.StartDialogTests.FakeDialogs`
+- Implemented by `PressToShape.App.Tests.TabletShellViewModelTests.SizeDialog`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 
@@ -722,6 +781,7 @@ A copy left behind by an instance that no longer runs.
 - Implemented by `PressToShape.App.Services.LocalRecoveryStore.Orphan`
 - Implemented by `PressToShape.App.Tests.FakeOrphan`
 - Injected into `PressToShape.App.ViewModels.Editor.RecoveryCandidate`
+- Injected into `PressToShape.App.Workspace.UnreadableCopy`
 
 ## IPickedFile (interface)
 
@@ -757,7 +817,6 @@ Shows the recovery dialog.
 **Relationships**
 
 - Implemented by `PressToShape.App.Services.AvaloniaRecoveryDialogs`
-- Implemented by `PressToShape.App.Services.OverlayRecoveryDialogs`
 - Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.FakeRecoveryDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 
@@ -798,6 +857,7 @@ Where the recovery copies are kept. Lets autosave be tested without a real file 
 - Implemented by `PressToShape.App.Services.LocalRecoveryStore`
 - Implemented by `PressToShape.App.Tests.FakeRecoveryStore`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
 ## ISettingsDialogs (interface)
 
@@ -856,6 +916,33 @@ Opens a web address, and shows it in a message when that fails, so it can be cop
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
 - Injected into `PressToShape.App.ViewModels.Desktop.AboutViewModel`
+
+## LocalDrawingLibrary (class)
+
+`internal sealed class LocalDrawingLibrary : IDrawingLibrary`
+
+Source: `src/PressToShape.App/Services/LocalDrawingLibrary.cs:13-264`
+
+The drawings as folders: <id>/drawing.p2s with the project file, info.json with the name and the times, and thumb.png. Listing reads only the info files.
+
+**Members**
+
+- `public LocalDrawingLibrary(string folder, TimeProvider? time = null)` - _(no documentation)_
+- `public string DefaultFolder { get; }` - The folder in the user's local application data: PressToShape/drawings.
+- `public bool HasReopenMarker { get; set; }` - _(no documentation)_
+- `public IReadOnlyList<DrawingEntry> List()` - _(no documentation)_
+- `public byte[] Read(Guid id)` - _(no documentation)_
+- `public Guid Create(string name, byte[] bytes)` - _(no documentation)_
+- `public void Write(Guid id, byte[] bytes)` - _(no documentation)_
+- `public void SetName(Guid id, string name)` - _(no documentation)_
+- `public Guid Duplicate(Guid id, string name)` - _(no documentation)_
+- `public void Delete(Guid id)` - _(no documentation)_
+- `public byte[]? ReadThumbnail(Guid id)` - _(no documentation)_
+- `public void WriteThumbnail(Guid id, byte[] png, DateTimeOffset changedAt)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IDrawingLibrary`
 
 ## LocalFileStore (class)
 
@@ -968,24 +1055,6 @@ Shows the new document dialog for a platform without windows: inside the layout,
 
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Implements `PressToShape.App.Services.INewDocumentDialogs`
-
-## OverlayRecoveryDialogs (class)
-
-`internal sealed class OverlayRecoveryDialogs : IRecoveryDialogs`
-
-Source: `src/PressToShape.App/Services/OverlayRecoveryDialogs.cs:9-19`
-
-Shows the recovery dialog for a platform without windows: inside the layout, through a PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.
-
-**Members**
-
-- `public OverlayRecoveryDialogs(RecoveryDialogHost host)` - _(no documentation)_
-- `public Task ShowAsync(RecoveryViewModel viewModel)` - _(no documentation)_
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
-- Implements `PressToShape.App.Services.IRecoveryDialogs`
 
 ## OverlaySettingsDialogs (class)
 

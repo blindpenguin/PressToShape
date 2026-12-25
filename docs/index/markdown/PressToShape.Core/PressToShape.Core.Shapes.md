@@ -287,6 +287,7 @@ Measures and wraps a text. The model has no text engine, so the app implements t
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.Core.IO.SvgExport.Writing`
 
 ## ITextOutliner (interface)

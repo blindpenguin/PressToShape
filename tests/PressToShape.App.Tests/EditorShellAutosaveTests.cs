@@ -2,7 +2,7 @@ using System;
 using System.Threading.Tasks;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Editor;
-using PressToShape.App.ViewModels.Tablet;
+using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -30,15 +30,10 @@ public class EditorShellAutosaveTests
     private readonly FakeRecoveryStore _store = new();
     private readonly FakeRecoveryDialogs _dialogs = new();
     private readonly FakeMessageDialogs _messages = new();
-    private readonly FakeShutdown _shutdown = new();
-    private readonly RecoveryDialogHost _host = new();
-
-    private TabletShellViewModel Shell(IRecoveryDialogs? dialogs = null) => new(
-        _shutdown,
+    private DesktopShellViewModel Shell() => new(
+        new FakeShutdown(),
         FakeLocalizer.Create(),
-        TestFileServices.Create(messages: _messages, recovery: _store, recoveryDialogs: dialogs ?? _dialogs),
-        new MessageDialogHost(),
-        recoveryHost: _host);
+        TestFileServices.Create(messages: _messages, recovery: _store, recoveryDialogs: _dialogs));
 
     private static FakeOrphan Orphan(double width) => new(RecoveryFile.Write(
         Document.Create("Layer").WithArtboardSize(width, 100),
@@ -91,26 +86,6 @@ public class EditorShellAutosaveTests
         await shell.TryStartAsync();
 
         Assert.Equal(1, _dialogs.ShowCount);
-        Assert.False(orphan.Deleted);
-        Assert.True(orphan.Disposed);
-    }
-
-    [Fact]
-    public async Task Back_WhileRecoveryIsOffered_LeavesAndKeepsTheCopy()
-    {
-        var orphan = Orphan(300);
-        _store.Orphans.Add(orphan);
-        var shell = Shell(new OverlayRecoveryDialogs(_host));
-        var start = shell.TryStartAsync();
-        while (!_host.IsOpen)
-        {
-            await Task.Delay(1);
-        }
-
-        Assert.True(await shell.RequestBackAsync());
-        await start;
-
-        Assert.Equal(1, _shutdown.Calls);
         Assert.False(orphan.Deleted);
         Assert.True(orphan.Disposed);
     }

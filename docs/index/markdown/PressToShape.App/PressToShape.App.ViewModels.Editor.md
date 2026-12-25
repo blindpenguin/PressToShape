@@ -450,15 +450,18 @@ Autosave and recovery of the shell.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
-- `public Task TryStartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog, once, when the layout is shown. A dialog that is closed without a choice leaves the blank start document. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
+- `protected Task StartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
 - `private protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true, HandleLayout handleLayout = Desktop)` - _(no documentation)_
+- `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
-- `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
 - `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
+- `protected Task ReportFailureAsync()` - _(no documentation)_
 - `public EditorState State { get; }` - _(no documentation)_
 - `internal ITextMeasurer TextMeasurer { get; }` - Measures texts. The canvas and the SVG export use it, so they all lay a text out the same way.
 - `internal ITextOutliner TextOutliner { get; }` - Gives the glyph contours of texts for "Convert Text to Path".
@@ -483,6 +486,8 @@ Autosave and recovery of the shell.
 - `public ObjectMenuCommands ObjectCommands { get; }` - The commands behind the group, arrange, lock and hide items of a menu.
 - `public Task<bool> ConfirmCloseAsync()` - Asks about unsaved changes before the window closes. Returns whether closing may go on.
 - `public void FitToWindow()` - Zooms so the artboard fits the canvas area. Does nothing until the canvas has a size.
+- `protected Task CreateDocumentAsync()` - What the New command does. A layout that keeps the drawings itself overrides it.
+- `private protected DocumentFileService FileService { get; }` - The file actions, for a layout that has its own flows around them.
 
 **Relationships**
 
@@ -1266,7 +1271,7 @@ A recent file in the list of the dialog.
 
 `internal partial sealed class NewDocumentViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-307`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-310`
 
 The content of the new document dialog: the presets, the custom size with its unit and orientation, the recent files and the Open button. The dialog ends with an PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome. Opening a file is done by the callbacks of the creator, because that needs the file service.
 
@@ -1288,6 +1293,7 @@ The content of the new document dialog: the presets, the custom size with its un
 - `public NewDocumentPresetGroupViewModel SelectedGroup { get; set; }` - _(no documentation)_
 - `public IReadOnlyList<string> UnitNames { get; }` - The unit names for the unit box. Units are not translated.
 - `public IReadOnlyList<NewDocumentRecentEntry> RecentEntries { get; private set; }` - _(no documentation)_
+- `public bool OffersFiles { get; init; }` - Whether the dialog also opens files. A layout that opens them elsewhere turns it off.
 - `public bool HasRecent { get; }` - _(no documentation)_
 - `public bool HasNoRecent { get; }` - _(no documentation)_
 - `public NewDocumentPresetViewModel? SelectedPreset { get; private set; }` - The chosen preset, or null for a custom size.
@@ -1931,6 +1937,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
 - `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave)` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
+- `public bool OffersAutosave { get; init; }` - Whether the autosave switch is offered. A layout without recovery copies turns it off.
 - `public IReadOnlyList<LanguageInfo> Languages { get; }` - The languages the user can choose from, each with its name in its own language.
 - `public LanguageInfo SelectedLanguage { get; set; }` - _(no documentation)_
 - `public bool ShowRulers { get; set; }` - _(no documentation)_

@@ -79,6 +79,43 @@ public sealed class DocumentFileServiceNewTests
     };
 
     [Fact]
+    public async Task AskNewSize_Created_GivesTheSizeAndChangesNothing()
+    {
+        var s = new Setup();
+        s.Edit();
+        var document = s.State.Document;
+        var offersFiles = true;
+        s.NewDialogs.Action = viewModel =>
+        {
+            offersFiles = viewModel.OffersFiles;
+            return Create("640", "480")(viewModel);
+        };
+
+        var size = await s.Service.AskNewSizeAsync();
+
+        Assert.Equal((640.0, 480.0), size);
+        Assert.False(offersFiles);
+        Assert.Same(document, s.State.Document);
+        Assert.Empty(s.Messages.Questions);
+    }
+
+    [Fact]
+    public async Task New_Desktop_DialogOffersFiles()
+    {
+        var s = new Setup();
+        var offersFiles = false;
+        s.NewDialogs.Action = viewModel =>
+        {
+            offersFiles = viewModel.OffersFiles;
+            return Task.CompletedTask;
+        };
+
+        await s.Service.NewAsync();
+
+        Assert.True(offersFiles);
+    }
+
+    [Fact]
     public async Task New_Created_ReplacesTheDocumentWithTheChosenSize()
     {
         var s = new Setup();

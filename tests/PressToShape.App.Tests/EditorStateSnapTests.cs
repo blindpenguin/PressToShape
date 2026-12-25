@@ -108,7 +108,7 @@ public sealed class EditorStateSnapTests
     [Fact]
     public void TabletShell_HidesRulersByDefault()
     {
-        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary());
 
         Assert.False(shell.State.Snapping.ShowRulers);
     }

@@ -23,8 +23,8 @@ public class TabletShellViewModelTests
         {
             Localizer = FakeLocalizer.Create();
             IMessageDialogs messages = overlayDialogs ? new OverlayMessageDialogs(Host, Localizer) : Messages;
-            var services = new FileServices(new MemorySettingsStore(), Files, Dialogs, messages);
-            Shell = new TabletShellViewModel(Shutdown, Localizer, services, Host);
+            var services = new FileServices(new MemorySettingsStore(), Files, Dialogs, messages, NewDocumentDialogs: NewDocuments, DocumentExporter: new FakeThumbnails());
+            Shell = new TabletShellViewModel(Shutdown, Localizer, services, Host, Library, oldCopies: OldCopies);
         }
 
         public ILocalizer Localizer { get; }
@@ -41,10 +41,45 @@ public class TabletShellViewModelTests
 
         public TabletShellViewModel Shell { get; }
 
+        public FakeDrawingLibrary Library { get; } = new();
+
+        public FakeRecoveryStore OldCopies { get; } = new();
+
+        public SizeDialog NewDocuments { get; } = new();
+
+        /// <summary>The app was started and a new drawing is open.</summary>
+        public async Task<Fixture> WithDrawingAsync()
+        {
+            await Shell.TryStartAsync();
+            Shell.StartNewDrawing(null);
+            return this;
+        }
+
         public void Edit() => Shell.State.Edit(
             PressToShape.Core.History.HistoryStepType.DrawRectangle,
             d => d.AddShape(Shell.State.ActiveLayerId, new PressToShape.Core.Shapes.RectangleShape { Width = 10, Height = 10 }));
     }
+
+    /// <summary>Creates a 300 by 200 drawing, or closes without a choice.</summary>
+    private sealed class SizeDialog : INewDocumentDialogs
+    {
+        public bool Cancel { get; set; }
+
+        public Task ShowAsync(NewDocumentViewModel viewModel)
+        {
+            if (!Cancel)
+            {
+                viewModel.WidthText = "300";
+                viewModel.HeightText = "200";
+                viewModel.CreateCommand.Execute(null);
+            }
+
+            return Task.CompletedTask;
+        }
+    }
+
+    private static byte[] Project(double width) =>
+        PressToShape.Core.IO.ProjectFile.Write(PressToShape.Core.Documents.Document.Create("Layer").WithArtboardSize(width, 100));
 
     [Fact]
     public void Canvas_HandlesFollowTheLayout()
@@ -116,8 +151,8 @@ public class TabletShellViewModelTests
         f.Edit();
 
         Assert.True(f.Shell.Toolbar.UndoButton.IsEnabled);
-        Assert.Equal("* Untitled", f.Shell.Toolbar.DocumentTitle);
-        Assert.Equal("* Untitled — PressToShape", f.Shell.WindowTitle);
+        Assert.Equal("Untitled", f.Shell.Toolbar.DocumentTitle);
+        Assert.Equal("Untitled — PressToShape", f.Shell.WindowTitle);
         Assert.Same(f.Shell.State.Document, f.Shell.Canvas.Document);
     }
 
@@ -159,81 +194,187 @@ public class TabletShellViewModelTests
         Assert.False(f.Shell.StatusBar.IsBusy);
     }
 
-    // ---- leaving the app ----
+    // ---- the gallery ----
 
     [Fact]
-    public async Task Leave_WithoutChanges_EndsTheAppWithoutAQuestion()
+    public async Task Start_ShowsTheGallery_WithoutADialog()
     {
         var f = new Fixture();
+        f.Library.Add("Logo", Project(100));
 
-        var left = await f.Shell.RequestLeaveAsync();
+        await f.Shell.TryStartAsync();
 
-        Assert.True(left);
-        Assert.Equal(1, f.Shutdown.Calls);
+        Assert.True(f.Shell.Gallery.IsOpen);
+        Assert.Equal("Logo", Assert.Single(f.Shell.Gallery.Items).Name);
+        Assert.False(f.Shell.NewDocumentHost.IsOpen);
+    }
+
+    [Fact]
+    public async Task Start_OldCopies_BecomeDrawings()
+    {
+        var f = new Fixture();
+        var copy = new FakeOrphan(RecoveryFile.Write(
+            PressToShape.Core.Documents.Document.Create("Layer"), new RecoveryHeader(DateTimeOffset.UnixEpoch, Name: "plan.p2s")));
+        f.OldCopies.Orphans.Add(copy);
+
+        await f.Shell.TryStartAsync();
+
+        Assert.Equal("plan", Assert.Single(f.Shell.Gallery.Items).Name);
+        Assert.True(copy.Deleted);
+    }
+
+    [Fact]
+    public async Task OpenATile_ShowsTheDrawingWithAFreshHistory()
+    {
+        var f = new Fixture();
+        f.Library.Add("Logo", Project(321));
+        await f.Shell.TryStartAsync();
+
+        await f.Shell.Gallery.Items[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.False(f.Shell.Gallery.IsOpen);
+        Assert.Equal(321, f.Shell.State.Document.ArtboardWidth);
+        Assert.Equal("Logo", f.Shell.Toolbar.DocumentTitle);
+        Assert.False(f.Shell.State.CanUndo);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LeavingADrawing_SavesItAndShowsTheGallery(bool back)
+    {
+        var f = await new Fixture().WithDrawingAsync();
+        f.Edit();
+
+        if (back)
+        {
+            Assert.False(await f.Shell.RequestBackAsync());
+        }
+        else
+        {
+            await ((CommunityToolkit.Mvvm.Input.IAsyncRelayCommand)f.Shell.Toolbar.GalleryButton.Command!).ExecuteAsync(null);
+        }
+
+        Assert.True(f.Shell.Gallery.IsOpen);
+        Assert.Equal("Untitled", Assert.Single(f.Library.Drawings).Value.Name);
+        Assert.Empty(f.Messages.Questions);
+        Assert.Equal(0, f.Shutdown.Calls);
+    }
+
+    [Fact]
+    public async Task LeavingAnUnchangedNewDrawing_StoresNothing()
+    {
+        var f = await new Fixture().WithDrawingAsync();
+
+        await f.Shell.RequestBackAsync();
+
+        Assert.True(f.Shell.Gallery.IsOpen);
+        Assert.Empty(f.Library.Drawings);
+    }
+
+    [Theory]
+    [InlineData("Stay", false)]
+    [InlineData("Lose changes", true)]
+    public async Task Leaving_SaveFails_Asks(string answer, bool left)
+    {
+        var f = await new Fixture().WithDrawingAsync();
+        f.Edit();
+        f.Library.Failure = new System.IO.IOException("full");
+
+        var leaving = f.Shell.RequestBackAsync();
+        while (!f.Host.IsOpen)
+        {
+            await Task.Delay(1);
+        }
+
+        f.Library.Failure = null;
+        f.Host.Current!.Buttons.Single(b => b.Text == answer).Command.Execute(null);
+        await leaving;
+
+        Assert.Equal(left, f.Shell.Gallery.IsOpen);
+        Assert.Single(f.Messages.Errors);
+        Assert.Single(f.Shell.State.Document.Layers[0].Shapes);
+    }
+
+    [Fact]
+    public async Task New_SavesTheOpenDrawingAndStartsTheNext()
+    {
+        var f = await new Fixture().WithDrawingAsync();
+        f.Edit();
+
+        await f.Shell.NewCommand.ExecuteAsync(null);
+
+        Assert.Single(f.Library.Drawings);
+        Assert.Equal(300, f.Shell.State.Document.ArtboardWidth);
+        Assert.Equal("Untitled 2", f.Shell.DocumentName);
+        Assert.False(f.Shell.Gallery.IsOpen);
         Assert.Empty(f.Messages.Questions);
     }
 
     [Fact]
-    public async Task Leave_WithChanges_Save_SavesAndEndsTheApp()
+    public async Task New_Cancelled_StaysInTheGallery()
     {
         var f = new Fixture();
+        f.NewDocuments.Cancel = true;
+        await f.Shell.TryStartAsync();
+
+        await f.Shell.Gallery.NewCommand.ExecuteAsync(null);
+
+        Assert.True(f.Shell.Gallery.IsOpen);
+    }
+
+    [Fact]
+    public async Task SaveACopy_WritesAFileWithoutConnectingIt()
+    {
+        var f = await new Fixture().WithDrawingAsync();
         f.Edit();
-        f.Messages.Answer = UnsavedChoice.Save;
-        f.Dialogs.SaveAnswers.Enqueue("/work/plan.p2s");
+        f.Dialogs.SaveAnswers.Enqueue("/out/plan");
+        var copy = f.Shell.Actions.Tabs[0].Sections[0].Actions[1];
 
-        var left = await f.Shell.RequestLeaveAsync();
+        copy.Command.Execute(null); // the fakes answer at once
 
-        Assert.True(left);
+        Assert.True(f.Files.Files.ContainsKey("/out/plan.p2s"));
+        Assert.Equal("Untitled.p2s", Assert.Single(f.Dialogs.SuggestedSaveNames));
+        Assert.Equal("Untitled", f.Shell.DocumentName);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Preferences_HaveTheAutosaveSwitchOnTheDesktopOnly(bool desktop)
+    {
+        var settings = new FakeSettingsDialogs();
+        var services = TestFileServices.Create(settingsDialogs: settings);
+        EditorShellViewModel shell = desktop
+            ? new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), services)
+            : new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), services, new MessageDialogHost(), new FakeDrawingLibrary());
+
+        var opening = shell.OpenSettingsCommand.ExecuteAsync(null);
+
+        Assert.Equal(desktop, settings.Shown!.OffersAutosave);
+        settings.Close(ok: false);
+        await opening;
+    }
+
+    [Fact]
+    public async Task Flush_WritesTheOpenDrawing()
+    {
+        var f = await new Fixture().WithDrawingAsync();
+        f.Edit();
+
+        f.Shell.FlushAutosave();
+
+        Assert.Single(f.Library.Drawings);
+    }
+
+    [Fact]
+    public async Task Leave_InTheGallery_EndsTheApp()
+    {
+        var f = new Fixture();
+        await f.Shell.TryStartAsync();
+
+        Assert.True(await f.Shell.RequestLeaveAsync());
         Assert.Equal(1, f.Shutdown.Calls);
-        Assert.True(f.Files.Files.ContainsKey("/work/plan.p2s"));
-        Assert.Single(f.Messages.Questions);
-    }
-
-    [Fact]
-    public async Task Leave_WithChanges_DontSave_EndsTheAppWithoutSaving()
-    {
-        var f = new Fixture();
-        f.Edit();
-        f.Messages.Answer = UnsavedChoice.DontSave;
-
-        var left = await f.Shell.RequestLeaveAsync();
-
-        Assert.True(left);
-        Assert.Equal(1, f.Shutdown.Calls);
-        Assert.Empty(f.Files.Files);
-    }
-
-    [Fact]
-    public async Task Leave_WithChanges_Cancel_KeepsTheAppAndTheDrawing()
-    {
-        var f = new Fixture();
-        f.Edit();
-        var document = f.Shell.State.Document;
-        f.Messages.Answer = UnsavedChoice.Cancel;
-
-        var left = await f.Shell.RequestLeaveAsync();
-
-        Assert.False(left);
-        Assert.Equal(0, f.Shutdown.Calls);
-        Assert.Same(document, f.Shell.State.Document);
-        Assert.True(f.Shell.IsDirty);
-    }
-
-    [Fact]
-    public async Task Leave_WithChanges_SaveFailing_KeepsTheAppAndShowsTheError()
-    {
-        var f = new Fixture();
-        f.Edit();
-        f.Messages.Answer = UnsavedChoice.Save;
-        f.Dialogs.SaveAnswers.Enqueue("/work/plan.p2s");
-        f.Files.WriteFailure = new System.IO.IOException("disk full");
-
-        var left = await f.Shell.RequestLeaveAsync();
-
-        Assert.False(left);
-        Assert.Equal(0, f.Shutdown.Calls);
-        Assert.Single(f.Messages.Errors);
-        Assert.True(f.Shell.IsDirty);
     }
 
     [Fact]
@@ -249,53 +390,6 @@ public class TabletShellViewModelTests
         Assert.Null(await shown);
         Assert.Equal(0, f.Shutdown.Calls);
         Assert.False(f.Host.IsOpen);
-    }
-
-    [Fact]
-    public async Task Leave_WithTheOverlayDialog_DontSaveEndsTheApp()
-    {
-        var f = new Fixture(overlayDialogs: true);
-        f.Edit();
-
-        var leaving = f.Shell.RequestLeaveAsync();
-        Assert.True(f.Host.IsOpen);
-        Assert.Equal("Unsaved changes", f.Host.Current!.Title);
-        f.Host.Current.Buttons.Single(b => b.Text == "Don't save").Command.Execute(null);
-
-        Assert.True(await leaving);
-        Assert.Equal(1, f.Shutdown.Calls);
-        Assert.False(f.Host.IsOpen);
-    }
-
-    [Fact]
-    public async Task Leave_WithTheOverlayDialog_BackWhileTheQuestionIsOpen_CancelsIt()
-    {
-        var f = new Fixture(overlayDialogs: true);
-        f.Edit();
-        var first = f.Shell.RequestLeaveAsync();
-        Assert.True(f.Host.IsOpen);
-
-        var second = await f.Shell.RequestLeaveAsync();
-
-        Assert.False(second);
-        Assert.False(await first);
-        Assert.Equal(0, f.Shutdown.Calls);
-        Assert.True(f.Shell.IsDirty);
-    }
-
-    [Fact]
-    public async Task Leave_ARequestAfterACancel_AsksAgain()
-    {
-        var f = new Fixture();
-        f.Edit();
-        f.Messages.Answer = UnsavedChoice.Cancel;
-        await f.Shell.RequestLeaveAsync();
-
-        f.Messages.Answer = UnsavedChoice.DontSave;
-        var left = await f.Shell.RequestLeaveAsync();
-
-        Assert.True(left);
-        Assert.Equal(2, f.Messages.Questions.Count);
     }
 
     // ---- the Back button ----
@@ -330,9 +424,10 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public async Task TryBack_WithoutChanges_LeavesTheApp()
+    public async Task TryBack_InTheGallery_LeavesTheApp()
     {
         var f = new Fixture();
+        await f.Shell.TryStartAsync();
 
         var left = await f.Shell.TryRequestBackAsync();
 
@@ -342,17 +437,19 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public async Task TryBack_TheUnsavedQuestionFails_StaysAndShowsOneError()
+    public async Task Back_WhileTheRenameDialogIsOpen_ClosesOnlyIt()
     {
         var f = new Fixture();
-        f.Edit();
-        f.Messages.AskFailure = new InvalidOperationException("broken");
+        f.Library.Add("Logo", Project(100));
+        await f.Shell.TryStartAsync();
+        var renaming = f.Shell.Gallery.Items[0].RenameCommand.ExecuteAsync(null);
 
-        var left = await f.Shell.TryRequestBackAsync();
+        var left = await f.Shell.RequestBackAsync();
+        await renaming;
 
         Assert.False(left);
+        Assert.False(f.Shell.Gallery.RenameHost.IsOpen);
         Assert.Equal(0, f.Shutdown.Calls);
-        Assert.Equal(["The operation could not be done."], f.Messages.Errors);
     }
 
     [Fact]
@@ -405,30 +502,6 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public async Task Back_WithNothingOpen_LeavesLikeBefore()
-    {
-        var f = new Fixture();
-
-        var left = await f.Shell.RequestBackAsync();
-
-        Assert.True(left);
-        Assert.Equal(1, f.Shutdown.Calls);
-    }
-
-    [Fact]
-    public async Task Back_WithNothingOpenAndUnsavedChanges_Asks()
-    {
-        var f = new Fixture();
-        f.Edit();
-        f.Messages.Answer = UnsavedChoice.Cancel;
-
-        var left = await f.Shell.RequestBackAsync();
-
-        Assert.False(left);
-        Assert.Single(f.Messages.Questions);
-    }
-
-    [Fact]
     public async Task Back_WhileTheActionsPanelIsOpen_ClosesOnlyThePanel()
     {
         var f = new Fixture();
@@ -454,11 +527,9 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public async Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenAsks()
+    public async Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenTheDrawing()
     {
-        var f = new Fixture();
-        f.Edit();
-        f.Messages.Answer = UnsavedChoice.Cancel;
+        var f = await new Fixture().WithDrawingAsync();
         f.Shell.Panel.Toggle(InspectorTab.Properties);
         f.Shell.Column.Groups[1].OpenFlyoutCommand.Execute(null);
 
@@ -468,10 +539,10 @@ public class TabletShellViewModelTests
 
         await f.Shell.RequestBackAsync();
         Assert.False(f.Shell.Panel.IsOpen);
-        Assert.Empty(f.Messages.Questions);
+        Assert.False(f.Shell.Gallery.IsOpen);
 
         await f.Shell.RequestBackAsync();
-        Assert.Single(f.Messages.Questions);
+        Assert.True(f.Shell.Gallery.IsOpen);
     }
 
     // ---- a new document while things are open ----
@@ -481,7 +552,6 @@ public class TabletShellViewModelTests
     {
         var f = new Fixture();
         f.Edit();
-        f.Messages.Answer = UnsavedChoice.DontSave;
         f.Shell.Panel.Toggle(InspectorTab.Layers);
 
         await f.Shell.NewCommand.ExecuteAsync(null);
@@ -500,7 +570,7 @@ public class TabletShellViewModelTests
         var dialogs = new FakeFileDialogs();
         dialogs.SaveAnswers.Enqueue("/work/plan.p2s");
         var services = new FileServices(settings, new FakeFileStore(), dialogs, new FakeMessageDialogs(), remembersRecentFiles);
-        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, new MessageDialogHost(), new FakeDrawingLibrary());
 
         await shell.SaveAsCommand.ExecuteAsync(null);
 
@@ -539,9 +609,10 @@ public class TabletShellViewModelTests
         var f = new Fixture();
         var services = new FileServices(new MemorySettingsStore(), f.Files, f.Dialogs, f.Messages);
 
-        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(null!, f.Localizer, services, f.Host));
-        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, null!, services, f.Host));
-        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, f.Localizer, null!, f.Host));
-        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, f.Localizer, services, null!));
+        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(null!, f.Localizer, services, f.Host, new FakeDrawingLibrary()));
+        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, null!, services, f.Host, new FakeDrawingLibrary()));
+        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, f.Localizer, null!, f.Host, new FakeDrawingLibrary()));
+        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, f.Localizer, services, null!, new FakeDrawingLibrary()));
+        Assert.Throws<ArgumentNullException>(() => new TabletShellViewModel(f.Shutdown, f.Localizer, services, f.Host, null!));
     }
 }

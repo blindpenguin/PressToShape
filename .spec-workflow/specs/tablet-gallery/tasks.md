@@ -1,0 +1,77 @@
+# Tasks Document
+
+Notes for every task:
+- Requirement IDs refer to `requirements.md`, component names to `design.md`.
+- Follow `.claude/rules/`. Every new text goes into `Translations/de.po` in the same task. Search the implementation logs before writing code.
+- After each task the build is warning-free and `dotnet test` passes. The tablet keeps its old start until task 7.
+- If something is unclear or the design does not work, stop and ask the owner. No new NuGet packages. Do not commit unless asked.
+
+- [x] 1. Drawing library
+  - Files: `src/PressToShape.App/Services/IDrawingLibrary.cs`, `src/PressToShape.App/Services/LocalDrawingLibrary.cs`, `tests/PressToShape.App.Tests/LocalDrawingLibraryTests.cs`
+  - Store drawings as `drawings/<id>/` with `drawing.p2s`, `info.json` and `thumb.png`, as in design.md. Every file is replaced atomically. `List()` reads only `info.json`; a missing or broken one is reported as design.md says.
+  - _Leverage: `LocalFileStore`, `LocalRecoveryStore` (folder handling and its tests), `ProjectFile` limits_
+  - _Requirements: R3.6, R5.3, R5.5, R9.3, Performance, Security, Reliability_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Store drawings as `drawings/<id>/` with `drawing.p2s`, `info.json` and `thumb.png`, as in design.md. Every file is replaced atomically. `List()` reads only `info.json`; a missing or broken one is reported as design.md says. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `LocalFileStore`, `LocalRecoveryStore` (folder handling and its tests), `ProjectFile` limits | _Requirements: R3.6, R5.3, R5.5, R9.3, Performance, Security, Reliability | Success: Tests cover create, write, rename, duplicate, delete, thumbnail, a broken info or drawing file, and that an interrupted write keeps the old version. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 2. Names and saver
+  - Files: `src/PressToShape.App/Workspace/DrawingNames.cs`, `src/PressToShape.App/Workspace/DrawingSaver.cs`, `tests/PressToShape.App.Tests/DrawingSaverTests.cs`
+  - Add the naming rules ("Untitled N", next free number) and the saver: timing of R3.1 and R3.2, `SaveNowAsync`, `FlushNow`, entry created with the first change, ordered writes, one error per opened drawing. New texts go into `de.po`.
+  - _Leverage: `AutosaveSchedule`, `AutosaveController` (write ordering), `TextEditResult.Snapshot`_
+  - _Requirements: R2.3, R2.4, R3.1-R3.4, R3.6, R5.2_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Add the naming rules ("Untitled N", next free number) and the saver: timing of R3.1 and R3.2, `SaveNowAsync`, `FlushNow`, entry created with the first change, ordered writes, one error per opened drawing. New texts go into `de.po`. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `AutosaveSchedule`, `AutosaveController` (write ordering), `TextEditResult.Snapshot` | _Requirements: R2.3, R2.4, R3.1-R3.4, R3.6, R5.2 | Success: Tests with a fake library and clock cover the timings, no entry without a change, text being typed, a failing write and the name rules. The desktop autosave is unchanged. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 3. Gallery view model and rename dialog
+  - Files: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs`, `src/PressToShape.App/ViewModels/Tablet/RenameViewModel.cs`, `tests/PressToShape.App.Tests/GalleryViewModelTests.cs`
+  - Tiles newest first with name and date, empty state, New, Import, Rename, Duplicate, Save a Copy, Delete with question, unreadable tiles with Delete only, and background thumbnails. Include `GalleryItemViewModel` and the rename dialog host. New texts go into `de.po`.
+  - _Leverage: `OverlayDialogHost`, `MessageDialogHost`, `IFileDialogs`, `IFileStore`, `DocumentExporter`, `LocalizedViewModel`_
+  - _Requirements: R1.2-R1.4, R5, R7, R9.3_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Tiles newest first with name and date, empty state, New, Import, Rename, Duplicate, Save a Copy, Delete with question, unreadable tiles with Delete only, and background thumbnails. Include `GalleryItemViewModel` and the rename dialog host. New texts go into `de.po`. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `OverlayDialogHost`, `MessageDialogHost`, `IFileDialogs`, `IFileStore`, `DocumentExporter`, `LocalizedViewModel` | _Requirements: R1.2-R1.4, R5, R7, R9.3 | Success: Tests cover order, every action, import errors with the existing reasons, that the picked file is never written, and language change. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 4. Gallery and rename views
+  - Files: `src/PressToShape.App/Views/Tablet/GalleryView.axaml`, `src/PressToShape.App/Views/Tablet/RenameView.axaml`, `tests/PressToShape.App.Tests/GalleryViewTests.cs`
+  - Scrolling tile grid with New and Import fixed above it, a "⋮" button and long press for the tile menu, the empty state, the rename dialog. Sizes and colors in `Theme.axaml`. Code-behind only for view jobs.
+  - _Leverage: `ActionsPanelView`, `TabletNewDocumentView`, `TouchSizes`, `LongPressTracker`, `HeadlessUi`_
+  - _Requirements: R1.2-R1.4, R5.1, Usability_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Scrolling tile grid with New and Import fixed above it, a "⋮" button and long press for the tile menu, the empty state, the rename dialog. Sizes and colors in `Theme.axaml`. Code-behind only for view jobs. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `ActionsPanelView`, `TabletNewDocumentView`, `TouchSizes`, `LongPressTracker`, `HeadlessUi` | _Requirements: R1.2-R1.4, R5.1, Usability | Success: Headless tests cover tiles, menu by button and long press, empty state, targets of at least 48 dp and New/Import staying visible while scrolling. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 5. Shell hooks for New and File
+  - Files: `src/PressToShape.App/Workspace/DocumentFileService.cs`, `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs`, `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs`
+  - Let a layout show the size dialog without the unsaved question and without the open and recent part, get the chosen size, and override New and the document name. `TabletNewDocumentView` hides the part when told. Desktop behavior stays.
+  - _Leverage: `ShowNewDocumentDialogAsync`, `ReplaceWithNewDocument`_
+  - _Requirements: R2.1, R2.2, R8.2_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Let a layout show the size dialog without the unsaved question and without the open and recent part, get the chosen size, and override New and the document name. `TabletNewDocumentView` hides the part when told. Desktop behavior stays. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `ShowNewDocumentDialogAsync`, `ReplaceWithNewDocument` | _Requirements: R2.1, R2.2, R8.2 | Success: Existing tests pass unchanged; new tests cover the dialog without open and recent and that the desktop still shows them. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 6. Migration of recovery copies
+  - Files: `src/PressToShape.App/Workspace/RecoveryMigration.cs`, `tests/PressToShape.App.Tests/RecoveryMigrationTests.cs`
+  - Turn each readable orphaned copy into a drawing and delete the copy only afterwards. An unreadable copy shows as an unreadable tile whose Delete removes the copy.
+  - _Leverage: `IRecoveryStore`, `RecoveryFile`, `IDrawingLibrary`, `DrawingNames`_
+  - _Requirements: R9_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Turn each readable orphaned copy into a drawing and delete the copy only afterwards. An unreadable copy shows as an unreadable tile whose Delete removes the copy. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `IRecoveryStore`, `RecoveryFile`, `IDrawingLibrary`, `DrawingNames` | _Requirements: R9 | Success: Tests cover readable, unreadable, too large and a failing store. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 7. Wire the gallery into the tablet shell
+  - Files: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs`, `src/PressToShape.App/AppLayout.cs`, `src/PressToShape.App/Views/Tablet/TabletShellView.axaml`
+  - Start in the gallery, open, leave (save, thumbnail, gallery; ask if the save fails), New, the Back order of design.md, autosave tick and flush through the saver, gallery button and drawing name in the top bar. Remove recovery dialog and unsaved question on the tablet, with `RecoveryDialogHost` and `OverlayRecoveryDialogs`. Update the toolbar view and its view model, and the tests that relied on the old start.
+  - _Leverage: `GalleryViewModel`, `DrawingSaver`, `RecoveryMigration`, `BackRequestGuard`_
+  - _Requirements: R1.1, R1.5, R1.6, R3.3, R3.5, R3.7, R4, R9.1_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Start in the gallery, open, leave (save, thumbnail, gallery; ask if the save fails), New, the Back order of design.md, autosave tick and flush through the saver, gallery button and drawing name in the top bar. Remove recovery dialog and unsaved question on the tablet, with `RecoveryDialogHost` and `OverlayRecoveryDialogs`. Update the toolbar view and its view model, and the tests that relied on the old start. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `GalleryViewModel`, `DrawingSaver`, `RecoveryMigration`, `BackRequestGuard` | _Requirements: R1.1, R1.5, R1.6, R3.3, R3.5, R3.7, R4, R9.1 | Success: Tests cover start, open, leave, failed save on leaving, New and cancel, every Back step. Desktop tests pass unchanged. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 8. Actions panel and settings
+  - Files: `src/PressToShape.App/ViewModels/Tablet/ActionsPanelViewModel.cs`, `src/PressToShape.App/ViewModels/Editor/GeneralSettingsPageViewModel.cs`, `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs`
+  - File tab: New, Save a Copy, Export, Document Settings, then Preferences and Language. No autosave switch in the tablet settings (view in `TabletSettingsView`).
+  - _Leverage: `FileMenuCommands`, `ActionsTabViewModel`_
+  - _Requirements: R8.1, R8.3_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: File tab: New, Save a Copy, Export, Document Settings, then Preferences and Language. No autosave switch in the tablet settings (view in `TabletSettingsView`). | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `FileMenuCommands`, `ActionsTabViewModel` | _Requirements: R8.1, R8.3 | Success: Tests assert the new tab contents and that only the desktop settings have the switch. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 9. Return after Android ended the app
+  - Files: `src/PressToShape.App/Workspace/ResumeState.cs`, `src/PressToShape.Android/MainActivity.cs`, `tests/PressToShape.App.Tests/ResumeStateTests.cs`
+  - `ResumeState` text (id, zoom, pan), `PressToShapeApp.ResumeState` and `CaptureResumeState`, saved and read by `MainActivity`, applied by the shell after the canvas has its size, with the guard marker of design.md. Small changes in `PressToShapeApp` and `TabletShellViewModel`.
+  - _Leverage: `ExitRequested` wiring, `EditorState.ZoomPercent`, `PanX`, `PanY`_
+  - _Requirements: R6_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: `ResumeState` text (id, zoom, pan), `PressToShapeApp.ResumeState` and `CaptureResumeState`, saved and read by `MainActivity`, applied by the shell after the canvas has its size, with the guard marker of design.md. Small changes in `PressToShapeApp` and `TabletShellViewModel`. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `ExitRequested` wiring, `EditorState.ZoomPercent`, `PanX`, `PanY` | _Requirements: R6 | Success: Tests cover round trip, bad text, missing drawing, the marker guard and the restored view. Android build is warning-free. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 10. Device check, docs and index
+  - Files: `.spec-workflow/specs/tablet-gallery/device-check.md`, `docs/index/`, `.spec-workflow/steering/tech.md`
+  - Install on the owner's tablet and check start, open, autosave, the Back chain, Import, Save a Copy, migration and return after `adb shell am kill`. Record results. Regenerate the code index. Request approval for one `tech.md` decision about the drawing library. Keep the owner's drawings untouched.
+  - _Leverage: `device-report.md` of earlier specs_
+  - _Requirements: all_
+  - _Prompt: Implement the task for spec tablet-gallery, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# / Avalonia developer | Task: Install on the owner's tablet and check start, open, autosave, the Back chain, Import, Save a Copy, migration and return after `adb shell am kill`. Record results. Regenerate the code index. Request approval for one `tech.md` decision about the drawing library. Keep the owner's drawings untouched. | Restrictions: Follow .claude/rules; do not change desktop behavior; no new packages | _Leverage: `device-report.md` of earlier specs | _Requirements: all | Success: device-check.md lists results and what only the owner can judge; full tests, format check and index check pass. Set the task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._

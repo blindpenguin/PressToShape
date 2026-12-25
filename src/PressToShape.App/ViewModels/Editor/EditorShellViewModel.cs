@@ -235,10 +235,10 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     public InspectorViewModel Inspector { get; }
 
     /// <summary>The file name of the document, or the translated word for "Untitled" while it has none.</summary>
-    public string DocumentName => _session.Path is null ? _localizer.T("Untitled") : _session.DisplayName;
+    public virtual string DocumentName => _session.Path is null ? _localizer.T("Untitled") : _session.DisplayName;
 
     /// <summary>Whether the document has changes that were not saved.</summary>
-    public bool IsDirty => _session.IsDirty;
+    public virtual bool IsDirty => _session.IsDirty;
 
     /// <summary>The window title: an asterisk while there are unsaved changes, the file name (or "Untitled") and the product name.</summary>
     public string WindowTitle => $"{(IsDirty ? "* " : string.Empty)}{DocumentName} — PressToShape";
@@ -294,7 +294,13 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     // File actions. The menu items, the keyboard shortcuts and the toolbar all use these commands. A command does not run twice at once.
     [RelayCommand]
-    private Task NewAsync() => _files.NewAsync();
+    private Task NewAsync() => CreateDocumentAsync();
+
+    /// <summary>What the New command does. A layout that keeps the drawings itself overrides it.</summary>
+    protected virtual Task CreateDocumentAsync() => _files.NewAsync();
+
+    /// <summary>The file actions, for a layout that has its own flows around them.</summary>
+    private protected DocumentFileService FileService => _files;
 
     [RelayCommand]
     private Task OpenAsync() => _files.OpenAsync();

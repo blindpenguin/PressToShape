@@ -97,7 +97,7 @@ public sealed class CanvasAreaViewSnapTests
         var host = new MessageDialogHost();
         var localizer = FakeLocalizer.Create();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new OverlayMessageDialogs(host, localizer));
-        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, host);
+        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, host, new FakeDrawingLibrary());
         var view = new TabletShellView { DataContext = shell };
         var window = new Window { Width = 1280, Height = 700, Content = view };
         window.Show();

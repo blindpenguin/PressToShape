@@ -14,7 +14,7 @@ public class TabletToolbarViewModelTests
         shell ??= new TestShell();
         var menu = new ActionsPanelViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        return (shell, new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel));
+        return (shell, new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel, shell.NewCommand));
     }
 
     [Fact]
@@ -26,16 +26,13 @@ public class TabletToolbarViewModelTests
     }
 
     [Fact]
-    public void AnEdit_PutsAStarInFront_AndNotifies()
+    public void AnEdit_PutsNoStarInFront()
     {
         var (shell, toolbar) = Create();
-        var raised = new List<string?>();
-        toolbar.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
 
         shell.AddRectangle();
 
-        Assert.Equal("* Untitled", toolbar.DocumentTitle);
-        Assert.Contains(nameof(TabletToolbarViewModel.DocumentTitle), raised);
+        Assert.Equal("Untitled", toolbar.DocumentTitle);
     }
 
     [Fact]
@@ -207,7 +204,7 @@ public class TabletToolbarViewModelTests
     private static TabletToolbarViewModel CreateWith(TestShell shell, TabletPanelViewModel panel)
     {
         var menu = new ActionsPanelViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
-        return new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel);
+        return new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel, shell.NewCommand);
     }
 
     [Fact]
@@ -218,11 +215,12 @@ public class TabletToolbarViewModelTests
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
         var localizer = shell.LocalizerForTests;
 
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(null!, shell, shell.UndoCommand, shell.RedoCommand, menu, panel));
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, null!, shell.UndoCommand, shell.RedoCommand, menu, panel));
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, null!, shell.RedoCommand, menu, panel));
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, null!, menu, panel));
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, shell.RedoCommand, null!, panel));
-        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, shell.RedoCommand, menu, null!));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(null!, shell, shell.UndoCommand, shell.RedoCommand, menu, panel, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, null!, shell.UndoCommand, shell.RedoCommand, menu, panel, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, null!, shell.RedoCommand, menu, panel, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, null!, menu, panel, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, shell.RedoCommand, null!, panel, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, shell.RedoCommand, menu, null!, shell.NewCommand));
+        Assert.Throws<System.ArgumentNullException>(() => new TabletToolbarViewModel(localizer, shell, shell.UndoCommand, shell.RedoCommand, menu, panel, null!));
     }
 }

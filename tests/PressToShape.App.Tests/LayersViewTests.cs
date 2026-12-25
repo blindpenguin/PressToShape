@@ -156,7 +156,7 @@ public class LayersViewTests
     [Fact]
     public void TabletPanel_ShowsTheLayersListForTheLayersTab()
     {
-        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary());
         shell.Panel.Toggle(InspectorTab.Layers);
 
         Assert.Same(shell.Inspector.Layers, shell.Panel.Content);

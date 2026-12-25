@@ -106,6 +106,45 @@ internal sealed class DocumentFileService
         await ShowNewDocumentDialogAsync();
     }
 
+    /// <summary>Gives the name of a document without a file, for the suggested file names. Without it the name is "Untitled".</summary>
+    public Func<string?>? NameWithoutFile { get; set; }
+
+    /// <summary>
+    /// Shows the new document dialog for a size only, without "Open file" and the recent files. Returns the chosen size, or <c>null</c> when
+    /// the dialog was closed or is open already. Nothing changes.
+    /// </summary>
+    public async Task<(double Width, double Height)?> AskNewSizeAsync()
+    {
+        if (_newDocumentDialogs is null || _newDialogOpen)
+        {
+            return null;
+        }
+
+        _newDialogOpen = true;
+        try
+        {
+            var viewModel = new NewDocumentViewModel(_localizer, _recent, OpenPickedWithoutAskingAsync, OpenPathWithoutAskingAsync) { OffersFiles = false };
+            await _newDocumentDialogs.ShowAsync(viewModel);
+            return viewModel.Outcome == NewDocumentOutcome.Created ? (viewModel.CreatedWidth, viewModel.CreatedHeight) : null;
+        }
+        finally
+        {
+            _newDialogOpen = false;
+        }
+    }
+
+    /// <summary>Shows a document that has no file, as saved and with a fresh history.</summary>
+    public void Show(Document document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        var previous = _session.Path;
+        _state.ReplaceDocument(document);
+        _session.Reset(null, _state.Document);
+        ReleaseUnlessCurrent(previous);
+        _fitToWindow();
+    }
+
     /// <summary>
     /// Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up).
     /// A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog
@@ -134,20 +173,16 @@ internal sealed class DocumentFileService
         }
     }
 
-    // An empty document with a single layer, of the default size when no size is given.
-    private void ReplaceWithNewDocument((double Width, double Height)? size)
+    /// <summary>Shows an empty document with a single layer, of the default size when no size is given.</summary>
+    public void ReplaceWithNewDocument((double Width, double Height)? size)
     {
-        var previous = _session.Path;
         var document = Document.Create(_localizer.T("Layer 1"));
         if (size is { } chosen)
         {
             document = document.WithArtboardSize(chosen.Width, chosen.Height);
         }
 
-        _state.ReplaceDocument(document);
-        _session.Reset(null, _state.Document);
-        ReleaseUnlessCurrent(previous);
-        _fitToWindow();
+        Show(document);
     }
 
     // The new document dialog asks for a file after the question about unsaved changes was answered, so these do not ask again.
@@ -247,6 +282,34 @@ internal sealed class DocumentFileService
         return chosen is not null && await WriteProjectAsync(WithExtension(chosen, ProjectExtension));
     }
 
+    /// <summary>Asks for a file and writes the document to it. The document does not become connected to that file.</summary>
+    public async Task SaveCopyAsync()
+    {
+        // A text that is still being typed belongs into the copy.
+        _finishEditing?.Invoke();
+        var document = _state.Document;
+        var suggested = SuggestedName(ProjectExtension);
+        var chosen = await PickAsync(() => _dialogs.PickProjectToSaveAsync(suggested));
+        if (chosen is null)
+        {
+            return;
+        }
+
+        var path = WithExtension(chosen, ProjectExtension);
+        try
+        {
+            await _files.WriteAllBytesAtomicAsync(path, ProjectFile.Write(document));
+        }
+        catch (Exception ex) when (IsFileFailure(ex))
+        {
+            await _messages.ShowErrorAsync(Format(_localizer.T("Could not save “{0}”. {1}"), FileName(path), WriteReason()));
+        }
+        finally
+        {
+            ReleaseUnlessCurrent(path);
+        }
+    }
+
     /// <summary>
     /// Asks what to export, then for a file, and writes the artboard to it. The document's file and unsaved state do not change.
     /// </summary>
@@ -339,7 +402,7 @@ internal sealed class DocumentFileService
 
         if (result.Document is not { } document)
         {
-            await ShowOpenErrorAsync(path, OpenReason(result.Error));
+            await ShowOpenErrorAsync(path, ProjectFileReasons.Of(_localizer, result.Error));
             return false;
         }
 
@@ -352,15 +415,6 @@ internal sealed class DocumentFileService
 
     private Task ShowOpenErrorAsync(string path, string reason) =>
         _messages.ShowErrorAsync(Format(_localizer.T("Could not open “{0}”. {1}"), FileName(path), reason));
-
-    private string OpenReason(ProjectFileError? error) => error switch
-    {
-        ProjectFileError.NewerVersion => _localizer.T("The file was made by a newer version of PressToShape."),
-        ProjectFileError.TooLarge => _localizer.T("The file is too large."),
-        ProjectFileError.UnknownShapeType => _localizer.T("The file contains a shape type that this version does not know."),
-        ProjectFileError.InvalidValue => _localizer.T("The file contains invalid data."),
-        _ => _localizer.T("This is not a PressToShape file."),
-    };
 
     private async Task<bool> WriteProjectAsync(string path)
     {
@@ -412,7 +466,9 @@ internal sealed class DocumentFileService
 
     private string SuggestedName(string extension)
     {
-        var name = _session.Path is { } path ? Path.GetFileNameWithoutExtension(FileName(path)) : _localizer.T("Untitled");
+        var name = _session.Path is { } path
+            ? Path.GetFileNameWithoutExtension(FileName(path))
+            : NameWithoutFile?.Invoke()?.Replace('/', '-').Replace('\\', '-') ?? _localizer.T("Untitled");
         return name + extension;
     }
 

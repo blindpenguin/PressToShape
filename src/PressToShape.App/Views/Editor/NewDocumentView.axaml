@@ -13,7 +13,7 @@
 
         <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*">
 
-            <ScrollViewer Grid.Column="0" Width="{DynamicResource NewDocumentOpenColumnWidth}" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer x:Name="OpenColumn" Grid.Column="0" IsVisible="{Binding OffersFiles}" Width="{DynamicResource NewDocumentOpenColumnWidth}" VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">
                     <TextBlock Classes="section-header" Text="{loc:T 'Open'}" />
 
@@ -38,7 +38,7 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <Border Grid.Column="1" Width="1" Background="{DynamicResource BorderSubtleBrush}" />
+            <Border Grid.Column="1" Width="1" IsVisible="{Binding OffersFiles}" Background="{DynamicResource BorderSubtleBrush}" />
 
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">

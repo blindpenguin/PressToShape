@@ -6,7 +6,7 @@ Class: `PressToShape.App.Views.Tablet.TabletNewDocumentView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:143)
-- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:48 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:48)
+- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:57 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:57)
 - `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/TabletNewDocumentView.axaml:1)
 
 ## Resource references

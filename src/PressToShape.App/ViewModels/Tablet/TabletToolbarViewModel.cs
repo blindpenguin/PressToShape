@@ -12,7 +12,7 @@ using static PressToShape.App.Localization.Localizer;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// The compact toolbar of the tablet layout: the name of the document (with a star while it has unsaved changes), undo and redo,
+/// The compact toolbar of the tablet layout: the gallery button, the name of the drawing, undo and redo,
 /// Duplicate and Delete, the icons that open the panel, the zoom, and the "..." button. Everything else of the desktop toolbar and
 /// menu bar is in the actions panel that it opens.
 /// </summary>
@@ -26,7 +26,8 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
         ICommand undo,
         ICommand redo,
         ActionsPanelViewModel actions,
-        TabletPanelViewModel panel)
+        TabletPanelViewModel panel,
+        ICommand gallery)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(undo);
@@ -35,6 +36,7 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
         Actions = actions ?? throw new ArgumentNullException(nameof(actions));
         ArgumentNullException.ThrowIfNull(panel);
 
+        GalleryButton = new ToolbarButtonViewModel(localizer, N("Gallery"), MaterialIconKind.ViewGridOutline, gallery ?? throw new ArgumentNullException(nameof(gallery)));
         UndoButton = new ToolbarButtonViewModel(localizer, N("Undo"), MaterialIconKind.Undo, undo);
         RedoButton = new ToolbarButtonViewModel(localizer, N("Redo"), MaterialIconKind.Redo, redo);
         DuplicateButton = new ToolbarButtonViewModel(localizer, N("Duplicate"), MaterialIconKind.ContentCopy, shell.DuplicateCommand);
@@ -50,8 +52,11 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
         _shell.PropertyChanged += OnShellChanged;
     }
 
-    /// <summary>The document name, with "* " in front while the document has unsaved changes.</summary>
-    public string DocumentTitle => (_shell.IsDirty ? "* " : string.Empty) + _shell.DocumentName;
+    /// <summary>The name of the open drawing.</summary>
+    public string DocumentTitle => _shell.DocumentName;
+
+    /// <summary>Saves the drawing and shows the gallery.</summary>
+    public ToolbarButtonViewModel GalleryButton { get; }
 
     public ToolbarButtonViewModel UndoButton { get; }
 
@@ -71,7 +76,7 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
 
     private void OnShellChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(EditorShellViewModel.DocumentName) or nameof(EditorShellViewModel.IsDirty) or null or "")
+        if (e.PropertyName is nameof(EditorShellViewModel.DocumentName) or null or "")
         {
             OnPropertyChanged(nameof(DocumentTitle));
         }

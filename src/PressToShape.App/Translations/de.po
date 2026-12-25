@@ -1965,3 +1965,51 @@ msgstr "Formen & Masken"
 
 msgid "Patterns"
 msgstr "Muster"
+
+msgid "The drawing could not be saved. The last saved version is kept."
+msgstr "Die Zeichnung konnte nicht gespeichert werden. Die zuletzt gespeicherte Fassung bleibt erhalten."
+
+msgid "Delete “{0}”? This cannot be undone."
+msgstr "„{0}“ löschen? Das kann nicht rückgängig gemacht werden."
+
+msgid "Delete drawing"
+msgstr "Zeichnung löschen"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "No drawings yet."
+msgstr "Noch keine Zeichnungen."
+
+msgid "Rename…"
+msgstr "Umbenennen…"
+
+msgid "Save a Copy…"
+msgstr "Kopie speichern…"
+
+msgid "Cannot be read"
+msgstr "Nicht lesbar"
+
+msgid "Rename drawing"
+msgstr "Zeichnung umbenennen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "“{0}” could not be saved. Close it and lose the changes?"
+msgstr "„{0}“ konnte nicht gespeichert werden. Schließen und die Änderungen verlieren?"
+
+msgid "Lose changes"
+msgstr "Änderungen verlieren"
+
+msgid "Stay"
+msgstr "Bleiben"
+
+msgid "Drawing not saved"
+msgstr "Zeichnung nicht gespeichert"
+
+msgid "Save a _Copy…"
+msgstr "_Kopie speichern…"

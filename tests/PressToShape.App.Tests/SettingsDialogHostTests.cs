@@ -19,7 +19,7 @@ public sealed class SettingsDialogHostTests
         var host = new SettingsDialogHost();
         var shutdown = new FakeShutdown();
         var services = TestFileServices.Create(settingsDialogs: new OverlaySettingsDialogs(host));
-        var shell = new TabletShellViewModel(shutdown, FakeLocalizer.Create(), services, new MessageDialogHost(), host);
+        var shell = new TabletShellViewModel(shutdown, FakeLocalizer.Create(), services, new MessageDialogHost(), new FakeDrawingLibrary(), host);
         return (shell, host, shutdown);
     }
 

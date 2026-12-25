@@ -46,7 +46,7 @@ public partial class TabletShellView : UserControl
         StatusBarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
     }
 
-    // The new document dialog is shown once the layout is there. A failure is reported by the view model, so nothing escapes this handler.
+    // The gallery is shown once the layout is there. A failure is reported by the view model, so nothing escapes this handler.
     private async void OnLoaded(object? sender, RoutedEventArgs e)
     {
         if (DataContext is TabletShellViewModel shell)

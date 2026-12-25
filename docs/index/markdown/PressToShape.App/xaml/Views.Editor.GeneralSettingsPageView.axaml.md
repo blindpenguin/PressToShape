@@ -12,7 +12,8 @@ Class: `PressToShape.App.Views.Editor.GeneralSettingsPageView`.
 - line 17: ListBox.ItemsSource = Binding `Settings.Languages` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.Languages` (verified)
 - line 17: ListBox.SelectedItem = Binding `Settings.SelectedLanguage` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.SelectedLanguage` (verified)
 - line 21: TextBlock.Text = Binding `DisplayName` -> `P:PressToShape.App.Localization.LanguageInfo.DisplayName` (verified)
-- line 26: CheckBox.IsChecked = Binding `Settings.Autosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.Autosave` (verified)
+- line 26: AutosaveSwitch.IsChecked = Binding `Settings.Autosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.Autosave` (verified)
+- line 26: AutosaveSwitch.IsVisible = Binding `Settings.OffersAutosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersAutosave` (verified)
 - line 29: Button.Command = Binding `Settings.RestoreDefaultsCommand` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.RestoreDefaultsCommand` (verified), command
 
 ## Resource references

@@ -23,7 +23,7 @@
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <CheckBox Classes="setting" Content="{loc:T 'Keep a recovery copy of unsaved work'}" IsChecked="{Binding Settings.Autosave}" />
+            <CheckBox x:Name="AutosaveSwitch" Classes="setting" IsVisible="{Binding Settings.OffersAutosave}" Content="{loc:T 'Keep a recovery copy of unsaved work'}" IsChecked="{Binding Settings.Autosave}" />
 
             <Button Classes="dialogButton" HorizontalAlignment="Left" Content="{loc:T 'Restore defaults'}"
                     Command="{Binding Settings.RestoreDefaultsCommand}" />

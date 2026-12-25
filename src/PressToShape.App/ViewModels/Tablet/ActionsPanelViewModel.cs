@@ -13,12 +13,12 @@ namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
 /// The actions panel of the tablet layout, opened by the "..." button: six tabs with headings and buttons that run the commands of the
-/// desktop menus. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not
+/// desktop menus. There is no Open and Save (the drawings are kept in the gallery), no Quit (an Android app is left with the Back button) and no list of recent files (their references do not
 /// survive a restart). The tab that was used last is kept while the app runs.
 /// </summary>
 internal sealed partial class ActionsPanelViewModel : ViewModelBase
 {
-    public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null)
+    public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null, ICommand? saveCopy = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(files);
@@ -49,9 +49,7 @@ internal sealed partial class ActionsPanelViewModel : ViewModelBase
                 new(
                     l => l.T("Document"),
                     Item(N("_New"), files.New),
-                    Item(N("_Open…"), files.Open),
-                    Item(N("_Save"), files.Save),
-                    Item(N("Save _As…"), files.SaveAs),
+                    Item(N("Save a _Copy…"), saveCopy),
                     Item(N("_Export…"), files.Export),
                     Item(N("_Document Settings…"), files.DocumentSettings)),
                 new(l => l.T("App"), Item(N("Pre_ferences…"), preferences)),

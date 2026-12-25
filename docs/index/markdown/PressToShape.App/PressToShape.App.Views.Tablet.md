@@ -17,6 +17,51 @@ The actions panel. The only thing it does itself is to scroll back to the top wh
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## GalleryView (class)
+
+`public partial class GalleryView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:13-40`
+
+The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, and the release that ends a long press does not open the drawing.
+
+**Members**
+
+- `internal Button NewButton` _(generated)_ - _(no documentation)_
+- `internal Button ImportButton` _(generated)_ - _(no documentation)_
+- `internal TextBlock EmptyText` _(generated)_ - _(no documentation)_
+- `public GalleryView()` - _(no documentation)_
+- `internal ScrollViewer Scroller` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
+## PngToBitmapConverter (class)
+
+`internal sealed class PngToBitmapConverter : IValueConverter`
+
+Source: `src/PressToShape.App/Views/Tablet/PngToBitmapConverter.cs:10-34`
+
+A thumbnail as the view model holds it, PNG bytes, as a picture. Bytes that are no picture give none.
+
+**Members**
+
+- `public PngToBitmapConverter Instance` - _(no documentation)_
+- `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
+- `public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
+
+## RenameView (class)
+
+`public partial class RenameView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/RenameView.axaml.cs:6-9`
+
+The dialog for the new name of a drawing.
+
+**Members**
+
+- `public RenameView()` - _(no documentation)_
+- `internal TextBox NameBox` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## TabletColorSwatchView (class)
 
 `public partial class TabletColorSwatchView : UserControl`
@@ -84,6 +129,7 @@ The root of the tablet layout. The code-behind has view-only jobs that need the 
 - `internal CanvasAreaView CanvasArea` _(generated)_ - _(no documentation)_
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
 - `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_
+- `internal Panel GalleryPanel` _(generated)_ - _(no documentation)_
 - `internal Border DialogScrim` _(generated)_ - _(no documentation)_
 - `public TabletShellView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
@@ -133,5 +179,6 @@ The compact toolbar of the tablet layout. All behavior is in PressToShape.App.Vi
 **Members**
 
 - `public TabletToolbarView()` - _(no documentation)_
+- `internal Button GalleryButton` _(generated)_ - _(no documentation)_
 - `internal ToolToggleButton ActionsButton` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

@@ -92,7 +92,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 173 resources, 0 styles, variants Dark, Light
+- 178 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -166,6 +166,13 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `ToggleButton.action:checked /template/ ContentPresenter#PART_ContentPresenter` at line 51, 2 setters
 - style `Button.action:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.action:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 55, 2 setters
 
+### src/PressToShape.App/Views/Tablet/GalleryView.axaml
+
+- 0 resources, 3 styles
+- style `Button.galleryAction` at line 14, 3 setters
+- style `Button.tile` at line 19, 4 setters
+- style `MenuItem` at line 25, 1 setters
+
 ### src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml
 
 - 0 resources, 1 styles
@@ -210,7 +217,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:140
 - `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:241
 - `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:249
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:282
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:288
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

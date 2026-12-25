@@ -10,6 +10,7 @@ Class: `PressToShape.App.Views.Editor.NewDocumentView`.
 
 ## Bindings
 
+- line 16: OpenColumn.IsVisible = Binding `OffersFiles` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OffersFiles` (verified)
 - line 21: Button.Command = Binding `OpenFileCommand` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OpenFileCommand` (verified), command
 - line 24: TextBlock.IsVisible = Binding `HasNoRecent` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.HasNoRecent` (verified)
 - line 25: ItemsControl.IsVisible = Binding `HasRecent` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.HasRecent` (verified)
@@ -18,6 +19,7 @@ Class: `PressToShape.App.Views.Editor.NewDocumentView`.
 - line 31: Button.CommandParameter = Binding `Path` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentRecentEntry.Path` (verified)
 - line 32: Button.ToolTip.Tip = Binding `Path` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentRecentEntry.Path` (verified)
 - line 33: TextBlock.Text = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentRecentEntry.Name` (verified)
+- line 41: Border.IsVisible = Binding `OffersFiles` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.OffersFiles` (verified)
 - line 48: ListBox.ItemsSource = Binding `Groups` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Groups` (verified)
 - line 48: ListBox.SelectedItem = Binding `SelectedGroup` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentViewModel.SelectedGroup` (verified)
 - line 57: TextBlock.Text = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.NewDocumentPresetGroupViewModel.Name` (verified)
@@ -42,7 +44,7 @@ Class: `PressToShape.App.Views.Editor.NewDocumentView`.
 
 ## Resource references
 
-- line 16: ScrollViewer.Width = DynamicResource `NewDocumentOpenColumnWidth` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/NewDocumentOpenColumnWidth` (verified)
+- line 16: OpenColumn.Width = DynamicResource `NewDocumentOpenColumnWidth` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/NewDocumentOpenColumnWidth` (verified)
 - line 17: StackPanel.Margin = DynamicResource `SettingsPagePadding` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SettingsPagePadding` (verified)
 - line 17: StackPanel.Spacing = DynamicResource `SettingsRowSpacing` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SettingsRowSpacing` (verified)
 - line 41: Border.Background = DynamicResource `BorderSubtleBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Light` (verified)

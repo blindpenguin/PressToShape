@@ -8,6 +8,7 @@ using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views;
 using PressToShape.App.Views.Tablet;
+using PressToShape.App.Workspace;
 
 namespace PressToShape.App;
 
@@ -22,8 +23,8 @@ internal static class AppLayout
     /// <param name="settings">The settings file.</param>
     /// <param name="localizer">The translator.</param>
     /// <param name="exitRequested">Gives the call that ends the app (Android). It is read when the user leaves, so the head can set it late.</param>
-    /// <param name="recovery">Keeps the recovery copies. <c>null</c> turns autosave and recovery off.</param>
-    public static void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)
+    /// <param name="recovery">Keeps the recovery copies. <c>null</c> turns autosave and recovery off on the desktop. The tablet makes drawings of the copies it finds.</param>
+    public static void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(localizer);
@@ -55,23 +56,23 @@ internal static class AppLayout
         }
         else if (lifetime is IActivityApplicationLifetime activity)
         {
-            activity.MainViewFactory = TabletFactory(settings, localizer, exitRequested, recovery);
+            activity.MainViewFactory = TabletFactory(settings, localizer, exitRequested, recovery, resume: resume);
         }
     }
 
     /// <summary>The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.</summary>
-    internal static Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)
+    internal static Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(exitRequested);
 
-        // Android can ask for a new view in the same process. The shell before must let go of its copy, so the new one can offer it.
+        // Android can ask for a new view in the same process. The shell before must let go of its copy, so the new one can take it over.
         TabletShellViewModel? previous = null;
         return () =>
         {
             previous?.ReleaseAutosave();
-            var view = CreateTabletShell(settings, localizer, exitRequested, recovery);
+            var view = CreateTabletShell(settings, localizer, exitRequested, recovery, drawings, resume);
             previous = view.DataContext as TabletShellViewModel;
             return view;
         };
@@ -79,13 +80,12 @@ internal static class AppLayout
 
     // The files of Android come from the system picker and have no path, so they are kept in a registry and read through it. Their references
     // do not survive a restart, so the recent files live in memory only while the app runs. The dialogs are shown inside the layout, because there are no windows.
-    internal static TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null)
+    internal static TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null)
     {
         var registry = new StorageFileRegistry();
         var dialogs = new MessageDialogHost();
         var settingsHost = new SettingsDialogHost();
         var newDocumentHost = new NewDocumentDialogHost();
-        var recoveryHost = new RecoveryDialogHost();
         var exportHost = new ExportDialogHost();
         var documentSettingsHost = new DocumentSettingsDialogHost();
         var view = new TabletShellView();
@@ -97,11 +97,11 @@ internal static class AppLayout
             RemembersRecentFiles: false,
             SettingsDialogs: new OverlaySettingsDialogs(settingsHost),
             NewDocumentDialogs: new OverlayNewDocumentDialogs(newDocumentHost),
-            Recovery: recovery,
-            RecoveryDialogs: new OverlayRecoveryDialogs(recoveryHost),
             ExportDialogs: new OverlayExportDialogs(exportHost),
             DocumentSettingsDialogs: new OverlayDocumentSettingsDialogs(documentSettingsHost));
-        view.DataContext = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, settingsHost, newDocumentHost, recoveryHost, exportHost, documentSettingsHost);
+        var shell = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, drawings ?? new LocalDrawingLibrary(LocalDrawingLibrary.DefaultFolder), settingsHost, newDocumentHost, exportHost, documentSettingsHost, recovery, resume?.Take);
+        resume?.OnCapture(shell.CaptureResumeState);
+        view.DataContext = shell;
         return view;
     }
 }

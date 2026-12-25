@@ -71,7 +71,7 @@ public class LiveShapeMenuTests
     [Fact]
     public void TabletPanel_HasTheSameLiveShapeCommands()
     {
-        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
+        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost(), new FakeDrawingLibrary());
 
         var sections = shell.Actions.Tabs.SelectMany(tab => tab.Sections).Where(s => s.Title.StartsWith("Live Shape", System.StringComparison.Ordinal)).ToList();
 

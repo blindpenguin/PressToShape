@@ -38,6 +38,15 @@
             <tablet:ActionsPanelView Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
                                      Margin="0,4,8,8" DataContext="{Binding Actions}" />
 
+            <!-- The gallery covers the editor while no drawing is open. Its dialogs and the new document dialog are above it. -->
+            <Panel x:Name="GalleryPanel" Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding Gallery.IsOpen}">
+                <tablet:GalleryView DataContext="{Binding Gallery}" />
+            </Panel>
+
+            <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding Gallery.RenameHost.IsOpen}" Background="{DynamicResource ScrimBrush}">
+                <tablet:RenameView DataContext="{Binding Gallery.RenameHost.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+
             <!-- The settings fill the layout while they are open. They are inside the layout grid, so they also stay above the on-screen keyboard. -->
             <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding SettingsHost.IsOpen}">
                 <tablet:TabletSettingsView DataContext="{Binding SettingsHost.Current}" />
@@ -58,10 +67,6 @@
                 <editor:DocumentSettingsView DataContext="{Binding DocumentSettingsHost.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
 
-            <!-- The recovery dialog is shown at start, before the new document dialog. -->
-            <Panel Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding RecoveryHost.IsOpen}" Background="{DynamicResource WindowBackgroundBrush}">
-                <editor:RecoveryView DataContext="{Binding RecoveryHost.Current}" />
-            </Panel>
 
         </Grid>
 

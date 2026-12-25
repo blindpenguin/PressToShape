@@ -99,6 +99,48 @@ internal sealed class MessageDialogViewModel
         };
     }
 
+    /// <summary>The question before a drawing of the gallery is removed. The result is 1 for Delete and 0 for Cancel.</summary>
+    public static MessageDialogViewModel ForDeleteDrawing(ILocalizer localizer, string name)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(name);
+
+        var message = string.Format(localizer.Culture, localizer.T("Delete “{0}”? This cannot be undone."), name);
+        var delete = localizer.T("Delete");
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("Delete drawing"),
+            message,
+            choose => [
+                Button(delete, 1, isDefault: false, isCancel: false, choose),
+                Button(cancel, 0, isDefault: true, isCancel: false, choose),
+            ])
+        {
+            CancelResult = 0,
+        };
+    }
+
+    /// <summary>The question when a drawing that is to be closed cannot be saved. The result is 1 to leave it and 0 to stay.</summary>
+    public static MessageDialogViewModel ForLosingChanges(ILocalizer localizer, string name)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(name);
+
+        var message = string.Format(localizer.Culture, localizer.T("“{0}” could not be saved. Close it and lose the changes?"), name);
+        var lose = localizer.T("Lose changes");
+        var stay = localizer.T("Stay");
+        return new MessageDialogViewModel(
+            localizer.T("Drawing not saved"),
+            message,
+            choose => [
+                Button(lose, 1, isDefault: false, isCancel: false, choose),
+                Button(stay, 0, isDefault: true, isCancel: false, choose),
+            ])
+        {
+            CancelResult = 0,
+        };
+    }
+
     private static MessageDialogButtonViewModel Button(string text, int result, bool isDefault, bool isCancel, Action<int> choose) =>
         new(text, result, isDefault, isCancel, new RelayCommand(() => choose(result)));
 

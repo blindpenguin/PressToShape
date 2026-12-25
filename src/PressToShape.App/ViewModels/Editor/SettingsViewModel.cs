@@ -46,6 +46,9 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         InitializeNavigation();
     }
 
+    /// <summary>Whether the autosave switch is offered. A layout without recovery copies turns it off.</summary>
+    public bool OffersAutosave { get; init; } = true;
+
     /// <summary>The languages the user can choose from, each with its name in its own language.</summary>
     public IReadOnlyList<LanguageInfo> Languages { get; }
 

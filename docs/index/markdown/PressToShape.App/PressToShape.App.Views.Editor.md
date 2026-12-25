@@ -154,6 +154,7 @@ _(no documentation)_
 **Members**
 
 - `public GeneralSettingsPageView()` - _(no documentation)_
+- `internal CheckBox AutosaveSwitch` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## GeneratorBarView (class)
@@ -278,6 +279,7 @@ _(no documentation)_
 **Members**
 
 - `public NewDocumentView()` - _(no documentation)_
+- `internal ScrollViewer OpenColumn` _(generated)_ - _(no documentation)_
 - `internal ListBox PresetList` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 

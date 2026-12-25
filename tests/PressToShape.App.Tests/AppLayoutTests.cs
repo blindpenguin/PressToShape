@@ -31,7 +31,7 @@ public class AppLayoutTests
 
     private static TabletShellViewModel CreateTablet(Func<Action?> exit, PressToShape.App.Settings.ISettingsStore? settings = null)
     {
-        var factory = AppLayout.TabletFactory(settings ?? new MemorySettingsStore(), FakeLocalizer.Create(), exit);
+        var factory = AppLayout.TabletFactory(settings ?? new MemorySettingsStore(), FakeLocalizer.Create(), exit, drawings: new FakeDrawingLibrary());
         var view = Assert.IsType<TabletShellView>(factory());
         return Assert.IsType<TabletShellViewModel>(view.DataContext);
     }
@@ -89,6 +89,7 @@ public class AppLayoutTests
         var shell = CreateTablet(() => exit);
 
         exit = () => exits++; // the Android head sets it after the layout exists
+        shell.Gallery.IsOpen = true; // nothing is open
         var left = Wait(shell.RequestLeaveAsync());
 
         Assert.True(left);
@@ -100,6 +101,7 @@ public class AppLayoutTests
     {
         var shell = CreateTablet(() => null);
 
+        shell.Gallery.IsOpen = true; // nothing is open
         var left = Wait(shell.RequestLeaveAsync());
 
         Assert.True(left); // the app was told to end, there was only nobody to hear it
@@ -109,16 +111,13 @@ public class AppLayoutTests
     public void TheTabletLayout_ShowsItsDialogsInsideTheLayout_NotInAWindow() => HeadlessUi.Run(() =>
     {
         var shell = CreateTablet(() => null);
-        shell.State.Edit(
-            PressToShape.Core.History.HistoryStepType.DrawRectangle,
-            d => d.AddShape(shell.State.ActiveLayerId, new PressToShape.Core.Shapes.RectangleShape { Width = 5, Height = 5 }));
 
-        var leaving = shell.RequestLeaveAsync();
+        var shown = shell.Gallery.NewCommand.ExecuteAsync(null);
 
-        Assert.True(shell.Dialogs.IsOpen);
-        Assert.Equal("Unsaved changes", shell.Dialogs.Current!.Title);
-        shell.Dialogs.Dismiss();
-        Assert.False(Wait(leaving));
+        Assert.True(shell.NewDocumentHost.IsOpen);
+        shell.NewDocumentHost.Dismiss();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(shown.IsCompleted);
     });
 
     [Fact]

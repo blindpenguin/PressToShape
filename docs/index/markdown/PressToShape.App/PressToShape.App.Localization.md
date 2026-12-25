@@ -136,6 +136,8 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
@@ -146,6 +148,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`

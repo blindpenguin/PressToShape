@@ -24,7 +24,7 @@ internal abstract partial class EditorShellViewModel
     internal AutosavePreferences Autosave { get; }
 
     /// <summary>Looks for changes to protect. The view calls this about once a second; no failure escapes.</summary>
-    public async Task AutosaveTickAsync()
+    public virtual async Task AutosaveTickAsync()
     {
         try
         {
@@ -44,7 +44,7 @@ internal abstract partial class EditorShellViewModel
     }
 
     /// <summary>Writes the recovery copy before returning, for when the system may end the app. No failure escapes.</summary>
-    public void FlushAutosave()
+    public virtual void FlushAutosave()
     {
         try
         {
@@ -58,7 +58,7 @@ internal abstract partial class EditorShellViewModel
     }
 
     /// <summary>Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.</summary>
-    public void ReleaseAutosave()
+    public virtual void ReleaseAutosave()
     {
         _autosave?.Dispose();
         _restoredCopy?.Dispose();

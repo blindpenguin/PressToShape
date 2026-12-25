@@ -16,14 +16,31 @@ namespace PressToShape.Android;
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 public class MainActivity : AvaloniaMainActivity
 {
+    private const string ResumeKey = "resume";
+
     protected override void OnCreate(Bundle? savedInstanceState)
     {
+        // Set before the layout is created, which reads it. Android has a saved state only when it ended the app or the activity itself.
+        if (Avalonia.Application.Current is PressToShapeApp starting)
+        {
+            starting.ResumeState = savedInstanceState?.GetString(ResumeKey);
+        }
+
         base.OnCreate(savedInstanceState);
 
         // The only thing the app needs from this head: how to end the app. The layout calls it when the user leaves with the Back button.
         if (Avalonia.Application.Current is PressToShapeApp app)
         {
             app.ExitRequested = Finish;
+        }
+    }
+
+    protected override void OnSaveInstanceState(Bundle outState)
+    {
+        base.OnSaveInstanceState(outState);
+        if ((Avalonia.Application.Current as PressToShapeApp)?.CaptureResumeState?.Invoke() is { } text)
+        {
+            outState.PutString(ResumeKey, text);
         }
     }
 

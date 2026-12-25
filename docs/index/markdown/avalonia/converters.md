@@ -50,3 +50,10 @@ The brush of a swatch for a color or a gradient.
 - used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:315
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36
+
+## PngToBitmapConverter
+
+`T:PressToShape.App.Views.Tablet.PngToBitmapConverter` at src/PressToShape.App/Views/Tablet/PngToBitmapConverter.cs:10, implements `IValueConverter`.
+A thumbnail as the view model holds it, PNG bytes, as a picture. Bytes that are no picture give none.
+
+- used at src/PressToShape.App/Views/Tablet/GalleryView.axaml:70

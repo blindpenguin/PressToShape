@@ -63,6 +63,9 @@ internal sealed partial class NewDocumentViewModel : LocalizedViewModel
 
     public IReadOnlyList<NewDocumentRecentEntry> RecentEntries { get; private set; }
 
+    /// <summary>Whether the dialog also opens files. A layout that opens them elsewhere turns it off.</summary>
+    public bool OffersFiles { get; init; } = true;
+
     public bool HasRecent => RecentEntries.Count > 0;
 
     public bool HasNoRecent => RecentEntries.Count == 0;

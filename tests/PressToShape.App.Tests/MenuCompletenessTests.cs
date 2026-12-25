@@ -18,7 +18,7 @@ public class MenuCompletenessTests
             new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new HelpServices(new FakeUriLauncher(), new AvaloniaAboutDialogs(() => null))).MenuBar.Menus;
 
     private static ActionsPanelViewModel TabletPanel() =>
-        new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost()).Actions;
+        new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary()).Actions;
 
     private static IEnumerable<MenuItemViewModel> All(IEnumerable<MenuItemViewModel> items) =>
         items.SelectMany(item => All(item.Children).Prepend(item));

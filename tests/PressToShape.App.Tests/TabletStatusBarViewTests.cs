@@ -31,7 +31,7 @@ public class TabletStatusBarViewTests
         localizer ??= FakeLocalizer.Create();
         var host = new MessageDialogHost();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new OverlayMessageDialogs(host, localizer));
-        return new TabletShellViewModel(new FakeShutdown(), localizer, services, host);
+        return new TabletShellViewModel(new FakeShutdown(), localizer, services, host, new FakeDrawingLibrary());
     }
 
     private static (T View, Window Window) Show<T>(T view, bool touch, double width = 1280, double height = 200) where T : Control

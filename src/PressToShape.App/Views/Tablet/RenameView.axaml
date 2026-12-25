@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="220"
+             x:Class="PressToShape.App.Views.Tablet.RenameView"
+             x:DataType="vm:RenameViewModel">
+
+    <Border Background="{DynamicResource PanelBackgroundBrush}" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+            CornerRadius="{StaticResource ControlCornerRadius}" Width="{DynamicResource RenameDialogWidth}" Padding="20,16">
+        <StackPanel Spacing="12">
+            <TextBlock Classes="section-header" Text="{loc:T 'Rename drawing'}" />
+            <TextBox x:Name="NameBox" MinHeight="{DynamicResource FieldHeight}" VerticalContentAlignment="Center" MaxLength="100"
+                     Text="{Binding Name}" AutomationProperties.Name="{loc:T 'Name'}">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding ConfirmCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button MinHeight="{DynamicResource ToolbarButtonSize}" Padding="20,0" VerticalContentAlignment="Center"
+                        Command="{Binding ConfirmCommand}" Content="{loc:T 'OK'}" />
+                <Button MinHeight="{DynamicResource ToolbarButtonSize}" Padding="20,0" VerticalContentAlignment="Center"
+                        Command="{Binding CancelCommand}" Content="{loc:T 'Cancel'}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+
+</UserControl>

@@ -190,7 +190,7 @@ public class EditorShellViewModelRingTests
     [Fact]
     public void TabletShell_HasTheRingWithItsContent()
     {
-        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary());
 
         shell.Canvas.Ring!.Open(RingMenuMode.EmptyCanvas, 0, 0);
 

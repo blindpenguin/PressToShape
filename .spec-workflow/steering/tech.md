@@ -132,6 +132,8 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 
 25. **Freehand brush makes ordinary paths** (spec `freehand-brush`): a stroke becomes a `PathShape`, either a fitted line with a normal stroke or the fitted outline of the swept brush (circle pairs merged with Clipper2), so the document model, project file and exports need no new shape type. Stylus pressure is used only by the brush, only from pen pointers, and only in the filled outline, because a stroke has one width. Chosen by the owner.
 
+26. **A drawing library on the tablet** (spec `tablet-gallery`): the tablet keeps its drawings in the app's data folder, one folder per drawing with a plain `.p2s` file, a small `info.json` and a thumbnail, and saves them by itself. A gallery is the start screen; there is no Open or Save, only Import and Save a Copy. No database: listing reads only the info files. The desktop keeps its files, its Save command and its recovery copies. Chosen by the owner.
+
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.
 - The Android app is run on a real tablet over `adb`, not on an emulator (the development machine cannot run one). `adb` can inject only one finger, so two-finger gestures, stylus use and the feel of touch sizes are checked by the owner. Portrait orientation is not a goal: the layout is made and checked for landscape.

@@ -12,6 +12,9 @@ internal abstract partial class EditorShellViewModel
     /// <summary>Whether the settings window can be opened: the platform has one, and none is open right now.</summary>
     private bool CanOpenSettings() => _settingsDialogs is not null && !_settingsOpen;
 
+    /// <summary>Whether the settings have the autosave switch.</summary>
+    protected virtual bool OffersAutosave => true;
+
     /// <summary>Opens the settings window on a copy of the settings. The values are applied only after OK.</summary>
     [RelayCommand(CanExecute = nameof(CanOpenSettings))]
     private async Task OpenSettingsAsync()
@@ -21,7 +24,7 @@ internal abstract partial class EditorShellViewModel
             return;
         }
 
-        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave);
+        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave) { OffersAutosave = OffersAutosave };
         var accepted = false;
         viewModel.CloseRequested += (_, ok) => accepted = ok;
 

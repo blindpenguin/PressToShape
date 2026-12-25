@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-565` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-573` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -115,6 +115,8 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs SelectedCategory` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedCategory" generated properties.
 - `public PropertyChangedEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangedEventArgs CurrentTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CurrentTab" generated properties.
+- `public PropertyChangedEventArgs Thumbnail` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Thumbnail" generated properties.
+- `public PropertyChangedEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangedEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Current" generated properties.
 - `public PropertyChangedEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpenTab" generated properties.
 - `public PropertyChangedEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Content" generated properties.
@@ -154,7 +156,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-565` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-573` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -263,6 +265,8 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs SelectedCategory` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedCategory" generated properties.
 - `public PropertyChangingEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangingEventArgs CurrentTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CurrentTab" generated properties.
+- `public PropertyChangingEventArgs Thumbnail` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Thumbnail" generated properties.
+- `public PropertyChangingEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangingEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Current" generated properties.
 - `public PropertyChangingEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpenTab" generated properties.
 - `public PropertyChangingEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Content" generated properties.

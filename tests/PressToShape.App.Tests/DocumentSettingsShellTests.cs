@@ -115,7 +115,7 @@ public class DocumentSettingsShellTests
         var shutdown = new FakeShutdown();
         var shell = new TabletShellViewModel(
             shutdown, localizer, TestFileServices.Create() with { DocumentSettingsDialogs = new OverlayDocumentSettingsDialogs(host) },
-            new MessageDialogHost(), documentSettingsHost: host);
+            new MessageDialogHost(), new FakeDrawingLibrary(), documentSettingsHost: host);
         var command = shell.DocumentSettingsCommand.ExecuteAsync(null);
         Assert.True(host.IsOpen);
 

@@ -48,6 +48,7 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
@@ -75,7 +76,7 @@ One button of a message dialog. Choosing it closes the dialog with Result.
 
 `internal sealed class MessageDialogViewModel`
 
-Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:14-106`
+Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:14-148`
 
 The content of a small modal dialog: a title, a message and a row of buttons. It holds no window code. Choosing a button raises PressToShape.App.ViewModels.MessageDialogViewModel.CloseRequested with that button's result. The texts are translated once when the dialog is created, because the dialog is short-lived.
 
@@ -89,6 +90,8 @@ The content of a small modal dialog: a title, a message and a row of buttons. It
 - `public MessageDialogViewModel ForUnsavedChanges(ILocalizer localizer, string documentName, bool escapeCancels = true)` - The question about unsaved changes. The results are the PressToShape.App.Services.UnsavedChoice values.
 - `public MessageDialogViewModel ForChangedFile(ILocalizer localizer, string documentName, bool escapeCancels = true)` - The question about a file that changed. The results are the PressToShape.App.Services.OverwriteChoice values. No button is the default, so that Enter cannot replace a file by accident. escapeCancels is as for PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges.
 - `public MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)` - An error message with a single OK button. escapeCancels is as for PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges.
+- `public MessageDialogViewModel ForDeleteDrawing(ILocalizer localizer, string name)` - The question before a drawing of the gallery is removed. The result is 1 for Delete and 0 for Cancel.
+- `public MessageDialogViewModel ForLosingChanges(ILocalizer localizer, string name)` - The question when a drawing that is to be closed cannot be saved. The result is 1 to leave it and 0 to stay.
 
 ## ViewModelBase (class)
 
@@ -119,9 +122,10 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
-- Inherited by `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
+- Inherited by `PressToShape.App.ViewModels.Tablet.RenameViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SettingsCategoryViewModel`

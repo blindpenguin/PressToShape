@@ -28,7 +28,12 @@ public class TabletViewsTests
         localizer ??= FakeLocalizer.Create();
         var host = new MessageDialogHost();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new OverlayMessageDialogs(host, localizer));
-        return new TabletShellViewModel(new FakeShutdown(), localizer, services, host);
+        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, host, new FakeDrawingLibrary());
+
+        // Started, with a drawing open, so the editor is what is shown.
+        _ = shell.TryStartAsync();
+        shell.StartNewDrawing(null);
+        return shell;
     }
 
     private static (T View, Window Window) Show<T>(T view, bool touch, double width = 1280, double height = 400) where T : Control
@@ -73,7 +78,7 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void Toolbar_FollowsTheDocument_StarAndUndo() => HeadlessUi.Run(() =>
+    public void Toolbar_FollowsTheDocument_NameAndUndo() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: false);
@@ -86,7 +91,7 @@ public class TabletViewsTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.True(undo.IsEnabled);
-        Assert.Contains("* Untitled", view.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text));
+        Assert.Contains("Untitled", view.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text));
 
         window.Close();
     });
@@ -114,7 +119,7 @@ public class TabletViewsTests
         var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: true);
 
         var controls = InteractiveControls(view);
-        Assert.Equal(8, controls.Count); // undo, redo, duplicate, delete, three panel icons, overflow
+        Assert.Equal(9, controls.Count); // gallery, undo, redo, duplicate, delete, three panel icons, overflow
         var tooSmall = controls.Where(c => c.Bounds.Width < MinimumTouchTarget || c.Bounds.Height < MinimumTouchTarget).Select(Describe).ToList();
         Assert.True(tooSmall.Count == 0, "Controls under 48 dp: " + string.Join(", ", tooSmall));
 
@@ -200,21 +205,6 @@ public class TabletViewsTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.False(shell.Actions.IsOpen);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void Toolbar_ShowsTheGermanTitleAfterALanguageChange() => HeadlessUi.Run(() =>
-    {
-        var localizer = FakeLocalizer.Create("en", new Dictionary<string, string> { ["Untitled"] = "Unbenannt" });
-        var shell = CreateShell(localizer);
-        var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: false);
-
-        localizer.SetLanguage("de");
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Contains("Unbenannt", view.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text));
 
         window.Close();
     });
