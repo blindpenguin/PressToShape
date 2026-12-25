@@ -92,7 +92,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 167 resources, 0 styles, variants Dark, Light
+- 173 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -156,6 +156,16 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 - 1 resources, 0 styles
 
+### src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml
+
+- 0 resources, 6 styles
+- style `ToggleButton.actionsTab` at line 15, 11 setters
+- style `ToggleButton.actionsTab /template/ ContentPresenter#PART_ContentPresenter` at line 28, 3 setters
+- style `ToggleButton.actionsTab:checked /template/ ContentPresenter#PART_ContentPresenter` at line 33, 3 setters
+- style `Button.action, ToggleButton.action` at line 40, 9 setters
+- style `ToggleButton.action:checked /template/ ContentPresenter#PART_ContentPresenter` at line 51, 2 setters
+- style `Button.action:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.action:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 55, 2 setters
+
 ### src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml
 
 - 0 resources, 1 styles
@@ -166,11 +176,6 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - 1 resources, 1 styles
 - style `ToggleButton.tool.flyoutTool` at line 16, 7 setters
 
-### src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml
-
-- 2 resources, 1 styles
-- style `MenuFlyoutPresenter` at line 18, 1 setters
-
 ## Include graph from the application file
 
 - src/PressToShape.App/PressToShapeApp.axaml
@@ -180,7 +185,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 ## Keys referenced but not defined
 
 - `FluentTopLevelMenuItem`, 1 uses
-- `{x:Type MenuItem}`, 4 uses
+- `{x:Type MenuItem}`, 3 uses
 
 ## Keys defined but never referenced
 
@@ -205,8 +210,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:140
 - `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:241
 - `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:249
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:276
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:282
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14
-- `CheckableToggleTypeConverter` (desktopViews:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:24

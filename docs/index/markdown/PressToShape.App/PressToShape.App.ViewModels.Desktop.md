@@ -103,7 +103,7 @@ One entry of the menu bar. The header is translated and refreshes when the langu
 
 - `public string SeparatorHeader` - _(no documentation)_
 - `public string Header { get; }` - The shown header: the translation of the message id, or a fixed text for language names.
-- `public string PlainHeader { get; }` - The header without the Alt-key underscore, for a menu that has no Alt keys, such as the overflow menu of the tablet layout. A single underscore marks the key and is dropped, a double underscore is one underscore. A fixed text (a file or language name) is data and stays as it is.
+- `public string PlainHeader { get; }` - The header without the Alt-key underscore, for a menu that has no Alt keys, such as the actions panel of the tablet layout. A single underscore marks the key and is dropped, a double underscore is one underscore. A fixed text (a file or language name) is data and stays as it is.
 - `public string? Gesture { get; }` - Shortcut text shown next to the item. Display only.
 - `public string? ToolTip { get; }` - Tooltip text, or null. Not translated: it is used for data such as a folder path.
 - `public ICommand? Command { get; }` - _(no documentation)_
@@ -128,6 +128,7 @@ One entry of the menu bar. The header is translated and refreshes when the langu
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
 
 ## ToolbarButtonViewModel (class)
 

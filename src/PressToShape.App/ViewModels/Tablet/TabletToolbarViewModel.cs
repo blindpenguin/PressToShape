@@ -13,8 +13,8 @@ namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
 /// The compact toolbar of the tablet layout: the name of the document (with a star while it has unsaved changes), undo and redo,
-/// Duplicate and Delete, the icons that open the panel, the zoom, and the overflow menu. Everything else of the desktop toolbar and
-/// menu bar is in the overflow menu.
+/// Duplicate and Delete, the icons that open the panel, the zoom, and the "..." button. Everything else of the desktop toolbar and
+/// menu bar is in the actions panel that it opens.
 /// </summary>
 internal sealed class TabletToolbarViewModel : ViewModelBase
 {
@@ -25,14 +25,14 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
         EditorShellViewModel shell,
         ICommand undo,
         ICommand redo,
-        OverflowMenuViewModel overflowMenu,
+        ActionsPanelViewModel actions,
         TabletPanelViewModel panel)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(undo);
         ArgumentNullException.ThrowIfNull(redo);
         _shell = shell ?? throw new ArgumentNullException(nameof(shell));
-        OverflowMenu = overflowMenu ?? throw new ArgumentNullException(nameof(overflowMenu));
+        Actions = actions ?? throw new ArgumentNullException(nameof(actions));
         ArgumentNullException.ThrowIfNull(panel);
 
         UndoButton = new ToolbarButtonViewModel(localizer, N("Undo"), MaterialIconKind.Undo, undo);
@@ -66,7 +66,8 @@ internal sealed class TabletToolbarViewModel : ViewModelBase
     /// <summary>The icons that open the panel: Properties, Layers, History.</summary>
     public IReadOnlyList<PanelButtonViewModel> PanelButtons { get; }
 
-    public OverflowMenuViewModel OverflowMenu { get; }
+    /// <summary>The actions panel that the "..." button opens.</summary>
+    public ActionsPanelViewModel Actions { get; }
 
     private void OnShellChanged(object? sender, PropertyChangedEventArgs e)
     {

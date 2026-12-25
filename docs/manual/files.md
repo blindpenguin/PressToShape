@@ -8,7 +8,7 @@
 
 ## Artboard size
 
-**File > Document Settings…** (on the tablet in the overflow menu) changes the size of the artboard of the open document.
+**File > Document Settings…** (on the tablet on the **File** tab of the actions panel, the **⋮** button) changes the size of the artboard of the open document.
 
 ![The Document Settings dialog](images/files-document-settings.png)
 
@@ -21,7 +21,7 @@
 ## Save and export
 
 - **File > Save** (`Ctrl+S`) and **File > Save As…** (`Ctrl+Shift+S`) write a PressToShape file (`.p2s`). It keeps layers, groups, live shapes, generators, mirrors and masks editable.
-- **File > Export…** (`Ctrl+E`, also the toolbar's **Export** button, and on the tablet in the overflow menu) opens a window with a preview of the result and the size of the file. Choose the format, set its options and press **Export** to pick the file. The window remembers your choices. Hidden objects and whatever lies outside the artboard are left out.
+- **File > Export…** (`Ctrl+E`, also the toolbar's **Export** button, and on the tablet on the **File** tab of the actions panel, the **⋮** button) opens a window with a preview of the result and the size of the file. Choose the format, set its options and press **Export** to pick the file. The window remembers your choices. Hidden objects and whatever lies outside the artboard are left out.
 
 ![The export window with the preview on the left and the options on the right](images/files-export.png)
 

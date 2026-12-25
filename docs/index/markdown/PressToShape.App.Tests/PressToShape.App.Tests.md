@@ -28,6 +28,56 @@ _(no documentation)_
 - `public void Window_Shown_HasTheIconAndThreeLinks()` - _(no documentation)_
 - `public void Escape_ClosesTheWindow()` - _(no documentation)_
 
+## ActionsPanelViewModelTests (class)
+
+`public class ActionsPanelViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs:12-147`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Tabs_AreTheSixTabsInOrder()` - _(no documentation)_
+- `public void Tab_HasTheHeadingsAndCommandsInOrder(int tab, string expected)` - _(no documentation)_
+- `public void Buttons_RunTheCommandsTheyAreNamedAfter()` - _(no documentation)_
+- `public void Toggle_OpensAndCloses()` - _(no documentation)_
+- `public void Reopening_ShowsTheTabThatWasUsedLast()` - _(no documentation)_
+- `public void RunningACommand_ClosesThePanel()` - _(no documentation)_
+- `public void ChoosingALanguage_SwitchesAndMarksIt_AndTranslatesTheTexts()` - _(no documentation)_
+- `public void GeneratorBar_ShowsItsSwitch_AndChangesIt()` - _(no documentation)_
+- `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## ActionsPanelViewTests (class)
+
+`public class ActionsPanelViewTests`
+
+Source: `tests/PressToShape.App.Tests/ActionsPanelViewTests.cs:19-105`
+
+_(no documentation)_
+
+**Members**
+
+- `public void EveryTab_FitsTheTabletWithoutScrolling_WithLargeTargetsAndWholeTexts(string language)` - _(no documentation)_
+- `public void ALowWindow_ScrollsTheContent_KeepsTheTabs_AndStartsAtTheTopAgain()` - _(no documentation)_
+
+## ActionsTabViewModelTests (class)
+
+`public class ActionsTabViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/ActionsTabViewModelTests.cs:10-98`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Command_WhenRun_ClosesBeforeItRunsTheItem()` - _(no documentation)_
+- `public void Command_WhenTheItemCannotRun_CannotRun()` - _(no documentation)_
+- `public void Command_WhenAvailabilityChanges_RaisesCanExecuteChanged()` - _(no documentation)_
+- `public void IsChecked_WhenTheItemIsRefreshed_Follows()` - _(no documentation)_
+- `public void Texts_WhenTheLanguageChanges_AreTranslatedWithoutMnemonics()` - _(no documentation)_
+- `public void AccessibleName_WhenTheTabHasTheLabelTwice_StartsWithTheHeading()` - _(no documentation)_
+
 ## AlignPreferencesTests (class)
 
 `public sealed class AlignPreferencesTests`
@@ -4160,7 +4210,7 @@ _(no documentation)_
 
 `public class LiveShapeMenuTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:14-99`
+Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:13-92`
 
 _(no documentation)_
 
@@ -4169,7 +4219,7 @@ _(no documentation)_
 - `public void DesktopPathMenu_HasTheLiveShapeSubmenuWithAllCommands()` - _(no documentation)_
 - `public void DesktopLiveShapeItems_NothingSelected_AreDisabledButShown()` - _(no documentation)_
 - `public Task DesktopLiveShapeItems_TwoSquaresSelected_MakeIsEnabledAndMakesTheLiveShape()` - _(no documentation)_
-- `public void TabletPathSubmenu_HasTheSameLiveShapeSubmenu()` - _(no documentation)_
+- `public void TabletPanel_HasTheSameLiveShapeCommands()` - _(no documentation)_
 - `public void MenusWithoutLiveShapeCommands_ShowDisabledItems()` - _(no documentation)_
 
 ## LiveShapeResultsTests (class)
@@ -4392,7 +4442,7 @@ _(no documentation)_
 
 - `public void MakeClippingMaskCommand_FollowsTheSelectionAndRuns()` - _(no documentation)_
 - `public void ObjectMenu_HasTheMaskCommands()` - _(no documentation)_
-- `public void TabletOverflow_HasTheSameCommands()` - _(no documentation)_
+- `public void TabletPanel_HasTheSameCommands()` - _(no documentation)_
 
 ## MaskOutlineTests (class)
 
@@ -4582,16 +4632,16 @@ _(no documentation)_
 
 `public class MenuCompletenessTests`
 
-Source: `tests/PressToShape.App.Tests/MenuCompletenessTests.cs:11-57`
+Source: `tests/PressToShape.App.Tests/MenuCompletenessTests.cs:11-64`
 
 _(no documentation)_
 
 **Members**
 
 - `public void DesktopMenuBar_EveryEntry_HasACommand()` - _(no documentation)_
-- `public void TabletOverflowMenu_EveryEntry_HasACommand()` - _(no documentation)_
+- `public void TabletPanel_EveryButton_HasACommand()` - _(no documentation)_
 - `public void DesktopMenuBar_HasNoStraySeparators()` - _(no documentation)_
-- `public void TabletOverflowMenu_HasNoStraySeparators()` - _(no documentation)_
+- `public void TabletPanel_HasNoEmptyTabOrHeading()` - _(no documentation)_
 
 ## MenuItemViewModelTests (class)
 
@@ -4781,7 +4831,7 @@ _(no documentation)_
 
 - `public void MakeMirrorCommand_FollowsTheSelectionAndRuns()` - _(no documentation)_
 - `public void MirrorMenu_HasAllCommands()` - _(no documentation)_
-- `public void TabletOverflow_HasTheSameCommands()` - _(no documentation)_
+- `public void TabletPanel_HasTheSameCommands()` - _(no documentation)_
 
 ## MirrorOverlayTests (class)
 
@@ -5206,31 +5256,6 @@ _(no documentation)_
 - `public Task OpenSettingsCommand_AfterClosing_CanOpenAgainWithTheCurrentValues()` - _(no documentation)_
 - `public Task OpenSettingsCommand_DialogThrows_ResetsTheFlag()` - _(no documentation)_
 - `public void OpenSettingsCommand_NoSettingsDialogs_CannotRun()` - _(no documentation)_
-
-## OverflowMenuViewModelTests (class)
-
-`public class OverflowMenuViewModelTests`
-
-Source: `tests/PressToShape.App.Tests/OverflowMenuViewModelTests.cs:11-307`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Items_AreTheFileActions_TheEditActions_TheObjectAndPathActions_AndTheLanguage_InOrder()` - _(no documentation)_
-- `public void TheArrangeSubmenu_HasTheFourArrangeCommands()` - _(no documentation)_
-- `public void ThePathSubmenu_HasThePathCommandsInOrderAndRunsThem()` - _(no documentation)_
-- `public void ThePathSubmenu_ConvertAndReverseItems_FollowTheirCommands_AndAreDisabledWithoutCommands()` - _(no documentation)_
-- `public void ThePathSubmenu_ItemsFollowTheirCommands()` - _(no documentation)_
-- `public void Items_HaveNoQuitAndNoRecentFiles()` - _(no documentation)_
-- `public void Items_ShowNoShortcutTexts()` - _(no documentation)_
-- `public void Items_RunTheMatchingCommand()` - _(no documentation)_
-- `public void AnItemWhoseCommandCannotRun_IsDisabled_AndFollowsTheCommand()` - _(no documentation)_
-- `public void Preferences_Item_RunsTheCommandAndFollowsItsAvailability()` - _(no documentation)_
-- `public void Preferences_WithoutACommand_IsDisabled()` - _(no documentation)_
-- `public void TheLanguageSubmenu_IsAlwaysEnabled_AndListsBothLanguages()` - _(no documentation)_
-- `public void ChoosingALanguage_SwitchesIt_MovesTheCheckMark_AndTranslatesTheHeaders()` - _(no documentation)_
-- `public void Constructor_NullArguments_Throw()` - _(no documentation)_
 
 ## OverflowToolbarTests (class)
 
@@ -7330,7 +7355,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-522`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-547`
 
 _(no documentation)_
 
@@ -7362,11 +7387,13 @@ _(no documentation)_
 - `public Task Back_WhileThePanelIsOpen_ClosesOnlyThePanel_EvenWithUnsavedChanges()` - _(no documentation)_
 - `public Task Back_WithNothingOpen_LeavesLikeBefore()` - _(no documentation)_
 - `public Task Back_WithNothingOpenAndUnsavedChanges_Asks()` - _(no documentation)_
+- `public Task Back_WhileTheActionsPanelIsOpen_ClosesOnlyThePanel()` - _(no documentation)_
+- `public void OpeningTheActionsPanel_ClosesAToolFlyout()` - _(no documentation)_
 - `public Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenAsks()` - _(no documentation)_
 - `public Task NewDocument_WhileTheLayersPanelIsOpen_KeepsThePanelAndShowsTheNewDocument()` - _(no documentation)_
 - `public Task RecentFiles_AreKept_ByDefault()` - _(no documentation)_
 - `public Task RecentFiles_AreNotKept_WhenTheServicesSayNo()` - _(no documentation)_
-- `public void TheOverflowMenu_HasNoRecentFilesList()` - _(no documentation)_
+- `public void TheActionsPanel_HasNoRecentFilesList()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
 
 ## TabletStatusBarViewTests (class)
@@ -7420,7 +7447,7 @@ _(no documentation)_
 - `public void UndoAndRedoButtons_AreNamed_AndDisabledWithoutHistory()` - _(no documentation)_
 - `public void UndoAndRedoButtons_FollowTheHistory_AndChangeTheDocument()` - _(no documentation)_
 - `public void UndoButtonChangesNotify_WhenTheHistoryChanges()` - _(no documentation)_
-- `public void TheOverflowMenu_IsTheOneThatWasGiven()` - _(no documentation)_
+- `public void TheActionsPanel_IsTheOneThatWasGiven()` - _(no documentation)_
 - `public void DuplicateAndDelete_AreDisabledWithoutSelection_AndNamed()` - _(no documentation)_
 - `public void Duplicate_WithASelection_AddsACopyAndSelectsIt()` - _(no documentation)_
 - `public void Delete_WithASelection_RemovesItAsOneUndoStep()` - _(no documentation)_
@@ -7434,7 +7461,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:20-910`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-937`
 
 _(no documentation)_
 
@@ -7444,13 +7471,14 @@ _(no documentation)_
 - `public void Toolbar_FollowsTheDocument_StarAndUndo()` - _(no documentation)_
 - `public void Toolbar_TheButtonsHaveAccessibleNames()` - _(no documentation)_
 - `public void Toolbar_WithTheTouchSizes_EveryControlIsAtLeast48()` - _(no documentation)_
-- `public void Toolbar_TheOverflowButton_HasTheMenuOfTheViewModel()` - _(no documentation)_
+- `public void Toolbar_TheMoreButton_OpensAndClosesThePanel_AndShowsThatItIsOpen()` - _(no documentation)_
+- `public void Shell_APressOutsideTheActionsPanel_ClosesIt_AndDoesNotReachWhatIsBelow()` - _(no documentation)_
+- `public void Shell_APressOnAnUnavailableAction_KeepsThePanelOpen()` - _(no documentation)_
+- `public void Shell_Escape_ClosesTheActionsPanel()` - _(no documentation)_
 - `public void Toolbar_ShowsTheGermanTitleAfterALanguageChange()` - _(no documentation)_
 - `public void Toolbar_HasThePanelIconsInOrder_AndTheOpenOneIsChecked()` - _(no documentation)_
 - `public void Toolbar_DuplicateAndDelete_AreDisabledWithoutASelection_AndActOnIt()` - _(no documentation)_
 - `public void Toolbar_FitsInOneRow_AtTheTabletWidths(int width)` - _(no documentation)_
-- `public void Toolbar_MenuClosed_IsRaisedWhenAMenuCloses()` - _(no documentation)_
-- `public void Toolbar_TryCloseMenu_ClosesTheOpenMenu_AndSaysSo()` - _(no documentation)_
 - `public void Panel_WhileClosed_IsHiddenAndShowsNoContent()` - _(no documentation)_
 - `public void Panel_Open_ShowsTheTitleAndTheContentOfTheTab()` - _(no documentation)_
 - `public void Panel_SwitchingTheTab_ShowsTheOtherContent()` - _(no documentation)_

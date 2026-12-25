@@ -5,38 +5,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
-             xmlns:desktopVm="using:PressToShape.App.ViewModels.Desktop"
-             xmlns:desktopViews="using:PressToShape.App.Views.Desktop"
-             xmlns:editorVm="using:PressToShape.App.ViewModels.Editor"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="56"
              x:Class="PressToShape.App.Views.Tablet.TabletToolbarView"
              x:DataType="vm:TabletToolbarViewModel">
-
-    <UserControl.Styles>
-        <!-- Without a limit the long menus run off the bottom of the screen and the last items cannot be reached. -->
-        <Style Selector="MenuFlyoutPresenter">
-            <Setter Property="MaxHeight" Value="{DynamicResource FlyoutMaxHeight}" />
-        </Style>
-    </UserControl.Styles>
-
-    <UserControl.Resources>
-        <desktopViews:CheckableToggleTypeConverter x:Key="CheckableToggleTypeConverter" />
-
-        <!-- A menu item of the overflow menu: the header without the Alt-key underscore, no shortcut text. Submenus use the same theme. -->
-        <ControlTheme x:Key="TabletMenuItemTheme"
-                      TargetType="MenuItem"
-                      BasedOn="{StaticResource {x:Type MenuItem}}"
-                      x:DataType="desktopVm:MenuItemViewModel">
-            <Setter Property="Header" Value="{Binding PlainHeader}" />
-            <Setter Property="ItemsSource" Value="{Binding Children}" />
-            <Setter Property="Command" Value="{Binding Command}" />
-            <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
-            <Setter Property="ToggleType" Value="{Binding IsCheckable, Converter={StaticResource CheckableToggleTypeConverter}}" />
-            <Setter Property="IsChecked" Value="{Binding IsChecked, Mode=TwoWay}" />
-            <Setter Property="ItemContainerTheme" Value="{DynamicResource TabletMenuItemTheme}" />
-        </ControlTheme>
-    </UserControl.Resources>
 
     <Border Background="{DynamicResource ToolbarBackgroundBrush}"
             BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1"
@@ -91,16 +63,12 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-            <!-- The overflow menu: file and edit actions and the language -->
-            <Button x:Name="OverflowButton" Classes="icon" Margin="8,0,0,0"
-                    ToolTip.Tip="{loc:T 'More options'}" AutomationProperties.Name="{loc:T 'More options'}">
+            <!-- Opens and closes the actions panel, and is highlighted while it is open -->
+            <controls:ToolToggleButton x:Name="ActionsButton" Classes="tool" Margin="8,0,0,0"
+                                       IsChecked="{Binding Actions.IsOpen, Mode=OneWay}" Command="{Binding Actions.ToggleCommand}"
+                                       ToolTip.Tip="{loc:T 'More options'}" AutomationProperties.Name="{loc:T 'More options'}">
                 <materialIcons:MaterialIcon Kind="DotsVertical" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                <Button.Flyout>
-                    <MenuFlyout Placement="BottomEdgeAlignedRight"
-                                ItemsSource="{Binding OverflowMenu.Items}"
-                                ItemContainerTheme="{StaticResource TabletMenuItemTheme}" />
-                </Button.Flyout>
-            </Button>
+            </controls:ToolToggleButton>
 
             </StackPanel>
         </Grid>

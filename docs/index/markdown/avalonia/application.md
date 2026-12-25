@@ -50,10 +50,13 @@
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Editor/SettingsView.axaml:20
 - `vm:ToolItemViewModel` at src/PressToShape.App/Views/Editor/ToolboxView.axaml:15
 - `vm:MessageDialogButtonViewModel` at src/PressToShape.App/Views/MessageDialogView.axaml:22
+- `vm:ActionsTabViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:74
+- `vm:ActionsSectionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:89
+- `vm:ActionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:100
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Tablet/TabletSettingsView.axaml:30
 - `vm:ToolGroupViewModel` at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:29
 - `editorVm:ToolItemViewModel` at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:56
-- `vm:PanelButtonViewModel` at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:85
+- `vm:PanelButtonViewModel` at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:57
 
 ## Content hosts
 

@@ -132,7 +132,10 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
 - Injected into `PressToShape.App.ViewModels.LocalizedViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`

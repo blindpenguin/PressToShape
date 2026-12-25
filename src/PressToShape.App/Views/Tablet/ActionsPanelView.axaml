@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:controls="using:PressToShape.App.Controls"
+             mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="700"
+             x:Class="PressToShape.App.Views.Tablet.ActionsPanelView"
+             x:DataType="vm:ActionsPanelViewModel"
+             IsVisible="{Binding IsOpen}"
+             Width="{DynamicResource ActionsPanelWidth}">
+
+    <UserControl.Styles>
+        <!-- A tab: text only, with an accent line under the current one. -->
+        <Style Selector="ToggleButton.actionsTab">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="{DynamicResource ActionsTabLine}" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="2,0" />
+            <Setter Property="MinHeight" Value="{DynamicResource ActionsTabHeight}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ToggleButton.actionsTab /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.actionsTab:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <!-- A button of the panel, plain or checkable. -->
+        <Style Selector="Button.action, ToggleButton.action">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Margin" Value="{DynamicResource ActionsButtonMargin}" />
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="ToggleButton.action:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.action:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.action:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource PanelBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+            CornerRadius="{DynamicResource ActionsPanelCornerRadius}" ClipToBounds="True">
+        <DockPanel>
+
+            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+                <ItemsControl ItemsSource="{Binding Tabs}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:ActionsTabViewModel">
+                            <controls:ToolToggleButton Classes="actionsTab" IsChecked="{Binding IsCurrent, Mode=OneWay}"
+                                                       Command="{Binding $parent[UserControl].((vm:ActionsPanelViewModel)DataContext).SelectTabCommand}"
+                                                       CommandParameter="{Binding}"
+                                                       AutomationProperties.Name="{Binding Title}">
+                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" TextAlignment="Center" />
+                            </controls:ToolToggleButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl Margin="{DynamicResource ActionsContentPadding}" ItemsSource="{Binding CurrentTab.Sections}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:ActionsSectionViewModel">
+                            <StackPanel>
+                                <TextBlock Margin="{DynamicResource ActionsHeadingMargin}" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Title}" />
+                                <ItemsControl ItemsSource="{Binding Actions}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="2" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="vm:ActionViewModel">
+                                            <Panel>
+                                                <Button Classes="action" IsVisible="{Binding !IsCheckable}" Command="{Binding Command}"
+                                                        AutomationProperties.Name="{Binding AccessibleName}">
+                                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                                </Button>
+                                                <controls:ToolToggleButton Classes="action" IsVisible="{Binding IsCheckable}"
+                                                                           IsChecked="{Binding IsChecked, Mode=OneWay}" Command="{Binding Command}"
+                                                                           AutomationProperties.Name="{Binding AccessibleName}">
+                                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                                </controls:ToolToggleButton>
+                                            </Panel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+        </DockPanel>
+    </Border>
+
+</UserControl>

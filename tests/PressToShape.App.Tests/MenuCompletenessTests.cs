@@ -7,7 +7,7 @@ using Xunit;
 
 namespace PressToShape.App.Tests;
 
-// A user must not meet a menu entry that does nothing: these walk the menus of the real shells.
+// A user must not meet a menu entry that does nothing: these walk the menus and the actions panel of the real shells.
 public class MenuCompletenessTests
 {
     // Not a command but a note, shown while there are no recent files.
@@ -17,8 +17,8 @@ public class MenuCompletenessTests
         new DesktopShellViewModel(
             new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new HelpServices(new FakeUriLauncher(), new AvaloniaAboutDialogs(() => null))).MenuBar.Menus;
 
-    private static IReadOnlyList<MenuItemViewModel> TabletMenu() =>
-        new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost()).OverflowMenu.Items;
+    private static ActionsPanelViewModel TabletPanel() =>
+        new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost()).Actions;
 
     private static IEnumerable<MenuItemViewModel> All(IEnumerable<MenuItemViewModel> items) =>
         items.SelectMany(item => All(item.Children).Prepend(item));
@@ -47,11 +47,18 @@ public class MenuCompletenessTests
     public void DesktopMenuBar_EveryEntry_HasACommand() => AssertEveryEntryDoesSomething(DesktopMenus());
 
     [Fact]
-    public void TabletOverflowMenu_EveryEntry_HasACommand() => AssertEveryEntryDoesSomething(TabletMenu());
+    public void TabletPanel_EveryButton_HasACommand() =>
+        Assert.Empty(TabletPanel().Tabs.SelectMany(tab => tab.Actions).Where(action => action.Item.Command is null).Select(action => action.Label));
 
     [Fact]
     public void DesktopMenuBar_HasNoStraySeparators() => AssertNoStraySeparators(DesktopMenus());
 
     [Fact]
-    public void TabletOverflowMenu_HasNoStraySeparators() => AssertNoStraySeparators(TabletMenu());
+    public void TabletPanel_HasNoEmptyTabOrHeading()
+    {
+        var tabs = TabletPanel().Tabs;
+
+        Assert.All(tabs, tab => Assert.NotEmpty(tab.Sections));
+        Assert.All(tabs.SelectMany(tab => tab.Sections), section => Assert.NotEmpty(section.Actions));
+    }
 }

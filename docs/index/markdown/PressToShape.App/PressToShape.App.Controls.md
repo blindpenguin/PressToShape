@@ -200,7 +200,7 @@ What a number text box does with focus and keys, for every view that shows Press
 
 Source: `src/PressToShape.App/Controls/OpenFlyoutTracker.cs:12-46`
 
-Knows which of some flyouts are open, so the Back button can close the last one that was opened before anything else happens. A menu is not part of a view model, so this is a view-only helper. Used by the tablet toolbar (overflow menu) and the tablet status bar (zoom list).
+Knows which of some flyouts are open, so the Back button can close the last one that was opened before anything else happens. A menu is not part of a view model, so this is a view-only helper. Used by the tablet status bar (zoom list).
 
 **Members**
 

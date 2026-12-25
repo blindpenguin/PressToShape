@@ -907,7 +907,7 @@ Whether the floating bar of a generator is shown, kept in the settings file. The
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## GeneratorCopyHandles (class)
 

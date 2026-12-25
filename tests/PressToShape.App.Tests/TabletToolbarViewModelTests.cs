@@ -12,7 +12,7 @@ public class TabletToolbarViewModelTests
     private static (TestShell Shell, TabletToolbarViewModel Toolbar) Create(TestShell? shell = null)
     {
         shell ??= new TestShell();
-        var menu = new OverflowMenuViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
+        var menu = new ActionsPanelViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
         return (shell, new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel));
     }
@@ -105,11 +105,11 @@ public class TabletToolbarViewModelTests
     }
 
     [Fact]
-    public void TheOverflowMenu_IsTheOneThatWasGiven()
+    public void TheActionsPanel_IsTheOneThatWasGiven()
     {
         var (_, toolbar) = Create();
 
-        Assert.NotEmpty(toolbar.OverflowMenu.Items);
+        Assert.NotEmpty(toolbar.Actions.Tabs);
     }
 
     [Fact]
@@ -206,7 +206,7 @@ public class TabletToolbarViewModelTests
 
     private static TabletToolbarViewModel CreateWith(TestShell shell, TabletPanelViewModel panel)
     {
-        var menu = new OverflowMenuViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
+        var menu = new ActionsPanelViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
         return new TabletToolbarViewModel(shell.LocalizerForTests, shell, shell.UndoCommand, shell.RedoCommand, menu, panel);
     }
 
@@ -214,7 +214,7 @@ public class TabletToolbarViewModelTests
     public void Constructor_NullArguments_Throw()
     {
         var shell = new TestShell();
-        var menu = new OverflowMenuViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
+        var menu = new ActionsPanelViewModel(shell.LocalizerForTests, shell.FileCommandsForTests, shell.EditCommandsForTests, shell.ObjectCommandsForTests, shell.PathCommandsForTests);
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
         var localizer = shell.LocalizerForTests;
 

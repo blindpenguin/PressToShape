@@ -2,6 +2,21 @@
 
 Project: PressToShape.App
 
+## ActionsPanelView (class)
+
+`public partial class ActionsPanelView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml.cs:9-38`
+
+The actions panel. The only thing it does itself is to scroll back to the top when it is opened or another tab is chosen.
+
+**Members**
+
+- `internal ScrollViewer Scroller` _(generated)_ - _(no documentation)_
+- `public ActionsPanelView()` - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## TabletColorSwatchView (class)
 
 `public partial class TabletColorSwatchView : UserControl`
@@ -58,9 +73,9 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:21-184`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:22-207`
 
-The root of the tablet layout. The code-behind has three view-only jobs that need the platform or the pointer: it hands the Back button to the view model (after closing an open menu of the toolbar or the status bar, which only the view knows about), it closes the panel when the canvas is touched, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
+The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the actions panel on a press outside it or on Escape, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 
 **Members**
 
@@ -68,9 +83,10 @@ The root of the tablet layout. The code-behind has three view-only jobs that nee
 - `internal TabletToolbarView ToolbarView` _(generated)_ - _(no documentation)_
 - `internal CanvasAreaView CanvasArea` _(generated)_ - _(no documentation)_
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
+- `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_
 - `internal Border DialogScrim` _(generated)_ - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `public TabletShellView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
@@ -109,14 +125,12 @@ _(no documentation)_
 
 `public partial class TabletToolbarView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml.cs:11-29`
+Source: `src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml.cs:6-9`
 
-The compact toolbar of the tablet layout. All behavior is in PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel. The view only knows whether its menu (the overflow menu) is open, so the Back button can close it first: a menu is not part of the view model.
+The compact toolbar of the tablet layout. All behavior is in PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel.
 
 **Members**
 
-- `internal Button OverflowButton` _(generated)_ - _(no documentation)_
 - `public TabletToolbarView()` - _(no documentation)_
+- `internal ToolToggleButton ActionsButton` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
-- `public EventHandler? MenuClosed` - Raised when the overflow menu closed, however it was closed.
-- `public bool TryCloseMenu()` - Closes the menu that is open, if there is one.

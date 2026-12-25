@@ -7,7 +7,7 @@ namespace PressToShape.App.Controls;
 
 /// <summary>
 /// Knows which of some flyouts are open, so the Back button can close the last one that was opened before anything else happens. A menu is not part
-/// of a view model, so this is a view-only helper. Used by the tablet toolbar (overflow menu) and the tablet status bar (zoom list).
+/// of a view model, so this is a view-only helper. Used by the tablet status bar (zoom list).
 /// </summary>
 internal sealed class OpenFlyoutTracker
 {

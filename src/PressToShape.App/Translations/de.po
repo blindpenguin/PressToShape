@@ -1928,3 +1928,40 @@ msgstr "Stärke"
 
 msgid "Nodes: {0} → {1}"
 msgstr "Knoten: {0} → {1}"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "App"
+msgstr "App"
+
+msgid "Clipboard"
+msgstr "Zwischenablage"
+
+msgctxt "heading"
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Lock and hide"
+msgstr "Sperren und verbergen"
+
+msgid "Convert"
+msgstr "Umwandeln"
+
+msgid "Boolean"
+msgstr "Boolesch"
+
+msgid "Edit path"
+msgstr "Pfad bearbeiten"
+
+msgid "Live Shape: Make"
+msgstr "Live-Form: Erstellen"
+
+msgid "Live Shape: Add to"
+msgstr "Live-Form: Hinzufügen zu"
+
+msgid "Shapes & Masks"
+msgstr "Formen & Masken"
+
+msgid "Patterns"
+msgstr "Muster"

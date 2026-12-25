@@ -72,7 +72,7 @@ public class TabletShellViewModelTests
         var f = new Fixture();
 
         Assert.NotNull(f.Shell.Toolbar);
-        Assert.NotNull(f.Shell.OverflowMenu);
+        Assert.NotNull(f.Shell.Actions);
         Assert.NotNull(f.Shell.Panel);
         Assert.NotNull(f.Shell.Column);
         Assert.NotNull(f.Shell.Column.ColorSwatch);
@@ -80,7 +80,7 @@ public class TabletShellViewModelTests
         Assert.NotNull(f.Shell.Toolbox);
         Assert.NotNull(f.Shell.Canvas);
         Assert.Same(f.Host, f.Shell.Dialogs);
-        Assert.Same(f.Shell.OverflowMenu, f.Shell.Toolbar.OverflowMenu);
+        Assert.Same(f.Shell.Actions, f.Shell.Toolbar.Actions);
         Assert.Same(f.Shell.Inspector, f.Shell.Panel.Inspector);
         Assert.Equal(3, f.Shell.Toolbar.PanelButtons.Count);
     }
@@ -429,6 +429,31 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
+    public async Task Back_WhileTheActionsPanelIsOpen_ClosesOnlyThePanel()
+    {
+        var f = new Fixture();
+        f.Shell.Panel.Toggle(InspectorTab.Layers);
+        f.Shell.Actions.ToggleCommand.Execute(null);
+
+        var left = await f.Shell.RequestBackAsync();
+
+        Assert.False(left);
+        Assert.False(f.Shell.Actions.IsOpen);
+        Assert.True(f.Shell.Panel.IsOpen);
+    }
+
+    [Fact]
+    public void OpeningTheActionsPanel_ClosesAToolFlyout()
+    {
+        var f = new Fixture();
+        f.Shell.Column.Groups[0].OpenFlyoutCommand.Execute(null);
+
+        f.Shell.Actions.ToggleCommand.Execute(null);
+
+        Assert.False(f.Shell.Column.HasOpenFlyout);
+    }
+
+    [Fact]
     public async Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenAsks()
     {
         var f = new Fixture();
@@ -499,11 +524,11 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public void TheOverflowMenu_HasNoRecentFilesList()
+    public void TheActionsPanel_HasNoRecentFilesList()
     {
         var f = new Fixture();
 
-        var all = f.Shell.OverflowMenu.Items.SelectMany(i => new[] { i }.Concat(i.Descendants())).Select(i => i.PlainHeader);
+        var all = f.Shell.Actions.Tabs.SelectMany(tab => tab.Actions).Select(action => action.Label);
 
         Assert.DoesNotContain(all, h => h.Contains("Recent"));
     }

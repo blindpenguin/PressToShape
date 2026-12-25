@@ -2,6 +2,129 @@
 
 Project: PressToShape.App
 
+## ActionViewModel (class)
+
+`internal sealed class ActionViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsTabViewModel.cs:66-119`
+
+One button of the actions panel. It takes its text, availability and check state from a menu item. Its command closes the panel and then runs the command of the item, so that a dialog opens with the panel already gone.
+
+**Members**
+
+- `public ActionViewModel(ILocalizer localizer, MenuItemViewModel item, ActionsTabViewModel tab, ActionsSectionViewModel section, Action close)` - _(no documentation)_
+- `public MenuItemViewModel Item { get; }` - The menu item that gives the button its text, availability and check state.
+- `public string Label { get; }` - _(no documentation)_
+- `public string AccessibleName { get; }` - The label, with the heading in front where the tab has the same label twice (Union and the other operations).
+- `public bool IsCheckable { get; }` - _(no documentation)_
+- `public bool IsChecked { get; }` - _(no documentation)_
+- `public IRelayCommand Command { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Desktop.MenuItemViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## ActionsPanelViewModel (class)
+
+`internal partial sealed class ActionsPanelViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsPanelViewModel.cs:19-196`
+
+The actions panel of the tablet layout, opened by the "..." button: six tabs with headings and buttons that run the commands of the desktop menus. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). The tab that was used last is kept while the app runs.
+
+**Members**
+
+- `public IRelayCommand<ActionsTabViewModel> SelectTabCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.SelectTab(PressToShape.App.ViewModels.Tablet.ActionsTabViewModel)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.SelectTab.
+- `public IRelayCommand ToggleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.Toggle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel.Toggle.
+- `public ActionsPanelViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null, LayerMenuCommands? layers = null)` - _(no documentation)_
+- `public IReadOnlyList<ActionsTabViewModel> Tabs { get; }` - _(no documentation)_
+- `public ActionsTabViewModel CurrentTab { get; private set; }` - _(no documentation)_
+- `public bool IsOpen { get; private set; }` - _(no documentation)_
+- `public void Close()` - Closes the panel. Nothing happens if it is not open.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.EditMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.FileMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.GeneratorMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.LayerMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.LiveShapeMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MirrorMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
+- Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
+
+## ActionsSectionDefinition (record)
+
+`internal sealed record ActionsSectionDefinition : IEquatable<ActionsSectionDefinition>`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsTabViewModel.cs:13-13`
+
+What one heading of a tab holds. The title is looked up with the localizer each time, so it follows the language.
+
+**Members**
+
+- `public ActionsSectionDefinition(Func<ILocalizer, string> Title, params MenuItemViewModel[] Items)` - What one heading of a tab holds. The title is looked up with the localizer each time, so it follows the language.
+- `public MenuItemViewModel[] Items { get; init; }` - _(no documentation)_
+- `public Func<ILocalizer, string> Title { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
+
+## ActionsSectionViewModel (class)
+
+`internal sealed class ActionsSectionViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsTabViewModel.cs:43-60`
+
+A heading of a tab with its buttons.
+
+**Members**
+
+- `public ActionsSectionViewModel(ILocalizer localizer, ActionsSectionDefinition definition, ActionsTabViewModel tab, Action close)` - _(no documentation)_
+- `public string Title { get; }` - _(no documentation)_
+- `public IReadOnlyList<ActionViewModel> Actions { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ActionsSectionDefinition`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
+
+## ActionsTabViewModel (class)
+
+`internal partial sealed class ActionsTabViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ActionsTabViewModel.cs:16-40`
+
+One tab of the actions panel: its title and its headings with their buttons.
+
+**Members**
+
+- `public ActionsTabViewModel(ILocalizer localizer, Func<ILocalizer, string> title, Action close, params ActionsSectionDefinition[] sections)` - _(no documentation)_
+- `public string Title { get; }` - _(no documentation)_
+- `public bool IsCurrent { get; set; }` - _(no documentation)_
+- `public IReadOnlyList<ActionsSectionViewModel> Sections { get; }` - _(no documentation)_
+- `public IEnumerable<ActionViewModel> Actions { get; }` - The buttons of all headings, in the order they are shown.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
+
 ## DocumentSettingsDialogHost (class)
 
 `internal sealed class DocumentSettingsDialogHost : OverlayDialogHost<DocumentSettingsViewModel>`
@@ -89,34 +212,6 @@ Shows the new document dialog inside the layout. It is closed by Create, Open, C
 - Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Injected into `PressToShape.App.Services.OverlayNewDocumentDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
-
-## OverflowMenuViewModel (class)
-
-`internal sealed class OverflowMenuViewModel : ViewModelBase`
-
-Source: `src/PressToShape.App/ViewModels/Tablet/OverflowMenuViewModel.cs:19-149`
-
-The "..." menu of the tablet toolbar: the file actions, the edit actions, group, arrange, the path operations, lock and hide, the preferences and the language. It uses the same texts as the desktop menus (so the translations are shared) and the same commands, shown without Alt keys and shortcut texts through PressToShape.App.ViewModels.Desktop.MenuItemViewModel.PlainHeader. There is no Quit (an Android app is left with the Back button) and no list of recent files (their references do not survive a restart). An item without a command, or whose command cannot run, is disabled.
-
-**Members**
-
-- `public OverflowMenuViewModel(ILocalizer localizer, FileMenuCommands files, EditMenuCommands edit, ObjectMenuCommands objects, PathMenuCommands paths, ICommand? preferences = null, LiveShapeMenuCommands? liveShapes = null, GeneratorMenuCommands? generators = null, GeneratorBarPreferences? bar = null, MirrorMenuCommands? mirrors = null, MaskMenuCommands? masks = null)` - _(no documentation)_
-- `public IReadOnlyList<MenuItemViewModel> Items { get; }` - The items in the order they are shown, with separators between the groups.
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.EditMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.FileMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.GeneratorMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.LiveShapeMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MirrorMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
-- Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
-- Inherits `PressToShape.App.ViewModels.ViewModelBase`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 
 ## OverlayDialogHost<TViewModel> (class)
 
@@ -266,17 +361,17 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:15-190`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:15-204`
 
-Root of the tablet layout. Adds the compact toolbar with its overflow menu, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
+Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
 **Members**
 
 - `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
-- `public OverflowMenuViewModel OverflowMenu { get; }` - The "..." menu. It is also reachable as PressToShape.App.ViewModels.Tablet.TabletShellViewModel.Toolbar.OverflowMenu.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
+- `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 - `public TabletToolColumnViewModel Column { get; }` - The tool column with its tool groups and the swatches.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.
@@ -284,7 +379,7 @@ Root of the tablet layout. Adds the compact toolbar with its overflow menu, the 
 - `public ExportDialogHost ExportHost { get; }` - The export dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayExportDialogs.
 - `public DocumentSettingsDialogHost DocumentSettingsHost { get; }` - The Document Settings dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayDocumentSettingsDialogs.
 - `public RecoveryDialogHost RecoveryHost { get; }` - The recovery dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayRecoveryDialogs.
-- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a toolbar menu, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then a tool group flyout, then the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
+- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then the actions panel, then a tool group flyout, then the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
 - `public Task<bool> RequestLeaveAsync()` - Leaving was asked for. While a message dialog is open, Back closes it like Cancel and the app stays. Otherwise: without unsaved changes the app is left at once, with them the user is asked to save, discard or cancel, and the app is left only after a successful save or after discarding.
 
@@ -329,26 +424,26 @@ The tool column of the tablet layout: one icon per tool group (see PressToShape.
 
 `internal sealed class TabletToolbarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolbarViewModel.cs:19-78`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolbarViewModel.cs:19-79`
 
-The compact toolbar of the tablet layout: the name of the document (with a star while it has unsaved changes), undo and redo, Duplicate and Delete, the icons that open the panel, the zoom, and the overflow menu. Everything else of the desktop toolbar and menu bar is in the overflow menu.
+The compact toolbar of the tablet layout: the name of the document (with a star while it has unsaved changes), undo and redo, Duplicate and Delete, the icons that open the panel, the zoom, and the "..." button. Everything else of the desktop toolbar and menu bar is in the actions panel that it opens.
 
 **Members**
 
-- `public TabletToolbarViewModel(ILocalizer localizer, EditorShellViewModel shell, ICommand undo, ICommand redo, OverflowMenuViewModel overflowMenu, TabletPanelViewModel panel)` - _(no documentation)_
+- `public TabletToolbarViewModel(ILocalizer localizer, EditorShellViewModel shell, ICommand undo, ICommand redo, ActionsPanelViewModel actions, TabletPanelViewModel panel)` - _(no documentation)_
 - `public string DocumentTitle { get; }` - The document name, with "* " in front while the document has unsaved changes.
 - `public ToolbarButtonViewModel UndoButton { get; }` - _(no documentation)_
 - `public ToolbarButtonViewModel RedoButton { get; }` - _(no documentation)_
 - `public ToolbarButtonViewModel DuplicateButton { get; }` - Duplicates the selection. Enabled only while something is selected.
 - `public ToolbarButtonViewModel DeleteButton { get; }` - Deletes the selection (one undo step). Enabled only while something is selected.
 - `public IReadOnlyList<PanelButtonViewModel> PanelButtons { get; }` - The icons that open the panel: Properties, Layers, History.
-- `public OverflowMenuViewModel OverflowMenu { get; }` - _(no documentation)_
+- `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 

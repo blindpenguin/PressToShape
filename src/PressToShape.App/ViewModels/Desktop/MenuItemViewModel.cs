@@ -50,7 +50,7 @@ internal sealed class MenuItemViewModel : LocalizedViewModel
     public string Header => _translateHeader ? Localizer.T(_header) : _header;
 
     /// <summary>
-    /// The header without the Alt-key underscore, for a menu that has no Alt keys, such as the overflow menu of the tablet layout.
+    /// The header without the Alt-key underscore, for a menu that has no Alt keys, such as the actions panel of the tablet layout.
     /// A single underscore marks the key and is dropped, a double underscore is one underscore. A fixed text (a file or language name) is
     /// data and stays as it is.
     /// </summary>

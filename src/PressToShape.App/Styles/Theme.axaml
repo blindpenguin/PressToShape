@@ -255,13 +255,19 @@
     <x:Double x:Key="LiveOutlineThickness">1</x:Double>
     <x:Double x:Key="LiveOutlineDash">4</x:Double>
 
-    <!-- The most height a menu that opens from the toolbar may have. A longer menu scrolls (the overflow menu and the zoom list do not fit the screen at 48 dp per row). -->
-    <x:Double x:Key="FlyoutMaxHeight">520</x:Double>
-
     <!-- The ring context menu: the outer and the inner radius of the wedges (the inner one is the center disc) and the icon size. -->
     <x:Double x:Key="RingOuterRadius">110</x:Double>
     <x:Double x:Key="RingInnerRadius">34</x:Double>
     <x:Double x:Key="RingIconSize">22</x:Double>
+    <!-- The actions panel of the tablet layout: its width, its tabs and the line under the current tab, its headings and the space around its buttons. -->
+    <x:Double x:Key="ActionsPanelWidth">560</x:Double>
+    <x:Double x:Key="ActionsTabHeight">48</x:Double>
+    <Thickness x:Key="ActionsTabLine">0,0,0,3</Thickness>
+    <Thickness x:Key="ActionsHeadingMargin">4,6,4,2</Thickness>
+    <Thickness x:Key="ActionsContentPadding">10,0,10,6</Thickness>
+    <Thickness x:Key="ActionsButtonMargin">2,1</Thickness>
+    <CornerRadius x:Key="ActionsPanelCornerRadius">12</CornerRadius>
+
     <!-- The width of the panel that floats over the canvas in the tablet layout. -->
     <x:Double x:Key="TabletPanelWidth">340</x:Double>
 

@@ -45,6 +45,9 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ZoomViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ActionViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ActionsTabViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
@@ -115,8 +118,8 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.SnappingSettingsPageViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
-- Inherited by `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Inherited by `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`

@@ -6,6 +6,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PressToShape.App.Controls;
@@ -121,19 +122,84 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void Toolbar_TheOverflowButton_HasTheMenuOfTheViewModel() => HeadlessUi.Run(() =>
+    public void Toolbar_TheMoreButton_OpensAndClosesThePanel_AndShowsThatItIsOpen() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: true);
+        var button = Named<ToggleButton>(view, "More options");
 
-        var button = Named<Button>(view, "More options");
-        var flyout = Assert.IsType<MenuFlyout>(button.Flyout);
-        Assert.Same(shell.OverflowMenu.Items, flyout.ItemsSource);
-
-        flyout.ShowAt(button);
+        button.Command!.Execute(null);
         Dispatcher.UIThread.RunJobs();
-        Assert.True(flyout.IsOpen);
-        flyout.Hide();
+        Assert.True(shell.Actions.IsOpen);
+        Assert.True(button.IsChecked);
+
+        button.Command!.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(shell.Actions.IsOpen);
+        Assert.False(button.IsChecked);
+
+        window.Close();
+    });
+
+    // ---- actions panel in the layout ----
+
+    private static Point CenterOf(Visual control, Window window) =>
+        control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
+
+    private static void Click(Window window, Point point)
+    {
+        window.MouseDown(point, MouseButton.Left);
+        window.MouseUp(point, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    [Fact]
+    public void Shell_APressOutsideTheActionsPanel_ClosesIt_AndDoesNotReachWhatIsBelow() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = Show(new TabletShellView { DataContext = shell }, touch: false, height: 800);
+        shell.Actions.ToggleCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        Click(window, CenterOf(Named<ToggleButton>(view, "Layers"), window));
+
+        Assert.False(shell.Actions.IsOpen);
+        Assert.False(shell.Panel.IsOpen);
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Shell_APressOnAnUnavailableAction_KeepsThePanelOpen() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = Show(new TabletShellView { DataContext = shell }, touch: false, height: 800);
+        shell.Actions.ToggleCommand.Execute(null);
+        shell.Actions.SelectTabCommand.Execute(shell.Actions.Tabs[1]);
+        Dispatcher.UIThread.RunJobs();
+        var cut = view.GetVisualDescendants().OfType<Button>().First(b => AutomationProperties.GetName(b) == "Cut" && b.IsEffectivelyVisible);
+        Assert.False(cut.IsEffectivelyEnabled);
+
+        Click(window, CenterOf(cut, window));
+
+        Assert.True(shell.Actions.IsOpen);
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Shell_Escape_ClosesTheActionsPanel() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = Show(new TabletShellView { DataContext = shell }, touch: false, height: 800);
+        var button = Named<ToggleButton>(view, "More options");
+        Click(window, CenterOf(button, window));
+        Assert.True(shell.Actions.IsOpen);
+
+        window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(shell.Actions.IsOpen);
 
         window.Close();
     });
@@ -211,45 +277,6 @@ public class TabletViewsTests
         Assert.Single(tops);
         var name = view.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == "Untitled");
         Assert.Equal(Avalonia.Media.TextTrimming.CharacterEllipsis, name.TextTrimming);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void Toolbar_MenuClosed_IsRaisedWhenAMenuCloses() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: true);
-        var closed = 0;
-        view.MenuClosed += (_, _) => closed++;
-        var button = Named<Button>(view, "More options");
-
-        button.Flyout!.ShowAt(button);
-        Dispatcher.UIThread.RunJobs();
-        button.Flyout.Hide();
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Equal(1, closed);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void Toolbar_TryCloseMenu_ClosesTheOpenMenu_AndSaysSo() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: true);
-        Assert.False(view.TryCloseMenu());
-
-        var button = Named<Button>(view, "More options");
-        button.Flyout!.ShowAt(button);
-        Dispatcher.UIThread.RunJobs();
-        Assert.True(button.Flyout.IsOpen);
-
-        Assert.True(view.TryCloseMenu());
-        Dispatcher.UIThread.RunJobs();
-        Assert.False(button.Flyout.IsOpen);
-        Assert.False(view.TryCloseMenu());
 
         window.Close();
     });

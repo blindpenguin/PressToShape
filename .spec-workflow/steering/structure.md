@@ -40,7 +40,7 @@ PressToShape/
 ```
 Workspace/            pure logic without Avalonia types: tools, zoom, ruler ticks, shared EditorState
 ViewModels/Desktop/   view models that exist only for the desktop layout (shell, menu bar, toolbar, status bar)
-ViewModels/Tablet/    view models that exist only for the tablet layout (shell, toolbar, overflow menu, tool column and tool groups, floating panel, in-layout dialog host). The status bar view model is shared with the desktop (`ViewModels/Editor`)
+ViewModels/Tablet/    view models that exist only for the tablet layout (shell, toolbar, actions panel, tool column and tool groups, floating panel, in-layout dialog host). The status bar view model is shared with the desktop (`ViewModels/Editor`)
 ViewModels/Editor/    view models reusable by every layout (the shell base class EditorShellViewModel, tool column, canvas area, inspector, layers, zoom)
 Views/Desktop/        the desktop layout shell and its layout-specific views
 Views/Tablet/         the tablet layout shell and its layout-specific views

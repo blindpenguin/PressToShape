@@ -349,7 +349,7 @@ What the clipboard, delete and selection items of the Edit menu do. Undo and Red
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## EditorShellViewModel (class)
 
@@ -572,7 +572,7 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## FontFamilyItem (record)
 
@@ -761,7 +761,7 @@ What the items of the Generator menu do. A command is disabled while it cannot r
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## GeneratorPanelViewModel (class)
 
@@ -1009,6 +1009,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 - Depends on (constructor) `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## LayersViewModel (class)
 
@@ -1076,7 +1077,7 @@ What the items of the Live Shape submenu do. A command is disabled while it cann
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## MaskMenuCommands (record)
 
@@ -1102,7 +1103,7 @@ What the items of the Mask menu do. A command is disabled while it cannot run.
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## MaskPanelViewModel (class)
 
@@ -1156,7 +1157,7 @@ What the items of the Mirror menu do. A command is disabled while it cannot run.
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## MirrorPanelViewModel (class)
 
@@ -1391,7 +1392,7 @@ What the Group, Arrange, Lock, Hide, Transform and Align items of the Object men
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## ObjectRowType (enum)
 
@@ -1545,7 +1546,7 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
 ## PreviewState (enum)
 

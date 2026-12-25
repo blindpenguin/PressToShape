@@ -8,7 +8,7 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// Root of the tablet layout. Adds the compact toolbar with its overflow menu, the tool column, the floating panel and the
+/// Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the
 /// in-layout message dialog to what every shell has (see <see cref="EditorShellViewModel"/>). The Back button goes through
 /// <see cref="RequestBackAsync"/>.
 /// </summary>
@@ -31,10 +31,18 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         ExportHost = exportHost ?? new ExportDialogHost();
         DocumentSettingsHost = documentSettingsHost ?? new DocumentSettingsDialogHost();
 
-        OverflowMenu = new OverflowMenuViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands);
         Panel = new TabletPanelViewModel(Inspector, localizer);
         Column = new TabletToolColumnViewModel(Toolbox, State, localizer, new TabletColorSwatchViewModel(Inspector.Properties, Panel, localizer));
-        Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, OverflowMenu, Panel);
+        Actions = new ActionsPanelViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands, LayerCommands);
+        Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel);
+        // The panel and the column live as long as the shell, so this subscription is never removed.
+        Actions.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ActionsPanelViewModel.IsOpen) && Actions.IsOpen)
+            {
+                Column.CloseFlyouts();
+            }
+        };
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing);
     }
 
@@ -43,10 +51,10 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <summary>The status bar under the canvas: selection summary, the busy text and the zoom controls.</summary>
     public StatusBarViewModel StatusBar { get; }
 
-    /// <summary>The "..." menu. It is also reachable as <see cref="Toolbar"/>.OverflowMenu.</summary>
-    public OverflowMenuViewModel OverflowMenu { get; }
-
     public TabletPanelViewModel Panel { get; }
+
+    /// <summary>The actions panel that the "..." button opens.</summary>
+    public ActionsPanelViewModel Actions { get; }
 
     /// <summary>The tool column with its tool groups and the swatches.</summary>
     public TabletToolColumnViewModel Column { get; }
@@ -70,8 +78,8 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     public RecoveryDialogHost RecoveryHost { get; }
 
     /// <summary>
-    /// The Back button was pressed (after the view closed a toolbar menu, if one was open). It closes the topmost thing that is open and
-    /// stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then a tool group flyout, then the panel. Only when none of them is open does it do what
+    /// The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and
+    /// stops there: a message dialog (as Cancel), then the new document dialog (closed without a choice), then the settings (a page goes back to the list, the list cancels), then the actions panel, then a tool group flyout, then the panel. Only when none of them is open does it do what
     /// <see cref="RequestLeaveAsync"/> does.
     /// </summary>
     /// <returns>Whether the app was told to end.</returns>
@@ -112,6 +120,12 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
         if (SettingsHost.IsOpen)
         {
             SettingsHost.Back();
+            return Task.FromResult(false);
+        }
+
+        if (Actions.IsOpen)
+        {
+            Actions.Close();
             return Task.FromResult(false);
         }
 

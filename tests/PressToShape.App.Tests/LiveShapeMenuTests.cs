@@ -4,7 +4,6 @@ using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
-using PressToShape.App.ViewModels.Tablet;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 using Xunit;
@@ -70,22 +69,16 @@ public class LiveShapeMenuTests
     }
 
     [Fact]
-    public void TabletPathSubmenu_HasTheSameLiveShapeSubmenu()
+    public void TabletPanel_HasTheSameLiveShapeCommands()
     {
-        var shell = new TestShell();
-        var menu = new OverflowMenuViewModel(
-            FakeLocalizer.Create(),
-            new FileMenuCommands(new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), new SwitchableCommand(true), _ => new SwitchableCommand(true)),
-            shell.EditCommandsForTests,
-            shell.ObjectCommandsForTests,
-            shell.PathCommandsForTests,
-            null,
-            shell.LiveShapeCommands);
+        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
 
-        var live = menu.Items.Single(item => item.PlainHeader == "Path").Children.Single(item => item.PlainHeader == "Live Shape");
+        var sections = shell.Actions.Tabs.SelectMany(tab => tab.Sections).Where(s => s.Title.StartsWith("Live Shape", System.StringComparison.Ordinal)).ToList();
 
-        Assert.Equal(["Make", "Add to", "Remove", "Expand", "Release"], live.Children.Select(item => item.PlainHeader));
-        Assert.Equal(4, live.Children[0].Children.Count);
+        Assert.Equal(["Live Shape: Make", "Live Shape: Add to", "Live Shape"], sections.Select(s => s.Title));
+        Assert.Equal(["Union", "Difference", "Intersection", "Exclusion"], sections[0].Actions.Select(action => action.Label));
+        Assert.Equal(["Union", "Difference", "Intersection", "Exclusion"], sections[1].Actions.Select(action => action.Label));
+        Assert.Equal(["Remove", "Expand", "Release"], sections[2].Actions.Select(action => action.Label));
     }
 
     [Fact]

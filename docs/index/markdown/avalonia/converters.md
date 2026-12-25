@@ -8,7 +8,6 @@ Classes that implement `IValueConverter` or `IMultiValueConverter`. Uses are the
 Maps the view model flag IsCheckable to a radio toggle for menu items. Other items show no toggle.
 
 - used at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:38
-- used at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:35
 
 ## GestureTextConverter
 

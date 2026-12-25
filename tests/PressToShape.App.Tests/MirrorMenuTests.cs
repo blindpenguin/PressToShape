@@ -43,12 +43,12 @@ public class MirrorMenuTests
     }
 
     [Fact]
-    public void TabletOverflow_HasTheSameCommands()
+    public void TabletPanel_HasTheSameCommands()
     {
         var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
 
-        var menu = shell.OverflowMenu.Items.Single(item => item.PlainHeader == "Mirror");
+        var section = shell.Actions.Tabs.SelectMany(tab => tab.Sections).Single(s => s.Title == "Mirror");
 
-        Assert.Equal(Names, menu.Children.Select(item => item.PlainHeader));
+        Assert.Equal([Names[0], "Mirror at Center", .. Names[1..]], section.Actions.Select(action => action.Label));
     }
 }

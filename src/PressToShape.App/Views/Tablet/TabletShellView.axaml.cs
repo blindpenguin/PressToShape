@@ -13,8 +13,9 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// The root of the tablet layout. The code-behind has three view-only jobs that need the platform or the pointer: it hands the Back button to the
-/// view model (after closing an open menu of the toolbar or the status bar, which only the view knows about), it closes the panel when the canvas is touched, and it keeps
+/// The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the
+/// view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched,
+/// it closes the actions panel on a press outside it or on Escape, and it keeps
 /// the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard
 /// does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 /// </summary>
@@ -38,8 +39,10 @@ public partial class TabletShellView : UserControl
         // A touch on the canvas closes the panel. The tunnel handler only watches: the event is not marked handled, so the touch also reaches the canvas.
         CanvasArea.AddHandler(PointerPressedEvent, OnCanvasPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
 
+        ActionsBackdrop.PointerPressed += OnActionsBackdropPressed;
+        AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
+
         // A menu or a flyout that closed a moment ago was closed by the Escape half of a Back key press, see BackRequestGuard.
-        ToolbarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
         StatusBarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
     }
 
@@ -140,7 +143,7 @@ public partial class TabletShellView : UserControl
         }
     }
 
-    // The Back button. The event is handled so Android does not leave first. A menu of the toolbar is closed first and nothing else happens; otherwise the
+    // The Back button. The event is handled so Android does not leave first. A menu of the status bar is closed first and nothing else happens; otherwise the
     // view model decides (close a dialog, a tool flyout or the panel, ask about unsaved changes, or leave).
     private async void OnBackRequested(object? sender, RoutedEventArgs e)
     {
@@ -152,12 +155,32 @@ public partial class TabletShellView : UserControl
                 return;
             }
 
-            if (ToolbarView.TryCloseMenu() || StatusBarView.TryCloseMenu())
+            if (StatusBarView.TryCloseMenu())
             {
                 return;
             }
 
             await shell.TryRequestBackAsync();
+        }
+    }
+
+    private void OnActionsBackdropPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (DataContext is TabletShellViewModel shell)
+        {
+            shell.Actions.Close();
+            e.Handled = true;
+        }
+    }
+
+    // Escape closes the actions panel before the canvas sees the key.
+    private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && DataContext is TabletShellViewModel { Actions.IsOpen: true } shell)
+        {
+            shell.Actions.Close();
+            _backGuard.NoteClosed(Environment.TickCount64);
+            e.Handled = true;
         }
     }
 
