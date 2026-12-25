@@ -109,7 +109,7 @@ Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.c
 
 ## PressToShape.Core
 
-Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1646 symbols, 7234 relationships.
+Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1647 symbols, 7247 relationships.
 
 - [PressToShape.Core](PressToShape.Core/PressToShape.Core.md) (1 types)
 - [PressToShape.Core.Brush](PressToShape.Core/PressToShape.Core.Brush.md) (5 types)
@@ -125,7 +125,7 @@ Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1646 symbols, 72
 
 ## PressToShape.Core.Tests
 
-Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 1974 symbols, 16615 relationships.
+Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 1975 symbols, 16626 relationships.
 
 - [<global namespace>](PressToShape.Core.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.Core.Tests](PressToShape.Core.Tests/PressToShape.Core.Tests.md) (19 types)

@@ -116,4 +116,22 @@ public class SvgExportRoundedTests
         Assert.Equal("#040506", (string?)element.Attribute("stroke"));
         Assert.Equal("rotate(90 60 40)", (string?)element.Attribute("transform"));
     }
+
+    // The canvas starts the outline of a rounded rectangle at the lower end of its left side, SVG starts a rect at its top side.
+    [Theory]
+    [InlineData(8, 8, "M 10 52 L 10 28 A 8 8 0 0 1 18 20 ")]
+    [InlineData(5, 0, "M 10 60 L 10 25 A 5 5 0 0 1 15 20 ")]
+    public void ToUtf8_DashedRoundedRect_IsAPathThatStartsWhereTheCanvasStarts(double topLeft, double others, string start)
+    {
+        var shape = Rect(new CornerRadii(topLeft, others, others, others)) with
+        {
+            Appearance = Appearance.Default with { StrokeWidth = 2, Dash = StrokeDash.Dashed },
+        };
+
+        var element = ExportOnly(shape);
+
+        Assert.Equal(Svg + "path", element.Name);
+        Assert.StartsWith(start, (string)element.Attribute("d")!);
+        Assert.EndsWith(" Z", (string)element.Attribute("d")!);
+    }
 }

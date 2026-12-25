@@ -146,10 +146,11 @@ public static partial class SvgExport
 
         switch (shape)
         {
-            case RectangleShape { EffectiveRadii.IsUniform: false } rounded:
-                // SVG has one radius for all corners of a rect, so different radii are written as a path with arcs.
+            case RectangleShape rounded when !rounded.EffectiveRadii.IsUniform || IsDashedAndRounded(rounded):
+                // SVG has one radius for all corners of a rect, so different radii are written as a path with arcs. So is a dashed
+                // rounded rectangle, because SVG would start the dashes of a rect elsewhere than the canvas does.
                 writer.WriteStartElement("path", SvgNamespace);
-                writer.WriteAttributeString("d", RoundedRectangleData(rounded));
+                writer.WriteAttributeString("d", RoundedRectangleData(rounded, fromLeftSide: rounded.Appearance.Dash.Type != StrokeDashType.Solid));
                 break;
             case RectangleShape rectangle:
                 writer.WriteStartElement("rect", SvgNamespace);
@@ -283,15 +284,25 @@ public static partial class SvgExport
 
     // Absolute coordinates in the frame before the rotation, which the transform of the element turns. A segment without handles is a
     // line. An open path gets no Z, so SVG fills it as if closed but draws no stroke on the closing line.
+    private static bool IsDashedAndRounded(RectangleShape rectangle) =>
+        rectangle.Appearance.Dash.Type != StrokeDashType.Solid && rectangle.EffectiveRadii != default;
+
     // The outline clockwise from the top left: a line to the start of each arc, then the arc (a quarter circle, sweep flag 1 for clockwise).
-    private static string RoundedRectangleData(RectangleShape rectangle)
+    // Dashes need it from the lower end of the left side instead, which is where the canvas starts them.
+    private static string RoundedRectangleData(RectangleShape rectangle, bool fromLeftSide)
     {
         var corners = RoundedRectangleGeometry.Corners(rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height, rectangle.EffectiveRadii);
         var data = new StringBuilder();
+        if (fromLeftSide)
+        {
+            var last = corners[^1].End;
+            data.Append("M ").Append(Number(last.X)).Append(' ').Append(Number(last.Y));
+        }
+
         for (var i = 0; i < corners.Count; i++)
         {
             var corner = corners[i];
-            data.Append(i == 0 ? "M " : " L ").Append(Number(corner.Start.X)).Append(' ').Append(Number(corner.Start.Y));
+            data.Append(data.Length == 0 ? "M " : " L ").Append(Number(corner.Start.X)).Append(' ').Append(Number(corner.Start.Y));
             if (corner.Radius > 0)
             {
                 var radius = Number(corner.Radius);

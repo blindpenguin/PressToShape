@@ -447,7 +447,7 @@ _(no documentation)_
 
 `public class SvgExportRoundedTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/SvgExportRoundedTests.cs:11-119`
+Source: `tests/PressToShape.Core.Tests/IO/SvgExportRoundedTests.cs:11-137`
 
 _(no documentation)_
 
@@ -461,6 +461,7 @@ _(no documentation)_
 - `public void ToUtf8_DifferentRadiiOnEveryCorner_HasFourArcsAndCloses()` - _(no documentation)_
 - `public void ToUtf8_DifferentRadii_KeepsFillStrokeOpacityAndRotation()` - _(no documentation)_
 - `public void ToUtf8_EqualRadii_KeepsFillStrokeOpacityAndRotation()` - _(no documentation)_
+- `public void ToUtf8_DashedRoundedRect_IsAPathThatStartsWhereTheCanvasStarts(double topLeft, double others, string start)` - _(no documentation)_
 
 ## SvgExportTests (class)
 
