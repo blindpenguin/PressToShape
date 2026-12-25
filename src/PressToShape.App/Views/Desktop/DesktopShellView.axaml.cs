@@ -159,6 +159,13 @@ public partial class DesktopShellView : UserControl
             return;
         }
 
+        // The canvas handles these itself while it has the focus. From a panel they still mean the drawing.
+        if (e.KeyModifiers == KeyModifiers.None && CanvasShortcut(shell, e.Key))
+        {
+            e.Handled = true;
+            return;
+        }
+
         if (e.KeyModifiers != KeyModifiers.None && e.KeyModifiers != KeyModifiers.Shift)
         {
             return;
@@ -167,6 +174,20 @@ public partial class DesktopShellView : UserControl
         if (e.KeySymbol is { Length: 1 } symbol && shell.Toolbox.TrySelectByKey(symbol[0]))
         {
             e.Handled = true;
+        }
+    }
+
+    private static bool CanvasShortcut(DesktopShellViewModel shell, Key key)
+    {
+        switch (key)
+        {
+            case Key.Delete:
+                shell.Canvas.DeleteSelection();
+                return true;
+            case Key.Escape:
+                return shell.Canvas.KeyPressed(CanvasKey.Escape, shift: false);
+            default:
+                return false;
         }
     }
 

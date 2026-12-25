@@ -113,7 +113,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.ViewModels.Editor.FileMenuCommands`. What the File menu items do. OpenRecent creates the command for one entry of the recent list.
 
-- used by: `MenuBarViewModel`, `OverflowMenuViewModel`
+- used by: `MenuBarViewModel`, `OverflowMenuViewModel`, `ToolbarViewModel`
 - created at `EditorShellViewModel.EditorShellViewModel` (src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs:111)
 
 ### FileServices (class)

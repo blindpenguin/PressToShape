@@ -5,6 +5,7 @@ Class: `PressToShape.App.Views.Desktop.DesktopShellView`.
 
 ## View model links
 
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellFocusTests.cs:25)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellHelpKeyTests.cs:21)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:23)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:23)

@@ -1,13 +1,15 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Views.Editor;
 
 namespace PressToShape.App.Controls;
 
 /// <summary>
 /// What a number text box does with focus and keys, for every view that shows <see cref="NumberFieldViewModel"/>s: the value is applied when the
-/// box is left or Enter is pressed, and the shown value comes back on Escape. A text box takes part when its <c>Tag</c> holds its field view
+/// box is left or Enter is pressed (which also gives the focus back to the canvas), and the shown value comes back on Escape. A text box takes part when its <c>Tag</c> holds its field view
 /// model. The handlers sit on the view, so keys in other text boxes keep their meaning. The view model decides what the value means.
 /// </summary>
 internal static class NumberFieldBehavior
@@ -50,6 +52,7 @@ internal static class NumberFieldBehavior
         {
             field.Commit();
             e.Handled = true;
+            CanvasFocus.Restore((Visual)e.Source!);
         }
         else if (e.Key == Key.Escape)
         {

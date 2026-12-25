@@ -29,6 +29,11 @@ public partial class GeneratorPanelView : UserControl
         {
             FieldOf(view)?.EndEdit();
         }
+
+        if (sender is Flyout { Target: { } button })
+        {
+            CanvasFocus.RestoreAfterFlyout(button);
+        }
     }
 
     private void OnColorChanged(object? sender, ColorChangedEventArgs e)

@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class MainWindow : Window`
 
-Source: `src/PressToShape.App/Views/MainWindow.axaml.cs:8-69`
+Source: `src/PressToShape.App/Views/MainWindow.axaml.cs:9-73`
 
 _(no documentation)_
 

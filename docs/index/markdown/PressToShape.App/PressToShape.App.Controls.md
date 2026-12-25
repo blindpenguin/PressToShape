@@ -155,9 +155,9 @@ Turns the painted pixels of a mask into the alpha that limits the content. Pure 
 
 `internal static class NumberFieldBehavior`
 
-Source: `src/PressToShape.App/Controls/NumberFieldBehavior.cs:13-60`
+Source: `src/PressToShape.App/Controls/NumberFieldBehavior.cs:15-63`
 
-What a number text box does with focus and keys, for every view that shows PressToShape.App.ViewModels.Editor.NumberFieldViewModels: the value is applied when the box is left or Enter is pressed, and the shown value comes back on Escape. A text box takes part when its Tag holds its field view model. The handlers sit on the view, so keys in other text boxes keep their meaning. The view model decides what the value means.
+What a number text box does with focus and keys, for every view that shows PressToShape.App.ViewModels.Editor.NumberFieldViewModels: the value is applied when the box is left or Enter is pressed (which also gives the focus back to the canvas), and the shown value comes back on Escape. A text box takes part when its Tag holds its field view model. The handlers sit on the view, so keys in other text boxes keep their meaning. The view model decides what the value means.
 
 **Members**
 

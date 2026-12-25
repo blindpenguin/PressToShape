@@ -1737,6 +1737,21 @@ _(no documentation)_
 - `public void Shutdown_ReadsTheTargetWhenCalled_SoALateAssignmentWorks()` - _(no documentation)_
 - `public void Constructor_NullDelegate_Throws()` - _(no documentation)_
 
+## DesktopShellFocusTests (class)
+
+`public class DesktopShellFocusTests`
+
+Source: `tests/PressToShape.App.Tests/DesktopShellFocusTests.cs:19-109`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Delete_AfterTheFocusLeftTheCanvas_DeletesTheSelection()` - _(no documentation)_
+- `public void Escape_AfterTheFocusLeftTheCanvas_Deselects()` - _(no documentation)_
+- `public void Enter_InANumberField_GivesTheKeysBackToTheCanvas()` - _(no documentation)_
+- `public void ClosingAColorPicker_GivesTheFocusBackToTheCanvas()` - _(no documentation)_
+
 ## DesktopShellHelpKeyTests (class)
 
 `public class DesktopShellHelpKeyTests`
@@ -5308,7 +5323,7 @@ _(no documentation)_
 
 `public class PropertiesViewColorTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewColorTests.cs:20-101`
+Source: `tests/PressToShape.App.Tests/PropertiesViewColorTests.cs:20-123`
 
 _(no documentation)_
 
@@ -5318,6 +5333,7 @@ _(no documentation)_
 - `public void ShiftClickOnASwatch_AppliesItToTheStroke_AndAPlainClickToTheFill()` - _(no documentation)_
 - `public void TheApp_IncludesTheColorPickerTheme()` - _(no documentation)_
 - `public void TheColorPicker_WithTheAppsStyles_HasASize()` - _(no documentation)_
+- `public void EnterInThePicker_OnAShapeWithoutStroke_AppliesTheShownColor()` - _(no documentation)_
 
 ## PropertiesViewCornersTests (class)
 
@@ -7298,7 +7314,7 @@ _(no documentation)_
 
 `public class ToolbarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-178`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-190`
 
 _(no documentation)_
 
@@ -7306,6 +7322,7 @@ _(no documentation)_
 
 - `public void Groups_ContainTheMockupButtons_InOrder()` - _(no documentation)_
 - `public void AllButtons_AreDisabledForNow()` - _(no documentation)_
+- `public void FileAndExportButtons_RunTheFileCommands()` - _(no documentation)_
 - `public void ToolToggles_FollowTheActiveTool()` - _(no documentation)_
 - `public void CheckingAToggle_ChangesTheActiveTool()` - _(no documentation)_
 - `public void UncheckingTheActiveToggle_KeepsItChecked()` - _(no documentation)_

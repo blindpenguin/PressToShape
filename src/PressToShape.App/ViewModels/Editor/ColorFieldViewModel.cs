@@ -103,6 +103,25 @@ internal sealed partial class ColorFieldViewModel : ViewModelBase
             return;
         }
 
+        Preview(color);
+    }
+
+    /// <summary>
+    /// The user confirmed a color in the open picker. Unlike <see cref="Update"/> it also takes the color the picker already holds, so that
+    /// a field without a color, or with mixed colors, gets it.
+    /// </summary>
+    public void Choose(Color color)
+    {
+        if (!IsEditing || (HasColor && !IsMixed && color == Color))
+        {
+            return;
+        }
+
+        Preview(color);
+    }
+
+    private void Preview(Color color)
+    {
         Color = color;
         Paint = color;
         HasColor = true;

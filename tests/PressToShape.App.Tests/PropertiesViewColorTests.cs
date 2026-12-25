@@ -98,4 +98,26 @@ public class PropertiesViewColorTests
 
         window.Close();
     });
+
+    // The picker raises no change when the chosen color is the one it already holds, so Enter in the picker counts as the choice.
+    [Fact]
+    public void EnterInThePicker_OnAShapeWithoutStroke_AppliesTheShownColor() => HeadlessUi.Run(() =>
+    {
+        var (window, view, state, _) = Show();
+        var shape = new RectangleShape { Width = 10, Height = 10, Appearance = new Appearance { Stroke = null } };
+        state.Edit(HistoryStepType.DrawRectangle, d => d.AddShape(state.ActiveLayerId, shape));
+        state.SetSelection([shape.Id]);
+        Dispatcher.UIThread.RunJobs();
+        var swatch = Named<Button>(view, "StrokeSwatchButton");
+        swatch.Flyout!.ShowAt(swatch);
+        Dispatcher.UIThread.RunJobs();
+        var picker = (ColorView)((StackPanel)((Flyout)swatch.Flyout).Content!).Children[0];
+
+        picker.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
+        swatch.Flyout.Hide();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.NotNull(state.Document.Layers[0].Shapes[0].Appearance.Stroke);
+        window.Close();
+    });
 }

@@ -14,13 +14,13 @@ namespace PressToShape.App.ViewModels.Desktop;
 /// The toolbar groups from the mockup, left to right: file actions, history, tool toggles,
 /// horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions,
 /// path operations and grouping. Position and size are edited in the Properties panel.
-/// Undo and Redo, the transform, align, distribute, path and group buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
+/// The file, history, transform, align, distribute, export, path and group buttons work. The Select and Node toggles are wired to the active tool.
 /// </summary>
 internal sealed class ToolbarViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null)
+    public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null, FileMenuCommands? files = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(undo);
@@ -33,9 +33,9 @@ internal sealed class ToolbarViewModel : ViewModelBase
 
         FileActions =
         [
-            Button(localizer, N("New"), MaterialIconKind.FileOutline),
-            Button(localizer, N("Open"), MaterialIconKind.FolderOpenOutline),
-            Button(localizer, N("Save"), MaterialIconKind.ContentSaveOutline),
+            Button(localizer, N("New"), MaterialIconKind.FileOutline, files?.New),
+            Button(localizer, N("Open"), MaterialIconKind.FolderOpenOutline, files?.Open),
+            Button(localizer, N("Save"), MaterialIconKind.ContentSaveOutline, files?.Save),
         ];
         HistoryActions =
         [
@@ -64,7 +64,7 @@ internal sealed class ToolbarViewModel : ViewModelBase
         [
             Button(localizer, N("Distribute horizontally"), MaterialIconKind.DistributeHorizontalCenter, objects.DistributeHorizontally),
             Button(localizer, N("Distribute vertically"), MaterialIconKind.DistributeVerticalCenter, objects.DistributeVertically),
-            Button(localizer, N("Export"), MaterialIconKind.ExportVariant),
+            Button(localizer, N("Export"), MaterialIconKind.ExportVariant, files?.ExportSvg),
         ];
         PathActions =
         [

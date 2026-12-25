@@ -170,7 +170,7 @@ One entry of a dropdown of the generator panel.
 
 `internal partial sealed class ColorFieldViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ColorFieldViewModel.cs:12-160`
+Source: `src/PressToShape.App/ViewModels/Editor/ColorFieldViewModel.cs:12-179`
 
 A color of the Properties tab (fill or stroke). While the color picker is open the user's changes are previewed on the canvas (PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Update) and the whole edit becomes one undo step when the picker closes (PressToShape.App.ViewModels.Editor.ColorFieldViewModel.EndEdit). "None" and a color chosen elsewhere take effect at once as one step.
 
@@ -188,6 +188,7 @@ A color of the Properties tab (fill or stroke). While the color picker is open t
 - `public void SetEnabled(bool enabled)` - Turns the field on or off.
 - `public void BeginEdit()` - The picker opened.
 - `public void Update(Color color)` - The user changed the color in the picker. Previews it. Ignored when no edit began or the color is the one shown (a picker also reports the color it was given). To get the shown color on a field without a color, use PressToShape.App.ViewModels.Editor.ColorFieldViewModel.SetColor.
+- `public void Choose(Color color)` - The user confirmed a color in the open picker. Unlike PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Update it also takes the color the picker already holds, so that a field without a color, or with mixed colors, gets it.
 - `public void EndEdit()` - The picker closed. Records the edit as one step, if the color changed.
 - `public void SetNone()` - Removes the color (no fill or no stroke) as one step.
 - `public void SetColor(Color color)` - Sets the color as one step. For a color that is chosen without the picker, for example when "none" is switched off.
@@ -443,6 +444,7 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 
 ## FontFamilyItem (record)

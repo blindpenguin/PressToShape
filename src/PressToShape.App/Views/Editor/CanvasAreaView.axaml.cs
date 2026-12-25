@@ -63,7 +63,18 @@ public partial class CanvasAreaView : UserControl
         };
     }
 
-    internal void FocusCanvas() => Viewport.Focus();
+    /// <summary>Puts the keyboard focus on the canvas, or into the text that is being edited on it.</summary>
+    internal void FocusCanvas()
+    {
+        if (DataContext is CanvasAreaViewModel { IsEditingText: true })
+        {
+            TextEditor.Box.Focus();
+        }
+        else
+        {
+            Viewport.Focus();
+        }
+    }
 
     private void OnViewportPointerWheelChanged(object? sender, PointerWheelEventArgs e)
     {

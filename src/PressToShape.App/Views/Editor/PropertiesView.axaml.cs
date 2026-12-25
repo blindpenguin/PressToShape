@@ -32,6 +32,26 @@ public partial class PropertiesView : UserControl
         OpacitySlider.KeyDown += OnOpacityKeyDown;
         OpacitySlider.KeyUp += OnOpacityKeyUp;
         OpacitySlider.PropertyChanged += OnOpacitySliderPropertyChanged;
+
+        // Enter in a picker confirms its color. The picker raises no change when that is the color it already holds.
+        FillColorView.AddHandler(KeyDownEvent, OnFillPickerKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
+        StrokeColorView.AddHandler(KeyDownEvent, OnStrokePickerKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
+    }
+
+    private void OnFillPickerKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            Properties?.Fill.Choose(CoreColorConverter.ToCore(FillColorView.Color));
+        }
+    }
+
+    private void OnStrokePickerKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            Properties?.Stroke.Choose(CoreColorConverter.ToCore(StrokeColorView.Color));
+        }
     }
 
     private PropertiesViewModel? Properties => DataContext as PropertiesViewModel;
@@ -45,7 +65,11 @@ public partial class PropertiesView : UserControl
         }
     }
 
-    private void OnFillFlyoutClosed(object? sender, System.EventArgs e) => Properties?.Fill.EndEdit();
+    private void OnFillFlyoutClosed(object? sender, System.EventArgs e)
+    {
+        Properties?.Fill.EndEdit();
+        CanvasFocus.RestoreAfterFlyout(FillSwatchButton);
+    }
 
     private void OnFillColorChanged(object? sender, ColorChangedEventArgs e) => Properties?.Fill.Update(CoreColorConverter.ToCore(e.NewColor));
 
@@ -60,7 +84,11 @@ public partial class PropertiesView : UserControl
         }
     }
 
-    private void OnStrokeFlyoutClosed(object? sender, System.EventArgs e) => Properties?.Stroke.EndEdit();
+    private void OnStrokeFlyoutClosed(object? sender, System.EventArgs e)
+    {
+        Properties?.Stroke.EndEdit();
+        CanvasFocus.RestoreAfterFlyout(StrokeSwatchButton);
+    }
 
     private void OnStrokeColorChanged(object? sender, ColorChangedEventArgs e) => Properties?.Stroke.Update(CoreColorConverter.ToCore(e.NewColor));
 
@@ -107,6 +135,7 @@ public partial class PropertiesView : UserControl
         if (ColorOf(sender) is { } color)
         {
             FillColorView.Color = CoreColorConverter.ToAvalonia(color);
+            Properties?.Fill.Choose(color);
         }
     }
 
@@ -115,6 +144,7 @@ public partial class PropertiesView : UserControl
         if (ColorOf(sender) is { } color)
         {
             StrokeColorView.Color = CoreColorConverter.ToAvalonia(color);
+            Properties?.Stroke.Choose(color);
         }
     }
 

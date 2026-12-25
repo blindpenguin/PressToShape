@@ -26,7 +26,11 @@ public partial class GradientView : UserControl
         }
     }
 
-    private void OnStopFlyoutClosed(object? sender, EventArgs e) => Gradient?.StopColor.EndEdit();
+    private void OnStopFlyoutClosed(object? sender, EventArgs e)
+    {
+        Gradient?.StopColor.EndEdit();
+        CanvasFocus.RestoreAfterFlyout(StopColorButton);
+    }
 
     // The flyout closes first, which ends the picker edit, then the canvas waits for the click.
     private void OnStopPickClick(object? sender, RoutedEventArgs e)

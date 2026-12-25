@@ -156,11 +156,11 @@ A toolbar button. Without a command it is disabled until its feature exists.
 
 Source: `src/PressToShape.App/ViewModels/Desktop/ToolbarViewModel.cs:19-145`
 
-The toolbar groups from the mockup, left to right: file actions, history, tool toggles, horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions, path operations and grouping. Position and size are edited in the Properties panel. Undo and Redo, the transform, align, distribute, path and group buttons work, the other buttons are disabled for now. The Select and Node toggles are wired to the active tool.
+The toolbar groups from the mockup, left to right: file actions, history, tool toggles, horizontal alignment with its "Align to" choice, transform buttons, vertical alignment, other actions, path operations and grouping. Position and size are edited in the Properties panel. The file, history, transform, align, distribute, export, path and group buttons work. The Select and Node toggles are wired to the active tool.
 
 **Members**
 
-- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null)` - _(no documentation)_
+- `public ToolbarViewModel(EditorState state, ILocalizer localizer, ICommand undo, ICommand redo, ObjectMenuCommands objects, PathMenuCommands paths, MirrorMenuCommands? mirrors = null, FileMenuCommands? files = null)` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> FileActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HistoryActions { get; }` - _(no documentation)_
 - `public IReadOnlyList<ToolbarButtonViewModel> HorizontalAlignActions { get; }` - _(no documentation)_
@@ -176,6 +176,7 @@ The toolbar groups from the mockup, left to right: file actions, history, tool t
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.FileMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.MirrorMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`

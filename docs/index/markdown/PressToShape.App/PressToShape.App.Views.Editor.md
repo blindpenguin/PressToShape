@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class CanvasAreaView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-483`
+Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-494`
 
 _(no documentation)_
 
@@ -21,7 +21,7 @@ _(no documentation)_
 - `internal ScrollBar HorizontalBar` _(generated)_ - _(no documentation)_
 - `public CanvasAreaView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
-- `internal void FocusCanvas()` - _(no documentation)_
+- `internal void FocusCanvas()` - Puts the keyboard focus on the canvas, or into the text that is being edited on it.
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
@@ -37,6 +37,19 @@ The pointer shapes of the canvas. Avalonia has no standard rotate, open hand, cl
 **Members**
 
 - `public Cursor For(CanvasCursorType type, double scale)` - The cursor for a type on a screen with this scale (1.0 is 100%). Created on first use and then reused.
+
+## CanvasFocus (class)
+
+`internal static class CanvasFocus`
+
+Source: `src/PressToShape.App/Views/Editor/CanvasFocus.cs:13-30`
+
+Gives the keyboard focus back to the canvas after a panel is done with it, so that the tool keys, the arrow keys, Delete and Escape act on the drawing again. Does nothing where there is no canvas, as in a view shown on its own.
+
+**Members**
+
+- `public void Restore(Visual from)` - _(no documentation)_
+- `public void RestoreAfterFlyout(Control button)` - The same after a flyout of button closed. It waits until the flyout has handed the focus back, and leaves the focus alone if something else has taken it.
 
 ## CanvasSettingsPageView (class)
 
@@ -132,7 +145,7 @@ The floating bar of a generator. It reports its size and keeps its pointer input
 
 `public partial class GeneratorPanelView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11-41`
+Source: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11-46`
 
 The settings of a generator in the Properties tab. The code-behind only forwards the pickers of the color list: their open, change and close. The number fields are handled by the Properties view around this one.
 
@@ -145,7 +158,7 @@ The settings of a generator in the Properties tab. The code-behind only forwards
 
 `public partial class GradientView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/GradientView.axaml.cs:10-39`
+Source: `src/PressToShape.App/Views/Editor/GradientView.axaml.cs:10-43`
 
 The gradient controls of the Properties tab. The code-behind only forwards the number fields and the stop's color picker.
 
@@ -284,7 +297,7 @@ _(no documentation)_
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-143`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-173`
 
 The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close, the pick, add-to-palette and recent-color buttons of the pickers, the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 

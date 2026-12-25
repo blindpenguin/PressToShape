@@ -2,6 +2,7 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using PressToShape.App.ViewModels.Desktop;
+using PressToShape.App.Views.Editor;
 
 namespace PressToShape.App.Views;
 
@@ -40,6 +41,9 @@ public partial class MainWindow : Window
         if (DataContext is DesktopShellViewModel shell)
         {
             await shell.TryStartAsync();
+
+            // A desktop does not put the focus back after the start dialog, and without it no shortcut works.
+            CanvasFocus.Restore(this);
         }
     }
 
