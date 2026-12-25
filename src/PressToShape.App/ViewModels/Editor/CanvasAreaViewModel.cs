@@ -42,7 +42,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <param name="time">The clock for the double-tap of a finger. Defaults to the system clock, tests pass their own.</param>
     /// <param name="ring">The ring context menu of the canvas. The shell passes it (it needs the localizer). Without one the canvas has no ring menu.</param>
     /// <param name="localizer">Gives the number format of the labels. Without one the numbers are formatted without a language.</param>
-    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null)
+    /// <param name="handleLayout">The layout the canvas handles are placed for.</param>
+    public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null, HandleLayout handleLayout = HandleLayout.Desktop)
     {
         Ring = ring;
         TextMeasurer = textMeasurer;
@@ -51,7 +52,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _clockStart = _time.GetTimestamp();
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _editor = editor ?? new SelectionEditor(_state);
-        _interaction = new CanvasInteraction(_state, textMeasurer);
+        _interaction = new CanvasInteraction(_state, textMeasurer) { HandleLayout = handleLayout };
         Steppers = new CountSteppersViewModel(_state, this, localizer);
         Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
         SimplifyBar = simplify is not null && localizer is not null ? new SimplifyBarViewModel(simplify, localizer) : null;
@@ -100,7 +101,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
     public SelectionOverlay Overlay => WithMirrorHint(WithGeneratorHint(
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
-            _state.GradientSlot, _state.SelectedStop, _state.StopShapeId)));
+            _state.GradientSlot, _state.SelectedStop, _state.StopShapeId, _interaction.HandleLayout)));
 
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
     /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>

@@ -9,6 +9,20 @@ namespace PressToShape.App.Tests;
 
 public class SelectionOverlayRadiusTests
 {
+    [Fact]
+    public void Build_TouchLayout_ShowsRadiusHandlesOnlyFromOneHundredPixels()
+    {
+        var small = new RectangleShape { Id = Guid.NewGuid(), Width = 90, Height = 90 };
+        var document = Document.Create("x");
+        document = document.AddShape(document.Layers[0].Id, small);
+
+        var desktop = SelectionOverlay.Build(document, [small.Id], Tool.Select, 100, 0, 0);
+        var touch = SelectionOverlay.Build(document, [small.Id], Tool.Select, 100, 0, 0, handleLayout: HandleLayout.Touch);
+
+        Assert.Equal(4, desktop.RadiusHandles.Count);
+        Assert.Empty(touch.RadiusHandles);
+    }
+
     private static readonly RectangleShape Rect = new() { Id = Guid.NewGuid(), X = 100, Y = 50, Width = 200, Height = 100 };
 
     private static Document Doc(params Shape[] shapes)

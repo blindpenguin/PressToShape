@@ -18,6 +18,15 @@ internal static class RadiusHandles
     /// <summary>The handles are only shown when the shorter side of the rectangle is at least this long on the screen, in screen pixels.</summary>
     public const double MinSide = 64;
 
+    /// <summary><see cref="MinSide"/> in the touch layout.</summary>
+    public const double TouchMinSide = 100;
+
+    /// <summary>
+    /// How close to the middle a handle is drawn in the touch layout, on each axis, in screen pixels: with <see cref="TouchGrabSize"/> this
+    /// leaves the middle free, so the rectangle can be moved by it.
+    /// </summary>
+    public const double TouchCenterClearance = 26;
+
     /// <summary>The size of the area that grabs a handle with a mouse or a pen, in screen pixels.</summary>
     public const double GrabSize = 14;
 
@@ -27,21 +36,30 @@ internal static class RadiusHandles
     // Hit-test order when two handles are equally close.
     private static readonly Corner[] Priority = [Corner.TopLeft, Corner.TopRight, Corner.BottomRight, Corner.BottomLeft];
 
-    /// <summary>Whether the handles are shown for the rectangle at this zoom: its shorter side is at least <see cref="MinSide"/> on the screen.</summary>
-    public static bool IsShown(RectangleShape rectangle, double zoomPercent)
+    /// <summary>
+    /// Whether the handles are shown for the rectangle at this zoom: its shorter side is at least <see cref="MinSide"/> on the screen
+    /// (<see cref="TouchMinSide"/> in the touch layout).
+    /// </summary>
+    public static bool IsShown(RectangleShape rectangle, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(rectangle);
 
-        return Math.Min(rectangle.Width, rectangle.Height) * Scale(zoomPercent) >= MinSide;
+        var smallest = layout == HandleLayout.Touch ? TouchMinSide : MinSide;
+        return Math.Min(rectangle.Width, rectangle.Height) * Scale(zoomPercent) >= smallest;
     }
 
     /// <summary>The center of the handle of a corner in document units, with the rotation of the rectangle applied.</summary>
-    public static (double X, double Y) Position(RectangleShape rectangle, Corner corner, double zoomPercent)
+    public static (double X, double Y) Position(RectangleShape rectangle, Corner corner, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(rectangle);
 
         var (signX, signY) = Direction(corner);
-        var inset = InsetOf(rectangle, rectangle.EffectiveRadii[corner], zoomPercent);
+        var radius = rectangle.EffectiveRadii[corner];
+
+        // Only the drawn place differs in the touch layout: a drag still follows the pointer as on desktop (GrabOffset, RadiusAt).
+        var inset = layout == HandleLayout.Touch
+            ? InsetOf(rectangle, radius, zoomPercent, Limit(rectangle) - TouchCenterClearance / Scale(zoomPercent))
+            : InsetOf(rectangle, radius, zoomPercent, Limit(rectangle));
         var (x, y) = PointMath.Rotate(signX * (rectangle.Width / 2 - inset), signY * (rectangle.Height / 2 - inset), rectangle.Rotation);
         return (rectangle.CenterX + x, rectangle.CenterY + y);
     }
@@ -51,7 +69,8 @@ internal static class RadiusHandles
     /// top right, bottom right, bottom left.
     /// </summary>
     /// <param name="grabSize">The size of the grab area in screen pixels.</param>
-    public static Corner? Hit(RectangleShape rectangle, double x, double y, double zoomPercent, double grabSize = GrabSize)
+    public static Corner? Hit(
+        RectangleShape rectangle, double x, double y, double zoomPercent, double grabSize = GrabSize, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(rectangle);
 
@@ -60,7 +79,7 @@ internal static class RadiusHandles
         var bestDistance = double.MaxValue;
         foreach (var corner in Priority)
         {
-            var (hx, hy) = Position(rectangle, corner, zoomPercent);
+            var (hx, hy) = Position(rectangle, corner, zoomPercent, layout);
             var (dx, dy) = PointMath.Rotate(x - hx, y - hy, -rectangle.Rotation);
             if (Math.Abs(dx) > half || Math.Abs(dy) > half)
             {
@@ -86,7 +105,7 @@ internal static class RadiusHandles
     {
         ArgumentNullException.ThrowIfNull(rectangle);
 
-        return InsetOf(rectangle, rectangle.EffectiveRadii[corner], zoomPercent) - PointerInset(rectangle, corner, x, y);
+        return InsetOf(rectangle, rectangle.EffectiveRadii[corner], zoomPercent, Limit(rectangle)) - PointerInset(rectangle, corner, x, y);
     }
 
     /// <summary>
@@ -109,8 +128,8 @@ internal static class RadiusHandles
         return Math.Clamp((inset - minInset) * limit / (limit - minInset), 0, limit);
     }
 
-    // The inset of a handle for a radius, in document units: a straight line from MinInset (radius 0) to the limit (the largest radius).
-    private static double InsetOf(RectangleShape rectangle, double radius, double zoomPercent)
+    // The inset of a handle for a radius, in document units: a straight line from MinInset (radius 0) to the largest inset (the largest radius).
+    private static double InsetOf(RectangleShape rectangle, double radius, double zoomPercent, double largestInset)
     {
         var limit = Limit(rectangle);
         var minInset = MinInset / Scale(zoomPercent);
@@ -119,7 +138,7 @@ internal static class RadiusHandles
             return Math.Min(minInset, limit);
         }
 
-        return minInset + (limit - minInset) * Math.Clamp(radius, 0, limit) / limit;
+        return minInset + (largestInset - minInset) * Math.Clamp(radius, 0, limit) / limit;
     }
 
     // The mean distance of the point from the two sides of the corner, measured in the rectangle's own frame.

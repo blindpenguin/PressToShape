@@ -87,6 +87,9 @@ internal sealed partial class CanvasInteraction
     /// <summary>The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses <see cref="SelectionGeometry.GrabSize"/>.</summary>
     public double TouchGrabSize { get; set; } = SelectionGeometry.TouchGrabSize;
 
+    /// <summary>The layout the handles are hit in. It must be the one they are drawn with.</summary>
+    public HandleLayout HandleLayout { get; init; }
+
     /// <summary>
     /// The primary button went down at this document position. <paramref name="shift"/> adds to or removes from the selection.
     /// <paramref name="suspendSnap"/> (the Ctrl key) turns snapping off for this event.
@@ -459,7 +462,7 @@ internal sealed partial class CanvasInteraction
             return null;
         }
 
-        return SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent);
+        return SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, layout: HandleLayout);
     }
 
     private SelectionFrame? CurrentFrame() =>
@@ -468,7 +471,7 @@ internal sealed partial class CanvasInteraction
     private void PressWithSelectTool(double x, double y, bool shift, double grabSize, bool withHandles)
     {
         var document = _state.Document;
-        if (withHandles && CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize) is { } handle)
+        if (withHandles && CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize, HandleLayout) is { } handle)
         {
             _pressedMarker = CopyEndType.None;
             var under = shift ? SelectableTargetAt(document, x, y)?.Id : null;

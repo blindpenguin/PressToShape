@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Mirroring;
@@ -17,6 +18,40 @@ public class MirrorHandlesTests
         Assert.Equal([MirrorHandleType.Move, MirrorHandleType.Turn], handles.Select(handle => handle.Type));
         Assert.All(handles, handle => Assert.Equal(100, handle.X, 6));
         Assert.True(handles[0].Y < 10 && handles[1].Y > 20);
+    }
+
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(30, false)]
+    [InlineData(90, false)]
+    [InlineData(180, false)]
+    [InlineData(45, true)]
+    [InlineData(0, true)]
+    public void Positions_TouchLayout_StayClearOfTheRotateHandle(double angle, bool secondAxis)
+    {
+        var mirror = new MirrorFixture().Mirror;
+        mirror = mirror with { Mirror = mirror.Mirror! with { Angle = angle, SecondAxis = secondAxis } };
+        var rotate = SelectionGeometry.HandlePosition(SelectionGeometry.FrameOf([mirror])!, HandleType.Rotate, 100);
+
+        foreach (var handle in MirrorHandles.Positions(mirror, 100, HandleLayout.Touch))
+        {
+            var distance = Math.Sqrt(Math.Pow(handle.X - rotate.X, 2) + Math.Pow(handle.Y - rotate.Y, 2));
+            Assert.True(distance >= RadiusHandles.TouchGrabSize - 1e-9, $"{handle.Type} of axis {handle.Axis}: {distance}");
+        }
+    }
+
+    [Fact]
+    public void PressOnTheRotateHandle_TouchLayout_RotatesTheMirror()
+    {
+        var fixture = new MirrorFixture();
+        fixture.Select();
+        var canvas = new CanvasInteraction(fixture.State) { HandleLayout = HandleLayout.Touch };
+        var (x, y) = SelectionGeometry.HandlePosition(SelectionGeometry.FrameOf([fixture.Mirror])!, HandleType.Rotate, 100);
+
+        canvas.PointerPressed(x, y, inputType: InputPointerType.Touch);
+
+        Assert.False(canvas.IsMirrorDragging);
+        Assert.Equal(HandleType.Rotate, canvas.DraggedHandle);
     }
 
     [Fact]

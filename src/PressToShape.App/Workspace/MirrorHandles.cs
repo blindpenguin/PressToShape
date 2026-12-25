@@ -27,6 +27,12 @@ internal static class MirrorHandles
     /// <summary>How far an axis runs beyond the mirror on the screen, in pixels. Its handles sit at its ends, clear of the resize handles.</summary>
     public const double Overhang = 44;
 
+    /// <summary>
+    /// <see cref="Overhang"/> in the touch layout: the rotate handle is <see cref="SelectionGeometry.RotateHandleDistance"/> above the frame, so
+    /// every axis handle stays a finger's grab area further out than it, at any angle of the axis.
+    /// </summary>
+    public const double TouchOverhang = SelectionGeometry.RotateHandleDistance + RadiusHandles.TouchGrabSize;
+
     private const double SnapWithinDegrees = 4;
 
     /// <summary>The mirror whose axes are shown: the one selected mirror, or the mirror that is entered. <c>null</c> without one.</summary>
@@ -55,7 +61,8 @@ internal static class MirrorHandles
     }
 
     /// <summary>The ends of an axis as it is drawn, in document units: it covers the box of the mirror and a margin.</summary>
-    public static ((double X, double Y) From, (double X, double Y) To) Line(GroupShape mirror, int axis, double zoomPercent)
+    public static ((double X, double Y) From, (double X, double Y) To) Line(
+        GroupShape mirror, int axis, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(mirror);
         var settings = mirror.Mirror ?? throw new ArgumentException("The group is not a mirror.", nameof(mirror));
@@ -65,29 +72,30 @@ internal static class MirrorHandles
         var along = new[] { (box.X, box.Y), (box.X + box.Width, box.Y), (box.X, box.Y + box.Height), (box.X + box.Width, box.Y + box.Height), (settings.X, settings.Y) }
             .Select(corner => (corner.Item1 - settings.X) * dirX + (corner.Item2 - settings.Y) * dirY)
             .ToList();
-        var margin = Overhang * 100 / zoomPercent;
+        var margin = (layout == HandleLayout.Touch ? TouchOverhang : Overhang) * 100 / zoomPercent;
         var from = along.Min() - margin;
         var to = along.Max() + margin;
         return ((settings.X + from * dirX, settings.Y + from * dirY), (settings.X + to * dirX, settings.Y + to * dirY));
     }
 
     /// <summary>The handles of all axes.</summary>
-    public static IEnumerable<MirrorHandle> Positions(GroupShape mirror, double zoomPercent)
+    public static IEnumerable<MirrorHandle> Positions(GroupShape mirror, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(mirror);
         for (var axis = 0; axis < (mirror.Mirror!.SecondAxis ? 2 : 1); axis++)
         {
-            var (from, to) = Line(mirror, axis, zoomPercent);
+            var (from, to) = Line(mirror, axis, zoomPercent, layout);
             yield return new MirrorHandle(axis, MirrorHandleType.Move, from.X, from.Y);
             yield return new MirrorHandle(axis, MirrorHandleType.Turn, to.X, to.Y);
         }
     }
 
     /// <summary>The handle within the grab area of the point, or <c>null</c>.</summary>
-    public static MirrorHandle? Hit(GroupShape mirror, double x, double y, double zoomPercent, double grabPixels)
+    public static MirrorHandle? Hit(
+        GroupShape mirror, double x, double y, double zoomPercent, double grabPixels, HandleLayout layout = HandleLayout.Desktop)
     {
         var reach = grabPixels / 2 * 100 / zoomPercent;
-        foreach (var handle in Positions(mirror, zoomPercent))
+        foreach (var handle in Positions(mirror, zoomPercent, layout))
         {
             if (Math.Abs(handle.X - x) <= reach && Math.Abs(handle.Y - y) <= reach)
             {

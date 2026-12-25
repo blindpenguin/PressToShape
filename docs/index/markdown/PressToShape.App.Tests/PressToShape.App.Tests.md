@@ -979,12 +979,13 @@ _(no documentation)_
 
 `public class CanvasInteractionRadiusTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionRadiusTests.cs:10-322`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionRadiusTests.cs:10-342`
 
 _(no documentation)_
 
 **Members**
 
+- `public void DragFromTheCenter_TouchLayout_MovesASmallOrFullyRoundedRectangle(double side, double radius)` - _(no documentation)_
 - `public void DragARadiusHandle_WithoutShift_SetsAllFourRadii()` - _(no documentation)_
 - `public void DragARadiusHandle_WithShift_ChangesOnlyThatCorner()` - _(no documentation)_
 - `public void DragARadiusHandle_WithAPen_BehavesLikeAMouse()` - _(no documentation)_
@@ -3350,12 +3351,16 @@ _(no documentation)_
 
 `public class GeneratorHandlesTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorHandlesTests.cs:10-254`
+Source: `tests/PressToShape.App.Tests/GeneratorHandlesTests.cs:10-313`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Positions_TouchLayout_KeepsTheCircleHandlesAFingerApart(double sweep, double start, double end, double zoom)` - _(no documentation)_
+- `public void Positions_TouchLayoutNoRoomForAll_HasOnlyTheRadiusHandleUntilZoomedIn()` - _(no documentation)_
+- `public void Positions_TouchLayoutTinyCircle_HasNoSpiralKnob()` - _(no documentation)_
+- `public void Drag_TouchLayoutSpreadHandle_PressWithoutMoveChangesNothing()` - _(no documentation)_
 - `public void Positions_Grid_HasOnlyTheSpacingPills()` - _(no documentation)_
 - `public void Positions_GridSmallOnTheScreen_HasNoPills()` - _(no documentation)_
 - `public void Drag_SpacingPill_StaysUnderThePointerAndKeepsTheFirstCopy(double angle, bool mirrored)` - _(no documentation)_
@@ -4738,13 +4743,15 @@ A state with one mirror of a square from 10/10 to 30/20, whose vertical axis lie
 
 `public class MirrorHandlesTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorHandlesTests.cs:8-60`
+Source: `tests/PressToShape.App.Tests/MirrorHandlesTests.cs:9-95`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Positions_OneAxis_HasAMoveAndATurnHandleAtItsEnds()` - _(no documentation)_
+- `public void Positions_TouchLayout_StayClearOfTheRotateHandle(double angle, bool secondAxis)` - _(no documentation)_
+- `public void PressOnTheRotateHandle_TouchLayout_RotatesTheMirror()` - _(no documentation)_
 - `public void Move_VerticalAxis_OnlyMovesAcross()` - _(no documentation)_
 - `public void Turn_ToPointer_SnapsWhenClose(double x, double y, bool steps, double angle)` - _(no documentation)_
 - `public void Drag_MoveHandle_IsOneStepAndEscapeRestores()` - _(no documentation)_
@@ -6019,13 +6026,17 @@ _(no documentation)_
 
 `public class RadiusHandlesTests`
 
-Source: `tests/PressToShape.App.Tests/RadiusHandlesTests.cs:8-237`
+Source: `tests/PressToShape.App.Tests/RadiusHandlesTests.cs:9-291`
 
 _(no documentation)_
 
 **Members**
 
 - `public void IsShown_ShorterSideOnTheScreen_NeedsAtLeastSixtyFourPixels(double zoom, double side, bool expected)` - _(no documentation)_
+- `public void IsShown_TouchLayout_NeedsAtLeastOneHundredPixels(double zoom, double side, bool expected)` - _(no documentation)_
+- `public void Hit_TouchLayoutNearTheCenter_HitsNoHandleAtAnyRadius(double side, double radius, double rotation)` - _(no documentation)_
+- `public void Position_TouchLayoutLargestRadius_StopsBeforeTheMiddle()` - _(no documentation)_
+- `public void RadiusAt_TouchLayout_PressedHandleKeepsItsRadiusAndReachesTheLargest()` - _(no documentation)_
 - `public void IsShown_UsesTheShorterSideEvenIfItIsTheWidth()` - _(no documentation)_
 - `public void Position_RadiusZero_IsTwentyFourPixelsInOnBothSides()` - _(no documentation)_
 - `public void Position_RadiusZeroAtDoubleZoom_IsTwelveDocumentUnitsIn()` - _(no documentation)_
@@ -6466,12 +6477,14 @@ _(no documentation)_
 
 `public class SelectionGeometryTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionGeometryTests.cs:8-230`
+Source: `tests/PressToShape.App.Tests/SelectionGeometryTests.cs:8-254`
 
 _(no documentation)_
 
 **Members**
 
+- `public void HitHandle_TouchLayoutAtTheCenter_HitsNoHandleAtAnySize(double side)` - _(no documentation)_
+- `public void HitHandle_TouchLayoutOnACorner_StillHitsIt(double side)` - _(no documentation)_
 - `public void FrameOf_NoShapes_IsNull()` - _(no documentation)_
 - `public void FrameOf_OneShape_IsItsOwnBoxAndRotation()` - _(no documentation)_
 - `public void FrameOf_SeveralShapes_IsTheUprightUnionOfTheRotatedBounds()` - _(no documentation)_
@@ -6512,12 +6525,13 @@ _(no documentation)_
 
 `public class SelectionOverlayRadiusTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionOverlayRadiusTests.cs:10-140`
+Source: `tests/PressToShape.App.Tests/SelectionOverlayRadiusTests.cs:10-154`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Build_TouchLayout_ShowsRadiusHandlesOnlyFromOneHundredPixels()` - _(no documentation)_
 - `public void Build_OneRectangle_HasFourRadiusHandlesAtTheirPositions()` - _(no documentation)_
 - `public void Build_RadiusHandles_FollowTheZoomAndTheOrigin()` - _(no documentation)_
 - `public void Build_SelectKeepsItsResizeHandlesAndDirectSelectHasNoneOfThem()` - _(no documentation)_
@@ -7316,12 +7330,13 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:15-501`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-522`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Canvas_HandlesFollowTheLayout()` - _(no documentation)_
 - `public void Shell_CreatesAllRegions()` - _(no documentation)_
 - `public void TheColorSwatch_OpensThePanelOfTheShell_OnTheSharedProperties()` - _(no documentation)_
 - `public void ATool_ChosenInTheToolColumn_IsTheActiveToolOfTheEditor()` - _(no documentation)_

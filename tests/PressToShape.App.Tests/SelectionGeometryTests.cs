@@ -15,6 +15,30 @@ public class SelectionGeometryTests
         Assert.Equal(y, actual.Y, 6);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(6)]
+    [InlineData(10)]
+    [InlineData(40)]
+    [InlineData(500)]
+    public void HitHandle_TouchLayoutAtTheCenter_HitsNoHandleAtAnySize(double side)
+    {
+        var frame = Frame(30, side, side);
+
+        Assert.Null(SelectionGeometry.HitHandle(frame, 200, 100, 100, SelectionGeometry.TouchGrabSize, HandleLayout.Touch));
+    }
+
+    [Theory]
+    [InlineData(6)]
+    [InlineData(100)]
+    public void HitHandle_TouchLayoutOnACorner_StillHitsIt(double side)
+    {
+        var frame = Frame(0, side, side);
+        var (x, y) = SelectionGeometry.HandlePosition(frame, HandleType.BottomRight, 100);
+
+        Assert.Equal(HandleType.BottomRight, SelectionGeometry.HitHandle(frame, x, y, 100, SelectionGeometry.TouchGrabSize, HandleLayout.Touch));
+    }
+
     [Fact]
     public void FrameOf_NoShapes_IsNull()
     {

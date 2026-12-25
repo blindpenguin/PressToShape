@@ -91,10 +91,12 @@ internal static class SelectionGeometry
     /// <summary>
     /// The handle whose grab area contains the document point, or <c>null</c>. The closest handle wins, then the priority order.
     /// A grab area larger than <see cref="GrabSize"/> (for a finger) is limited to a quarter of the shorter side of the frame, so that the
-    /// handles of a small shape do not cover its middle and the shape can still be moved by it.
+    /// handles of a small shape do not cover its middle and the shape can still be moved by it. In the touch layout a handle is also ignored
+    /// where the frame center is nearer than the handle, which keeps the middle free on shapes of only a few pixels.
     /// </summary>
     /// <param name="grabSize">The size of the grab area in screen pixels.</param>
-    public static HandleType? HitHandle(SelectionFrame frame, double x, double y, double zoomPercent, double grabSize = GrabSize)
+    public static HandleType? HitHandle(
+        SelectionFrame frame, double x, double y, double zoomPercent, double grabSize = GrabSize, HandleLayout layout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(frame);
 
@@ -118,6 +120,11 @@ internal static class SelectionGeometry
             }
 
             var distance = PointMath.Length(dx, dy);
+            if (layout == HandleLayout.Touch && PointMath.Length(x - frame.CenterX, y - frame.CenterY) < distance - 1e-9)
+            {
+                continue;
+            }
+
             if (distance < bestDistance - 1e-9)
             {
                 best = handle;

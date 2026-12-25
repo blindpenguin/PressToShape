@@ -35,7 +35,9 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
     /// <param name="localizer">Translates the texts.</param>
     /// <param name="services">The file and settings services.</param>
     /// <param name="showRulersByDefault">Whether the rulers are shown until the user chooses otherwise. The desktop layout shows them, the tablet layout does not.</param>
-    protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true)
+    /// <param name="handleLayout">The layout the canvas handles are placed for. The tablet layout passes <see cref="HandleLayout.Touch"/>.</param>
+    private protected EditorShellViewModel(
+        ILocalizer localizer, FileServices services, bool showRulersByDefault = true, HandleLayout handleLayout = HandleLayout.Desktop)
     {
         _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
         ArgumentNullException.ThrowIfNull(services);
@@ -81,7 +83,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         var ring = new RingMenuViewModel(localizer);
         BarPreferences = new GeneratorBarPreferences(services.Settings);
         Simplification = new SimplifySession(State);
-        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification);
+        Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification, handleLayout: handleLayout);
         PathCommands = new PathMenuCommands(
             UnionShapesCommand,
             DifferenceShapesCommand,

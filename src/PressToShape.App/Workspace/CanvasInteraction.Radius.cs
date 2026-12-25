@@ -20,14 +20,14 @@ internal sealed partial class CanvasInteraction
     private bool TryBeginRadiusDrag(double x, double y, InputPointerType inputType)
     {
         if (SelectionQueries.SelectedSelectable(_state.Document, _state.SelectedShapeIds) is not [RectangleShape rectangle]
-            || !RadiusHandles.IsShown(rectangle, _state.ZoomPercent))
+            || !RadiusHandles.IsShown(rectangle, _state.ZoomPercent, HandleLayout))
         {
             return false;
         }
 
         var byTouch = inputType == InputPointerType.Touch;
         var grab = byTouch ? RadiusHandles.TouchGrabSize : RadiusHandles.GrabSize;
-        if (RadiusHandles.Hit(rectangle, x, y, _state.ZoomPercent, grab) is not { } corner)
+        if (RadiusHandles.Hit(rectangle, x, y, _state.ZoomPercent, grab, HandleLayout) is not { } corner)
         {
             return false;
         }

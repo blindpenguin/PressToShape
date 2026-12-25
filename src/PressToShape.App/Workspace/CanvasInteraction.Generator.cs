@@ -25,7 +25,7 @@ internal sealed partial class CanvasInteraction
     /// <summary>The layout handle under the pointer while nothing is dragged, or <c>null</c>.</summary>
     public GeneratorHandleType? HoverGenerator(double x, double y) =>
         !IsDragging && _state.ActiveTool == Tool.Select && _state.EditedCopy == CopyEndType.None && SelectedGenerator() is { } generator
-            ? GeneratorHandles.Hit(generator, x, y, _state.ZoomPercent)
+            ? GeneratorHandles.Hit(generator, x, y, _state.ZoomPercent, layout: HandleLayout)
             : null;
 
     // A press closer than this to where it is released is a click, in screen pixels.
@@ -154,7 +154,7 @@ internal sealed partial class CanvasInteraction
         }
 
         var grab = inputType == InputPointerType.Touch ? RadiusHandles.TouchGrabSize : RadiusHandles.GrabSize;
-        if (GeneratorHandles.Hit(generator, x, y, _state.ZoomPercent, grab) is not { } handle)
+        if (GeneratorHandles.Hit(generator, x, y, _state.ZoomPercent, grab, HandleLayout) is not { } handle)
         {
             return false;
         }

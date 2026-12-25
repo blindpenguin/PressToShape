@@ -25,13 +25,13 @@ internal sealed partial class CanvasInteraction
     /// <summary>The axis handle under the pointer while nothing is dragged, or <c>null</c>.</summary>
     public MirrorHandle? HoverMirror(double x, double y) =>
         !IsDragging && _state.ActiveTool == Tool.Select && CurrentMirror() is { } mirror
-            ? MirrorHandles.Hit(mirror, x, y, _state.ZoomPercent, RadiusHandles.GrabSize)
+            ? MirrorHandles.Hit(mirror, x, y, _state.ZoomPercent, RadiusHandles.GrabSize, HandleLayout)
             : null;
 
     private bool TryBeginMirrorDrag(double x, double y, InputPointerType inputType)
     {
         var grab = inputType == InputPointerType.Touch ? RadiusHandles.TouchGrabSize : RadiusHandles.GrabSize;
-        if (CurrentMirror() is not { } mirror || MirrorHandles.Hit(mirror, x, y, _state.ZoomPercent, grab) is not { } handle)
+        if (CurrentMirror() is not { } mirror || MirrorHandles.Hit(mirror, x, y, _state.ZoomPercent, grab, HandleLayout) is not { } handle)
         {
             return false;
         }

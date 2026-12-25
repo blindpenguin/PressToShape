@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.Core.History;
@@ -6,6 +7,8 @@ using PressToShape.Core.Shapes;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels;
+using PressToShape.App.ViewModels.Desktop;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using Xunit;
@@ -41,6 +44,24 @@ public class TabletShellViewModelTests
         public void Edit() => Shell.State.Edit(
             PressToShape.Core.History.HistoryStepType.DrawRectangle,
             d => d.AddShape(Shell.State.ActiveLayerId, new PressToShape.Core.Shapes.RectangleShape { Width = 10, Height = 10 }));
+    }
+
+    [Fact]
+    public void Canvas_HandlesFollowTheLayout()
+    {
+        var tablet = new Fixture().Shell;
+        var desktop = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+
+        Assert.Empty(RadiusHandlesOfASmallRectangle(tablet));
+        Assert.Equal(4, RadiusHandlesOfASmallRectangle(desktop).Count);
+
+        static IReadOnlyList<ScreenRadiusHandle> RadiusHandlesOfASmallRectangle(EditorShellViewModel shell)
+        {
+            var rectangle = new RectangleShape { Id = Guid.NewGuid(), Width = 90, Height = 90 };
+            shell.State.Edit(HistoryStepType.DrawRectangle, d => d.AddShape(shell.State.ActiveLayerId, rectangle));
+            shell.State.Select(rectangle.Id);
+            return shell.Canvas.Overlay.RadiusHandles;
+        }
     }
 
     // ---- the regions share one state ----

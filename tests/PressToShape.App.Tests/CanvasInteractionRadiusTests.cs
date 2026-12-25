@@ -32,6 +32,26 @@ public class CanvasInteractionRadiusTests
         interaction.PointerReleased(x2, y2, shift);
     }
 
+    [Theory]
+    [InlineData(90, 0)]
+    [InlineData(100, 50)]
+    [InlineData(200, 100)]
+    public void DragFromTheCenter_TouchLayout_MovesASmallOrFullyRoundedRectangle(double side, double radius)
+    {
+        var rectangle = new RectangleShape { Id = Guid.NewGuid(), X = 100, Y = 50, Width = side, Height = side, Radii = CornerRadii.Uniform(radius) };
+        var document = Document.Create("x");
+        var state = new EditorState(document.AddShape(document.Layers[0].Id, rectangle)) { ActiveTool = Tool.Select };
+        state.Select(rectangle.Id);
+        var interaction = new CanvasInteraction(state) { HandleLayout = HandleLayout.Touch };
+        var (x, y) = (rectangle.CenterX, rectangle.CenterY);
+
+        Drag(interaction, x, y, x + 60, y, input: InputPointerType.Touch);
+
+        var moved = Current(state, rectangle);
+        Assert.NotEqual(rectangle.X, moved.X);
+        Assert.Equal((side, rectangle.Radii), (moved.Width, moved.Radii));
+    }
+
     [Fact]
     public void DragARadiusHandle_WithoutShift_SetsAllFourRadii()
     {

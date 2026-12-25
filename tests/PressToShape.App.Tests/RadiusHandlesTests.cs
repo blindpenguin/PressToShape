@@ -1,5 +1,6 @@
 using System;
 using PressToShape.App.Workspace;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 using Xunit;
 
@@ -24,6 +25,59 @@ public class RadiusHandlesTests
         var shape = new RectangleShape { Width = 1000, Height = side };
 
         Assert.Equal(expected, RadiusHandles.IsShown(shape, zoom));
+    }
+
+    [Theory]
+    [InlineData(100, 99.9, false)]
+    [InlineData(100, 100, true)]
+    [InlineData(200, 49.9, false)]
+    [InlineData(200, 50, true)]
+    public void IsShown_TouchLayout_NeedsAtLeastOneHundredPixels(double zoom, double side, bool expected)
+    {
+        var shape = new RectangleShape { Width = 1000, Height = side };
+
+        Assert.Equal(expected, RadiusHandles.IsShown(shape, zoom, HandleLayout.Touch));
+    }
+
+    [Theory]
+    [InlineData(100, 0, 0)]
+    [InlineData(100, 50, 0)]
+    [InlineData(100, 50, 30)]
+    [InlineData(300, 150, 45)]
+    public void Hit_TouchLayoutNearTheCenter_HitsNoHandleAtAnyRadius(double side, double radius, double rotation)
+    {
+        var shape = new RectangleShape { Width = side, Height = side, Radii = CornerRadii.Uniform(radius), Rotation = rotation };
+        var center = side / 2;
+
+        foreach (var (dx, dy) in new[] { (0.0, 0.0), (7.0, 0.0), (0.0, -7.0), (-5.0, 5.0) })
+        {
+            var (x, y) = PointMath.Rotate(dx, dy, rotation);
+            Assert.Null(RadiusHandles.Hit(shape, center + x, center + y, 100, RadiusHandles.TouchGrabSize, HandleLayout.Touch));
+        }
+    }
+
+    [Fact]
+    public void Position_TouchLayoutLargestRadius_StopsBeforeTheMiddle()
+    {
+        var shape = new RectangleShape { Width = 200, Height = 200, Radii = CornerRadii.Uniform(100) };
+
+        var (x, y) = RadiusHandles.Position(shape, Corner.TopLeft, 100, HandleLayout.Touch);
+
+        Assert.Equal(74, x, 9);
+        Assert.Equal(74, y, 9);
+    }
+
+    [Fact]
+    public void RadiusAt_TouchLayout_PressedHandleKeepsItsRadiusAndReachesTheLargest()
+    {
+        var shape = new RectangleShape { Width = 200, Height = 200, Radii = CornerRadii.Uniform(40) };
+        var (x, y) = RadiusHandles.Position(shape, Corner.TopLeft, 100, HandleLayout.Touch);
+
+        var offset = RadiusHandles.GrabOffset(shape, Corner.TopLeft, x, y, 100);
+
+        Assert.Equal(40, RadiusHandles.RadiusAt(shape, Corner.TopLeft, x, y, 100, offset), 9);
+        Assert.Equal(100, RadiusHandles.RadiusAt(shape, Corner.TopLeft, x + 100, y + 100, 100, offset), 9);
+        Assert.Equal(0, RadiusHandles.RadiusAt(shape, Corner.TopLeft, x - 100, y - 100, 100, offset), 9);
     }
 
     [Fact]

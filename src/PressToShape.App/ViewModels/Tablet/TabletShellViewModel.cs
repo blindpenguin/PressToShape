@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Tablet;
 
@@ -20,7 +21,7 @@ internal sealed class TabletShellViewModel : EditorShellViewModel
     /// <param name="services">Files, pickers and dialogs. On the tablet the dialogs are shown through <paramref name="dialogs"/>.</param>
     /// <param name="dialogs">Holds the message dialog that the layout shows over everything else.</param>
     public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, RecoveryDialogHost? recoveryHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null)
-        : base(localizer, services, showRulersByDefault: false)
+        : base(localizer, services, showRulersByDefault: false, handleLayout: HandleLayout.Touch)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
         Dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));

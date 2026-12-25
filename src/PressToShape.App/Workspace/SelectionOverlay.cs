@@ -109,6 +109,7 @@ internal sealed record SelectionOverlay(
     /// <param name="originY">Screen position of the artboard's top edge.</param>
     /// <param name="selectionBox">The box being dragged, in document units, or <c>null</c>.</param>
     /// <param name="enteredGroupId">The entered group, whose outline is part of the overlay, or <c>null</c>.</param>
+    /// <param name="handleLayout">The layout the handles are placed for.</param>
     public static SelectionOverlay Build(
         Document document,
         IEnumerable<Guid> selectedIds,
@@ -121,13 +122,14 @@ internal sealed record SelectionOverlay(
         CopyEndType editedCopy = CopyEndType.None,
         PaintSlot slot = PaintSlot.Fill,
         int selectedStop = 0,
-        Guid? stopShapeId = null)
+        Guid? stopShapeId = null,
+        HandleLayout handleLayout = HandleLayout.Desktop)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(selectedIds);
 
         var ids = selectedIds.ToList();
-        var overlay = BuildSelection(document, ids, tool, zoomPercent, originX, originY, selectionBox, enteredGroupId, editedCopy);
+        var overlay = BuildSelection(document, ids, tool, zoomPercent, originX, originY, selectionBox, enteredGroupId, editedCopy, handleLayout);
         if (tool == Tool.Gradient)
         {
             overlay = overlay with { Gradients = BuildGradients(document, ids, slot, selectedStop, stopShapeId, zoomPercent, originX, originY) };
@@ -144,11 +146,11 @@ internal sealed record SelectionOverlay(
         return overlay with
         {
             MirrorAxes = Enumerable.Range(0, settings.SecondAxis ? 2 : 1)
-                .Select(axis => Workspace.MirrorHandles.Line(mirror, axis, zoomPercent))
+                .Select(axis => Workspace.MirrorHandles.Line(mirror, axis, zoomPercent, handleLayout))
                 .Select(line => new ScreenLine(ToScreen(line.From.X, line.From.Y), ToScreen(line.To.X, line.To.Y)))
                 .ToList(),
             MirrorHandles = tool == Tool.Select
-                ? Workspace.MirrorHandles.Positions(mirror, zoomPercent)
+                ? Workspace.MirrorHandles.Positions(mirror, zoomPercent, handleLayout)
                     .Select(handle => new ScreenMirrorHandle(handle.Axis, handle.Type, ToScreen(handle.X, handle.Y)))
                     .ToList()
                 : [],
@@ -206,7 +208,8 @@ internal sealed record SelectionOverlay(
         double originY,
         SelectionBox? selectionBox,
         Guid? enteredGroupId,
-        CopyEndType editedCopy)
+        CopyEndType editedCopy,
+        HandleLayout handleLayout)
     {
         var scale = zoomPercent / 100;
         var isSelect = tool == Tool.Select;
@@ -241,7 +244,7 @@ internal sealed record SelectionOverlay(
                 shape.Height * scale,
                 shape.Rotation))
             .ToList();
-        var radiusHandles = tool is Tool.Select or Tool.DirectSelect ? BuildRadiusHandles(shapes, zoomPercent, originX, originY) : [];
+        var radiusHandles = tool is Tool.Select or Tool.DirectSelect ? BuildRadiusHandles(shapes, zoomPercent, originX, originY, handleLayout) : [];
         if (!isSelect)
         {
             return Empty with { Outlines = outlines, EnteredGroup = entered, RadiusHandles = radiusHandles };
@@ -287,7 +290,7 @@ internal sealed record SelectionOverlay(
             ToScreen(SelectionGeometry.HandlePosition(frame, HandleType.Rotate, zoomPercent)));
 
         var generatorHandles = shapes is [GroupShape { Generator: not null } generator]
-            ? Workspace.GeneratorHandles.Positions(generator, zoomPercent)
+            ? Workspace.GeneratorHandles.Positions(generator, zoomPercent, handleLayout)
                 .Select(handle => new ScreenGeneratorHandle(
                     handle.Type, ToScreen((handle.X, handle.Y)), Workspace.GeneratorHandles.DirectionOf(generator.Generator!, handle.Type, handle.X, handle.Y)))
                 .ToList()
@@ -302,7 +305,7 @@ internal sealed record SelectionOverlay(
             CopyMarkers = markers,
             GeneratorHandles = generatorHandles,
             GeneratorOutline = generatorOutline,
-            GeneratorHome = shapes is [GroupShape { Generator: not null } spiral] && Workspace.GeneratorHandles.Home(spiral, zoomPercent) is { } home
+            GeneratorHome = shapes is [GroupShape { Generator: not null } spiral] && Workspace.GeneratorHandles.Home(spiral, zoomPercent, handleLayout) is { } home
                 ? ToScreen(home)
                 : null,
             GeneratorTrack = shapes is [GroupShape { Generator: not null } circle]
@@ -312,9 +315,10 @@ internal sealed record SelectionOverlay(
     }
 
     // Only one selected rectangle has radius handles, and only when it is big enough on the screen to leave its resize handles reachable.
-    private static List<ScreenRadiusHandle> BuildRadiusHandles(IReadOnlyList<Shape> shapes, double zoomPercent, double originX, double originY)
+    private static List<ScreenRadiusHandle> BuildRadiusHandles(
+        IReadOnlyList<Shape> shapes, double zoomPercent, double originX, double originY, HandleLayout handleLayout)
     {
-        if (shapes is not [RectangleShape rectangle] || !Workspace.RadiusHandles.IsShown(rectangle, zoomPercent))
+        if (shapes is not [RectangleShape rectangle] || !Workspace.RadiusHandles.IsShown(rectangle, zoomPercent, handleLayout))
         {
             return [];
         }
@@ -322,7 +326,7 @@ internal sealed record SelectionOverlay(
         return Enum.GetValues<Corner>()
             .Select(corner =>
             {
-                var (x, y) = Workspace.RadiusHandles.Position(rectangle, corner, zoomPercent);
+                var (x, y) = Workspace.RadiusHandles.Position(rectangle, corner, zoomPercent, handleLayout);
                 return new ScreenRadiusHandle(
                     corner,
                     new ScreenPoint(CanvasMapping.ToScreen(x, originX, zoomPercent), CanvasMapping.ToScreen(y, originY, zoomPercent)),

@@ -11,7 +11,7 @@ internal sealed partial class CanvasInteraction
     /// </summary>
     public RingMenuMode SelectForContextMenu(double x, double y, double grabSize = SelectionGeometry.GrabSize)
     {
-        if (CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize) is not null)
+        if (CurrentFrame() is { } frame && SelectionGeometry.HitHandle(frame, x, y, _state.ZoomPercent, grabSize, HandleLayout) is not null)
         {
             return RingMenuMode.Selection;
         }

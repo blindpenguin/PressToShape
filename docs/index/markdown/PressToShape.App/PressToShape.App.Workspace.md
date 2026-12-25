@@ -288,6 +288,7 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
+- `public HandleLayout HandleLayout { get; init; }` - The layout the handles are hit in. It must be the one they are drawn with.
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
@@ -1007,7 +1008,7 @@ What a handle of a generator layout changes.
 
 `internal static class GeneratorHandles`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:30-516`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:30-609`
 
 Where the layout handles of a generator are and which settings a drag means. Pure functions, document units, like PressToShape.App.Workspace.RadiusHandles. A drag is always computed from the generator at the press and the press point, so a handle that is pressed beside its center does not jump. Sizes in "screen pixels" are turned into document units with the zoom.
 
@@ -1017,11 +1018,12 @@ Where the layout handles of a generator are and which settings a drag means. Pur
 - `public double SpiralSnap` - An end radius this close to the start radius snaps to it, which gives a plain circle again.
 - `public double TrackGap` - The space between the copies of a circle and the track inside them that shows the covered range.
 - `public double KnobSpread` - The distance between the two knobs of the track when its ends are at the same place.
-- `public IReadOnlyList<GeneratorHandle> Positions(GroupShape generator, double zoomPercent)` - The point handles of the generator's layout, in the order in which they win a hit at the same distance.
+- `public double TouchSpacing` - The least distance between the centers of the handles of a circle in the touch layout, in screen pixels: the size of a finger's grab area.
+- `public IReadOnlyList<GeneratorHandle> Positions(GroupShape generator, double zoomPercent, HandleLayout layout = Desktop)` - The point handles of the generator's layout, in the order in which they win a hit at the same distance.
 - `public IReadOnlyList<(double X, double Y)> Outline(GeneratorSettings settings)` - The closed or open line that shows what the layout covers: the ring of a circle or the edge of a scatter area. Empty for a grid.
-- `public (double X, double Y)? Home(GroupShape generator, double zoomPercent)` - The place on the start radius where the spiral knob makes a plain circle again, or null for a plain circle and other layouts.
+- `public (double X, double Y)? Home(GroupShape generator, double zoomPercent, HandleLayout layout = Desktop)` - The place on the start radius where the spiral knob makes a plain circle again, or null for a plain circle, other layouts and while the spiral knob is hidden.
 - `public IReadOnlyList<(double X, double Y)> Track(GroupShape generator, double zoomPercent)` - The arc just inside the copies of a circle, from its start to its end. Empty for other layouts and while it would be too small on the screen.
-- `public GeneratorHandleType? Hit(GroupShape generator, double x, double y, double zoomPercent, double grabSize = 14)` - The handle at the document point, or null. A point handle wins over the ring line and over a gap between the copies of a grid. Ring and gap are only hit where no copy is drawn, so the copies still move the generator.
+- `public GeneratorHandleType? Hit(GroupShape generator, double x, double y, double zoomPercent, double grabSize = 14, HandleLayout layout = Desktop)` - The handle at the document point, or null. A point handle wins over the ring line and over a gap between the copies of a grid. Ring and gap are only hit where no copy is drawn, so the copies still move the generator.
 - `public GeneratorSettings Drag(GroupShape start, GeneratorHandleType type, double pressX, double pressY, double x, double y, double zoomPercent, double? turned = null)` - The settings for a handle pressed at one point and dragged to another.
 - `public double TurnBetween(GeneratorSettings settings, double fromX, double fromY, double toX, double toY)` - How far one point lies around the layout's center from another, in degrees, the short way.
 - `public double ValueOf(GeneratorSettings settings, GeneratorHandleType type)` - The number a handle shows while it is dragged.
@@ -1141,6 +1143,19 @@ How far an arrow key moves the selection. Without Snap to Grid it is one documen
 **Members**
 
 - `public (double Dx, double Dy) Delta(CanvasKey key, bool shift, bool snapToGrid, double spacing, double left, double top)` - The distance to move for an arrow key. Any other key gives (0, 0).
+
+## HandleLayout (enum)
+
+`internal enum HandleLayout`
+
+Source: `src/PressToShape.App/Workspace/HandleLayout.cs:7-13`
+
+The layout the canvas handles are placed for. It follows the app's layout and not the input type: handles are drawn before anything presses them, and what is drawn is what can be grabbed.
+
+**Members**
+
+- `public Desktop` - _(no documentation)_
+- `public Touch` - The tablet layout: handles leave the middle of a shape free and stay apart by the size of a finger.
 
 ## HandleType (enum)
 
@@ -1522,17 +1537,18 @@ What a handle of a mirror axis does.
 
 `internal static class MirrorHandles`
 
-Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:25-142`
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:25-150`
 
 The axes of a mirror on the canvas: where they are drawn, their handles and what a drag does. Pure.
 
 **Members**
 
 - `public double Overhang` - How far an axis runs beyond the mirror on the screen, in pixels. Its handles sit at its ends, clear of the resize handles.
+- `public double TouchOverhang` - PressToShape.App.Workspace.MirrorHandles.Overhang in the touch layout: the rotate handle is PressToShape.App.Workspace.SelectionGeometry.RotateHandleDistance above the frame, so every axis handle stays a finger's grab area further out than it, at any angle of the axis.
 - `public GroupShape? Current(Document document, IEnumerable<Guid> selectedIds, Guid? enteredGroupId)` - The mirror whose axes are shown: the one selected mirror, or the mirror that is entered. null without one.
-- `public ((double X, double Y) From, (double X, double Y) To) Line(GroupShape mirror, int axis, double zoomPercent)` - The ends of an axis as it is drawn, in document units: it covers the box of the mirror and a margin.
-- `public IEnumerable<MirrorHandle> Positions(GroupShape mirror, double zoomPercent)` - The handles of all axes.
-- `public MirrorHandle? Hit(GroupShape mirror, double x, double y, double zoomPercent, double grabPixels)` - The handle within the grab area of the point, or null.
+- `public ((double X, double Y) From, (double X, double Y) To) Line(GroupShape mirror, int axis, double zoomPercent, HandleLayout layout = Desktop)` - The ends of an axis as it is drawn, in document units: it covers the box of the mirror and a margin.
+- `public IEnumerable<MirrorHandle> Positions(GroupShape mirror, double zoomPercent, HandleLayout layout = Desktop)` - The handles of all axes.
+- `public MirrorHandle? Hit(GroupShape mirror, double x, double y, double zoomPercent, double grabPixels, HandleLayout layout = Desktop)` - The handle within the grab area of the point, or null.
 - `public MirrorSettings Move(MirrorSettings settings, int axis, double dx, double dy)` - The settings with the axis moved by the part of the distance that lies across it.
 - `public MirrorSettings Turn(MirrorSettings settings, int axis, double x, double y, bool steps)` - The settings with the axis turned so that its turn handle points to the pointer. It snaps to multiples of 45 degrees when close, and with steps (Shift) it only takes multiples of 15.
 
@@ -2012,7 +2028,7 @@ Which sections of the Properties tab are relevant for a tool.
 
 `internal static class RadiusHandles`
 
-Source: `src/PressToShape.App/Workspace/RadiusHandles.cs:13-147`
+Source: `src/PressToShape.App/Workspace/RadiusHandles.cs:13-166`
 
 Where the four radius handles of a rectangle are and which radius a pointer position means. Pure functions, document units, like PressToShape.App.Workspace.SelectionGeometry. A handle sits inside the rectangle on the diagonal of its corner: it is the same distance (the inset) from both sides of the corner. The inset runs from PressToShape.App.Workspace.RadiusHandles.MinInset screen pixels at radius 0 to half of the shorter side at the largest radius, in a straight line, so a handle never jumps when it is pressed and never lies on the corner resize handle.
 
@@ -2020,11 +2036,13 @@ Where the four radius handles of a rectangle are and which radius a pointer posi
 
 - `public double MinInset` - The inset of a handle at radius 0, in screen pixels.
 - `public double MinSide` - The handles are only shown when the shorter side of the rectangle is at least this long on the screen, in screen pixels.
+- `public double TouchMinSide` - PressToShape.App.Workspace.RadiusHandles.MinSide in the touch layout.
+- `public double TouchCenterClearance` - How close to the middle a handle is drawn in the touch layout, on each axis, in screen pixels: with PressToShape.App.Workspace.RadiusHandles.TouchGrabSize this leaves the middle free, so the rectangle can be moved by it.
 - `public double GrabSize` - The size of the area that grabs a handle with a mouse or a pen, in screen pixels.
 - `public double TouchGrabSize` - The size of the area that grabs a handle with a finger, in screen pixels. Smaller than the grab area of a resize handle, so the corner handle stays reachable.
-- `public bool IsShown(RectangleShape rectangle, double zoomPercent)` - Whether the handles are shown for the rectangle at this zoom: its shorter side is at least PressToShape.App.Workspace.RadiusHandles.MinSide on the screen.
-- `public (double X, double Y) Position(RectangleShape rectangle, Corner corner, double zoomPercent)` - The center of the handle of a corner in document units, with the rotation of the rectangle applied.
-- `public Corner? Hit(RectangleShape rectangle, double x, double y, double zoomPercent, double grabSize = 14)` - The corner whose handle grab area contains the document point, or null. The closest handle wins, then the order top left, top right, bottom right, bottom left.
+- `public bool IsShown(RectangleShape rectangle, double zoomPercent, HandleLayout layout = Desktop)` - Whether the handles are shown for the rectangle at this zoom: its shorter side is at least PressToShape.App.Workspace.RadiusHandles.MinSide on the screen (PressToShape.App.Workspace.RadiusHandles.TouchMinSide in the touch layout).
+- `public (double X, double Y) Position(RectangleShape rectangle, Corner corner, double zoomPercent, HandleLayout layout = Desktop)` - The center of the handle of a corner in document units, with the rotation of the rectangle applied.
+- `public Corner? Hit(RectangleShape rectangle, double x, double y, double zoomPercent, double grabSize = 14, HandleLayout layout = Desktop)` - The corner whose handle grab area contains the document point, or null. The closest handle wins, then the order top left, top right, bottom right, bottom left.
 - `public double GrabOffset(RectangleShape rectangle, Corner corner, double x, double y, double zoomPercent)` - How far the center of the handle is from the pointer along the diagonal, in document units of inset. The pointer may be a few pixels off the handle's center when it presses: pass this to PressToShape.App.Workspace.RadiusHandles.RadiusAt so the handle does not jump.
 - `public double RadiusAt(RectangleShape rectangle, Corner corner, double x, double y, double zoomPercent, double grabOffset)` - The radius a pointer position means for a corner: from 0 to half of the shorter side. Drag with the same grabOffset (from PressToShape.App.Workspace.RadiusHandles.GrabOffset at the press) for the whole drag.
 
@@ -2912,7 +2930,7 @@ The box around the selection, in document units: one shape gives its own (possib
 
 `internal static class SelectionGeometry`
 
-Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:9-147`
+Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:9-154`
 
 Where the selection frame and its handles are, and which handle a point hits. Pure functions, document units.
 
@@ -2924,14 +2942,14 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 - `public SelectionFrame? FrameOf(IReadOnlyList<Shape> shapes)` - The frame of the shapes, or null for none.
 - `public (int X, int Y) Direction(HandleType handle)` - The direction of a handle from the frame center in frame units: (-1, -1) is the top left corner.
 - `public (double X, double Y) HandlePosition(SelectionFrame frame, HandleType handle, double zoomPercent)` - The center of the handle in document units. The handles turn with the frame.
-- `public HandleType? HitHandle(SelectionFrame frame, double x, double y, double zoomPercent, double grabSize = 10)` - The handle whose grab area contains the document point, or null. The closest handle wins, then the priority order. A grab area larger than PressToShape.App.Workspace.SelectionGeometry.GrabSize (for a finger) is limited to a quarter of the shorter side of the frame, so that the handles of a small shape do not cover its middle and the shape can still be moved by it.
+- `public HandleType? HitHandle(SelectionFrame frame, double x, double y, double zoomPercent, double grabSize = 10, HandleLayout layout = Desktop)` - The handle whose grab area contains the document point, or null. The closest handle wins, then the priority order. A grab area larger than PressToShape.App.Workspace.SelectionGeometry.GrabSize (for a finger) is limited to a quarter of the shorter side of the frame, so that the handles of a small shape do not cover its middle and the shape can still be moved by it. In the touch layout a handle is also ignored where the frame center is nearer than the handle, which keeps the middle free on shapes of only a few pixels.
 - `public double HandleDirectionDegrees(HandleType handle, double rotation)` - The direction in which a handle points on the screen, in degrees [0, 360): 0 is right, 90 is down. For choosing a cursor.
 
 ## SelectionOverlay (record)
 
 `internal sealed record SelectionOverlay : IEquatable<SelectionOverlay>`
 
-Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:38-333`
+Source: `src/PressToShape.App/Workspace/SelectionOverlay.cs:38-337`
 
 Everything the canvas draws for the selection, in screen pixels: an outline for every selected shape, the box and handles around the selection, the line to the rotate handle, and the box that is being dragged on empty space.
 
@@ -2961,7 +2979,7 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public IReadOnlyList<ScreenGradient> Gradients { get; init; }` - The gradient handles of the selected shapes (Gradient tool only).
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
-- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None, PaintSlot slot = Fill, int selectedStop = 0, Guid? stopShapeId = null)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
+- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None, PaintSlot slot = Fill, int selectedStop = 0, Guid? stopShapeId = null, HandleLayout handleLayout = Desktop)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
 
 **Relationships**
 

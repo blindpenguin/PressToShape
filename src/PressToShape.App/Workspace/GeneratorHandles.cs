@@ -41,6 +41,11 @@ internal static class GeneratorHandles
     /// <summary>The distance between the two knobs of the track when its ends are at the same place.</summary>
     public const double KnobSpread = 14;
 
+    /// <summary>
+    /// The least distance between the centers of the handles of a circle in the touch layout, in screen pixels: the size of a finger's grab area.
+    /// </summary>
+    public const double TouchSpacing = RadiusHandles.TouchGrabSize;
+
     // Below these sizes on the screen the handles would lie on each other.
     private const double SmallestSpacing = 24;
     private const double SmallestRadius = 24;
@@ -52,7 +57,7 @@ internal static class GeneratorHandles
     private const int OutlineSteps = 90;
 
     /// <summary>The point handles of the generator's layout, in the order in which they win a hit at the same distance.</summary>
-    public static IReadOnlyList<GeneratorHandle> Positions(GroupShape generator, double zoomPercent)
+    public static IReadOnlyList<GeneratorHandle> Positions(GroupShape generator, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         var settings = SettingsOf(generator);
         var scale = zoomPercent / 100;
@@ -79,13 +84,18 @@ internal static class GeneratorHandles
 
                 break;
             case GeneratorLayoutType.Circle:
-                Add(GeneratorHandleType.SpiralRadius, Polar(settings.EndRadius, SpiralKnobAngle(generator, scale)));
-                if (RadiusKnob(settings, scale) is { } radiusKnob)
+                var circle = CircleOf(generator, scale, layout);
+                if (circle.SpiralAngle is { } spiralAngle)
+                {
+                    Add(GeneratorHandleType.SpiralRadius, Polar(settings.EndRadius, spiralAngle));
+                }
+
+                if (circle.Ring is { } radiusKnob)
                 {
                     Add(GeneratorHandleType.Ring, radiusKnob);
                 }
 
-                if (ArcKnobs(generator, scale) is var (startKnob, endKnob))
+                if (circle.Arcs is var (startKnob, endKnob))
                 {
                     Add(GeneratorHandleType.ArcStart, startKnob);
                     Add(GeneratorHandleType.ArcEnd, endKnob);
@@ -141,9 +151,10 @@ internal static class GeneratorHandles
     }
 
     /// <summary>
-    /// The place on the start radius where the spiral knob makes a plain circle again, or <c>null</c> for a plain circle and other layouts.
+    /// The place on the start radius where the spiral knob makes a plain circle again, or <c>null</c> for a plain circle, other layouts and
+    /// while the spiral knob is hidden.
     /// </summary>
-    public static (double X, double Y)? Home(GroupShape generator, double zoomPercent)
+    public static (double X, double Y)? Home(GroupShape generator, double zoomPercent, HandleLayout layout = HandleLayout.Desktop)
     {
         var settings = SettingsOf(generator);
         if (settings.Layout != GeneratorLayoutType.Circle || settings.StartRadius == settings.EndRadius)
@@ -151,7 +162,12 @@ internal static class GeneratorHandles
             return null;
         }
 
-        var (x, y) = Polar(settings.StartRadius, SpiralKnobAngle(generator, zoomPercent / 100));
+        if (CircleOf(generator, zoomPercent / 100, layout).SpiralAngle is not { } angle)
+        {
+            return null;
+        }
+
+        var (x, y) = Polar(settings.StartRadius, angle);
         return ToDocument(settings, x, y);
     }
 
@@ -184,13 +200,14 @@ internal static class GeneratorHandles
     /// Ring and gap are only hit where no copy is drawn, so the copies still move the generator.
     /// </summary>
     /// <param name="grabSize">The size of the grab area in screen pixels.</param>
-    public static GeneratorHandleType? Hit(GroupShape generator, double x, double y, double zoomPercent, double grabSize = RadiusHandles.GrabSize)
+    public static GeneratorHandleType? Hit(
+        GroupShape generator, double x, double y, double zoomPercent, double grabSize = RadiusHandles.GrabSize, HandleLayout layout = HandleLayout.Desktop)
     {
         var settings = SettingsOf(generator);
         var half = grabSize / 2 / (zoomPercent / 100);
         GeneratorHandleType? best = null;
         var bestDistance = double.MaxValue;
-        foreach (var handle in Positions(generator, zoomPercent))
+        foreach (var handle in Positions(generator, zoomPercent, layout))
         {
             var (dx, dy) = PointMath.Rotate(x - handle.X, y - handle.Y, -settings.Angle);
             var distance = PointMath.Length(dx, dy);
@@ -382,9 +399,62 @@ internal static class GeneratorHandles
         return LastAngle(s) + (s.SweepAngle < 0 ? -1 : 1) * Math.Min(along, room);
     }
 
+    // Where the handles of a circle are, in the layout's own coordinates. In the touch layout the spiral knob moves on along the ring and the
+    // radius handle takes another gap until all are a finger apart. Where the circle is too small for that, only the radius handle stays.
+    private static CircleKnobs CircleOf(GroupShape generator, double scale, HandleLayout layout)
+    {
+        var s = SettingsOf(generator);
+        var spiralAngle = SpiralKnobAngle(generator, scale);
+        var ring = RadiusKnob(s, scale);
+        if (layout != HandleLayout.Touch)
+        {
+            return new CircleKnobs(spiralAngle, ring, ArcKnobs(generator, scale, KnobSpread));
+        }
+
+        // On a circle too small even for the radius handle, a knob beside it would cover the whole layout.
+        if (Math.Max(s.StartRadius, s.EndRadius) * scale < SmallestRadius)
+        {
+            return new CircleKnobs(null, ring, null);
+        }
+
+        var arcs = ArcKnobs(generator, scale, TouchSpacing);
+        var taken = new List<(double X, double Y)>(3);
+        if (arcs is var (start, end))
+        {
+            taken.Add(start);
+            taken.Add(end);
+        }
+
+        bool IsFree((double X, double Y) at) =>
+            taken.TrueForAll(other => PointMath.Distance(at.X, at.Y, other.X, other.Y) * scale >= TouchSpacing - 1e-6);
+
+        var direction = s.SweepAngle < 0 ? -1 : 1;
+        for (var further = 0; further <= 180; further++)
+        {
+            var angle = spiralAngle + direction * further;
+            var spiral = Polar(s.EndRadius, angle);
+            if (!IsFree(spiral))
+            {
+                continue;
+            }
+
+            taken.Add(spiral);
+            if (ring is null)
+            {
+                return new CircleKnobs(angle, null, arcs);
+            }
+
+            return RadiusKnob(s, scale, IsFree) is { } freeRing
+                ? new CircleKnobs(angle, freeRing, arcs)
+                : new CircleKnobs(null, ring, null);
+        }
+
+        return new CircleKnobs(null, ring, null);
+    }
+
     // On the ring halfway between two copies, in the gap nearest to the bottom left as it is seen. The gap that closes a full circle is left to
-    // the spiral knob. Null while the ring is too small on the screen.
-    private static (double X, double Y)? RadiusKnob(GeneratorSettings s, double scale)
+    // the spiral knob. Null while the ring is too small on the screen, or when no gap is allowed.
+    private static (double X, double Y)? RadiusKnob(GeneratorSettings s, double scale, Predicate<(double X, double Y)>? isAllowed = null)
     {
         var full = Math.Abs(s.SweepAngle) >= 360;
         var angles = new List<double>();
@@ -401,6 +471,15 @@ internal static class GeneratorHandles
             angles.Add(s.StartAngle + (s.SweepAngle != 0 && !full ? s.SweepAngle / 2 : 180));
         }
 
+        if (isAllowed is not null)
+        {
+            angles.RemoveAll(angle => !isAllowed(Polar(RadiusAt(s, angle), angle)));
+            if (angles.Count == 0)
+            {
+                return null;
+            }
+        }
+
         var best = angles[0];
         var bestDistance = double.MaxValue;
         foreach (var angle in angles)
@@ -414,9 +493,15 @@ internal static class GeneratorHandles
             }
         }
 
-        var part = s.SweepAngle == 0 ? 0 : Math.Clamp((best - s.StartAngle) / s.SweepAngle, 0, 1);
-        var radius = s.StartRadius + (s.EndRadius - s.StartRadius) * part;
+        var radius = RadiusAt(s, best);
         return radius * scale >= SmallestRadius ? Polar(radius, best) : null;
+    }
+
+    // The radius of the ring at an angle: a spiral goes from the start radius to the end radius over its sweep.
+    private static double RadiusAt(GeneratorSettings s, double angle)
+    {
+        var part = s.SweepAngle == 0 ? 0 : Math.Clamp((angle - s.StartAngle) / s.SweepAngle, 0, 1);
+        return s.StartRadius + (s.EndRadius - s.StartRadius) * part;
     }
 
     // The radius of the track at its start and at its end, or null when there is not enough room inside the copies.
@@ -436,9 +521,9 @@ internal static class GeneratorHandles
         return s.StartAngle + s.SweepAngle * part;
     }
 
-    // The knobs lie exactly on the ends of the track. Where those meet, they move apart along it, so that each can be grabbed: into the arc
-    // of a full circle, and away from each other when the arc is empty.
-    private static ((double X, double Y) Start, (double X, double Y) End)? ArcKnobs(GroupShape generator, double scale)
+    // The knobs lie exactly on the ends of the track. Where those are closer than the spread, they move apart along it, so that each can be
+    // grabbed: into the arc of a full circle, and away from each other when the arc is empty.
+    private static ((double X, double Y) Start, (double X, double Y) End)? ArcKnobs(GroupShape generator, double scale, double spread)
     {
         if (TrackRadii(generator, scale) is not var (from, to))
         {
@@ -448,12 +533,16 @@ internal static class GeneratorHandles
         var s = SettingsOf(generator);
         var start = Polar(from, s.StartAngle);
         var end = Polar(to, s.StartAngle + s.SweepAngle);
-        if (PointMath.Distance(start.X, start.Y, end.X, end.Y) * scale >= KnobSpread)
+        if (PointMath.Distance(start.X, start.Y, end.X, end.Y) * scale >= spread)
         {
             return (start, end);
         }
 
-        var aside = KnobSpread / 2 / scale / Math.Max(from, to) * 180 / Math.PI;
+        // Half the spread as a chord of the smaller radius, so the knobs are at least the spread apart in a straight line. The small desktop
+        // spread is taken along the arc, which is nearly the same.
+        var aside = spread == KnobSpread
+            ? spread / 2 / scale / Math.Max(from, to) * 180 / Math.PI
+            : Math.Asin(Math.Min(1, spread / 2 / scale / Math.Min(from, to))) * 180 / Math.PI;
         aside *= (s.SweepAngle < 0 ? -1 : 1) * (Math.Abs(s.SweepAngle) > 180 ? 1 : -1);
         return (Polar(from, s.StartAngle + aside), Polar(to, s.StartAngle + s.SweepAngle - aside));
     }
@@ -501,6 +590,10 @@ internal static class GeneratorHandles
     }
 
     private static (double X, double Y) Polar(double radius, double degrees) => PointMath.Rotate(radius, 0, degrees);
+
+    // A null part is a handle that is not shown.
+    private readonly record struct CircleKnobs(
+        double? SpiralAngle, (double X, double Y)? Ring, ((double X, double Y) Start, (double X, double Y) End)? Arcs);
 
     private static (double X, double Y) ToDocument(GeneratorSettings s, double x, double y)
     {

@@ -40,6 +40,65 @@ public class GeneratorHandlesTests
         return GeneratorHandles.Drag(Make(settings), type, fromX, fromY, toX, toY, 100);
     }
 
+    [Theory]
+    [InlineData(360, 200, 200, 100)]
+    [InlineData(360, 100, 100, 100)]
+    [InlineData(360, 200, 200, 50)]
+    [InlineData(270, 100, 100, 100)]
+    [InlineData(-270, 100, 100, 100)]
+    [InlineData(0, 100, 100, 100)]
+    [InlineData(360, 100, 160, 100)]
+    public void Positions_TouchLayout_KeepsTheCircleHandlesAFingerApart(double sweep, double start, double end, double zoom)
+    {
+        var settings = Circle with { SweepAngle = sweep, StartRadius = start, EndRadius = end };
+
+        var handles = GeneratorHandles.Positions(Make(settings), zoom, HandleLayout.Touch);
+
+        Assert.Equal(4, handles.Count);
+        foreach (var one in handles)
+        {
+            foreach (var other in handles.Where(handle => handle.Type != one.Type))
+            {
+                var distance = Math.Sqrt(Math.Pow(one.X - other.X, 2) + Math.Pow(one.Y - other.Y, 2)) * zoom / 100;
+                Assert.True(distance >= GeneratorHandles.TouchSpacing - 1e-3, $"{one.Type} and {other.Type}: {distance}");
+            }
+        }
+    }
+
+    [Fact]
+    public void Positions_TouchLayoutNoRoomForAll_HasOnlyTheRadiusHandleUntilZoomedIn()
+    {
+        // A short arc with two copies: the only gap is closer than a finger to the ends of the arc.
+        var generator = Make(Circle with { StartRadius = 100, EndRadius = 100, SweepAngle = 30, CircleCount = 2 });
+
+        var small = GeneratorHandles.Positions(generator, 100, HandleLayout.Touch).Select(handle => handle.Type);
+        var zoomed = GeneratorHandles.Positions(generator, 200, HandleLayout.Touch).Select(handle => handle.Type);
+
+        Assert.Equal([GeneratorHandleType.Ring], small);
+        Assert.Equal(4, zoomed.Count());
+    }
+
+    [Fact]
+    public void Positions_TouchLayoutTinyCircle_HasNoSpiralKnob()
+    {
+        var generator = Make(Circle with { StartRadius = 200, EndRadius = 200 });
+
+        Assert.Empty(GeneratorHandles.Positions(generator, 10, HandleLayout.Touch));
+        Assert.Null(GeneratorHandles.Home(Make(Circle with { StartRadius = 100, EndRadius = 200 }), 10, HandleLayout.Touch));
+    }
+
+    [Fact]
+    public void Drag_TouchLayoutSpreadHandle_PressWithoutMoveChangesNothing()
+    {
+        var settings = Circle with { StartRadius = 100, EndRadius = 100, SweepAngle = 270 };
+        var generator = Make(settings);
+
+        foreach (var handle in GeneratorHandles.Positions(generator, 100, HandleLayout.Touch))
+        {
+            Assert.Equal(settings, GeneratorHandles.Drag(generator, handle.Type, handle.X, handle.Y, handle.X, handle.Y, 100));
+        }
+    }
+
     [Fact]
     public void Positions_Grid_HasOnlyTheSpacingPills()
     {
