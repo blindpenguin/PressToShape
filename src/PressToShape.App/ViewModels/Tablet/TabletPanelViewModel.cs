@@ -9,8 +9,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
 /// The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while
-/// it is open. A toolbar icon toggles it. The shown tab is kept in <see cref="InspectorViewModel.SelectedTab"/>, as on the desktop. There is
-/// no Assets panel on the tablet until Assets has content.
+/// it is open. A toolbar icon toggles it. The shown tab is kept in <see cref="InspectorViewModel.SelectedTab"/>, as on the desktop.
 /// </summary>
 internal sealed partial class TabletPanelViewModel : LocalizedViewModel
 {
@@ -49,17 +48,9 @@ internal sealed partial class TabletPanelViewModel : LocalizedViewModel
         _ => string.Empty,
     };
 
-    /// <summary>
-    /// The icon of a tab was tapped. The panel opens with that tab, shows it if another one was open, or closes if it was the open one.
-    /// The Assets tab is not offered and is ignored.
-    /// </summary>
+    /// <summary>The icon of a tab was tapped. The panel opens with that tab, shows it if another one was open, or closes if it was the open one.</summary>
     public void Toggle(InspectorTab tab)
     {
-        if (tab == InspectorTab.Assets)
-        {
-            return;
-        }
-
         if (OpenTab == tab)
         {
             Close();
@@ -69,14 +60,9 @@ internal sealed partial class TabletPanelViewModel : LocalizedViewModel
         Open(tab);
     }
 
-    /// <summary>Opens the panel with a tab, or shows that tab if another one is open. Unlike <see cref="Toggle"/> it never closes. Assets is ignored.</summary>
+    /// <summary>Opens the panel with a tab, or shows that tab if another one is open. Unlike <see cref="Toggle"/> it never closes.</summary>
     public void Open(InspectorTab tab)
     {
-        if (tab == InspectorTab.Assets)
-        {
-            return;
-        }
-
         Inspector.ShowTab(tab);
         OpenTab = tab;
     }

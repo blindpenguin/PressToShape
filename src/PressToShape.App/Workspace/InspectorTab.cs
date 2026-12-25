@@ -5,6 +5,5 @@ internal enum InspectorTab
 {
     Properties,
     Layers,
-    Assets,
     History,
 }

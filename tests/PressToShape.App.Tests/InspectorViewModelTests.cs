@@ -25,7 +25,7 @@ public class InspectorViewModelTests
         inspector.ShowTab(InspectorTab.History);
 
         Assert.Equal(InspectorTab.History, inspector.SelectedTab);
-        Assert.Equal(2, inspector.SelectedTabIndex);
+        Assert.Equal(1, inspector.SelectedTabIndex);
     }
 
     [Fact]
@@ -33,23 +33,23 @@ public class InspectorViewModelTests
     {
         var inspector = new InspectorViewModel(new EditorState(), FakeLocalizer.Create());
 
-        inspector.SelectedTabIndex = 2;
+        inspector.SelectedTabIndex = 1;
 
         Assert.Equal(InspectorTab.History, inspector.SelectedTab);
     }
 
     [Theory]
     [InlineData(-1)]
-    [InlineData(3)]
+    [InlineData(2)]
     [InlineData(99)]
     public void OutOfRangeIndex_IsIgnored(int index)
     {
         var inspector = new InspectorViewModel(new EditorState(), FakeLocalizer.Create());
-        inspector.ShowTab(InspectorTab.Assets);
+        inspector.ShowTab(InspectorTab.History);
 
         inspector.SelectedTabIndex = index;
 
-        Assert.Equal(InspectorTab.Assets, inspector.SelectedTab);
+        Assert.Equal(InspectorTab.History, inspector.SelectedTab);
     }
 
     [Fact]
@@ -65,11 +65,10 @@ public class InspectorViewModelTests
     }
 
     [Fact]
-    public void Assets_ShowAnEmptyStateMessage_AndHistoryListsTheStartState()
+    public void History_ListsTheStartState()
     {
         var inspector = new InspectorViewModel(new EditorState(), FakeLocalizer.Create());
 
-        Assert.Equal("No assets yet", inspector.Assets.Message);
         Assert.Equal("Start", Assert.Single(inspector.History.Items).Name);
     }
 
@@ -137,20 +136,5 @@ public class InspectorViewModelTests
 
         Assert.True(properties.HasSelection);
         Assert.False(properties.ShowNothingSelectedHint);
-    }
-
-    [Fact]
-    public void PlaceholderPanels_AreTranslated_AndRefreshOnLanguageChange()
-    {
-        var localizer = FakeLocalizer.Create("en", new Dictionary<string, string>
-        {
-            ["No assets yet"] = "Noch keine Assets",
-        });
-        var inspector = new InspectorViewModel(new EditorState(), localizer);
-        Assert.Equal("No assets yet", inspector.Assets.Message);
-
-        localizer.SetLanguage("de");
-
-        Assert.Equal("Noch keine Assets", inspector.Assets.Message);
     }
 }

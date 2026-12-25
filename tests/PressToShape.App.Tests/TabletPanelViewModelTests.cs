@@ -62,27 +62,6 @@ public class TabletPanelViewModelTests
     }
 
     [Fact]
-    public void Toggle_Assets_IsIgnored()
-    {
-        var panel = Make(out _);
-
-        panel.Toggle(InspectorTab.Assets);
-
-        Assert.False(panel.IsOpen);
-    }
-
-    [Fact]
-    public void Toggle_Assets_WhileOpen_KeepsTheOpenTab()
-    {
-        var panel = Make(out _);
-        panel.Toggle(InspectorTab.Layers);
-
-        panel.Toggle(InspectorTab.Assets);
-
-        Assert.Equal(InspectorTab.Layers, panel.OpenTab);
-    }
-
-    [Fact]
     public void Open_WhenClosed_OpensTheTab()
     {
         var panel = Make(out var shell);
@@ -115,16 +94,6 @@ public class TabletPanelViewModelTests
 
         Assert.True(panel.IsOpen);
         Assert.Equal(InspectorTab.Properties, panel.OpenTab);
-    }
-
-    [Fact]
-    public void Open_Assets_IsIgnored()
-    {
-        var panel = Make(out _);
-
-        panel.Open(InspectorTab.Assets);
-
-        Assert.False(panel.IsOpen);
     }
 
     [Fact]

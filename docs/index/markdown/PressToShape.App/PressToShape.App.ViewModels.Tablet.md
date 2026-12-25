@@ -218,9 +218,9 @@ The small color swatch at the bottom of the tablet tool column: the fill in the 
 
 `internal partial sealed class TabletPanelViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:15-95`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-81`
 
-The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop. There is no Assets panel on the tablet until Assets has content.
+The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop.
 
 **Members**
 
@@ -230,8 +230,8 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 - `public bool IsOpen { get; }` - _(no documentation)_
 - `public object? Content { get; }` - The view model of the open tab. The view shows it through the view locator.
 - `public string Title { get; }` - The translated name of the open tab.
-- `public void Toggle(InspectorTab tab)` - The icon of a tab was tapped. The panel opens with that tab, shows it if another one was open, or closes if it was the open one. The Assets tab is not offered and is ignored.
-- `public void Open(InspectorTab tab)` - Opens the panel with a tab, or shows that tab if another one is open. Unlike PressToShape.App.ViewModels.Tablet.TabletPanelViewModel.Toggle it never closes. Assets is ignored.
+- `public void Toggle(InspectorTab tab)` - The icon of a tab was tapped. The panel opens with that tab, shows it if another one was open, or closes if it was the open one.
+- `public void Open(InspectorTab tab)` - Opens the panel with a tab, or shows that tab if another one is open. Unlike PressToShape.App.ViewModels.Tablet.TabletPanelViewModel.Toggle it never closes.
 - `public void Close()` - Closes the panel. A number field that is still being typed in is applied first.
 
 **Relationships**

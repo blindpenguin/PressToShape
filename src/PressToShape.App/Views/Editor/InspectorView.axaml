@@ -25,9 +25,6 @@
             <TabItem Header="{loc:T 'Layers'}" AutomationProperties.Name="{loc:T 'Layers tab'}">
                 <ContentControl Content="{Binding Layers}" />
             </TabItem>
-            <TabItem Header="{loc:T 'Assets'}" AutomationProperties.Name="{loc:T 'Assets tab'}">
-                <ContentControl Content="{Binding Assets}" />
-            </TabItem>
             <TabItem Header="{loc:T 'History'}" AutomationProperties.Name="{loc:T 'History tab'}">
                 <ContentControl Content="{Binding History}" />
             </TabItem>

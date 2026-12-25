@@ -118,7 +118,6 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
-- Injected into `PressToShape.App.ViewModels.Editor.PlaceholderPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RecoveryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RingMenuViewModel`

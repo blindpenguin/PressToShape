@@ -43,8 +43,8 @@
 - `vm:FontFamilyItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:133
 - `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:257
 - `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:301
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:378
-- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:510
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:372
+- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:504
 - `vm:RecoveryEntryViewModel` at src/PressToShape.App/Views/Editor/RecoveryView.axaml:23
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Editor/SettingsView.axaml:20
 - `vm:ToolItemViewModel` at src/PressToShape.App/Views/Editor/ToolboxView.axaml:15
@@ -59,8 +59,7 @@
 XAML places that show a view model through a content control, so the view is chosen at run time. These links are `inferred`.
 
 - src/PressToShape.App/Views/Editor/InspectorView.axaml:26 shows `LayersViewModel` as `LayersView` (inferred)
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:29 shows `PlaceholderPanelViewModel` as `PlaceholderPanelView` (inferred)
-- src/PressToShape.App/Views/Editor/InspectorView.axaml:32 shows `HistoryViewModel` as `HistoryView` (inferred)
+- src/PressToShape.App/Views/Editor/InspectorView.axaml:29 shows `HistoryViewModel` as `HistoryView` (inferred)
 
 ## Navigation
 

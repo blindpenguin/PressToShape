@@ -11,13 +11,13 @@ PressToShape is in development. These are things you might expect that are not t
 
 ## Appearance
 
-- Stroke cap, join, alignment and dashes cannot be changed.
+- No dashed strokes, and the stroke cannot be moved to the inside or outside of an outline.
 - No arrowheads, patterns, blend modes, blur or drop shadow.
 - One fill and one stroke per object.
 
 ## Paths
 
-- **Stroke to Path** and **Simplify** do not work yet.
+- A stroke cannot be turned into a path, and a path cannot be simplified.
 - No offset path and no tracing of pictures.
 
 ## Text
@@ -28,5 +28,5 @@ PressToShape is in development. These are things you might expect that are not t
 
 - One artboard per document. Its size is set when the document is made and cannot be changed afterwards.
 - Pixels are the only unit in the editor.
-- No SVG import, no PNG or PDF export, and no pictures (raster images) in a drawing.
-- The **Assets** tab is empty.
+- No SVG import and no pictures (raster images) in a drawing.
+- No symbols or reusable assets.

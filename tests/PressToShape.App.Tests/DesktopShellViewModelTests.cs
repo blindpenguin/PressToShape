@@ -188,7 +188,6 @@ public class DesktopShellViewModelTests
             ["Select"] = "Auswählen",
             ["Undo"] = "Rückgängig",
             ["Nothing selected"] = "Nichts ausgewählt",
-            ["No assets yet"] = "Noch keine Assets",
         });
         var shell = new DesktopShellViewModel(new FakeShutdown(), localizer, TestFileServices.Create());
 
@@ -198,7 +197,6 @@ public class DesktopShellViewModelTests
         Assert.Equal("Auswählen", shell.Toolbox.Tools[0].Name);
         Assert.Equal("Rückgängig", shell.Toolbar.HistoryActions[0].Name);
         Assert.Equal("Nichts ausgewählt", shell.StatusBar.SelectionSummary);
-        Assert.Equal("Noch keine Assets", shell.Inspector.Assets.Message);
     }
 
     [Fact]

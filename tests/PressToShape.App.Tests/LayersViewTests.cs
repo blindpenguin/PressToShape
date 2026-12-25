@@ -148,7 +148,7 @@ public class LayersViewTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.Single(view.GetVisualDescendants().OfType<LayersView>());
-        Assert.Equal(3, view.GetVisualDescendants().OfType<TabItem>().Count());
+        Assert.Equal(2, view.GetVisualDescendants().OfType<TabItem>().Count());
 
         window.Close();
     });

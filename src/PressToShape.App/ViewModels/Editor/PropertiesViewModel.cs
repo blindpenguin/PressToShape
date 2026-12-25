@@ -53,7 +53,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         ObjectMenuCommands? objectCommands = null,
         GeneratorEditor? generators = null,
         MirrorEditor? mirrors = null,
-        MaskEditor? masks = null)
+        MaskEditor? masks = null,
+        MaskMenuCommands? maskCommands = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -101,6 +102,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);
         Mirror = mirrors is null ? null : new MirrorPanelViewModel(_state, mirrors, localizer);
         Mask = masks is null ? null : new MaskPanelViewModel(_state, masks, localizer);
+        MaskCommands = maskCommands ?? MaskMenuCommands.Disabled;
 
         BrushWidth = new NumberFieldViewModel(localizer, BrushPreferences.MinWidth, BrushPreferences.MaxWidth, value => _state.Brush.Width = value);
         BrushSmoothing = new NumberFieldViewModel(localizer, 0, BrushPreferences.MaxSmoothing, value => _state.Brush.Smoothing = value);
@@ -178,6 +180,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     /// <summary>The settings of a selected mask group. <c>null</c> without an editor for masks.</summary>
     public MaskPanelViewModel? Mask { get; }
+
+    /// <summary>The mask commands behind the Mask button of the quick actions, shared with the menus.</summary>
+    public MaskMenuCommands MaskCommands { get; }
 
     public bool ShowMask => Sections.HasFlag(PropertiesSection.Appearance) && Mask?.IsShown == true;
 

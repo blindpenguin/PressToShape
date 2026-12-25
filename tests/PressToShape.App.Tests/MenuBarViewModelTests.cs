@@ -154,7 +154,7 @@ public class MenuBarViewModelTests
         {
             "New", "Open…", "Save", "Save As…", "Export…",
             "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)",
-            "Properties", "Layers", "Assets", "History",
+            "Properties", "Layers", "History",
             "English", "Deutsch",
             "Add Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel",
             "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides",
@@ -239,15 +239,6 @@ public class MenuBarViewModelTests
         Assert.True(reverse.IsEnabled);
         Assert.Equal(1, f.PathCommandsByName["convert"].Executions);
         Assert.Equal(1, f.PathCommandsByName["reverse"].Executions);
-    }
-
-    [Fact]
-    public void PathMenu_StrokeToPathAndSimplify_StayDisabledPlaceholders()
-    {
-        var f = new Fixture();
-
-        Assert.False(Find(f, "Stroke to Path").IsEnabled);
-        Assert.False(Find(f, "Simplify").IsEnabled);
     }
 
     [Fact]
@@ -383,10 +374,9 @@ public class MenuBarViewModelTests
 
         Find(f, "Layers").Command!.Execute(null);
         Find(f, "History").Command!.Execute(null);
-        Find(f, "Assets").Command!.Execute(null);
 
         Assert.Equal(
-            new[] { InspectorTab.Layers, InspectorTab.History, InspectorTab.Assets },
+            new[] { InspectorTab.Layers, InspectorTab.History },
             f.ShownTabs);
     }
 

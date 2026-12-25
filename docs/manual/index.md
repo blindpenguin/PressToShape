@@ -9,7 +9,7 @@ The window has these parts:
 - the **menu** and the **toolbar** at the top,
 - the **tools** at the far left, next to the **Properties** panel for what is selected,
 - the **canvas** with its rulers in the middle,
-- the **Layers**, **Assets** and **History** tabs on the right,
+- the **Layers** and **History** tabs on the right,
 - the **status bar** with the view switches and the zoom at the bottom.
 
 Start with [Getting started](getting-started.md), or use the navigation and the search to find a topic.

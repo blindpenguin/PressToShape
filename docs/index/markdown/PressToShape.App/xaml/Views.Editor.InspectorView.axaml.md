@@ -13,8 +13,7 @@ Class: `PressToShape.App.Views.Editor.InspectorView`.
 
 - line 18: TabControl.SelectedIndex = Binding `SelectedTabIndex` -> `P:PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTabIndex` (verified)
 - line 26: ContentControl.Content = Binding `Layers` -> `P:PressToShape.App.ViewModels.Editor.InspectorViewModel.Layers` (verified)
-- line 29: ContentControl.Content = Binding `Assets` -> `P:PressToShape.App.ViewModels.Editor.InspectorViewModel.Assets` (verified)
-- line 32: ContentControl.Content = Binding `History` -> `P:PressToShape.App.ViewModels.Editor.InspectorViewModel.History` (verified)
+- line 29: ContentControl.Content = Binding `History` -> `P:PressToShape.App.ViewModels.Editor.InspectorViewModel.History` (verified)
 
 ## Resource references
 

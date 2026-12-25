@@ -1228,7 +1228,7 @@ The device that made a pointer event.
 
 `internal enum InspectorTab`
 
-Source: `src/PressToShape.App/Workspace/InspectorTab.cs:4-10`
+Source: `src/PressToShape.App/Workspace/InspectorTab.cs:4-9`
 
 The tabs of the inspector panel.
 
@@ -1236,7 +1236,6 @@ The tabs of the inspector panel.
 
 - `public Properties` - _(no documentation)_
 - `public Layers` - _(no documentation)_
-- `public Assets` - _(no documentation)_
 - `public History` - _(no documentation)_
 
 ## KeyboardInset (class)

@@ -110,7 +110,15 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             DistributeHorizontallyCommand,
             DistributeVerticallyCommand);
 
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks);
+        MaskCommands = new MaskMenuCommands(
+            MakeClippingMaskCommand,
+            MakeOpacityMaskCommand,
+            MakeClipGroupCommand,
+            AddToMaskCommand,
+            RemoveFromMaskCommand,
+            ReleaseMaskCommand);
+
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks, MaskCommands);
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,
@@ -160,13 +168,6 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             SwapMirrorSecondCommand,
             ExpandMirrorCommand,
             ReleaseMirrorCommand);
-        MaskCommands = new MaskMenuCommands(
-            MakeClippingMaskCommand,
-            MakeOpacityMaskCommand,
-            MakeClipGroupCommand,
-            AddToMaskCommand,
-            RemoveFromMaskCommand,
-            ReleaseMaskCommand);
 
         LayerCommands = new LayerMenuCommands(LayerEditing);
 

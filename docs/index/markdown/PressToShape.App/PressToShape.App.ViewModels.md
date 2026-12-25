@@ -34,7 +34,6 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
-- Inherited by `PressToShape.App.ViewModels.Editor.PlaceholderPanelViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.RecoveryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.RingMenuViewModel`

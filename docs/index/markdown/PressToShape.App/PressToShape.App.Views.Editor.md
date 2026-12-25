@@ -295,19 +295,6 @@ The brush of a swatch for a color or a gradient.
 - `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 - `public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 
-## PlaceholderPanelView (class)
-
-`public partial class PlaceholderPanelView : UserControl`
-
-Source: `src/PressToShape.App/Views/Editor/PlaceholderPanelView.axaml.cs:5-11`
-
-_(no documentation)_
-
-**Members**
-
-- `public PlaceholderPanelView()` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
-
 ## PropertiesView (class)
 
 `public partial class PropertiesView : UserControl`
@@ -327,6 +314,7 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal HexColorBox StrokeHexBox` _(generated)_ - _(no documentation)_
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
+- `internal Button MaskButton` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## RecoveryView (class)

@@ -1962,7 +1962,7 @@ _(no documentation)_
 
 `public class DesktopShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-972`
+Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-970`
 
 _(no documentation)_
 
@@ -3748,7 +3748,7 @@ _(no documentation)_
 
 `public class InspectorViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:9-156`
+Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:9-140`
 
 _(no documentation)_
 
@@ -3759,13 +3759,12 @@ _(no documentation)_
 - `public void SettingTheIndex_SelectsTheTab()` - _(no documentation)_
 - `public void OutOfRangeIndex_IsIgnored(int index)` - _(no documentation)_
 - `public void TabChange_RaisesIndexNotification()` - _(no documentation)_
-- `public void Assets_ShowAnEmptyStateMessage_AndHistoryListsTheStartState()` - _(no documentation)_
+- `public void History_ListsTheStartState()` - _(no documentation)_
 - `public void History_FollowsTheEditorState()` - _(no documentation)_
 - `public void Properties_Sections_HaveMockupDefaults()` - _(no documentation)_
 - `public void Properties_SectionsCanBeToggled()` - _(no documentation)_
 - `public void Properties_CommandSections_FollowTheSwitch(bool offered)` - _(no documentation)_
 - `public void Properties_FollowSelectionState()` - _(no documentation)_
-- `public void PlaceholderPanels_AreTranslated_AndRefreshOnLanguageChange()` - _(no documentation)_
 
 ## KeyboardInsetTests (class)
 
@@ -4456,7 +4455,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-784`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-774`
 
 _(no documentation)_
 
@@ -4468,7 +4467,6 @@ _(no documentation)_
 - `public void TextMenu_ConvertTextToPath_FollowsItsCommandAndRunsIt()` - _(no documentation)_
 - `public void TextMenu_FontAndCharacterPanel_ShowTheHiddenPropertiesPanel(string header)` - _(no documentation)_
 - `public void PathMenu_ConvertAndReverse_FollowTheirCommands_AndConvertShowsItsShortcut()` - _(no documentation)_
-- `public void PathMenu_StrokeToPathAndSimplify_StayDisabledPlaceholders()` - _(no documentation)_
 - `public void LayerMenu_HasTheLayerCommandsInOrder()` - _(no documentation)_
 - `public void LayerMenu_InOneLayerDocument_OnlyAddAndDuplicateAreEnabled()` - _(no documentation)_
 - `public void LayerMenu_AddLayer_RunsTheCommandAndEnablesTheOthers()` - _(no documentation)_
@@ -4523,6 +4521,21 @@ _(no documentation)_
 - `public void ObjectMenu_TransformAndAlignItems_RunTheirCommandAndFollowItsState(string header, string command, string? gesture)` - _(no documentation)_
 - `public void ObjectMenu_AlignSubmenu_HasTheSixAlignAndTheTwoDistributeItems()` - _(no documentation)_
 - `public void ObjectMenu_AlignSubmenu_SitsRightAfterTransform()` - _(no documentation)_
+
+## MenuCompletenessTests (class)
+
+`public class MenuCompletenessTests`
+
+Source: `tests/PressToShape.App.Tests/MenuCompletenessTests.cs:11-57`
+
+_(no documentation)_
+
+**Members**
+
+- `public void DesktopMenuBar_EveryEntry_HasACommand()` - _(no documentation)_
+- `public void TabletOverflowMenu_EveryEntry_HasACommand()` - _(no documentation)_
+- `public void DesktopMenuBar_HasNoStraySeparators()` - _(no documentation)_
+- `public void TabletOverflowMenu_HasNoStraySeparators()` - _(no documentation)_
 
 ## MenuItemViewModelTests (class)
 
@@ -5610,6 +5623,18 @@ _(no documentation)_
 - `public void CornersSection_ViewModelChange_UpdatesTheText()` - _(no documentation)_
 - `public void CornersSection_LinkToggle_IsBoundToTheSharedState()` - _(no documentation)_
 - `public void CornersSection_OnTheTabletLayout_IsStillShown()` - _(no documentation)_
+
+## PropertiesViewMaskButtonTests (class)
+
+`public class PropertiesViewMaskButtonTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewMaskButtonTests.cs:12-42`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MaskButton_OpensTheMaskCommandsOfTheShell()` - _(no documentation)_
 
 ## PropertiesViewModelBrushTests (class)
 
@@ -7179,7 +7204,7 @@ _(no documentation)_
 
 `public class TabletPanelViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletPanelViewModelTests.cs:9-195`
+Source: `tests/PressToShape.App.Tests/TabletPanelViewModelTests.cs:9-164`
 
 _(no documentation)_
 
@@ -7189,12 +7214,9 @@ _(no documentation)_
 - `public void Toggle_WhenClosed_OpensTheTab()` - _(no documentation)_
 - `public void Toggle_TheOpenTab_ClosesThePanel()` - _(no documentation)_
 - `public void Toggle_AnotherTab_SwitchesTheContentAndStaysOpen()` - _(no documentation)_
-- `public void Toggle_Assets_IsIgnored()` - _(no documentation)_
-- `public void Toggle_Assets_WhileOpen_KeepsTheOpenTab()` - _(no documentation)_
 - `public void Open_WhenClosed_OpensTheTab()` - _(no documentation)_
 - `public void Open_AnotherTab_Switches()` - _(no documentation)_
 - `public void Open_TheOpenTab_KeepsItOpen()` - _(no documentation)_
-- `public void Open_Assets_IsIgnored()` - _(no documentation)_
 - `public void Title_FollowsTheTabAndTheLanguage()` - _(no documentation)_
 - `public void PropertyChanged_IsRaisedForOpenStateContentAndTitle()` - _(no documentation)_
 - `public void Close_AppliesAFieldThatIsStillBeingTypedIn()` - _(no documentation)_

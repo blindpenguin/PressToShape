@@ -884,16 +884,15 @@ State of the History tab: the start state and one row per step, oldest first. Th
 
 `internal partial sealed class InspectorViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:12-65`
+Source: `src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:11-62`
 
 State of the inspector: the selected tab and the view models of its tabs.
 
 **Members**
 
-- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null)` - _(no documentation)_
+- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)` - _(no documentation)_
 - `public PropertiesViewModel Properties { get; }` - _(no documentation)_
 - `public LayersViewModel Layers { get; }` - _(no documentation)_
-- `public PlaceholderPanelViewModel Assets { get; }` - _(no documentation)_
 - `public HistoryViewModel History { get; }` - _(no documentation)_
 - `public InspectorTab SelectedTab { get; set; }` - _(no documentation)_
 - `public int SelectedTabIndex { get; set; }` - The selected tab as an index, for binding to the tab strip of the desktop inspector, which starts at Layers: Properties has its own panel there. Out-of-range values are ignored.
@@ -903,6 +902,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
@@ -1033,6 +1033,8 @@ What the items of the Mask menu do. A command is disabled while it cannot run.
 **Relationships**
 
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 
 ## MaskPanelViewModel (class)
@@ -1476,25 +1478,6 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
 
-## PlaceholderPanelViewModel (class)
-
-`internal sealed class PlaceholderPanelViewModel : LocalizedViewModel`
-
-Source: `src/PressToShape.App/ViewModels/Editor/PlaceholderPanelViewModel.cs:6-21`
-
-An inspector tab that only shows an empty-state message (Assets). Title and message are message ids.
-
-**Members**
-
-- `public PlaceholderPanelViewModel(ILocalizer localizer, string title, string message)` - _(no documentation)_
-- `public string Title { get; }` - _(no documentation)_
-- `public string Message { get; }` - _(no documentation)_
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
-- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
-
 ## PreviewState (enum)
 
 `internal enum PreviewState`
@@ -1589,7 +1572,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsSharpJoin { get; }` - _(no documentation)_
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
-- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null)` - _(no documentation)_
+- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)` - _(no documentation)_
 - `public bool IsRoundJoin { get; }` - _(no documentation)_
 - `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
 - `public bool IsBevelJoin { get; }` - _(no documentation)_
@@ -1625,6 +1608,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public MirrorPanelViewModel? Mirror { get; }` - The settings of a selected mirror. null without an editor for mirrors.
 - `public bool ShowMirror { get; }` - _(no documentation)_
 - `public MaskPanelViewModel? Mask { get; }` - The settings of a selected mask group. null without an editor for masks.
+- `public MaskMenuCommands MaskCommands { get; }` - The mask commands behind the Mask button of the quick actions, shared with the menus.
 - `public bool ShowMask { get; }` - _(no documentation)_
 - `public bool ShowFillAndStroke { get; }` - A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it.
 - `public bool ShowTransform { get; }` - _(no documentation)_
@@ -1644,9 +1628,9 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool KeepProportions { get; set; }` - _(no documentation)_
 - `public bool IsTransformExpanded { get; set; }` - _(no documentation)_
 - `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public bool IsPathExpanded { get; set; }` - _(no documentation)_
 - `public bool IsLiveShapeExpanded { get; set; }` - _(no documentation)_
-- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
@@ -1659,6 +1643,7 @@ The Brush section: the settings of the tool, which never change the document.
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`

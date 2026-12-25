@@ -33,9 +33,6 @@ msgstr "_Speichern"
 msgid "Save _As…"
 msgstr "Speichern _unter…"
 
-msgid "_Document Settings…"
-msgstr "_Dokumenteinstellungen…"
-
 msgid "_Quit"
 msgstr "_Beenden"
 
@@ -183,9 +180,6 @@ msgstr "_Pfad"
 msgid "_Convert Object to Path"
 msgstr "Objekt in _Pfad umwandeln"
 
-msgid "_Stroke to Path"
-msgstr "_Kontur in Pfad umwandeln"
-
 msgid "Com_bine"
 msgstr "Ko_mbinieren"
 
@@ -206,9 +200,6 @@ msgstr "_Exklusion"
 
 msgid "_Reverse Direction"
 msgstr "_Richtung umkehren"
-
-msgid "Si_mplify"
-msgstr "Verein_fachen"
 
 msgid "_Text"
 msgstr "_Text"
@@ -266,9 +257,6 @@ msgstr "_Eigenschaften"
 
 msgid "_Layers"
 msgstr "E_benen"
-
-msgid "_Assets"
-msgstr "_Assets"
 
 msgid "_History"
 msgstr "_Verlauf"
@@ -332,12 +320,6 @@ msgstr "Verteilen"
 
 msgid "Export"
 msgstr "Exportieren"
-
-msgid "Assets"
-msgstr "Assets"
-
-msgid "No assets yet"
-msgstr "Noch keine Assets"
 
 msgid "History"
 msgstr "Verlauf"
@@ -471,9 +453,6 @@ msgstr "Inhalt ein- oder ausblenden"
 msgid "Object name"
 msgstr "Objektname"
 
-msgid "Assets tab"
-msgstr "Reiter Assets"
-
 msgid "History tab"
 msgstr "Reiter Verlauf"
 
@@ -515,12 +494,6 @@ msgstr "Linienenden"
 
 msgid "Stroke join"
 msgstr "Linienecken"
-
-msgid "Stroke alignment"
-msgstr "Konturausrichtung"
-
-msgid "Dashes"
-msgstr "Strichmuster"
 
 msgid "Opacity"
 msgstr "Deckkraft"

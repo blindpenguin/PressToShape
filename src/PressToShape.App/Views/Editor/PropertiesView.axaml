@@ -357,12 +357,6 @@
                                     <controls:StrokeStyleIcon Value="{Binding StrokeJoinValue}" Foreground="{DynamicResource TextPrimaryBrush}" Guide="{DynamicResource AppAccentBrush}"
                                                               Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                                 </Button>
-                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke alignment'}" AutomationProperties.Name="{loc:T 'Stroke alignment'}">
-                                    <materialIcons:MaterialIcon Kind="FormatLineStyle" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                                </Button>
-                                <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Dashes'}" AutomationProperties.Name="{loc:T 'Dashes'}">
-                                    <materialIcons:MaterialIcon Kind="Equal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                                </Button>
                             </StackPanel>
 
                             <local:GradientView Grid.Row="4" Grid.ColumnSpan="3" DataContext="{Binding Gradient}" />
@@ -550,8 +544,16 @@
                                 ToolTip.Tip="{loc:T 'Ungroup'}" AutomationProperties.Name="{loc:T 'Ungroup'}">
                             <materialIcons:MaterialIcon Kind="Ungroup" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                         </Button>
-                        <Button Classes="icon"
+                        <Button x:Name="MaskButton" Classes="icon"
                                 ToolTip.Tip="{loc:T 'Mask'}" AutomationProperties.Name="{loc:T 'Mask'}">
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="{loc:T 'Make _Clipping Mask'}" Command="{Binding MaskCommands.MakeClipping}" />
+                                    <MenuItem Header="{loc:T 'Make _Opacity Mask'}" Command="{Binding MaskCommands.MakeOpacity}" />
+                                    <MenuItem Header="{loc:T 'Clip to _Bottom Shape'}" Command="{Binding MaskCommands.MakeClipGroup}" />
+                                    <MenuItem Header="{loc:T 'Re_lease Mask'}" Command="{Binding MaskCommands.Release}" />
+                                </MenuFlyout>
+                            </Button.Flyout>
                             <materialIcons:MaterialIcon Kind="DramaMasks" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                         </Button>
                     </StackPanel>
