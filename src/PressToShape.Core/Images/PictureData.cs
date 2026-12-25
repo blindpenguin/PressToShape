@@ -25,6 +25,22 @@ public sealed class PictureData : IEquatable<PictureData>
     }
 
     /// <summary>The SHA-256 of <see cref="Bytes"/> in lower case hex.</summary>
+    // A picture that a file named but did not hold.
+    private PictureData(string hash)
+    {
+        Format = PictureFormat.Png;
+        Width = 1;
+        Height = 1;
+        Bytes = [];
+        Hash = hash;
+        IsMissing = true;
+    }
+
+    /// <summary>
+    /// Whether the data is lost: the file it came from had none, or damaged data. The image keeps its place and shows a placeholder.
+    /// </summary>
+    public bool IsMissing { get; }
+
     public string Hash { get; }
 
     public PictureFormat Format { get; }
@@ -50,7 +66,16 @@ public sealed class PictureData : IEquatable<PictureData>
             ? new PictureData(header, [.. bytes])
             : null;
 
-    public bool Equals(PictureData? other) => ReferenceEquals(this, other) || (other is not null && other.Hash == Hash);
+    /// <summary>The picture of an image whose data is lost. It has no bytes and no real size.</summary>
+    /// <param name="hash">The id the file gave the picture, which is kept when the drawing is saved.</param>
+    public static PictureData Missing(string hash)
+    {
+        ArgumentNullException.ThrowIfNull(hash);
+        return new PictureData(hash);
+    }
+
+    // A lost picture is not equal to the same picture with its data, which must not be replaced by it.
+    public bool Equals(PictureData? other) => ReferenceEquals(this, other) || (other is not null && other.Hash == Hash && other.IsMissing == IsMissing);
 
     public override bool Equals(object? obj) => Equals(obj as PictureData);
 

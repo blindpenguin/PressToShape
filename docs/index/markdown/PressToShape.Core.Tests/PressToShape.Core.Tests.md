@@ -341,3 +341,18 @@ _(no documentation)_
 - `public void Stops_WrongCount_Throws(int count)` - _(no documentation)_
 - `public void Stops_BadPosition_Throws(double position)` - _(no documentation)_
 - `public void Focal_OutsideEllipse_ThrowsAndCanBeClamped()` - _(no documentation)_
+
+## ProjectFileContent (class)
+
+`internal static class ProjectFileContent`
+
+Source: `tests/PressToShape.Core.Tests/ProjectFileContent.cs:8-48`
+
+The JSON inside a written project file, and a project file around a changed JSON.
+
+**Members**
+
+- `public string Json(byte[] file)` - _(no documentation)_
+- `public (string Name, byte[] Content)[] Entries(byte[] file)` - _(no documentation)_
+- `public byte[] Pack(string json)` - _(no documentation)_
+- `public byte[] Pack(params (string Name, byte[] Content)[] entries)` - _(no documentation)_

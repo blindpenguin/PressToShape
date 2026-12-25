@@ -83,7 +83,7 @@ internal static class RecoveryFile
         var header = new RecoveryHeader(dto.WrittenAt, dto.Path, dto.Name, dto.FileHash);
         return dto.Version > Version
             ? new RecoveryContent(header, null)
-            : new RecoveryContent(header, ProjectFile.Read(bytes.AsSpan(end + 1)).Document);
+            : new RecoveryContent(header, ProjectFile.Read(bytes.AsMemory(end + 1)).Document);
     }
 
     private sealed record HeaderDto(string? Format, int Version, DateTimeOffset WrittenAt, string? Path, string? Name, string? FileHash);

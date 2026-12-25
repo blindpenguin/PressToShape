@@ -40,7 +40,7 @@ public class ProjectFilePaletteTests
     [Fact]
     public void Write_EmptyPalette_WritesNoPaletteField()
     {
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(Document.Create("x")));
+        var text = ProjectFileContent.Json(ProjectFile.Write(Document.Create("x")));
 
         Assert.DoesNotContain("palette", text, StringComparison.Ordinal);
     }

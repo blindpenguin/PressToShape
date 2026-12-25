@@ -30,7 +30,7 @@ Cross-platform vector drawing application (desktop and tablet GUI) targeting Lin
 
 ### Data Storage
 - **Primary storage**: local files. No database, no cloud.
-- **Native project format**: PressToShape's own format, separate from SVG. The concrete format (for example JSON-based) is decided in a spec.
+- **Native project format**: PressToShape's own `.p2s` format, separate from SVG: a ZIP container with the drawing as JSON and each picture as a file of its own (decision 28).
 - **Export**: the artboard as PNG, JPEG, WebP, SVG or PDF (decided 2026-12-25). SVG import is planned after the MVP.
 - **User settings**: a small JSON file `settings.json` in the user's application-data folder (`PressToShape/settings.json`, found through the .NET special-folder API). It currently holds the chosen language. It is read as untrusted input, written atomically, and unknown entries are preserved.
 - **Translations**: `.po` files in `PressToShape.App/Translations/` are the committed sources. The build compiles them to `.mo` with `msgfmt` and embeds them in the app, so no file access is needed at runtime.
@@ -134,7 +134,9 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 
 26. **A drawing library on the tablet** (spec `tablet-gallery`): the tablet keeps its drawings in the app's data folder, one folder per drawing with a plain `.p2s` file, a small `info.json` and a thumbnail, and saves them by itself. A gallery is the start screen; there is no Open or Save, only Import and Save a Copy. No database: listing reads only the info files. The desktop keeps its files, its Save command and its recovery copies. Chosen by the owner.
 
-27. **Pictures inside the drawing** (spec `image-import`): an image is an `ImageShape`, its PNG, JPEG or WebP data stored once in the `.p2s` file (format version 3, only when there are pictures), so a drawing stays one file. Import limits the longer side to 4096 px and removes metadata; decoding and re-encoding use SkiaSharp, which Avalonia already ships. The Android head raises Skia's GPU cache to 384 MB, without which dragging with several large photos on the tablet fell to about 7 frames per second. Chosen by the owner, except the cache size, which was measured during implementation.
+27. **Pictures inside the drawing** (spec `image-import`): an image is an `ImageShape`, its PNG, JPEG or WebP data stored once in the `.p2s` file (see decision 28), so a drawing stays one file. Import limits the longer side to 4096 px and removes metadata; decoding and re-encoding use SkiaSharp, which Avalonia already ships. The Android head raises Skia's GPU cache to 384 MB, without which dragging with several large photos on the tablet fell to about 7 frames per second. Chosen by the owner, except the cache size, which was measured during implementation.
+
+28. **The project file as a ZIP container** (spec `zip-project-file`): every `.p2s` file is a ZIP with `drawing.json` (format version 4) and `pictures/<sha256>.<ext>`, the pictures stored without compression. It replaces base64 pictures in the JSON, which made files a third bigger. Plain JSON files of versions 1 and 2 still open and become containers when saved; version 3, the short-lived base64 form, is no longer read. A file is at most 64 MB and unpacks to at most 128 MB. A lost or damaged picture shows a placeholder. `System.IO.Compression`, no new package. Chosen by the owner.
 
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.

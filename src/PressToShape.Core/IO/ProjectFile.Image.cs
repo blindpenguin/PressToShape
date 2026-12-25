@@ -10,17 +10,10 @@ namespace PressToShape.Core.IO;
 // Images and their pictures.
 public static partial class ProjectFile
 {
-    // The pictures that images of the document show, each once. Null when there is no image.
-    private static List<ImageDto?>? ImagesOf(Document document)
+    // The pictures that images of the document show, each once. A missing one is listed too, so that its images can name it.
+    private static List<PictureData> PicturesOf(Document document)
     {
-        var pictures = document.Layers
-            .SelectMany(layer => layer.Shapes)
-            .SelectMany(Images)
-            .Select(image => image.Picture)
-            .Distinct()
-            .Select(picture => (ImageDto?)new ImageDto { Id = picture.Hash, Data = picture.Base64 })
-            .ToList();
-        return pictures.Count == 0 ? null : pictures;
+        return [.. document.Layers.SelectMany(layer => layer.Shapes).SelectMany(Images).Select(image => image.Picture).Distinct()];
 
         static IEnumerable<ImageShape> Images(Shape shape) => shape switch
         {
@@ -28,41 +21,6 @@ public static partial class ProjectFile
             GroupShape group => group.Children.SelectMany(Images),
             _ => [],
         };
-    }
-
-    private static bool TryReadImages(FileDto file, out Dictionary<string, PictureData> pictures, out ProjectFileResult? failure)
-    {
-        pictures = new Dictionary<string, PictureData>(StringComparer.Ordinal);
-        failure = null;
-        foreach (var dto in file.Images ?? [])
-        {
-            if (dto?.Id is null || dto.Data is null)
-            {
-                failure = ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "A picture misses an entry.");
-                return false;
-            }
-
-            byte[] bytes;
-            try
-            {
-                bytes = Convert.FromBase64String(dto.Data);
-            }
-            catch (FormatException)
-            {
-                failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A picture is not base64.");
-                return false;
-            }
-
-            if (PictureData.TryCreate(bytes) is not { } picture || picture.Hash != dto.Id)
-            {
-                failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A picture is not a PNG, JPEG or WebP of an allowed size, or its id does not fit.");
-                return false;
-            }
-
-            pictures[picture.Hash] = picture;
-        }
-
-        return true;
     }
 
     private static void AddImageData(ShapeDto dto, ImageShape image)

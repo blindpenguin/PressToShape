@@ -55,9 +55,9 @@ public class GradientFileTests
     [InlineData("\"#ff00000a\"", "\"red\"")]
     public void Read_BrokenGradient_Fails(string find, string replacement)
     {
-        var json = Encoding.UTF8.GetString(Written(Linear, Red));
+        var json = ProjectFileContent.Json(Written(Linear, Red));
         Assert.Contains(find, json, StringComparison.Ordinal);
 
-        Assert.False(ProjectFile.Read(Encoding.UTF8.GetBytes(json.Replace(find, replacement, StringComparison.Ordinal))).Succeeded);
+        Assert.False(ProjectFile.Read(ProjectFileContent.Pack(json.Replace(find, replacement, StringComparison.Ordinal))).Succeeded);
     }
 }

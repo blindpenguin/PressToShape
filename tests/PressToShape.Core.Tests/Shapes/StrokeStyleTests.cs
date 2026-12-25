@@ -45,7 +45,7 @@ public sealed class StrokeStyleTests
     [Fact]
     public void ProjectFile_Defaults_AreNotWritten()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(DocumentWith(Appearance.Default)));
+        var json = ProjectFileContent.Json(ProjectFile.Write(DocumentWith(Appearance.Default)));
 
         Assert.DoesNotContain("strokeCap", json, StringComparison.Ordinal);
         Assert.DoesNotContain("strokeJoin", json, StringComparison.Ordinal);
@@ -57,9 +57,9 @@ public sealed class StrokeStyleTests
     public void ProjectFile_UnknownCapOrJoin_IsInvalid(string written, string broken)
     {
         var bytes = ProjectFile.Write(DocumentWith(Appearance.Default with { StrokeCap = StrokeCapType.Round, StrokeJoin = StrokeJoinType.Bevel }));
-        var json = Encoding.UTF8.GetString(bytes).Replace(written, broken, StringComparison.Ordinal);
+        var json = ProjectFileContent.Json(bytes).Replace(written, broken, StringComparison.Ordinal);
 
-        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(json));
+        var result = ProjectFile.Read(ProjectFileContent.Pack(json));
 
         Assert.Equal(ProjectFileError.InvalidValue, result.Error);
     }
@@ -141,7 +141,7 @@ public sealed class StrokeStyleTests
     [Fact]
     public void ProjectFile_Solid_WritesNoDashEntries()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(DocumentWith(Appearance.Default)));
+        var json = ProjectFileContent.Json(ProjectFile.Write(DocumentWith(Appearance.Default)));
 
         Assert.DoesNotContain("strokeDash", json, StringComparison.Ordinal);
         Assert.DoesNotContain("dashLength", json, StringComparison.Ordinal);
@@ -154,9 +154,9 @@ public sealed class StrokeStyleTests
     public void ProjectFile_BrokenDash_IsInvalid(string written, string broken)
     {
         var bytes = ProjectFile.Write(DocumentWith(Appearance.Default with { Dash = StrokeDash.Custom(3, 2) }));
-        var json = Encoding.UTF8.GetString(bytes).Replace(written, broken, StringComparison.Ordinal);
+        var json = ProjectFileContent.Json(bytes).Replace(written, broken, StringComparison.Ordinal);
 
-        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(json));
+        var result = ProjectFile.Read(ProjectFileContent.Pack(json));
 
         Assert.Equal(ProjectFileError.InvalidValue, result.Error);
     }

@@ -37,6 +37,11 @@ internal static class PictureBitmaps
 
     private static Bitmap? Decode(PictureData picture)
     {
+        if (picture.IsMissing)
+        {
+            return null;
+        }
+
         try
         {
             using var stream = new MemoryStream(ImmutableCollectionsMarshal.AsArray(picture.Bytes)!, writable: false);

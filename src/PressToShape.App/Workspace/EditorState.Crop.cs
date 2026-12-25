@@ -62,7 +62,7 @@ internal sealed partial class EditorState
     public void CancelCrop() => Crop = null;
 
     private ImageShape? SelectedImage() =>
-        SelectedShapeIds is [var id] && SelectionQueries.SelectedSelectable(Document, SelectedShapeIds) is [ImageShape image] && image.Id == id
+        SelectedShapeIds is [var id] && SelectionQueries.SelectedSelectable(Document, SelectedShapeIds) is [ImageShape { Picture.IsMissing: false } image] && image.Id == id
             ? image
             : null;
 }

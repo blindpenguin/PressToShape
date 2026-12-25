@@ -37,7 +37,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:324-331`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:321-328`
 
 _(no documentation)_
 
@@ -51,7 +51,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:378-407`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:375-404`
 
 _(no documentation)_
 
@@ -70,7 +70,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:409-414`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:406-411`
 
 _(no documentation)_
 
@@ -96,14 +96,13 @@ _(no documentation)_
 
 `internal sealed class ImageDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:278-285`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:278-282`
 
 _(no documentation)_
 
 **Members**
 
 - `public string? Id { get; set; }` - _(no documentation)_
-- `public string? Data { get; set; }` - _(no documentation)_
 
 ## LayerDto (class)
 
@@ -125,7 +124,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:311-321`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:308-318`
 
 _(no documentation)_
 
@@ -139,7 +138,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:287-309`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:284-306`
 
 _(no documentation)_
 
@@ -157,7 +156,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:346-376`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:343-373`
 
 _(no documentation)_
 
@@ -175,23 +174,25 @@ _(no documentation)_
 
 `public partial static class ProjectFile`
 
-Source: `src/PressToShape.Core/IO/ProjectFile.Generator.cs:13-135`
+Source: `src/PressToShape.Core/IO/ProjectFile.Container.cs:13-164`
 
 PressToShape's own project format: UTF-8 JSON with a format name and a version number. Reading treats the content as untrusted: it is size-checked, parsed with a depth limit and validated by the document model itself. PressToShape.Core.IO.ProjectFile.Read never throws for bad content, it returns an error.
 
 **Members**
 
 - `public int MaxPathNodes` - The most nodes one path in a file may have, over all its sub-paths together.
-- `public int FormatVersion` - The newest format version this code reads. It is written for a drawing with images.
+- `public int FormatVersion` - The newest format version this code reads, and the one it writes: the ZIP container.
 - `public long MaxBytes` - The largest content PressToShape.Core.IO.ProjectFile.Read accepts, in bytes.
-- `public byte[] Write(Document document)` - Writes the document as UTF-8 JSON without a byte order mark.
-- `public ProjectFileResult Read(ReadOnlySpan<byte> utf8)` - Reads a document. Returns an error result for anything that is not a valid project file.
+- `public long MaxUnpackedBytes` - The largest content of a container once it is unpacked, in bytes.
+- `public byte[] Write(Document document)` - Writes the document as a ZIP container: drawing.json and a file for each picture.
+- `public bool Fits(Document document)` - Whether the written document would be small enough to be read again.
+- `public ProjectFileResult Read(ReadOnlyMemory<byte> content)` - Reads a document: a container, or a plain JSON file of an older version. Returns an error result for anything that is not a valid project file.
 
 ## ProjectFileError (enum)
 
 `public enum ProjectFileError`
 
-Source: `src/PressToShape.Core/IO/ProjectFileError.cs:4-20`
+Source: `src/PressToShape.Core/IO/ProjectFileError.cs:4-23`
 
 Why a project file could not be read. The app turns each value into a translated message.
 
@@ -199,6 +200,7 @@ Why a project file could not be read. The app turns each value into a translated
 
 - `public NotProjectFile` - The content is not a PressToShape project file: not JSON, wrong format name or a missing entry.
 - `public NewerVersion` - The file was written by a newer version of the format than this reader knows.
+- `public UnsupportedFormat` - The content is in an old format that is no longer read.
 - `public TooLarge` - The content is larger than PressToShape.Core.IO.ProjectFile.MaxBytes.
 - `public UnknownShapeType` - A shape has a type this version does not know.
 - `public InvalidValue` - A value is not valid for the document model, for example a negative width or a duplicate id.
@@ -285,7 +287,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:334-343`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:331-340`
 
 _(no documentation)_
 

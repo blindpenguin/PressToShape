@@ -208,7 +208,7 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:23-455`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:23-456`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
@@ -449,7 +449,7 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal partial sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-177`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-176`
 
 Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 

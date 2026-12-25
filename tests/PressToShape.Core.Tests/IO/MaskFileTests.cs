@@ -18,7 +18,7 @@ public class MaskFileTests
         return document with { Layers = [document.Layers[0] with { Shapes = [shape] }] };
     }
 
-    private static string Json(Document document) => Encoding.UTF8.GetString(ProjectFile.Write(document));
+    private static string Json(Document document) => ProjectFileContent.Json(ProjectFile.Write(document));
 
     private static Document Masked(MaskSettings settings) => With(new GroupShape
     {

@@ -255,8 +255,9 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
 
     private async Task ImportPictureAsync(string fileName, PictureData picture)
     {
-        var bytes = await Task.Run(() => ProjectFile.Write(PictureDrawing.Create(Localizer.T("Layer 1"), [picture])));
-        if (bytes.LongLength > ProjectFile.MaxBytes)
+        var drawing = PictureDrawing.Create(Localizer.T("Layer 1"), [picture]);
+        var bytes = await Task.Run(() => ProjectFile.Fits(drawing) ? ProjectFile.Write(drawing) : null);
+        if (bytes is null)
         {
             await ShowOpenErrorAsync(fileName, Localizer.T("The drawing would get too large to be saved."));
             return;

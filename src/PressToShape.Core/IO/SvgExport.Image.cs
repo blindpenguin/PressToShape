@@ -29,7 +29,7 @@ public static partial class SvgExport
         static IEnumerable<PictureData> Shown(Shape shape) => shape switch
         {
             { IsVisible: false } => [],
-            ImageShape image => [image.Picture],
+            ImageShape { Picture.IsMissing: false } image => [image.Picture],
             GroupShape group => group.Children.SelectMany(Shown),
             _ => [],
         };
@@ -98,6 +98,11 @@ public static partial class SvgExport
 
             WriteTransform(writer, transforms);
             writer.WriteEndElement();
+            return;
+        }
+
+        if (image.Picture.IsMissing)
+        {
             return;
         }
 

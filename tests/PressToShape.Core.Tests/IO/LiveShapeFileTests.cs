@@ -104,7 +104,7 @@ public class LiveShapeFileTests
     {
         var live = new GroupShape { IsLive = true, Children = [Square(0), Square(5, PathOperationType.Difference)] };
 
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(Build(live)));
+        var text = ProjectFileContent.Json(ProjectFile.Write(Build(live)));
 
         Assert.Equal(1, text.Split("\"op\"").Length - 1);
         Assert.Contains("\"op\": \"difference\"", text);
@@ -117,7 +117,7 @@ public class LiveShapeFileTests
         // A shape outside a live shape keeps no operation in the file, even if it has one in memory.
         var group = new GroupShape { Children = [Square(0, PathOperationType.Difference), Square(5)] };
 
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(Build(group)));
+        var text = ProjectFileContent.Json(ProjectFile.Write(Build(group)));
 
         Assert.DoesNotContain("\"live\"", text);
         Assert.DoesNotContain("\"op\"", text);
@@ -127,7 +127,7 @@ public class LiveShapeFileTests
     [Fact]
     public void Write_DocumentWithoutLiveShapes_HasNoNewEntries()
     {
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(Build(Square(0), new GroupShape { Children = [Square(5)] })));
+        var text = ProjectFileContent.Json(ProjectFile.Write(Build(Square(0), new GroupShape { Children = [Square(5)] })));
 
         Assert.DoesNotContain("\"live\"", text);
         Assert.DoesNotContain("\"op\"", text);

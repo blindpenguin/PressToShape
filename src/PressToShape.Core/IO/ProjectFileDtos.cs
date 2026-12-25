@@ -277,11 +277,8 @@ internal sealed class ShapeDto
 
 internal sealed class ImageDto
 {
-    // The SHA-256 of the picture file, by which the shapes refer to it.
+    // The SHA-256 of the picture file, by which the shapes refer to it and which names its entry in the container.
     [JsonPropertyName("id")] public string? Id { get; set; }
-
-    // The picture file in base64.
-    [JsonPropertyName("data")] public string? Data { get; set; }
 }
 
 internal sealed class MirrorDto

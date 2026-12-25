@@ -25,7 +25,7 @@ public sealed class ProjectFileGuideTests
     [Fact]
     public void Write_DocumentWithoutGuides_HasNoGuidesEntry()
     {
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(Document.Create("L")));
+        var text = ProjectFileContent.Json(ProjectFile.Write(Document.Create("L")));
 
         Assert.DoesNotContain("guides", text);
     }
@@ -62,7 +62,7 @@ public sealed class ProjectFileGuideTests
             .AddGuide(new Guide { Orientation = GuideOrientation.Horizontal, Position = 1 })
             .AddGuide(new Guide { Orientation = GuideOrientation.Vertical, Position = 2 });
 
-        var text = Encoding.UTF8.GetString(ProjectFile.Write(document));
+        var text = ProjectFileContent.Json(ProjectFile.Write(document));
 
         Assert.Contains("\"horizontal\"", text);
         Assert.Contains("\"vertical\"", text);
@@ -113,11 +113,11 @@ public sealed class ProjectFileGuideTests
     }
 
     [Fact]
-    public void FormatVersion_IsThreeForImages_AndANewerFileStillGivesTheError()
+    public void FormatVersion_IsFour_AndANewerFileStillGivesTheError()
     {
-        Assert.Equal(3, ProjectFile.FormatVersion);
+        Assert.Equal(4, ProjectFile.FormatVersion);
 
-        var result = ReadText(Prefix.Replace("\"version\":2", "\"version\":4") + Layers + "}");
+        var result = ReadText(Prefix.Replace("\"version\":2", "\"version\":5") + Layers + "}");
 
         Assert.Equal(ProjectFileError.NewerVersion, result.Error);
     }

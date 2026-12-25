@@ -117,7 +117,7 @@ internal sealed partial class TabletShellViewModel
     {
         var pictures = new List<PictureData>();
         var failures = new List<string>();
-        byte[]? bytes = null;
+        Document? drawing = null;
         string? wanted = null;
         foreach (var source in sources)
         {
@@ -128,24 +128,23 @@ internal sealed partial class TabletShellViewModel
                 continue;
             }
 
-            var candidate = await Task.Run(() => ProjectFile.Write(PictureDrawing.Create(_localizer.T("Layer 1"), [.. pictures, picture])));
-            if (candidate.LongLength > ProjectFile.MaxBytes)
+            var candidate = PictureDrawing.Create(_localizer.T("Layer 1"), [.. pictures, picture]);
+            if (!await Task.Run(() => ProjectFile.Fits(candidate)))
             {
                 failures.Add($"{ImageImport.NameOf(_localizer, source)}: {_localizer.T("The drawing would get too large to be saved.")}");
                 continue;
             }
 
             pictures.Add(picture);
-            bytes = candidate;
+            drawing = candidate;
             wanted ??= Path.GetFileNameWithoutExtension(source.Name);
         }
 
-        if (bytes is not null)
+        if (drawing is not null)
         {
             var name = string.IsNullOrWhiteSpace(wanted) ? Gallery.NextUntitledName() : Gallery.UniqueName(wanted);
-            var document = ProjectFile.Read(bytes).Document!;
-            var id = await Task.Run(() => _library.Create(name, bytes));
-            FileService.Show(document);
+            var id = await Task.Run(() => _library.Create(name, ProjectFile.Write(drawing)));
+            FileService.Show(drawing);
             ShowDrawing(id, name);
         }
 

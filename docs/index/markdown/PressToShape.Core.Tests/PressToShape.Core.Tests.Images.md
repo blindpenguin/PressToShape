@@ -47,7 +47,7 @@ _(no documentation)_
 
 `public class ProjectFileImageTests`
 
-Source: `tests/PressToShape.Core.Tests/Images/ProjectFileImageTests.cs:13-112`
+Source: `tests/PressToShape.Core.Tests/Images/ProjectFileImageTests.cs:13-158`
 
 _(no documentation)_
 
@@ -56,8 +56,12 @@ _(no documentation)_
 - `public void WriteThenRead_Image_KeepsEverything()` - _(no documentation)_
 - `public void Write_SamePictureTwiceAlsoInAGroup_StoresItOnce()` - _(no documentation)_
 - `public void Write_RemovedImage_LeavesItsPictureOut()` - _(no documentation)_
-- `public void Write_VersionFollowsFromTheImages()` - _(no documentation)_
-- `public void Read_DamagedImageData_GivesAnError()` - _(no documentation)_
+- `public void Write_Picture_IsAFileOfItsOwnWithExactlyItsBytes()` - _(no documentation)_
+- `public void Read_LostOrDamagedPicture_OpensWithAMissingPicture()` - _(no documentation)_
+- `public void Write_MissingPicture_KeepsTheImageWithoutData()` - _(no documentation)_
+- `public void Write_MissingAndWholeImageOfOnePicture_KeepsTheData()` - _(no documentation)_
+- `public void SvgExport_MissingPicture_DrawsNothingForIt()` - _(no documentation)_
+- `public void Read_ImageWithoutAListedPicture_GivesAnError()` - _(no documentation)_
 - `public void Read_BadCrop_GivesAnError()` - _(no documentation)_
 
 ## SvgExportImageTests (class)

@@ -253,7 +253,7 @@ The brush for a paint on a shape whose box is given in the coordinates that are 
 
 `internal static class PictureBitmaps`
 
-Source: `src/PressToShape.App/Controls/PictureBitmaps.cs:20-52`
+Source: `src/PressToShape.App/Controls/PictureBitmaps.cs:20-57`
 
 The decoded bitmaps of the pictures, decoded once for as long as the picture lives. Static state for the same reason as the memo of the live shapes: the drawing code of canvas and export is static. A bitmap is null for a picture that cannot be decoded.
 

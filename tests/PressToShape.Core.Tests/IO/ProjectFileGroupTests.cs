@@ -83,7 +83,7 @@ public class ProjectFileGroupTests
         var group = new GroupShape { Children = [Box(0, 0)] };
         var plain = Box(50, 50);
 
-        using var json = JsonDocument.Parse(ProjectFile.Write(Build(plain, group)));
+        using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(Build(plain, group))));
 
         var shapes = json.RootElement.GetProperty("layers")[0].GetProperty("shapes");
         Assert.Equal("group", shapes[1].GetProperty("type").GetString());
@@ -102,7 +102,7 @@ public class ProjectFileGroupTests
     {
         var shape = Box(0, 0) with { Name = "Sun", IsVisible = false, IsLocked = true };
 
-        using var json = JsonDocument.Parse(ProjectFile.Write(Build(shape)));
+        using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(Build(shape))));
 
         var written = json.RootElement.GetProperty("layers")[0].GetProperty("shapes")[0];
         Assert.Equal("Sun", written.GetProperty("name").GetString());
@@ -226,7 +226,7 @@ public class ProjectFileGroupTests
     [Fact]
     public void Read_NewerVersionThanKnown_Fails()
     {
-        var json = LayerStart.Replace("\"version\":2", "\"version\":4") + LayerEnd;
+        var json = LayerStart.Replace("\"version\":2", "\"version\":5") + LayerEnd;
 
         Assert.Equal(ProjectFileError.NewerVersion, ProjectFile.Read(Encoding.UTF8.GetBytes(json)).Error);
     }
@@ -234,6 +234,6 @@ public class ProjectFileGroupTests
     [Fact]
     public void Read_NullBytesOrArbitraryText_NeverThrows()
     {
-        Assert.False(ProjectFile.Read("{\"format\":\"PressToShape\",\"version\":2,\"layers\":[{\"shapes\":[{\"type\":\"group\"}]}]}"u8).Succeeded);
+        Assert.False(ProjectFile.Read("{\"format\":\"PressToShape\",\"version\":2,\"layers\":[{\"shapes\":[{\"type\":\"group\"}]}]}"u8.ToArray()).Succeeded);
     }
 }

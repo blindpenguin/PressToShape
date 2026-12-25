@@ -176,6 +176,26 @@ _(no documentation)_
 - `public void NestedMaskAsMask_UsesMaskAndUniqueIds()` - _(no documentation)_
 - `public void HiddenMask_ExportsPlainContent()` - _(no documentation)_
 
+## ProjectFileContainerTests (class)
+
+`public class ProjectFileContainerTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/ProjectFileContainerTests.cs:12-95`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Read_PlainFileOfAnOlderVersion_Opens(int version)` - _(no documentation)_
+- `public void Read_PlainFileOfALaterVersion_Fails(int version, ProjectFileError expected)` - _(no documentation)_
+- `public void Read_ContainerOfAnotherVersion_Fails(int version, ProjectFileError expected)` - _(no documentation)_
+- `public void Read_Container_Opens()` - _(no documentation)_
+- `public void Read_BrokenOrForeignArchive_IsNotAProjectFile()` - _(no documentation)_
+- `public void Read_OnlyTheExactNameCounts(string name)` - _(no documentation)_
+- `public void Read_ContentThatExpandsBeyondTheLimit_IsTooLarge()` - _(no documentation)_
+- `public void Read_TooManyEntries_IsTooLarge()` - _(no documentation)_
+- `public void Write_EqualDrawings_GiveEqualBytes()` - _(no documentation)_
+
 ## ProjectFileGroupTests (class)
 
 `public class ProjectFileGroupTests`
@@ -221,7 +241,7 @@ _(no documentation)_
 - `public void Read_VersionOneFile_HasNoGuides()` - _(no documentation)_
 - `public void Read_DamagedGuides_AreSkippedAndTheRestLoads()` - _(no documentation)_
 - `public void Read_GuidesEntryNull_MeansNoGuides()` - _(no documentation)_
-- `public void FormatVersion_IsThreeForImages_AndANewerFileStillGivesTheError()` - _(no documentation)_
+- `public void FormatVersion_IsFour_AndANewerFileStillGivesTheError()` - _(no documentation)_
 - `public void SvgExport_IgnoresGuides()` - _(no documentation)_
 - `public void WriteThenRead_ShapesAndPaletteAreUnaffectedByGuides()` - _(no documentation)_
 
@@ -313,7 +333,7 @@ _(no documentation)_
 
 `public class ProjectFileTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/ProjectFileTests.cs:13-308`
+Source: `tests/PressToShape.Core.Tests/IO/ProjectFileTests.cs:13-307`
 
 _(no documentation)_
 
@@ -334,7 +354,7 @@ _(no documentation)_
 - `public void Read_UnknownExtraEntries_AreIgnored()` - _(no documentation)_
 - `public void Read_Success_HasNoErrorAndNoDetail()` - _(no documentation)_
 - `public void WriteThenRead_RotatedShapes_KeepTheirRotationExactly()` - _(no documentation)_
-- `public void Write_RotationEntry_IsOnlyWrittenForRotatedShapes_AndTheVersionStaysOne()` - _(no documentation)_
+- `public void Write_RotationEntry_IsOnlyWrittenForRotatedShapes_AndDoesNotChangeTheVersion()` - _(no documentation)_
 - `public void Read_FileWithoutRotationEntries_ReadsAsZero()` - _(no documentation)_
 - `public void Read_RotationOutsideTheRange_IsNormalized_AndNullMeansNone(string value, double expected)` - _(no documentation)_
 - `public void Read_RotationOfTheWrongType_IsRejectedLikeOtherBadValues(string value)` - _(no documentation)_

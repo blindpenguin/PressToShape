@@ -113,8 +113,8 @@ public class ImageImportTests
     [Fact]
     public async Task ImportAsync_PastTheFileLimit_RefusesThePicture()
     {
-        // In base64 each of these takes about 40 MB of the 64 MB a file may have.
-        await _import.ImportAsync([Source("first.png", Png(10, 10, 30_000_000)), Source("second.png", Png(11, 11, 30_000_000))]);
+        // Each of these fits into the 64 MB a file may have, both do not.
+        await _import.ImportAsync([Source("first.png", Png(10, 10, 40_000_000)), Source("second.png", Png(11, 11, 40_000_000))]);
 
         Assert.Single(Images);
         Assert.Contains("second.png", Assert.Single(_messages.Errors), StringComparison.Ordinal);

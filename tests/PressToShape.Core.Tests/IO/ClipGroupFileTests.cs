@@ -33,9 +33,9 @@ public class ClipGroupFileTests
     [InlineData("\"linked\": true", "\"linked\": false")]
     public void Read_InvertedOrUnlinked_Fails(string find, string replacement)
     {
-        var json = Encoding.UTF8.GetString(Written());
+        var json = ProjectFileContent.Json(Written());
         Assert.Contains(find, json, StringComparison.Ordinal);
 
-        Assert.False(ProjectFile.Read(Encoding.UTF8.GetBytes(json.Replace(find, replacement, StringComparison.Ordinal))).Succeeded);
+        Assert.False(ProjectFile.Read(ProjectFileContent.Pack(json.Replace(find, replacement, StringComparison.Ordinal))).Succeeded);
     }
 }

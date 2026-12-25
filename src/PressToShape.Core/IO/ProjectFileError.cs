@@ -9,6 +9,9 @@ public enum ProjectFileError
     /// <summary>The file was written by a newer version of the format than this reader knows.</summary>
     NewerVersion,
 
+    /// <summary>The content is in an old format that is no longer read.</summary>
+    UnsupportedFormat,
+
     /// <summary>The content is larger than <see cref="ProjectFile.MaxBytes"/>.</summary>
     TooLarge,
 

@@ -33,7 +33,7 @@ public class ProjectFileNodeTypeTests
         return Assert.IsType<PathShape>(Assert.Single(result.Document!.Layers.SelectMany(l => l.Shapes)));
     }
 
-    private static string Json(PathShape path) => Encoding.UTF8.GetString(ProjectFile.Write(Build(path)));
+    private static string Json(PathShape path) => ProjectFileContent.Json(ProjectFile.Write(Build(path)));
 
     [Fact]
     public void WriteThenRead_EachType_IsKept()

@@ -74,7 +74,7 @@ public class ProjectFileTextTests
         var document = Document.Create("L");
         document = document.AddShapes(document.Layers[0].Id, [new TextShape { Text = "a" }]);
 
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(document));
+        var json = ProjectFileContent.Json(ProjectFile.Write(document));
 
         Assert.DoesNotContain("\"area\"", json);
         Assert.DoesNotContain("\"bold\"", json);

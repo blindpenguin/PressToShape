@@ -160,7 +160,7 @@ internal sealed class ImageImport
     private static async Task<bool> FitsInAFileAsync(Document document, Guid layerId, IReadOnlyList<ImageShape> images)
     {
         var candidate = document.AddShapes(layerId, images);
-        return await Task.Run(() => ProjectFile.Write(candidate).LongLength <= ProjectFile.MaxBytes);
+        return await Task.Run(() => ProjectFile.Fits(candidate));
     }
 
     private static IEnumerable<PictureData> Pictures(Document document) =>

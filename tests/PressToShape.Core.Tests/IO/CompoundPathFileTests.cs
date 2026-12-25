@@ -26,7 +26,7 @@ public class CompoundPathFileTests
         ProjectFile.Read(Encoding.UTF8.GetBytes(LayerStart + shapeJson + LayerEnd));
 
     private static string WrittenShapeJson(Document document) =>
-        Encoding.UTF8.GetString(ProjectFile.Write(document));
+        ProjectFileContent.Json(ProjectFile.Write(document));
 
     private static Document Build(params Shape[] shapes)
     {

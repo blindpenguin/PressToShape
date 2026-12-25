@@ -52,7 +52,7 @@ public class ProjectFileRadiiTests
     [Fact]
     public void Write_ZeroRadii_WritesNoRadiiField()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(Build(new RectangleShape { Width = 100, Height = 40 })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(Build(new RectangleShape { Width = 100, Height = 40 })));
 
         Assert.DoesNotContain("radii", json);
     }
@@ -60,7 +60,7 @@ public class ProjectFileRadiiTests
     [Fact]
     public void Write_Radii_AreWrittenInTheOrderTopLeftTopRightBottomRightBottomLeft()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(Build(new RectangleShape { Width = 100, Height = 40, Radii = new CornerRadii(1, 2, 3, 4) })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(Build(new RectangleShape { Width = 100, Height = 40, Radii = new CornerRadii(1, 2, 3, 4) })));
 
         using var document = System.Text.Json.JsonDocument.Parse(json);
         var shape = document.RootElement.GetProperty("layers")[0].GetProperty("shapes")[0];

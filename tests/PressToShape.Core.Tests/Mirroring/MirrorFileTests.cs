@@ -22,7 +22,7 @@ public class MirrorFileTests
         return document.AddShapes(document.Layers[0].Id, [mirror]);
     }
 
-    private static string Json(Document document) => Encoding.UTF8.GetString(ProjectFile.Write(document));
+    private static string Json(Document document) => ProjectFileContent.Json(ProjectFile.Write(document));
 
     [Fact]
     public void Read_WrittenMirror_IsTheSame()

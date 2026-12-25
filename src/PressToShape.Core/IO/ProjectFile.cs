@@ -19,14 +19,18 @@ namespace PressToShape.Core.IO;
 /// </summary>
 public static partial class ProjectFile
 {
-    /// <summary>The newest format version this code reads. It is written for a drawing with images.</summary>
-    public const int FormatVersion = 3;
-
-    // Written for a drawing without images, so that older versions of the app can still read it.
-    private const int FormatVersionWithoutImages = 2;
+    /// <summary>The newest format version this code reads, and the one it writes: the ZIP container.</summary>
+    public const int FormatVersion = 4;
 
     /// <summary>The largest content <see cref="Read"/> accepts, in bytes.</summary>
     public const long MaxBytes = 64L * 1024 * 1024;
+
+    /// <summary>The largest content of a container once it is unpacked, in bytes.</summary>
+    public const long MaxUnpackedBytes = 128L * 1024 * 1024;
+
+    // The newest version that is a plain JSON file, and the one that held pictures as base64 in it, which is no longer read.
+    private const int LastPlainVersion = 2;
+    private const int Base64PictureVersion = 3;
 
     private const string FormatName = "PressToShape";
     private const string RectangleType = "rectangle";
@@ -51,57 +55,102 @@ public static partial class ProjectFile
         AllowTrailingCommas = false,
     };
 
-    /// <summary>Writes the document as UTF-8 JSON without a byte order mark.</summary>
+    /// <summary>Writes the document as a ZIP container: <c>drawing.json</c> and a file for each picture.</summary>
     public static byte[] Write(Document document)
     {
         ArgumentNullException.ThrowIfNull(document);
 
-        var images = ImagesOf(document);
+        return Serialize(document).Bytes;
+    }
+
+    /// <summary>Whether the written document would be small enough to be read again.</summary>
+    public static bool Fits(Document document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        var (bytes, unpacked) = Serialize(document);
+        return bytes.LongLength <= MaxBytes && unpacked <= MaxUnpackedBytes;
+    }
+
+    private static (byte[] Bytes, long Unpacked) Serialize(Document document)
+    {
+        var pictures = PicturesOf(document);
         var file = new FileDto
         {
             Format = FormatName,
-            Version = images is null ? FormatVersionWithoutImages : FormatVersion,
-            Images = images,
+            Version = FormatVersion,
+            Images = pictures.Count == 0 ? null : [.. pictures.Select(picture => picture.Hash).Distinct().Select(hash => (ImageDto?)new ImageDto { Id = hash })],
             Artboard = new ArtboardDto { Width = document.ArtboardWidth, Height = document.ArtboardHeight },
             Layers = new List<LayerDto?>(document.Layers.Select(ToDto)),
             Palette = document.Palette.IsEmpty ? null : new List<string?>(document.Palette.Select(color => ToText(color))),
             Guides = document.Guides.IsEmpty ? null : new List<GuideDto?>(document.Guides.Select(ToDto)),
         };
 
-        return JsonSerializer.SerializeToUtf8Bytes(file, Options);
+        var json = JsonSerializer.SerializeToUtf8Bytes(file, Options);
+        return (Pack(json, pictures), json.LongLength + pictures.Sum(picture => (long)picture.Bytes.Length));
     }
 
-    /// <summary>Reads a document. Returns an error result for anything that is not a valid project file.</summary>
-    public static ProjectFileResult Read(ReadOnlySpan<byte> utf8)
+    /// <summary>
+    /// Reads a document: a container, or a plain JSON file of an older version. Returns an error result for anything that is not a valid
+    /// project file.
+    /// </summary>
+    public static ProjectFileResult Read(ReadOnlyMemory<byte> content)
     {
-        if (utf8.Length > MaxBytes)
+        if (content.Length > MaxBytes)
         {
-            return ProjectFileResult.Failure(ProjectFileError.TooLarge, $"Content has {utf8.Length} bytes, the limit is {MaxBytes}.");
+            return ProjectFileResult.Failure(ProjectFileError.TooLarge, $"Content has {content.Length} bytes, the limit is {MaxBytes}.");
         }
 
-        FileDto? file;
+        if (IsContainer(content.Span))
+        {
+            return ReadContainer(content);
+        }
+
+        if (!TryParse(content.Span, out var file, out var failure))
+        {
+            return failure!;
+        }
+
+        return file!.Version switch
+        {
+            Base64PictureVersion => ProjectFileResult.Failure(ProjectFileError.UnsupportedFormat, "Pictures stored in the JSON are no longer read."),
+            > LastPlainVersion => ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "This version is not a plain file."),
+            _ => TryBuild(file, []),
+        };
+    }
+
+    // The JSON of the drawing, with a format name and a version this code knows.
+    private static bool TryParse(ReadOnlySpan<byte> utf8, out FileDto? file, out ProjectFileResult? failure)
+    {
+        failure = null;
+        file = null;
         try
         {
             file = JsonSerializer.Deserialize<FileDto>(utf8, Options);
         }
         catch (Exception ex) when (IsParseFailure(ex))
         {
-            return ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Not valid JSON for this format: " + ex.Message);
+            failure = ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Not valid JSON for this format: " + ex.Message);
+            return false;
         }
 
         if (file is null || file.Format != FormatName || file.Version is not { } version || version < 1)
         {
-            return ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Missing or wrong format name or version.");
+            failure = ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Missing or wrong format name or version.");
         }
-
-        if (version > FormatVersion)
+        else if (version > FormatVersion)
         {
-            return ProjectFileResult.Failure(ProjectFileError.NewerVersion, $"File version {version}, this reader knows {FormatVersion}.");
+            failure = ProjectFileResult.Failure(ProjectFileError.NewerVersion, $"File version {version}, this reader knows {FormatVersion}.");
         }
 
+        return failure is null;
+    }
+
+    private static ProjectFileResult TryBuild(FileDto file, Dictionary<string, PictureData> pictures)
+    {
         try
         {
-            return Build(file);
+            return Build(file, pictures);
         }
         catch (ArgumentException ex)
         {
@@ -112,16 +161,11 @@ public static partial class ProjectFile
     private static bool IsParseFailure(Exception ex) =>
         ex is JsonException or FormatException or InvalidOperationException or NotSupportedException or OverflowException;
 
-    private static ProjectFileResult Build(FileDto file)
+    private static ProjectFileResult Build(FileDto file, Dictionary<string, PictureData> pictures)
     {
         if (file.Artboard is not { Width: { } width, Height: { } height } || file.Layers is null || file.Layers.Count == 0)
         {
             return ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "Missing artboard or layers.");
-        }
-
-        if (!TryReadImages(file, out var pictures, out var imageFailure))
-        {
-            return imageFailure!;
         }
 
         var layers = ImmutableArray.CreateBuilder<Layer>();

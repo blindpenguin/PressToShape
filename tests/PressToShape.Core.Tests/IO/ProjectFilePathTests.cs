@@ -74,7 +74,7 @@ public class ProjectFilePathTests
     {
         var path = PathShape.Create([new DocumentNode(0, 0), new DocumentNode(10, 10)]);
 
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(Build(path)));
+        var json = ProjectFileContent.Json(ProjectFile.Write(Build(path)));
         var loaded = Assert.IsType<PathShape>(RoundTrip(Build(path)).Layers[0].Shapes[0]);
 
         Assert.DoesNotContain("\"closed\"", json);

@@ -35,9 +35,9 @@ public sealed class ObjectNumberFieldTests
     [Fact]
     public void ProjectFile_NegativeNumber_IsInvalid()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(With(new RectangleShape { Number = 3, Width = 1, Height = 1 })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(With(new RectangleShape { Number = 3, Width = 1, Height = 1 })));
 
-        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(json.Replace("\"number\": 3", "\"number\": -3")));
+        var result = ProjectFile.Read(ProjectFileContent.Pack(json.Replace("\"number\": 3", "\"number\": -3")));
 
         Assert.Equal(ProjectFileError.InvalidValue, result.Error);
     }

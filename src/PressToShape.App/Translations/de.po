@@ -2079,3 +2079,6 @@ msgstr "Foto"
 
 msgid "Picture"
 msgstr "Bild"
+
+msgid "The file stores its pictures in an old format that is no longer supported."
+msgstr "Die Datei speichert ihre Bilder in einem alten Format, das nicht mehr unterstützt wird."

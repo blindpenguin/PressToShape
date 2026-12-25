@@ -137,11 +137,10 @@ public class ProjectFileTests
     [Fact]
     public void Write_ContainsFormatNameAndVersion()
     {
-        using var json = JsonDocument.Parse(ProjectFile.Write(Sample()));
+        using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(Sample())));
 
         Assert.Equal("PressToShape", json.RootElement.GetProperty("format").GetString());
-        Assert.Equal(2, json.RootElement.GetProperty("version").GetInt32());
-        Assert.Equal(2, json.RootElement.GetProperty("version").GetInt32());
+        Assert.Equal(4, json.RootElement.GetProperty("version").GetInt32());
     }
 
     [Fact]
@@ -149,15 +148,15 @@ public class ProjectFileTests
     {
         var bytes = ProjectFile.Write(Sample());
 
-        Assert.NotEqual(0xEF, bytes[0]);
-        Assert.Equal((byte)'{', bytes[0]);
-        _ = new UTF8Encoding(false, throwOnInvalidBytes: true).GetString(bytes);
+        var json = ProjectFileContent.Json(bytes);
+        Assert.Equal("PK"u8.ToArray(), bytes.AsSpan(0, 2).ToArray());
+        Assert.StartsWith("{", json, StringComparison.Ordinal);
     }
 
     [Fact]
     public void Write_ColorsAreRrggbbaaText_AndNoColorIsNull()
     {
-        using var json = JsonDocument.Parse(ProjectFile.Write(Sample()));
+        using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(Sample())));
         var shapes = json.RootElement.GetProperty("layers")[0].GetProperty("shapes");
 
         Assert.Equal("#4a90d980", shapes[0].GetProperty("fill").GetString());
@@ -175,7 +174,7 @@ public class ProjectFileTests
             var original = Sample();
             var bytes = ProjectFile.Write(original);
 
-            Assert.Contains("640.5", Encoding.UTF8.GetString(bytes));
+            Assert.Contains("640.5", ProjectFileContent.Json(bytes));
             AssertSameContent(original, ReadOk(bytes));
         }
         finally
@@ -203,11 +202,11 @@ public class ProjectFileTests
     [Fact]
     public void Read_UnknownExtraEntries_AreIgnored()
     {
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(Sample()))
+        var json = ProjectFileContent.Json(ProjectFile.Write(Sample()))
             .Replace("\"format\"", "\"future\": {\"x\": [1,2,3]}, \"format\"", StringComparison.Ordinal)
             .Replace("\"shapes\"", "\"color\": \"red\", \"shapes\"", StringComparison.Ordinal);
 
-        AssertSameContent(Sample(), ReadOk(Encoding.UTF8.GetBytes(json)));
+        AssertSameContent(Sample(), ReadOk(ProjectFileContent.Pack(json)));
     }
 
     [Fact]
@@ -241,15 +240,15 @@ public class ProjectFileTests
     }
 
     [Fact]
-    public void Write_RotationEntry_IsOnlyWrittenForRotatedShapes_AndTheVersionStaysOne()
+    public void Write_RotationEntry_IsOnlyWrittenForRotatedShapes_AndDoesNotChangeTheVersion()
     {
-        using var json = JsonDocument.Parse(ProjectFile.Write(WithRotatedShapes()));
+        using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(WithRotatedShapes())));
         var shapes = json.RootElement.GetProperty("layers")[0].GetProperty("shapes");
 
         Assert.Equal(33.25, shapes[0].GetProperty("rotation").GetDouble());
         Assert.Equal(359.999, shapes[1].GetProperty("rotation").GetDouble());
         Assert.False(shapes[2].TryGetProperty("rotation", out _));
-        Assert.Equal(2, json.RootElement.GetProperty("version").GetInt32());
+        Assert.Equal(4, json.RootElement.GetProperty("version").GetInt32());
     }
 
     [Fact]
@@ -270,10 +269,10 @@ public class ProjectFileTests
     public void Read_RotationOutsideTheRange_IsNormalized_AndNullMeansNone(string value, double expected)
     {
         var doc = Document.Create("L");
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
         var edited = json.Replace("\"rotation\": 10", "\"rotation\": " + value, StringComparison.Ordinal);
 
-        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(edited));
+        var result = ProjectFile.Read(ProjectFileContent.Pack(edited));
 
         Assert.True(result.Succeeded, result.Detail);
         Assert.Equal(expected, result.Document!.Layers[0].Shapes[0].Rotation, precision: 9);
@@ -287,10 +286,10 @@ public class ProjectFileTests
     public void Read_RotationOfTheWrongType_IsRejectedLikeOtherBadValues(string value)
     {
         var doc = Document.Create("L");
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
         var edited = json.Replace("\"rotation\": 10", "\"rotation\": " + value, StringComparison.Ordinal);
 
-        var result = ProjectFile.Read(Encoding.UTF8.GetBytes(edited));
+        var result = ProjectFile.Read(ProjectFileContent.Pack(edited));
 
         Assert.False(result.Succeeded);
         Assert.NotNull(result.Error);
@@ -300,9 +299,9 @@ public class ProjectFileTests
     public void Read_RotationThatOverflowsADouble_IsRejected()
     {
         var doc = Document.Create("L");
-        var json = Encoding.UTF8.GetString(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
+        var json = ProjectFileContent.Json(ProjectFile.Write(doc.AddShape(doc.Layers[0].Id, new RectangleShape { Width = 1, Height = 1, Rotation = 10 })));
         var edited = json.Replace("\"rotation\": 10", "\"rotation\": 1e999", StringComparison.Ordinal);
 
-        Assert.False(ProjectFile.Read(Encoding.UTF8.GetBytes(edited)).Succeeded);
+        Assert.False(ProjectFile.Read(ProjectFileContent.Pack(edited)).Succeeded);
     }
 }

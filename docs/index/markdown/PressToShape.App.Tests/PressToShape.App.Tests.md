@@ -5278,6 +5278,19 @@ _(no documentation)_
 - `public void Point_FarFromTheAxes_IsNull()` - _(no documentation)_
 - `public void Offset_SeveralPoints_TakesTheNearestPerAxis()` - _(no documentation)_
 
+## MissingPictureTests (class)
+
+`public class MissingPictureTests`
+
+Source: `tests/PressToShape.App.Tests/MissingPictureTests.cs:9-26`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Crop_IsNotOffered()` - _(no documentation)_
+- `public void Eyedropper_FindsNoColor()` - _(no documentation)_
+
 ## NewDocumentDialogHostTests (class)
 
 `public sealed class NewDocumentDialogHostTests`
@@ -5594,6 +5607,19 @@ _(no documentation)_
 
 - `public void Interaction_DragFullyOffTheArtboard_CreatesTheShape()` - _(no documentation)_
 - `public void View_DragOffTheArtboard_CreatesTheShape(double x, double y)` - _(no documentation)_
+
+## OldProjectFileTests (class)
+
+`public class OldProjectFileTests`
+
+Source: `tests/PressToShape.App.Tests/OldProjectFileTests.cs:10-50`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Open_PlainDrawing_IsNotRewrittenBeforeAChange()` - _(no documentation)_
+- `public Task Open_PictureInTheJson_IsRefusedAndKept()` - _(no documentation)_
 
 ## OpenSettingsCommandTests (class)
 

@@ -22,7 +22,7 @@ internal static class PictureSampler
     public static Color? ColorAt(ImageShape image, double x, double y)
     {
         ArgumentNullException.ThrowIfNull(image);
-        if (!(image.Width > 0) || !(image.Height > 0) || Pixels(image.Picture) is not { } pixels)
+        if (!(image.Width > 0) || !(image.Height > 0) || image.Picture.IsMissing || Pixels(image.Picture) is not { } pixels)
         {
             return null;
         }

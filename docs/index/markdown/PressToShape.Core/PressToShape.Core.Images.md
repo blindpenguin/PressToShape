@@ -6,20 +6,22 @@ Project: PressToShape.Core
 
 `public sealed class PictureData : IEquatable<PictureData>`
 
-Source: `src/PressToShape.Core/Images/PictureData.cs:11-58`
+Source: `src/PressToShape.Core/Images/PictureData.cs:11-83`
 
 An encoded picture as a drawing holds it. Immutable and shared by reference, so copies of an image and undo steps cost nothing. Two instances with the same bytes are equal. Only the header is checked here: decoding is the app's work, and it can still fail.
 
 **Members**
 
 - `public int MaxSide` - The largest width or height of a stored picture in pixels.
-- `public string Hash { get; }` - The SHA-256 of PressToShape.Core.Images.PictureData.Bytes in lower case hex.
+- `public bool IsMissing { get; }` - Whether the data is lost: the file it came from had none, or damaged data. The image keeps its place and shows a placeholder.
+- `public string Hash { get; }` - _(no documentation)_
 - `public PictureFormat Format { get; }` - _(no documentation)_
 - `public int Width { get; }` - Width in pixels, 1 to PressToShape.Core.Images.PictureData.MaxSide.
 - `public int Height { get; }` - Height in pixels, 1 to PressToShape.Core.Images.PictureData.MaxSide.
 - `public ImmutableArray<byte> Bytes { get; }` - The picture file.
 - `public string Base64 { get; }` - PressToShape.Core.Images.PictureData.Bytes in base64, encoded once, because every save of a drawing needs it.
 - `public PictureData? TryCreate(ReadOnlySpan<byte> bytes)` - The picture with a copy of these bytes, or null if they do not start like a picture of a known format or the picture is larger than PressToShape.Core.Images.PictureData.MaxSide. The bytes are kept as they are, see PressToShape.Core.Images.PictureMetadata.Strip.
+- `public PictureData Missing(string hash)` - The picture of an image whose data is lost. It has no bytes and no real size.
 - `public bool Equals(PictureData? other)` - _(no documentation)_
 - `public bool Equals(object? obj)` - _(no documentation)_
 - `public int GetHashCode()` - _(no documentation)_

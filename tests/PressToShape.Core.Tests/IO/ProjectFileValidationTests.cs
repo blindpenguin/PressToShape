@@ -60,7 +60,7 @@ public class ProjectFileValidationTests
     [Fact]
     public void Read_EmptyInput_ReturnsNotProjectFile()
     {
-        AssertFails(ProjectFile.Read(ReadOnlySpan<byte>.Empty), ProjectFileError.NotProjectFile);
+        AssertFails(ProjectFile.Read(ReadOnlyMemory<byte>.Empty), ProjectFileError.NotProjectFile);
     }
 
     [Theory]
@@ -80,7 +80,7 @@ public class ProjectFileValidationTests
     }
 
     [Theory]
-    [InlineData("\"version\":1", "\"version\":4")]
+    [InlineData("\"version\":1", "\"version\":5")]
     [InlineData("\"version\":1", "\"version\":1000")]
     public void Read_NewerVersion_ReturnsNewerVersion(string from, string to)
     {
@@ -338,7 +338,7 @@ public class ProjectFileValidationTests
         var bytes = Encoding.UTF8.GetBytes(Valid);
         for (var length = 0; length < bytes.Length; length++)
         {
-            var result = ProjectFile.Read(bytes.AsSpan(0, length));
+            var result = ProjectFile.Read(bytes.AsMemory(0, length));
 
             Assert.False(result.Succeeded);
             Assert.NotNull(result.Error);
