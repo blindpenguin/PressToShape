@@ -38,6 +38,7 @@ public partial class MainWindow : Window
     private async void OnOpened(object? sender, EventArgs e)
     {
         _autosaveTimer.Start();
+        await MaximizeRestoredAsync();
         if (DataContext is DesktopShellViewModel shell)
         {
             await shell.TryStartAsync();
@@ -51,6 +52,8 @@ public partial class MainWindow : Window
     // When the operating system is shutting down there is no time to ask.
     private async void OnClosing(object? sender, WindowClosingEventArgs e)
     {
+        SavePlacement();
+
         // No time to ask at a shutdown, but the unsaved work is put into the recovery copy.
         if (e.CloseReason == WindowCloseReason.OSShutdown)
         {

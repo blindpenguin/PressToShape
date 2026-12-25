@@ -40,7 +40,7 @@ internal static class AppLayout
                 NewDocumentDialogs: new AvaloniaNewDocumentDialogs(() => desktop.MainWindow),
                 Recovery: recovery,
                 RecoveryDialogs: new AvaloniaRecoveryDialogs(() => desktop.MainWindow));
-            desktop.MainWindow = new MainWindow
+            var window = new MainWindow
             {
                 DataContext = new DesktopShellViewModel(
                     new DesktopAppShutdown(),
@@ -48,6 +48,8 @@ internal static class AppLayout
                     services,
                     new HelpServices(new AvaloniaUriLauncher(() => desktop.MainWindow), new AvaloniaAboutDialogs(() => desktop.MainWindow))),
             };
+            window.RememberPlacement(settings);
+            desktop.MainWindow = window;
         }
         else if (lifetime is IActivityApplicationLifetime activity)
         {

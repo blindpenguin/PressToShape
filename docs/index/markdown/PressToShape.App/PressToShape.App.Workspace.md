@@ -2123,6 +2123,21 @@ Computes ruler ticks for a given zoom. Pure logic, independent of drawing.
 - `public int MaxTickCount` - Upper limit for the number of ticks returned, to protect against huge lengths.
 - `public IReadOnlyList<RulerTick> Compute(double zoomPercent, double originPx, double lengthPx)` - Computes the ticks that are visible on a ruler.
 
+## ScreenArea (record)
+
+`internal sealed record ScreenArea : IEquatable<ScreenArea>`
+
+Source: `src/PressToShape.App/Workspace/WindowPlacement.cs:13-13`
+
+One connected screen.
+
+**Members**
+
+- `public ScreenArea(PixelRect WorkingArea, double Scaling, bool IsPrimary)` - One connected screen.
+- `public bool IsPrimary { get; init; }` - Whether this is the main screen.
+- `public double Scaling { get; init; }` - Screen pixels per window unit.
+- `public PixelRect WorkingArea { get; init; }` - The part of the screen windows can use, in screen pixels.
+
 ## ScreenCopyHandle (record)
 
 `internal readonly record ScreenCopyHandle : IEquatable<ScreenCopyHandle>`
@@ -3552,6 +3567,27 @@ The math of the view over the drawing, on plain numbers in screen pixels: where 
 - `public double ClampPan(double pan, double viewport, double artboardScreen)` - Limits the offset to what PressToShape.App.Workspace.ViewGeometry.PanLimit allows. A non-finite offset becomes zero.
 - `public double PanAfterZoom(double pan, double viewport, double oldZoom, double newZoom, double artboardDocumentSize, double anchor)` - The offset that keeps the document point under anchor (a screen position on this axis) at the same place when the zoom changes. The result is not limited yet, call PressToShape.App.Workspace.ViewGeometry.ClampPan with the new artboard size.
 - `public double WheelZoom(double zoomPercent, double deltaY)` - The zoom after a wheel turn: zoom * 1.1^deltaY, kept in the zoom range. Non-finite input leaves the zoom unchanged.
+
+## WindowPlacement (record)
+
+`internal sealed record WindowPlacement : IEquatable<WindowPlacement>`
+
+Source: `src/PressToShape.App/Workspace/WindowPlacement.cs:18-103`
+
+Where the window was: its position in screen pixels and its size in window units, both of the window when it is not maximized.
+
+**Members**
+
+- `public WindowPlacement(int X, int Y, double Width, double Height, bool Maximized)` - Where the window was: its position in screen pixels and its size in window units, both of the window when it is not maximized.
+- `public double Height { get; init; }` - _(no documentation)_
+- `public bool Maximized { get; init; }` - _(no documentation)_
+- `public double Width { get; init; }` - _(no documentation)_
+- `public int X { get; init; }` - _(no documentation)_
+- `public int Y { get; init; }` - _(no documentation)_
+- `public WindowPlacement? Read(JsonElement? value)` - The stored placement, or null if there is none or it is damaged.
+- `public JsonElement ToJson()` - _(no documentation)_
+- `public WindowPlacement? Fit(IReadOnlyList<ScreenArea> screens)` - The placement to open with on the connected screens: unchanged if at least half of the window and enough of its top to drag it are on them, else centered on the main screen and no larger than it. null without a screen.
+- `public WindowPlacement OnScreen(ScreenArea screen)` - The placement for a window that is on screen now. If the normal position is on another screen, which happens when a maximized window is moved, it is centered on this one.
 
 ## ZoomLevels (class)
 

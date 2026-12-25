@@ -52,6 +52,9 @@ internal sealed class AppSettings
     /// <summary>Whether the floating bar of a generator is shown (raw JSON value). Missing means shown.</summary>
     public JsonElement? ShowGeneratorBar { get; set; }
 
+    /// <summary>Position, size and maximized state of the desktop window (raw JSON value).</summary>
+    public JsonElement? WindowPlacement { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

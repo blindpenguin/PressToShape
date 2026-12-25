@@ -24,7 +24,7 @@ internal sealed class LocalRecoveryStore : IRecoveryStore
 
     /// <summary>The folder in the user's local application data: PressToShape/recovery.</summary>
     public static string DefaultFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PressToShape", "recovery");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "PressToShape", "recovery");
 
     public IRecoverySlot CreateSlot() => new Slot(_folder, Guid.NewGuid().ToString("N"));
 

@@ -30,3 +30,5 @@ Drag a shape to move it, or drag a handle to resize it. The round handle above t
 - **File > Export as SVG…** (`Ctrl+Shift+E`) writes an SVG file for browsers and other programs.
 
 See [Files](files.md) for more.
+
+The window opens where you closed it, with the same size. If that place is on a screen that is no longer connected, it opens in the middle of the main screen.

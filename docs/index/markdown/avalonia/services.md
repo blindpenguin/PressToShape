@@ -121,7 +121,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.FileServices`. What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 - used by: `DesktopShellViewModel`, `EditorShellViewModel`, `TabletShellViewModel`
-- created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:34), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:86)
+- created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:34), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:88)
 
 ### Found (class)
 
@@ -184,7 +184,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.IAppShutdown`. Lets view models close the application without referencing Avalonia types.
 
 - used by: `DesktopShellViewModel`, `MenuBarViewModel`, `TabletShellViewModel`
-- implemented by `DelegateAppShutdown`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:96)
+- implemented by `DelegateAppShutdown`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:98)
 - implemented by `DesktopAppShutdown`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:46)
 
 ### ICatalogSource (interface)
@@ -200,7 +200,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.IFileDialogs`. The file pickers. Each returns a local file path, or null if the user cancelled.
 
 - used by: `DocumentFileService`, `FileServices`
-- implemented by `AvaloniaFileDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:37), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:89)
+- implemented by `AvaloniaFileDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:37), `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:91)
 
 ### IFileStore (interface)
 
@@ -208,7 +208,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `DocumentFileService`, `FileServices`
 - implemented by `LocalFileStore`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:36)
-- implemented by `StorageFileStore`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:88)
+- implemented by `StorageFileStore`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:90)
 
 ### IFontCatalog (interface)
 
@@ -230,7 +230,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `AutosaveController`, `CommandRunner`, `DocumentFileService`, `FileServices`, `GeneratorEditor`, `LinkOpener`, `LiveShapeEditor`, `MaskEditor`, `MirrorEditor`, `PathEditor`
 - implemented by `AvaloniaMessageDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:38)
-- implemented by `OverlayMessageDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:90)
+- implemented by `OverlayMessageDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:92)
 
 ### INewDocumentDialogs (interface)
 
@@ -238,7 +238,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `DocumentFileService`, `FileServices`
 - implemented by `AvaloniaNewDocumentDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:40)
-- implemented by `OverlayNewDocumentDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:93)
+- implemented by `OverlayNewDocumentDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:95)
 
 ### IOrphanedCopy (interface)
 
@@ -253,7 +253,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `FileServices`
 - implemented by `AvaloniaRecoveryDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:42)
-- implemented by `OverlayRecoveryDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:95)
+- implemented by `OverlayRecoveryDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:97)
 
 ### IRecoverySlot (interface)
 
@@ -275,7 +275,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `FileServices`
 - implemented by `AvaloniaSettingsDialogs`, created at `AppLayout.Choose` (src/PressToShape.App/AppLayout.cs:39)
-- implemented by `OverlaySettingsDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:92)
+- implemented by `OverlaySettingsDialogs`, created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:94)
 
 ### ISettingsStore (interface)
 
@@ -382,7 +382,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.MessageDialogHost`. Shows message dialogs inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.MessageDialogHost.Current over everything else while it is not null. Only one dialog is shown at a time: a second request waits until the first is closed.
 
 - used by: `OverlayMessageDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:81)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:83)
 
 ### MirrorEditor (class)
 
@@ -410,7 +410,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`. Shows the new document dialog inside the layout. It is closed by Create, Open, Cancel or the Back button (dismiss).
 
 - used by: `OverlayNewDocumentDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:83), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:28)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:85), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:28)
 
 ### NumberFieldViewModel (class)
 
@@ -515,7 +515,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`. Shows the recovery dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.RecoveryDialogHost.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
 
 - used by: `OverlayRecoveryDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:84), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:29)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:86), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:29)
 
 ### RecoveryHeader (class)
 
@@ -599,7 +599,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.ViewModels.Tablet.SettingsDialogHost`. Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
 
 - used by: `OverlaySettingsDialogs`, `TabletShellViewModel`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:82), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:27)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:84), `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:27)
 
 ### SettingsViewModel (class)
 
@@ -634,7 +634,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.StorageFileRegistry`. Remembers the files that the platform's file picker returned, and hands out a text reference for each. The rest of the app works with file paths as text, but the Android picker gives no path, only a handle. A reference looks like storage:<id>/<file name>, so code that shows "the name after the last slash" shows the real file name. References only live as long as the app runs.
 
 - used by: `AvaloniaFileDialogs`, `StorageFileStore`
-- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:80)
+- created at `AppLayout.CreateTabletShell` (src/PressToShape.App/AppLayout.cs:82)
 
 ### TabletColorSwatchViewModel (class)
 

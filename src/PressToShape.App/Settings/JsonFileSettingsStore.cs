@@ -29,7 +29,7 @@ internal sealed class JsonFileSettingsStore : ISettingsStore
 
     /// <summary>The settings file in the user's application-data folder: PressToShape/settings.json.</summary>
     public static string DefaultPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PressToShape", "settings.json");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "PressToShape", "settings.json");
 
     public AppSettings Load()
     {

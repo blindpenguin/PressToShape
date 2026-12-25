@@ -1723,6 +1723,30 @@ _(no documentation)_
 - `public void Draw_UnchangedDefault_ShapeUsesModelDefault()` - _(no documentation)_
 - `public void UndoRedoAndReplaceDocument_DoNotChangeTheDefault()` - _(no documentation)_
 
+## DefaultPathCollection (class)
+
+`public sealed class DefaultPathCollection`
+
+Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:10-14`
+
+_(no documentation)_
+
+**Members**
+
+- `public string Name` - _(no documentation)_
+
+## DefaultPathTests (class)
+
+`public sealed class DefaultPathTests`
+
+Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:16-40`
+
+_(no documentation)_
+
+**Members**
+
+- `public void DefaultPaths_UserFoldersDoNotExistYet_AreStillInThem()` - _(no documentation)_
+
 ## DelegateAppShutdownTests (class)
 
 `public class DelegateAppShutdownTests`
@@ -7548,6 +7572,25 @@ _(no documentation)_
 - `public void WheelZoom_StopsAtTheZoomLimits(double zoom, double delta, double expected)` - _(no documentation)_
 - `public void WheelZoom_NonFiniteDelta_LeavesTheZoomUnchanged(double delta)` - _(no documentation)_
 - `public void RandomZoomPanAndResizeSteps_KeepTheArtboardVisibleAndEverythingFinite()` - _(no documentation)_
+
+## WindowPlacementTests (class)
+
+`public class WindowPlacementTests`
+
+Source: `tests/PressToShape.App.Tests/WindowPlacementTests.cs:11-93`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Fit_OnAConnectedScreen_StaysWhereItWas()` - _(no documentation)_
+- `public void Fit_NotReachable_IsCenteredOnTheMainScreen(int x, int y)` - _(no documentation)_
+- `public void Fit_LargerThanTheMainScreen_IsShrunkToIt()` - _(no documentation)_
+- `public void Fit_ScaledScreen_UsesItsScaling()` - _(no documentation)_
+- `public void Fit_WithoutAScreen_IsNull()` - _(no documentation)_
+- `public void OnScreen_MaximizedOnAnotherScreen_MovesTheNormalPlaceThere()` - _(no documentation)_
+- `public void Read_DamagedValue_IsNull(string json)` - _(no documentation)_
+- `public void Window_OpensWhereItWasClosed()` - _(no documentation)_
 
 ## ZoomLevelsTests (class)
 

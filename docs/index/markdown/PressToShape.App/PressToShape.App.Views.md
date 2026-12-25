@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class MainWindow : Window`
 
-Source: `src/PressToShape.App/Views/MainWindow.axaml.cs:9-73`
+Source: `src/PressToShape.App/Views/MainWindow.Placement.cs:14-113`
 
 _(no documentation)_
 
@@ -15,6 +15,7 @@ _(no documentation)_
 - `public MainWindow()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `protected void OnClosed(EventArgs e)` - _(no documentation)_
+- `internal void RememberPlacement(ISettingsStore settings)` - Opens the window where it was the last time, and stores where it is when it closes. Call it before the window is shown.
 
 ## MessageDialogView (class)
 

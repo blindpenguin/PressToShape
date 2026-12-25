@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-58`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-61`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -26,6 +26,7 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? ShowPropertiesPanel { get; set; }` - Whether the Properties panel of the desktop layout is shown (raw JSON value). Missing means shown.
 - `public JsonElement? PropertiesPanelWidth { get; set; }` - The wanted width of the Properties panel of the desktop layout (raw JSON value).
 - `public JsonElement? ShowGeneratorBar { get; set; }` - Whether the floating bar of a generator is shown (raw JSON value). Missing means shown.
+- `public JsonElement? WindowPlacement { get; set; }` - Position, size and maximized state of the desktop window (raw JSON value).
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## ISettingsStore (interface)
