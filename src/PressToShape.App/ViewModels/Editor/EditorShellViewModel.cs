@@ -42,7 +42,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings));
+        State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.

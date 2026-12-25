@@ -55,6 +55,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         Steppers = new CountSteppersViewModel(_state, this, localizer);
         Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
+        _state.Brush.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
     }
 
@@ -187,6 +188,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return _state.ActiveTool switch
             {
                 Tool.Rectangle or Tool.Ellipse or Tool.Pen or Tool.Gradient => CanvasCursorType.Crosshair,
+                Tool.Brush => BrushDiameter >= MinimumRingPixels ? CanvasCursorType.Hidden : CanvasCursorType.Crosshair,
                 Tool.Eyedropper => CanvasCursorType.Eyedropper,
                 Tool.Hand => CanvasCursorType.OpenHand,
                 Tool.Zoom => IsAltHeld ? CanvasCursorType.MagnifierMinus : CanvasCursorType.Magnifier,
@@ -267,10 +269,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// dragging the view, with the Zoom tool it zooms one step in (with <paramref name="alt"/>: out) around the position,
     /// with the other tools it is handled by the tool. <paramref name="inputType"/> is the device: a finger grabs handles from a larger area.
     /// </summary>
-    public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false)
+    public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
     {
         IsAltHeld = alt;
         WatchLongPress(screenX, screenY, inputType);
+        SetBrushPointer(inputType == InputPointerType.Touch ? null : (screenX, screenY));
         if (_state.ColorPick != ColorPickTarget.None)
         {
             // A pick from the canvas takes the click, whatever the active tool is.
@@ -291,7 +294,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             default:
                 TrackPointer(screenX, screenY);
-                _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap);
+                _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap, pressure);
                 SetHover(null);
                 SetNodeHover(null);
                 SetGeneratorHover(null);
@@ -482,7 +485,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     }
 
     /// <summary>The pointer moved. The position is in screen pixels of the canvas area.</summary>
-    public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
+    public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)
     {
         IsAltHeld = alt;
         _longPress.Move(screenX, screenY);
@@ -493,9 +496,17 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
+        if (_brushPointer is not null)
+        {
+            SetBrushPointer((screenX, screenY));
+        }
+
         TrackPointer(screenX, screenY);
-        _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap);
+        _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap, pressure);
     }
+
+    /// <summary>Whether a brush stroke is being drawn, so the view passes on every recorded position.</summary>
+    public bool IsBrushing => _interaction.IsBrushDragging;
 
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
@@ -541,6 +552,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         TrackPointer(screenX, screenY);
+        SetBrushPointer((screenX, screenY));
         SetMirrorHover(_panning ? null : _interaction.HoverMirror(ToDocumentX(screenX), ToDocumentY(screenY)));
         var overGenerator = _panning ? null : _interaction.HoverGenerator(ToDocumentX(screenX), ToDocumentY(screenY));
         SetGeneratorHover(overGenerator);
@@ -556,6 +568,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The pointer left the canvas: no handle is hovered any more.</summary>
     public void PointerLeft()
     {
+        SetBrushPointer(null);
         SetGeneratorHover(null);
         SetMirrorHover(null);
         SetCopyHover(null, CopyEndType.None);
@@ -589,7 +602,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();
@@ -826,6 +839,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     private void NotifyOverlayChanged()
     {
         OnPropertyChanged(nameof(Draft));
+        NotifyBrushChanged();
         OnPropertyChanged(nameof(Overlay));
         OnPropertyChanged(nameof(LiveOutlines));
         OnPropertyChanged(nameof(PenOverlay));
@@ -886,6 +900,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.ColorPick):
                 OnPropertyChanged(nameof(CursorType));
+                break;
+            case nameof(EditorState.BrushStroke):
+                OnPropertyChanged(nameof(BrushStroke));
+                break;
+            case nameof(EditorState.DefaultAppearance):
+                NotifyBrushChanged();
                 break;
             case nameof(EditorState.PenOverlay):
                 OnPropertyChanged(nameof(PenOverlay));

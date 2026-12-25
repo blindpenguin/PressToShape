@@ -229,6 +229,35 @@ _(no documentation)_
 - `public void ConsumeIfSamePress_AfterTheWindow_IsFalse()` - _(no documentation)_
 - `public void NoteClosed_Again_StartsANewWindow()` - _(no documentation)_
 
+## BrushPreferencesTests (class)
+
+`public sealed class BrushPreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/BrushPreferencesTests.cs:8-80`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Constructor_NoSettings_GivesTheDefaults()` - _(no documentation)_
+- `public void Set_Values_AreReadAgain()` - _(no documentation)_
+- `public void Set_OutOfRange_IsBroughtIntoTheRange()` - _(no documentation)_
+- `public void Constructor_DamagedValues_GivesTheDefaults()` - _(no documentation)_
+- `public void Step_GrowsWithTheWidth(double width, bool wider, double expected)` - _(no documentation)_
+
+## CanvasAreaViewBrushTests (class)
+
+`public sealed class CanvasAreaViewBrushTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:19-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Drag_PreviewAndRingReachTheControlAndRender()` - _(no documentation)_
+- `public void Drag_TwoQuickDabs_AreTwoStrokes()` - _(no documentation)_
+
 ## CanvasAreaViewGuideTests (class)
 
 `public sealed class CanvasAreaViewGuideTests`
@@ -247,6 +276,21 @@ _(no documentation)_
 - `public void ARightClickOnTheRuler_DoesNothing()` - _(no documentation)_
 - `public void WithTheRulersOff_ThereIsNothingToDragFrom()` - _(no documentation)_
 - `public void ADragOnTheCanvas_MovesAnExistingGuide_AndTheDeleteKeyRemovesTheSelectedOne()` - _(no documentation)_
+
+## CanvasAreaViewModelBrushTests (class)
+
+`public sealed class CanvasAreaViewModelBrushTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelBrushTests.cs:8-63`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PointerHover_WideBrush_ShowsARingInsteadOfThePointer()` - _(no documentation)_
+- `public void PointerHover_ThinLine_ShowsTheCrosshair()` - _(no documentation)_
+- `public void PointerLeft_HidesTheRing()` - _(no documentation)_
+- `public void TouchDrag_ShowsTheStrokeButNoRing()` - _(no documentation)_
 
 ## CanvasAreaViewModelDoubleTapTests (class)
 
@@ -620,6 +664,28 @@ _(no documentation)_
 - `public void Guides_ReachTheControl()` - _(no documentation)_
 - `public void Desktop_ShowsTheRulersByDefault()` - _(no documentation)_
 - `public void Tablet_HidesTheRulersByDefault_AndShowsThemWhenTheSettingSaysSo()` - _(no documentation)_
+
+## CanvasInteractionBrushTests (class)
+
+`public sealed class CanvasInteractionBrushTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-206`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Release_LineMode_AddsAnUnselectedPathWithoutFill()` - _(no documentation)_
+- `public void Release_FilledMode_FillsWithTheStrokeColor()` - _(no documentation)_
+- `public void Release_FilledModeWithoutStrokeColor_UsesTheFillOrTheDefault(bool hasFill)` - _(no documentation)_
+- `public void Release_Stroke_IsOneUndoStep()` - _(no documentation)_
+- `public void Release_Click_AddsADotOnlyWhenFilled(int mode, int shapes)` - _(no documentation)_
+- `public void Drag_ShowsTheStrokeWithoutChangingTheDocument()` - _(no documentation)_
+- `public void Interrupted_Stroke_AddsNothing(bool abort)` - _(no documentation)_
+- `public void Press_WithASelection_ClearsIt()` - _(no documentation)_
+- `public void Release_SnappingOn_KeepsThePositions()` - _(no documentation)_
+- `public void Press_LockedLayer_DrawsNothing()` - _(no documentation)_
+- `public void Release_InEnteredMirror_AddsASource(int mode)` - _(no documentation)_
 
 ## CanvasInteractionContextMenuTests (class)
 
@@ -5523,6 +5589,22 @@ _(no documentation)_
 - `public void CornersSection_ViewModelChange_UpdatesTheText()` - _(no documentation)_
 - `public void CornersSection_LinkToggle_IsBoundToTheSharedState()` - _(no documentation)_
 - `public void CornersSection_OnTheTabletLayout_IsStillShown()` - _(no documentation)_
+
+## PropertiesViewModelBrushTests (class)
+
+`public sealed class PropertiesViewModelBrushTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelBrushTests.cs:8-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ShowBrush_FollowsTheTool(int tool, bool expected)` - _(no documentation)_
+- `public void Fields_Edited_ChangeTheSettingsAndNotTheDocument()` - _(no documentation)_
+- `public void LineWidth_Edited_SetsTheStrokeWidthOfTheNextLine()` - _(no documentation)_
+- `public void StepBrushWidth_ChangesTheWidthOfTheMode(int mode, double filled, double line)` - _(no documentation)_
+- `public void StepBrushWidth_OtherTool_DoesNothing()` - _(no documentation)_
 
 ## PropertiesViewModelCornersTests (class)
 

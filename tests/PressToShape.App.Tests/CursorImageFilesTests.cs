@@ -30,7 +30,7 @@ public class CursorImageFilesTests
     [Fact]
     public void EveryCursorTypeButArrow_HasAnImageOfTheRightSize_AtEverySize()
     {
-        foreach (var type in Enum.GetValues<CanvasCursorType>().Where(t => t != CanvasCursorType.Arrow))
+        foreach (var type in Enum.GetValues<CanvasCursorType>().Where(t => t is not (CanvasCursorType.Arrow or CanvasCursorType.Hidden)))
         {
             foreach (var size in CursorImages.Sizes)
             {
@@ -46,7 +46,7 @@ public class CursorImageFilesTests
     public void CursorsFolder_HoldsNoOtherFiles()
     {
         var expected = Enum.GetValues<CanvasCursorType>()
-            .Where(t => t != CanvasCursorType.Arrow)
+            .Where(t => t is not (CanvasCursorType.Arrow or CanvasCursorType.Hidden))
             .SelectMany(t => CursorImages.Sizes.Select(s => CursorImages.FileName(t, s)!))
             .Order(StringComparer.Ordinal)
             .ToList();

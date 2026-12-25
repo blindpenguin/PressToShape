@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `public partial class CanvasAreaView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-494`
+Source: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml.cs:13-507`
 
 _(no documentation)_
 
@@ -30,7 +30,7 @@ _(no documentation)_
 
 `internal static class CanvasCursors`
 
-Source: `src/PressToShape.App/Views/Editor/CanvasCursors.cs:17-78`
+Source: `src/PressToShape.App/Views/Editor/CanvasCursors.cs:17-83`
 
 The pointer shapes of the canvas. Avalonia has no standard rotate, open hand, closed hand or magnifier, so the cursors come from pre-drawn images (Assets/Cursors, made from Lucide icons by tools/PressToShape.CursorImages) in the size that fits the screen scale. The plain arrow stays the system cursor. If an image cannot be loaded or the platform rejects it, a standard cursor is used instead.
 

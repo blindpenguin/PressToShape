@@ -21,6 +21,7 @@ internal static class Shots
         new("window", "landscape.p2s"),
         new("getting-started", "getting-started.p2s", Select("Sun")),
         new("drawing-nodes", "landscape.p2s", Select(Tool.Node, "Hill")),
+        new("drawing-brush", "landscape.p2s", Select(Tool.Brush, [])),
         new("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
         new("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),
         new("booleans-live-shape", "landscape.p2s", Select("Cloud")),

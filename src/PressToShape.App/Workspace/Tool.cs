@@ -6,6 +6,7 @@ internal enum Tool
     Select,
     DirectSelect,
     Pen,
+    Brush,
     Node,
     Text,
     Rectangle,

@@ -71,6 +71,7 @@ internal sealed partial class CanvasInteraction
         CreatingGuide,
         CreatingText,
         Gradient,
+        Brushing,
     }
 
     /// <summary>Whether a drag is in progress.</summary>
@@ -86,8 +87,9 @@ internal sealed partial class CanvasInteraction
     /// The primary button went down at this document position. <paramref name="shift"/> adds to or removes from the selection.
     /// <paramref name="suspendSnap"/> (the Ctrl key) turns snapping off for this event.
     /// <paramref name="inputType"/> is the device: a finger grabs a handle from a larger area than a mouse or a pen.
+    /// <paramref name="pressure"/> is the stylus pressure from 0 to 1, or <c>null</c> when the device reports none; only the Brush uses it.
     /// </summary>
-    public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false)
+    public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
     {
         _suspendSnap = suspendSnap;
         Cancel();
@@ -134,6 +136,9 @@ internal sealed partial class CanvasInteraction
             case Tool.Gradient:
                 PressWithGradientTool(x, y, inputType);
                 break;
+            case Tool.Brush:
+                PressWithBrush(x, y, pressure);
+                break;
             case Tool.Pen:
                 PenPressed(x, y, inputType);
                 break;
@@ -149,7 +154,7 @@ internal sealed partial class CanvasInteraction
     }
 
     /// <summary>The pointer moved to this document position. Does nothing without a drag.</summary>
-    public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)
+    public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)
     {
         _suspendSnap = suspendSnap;
         if (_state.ActiveTool == Tool.Pen && !IsGuideDragging)
@@ -165,6 +170,9 @@ internal sealed partial class CanvasInteraction
 
         switch (_drag)
         {
+            case DragType.Brushing:
+                MoveBrush(x, y, pressure);
+                break;
             case DragType.MovingGuide:
             case DragType.CreatingGuide:
                 ShowGuideDrag(x, y);
@@ -294,6 +302,12 @@ internal sealed partial class CanvasInteraction
         {
             Show(TransformedShapes(x, y, shift, alt));
             EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Brushing)
+        {
+            ReleaseBrush(x, y);
             return;
         }
 
@@ -545,6 +559,8 @@ internal sealed partial class CanvasInteraction
         ClearSnap();
         _nodeMarquee = false;
         _state.Draft = null;
+        _state.BrushStroke = null;
+        _brushSamples.Clear();
         _state.SelectionBox = null;
         _startShapes = [];
         _startDocument = null;

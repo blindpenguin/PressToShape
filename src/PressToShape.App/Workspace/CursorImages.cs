@@ -33,13 +33,13 @@ internal static class CursorImages
         return scale >= LargeFromScale ? LargeSize : SmallSize;
     }
 
-    /// <summary>The file name of the image for a cursor type and size, or <c>null</c> for the arrow, which stays the system cursor.</summary>
+    /// <summary>The file name of the image for a cursor type and size, or <c>null</c> for the arrow, which stays the system cursor, and for the hidden pointer.</summary>
     public static string? FileName(CanvasCursorType type, int size)
     {
         EnsureKnownSize(size);
         var name = type switch
         {
-            CanvasCursorType.Arrow => null,
+            CanvasCursorType.Arrow or CanvasCursorType.Hidden => null,
             CanvasCursorType.Crosshair => "crosshair",
             CanvasCursorType.OpenHand => "open-hand",
             CanvasCursorType.ClosedHand => "closed-hand",
@@ -64,9 +64,9 @@ internal static class CursorImages
     public static (int X, int Y) Hotspot(CanvasCursorType type, int size)
     {
         EnsureKnownSize(size);
-        if (type == CanvasCursorType.Arrow)
+        if (type is CanvasCursorType.Arrow or CanvasCursorType.Hidden)
         {
-            throw new ArgumentOutOfRangeException(nameof(type), type, "The arrow has no image.");
+            throw new ArgumentOutOfRangeException(nameof(type), type, "This cursor has no image.");
         }
 
         // The pipette icon ends in a tip at (2, 22) of 24 units, so with the 4 unit margin the tip is at (6, 26) of 32.

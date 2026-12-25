@@ -18,11 +18,15 @@ none found
 
 ## DocumentCanvasControl
 
-`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Generator.cs:8, base `Control`.
-Draws the shapes of a document. It only draws: PressToShape.App.Workspace.CanvasScene decides what is drawn and where. Shape colors are document data, so this control uses no theme brushes. It does not handle pointer input.
+`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:9, base `Control`.
+The filled brush stroke being drawn, and the ring at the pointer of the Brush.
 
 **Properties**
 
+- `BrushCursorBrush` (Styled, `IBrush?`, default not set) at line 17
+- `BrushCursorHaloBrush` (Styled, `IBrush?`, default not set) at line 20
+- `BrushRing` (Styled, `ScreenBrushRing?`, default not set) at line 14
+- `BrushStroke` (Styled, `ScreenBrushStroke?`, default not set) at line 11
 - `DimOpacity` (Styled, `double`, default 0.35) at line 106
 - `Document` (Styled, `Document?`, default not set) at line 22
 - `Draft` (Styled, `ScreenShape?`, default not set) at line 38

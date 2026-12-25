@@ -31,6 +31,11 @@ internal static class CanvasCursors
             return new Cursor(StandardCursorType.Arrow);
         }
 
+        if (type == CanvasCursorType.Hidden)
+        {
+            return new Cursor(StandardCursorType.None);
+        }
+
         var size = CursorImages.SizeFor(scale);
         if (!Cache.TryGetValue((type, size), out var cursor))
         {

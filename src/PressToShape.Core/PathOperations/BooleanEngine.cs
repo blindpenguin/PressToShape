@@ -79,6 +79,18 @@ public static class BooleanEngine
         return result!.Where(polygon => polygon.Count >= 3).Select(polygon => CurveFitting.Fit([.. polygon.Select(point => (point.x, point.y))], sources)).ToList();
     }
 
+    /// <summary>
+    /// The outlines of everything the polygons cover, filled with the non-zero rule. Polygons that are wound the same way add up; the
+    /// outline of a hole is wound the other way round.
+    /// </summary>
+    internal static IReadOnlyList<IReadOnlyList<(double X, double Y)>> Union(IEnumerable<IReadOnlyList<(double X, double Y)>> polygons)
+    {
+        var paths = new PathsD(polygons.Select(polygon => new PathD(polygon.Select(point => new PointD(point.X, point.Y)))));
+        return Clipper.Union(paths, new PathsD(), ClipperFillRule.NonZero, Precision)
+            .Select(path => (IReadOnlyList<(double X, double Y)>)[.. path.Select(point => (point.x, point.y))])
+            .ToList();
+    }
+
     // Every sub-path of the operand as a polygon. An open sub-path is closed by the polygon itself.
     private static PathsD Flatten(Outline outline, int operand, SourceCurves sources)
     {

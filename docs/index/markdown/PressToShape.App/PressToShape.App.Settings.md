@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-64`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-79`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -28,6 +28,11 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? ShowGeneratorBar { get; set; }` - Whether the floating bar of a generator is shown (raw JSON value). Missing means shown.
 - `public JsonElement? WindowPlacement { get; set; }` - Position, size and maximized state of the desktop window (raw JSON value).
 - `public JsonElement? Export { get; set; }` - The size factor and background of the last PNG export.
+- `public JsonElement? BrushMode { get; set; }` - The mode of the brush: the text "line" or "filled" (raw JSON value). Missing or unknown means a line.
+- `public JsonElement? BrushWidth { get; set; }` - The width of a filled brush stroke in document units (raw JSON value).
+- `public JsonElement? BrushSmoothing { get; set; }` - The smoothing of the brush in percent (raw JSON value).
+- `public JsonElement? BrushTaper { get; set; }` - Whether the ends of a filled stroke taper (raw JSON value). Missing means on.
+- `public JsonElement? BrushPressure { get; set; }` - Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## ISettingsStore (interface)
@@ -46,10 +51,12 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 **Relationships**
 
 - Implemented by `PressToShape.App.Settings.JsonFileSettingsStore`
+- Implemented by `PressToShape.App.Tests.BrushPreferencesTests.Store`
 - Implemented by `PressToShape.App.Tests.LanguagePreferenceTests.MemoryStore`
 - Implemented by `PressToShape.App.Tests.MemorySettingsStore`
 - Implemented by `PressToShape.App.Tests.RecentFilesTests.MemoryStore`
 - Implemented by `PressToShape.App.Workspace.AlignPreferences.NoStore`
+- Implemented by `PressToShape.App.Workspace.BrushPreferences.NoStore`
 - Implemented by `PressToShape.App.Workspace.SnapPreferences.NoStore`
 - Injected into `PressToShape.App.Localization.LanguagePreference`
 - Injected into `PressToShape.App.PressToShapeApp`
@@ -58,6 +65,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Injected into `PressToShape.App.ViewModels.Editor.ExportViewModel`
 - Injected into `PressToShape.App.Workspace.AlignPreferences`
 - Injected into `PressToShape.App.Workspace.AutosavePreferences`
+- Injected into `PressToShape.App.Workspace.BrushPreferences`
 - Injected into `PressToShape.App.Workspace.GeneratorBarPreferences`
 - Injected into `PressToShape.App.Workspace.PanelPreferences`
 - Injected into `PressToShape.App.Workspace.RecentFiles`

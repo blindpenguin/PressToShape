@@ -15,7 +15,7 @@ public class ToolGroupsTests
         Assert.Equal(
             [
                 [Tool.Select, Tool.DirectSelect],
-                [Tool.Pen, Tool.Node],
+                [Tool.Pen, Tool.Brush, Tool.Node],
                 [Tool.Text],
                 [Tool.Rectangle, Tool.Ellipse],
                 [Tool.Eyedropper, Tool.Gradient],

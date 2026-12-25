@@ -479,6 +479,8 @@ What fills or strokes a shape: a flat color (PressToShape.Core.Shapes.SolidPaint
 
 - Inherited by `PressToShape.Core.Shapes.GradientPaint`
 - Inherited by `PressToShape.Core.Shapes.SolidPaint`
+- Injected into `PressToShape.App.Workspace.BrushPreview`
+- Injected into `PressToShape.App.Workspace.ScreenBrushStroke`
 - Injected into `PressToShape.App.Workspace.ScreenShape`
 
 ## PathBuffer (class)

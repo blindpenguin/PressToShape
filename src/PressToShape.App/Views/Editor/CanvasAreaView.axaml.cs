@@ -142,13 +142,14 @@ public partial class CanvasAreaView : UserControl
             var alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
             var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             var suspendSnap = e.KeyModifiers.HasFlag(KeyModifiers.Control);
-            if (e.ClickCount == 2)
+            // Quick dabs of the brush are two strokes, not a double click.
+            if (e.ClickCount == 2 && !viewModel.IsBrushTool)
             {
                 viewModel.DoubleClick(position.X, position.Y, alt, shift, suspendSnap: suspendSnap);
             }
             else
             {
-                viewModel.PointerPressed(position.X, position.Y, alt, shift, InputTypeOf(e.Pointer.Type), suspendSnap);
+                viewModel.PointerPressed(position.X, position.Y, alt, shift, InputTypeOf(e.Pointer.Type), suspendSnap, PressureOf(e.Pointer, properties));
                 WatchLongPress(viewModel, e.Pointer);
             }
         }
@@ -162,6 +163,10 @@ public partial class CanvasAreaView : UserControl
         PointerType.Pen => InputPointerType.Pen,
         _ => InputPointerType.Mouse,
     };
+
+    // Only a pen measures pressure. A mouse and a finger report a made-up value.
+    private static double? PressureOf(IPointer pointer, PointerPointProperties properties) =>
+        pointer.Type == PointerType.Pen ? properties.Pressure : null;
 
     // Starts the timer if the view model watches the press for a long press.
     private void WatchLongPress(CanvasAreaViewModel viewModel, IPointer pointer)
@@ -216,7 +221,15 @@ public partial class CanvasAreaView : UserControl
             return;
         }
 
-        if (e.Pointer.Captured == Viewport)
+        if (e.Pointer.Captured == Viewport && viewModel.IsBrushing)
+        {
+            // Every recorded position counts for a stroke, also those between two move events.
+            foreach (var point in e.GetIntermediatePoints(Viewport))
+            {
+                viewModel.PointerMoved(point.Position.X, point.Position.Y, pressure: PressureOf(e.Pointer, point.Properties));
+            }
+        }
+        else if (e.Pointer.Captured == Viewport)
         {
             viewModel.PointerMoved(position.X, position.Y, e.KeyModifiers.HasFlag(KeyModifiers.Shift), e.KeyModifiers.HasFlag(KeyModifiers.Alt), e.KeyModifiers.HasFlag(KeyModifiers.Control));
         }

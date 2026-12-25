@@ -24,4 +24,7 @@ internal enum PropertiesSection
 
     /// <summary>The font, size, style, alignment and spacing of texts. Shown by the Text tool, and by the selection tools while a text is selected.</summary>
     Text = 256,
+
+    /// <summary>The mode, width, smoothing and switches of the Brush.</summary>
+    Brush = 512,
 }

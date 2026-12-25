@@ -351,6 +351,12 @@ msgstr "Direktauswahl"
 msgid "Pen"
 msgstr "Zeichenstift"
 
+msgid "Brush"
+msgstr "Pinsel"
+
+msgid "Brush stroke"
+msgstr "Pinselstrich"
+
 msgid "Node / Curve"
 msgstr "Knoten / Kurve"
 
@@ -1847,3 +1853,18 @@ msgstr "PDF-Dokument"
 
 msgid "The file could not be made."
 msgstr "Die Datei konnte nicht erstellt werden."
+
+msgid "Line"
+msgstr "Linie"
+
+msgid "Filled outline"
+msgstr "Gefüllte Form"
+
+msgid "Smoothing"
+msgstr "Glättung"
+
+msgid "Taper ends"
+msgstr "Spitz auslaufende Enden"
+
+msgid "Use pressure"
+msgstr "Stiftdruck verwenden"

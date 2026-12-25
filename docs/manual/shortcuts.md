@@ -56,6 +56,7 @@
 | Select | `V` |
 | Direct Select | `A` |
 | Pen | `P` |
+| Brush | `B` |
 | Node / Curve | `N` |
 | Text | `T` |
 | Rectangle | `M` |
@@ -73,6 +74,7 @@
 | Arrow keys | Move the selection or the selected nodes; with `Shift`, ten times as far |
 | `Escape` | Cancel a drag, leave a group, or clear the selection |
 | `Enter` | Finish an open path with the Pen |
+| `[` and `]` | Make the Brush narrower or wider |
 | `Menu` key or `Shift+F10` | Open the ring menu |
 | Right-click (Select tool) | Open the ring menu |
 | Double-click on a group, live shape, generator, mirror or mask | Edit what is inside |

@@ -38,4 +38,7 @@ internal enum CanvasCursorType
 
     /// <summary>A pipette, while a color is picked from the canvas and for the Eyedropper tool. Its active point is the tip.</summary>
     Eyedropper,
+
+    /// <summary>No pointer, because the canvas draws the ring of the Brush instead.</summary>
+    Hidden,
 }

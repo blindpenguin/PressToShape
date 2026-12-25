@@ -182,6 +182,10 @@ internal sealed partial class DocumentCanvasControl : Control
             OriginXProperty,
             OriginYProperty,
             DraftProperty,
+            BrushStrokeProperty,
+            BrushRingProperty,
+            BrushCursorBrushProperty,
+            BrushCursorHaloBrushProperty,
             OverlayProperty,
             MirrorAxisBrushProperty,
             PenOverlayProperty,
@@ -474,6 +478,7 @@ internal sealed partial class DocumentCanvasControl : Control
             DrawWithOpacity(context, draft);
         }
 
+        DrawBrushStroke(context);
         DrawLiveOutlines(context);
 
         if (Overlay is { } overlay && SelectionBrush is { } brush)
@@ -494,6 +499,7 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawRulerGuides(context);
         DrawGuides(context);
         DrawSmartMarkers(context);
+        DrawBrushRing(context);
     }
 
     // Shapes in their order, with the layers of the faded generators and the dimming outside the entered group. The visible rectangle

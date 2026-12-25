@@ -9,6 +9,7 @@ Each tool has a key.
 | Select | `V` | Select, move, resize and rotate objects |
 | Direct Select | `A` | Select nodes, and single shapes inside groups |
 | Pen | `P` | Draw paths |
+| Brush | `B` | Draw by hand |
 | Node / Curve | `N` | Edit nodes and curves |
 | Text | `T` | Add text |
 | Rectangle | `M` | Draw rectangles |
@@ -40,6 +41,22 @@ A selected rectangle has a handle near each corner. Drag one to round all corner
 - Press `Enter` or double-click to finish an open path. `Escape` throws the unfinished path away.
 - To continue an open path, select it and click one of its ends.
 - With the path selected, click a segment to add a point, or click a point to delete it.
+
+## Draw by hand with the Brush
+
+Choose the **Brush** (`B`) and drag. The **Brush** section of the Properties panel has two modes:
+
+- **Line** draws a path along your movement with the stroke color, stroke width, cap, join and opacity, and no fill. If you end close to where you started, the path closes. A single click draws nothing.
+- **Filled outline** draws a filled shape in the stroke color, like a real brush stroke. **Taper ends** makes it start and end thin, and **Use pressure** makes it wider the harder you press with a stylus. A mouse always draws at the full **Width**. A single click makes a dot.
+
+![The Brush with its settings in the Properties panel](images/drawing-brush.png)
+
+**Smoothing** decides how closely the result follows your hand: 0 % keeps every detail, higher values give calmer curves with fewer nodes. Sharp turns stay sharp.
+
+- `[` and `]` make the brush narrower or wider (in **Line** mode: the stroke width).
+- `Escape` during a stroke throws it away.
+- Each stroke is its own path. It is not selected afterwards, so you can draw the next one right away. Edit it like any path with the node tools.
+- The Brush does not snap to the grid, guides or objects.
 
 ## Edit nodes
 

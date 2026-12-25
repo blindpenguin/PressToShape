@@ -9,7 +9,7 @@ namespace PressToShape.App.Tests;
 public class CursorImagesTests
 {
     private static IEnumerable<CanvasCursorType> ImageTypes() =>
-        Enum.GetValues<CanvasCursorType>().Where(t => t != CanvasCursorType.Arrow);
+        Enum.GetValues<CanvasCursorType>().Where(t => t is not (CanvasCursorType.Arrow or CanvasCursorType.Hidden));
 
     [Theory]
     [InlineData(1.0, 32)]

@@ -27,14 +27,18 @@ internal sealed partial class EditorState : ObservableObject
     /// <param name="document">The start document.</param>
     /// <param name="snapping">The grid and snap settings. Without them the state keeps its own, in memory only.</param>
     /// <param name="align">The align target setting. Without it the state keeps its own, in memory only.</param>
-    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)
+    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null)
     {
+        Brush = brush ?? BrushPreferences.InMemory();
         Snapping = snapping ?? SnapPreferences.InMemory();
         Align = align ?? AlignPreferences.InMemory();
         Document = ObjectNumbering.Apply(null, document ?? Document.Create(string.Empty));
         ActiveLayerId = Document.Layers[^1].Id;
         History = new DocumentHistory(Document);
     }
+
+    /// <summary>The settings of the Brush tool.</summary>
+    public BrushPreferences Brush { get; }
 
     /// <summary>Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.</summary>
     public event Action<ColorPickTarget, Color>? ColorPicked;
@@ -137,6 +141,9 @@ internal sealed partial class EditorState : ObservableObject
     /// stays when another document is opened.
     /// </summary>
     [ObservableProperty] public partial Appearance? CopiedAppearance { get; set; }
+
+    /// <summary>The filled brush stroke that is being drawn, or <c>null</c>. A line stroke is shown as the <see cref="Draft"/>. Not part of the document.</summary>
+    [ObservableProperty] public partial BrushPreview? BrushStroke { get; set; }
 
     /// <summary>The selection box that is being dragged, in document units, or <c>null</c>. Not part of the document.</summary>
     [ObservableProperty] public partial SelectionBox? SelectionBox { get; set; }

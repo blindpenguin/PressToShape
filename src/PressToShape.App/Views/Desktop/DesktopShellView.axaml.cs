@@ -148,6 +148,13 @@ public partial class DesktopShellView : UserControl
             return;
         }
 
+        // The brush keys are matched by the typed character: many keyboards need AltGr for them, which can arrive as Ctrl+Alt.
+        if (e.KeySymbol is "[" or "]" && e.KeyModifiers != KeyModifiers.Control && shell.Canvas.StepBrushWidth(e.KeySymbol == "]"))
+        {
+            e.Handled = true;
+            return;
+        }
+
         if (EditShortcut(shell, e.Key, e.KeyModifiers) is { } command)
         {
             if (command.CanExecute(null))

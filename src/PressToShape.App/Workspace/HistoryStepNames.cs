@@ -113,6 +113,7 @@ internal static class HistoryStepNames
         HistoryStepType.ChangeMask => N("Change mask"),
         HistoryStepType.ReleaseMask => N("Release mask"),
         HistoryStepType.MakeClipGroup => N("Make clip group"),
+        HistoryStepType.DrawBrush => N("Brush stroke"),
         HistoryStepType.RotateQuarter => N("Rotate 90°"),
         HistoryStepType.Flip => N("Flip"),
         HistoryStepType.AlignShapes => N("Align"),

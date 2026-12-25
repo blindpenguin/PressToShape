@@ -58,6 +58,21 @@ internal sealed class AppSettings
     /// <summary>The size factor and background of the last PNG export.</summary>
     public JsonElement? Export { get; set; }
 
+    /// <summary>The mode of the brush: the text "line" or "filled" (raw JSON value). Missing or unknown means a line.</summary>
+    public JsonElement? BrushMode { get; set; }
+
+    /// <summary>The width of a filled brush stroke in document units (raw JSON value).</summary>
+    public JsonElement? BrushWidth { get; set; }
+
+    /// <summary>The smoothing of the brush in percent (raw JSON value).</summary>
+    public JsonElement? BrushSmoothing { get; set; }
+
+    /// <summary>Whether the ends of a filled stroke taper (raw JSON value). Missing means on.</summary>
+    public JsonElement? BrushTaper { get; set; }
+
+    /// <summary>Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.</summary>
+    public JsonElement? BrushPressure { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

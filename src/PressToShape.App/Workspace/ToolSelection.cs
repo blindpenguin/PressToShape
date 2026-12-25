@@ -16,7 +16,7 @@ internal static class ToolSelection
 
         return tool switch
         {
-            Tool.Rectangle or Tool.Ellipse or Tool.Text => false,
+            Tool.Rectangle or Tool.Ellipse or Tool.Text or Tool.Brush => false,
             Tool.Pen => state.SelectedShapeId is { } id && state.Document.FindShape(id)?.Shape is PathShape,
             // A generator or a mirror is no path, although its sources could be.
             Tool.Node => !state.SelectedShapeIds.Any(id => state.Document.FindShape(id)?.Shape is GroupShape { Generator: not null } or GroupShape { Mirror: not null })

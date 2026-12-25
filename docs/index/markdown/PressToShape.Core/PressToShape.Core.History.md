@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-316`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-319`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -145,3 +145,4 @@ What a step of the history did. The app turns each value into a translated name.
 - `public ReleaseMask` - A mask group was released into its shapes.
 - `public MakeClipGroup` - A clip group was made from shapes.
 - `public ChangeGradient` - The stops or the direction of a gradient were changed.
+- `public DrawBrush` - A stroke was drawn with the brush.

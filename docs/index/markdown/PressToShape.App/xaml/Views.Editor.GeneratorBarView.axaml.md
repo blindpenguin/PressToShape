@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.GeneratorBarView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:99 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:99)
+- `T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:103 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:103)
 - `T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:1)
 
 ## Bindings

@@ -33,7 +33,7 @@ Maps the view model flag IsCheckable to a radio toggle for menu items. Other ite
 
 `public partial class DesktopShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Desktop/DesktopShellView.axaml.cs:12-225`
+Source: `src/PressToShape.App/Views/Desktop/DesktopShellView.axaml.cs:12-232`
 
 _(no documentation)_
 

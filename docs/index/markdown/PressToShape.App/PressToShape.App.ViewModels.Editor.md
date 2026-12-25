@@ -41,9 +41,9 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:8-199`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:6-69`
 
-Geometry of the canvas area: where the artboard is drawn and where the ruler zero points are. The view only reports the viewport size, everything else is derived here.
+What the canvas shows for the Brush: the filled stroke being drawn and the ring at the pointer.
 
 **Members**
 
@@ -51,21 +51,25 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - `public bool ShowGrid { get; }` - Whether the grid is drawn.
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
+- `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
+- `public ScreenBrushStroke? BrushStroke { get; }` - The filled stroke being drawn, in screen pixels.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
+- `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
+- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush, or line while the Brush draws lines. Does nothing with another tool or during a drag.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
 - `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null)` - _(no documentation)_
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
-- `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
+- `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
@@ -102,7 +106,7 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - `public double OriginX { get; }` - Horizontal screen position of the artboard's left edge, where the horizontal ruler's zero is. The artboard is centered (also when it is larger than the canvas area) and then moved by the view offset.
 - `public double OriginY { get; }` - Vertical screen position of the artboard's top edge. The vertical ruler's zero is here.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. The tablet layout sets it from the theme.
-- `public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button went down. The position is in screen pixels of the canvas area. With the Hand tool this starts dragging the view, with the Zoom tool it zooms one step in (with alt: out) around the position, with the other tools it is handled by the tool. inputType is the device: a finger grabs handles from a larger area.
+- `public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down. The position is in screen pixels of the canvas area. With the Hand tool this starts dragging the view, with the Zoom tool it zooms one step in (with alt: out) around the position, with the other tools it is handled by the tool. inputType is the device: a finger grabs handles from a larger area.
 - `public bool OpenContextMenu(double screenX, double screenY, InputPointerType inputType = Mouse)` - Opens the ring menu at this position, in screen pixels of the canvas area (right-click, long press or the barrel button of a pen). First applies the selection rules of the menu (see PressToShape.App.Workspace.CanvasInteraction.SelectForContextMenu). Does nothing without a ring, with a tool other than Select, or while a drag, a pan, a pick from the canvas or a two-finger gesture is in progress.
 - `public void DoubleClick(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button was pressed a second time at this position, in screen pixels of the canvas area. With the Select tool this enters a group or leaves the entered one (see PressToShape.App.Workspace.CanvasInteraction.DoubleClicked). With other tools it acts as a normal press.
 - `public void TouchPressed(int id, double screenX, double screenY)` - A finger went down. One finger acts with the active tool like the mouse. A second finger undoes that action (see PressToShape.App.Workspace.CanvasInteraction.Abort) and the two fingers then move and zoom the view. Mouse and pen use PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PointerPressed. The id only has to be unique from this press to the release.
@@ -110,7 +114,8 @@ Geometry of the canvas area: where the artboard is drawn and where the ruler zer
 - `public void TouchReleased(int id, double screenX, double screenY)` - A finger went up.
 - `public void TouchCancelled()` - The system took the fingers away, or the pointer capture was lost. All fingers are forgotten and an action of one finger that was not finished is undone. Does nothing if no finger is down, for example after a normal release.
 - `public void MiddlePressed(double screenX, double screenY)` - The middle button went down: drags the view with any tool, unless another drag is in progress.
-- `public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)` - The pointer moved. The position is in screen pixels of the canvas area.
+- `public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved. The position is in screen pixels of the canvas area.
+- `public bool IsBrushing { get; }` - Whether a brush stroke is being drawn, so the view passes on every recorded position.
 - `public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up. The position is in screen pixels of the canvas area.
 - `public void PointerHover(double screenX, double screenY)` - The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.
 - `public void PointerLeft()` - The pointer left the canvas: no handle is hovered any more.
@@ -1508,12 +1513,14 @@ Where the preview of an export stands.
 
 `internal partial sealed class PropertiesViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Corners.cs:12-89`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Brush.cs:8-54`
 
-The Properties tab: the position, size, rotation and appearance of the selected shapes, and the section expansion. The fields show the current values (updated in place while shapes are dragged or edited elsewhere) and every committed edit is one undo step.
+The Brush section: the settings of the tool, which never change the document.
 
 **Members**
 
+- `public bool ShowBrush { get; }` - _(no documentation)_
+- `public bool IsBrushExpanded { get; set; }` - _(no documentation)_
 - `public IRelayCommand ClosePathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ClosePath`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.ClosePath.
 - `public IRelayCommand GroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.Group`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.Group.
 - `public IRelayCommand MakeNodeCornerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeNodeCorner`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeNodeCorner.
@@ -1532,24 +1539,32 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public IRelayCommand<TextAlignType> SetTextAlignmentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment(PressToShape.Core.Shapes.TextAlignType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetTextAlignment.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.Ungroup.
 - `public IRelayCommand UseEvenOddFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill.
+- `public IRelayCommand UseFilledModeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseFilledMode`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseFilledMode.
+- `public IRelayCommand UseLineModeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseLineMode`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseLineMode.
 - `public IRelayCommand UseNonZeroFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill.
+- `public bool IsLineMode { get; }` - _(no documentation)_
 - `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
+- `public bool IsFilledMode { get; }` - _(no documentation)_
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel LinkedRadius { get; }` - The radius of all four corners. Empty when the four differ. An entry sets all four radii.
 - `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
+- `public NumberFieldViewModel BrushWidth { get; }` - The width of a filled stroke.
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public string StrokeCapText { get; }` - _(no documentation)_
 - `public NumberFieldViewModel TopLeftRadius { get; }` - The radius of the top left corner.
+- `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
 - `public bool ShowLiveMode { get; }` - Whether exactly one shape is selected and it is a child of a live shape: its mode can be shown.
 - `public bool IsPathOpen { get; }` - Whether every sub-path of every selected path is open.
 - `public NumberFieldViewModel NodeY { get; }` - The Y of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopRightRadius { get; }` - The radius of the top right corner.
+- `public NumberFieldViewModel LineWidth { get; }` - The stroke width of the next line. The field of the Appearance section is empty without a selection.
 - `public bool ShowLiveEmptyHint { get; }` - Whether one live shape is selected whose result is empty, so the hint is shown.
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
+- `public bool TaperEnds { get; set; }` - _(no documentation)_
 - `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
 - `public string StrokeJoinText { get; }` - _(no documentation)_
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
@@ -1557,6 +1572,7 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
+- `public bool UsePressure { get; set; }` - _(no documentation)_
 - `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
@@ -1630,10 +1646,10 @@ The Properties tab: the position, size, rotation and appearance of the selected 
 - `public bool IsAppearanceExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathExpanded { get; set; }` - _(no documentation)_
 - `public bool IsLiveShapeExpanded { get; set; }` - _(no documentation)_
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public bool IsAlignExpanded { get; set; }` - _(no documentation)_
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
-- `protected void OnLanguageRefreshed()` - _(no documentation)_
 - `public void StartPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.

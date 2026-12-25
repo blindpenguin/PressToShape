@@ -313,4 +313,7 @@ public enum HistoryStepType
 
     /// <summary>The stops or the direction of a gradient were changed.</summary>
     ChangeGradient,
+
+    /// <summary>A stroke was drawn with the brush.</summary>
+    DrawBrush,
 }

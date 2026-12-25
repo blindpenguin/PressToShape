@@ -155,11 +155,73 @@ On Android one press of the Back key arrives twice: as the Escape key, which clo
 - `public void NoteClosed(long nowMs)` - A menu or flyout was closed now.
 - `public bool ConsumeIfSamePress(long nowMs)` - Whether a back request now is the second half of a press that already closed something. Answers true once for each close.
 
+## BrushModeType (enum)
+
+`internal enum BrushModeType`
+
+Source: `src/PressToShape.App/Workspace/BrushModeType.cs:4-11`
+
+What a stroke of the Brush becomes.
+
+**Members**
+
+- `public Line` - A path along the movement with a stroke.
+- `public Filled` - The filled outline of what the brush covered.
+
+## BrushPreferences (class)
+
+`internal sealed class BrushPreferences`
+
+Source: `src/PressToShape.App/Workspace/BrushPreferences.cs:12-163`
+
+The settings of the Brush tool, kept in the settings file. The stored values are untrusted: a missing, damaged or invalid value gives the default for that value. A number that is set outside its range is brought into it. Every real change is saved at once and raises PressToShape.App.Workspace.BrushPreferences.Changed.
+
+**Members**
+
+- `public double MinWidth` - _(no documentation)_
+- `public double MaxWidth` - _(no documentation)_
+- `public double DefaultWidth` - _(no documentation)_
+- `public double MaxSmoothing` - _(no documentation)_
+- `public double DefaultSmoothing` - _(no documentation)_
+- `public BrushPreferences(ISettingsStore store, bool persist = true)` - _(no documentation)_
+- `public BrushPreferences InMemory()` - Preferences that are kept only in memory, with the defaults.
+- `public EventHandler? Changed` - Raised after a value changed.
+- `public BrushModeType Mode { get; set; }` - _(no documentation)_
+- `public double Width { get; set; }` - The width of a filled stroke in document units.
+- `public double Smoothing { get; set; }` - From 0 to 100 percent.
+- `public bool TaperEnds { get; set; }` - _(no documentation)_
+- `public bool UsePressure { get; set; }` - _(no documentation)_
+- `public double Step(double width, bool wider, double maximum)` - The width one key press further: 1 more or less up to a width of 10, 2 up to 30, 5 up to 80 and 10 beyond, kept from 1 to maximum.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.Workspace.EditorState`
+
+## BrushPreview (record)
+
+`internal sealed record BrushPreview : IEquatable<BrushPreview>`
+
+Source: `src/PressToShape.App/Workspace/BrushPreview.cs:10-10`
+
+A filled brush stroke while it is drawn, in document units.
+
+**Members**
+
+- `public BrushPreview(IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces, Paint Fill, double Opacity)` - A filled brush stroke while it is drawn, in document units.
+- `public Paint Fill { get; init; }` - The paint of the stroke.
+- `public double Opacity { get; init; }` - From 0 to 1.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces { get; init; }` - Convex pieces that are filled together with the non-zero rule.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.Paint`
+
 ## CanvasCursorType (enum)
 
 `internal enum CanvasCursorType`
 
-Source: `src/PressToShape.App/Workspace/CanvasCursorType.cs:4-41`
+Source: `src/PressToShape.App/Workspace/CanvasCursorType.cs:4-44`
 
 The pointer shape the canvas should show. The view turns it into a real cursor.
 
@@ -177,14 +239,15 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 - `public ResizeNorthEastSouthWest` - A diagonal double arrow from top right to bottom left.
 - `public Rotate` - A turning arrow, for the rotate handle.
 - `public Eyedropper` - A pipette, while a color is picked from the canvas and for the Eyedropper tool. Its active point is the tip.
+- `public Hidden` - No pointer, because the canvas draws the ring of the Brush instead.
 
 ## CanvasInteraction (class)
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.ContextMenu.cs:4-32`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:16-121`
 
-What the mouse does on the canvas: draw rectangles and ellipses, select, move and delete shapes. Works on document positions and edits the document through PressToShape.App.Workspace.EditorState. It has no UI types. A drag that is in progress ends with PressToShape.App.Workspace.CanvasInteraction.PointerReleased or PressToShape.App.Workspace.CanvasInteraction.Cancel.
+The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 
 **Members**
 
@@ -201,6 +264,7 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
 - `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
+- `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
@@ -224,11 +288,11 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
-- `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen.
+- `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public GroupShape? SelectedGenerator()` - The one selected generator that can be edited, or null.
-- `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The pointer moved to this document position. Does nothing without a drag.
+- `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved to this document position. Does nothing without a drag.
 - `public void PointerReleased(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up at this document position. Ends the drag in every case.
 - `public void Cancel()` - Ends a drag without a result: the draft is dropped and a moved shape keeps the position it has, which then counts as one step if the shape moved.
 - `public void Abort()` - Ends a drag and undoes it: the draft and the selection box are dropped, and a move, resize or rotate puts the document back to the one from the press. Nothing is recorded in the history. Used when the drag was a mistake, for example when a second finger arrives. Does nothing without a drag. PressToShape.App.Workspace.CanvasInteraction.Cancel differs: it keeps what the drag reached.
@@ -286,12 +350,13 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 `internal partial static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:13-147`
+Source: `src/PressToShape.App/Workspace/CanvasScene.Brush.cs:5-16`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
 **Members**
 
+- `public ScreenBrushStroke BuildBrushStroke(BrushPreview stroke, double zoomPercent, double originX, double originY)` - The stroke being drawn, moved and scaled to the screen.
 - `public bool HasFadedGenerator(Document document)` - Whether a generator, mirror or mask group that is faded is in the document.
 - `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
 - `public ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)` - Converts one shape, for example a shape that is still being drawn and is not in a document.
@@ -468,7 +533,7 @@ The facts about the cursor images of the canvas: which size fits a screen scale,
 
 - `public IReadOnlyList<int> Sizes { get; }` - The image sizes in pixels, ascending. The images are square.
 - `public int SizeFor(double scale)` - The image size for a screen scale (1.0 is 100%). A scale that is not a finite positive number counts as 100%, because a wrong size is better than no cursor.
-- `public string? FileName(CanvasCursorType type, int size)` - The file name of the image for a cursor type and size, or null for the arrow, which stays the system cursor.
+- `public string? FileName(CanvasCursorType type, int size)` - The file name of the image for a cursor type and size, or null for the arrow, which stays the system cursor, and for the hidden pointer.
 - `public (int X, int Y) Hotspot(CanvasCursorType type, int size)` - The active point of the image in its own pixels. It is the center of the image, except for the magnifier, where it is the center of the lens. The point at 64 px is exactly double the point at 32 px.
 
 ## DistanceLabels (class)
@@ -664,23 +729,24 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
-- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
+- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public void ClearGuideSelection()` - Clears the guide selection.
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
-- `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
+- `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
+- `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
+- `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
-- `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
-- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
-- `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
+- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
+- `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
@@ -699,6 +765,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool LinkCornerRadii { get; set; }` - _(no documentation)_
 - `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
 - `public Appearance? CopiedAppearance { get; set; }` - _(no documentation)_
+- `public BrushPreview? BrushStroke { get; set; }` - _(no documentation)_
 - `public SelectionBox? SelectionBox { get; set; }` - _(no documentation)_
 - `public double ArtboardWidth { get; }` - Artboard width of the current document.
 - `public double ArtboardHeight { get; }` - Artboard height of the current document.
@@ -734,6 +801,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Workspace.AlignPreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.BrushPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Depends on (constructor) `PressToShape.Core.Documents.Document`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
@@ -1109,7 +1177,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-122`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-123`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1907,7 +1975,7 @@ A titled group of presets. The name is the English text, translated when it is s
 
 `internal enum PropertiesSection`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSection.cs:6-27`
+Source: `src/PressToShape.App/Workspace/PropertiesSection.cs:6-30`
 
 The sections of the Properties tab. Combined as flags to say which ones a tool shows.
 
@@ -1923,12 +1991,13 @@ The sections of the Properties tab. Combined as flags to say which ones a tool s
 - `public Corners` - The corner radii of the one selected rectangle. Shown by the tools that show the radius handles.
 - `public PathOperations` - The boolean operations and Combine as icon buttons. Shown by the tools that select several objects, and only while two or more are selected.
 - `public Text` - The font, size, style, alignment and spacing of texts. Shown by the Text tool, and by the selection tools while a text is selected.
+- `public Brush` - The mode, width, smoothing and switches of the Brush.
 
 ## PropertiesSections (class)
 
 `internal static class PropertiesSections`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-28`
+Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-29`
 
 Which sections of the Properties tab are relevant for a tool.
 
@@ -2160,6 +2229,40 @@ One connected screen.
 - `public bool IsPrimary { get; init; }` - Whether this is the main screen.
 - `public double Scaling { get; init; }` - Screen pixels per window unit.
 - `public PixelRect WorkingArea { get; init; }` - The part of the screen windows can use, in screen pixels.
+
+## ScreenBrushRing (record)
+
+`internal readonly record ScreenBrushRing : IEquatable<ScreenBrushRing>`
+
+Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:13-13`
+
+The ring that shows the width of the Brush, in screen pixels.
+
+**Members**
+
+- `public ScreenBrushRing(double X, double Y, double Diameter)` - The ring that shows the width of the Brush, in screen pixels.
+- `public double Diameter { get; init; }` - _(no documentation)_
+- `public double X { get; init; }` - _(no documentation)_
+- `public double Y { get; init; }` - _(no documentation)_
+
+## ScreenBrushStroke (record)
+
+`internal sealed record ScreenBrushStroke : IEquatable<ScreenBrushStroke>`
+
+Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:10-10`
+
+A filled brush stroke being drawn, in screen pixels.
+
+**Members**
+
+- `public ScreenBrushStroke(IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces, Paint Fill, double Opacity)` - A filled brush stroke being drawn, in screen pixels.
+- `public Paint Fill { get; init; }` - The paint.
+- `public double Opacity { get; init; }` - From 0 to 1.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces { get; init; }` - Convex pieces that are filled together with the non-zero rule.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.Paint`
 
 ## ScreenCopyHandle (record)
 
@@ -3414,7 +3517,7 @@ _(no documentation)_
 
 `internal enum Tool`
 
-Source: `src/PressToShape.App/Workspace/Tool.cs:4-17`
+Source: `src/PressToShape.App/Workspace/Tool.cs:4-18`
 
 The drawing and editing tools shown in the tool column.
 
@@ -3423,6 +3526,7 @@ The drawing and editing tools shown in the tool column.
 - `public Select` - _(no documentation)_
 - `public DirectSelect` - _(no documentation)_
 - `public Pen` - _(no documentation)_
+- `public Brush` - _(no documentation)_
 - `public Node` - _(no documentation)_
 - `public Text` - _(no documentation)_
 - `public Rectangle` - _(no documentation)_
@@ -3457,7 +3561,7 @@ Display data for one tool: name, optional single-key shortcut and icon.
 
 `internal static class ToolDefinitions`
 
-Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-34`
+Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-35`
 
 The ordered list of tools, in the order shown in the mockup, with Illustrator-style shortcuts.
 

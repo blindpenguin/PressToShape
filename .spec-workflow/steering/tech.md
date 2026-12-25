@@ -49,7 +49,7 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 - **Document and geometry model** (the path representation is decided, see decisions 18 to 20; boolean operations are decided in decision 20).
 - **Undo/redo mechanism** (command pattern versus snapshots).
 - **Native file format** and its versioning.
-- **Input handling**: stylus pressure, tilt and palm rejection beyond the two-finger rule. (Mouse, touch and stylus as pointers are decided, see decision 13.)
+- **Input handling**: stylus tilt and palm rejection beyond the two-finger rule. (Mouse, touch and stylus as pointers are decided, see decision 13; stylus pressure for the brush in decision 25.)
 - **Dependency injection** approach, and whether to add a library for it.
 
 ## Development Environment
@@ -129,6 +129,8 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 23. **Gradients as a paint type** (spec `gradients`): a fill or stroke is a `Paint`, either `SolidPaint` or a linear or radial `GradientPaint` with 2 to 256 stops. The geometry is kept as fractions of the shape's box, so move, resize, rotate and flip carry it; a live shape has no rotation, so rotating or flipping it rewrites its gradient. The bands of a linear gradient are square to its line in document units; a radial gradient is a unit circle mapped to an ellipse, with a focal point. The project file stays at format version 2 with optional `fillGradient` and `strokeGradient` entries, so older versions refuse a file that uses them. SVG export writes `userSpaceOnUse` gradients.
 
 24. **User manual as a website** (spec `user-manual`): Markdown pages in `docs/manual/`, built with Zensical and published to GitHub Pages by the nightly workflow as one version; the app opens the fixed address in the system browser and makes no network access itself. Zensical was chosen over MkDocs Material, which reaches end of life in May 2027. Screenshots are rendered headlessly from the real desktop views by `tools/PressToShape.Screenshots` and committed.
+
+25. **Freehand brush makes ordinary paths** (spec `freehand-brush`): a stroke becomes a `PathShape`, either a fitted line with a normal stroke or the fitted outline of the swept brush (circle pairs merged with Clipper2), so the document model, project file and exports need no new shape type. Stylus pressure is used only by the brush, only from pen pointers, and only in the filled outline, because a stroke has one width. Chosen by the owner.
 
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.

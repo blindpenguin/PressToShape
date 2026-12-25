@@ -195,6 +195,41 @@
                     </StackPanel>
                 </controls:CollapsibleSection>
 
+                <controls:CollapsibleSection Header="{loc:T 'Brush'}" IsExpanded="{Binding IsBrushExpanded}" IsVisible="{Binding ShowBrush}">
+                    <StackPanel Margin="12,4,12,12" Spacing="8">
+                        <TextBlock Classes="label" Text="{loc:T 'Mode'}" />
+                        <WrapPanel ItemSpacing="4" LineSpacing="4">
+                            <Button Classes="choice" Classes.selected="{Binding IsLineMode}" Command="{Binding UseLineModeCommand}"
+                                    Content="{loc:T 'Line'}" AutomationProperties.Name="{loc:T 'Line'}" />
+                            <Button Classes="choice" Classes.selected="{Binding IsFilledMode}" Command="{Binding UseFilledModeCommand}"
+                                    Content="{loc:T 'Filled outline'}" AutomationProperties.Name="{loc:T 'Filled outline'}" />
+                        </WrapPanel>
+
+                        <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+                            <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" IsVisible="{Binding IsFilledMode}" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left" IsVisible="{Binding IsFilledMode}"
+                                     Text="{Binding BrushWidth.Text}" IsEnabled="{Binding BrushWidth.IsEnabled}" Tag="{Binding BrushWidth}"
+                                     AutomationProperties.Name="{loc:T 'Width'}" />
+                            <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Stroke width'}" IsVisible="{Binding IsLineMode}" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left" IsVisible="{Binding IsLineMode}"
+                                     Text="{Binding LineWidth.Text}" IsEnabled="{Binding LineWidth.IsEnabled}" Tag="{Binding LineWidth}"
+                                     AutomationProperties.Name="{loc:T 'Stroke width'}" />
+
+                            <TextBlock Grid.Row="1" Classes="label" Text="{loc:T 'Smoothing'}" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Width="96" HorizontalAlignment="Left"
+                                     Text="{Binding BrushSmoothing.Text}" IsEnabled="{Binding BrushSmoothing.IsEnabled}" Tag="{Binding BrushSmoothing}"
+                                     AutomationProperties.Name="{loc:T 'Smoothing'}">
+                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+                            </TextBox>
+                        </Grid>
+
+                        <StackPanel Spacing="4" IsVisible="{Binding IsFilledMode}">
+                            <CheckBox Content="{loc:T 'Taper ends'}" IsChecked="{Binding TaperEnds}" AutomationProperties.Name="{loc:T 'Taper ends'}" />
+                            <CheckBox Content="{loc:T 'Use pressure'}" IsChecked="{Binding UsePressure}" AutomationProperties.Name="{loc:T 'Use pressure'}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:CollapsibleSection>
+
                 <controls:CollapsibleSection Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                         <!-- A grid of their own, so that no space is left when a generator hides them. -->

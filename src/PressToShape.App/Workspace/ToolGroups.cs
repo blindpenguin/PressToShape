@@ -9,7 +9,7 @@ internal static class ToolGroups
     public static IReadOnlyList<ToolGroupDefinition> All { get; } =
     [
         new([Tool.Select, Tool.DirectSelect]),
-        new([Tool.Pen, Tool.Node]),
+        new([Tool.Pen, Tool.Brush, Tool.Node]),
         new([Tool.Text]),
         new([Tool.Rectangle, Tool.Ellipse]),
         new([Tool.Eyedropper, Tool.Gradient]),
