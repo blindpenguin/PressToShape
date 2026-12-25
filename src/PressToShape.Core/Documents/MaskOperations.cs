@@ -23,7 +23,7 @@ public static class MaskOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(ids);
-        if (ids.Count < 2 || GeneratorOperations.Sources(document, ids) is not { } sources)
+        if (ids.Count < 2 || ContainerOperations.Sources(document, ids) is not { } sources)
         {
             return Invalid();
         }
@@ -51,7 +51,7 @@ public static class MaskOperations
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(ids);
         if (Find(document, maskGroupId) is not { Shape: GroupShape masked } target
-            || GeneratorOperations.Sources(document, ids) is not { } sources
+            || ContainerOperations.Sources(document, ids) is not { } sources
             || sources.Any(found => found.Shape.Id == maskGroupId
                 || found.Parents.Any(parent => parent.Id == maskGroupId)
                 || target.Parents.Any(parent => parent.Id == found.Shape.Id)))
@@ -129,5 +129,5 @@ public static class MaskOperations
 
     // The mask group with this id, if it is one and is shown and not locked.
     private static ShapeTree.Found? Find(Document document, Guid id) =>
-        ShapeTree.Find(document.Layers, id) is { Shape: GroupShape { Mask: not null } } found && GeneratorOperations.IsUsable(document, found) ? found : null;
+        ShapeTree.Find(document.Layers, id) is { Shape: GroupShape { Mask: not null } } found && ContainerOperations.IsUsable(document, found) ? found : null;
 }

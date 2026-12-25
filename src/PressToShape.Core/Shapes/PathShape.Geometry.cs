@@ -31,7 +31,7 @@ public sealed partial record PathShape
         var fresh = Create(subPaths, fillRule);
 
         // Where the new box center appears on the screen: turn it around the old center, the way the old shape was turned.
-        var (sin, cos) = SinCos(Rotation);
+        var (sin, cos) = PointMath.SinCos(Rotation);
         var dx = fresh.CenterX - CenterX;
         var dy = fresh.CenterY - CenterY;
         var visibleX = CenterX + dx * cos - dy * sin;
@@ -55,7 +55,7 @@ public sealed partial record PathShape
     /// </summary>
     public (double X, double Y) ToLocal(double x, double y)
     {
-        var (sin, cos) = SinCos(-Rotation);
+        var (sin, cos) = PointMath.SinCos(-Rotation);
         var dx = x - CenterX;
         var dy = y - CenterY;
         return (CenterX + dx * cos - dy * sin, CenterY + dx * sin + dy * cos);
@@ -64,7 +64,7 @@ public sealed partial record PathShape
     /// <summary>Turns a position in the frame of the path before its rotation into the position on the screen: the turn around the center of the box.</summary>
     public (double X, double Y) FromLocal(double x, double y)
     {
-        var (sin, cos) = SinCos(Rotation);
+        var (sin, cos) = PointMath.SinCos(Rotation);
         var dx = x - CenterX;
         var dy = y - CenterY;
         return (CenterX + dx * cos - dy * sin, CenterY + dx * sin + dy * cos);
@@ -73,7 +73,7 @@ public sealed partial record PathShape
     /// <summary>Turns a distance on the screen into a distance in the frame of the path before its rotation.</summary>
     public (double Dx, double Dy) ToLocalDelta(double dx, double dy)
     {
-        var (sin, cos) = SinCos(-Rotation);
+        var (sin, cos) = PointMath.SinCos(-Rotation);
         return (dx * cos - dy * sin, dx * sin + dy * cos);
     }
 

@@ -141,6 +141,17 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void Save_WritesIndentedJsonWithoutAByteOrderMark()
+    {
+        new JsonFileSettingsStore(SettingsPath).Save(new AppSettings { Language = "de" });
+
+        var bytes = File.ReadAllBytes(SettingsPath);
+
+        Assert.Equal((byte)'{', bytes[0]);
+        Assert.Contains("  \"Language\": \"de\"", System.Text.Encoding.UTF8.GetString(bytes));
+    }
+
+    [Fact]
     public void DefaultPath_IsInsideTheApplicationDataFolder()
     {
         var path = JsonFileSettingsStore.DefaultPath;

@@ -51,11 +51,6 @@ public class IndexGeneratorFactsTests
 
     private const string LibSource = "namespace Lib { public class FlagConverter : Avalonia.Data.Converters.IValueConverter { public object? Convert(object? v, System.Type t, object? p, System.Globalization.CultureInfo c) => v; } }";
 
-    private sealed class FakeSource(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private static ProjectCompilation App()
     {
         var project = XamlTestHost.AppProject("App", CommandStubs, AppSource);
@@ -64,7 +59,7 @@ public class IndexGeneratorFactsTests
     }
 
     private static Task<GenerateResult> Generate(IXamlFileSource? xaml, params ProjectCompilation[] projects) =>
-        new IndexGenerator(new FakeSource(projects), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None);
+        new IndexGenerator(new FakeCompilationSource(projects), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None);
 
     [Fact]
     public async Task GenerateAsync_MergesFactsOfAllProjectsSorted()

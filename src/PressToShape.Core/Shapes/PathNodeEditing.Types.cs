@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
 
@@ -54,21 +55,21 @@ public static partial class PathNodeEditing
         var count = nodes.Count;
         DocumentNode? previous = index > 0 ? nodes[index - 1] : isClosed ? nodes[count - 1] : null;
         DocumentNode? next = index < count - 1 ? nodes[index + 1] : isClosed ? nodes[0] : null;
-        var distanceToPrevious = previous is { } p ? Distance(p.X, p.Y, node.X, node.Y) : 0;
-        var distanceToNext = next is { } n ? Distance(n.X, n.Y, node.X, node.Y) : 0;
+        var distanceToPrevious = previous is { } p ? PointMath.Distance(p.X, p.Y, node.X, node.Y) : 0;
+        var distanceToNext = next is { } n ? PointMath.Distance(n.X, n.Y, node.X, node.Y) : 0;
 
         (double X, double Y)? inHandle = node.HasIn ? (node.InX!.Value, node.InY!.Value) : null;
         (double X, double Y)? outHandle = node.HasOut ? (node.OutX!.Value, node.OutY!.Value) : null;
 
-        if (outHandle is { } o && Distance(o.X, o.Y, node.X, node.Y) > MinimumHandleLength)
+        if (outHandle is { } o && PointMath.Distance(o.X, o.Y, node.X, node.Y) > MinimumHandleLength)
         {
-            var outLength = Distance(o.X, o.Y, node.X, node.Y);
-            var inLength = type == NodeType.Symmetric ? outLength : inHandle is { } i ? Distance(i.X, i.Y, node.X, node.Y) : distanceToPrevious / 3;
+            var outLength = PointMath.Distance(o.X, o.Y, node.X, node.Y);
+            var inLength = type == NodeType.Symmetric ? outLength : inHandle is { } i ? PointMath.Distance(i.X, i.Y, node.X, node.Y) : distanceToPrevious / 3;
             inHandle = OppositeOf(node, o, inLength, inHandle, createIfMissing: previous is not null);
         }
-        else if (inHandle is { } existingIn && Distance(existingIn.X, existingIn.Y, node.X, node.Y) > MinimumHandleLength)
+        else if (inHandle is { } existingIn && PointMath.Distance(existingIn.X, existingIn.Y, node.X, node.Y) > MinimumHandleLength)
         {
-            var inLength = Distance(existingIn.X, existingIn.Y, node.X, node.Y);
+            var inLength = PointMath.Distance(existingIn.X, existingIn.Y, node.X, node.Y);
             var outLength = type == NodeType.Symmetric ? inLength : distanceToNext / 3;
             outHandle = OppositeOf(node, existingIn, outLength, outHandle, createIfMissing: next is not null);
         }
@@ -95,7 +96,7 @@ public static partial class PathNodeEditing
 
         var dx = handle.X - node.X;
         var dy = handle.Y - node.Y;
-        var size = Math.Sqrt(dx * dx + dy * dy);
+        var size = PointMath.Length(dx, dy);
         return (node.X - dx / size * length, node.Y - dy / size * length);
     }
 
@@ -130,7 +131,7 @@ public static partial class PathNodeEditing
             return (null, null);
         }
 
-        var size = Math.Sqrt(directionX * directionX + directionY * directionY);
+        var size = PointMath.Length(directionX, directionY);
         if (size <= MinimumHandleLength)
         {
             // The neighbors lie on one spot, so there is no line to follow.
@@ -153,12 +154,5 @@ public static partial class PathNodeEditing
             ? (node.X + directionX * outLength, node.Y + directionY * outLength)
             : null;
         return (inHandle, outHandle);
-    }
-
-    private static double Distance(double x1, double y1, double x2, double y2)
-    {
-        var dx = x1 - x2;
-        var dy = y1 - y2;
-        return Math.Sqrt(dx * dx + dy * dy);
     }
 }

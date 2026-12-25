@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Generators;
 
@@ -48,8 +49,8 @@ internal static class GeneratorLayout
             positions[i] = Position(settings, i, count);
         }
 
-        var farthest = count == 0 ? 0 : positions.Max(p => Distance(p.X, p.Y));
-        var (sin, cos) = Math.SinCos(settings.Angle * Math.PI / 180);
+        var farthest = count == 0 ? 0 : positions.Max(p => PointMath.Length(p.X, p.Y));
+        var turn = PointMath.SinCos(settings.Angle);
         var mirror = settings.Mirrored ? -1 : 1;
         var result = ImmutableArray.CreateBuilder<Placement>(count);
         var progresses = ImmutableArray.CreateBuilder<double>(count);
@@ -57,7 +58,7 @@ internal static class GeneratorLayout
         {
             var (x, y, circleAngle) = positions[i];
             var progress = settings.ProgressBy == ProgressType.Distance
-                ? farthest > 0 ? Distance(x, y) / farthest : 0
+                ? farthest > 0 ? PointMath.Length(x, y) / farthest : 0
                 : Part(i, count);
             var size = Value(settings, settings.Size, i, SizeChannel, progress, 0, GeneratorSettings.MaxPercent) / 100;
             var rotation = Value(settings, settings.Rotation, i, RotationChannel, progress, -2 * GeneratorSettings.MaxAngle, 2 * GeneratorSettings.MaxAngle);
@@ -67,11 +68,11 @@ internal static class GeneratorLayout
             }
 
             progresses.Add(progress);
-            x *= mirror;
+            var (turnedX, turnedY) = PointMath.Rotate(x * mirror, y, turn);
             result.Add(new Placement(
                 sources[i],
-                settings.OriginX + x * cos - y * sin,
-                settings.OriginY + x * sin + y * cos,
+                settings.OriginX + turnedX,
+                settings.OriginY + turnedY,
                 size,
                 Value(settings, settings.Width, i, WidthChannel, progress, 0, GeneratorSettings.MaxPercent) / 100,
                 Value(settings, settings.Height, i, HeightChannel, progress, 0, GeneratorSettings.MaxPercent) / 100,
@@ -142,8 +143,8 @@ internal static class GeneratorLayout
         var part = Math.Abs(settings.SweepAngle) >= 360 ? (double)i / count : Part(i, count);
         var angle = settings.StartAngle + settings.SweepAngle * part;
         var radius = settings.StartRadius + (settings.EndRadius - settings.StartRadius) * Part(i, count);
-        var (sin, cos) = Math.SinCos(angle * Math.PI / 180);
-        return (radius * cos, radius * sin, angle);
+        var (x, y) = PointMath.Rotate(radius, 0, angle);
+        return (x, y, angle);
     }
 
     private static (double X, double Y, double CircleAngle) Scatter(GeneratorSettings settings, int i)
@@ -168,6 +169,4 @@ internal static class GeneratorLayout
             max);
 
     private static double Part(int i, int count) => count > 1 ? (double)i / (count - 1) : 0;
-
-    private static double Distance(double x, double y) => Math.Sqrt(x * x + y * y);
 }

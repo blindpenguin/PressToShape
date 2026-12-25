@@ -30,11 +30,6 @@ public class QueryServiceTests
         public interface IExtended : IService { }
         """;
 
-    private sealed class FakeSource(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private sealed class CountingSource(IIndexFileSource inner) : IIndexFileSource
     {
         public List<string> Reads { get; } = [];
@@ -50,7 +45,7 @@ public class QueryServiceTests
 
     private static InMemoryFileSink BuildIndex()
     {
-        var generated = new IndexGenerator(new FakeSource(TestCompilation.Project("Core", Source)), TestCompilation.RepoRoot).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult();
+        var generated = new IndexGenerator(new FakeCompilationSource(TestCompilation.Project("Core", Source)), TestCompilation.RepoRoot).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult();
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(generated.Data, sink);
         return sink;

@@ -12,7 +12,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Controls.axaml
 
-- 2 resources, 74 styles
+- 2 resources, 75 styles
 - style `^:pointerover /template/ Border#PART_LayoutRoot` at line 37, 1 setters
 - style `^:pointerover` at line 40, 1 setters
 - style `^:selected` at line 43, 1 setters
@@ -57,36 +57,37 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Button.recentFile` at line 254, 1 setters
 - style `TextBlock.error` at line 257, 3 setters
 - style `TextBlock.unit` at line 264, 3 setters
-- style `TextBox.field` at line 269, 8 setters
-- style `TextBox.textEditor` at line 284, 6 setters
-- style `TextBox.textEditor /template/ Border#PART_BorderElement, TextBox.textEditor:pointerover /template/ Border#PART_BorderElement, TextBox.textEditor:focus /template/ Border#PART_BorderElement` at line 292, 2 setters
-- style `Border.textEditorFrame` at line 296, 2 setters
-- style `Border.floatingBar` at line 303, 5 setters
-- style `Border.floatingBar ToggleButton.tool` at line 310, 2 setters
-- style `Border.barSeparator` at line 314, 3 setters
-- style `Border.countStepper` at line 320, 4 setters
-- style `RepeatButton.countStep` at line 326, 8 setters
-- style `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 336, 2 setters
-- style `TextBlock.countNumber` at line 340, 4 setters
-- style `Border.countStepper RepeatButton.decrease` at line 346, 1 setters
-- style `Border.countStepper RepeatButton.increase` at line 349, 1 setters
-- style `Border.countStepper.vertical RepeatButton.decrease` at line 352, 1 setters
-- style `Border.countStepper.vertical RepeatButton.increase` at line 355, 1 setters
-- style `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon` at line 358, 1 setters
-- style `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon` at line 361, 1 setters
-- style `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon` at line 364, 1 setters
-- style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 367, 1 setters
-- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 375, 1 setters
-- style `.touch RadioButton` at line 378, 1 setters
-- style `.touch TextBox.textEditor` at line 381, 1 setters
-- style `Path.ringWedge` at line 389, 3 setters
-- style `Path.ringWedge.hovered` at line 394, 1 setters
-- style `Path.ringWedge.focused` at line 397, 3 setters
-- style `Path.ringWedge.unavailable.hovered` at line 402, 1 setters
-- style `materialIcons|MaterialIcon.ringIcon` at line 405, 3 setters
-- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 410, 1 setters
-- style `Ellipse.ringCenter` at line 413, 3 setters
-- style `TextBlock.ringCenterText` at line 418, 4 setters
+- style `TextBox.px` at line 270, 1 setters
+- style `TextBox.field` at line 277, 8 setters
+- style `TextBox.textEditor` at line 292, 6 setters
+- style `TextBox.textEditor /template/ Border#PART_BorderElement, TextBox.textEditor:pointerover /template/ Border#PART_BorderElement, TextBox.textEditor:focus /template/ Border#PART_BorderElement` at line 300, 2 setters
+- style `Border.textEditorFrame` at line 304, 2 setters
+- style `Border.floatingBar` at line 311, 5 setters
+- style `Border.floatingBar ToggleButton.tool` at line 318, 2 setters
+- style `Border.barSeparator` at line 322, 3 setters
+- style `Border.countStepper` at line 328, 4 setters
+- style `RepeatButton.countStep` at line 334, 8 setters
+- style `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 344, 2 setters
+- style `TextBlock.countNumber` at line 348, 4 setters
+- style `Border.countStepper RepeatButton.decrease` at line 354, 1 setters
+- style `Border.countStepper RepeatButton.increase` at line 357, 1 setters
+- style `Border.countStepper.vertical RepeatButton.decrease` at line 360, 1 setters
+- style `Border.countStepper.vertical RepeatButton.increase` at line 363, 1 setters
+- style `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon` at line 366, 1 setters
+- style `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon` at line 369, 1 setters
+- style `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon` at line 372, 1 setters
+- style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 375, 1 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 383, 1 setters
+- style `.touch RadioButton` at line 386, 1 setters
+- style `.touch TextBox.textEditor` at line 389, 1 setters
+- style `Path.ringWedge` at line 397, 3 setters
+- style `Path.ringWedge.hovered` at line 402, 1 setters
+- style `Path.ringWedge.focused` at line 405, 3 setters
+- style `Path.ringWedge.unavailable.hovered` at line 410, 1 setters
+- style `materialIcons|MaterialIcon.ringIcon` at line 413, 3 setters
+- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 418, 1 setters
+- style `Ellipse.ringCenter` at line 421, 3 setters
+- style `TextBlock.ringCenterText` at line 426, 4 setters
 
 ### src/PressToShape.App/Styles/Theme.axaml
 

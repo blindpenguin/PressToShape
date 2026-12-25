@@ -17,13 +17,6 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class CanvasAreaViewSnapTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static (CanvasAreaView View, EditorState State, Window Window) ShowCanvas()
     {
         var state = new EditorState();
@@ -88,7 +81,7 @@ public sealed class CanvasAreaViewSnapTests
     [Fact]
     public void Desktop_ShowsTheRulersByDefault() => HeadlessUi.Run(() =>
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var view = new CanvasAreaView { DataContext = shell.Canvas };
         var window = new Window { Width = 800, Height = 600, Content = view };
         window.Show();
@@ -104,7 +97,7 @@ public sealed class CanvasAreaViewSnapTests
         var host = new MessageDialogHost();
         var localizer = FakeLocalizer.Create();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new OverlayMessageDialogs(host, localizer));
-        var shell = new TabletShellViewModel(new NoShutdown(), localizer, services, host);
+        var shell = new TabletShellViewModel(new FakeShutdown(), localizer, services, host);
         var view = new TabletShellView { DataContext = shell };
         var window = new Window { Width = 1280, Height = 700, Content = view };
         window.Show();

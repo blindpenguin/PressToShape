@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -110,13 +111,11 @@ public static partial class TextOperations
     // The turned top left corner is center + R * (-w/2, -h/2). It must stay, so the new center is that corner + R * (w'/2, h'/2).
     private static (double X, double Y) TopLeftKeepingCorner(TextShape text, double width, double height)
     {
-        var radians = text.Rotation * Math.PI / 180;
-        var sin = Math.Sin(radians);
-        var cos = Math.Cos(radians);
-        var cornerX = text.CenterX + (-text.Width / 2) * cos - (-text.Height / 2) * sin;
-        var cornerY = text.CenterY + (-text.Width / 2) * sin + (-text.Height / 2) * cos;
-        var centerX = cornerX + (width / 2) * cos - (height / 2) * sin;
-        var centerY = cornerY + (width / 2) * sin + (height / 2) * cos;
+        var turn = PointMath.SinCos(text.Rotation);
+        var old = PointMath.Rotate(-text.Width / 2, -text.Height / 2, turn);
+        var half = PointMath.Rotate(width / 2, height / 2, turn);
+        var centerX = text.CenterX + old.X + half.X;
+        var centerY = text.CenterY + old.Y + half.Y;
         return (centerX - width / 2, centerY - height / 2);
     }
 

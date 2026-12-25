@@ -62,7 +62,7 @@ public static class Flattening
         var firstY = segment.P0.Y - 2 * segment.P1.Y + segment.P2.Y;
         var secondX = segment.P1.X - 2 * segment.P2.X + segment.P3.X;
         var secondY = segment.P1.Y - 2 * segment.P2.Y + segment.P3.Y;
-        var second = 6 * Math.Max(Math.Sqrt(firstX * firstX + firstY * firstY), Math.Sqrt(secondX * secondX + secondY * secondY));
+        var second = 6 * Math.Max(PointMath.Length(firstX, firstY), PointMath.Length(secondX, secondY));
         var pieces = Math.Ceiling(Math.Sqrt(second / (8 * tolerance)));
         return (int)Math.Clamp(pieces, 1, MaximumPieces);
     }

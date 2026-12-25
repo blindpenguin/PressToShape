@@ -23,13 +23,6 @@ public class EditorShellViewModelRingTests
         }
     }
 
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     // Three squares S0, S1 and S2, from the bottom of the stack to the top.
     private static BareShell NewShell(out Shape[] shapes)
     {
@@ -186,7 +179,7 @@ public class EditorShellViewModelRingTests
     [Fact]
     public void DesktopShell_HasTheRingWithItsContent()
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
         shell.Canvas.Ring!.Open(RingMenuMode.Selection, 0, 0);
 
@@ -197,7 +190,7 @@ public class EditorShellViewModelRingTests
     [Fact]
     public void TabletShell_HasTheRingWithItsContent()
     {
-        var shell = new TabletShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
 
         shell.Canvas.Ring!.Open(RingMenuMode.EmptyCanvas, 0, 0);
 

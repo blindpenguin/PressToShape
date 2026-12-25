@@ -38,11 +38,6 @@ public class CliXamlTests
         }
     }
 
-    private sealed class FakeSource(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private static async Task<(StringWriter Out, StringWriter Err, MemoryFolder Folder, Func<string[], Task<int>> Run)> Start(InMemoryXamlFileSource? xaml = null)
     {
         var folder = new MemoryFolder();
@@ -50,7 +45,7 @@ public class CliXamlTests
         var error = new StringWriter();
         var services = new CliServices(
             _ => TestCompilation.RepoRoot,
-            (_, _) => new FakeSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
+            (_, _) => new FakeCompilationSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
             _ => folder,
             _ => xaml ?? XamlSampleData.Files());
         Task<int> Run(string[] args) => new CliApp(output, error, TestCompilation.RepoRoot, services).RunAsync(args, CancellationToken.None);
@@ -192,7 +187,7 @@ public class CliXamlTests
         var xaml = XamlSampleData.Files().Add("src/App/Views/ShellView.axaml", XamlSampleData.Shell.Replace("{Binding Title,", "{Binding Titel,", StringComparison.Ordinal));
         var services = new CliServices(
             _ => TestCompilation.RepoRoot,
-            (_, _) => new FakeSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
+            (_, _) => new FakeCompilationSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
             _ => folder,
             _ => xaml);
 
@@ -211,7 +206,7 @@ public class CliXamlTests
         var xaml = XamlSampleData.Files().Add("src/App/Views/Broken.axaml", "<UserControl>\n<Grid>\n</UserControl>");
         var services = new CliServices(
             _ => TestCompilation.RepoRoot,
-            (_, _) => new FakeSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
+            (_, _) => new FakeCompilationSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
             _ => folder,
             _ => xaml);
 
@@ -241,7 +236,7 @@ public class CliXamlTests
         var changed = XamlSampleData.Files().Add("src/App/Views/ShellView.axaml", XamlSampleData.Shell.Replace("{Binding Panel}", "{Binding Title}", StringComparison.Ordinal));
         var services = new CliServices(
             _ => TestCompilation.RepoRoot,
-            (_, _) => new FakeSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
+            (_, _) => new FakeCompilationSource(TestCompilation.Project("App", XamlTestHost.Avalonia, XamlSampleData.AppSource)),
             _ => folder,
             _ => changed);
 

@@ -8,13 +8,6 @@ namespace PressToShape.App.Tests;
 
 public sealed class EditorStateSnapTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     [Fact]
     public void Snapping_Default_IsInMemoryWithTheDefaults()
     {
@@ -104,7 +97,7 @@ public sealed class EditorStateSnapTests
     public void DesktopShell_UsesTheSettingsFileAndShowsRulersByDefault()
     {
         var store = new MemorySettingsStore();
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(settings: store));
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(settings: store));
 
         shell.State.Snapping.SnapToGrid = true;
 
@@ -115,7 +108,7 @@ public sealed class EditorStateSnapTests
     [Fact]
     public void TabletShell_HidesRulersByDefault()
     {
-        var shell = new TabletShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
 
         Assert.False(shell.State.Snapping.ShowRulers);
     }

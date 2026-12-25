@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -74,12 +75,12 @@ internal sealed class PenDrawing
     /// </summary>
     public PenPressResult Press(double x, double y, double lastNodeDistance, double closeDistance, double? nodeX = null, double? nodeY = null)
     {
-        if (_nodes.Count > 0 && Distance(_nodes[^1], x, y) <= lastNodeDistance)
+        if (_nodes.Count > 0 && PointMath.Distance(_nodes[^1].X, _nodes[^1].Y, x, y) <= lastNodeDistance)
         {
             return PenPressResult.FinishedPath;
         }
 
-        if (_nodes.Count >= 3 && Distance(_nodes[0], x, y) <= closeDistance)
+        if (_nodes.Count >= 3 && PointMath.Distance(_nodes[0].X, _nodes[0].Y, x, y) <= closeDistance)
         {
             return PenPressResult.ClosedPath;
         }
@@ -107,7 +108,7 @@ internal sealed class PenDrawing
         }
 
         var node = _nodes[^1];
-        if (Distance(node, x, y) <= threshold)
+        if (PointMath.Distance(node.X, node.Y, x, y) <= threshold)
         {
             _nodes[^1] = new DocumentNode(node.X, node.Y);
             return;
@@ -139,7 +140,7 @@ internal sealed class PenDrawing
     {
         _pointerX = x;
         _pointerY = y;
-        _highlightFirst = !_isPressing && _nodes.Count >= 3 && Distance(_nodes[0], x, y) <= closeDistance;
+        _highlightFirst = !_isPressing && _nodes.Count >= 3 && PointMath.Distance(_nodes[0].X, _nodes[0].Y, x, y) <= closeDistance;
     }
 
     /// <summary>
@@ -161,12 +162,5 @@ internal sealed class PenDrawing
         _pointerX = null;
         _pointerY = null;
         _highlightFirst = false;
-    }
-
-    private static double Distance(DocumentNode node, double x, double y)
-    {
-        var dx = node.X - x;
-        var dy = node.Y - y;
-        return Math.Sqrt(dx * dx + dy * dy);
     }
 }

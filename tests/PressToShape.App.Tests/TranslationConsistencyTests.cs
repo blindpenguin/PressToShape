@@ -105,7 +105,7 @@ public class TranslationConsistencyTests
     {
         var localizer = new Localizer(new FakeCatalogSource().Add("de", GermanDictionary()), language);
         var menu = new MenuBarViewModel(
-            new EditorState(), new NoShutdown(), localizer, _ => { }, new PanelPreferences(new MemorySettingsStore()), () => { }, NoFileCommands(), NoEditCommands(), NoObjectCommands(), new LayerMenuCommands(new LayerEditor(new EditorState(), localizer)), NoPathCommands(), new RecentFiles(new MemorySettingsStore()), new SwitchableCommand(false), new SwitchableCommand(false));
+            new EditorState(), new FakeShutdown(), localizer, _ => { }, new PanelPreferences(new MemorySettingsStore()), () => { }, NoFileCommands(), NoEditCommands(), NoObjectCommands(), new LayerMenuCommands(new LayerEditor(new EditorState(), localizer)), NoPathCommands(), new RecentFiles(new MemorySettingsStore()), new SwitchableCommand(false), new SwitchableCommand(false));
 
         var problems = new List<string>();
         CheckLevel("menu bar", menu.Menus, problems);
@@ -153,13 +153,6 @@ public class TranslationConsistencyTests
         foreach (var group in letters.GroupBy(x => x.Letter).Where(g => g.Count() > 1))
         {
             problems.Add($"Mnemonic '{group.Key}' is used twice in '{level}': {string.Join(" / ", group.Select(x => x.Header))}");
-        }
-    }
-
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
         }
     }
 }

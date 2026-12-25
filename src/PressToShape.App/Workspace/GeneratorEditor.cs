@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
@@ -21,8 +20,7 @@ namespace PressToShape.App.Workspace;
 internal sealed class GeneratorEditor
 {
     private readonly EditorState _state;
-    private readonly IMessageDialogs _messages;
-    private readonly ILocalizer _localizer;
+    private readonly CommandRunner _runner;
     private readonly Func<Guid> _newId;
     private readonly Func<int> _newSeed;
 
@@ -34,8 +32,7 @@ internal sealed class GeneratorEditor
     public GeneratorEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null, Func<int>? seedSource = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
-        _messages = messages ?? throw new ArgumentNullException(nameof(messages));
-        _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
+        _runner = new CommandRunner(state, messages, localizer);
         _newId = idSource ?? Guid.NewGuid;
         _newSeed = seedSource ?? (() => Random.Shared.Next());
     }
@@ -45,7 +42,7 @@ internal sealed class GeneratorEditor
         && GeneratorOperations.Make(_state.Document, _state.SelectedShapeIds, Guid.NewGuid(), 0).Succeeded;
 
     /// <summary>Whether the selection is one generator and one or more shapes that can become its sources.</summary>
-    public bool CanAdd => CanStart && AddPlan() is { } plan && GeneratorOperations.Add(_state.Document, plan.Generator, plan.Others).Succeeded;
+    public bool CanAdd => CanStart && AddPlan() is { } plan && GeneratorOperations.Add(_state.Document, plan.Container, plan.Others).Succeeded;
 
     /// <summary>Whether every selected shape is a source that can be taken out of its generator.</summary>
     public bool CanRemove => CanStart && _state.HasSelection && RemoveAll(_state.Document, _state.SelectedShapeIds).Succeeded;
@@ -76,7 +73,7 @@ internal sealed class GeneratorEditor
     /// <summary>Moves the selected shapes into the selected generator.</summary>
     public Task AddAsync() =>
         CanAdd && AddPlan() is { } plan
-            ? ApplyAsync(GeneratorOperations.Add(_state.Document, plan.Generator, plan.Others), HistoryStepType.AddToGenerator)
+            ? ApplyAsync(GeneratorOperations.Add(_state.Document, plan.Container, plan.Others), HistoryStepType.AddToGenerator)
             : Task.CompletedTask;
 
     /// <summary>Moves the selected sources out of their generators. They stay selected.</summary>
@@ -88,7 +85,7 @@ internal sealed class GeneratorEditor
         }
 
         var result = RemoveAll(_state.Document, _state.SelectedShapeIds);
-        LeaveGeneratorIfEntered();
+        _state.LeaveEntered(group => group.Generator is not null);
         return ApplyAsync(result, HistoryStepType.RemoveFromGenerator);
     }
 
@@ -156,66 +153,18 @@ internal sealed class GeneratorEditor
     /// <summary>Records what <see cref="Preview"/> showed as one step.</summary>
     public void Commit() => _state.Commit(HistoryStepType.ChangeGenerator);
 
-    private static PathOperationResult RemoveAll(Document document, IReadOnlyList<Guid> ids)
-    {
-        var current = document;
-        foreach (var id in ids)
+    private static PathOperationResult RemoveAll(Document document, IReadOnlyList<Guid> ids) =>
+        ContainerSelection.RemoveAll(document, ids, GeneratorOperations.Remove);
+
+    // The sources were selected while they moved inside, which opened the new generator. It starts closed.
+    private Task ApplyAsync(PathOperationResult result, HistoryStepType step) =>
+        _runner.ApplyAsync(result, step, afterEdit: () =>
         {
-            var result = GeneratorOperations.Remove(current, id);
-            if (!result.Succeeded)
-            {
-                return result;
-            }
-
-            current = result.Document!;
-        }
-
-        return PathOperationResult.Success(current, ids);
-    }
-
-    private async Task ApplyAsync(PathOperationResult result, HistoryStepType step)
-    {
-        if (result.Succeeded)
-        {
-            _state.Edit(step, _ => result.Document!);
-            _state.SetSelection(result.NewShapeIds);
-
-            // The sources were selected while they moved inside, which opened the new generator. It starts closed.
             if (step == HistoryStepType.MakeGenerator && _state.EnteredGroupId is { } entered && result.NewShapeIds.Contains(entered))
             {
                 _state.LeaveGroup();
             }
+        });
 
-            return;
-        }
-
-        var text = result.Failure == PathOperationFailure.Empty
-            ? _localizer.T("The operation left nothing, so nothing was changed.")
-            : _localizer.T("The operation could not be done.");
-        await _messages.ShowErrorAsync(text).ConfigureAwait(true);
-    }
-
-    // The sources that are taken out land beside the entered generator, so it is left. Its parent group is entered if it has one.
-    private void LeaveGeneratorIfEntered()
-    {
-        if (_state.EnteredGroupId is not { } entered
-            || _state.Document.FindShape(entered) is not { Shape: GroupShape { Generator: not null } } location)
-        {
-            return;
-        }
-
-        _state.LeaveAllGroups();
-        if (location.Parent is { } parent)
-        {
-            _state.EnterGroup(parent.Id);
-        }
-    }
-
-    private (Guid Generator, IReadOnlyList<Guid> Others)? AddPlan()
-    {
-        var generators = _state.SelectedShapeIds.Where(id => _state.Document.FindShape(id)?.Shape is GroupShape { Generator: not null }).ToList();
-        return generators.Count == 1 && _state.SelectedShapeIds.Length >= 2
-            ? (generators[0], _state.SelectedShapeIds.Where(id => id != generators[0]).ToImmutableArray())
-            : null;
-    }
+    private (Guid Container, IReadOnlyList<Guid> Others)? AddPlan() => ContainerSelection.AddPlan(_state, group => group.Generator is not null);
 }

@@ -13,17 +13,10 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class MainWindowCloseTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static (MainWindow Window, DesktopShellViewModel Shell, FakeMessageDialogs Messages) Show()
     {
         var messages = new FakeMessageDialogs();
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(messages: messages));
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(messages: messages));
         shell.State.Edit(HistoryStepType.DrawRectangle, d => d.AddShape(shell.State.ActiveLayerId, new RectangleShape { Width = 10, Height = 10 }));
         var window = new MainWindow { DataContext = shell };
         window.Show();

@@ -30,7 +30,7 @@ public class MenuBarViewModelTransformTests
         var state = new EditorState();
         var menu = new MenuBarViewModel(
             state,
-            new NoShutdown(),
+            new FakeShutdown(),
             localizer,
             _ => { },
             new PanelPreferences(new MemorySettingsStore()),
@@ -102,12 +102,5 @@ public class MenuBarViewModelTransformTests
         var objectMenu = menu.Menus.Single(m => Clean(m.Header) == "Object");
 
         Assert.Equal(["Transform", "Align", "Arrange"], objectMenu.Children.Take(3).Select(item => Clean(item.Header)));
-    }
-
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
     }
 }

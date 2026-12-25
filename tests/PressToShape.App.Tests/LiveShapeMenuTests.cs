@@ -13,17 +13,10 @@ namespace PressToShape.App.Tests;
 
 public class LiveShapeMenuTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static MenuItemViewModel LiveMenu(DesktopShellViewModel shell) =>
         shell.MenuBar.Menus.Single(menu => menu.PlainHeader == "Path").Children.Single(item => item.PlainHeader == "Live Shape");
 
-    private static DesktopShellViewModel Shell() => new(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+    private static DesktopShellViewModel Shell() => new(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
     private static (RectangleShape A, RectangleShape B) AddTwoSquares(DesktopShellViewModel shell)
     {

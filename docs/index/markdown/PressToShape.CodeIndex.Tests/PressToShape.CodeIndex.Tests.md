@@ -68,7 +68,7 @@ _(no documentation)_
 
 `public class AvaloniaPagesPartTwoTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesPartTwoTests.cs:13-172`
+Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesPartTwoTests.cs:13-167`
 
 _(no documentation)_
 
@@ -91,7 +91,7 @@ _(no documentation)_
 
 `public class AvaloniaPagesTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesTests.cs:13-128`
+Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesTests.cs:13-123`
 
 _(no documentation)_
 
@@ -111,7 +111,7 @@ _(no documentation)_
 
 `internal static class AvaloniaPagesWriterAccess`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesTests.cs:130-134`
+Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/AvaloniaPagesTests.cs:125-129`
 
 _(no documentation)_
 
@@ -156,7 +156,7 @@ _(no documentation)_
 
 `public class ChainViewModelTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Chain/ChainViewModelTests.cs:15-157`
+Source: `tests/PressToShape.CodeIndex.Tests/Chain/ChainViewModelTests.cs:15-152`
 
 _(no documentation)_
 
@@ -176,7 +176,7 @@ _(no documentation)_
 
 `public class ChainViewTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Chain/ChainViewTests.cs:18-250`
+Source: `tests/PressToShape.CodeIndex.Tests/Chain/ChainViewTests.cs:18-245`
 
 _(no documentation)_
 
@@ -206,7 +206,7 @@ _(no documentation)_
 
 `public class CliAppTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/CliAppTests.cs:18-526`
+Source: `tests/PressToShape.CodeIndex.Tests/CliAppTests.cs:18-521`
 
 _(no documentation)_
 
@@ -246,7 +246,7 @@ _(no documentation)_
 
 `public class CliChainTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Chain/CliChainTests.cs:13-223`
+Source: `tests/PressToShape.CodeIndex.Tests/Chain/CliChainTests.cs:13-218`
 
 _(no documentation)_
 
@@ -269,7 +269,7 @@ _(no documentation)_
 
 `public class CliXamlTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Xaml/CliXamlTests.cs:16-266`
+Source: `tests/PressToShape.CodeIndex.Tests/Xaml/CliXamlTests.cs:16-261`
 
 _(no documentation)_
 
@@ -381,6 +381,20 @@ _(no documentation)_
 - `public void Read_MalformedXml_DoesNotThrowAndIsUndocumented()` - _(no documentation)_
 - `public void Read_ParamsAreKeptInSourceOrder()` - _(no documentation)_
 
+## FakeCompilationSource (class)
+
+`internal sealed class FakeCompilationSource : ICompilationSource`
+
+Source: `tests/PressToShape.CodeIndex.Tests/FakeCompilationSource.cs:11-19`
+
+Gives the compilations and load problems that a test made, instead of loading a solution.
+
+**Members**
+
+- `public FakeCompilationSource(IReadOnlyList<ProjectCompilation> projects, IReadOnlyList<LoadProblem>? problems = null)` - Gives the compilations and load problems that a test made, instead of loading a solution.
+- `public FakeCompilationSource(params ProjectCompilation[] projects)` - _(no documentation)_
+- `public Task<LoadResult> LoadAsync(CancellationToken cancellationToken)` - _(no documentation)_
+
 ## FixedSourceGenerator (class)
 
 `internal sealed class FixedSourceGenerator : IIncrementalGenerator`
@@ -431,7 +445,7 @@ A XAML file source over a dictionary of repo-relative paths. Used by the XAML te
 
 `public class IndexAnalysisTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Chain/IndexAnalysisTests.cs:16-237`
+Source: `tests/PressToShape.CodeIndex.Tests/Chain/IndexAnalysisTests.cs:16-232`
 
 _(no documentation)_
 
@@ -456,7 +470,7 @@ _(no documentation)_
 
 `public class IndexGeneratorFactsTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/IndexGeneratorFactsTests.cs:13-136`
+Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/IndexGeneratorFactsTests.cs:13-131`
 
 _(no documentation)_
 
@@ -473,7 +487,7 @@ _(no documentation)_
 
 `public class IndexGeneratorTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:15-122`
+Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:15-117`
 
 _(no documentation)_
 
@@ -491,7 +505,7 @@ _(no documentation)_
 
 `public class IndexGeneratorXamlTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Xaml/IndexGeneratorXamlTests.cs:16-222`
+Source: `tests/PressToShape.CodeIndex.Tests/Xaml/IndexGeneratorXamlTests.cs:16-217`
 
 _(no documentation)_
 
@@ -587,7 +601,7 @@ _(no documentation)_
 
 `public class LoadPolicyTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:124-137`
+Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:119-132`
 
 _(no documentation)_
 
@@ -666,7 +680,7 @@ An index folder in memory, with the stale-file removal of the real one, for comm
 
 `internal static class MvvmSampleData`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/MvvmSampleData.cs:15-274`
+Source: `tests/PressToShape.CodeIndex.Tests/Avalonia/MvvmSampleData.cs:15-269`
 
 A small MVVM solution for the chain and page tests: a model project, an app project (views, view models, services, a control, converters, the application class) and a test project. It is built through the real generator, with in-memory XAML.
 
@@ -729,7 +743,7 @@ Two source files must never produce the same index file, also not on a file syst
 
 `public class PathScrubberTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:139-163`
+Source: `tests/PressToShape.CodeIndex.Tests/IndexGeneratorTests.cs:134-158`
 
 _(no documentation)_
 
@@ -756,7 +770,7 @@ _(no documentation)_
 
 `public class QueryServiceTests`
 
-Source: `tests/PressToShape.CodeIndex.Tests/QueryServiceTests.cs:16-295`
+Source: `tests/PressToShape.CodeIndex.Tests/QueryServiceTests.cs:16-290`
 
 _(no documentation)_
 
@@ -807,19 +821,6 @@ _(no documentation)_
 - `public void Build_NestedTypes_AreIncluded()` - _(no documentation)_
 - `public void Build_TargetInAnotherProject_IsRecorded()` - _(no documentation)_
 - `public void Build_Output_IsSortedAndStable()` - _(no documentation)_
-
-## RepoPaths (class)
-
-`internal static class RepoPaths`
-
-Source: `tests/PressToShape.CodeIndex.Tests/RepoPaths.cs:7-28`
-
-Finds files in the repository, relative to the solution root, without hardcoded absolute paths.
-
-**Members**
-
-- `public string Root { get; }` - _(no documentation)_
-- `public string Combine(string relativePath)` - _(no documentation)_
 
 ## ResourceResolverTests (class)
 
@@ -1171,7 +1172,7 @@ _(no documentation)_
 
 `internal static class XamlSampleData`
 
-Source: `tests/PressToShape.CodeIndex.Tests/Xaml/XamlSampleData.cs:12-96`
+Source: `tests/PressToShape.CodeIndex.Tests/Xaml/XamlSampleData.cs:12-91`
 
 A small solution with XAML, generated through the real generator, for the writer, reader and query tests.
 

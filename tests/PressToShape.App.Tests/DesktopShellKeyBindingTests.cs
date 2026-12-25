@@ -17,16 +17,9 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class DesktopShellKeyBindingTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static (DesktopShellViewModel Shell, DesktopShellView View, Window Window) Show()
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var view = new DesktopShellView { DataContext = shell };
         var window = new Window { Width = 1280, Height = 800, Content = view };
         window.Show();

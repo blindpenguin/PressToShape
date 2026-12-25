@@ -15,6 +15,8 @@ namespace PressToShape.Core.Documents;
 /// </summary>
 public static class MirrorOperations
 {
+    private static readonly ContainerType Type = new(group => group.Mirror is not null, DocumentValidation.MirrorSourcesProblem);
+
     /// <summary>
     /// Replaces the shapes with one mirror that has them as its sources, lowest first, at the place of the lowest one. Its axis is vertical
     /// on the right edge of the shapes, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a
@@ -24,16 +26,16 @@ public static class MirrorOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(ids);
-        if (GeneratorOperations.Sources(document, ids) is not { } sources)
+        if (ContainerOperations.Sources(document, ids) is not { } sources)
         {
-            return Invalid();
+            return ContainerOperations.Invalid();
         }
 
-        var shapes = sources.Select(found => found.Shape with { LiveOperation = PathOperationType.Union }).ToImmutableArray();
+        var shapes = ContainerOperations.AsChildren(sources);
         var plain = new GroupShape { Id = newId, Children = shapes };
         if (DocumentValidation.MirrorSourcesProblem(plain) is not null)
         {
-            return Invalid();
+            return ContainerOperations.Invalid();
         }
 
         var boxes = shapes.Select(shape => shape.RotatedBounds).ToList();
@@ -44,9 +46,7 @@ public static class MirrorOperations
         };
         settings = settings with { Keep1 = MirrorGeometry.LargerSide(shapes, MirrorAxis.Of(settings, 0)) };
 
-        var without = document.RemoveShapes(sources.Skip(1).Select(found => found.Shape.Id).ToHashSet());
-        var bottom = ShapeTree.Find(without.Layers, sources[0].Shape.Id)!.Value;
-        return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(without, bottom, [plain with { Mirror = settings }]), [newId]);
+        return ContainerOperations.Make(document, sources, plain with { Mirror = settings });
     }
 
     /// <summary>Moves shapes into a mirror as its top sources, in their stacking order. The shapes follow the rules of <see cref="Make"/>.</summary>
@@ -54,40 +54,14 @@ public static class MirrorOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(ids);
-        if (Find(document, mirrorId) is not { Shape: GroupShape mirror }
-            || GeneratorOperations.Sources(document, ids) is not { } sources
-            || sources.Any(found => found.Shape.Id == mirrorId || found.Parents.Any(parent => parent.Id == mirrorId)))
-        {
-            return Invalid();
-        }
-
-        var grown = mirror with
-        {
-            Children = [.. mirror.Children, .. sources.Select(found => found.Shape with { LiveOperation = PathOperationType.Union })],
-        };
-        if (DocumentValidation.MirrorSourcesProblem(grown) is not null)
-        {
-            return Invalid();
-        }
-
-        var without = document.RemoveShapes(sources.Select(found => found.Shape.Id).ToHashSet());
-        return PathOperationResult.Success(without.UpdateShapes(new Dictionary<Guid, Shape> { [mirrorId] = grown }), [mirrorId]);
+        return ContainerOperations.Add(document, mirrorId, ids, Type);
     }
 
     /// <summary>Takes a source out of its mirror. It goes directly above the mirror. With the last source the mirror goes.</summary>
     public static PathOperationResult Remove(Document document, Guid sourceId)
     {
         ArgumentNullException.ThrowIfNull(document);
-        if (ShapeTree.Find(document.Layers, sourceId) is not { Parent: { Mirror: not null } mirror } source
-            || ShapeTree.EffectiveState(source).IsLocked
-            || Find(document, mirror.Id) is not { } found)
-        {
-            return Invalid();
-        }
-
-        var remaining = mirror.Children.Where(child => child.Id != sourceId).ToImmutableArray();
-        Shape[] replacements = remaining.IsEmpty ? [source.Shape] : [mirror with { Children = remaining }, source.Shape];
-        return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(document, found, replacements), [sourceId]);
+        return ContainerOperations.Remove(document, sourceId, Type);
     }
 
     /// <summary>Gives a mirror new settings. The same settings give the same document.</summary>
@@ -95,15 +69,8 @@ public static class MirrorOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(settings);
-        if (Find(document, mirrorId) is not { Shape: GroupShape mirror })
-        {
-            return Invalid();
-        }
-
-        var changed = mirror.Mirror == settings
-            ? document
-            : document.UpdateShapes(new Dictionary<Guid, Shape> { [mirrorId] = mirror with { Mirror = settings } });
-        return PathOperationResult.Success(changed, [mirrorId]);
+        return ContainerOperations.Change(
+            document, mirrorId, Type, mirror => mirror.Mirror == settings ? mirror : mirror with { Mirror = settings });
     }
 
     /// <summary>
@@ -114,52 +81,18 @@ public static class MirrorOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(newId);
-        if (Find(document, mirrorId) is not { Shape: GroupShape mirror } found)
-        {
-            return Invalid();
-        }
-
-        var opacity = mirror.Appearance.Opacity;
-        var shapes = MirrorGeometry.Complete(mirror, cancellationToken).Shapes
-            .Select(shape => ShapeTree.Reidentify(shape, newId) with
-            {
-                LiveOperation = PathOperationType.Union,
-                Appearance = shape.Appearance with { Opacity = shape.Appearance.Opacity * opacity },
-            })
-            .ToImmutableArray();
-        if (shapes.IsEmpty)
-        {
-            return PathOperationResult.Fail(PathOperationFailure.Empty);
-        }
-
-        var group = new GroupShape
-        {
-            Id = mirror.Id,
-            Children = shapes,
-            Name = mirror.Name,
-            IsVisible = mirror.IsVisible,
-            IsLocked = mirror.IsLocked,
-        };
-        return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(document, found, [group]), [group.Id]);
+        return ContainerOperations.Expand(
+            document,
+            mirrorId,
+            Type,
+            newId,
+            (mirror, ordinary) => [.. MirrorGeometry.Complete(mirror, cancellationToken).Shapes.Select(ordinary)]);
     }
 
     /// <summary>Replaces a mirror with its sources, unchanged, at the same place.</summary>
     public static PathOperationResult Release(Document document, Guid mirrorId)
     {
         ArgumentNullException.ThrowIfNull(document);
-        if (Find(document, mirrorId) is not { Shape: GroupShape mirror } found)
-        {
-            return Invalid();
-        }
-
-        return PathOperationResult.Success(
-            PathShapeOperations.ReplaceInPlace(document, found, mirror.Children),
-            [.. mirror.Children.Select(child => child.Id)]);
+        return ContainerOperations.Release(document, mirrorId, Type);
     }
-
-    private static PathOperationResult Invalid() => PathOperationResult.Fail(PathOperationFailure.Invalid);
-
-    // The mirror with this id, if it is one and is shown and not locked.
-    private static ShapeTree.Found? Find(Document document, Guid id) =>
-        ShapeTree.Find(document.Layers, id) is { Shape: GroupShape { Mirror: not null } } found && GeneratorOperations.IsUsable(document, found) ? found : null;
 }

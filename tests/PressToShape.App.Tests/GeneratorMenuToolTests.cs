@@ -8,20 +8,13 @@ namespace PressToShape.App.Tests;
 
 public class GeneratorMenuToolTests
 {
-    private sealed class NoShutdown : Services.IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     // Right after drawing, the shape is selected while the drawing tool is still chosen.
     [Theory]
     [InlineData(nameof(Tool.Rectangle))]
     [InlineData(nameof(Tool.Pen))]
     public void MakeGenerator_WithADrawingTool_SwitchesToSelect(string tool)
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var state = shell.State;
         state.ActiveTool = System.Enum.Parse<Tool>(tool);
         var shape = new RectangleShape { Width = 10, Height = 10 };

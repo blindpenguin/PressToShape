@@ -13,13 +13,6 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class StartDialogTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private sealed class FakeDialogs : INewDocumentDialogs
     {
         public Func<NewDocumentViewModel, Task> Action { get; set; } = _ => Task.CompletedTask;
@@ -38,7 +31,7 @@ public sealed class StartDialogTests
         var dialogs = new FakeDialogs();
         var messages = new FakeMessageDialogs();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), messages, NewDocumentDialogs: dialogs);
-        return (new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), services), dialogs, messages);
+        return (new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), services), dialogs, messages);
     }
 
     [Fact]

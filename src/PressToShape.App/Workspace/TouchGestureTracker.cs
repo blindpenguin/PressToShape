@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.App.Workspace;
 
@@ -140,7 +141,7 @@ internal sealed class TouchGestureTracker
         return new TouchGestureStep(TouchGestureStepType.Gesture, _midX, _midY, target, previousX, previousY);
     }
 
-    private double Distance() => Math.Sqrt(((_secondX - _firstX) * (_secondX - _firstX)) + ((_secondY - _firstY) * (_secondY - _firstY)));
+    private double Distance() => PointMath.Distance(_firstX, _firstY, _secondX, _secondY);
 
     private (double X, double Y) Midpoint() => ((_firstX + _secondX) / 2, (_firstY + _secondY) / 2);
 }

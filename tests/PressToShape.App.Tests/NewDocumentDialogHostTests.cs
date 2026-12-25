@@ -17,17 +17,10 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class NewDocumentDialogHostTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public int Calls { get; private set; }
-
-        public void Shutdown() => Calls++;
-    }
-
     private static NewDocumentViewModel NewViewModel() =>
         new(FakeLocalizer.Create(), new RecentFiles(new MemorySettingsStore(), persist: false), () => Task.FromResult(false), _ => Task.FromResult(false));
 
-    private static (TabletShellViewModel Shell, NewDocumentDialogHost Host, NoShutdown Shutdown) CreateShell()
+    private static (TabletShellViewModel Shell, NewDocumentDialogHost Host, FakeShutdown Shutdown) CreateShell()
     {
         var localizer = FakeLocalizer.Create();
         var host = new NewDocumentDialogHost();
@@ -39,7 +32,7 @@ public sealed class NewDocumentDialogHostTests
             new OverlayMessageDialogs(messages, localizer),
             RemembersRecentFiles: false,
             NewDocumentDialogs: new OverlayNewDocumentDialogs(host));
-        var shutdown = new NoShutdown();
+        var shutdown = new FakeShutdown();
         return (new TabletShellViewModel(shutdown, localizer, services, messages, newDocumentHost: host), host, shutdown);
     }
 

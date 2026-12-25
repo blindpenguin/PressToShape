@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Generators;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 using Xunit;
@@ -136,5 +137,24 @@ public class GeneratorEditorTests
 
         Assert.Null(fixture.State.EnteredGroupId);
         Assert.Equal(Square, Assert.Single(fixture.Shapes));
+    }
+
+    [Fact]
+    public async Task RemoveAsync_SourceOfAGeneratorInsideAGroup_EntersThatGroup()
+    {
+        var source = new RectangleShape { Width = 20, Height = 10 };
+        var container = new GroupShape { Children = [source], Generator = new GeneratorSettings() };
+        var outer = new GroupShape { Children = [container, new EllipseShape { X = 40, Width = 10, Height = 10 }] };
+        var document = Document.Create("x");
+        var state = new EditorState(document.AddShapes(document.Layers[0].Id, [outer]));
+        var editor = new GeneratorEditor(state, new FakeMessageDialogs(), FakeLocalizer.Create());
+        Assert.True(state.EnterGroup(outer.Id));
+        Assert.True(state.EnterGroup(container.Id));
+        state.SetSelection([source.Id]);
+
+        await editor.RemoveAsync();
+
+        Assert.Equal(outer.Id, state.EnteredGroupId);
+        Assert.Equal(source.Id, state.SelectedShapeId);
     }
 }

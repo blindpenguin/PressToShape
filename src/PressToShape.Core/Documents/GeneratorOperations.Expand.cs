@@ -20,55 +20,26 @@ public static partial class GeneratorOperations
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(newId);
-        if (Find(document, generatorId) is not { Shape: GroupShape generator } found)
+        return ContainerOperations.Expand(document, generatorId, Type, newId, (generator, ordinary) =>
         {
-            return Invalid();
-        }
-
-        var opacity = generator.Appearance.Opacity;
-        var copies = ImmutableArray.CreateBuilder<Shape>();
-        foreach (var copy in GeneratorCopies.Complete(generator, cancellationToken).Copies)
-        {
-            var shapes = copy
-                .Select(shape => ShapeTree.Reidentify(shape, newId) with
-                {
-                    LiveOperation = PathOperationType.Union,
-                    Appearance = shape.Appearance with { Opacity = shape.Appearance.Opacity * opacity },
-                })
-                .ToImmutableArray();
-            if (shapes.Length > 0)
+            var copies = ImmutableArray.CreateBuilder<Shape>();
+            foreach (var copy in GeneratorCopies.Complete(generator, cancellationToken).Copies)
             {
-                copies.Add(shapes.Length == 1 ? shapes[0] : new GroupShape { Id = newId(), Children = shapes });
+                var shapes = copy.Select(ordinary).ToImmutableArray();
+                if (shapes.Length > 0)
+                {
+                    copies.Add(shapes.Length == 1 ? shapes[0] : new GroupShape { Id = newId(), Children = shapes });
+                }
             }
-        }
 
-        if (copies.Count == 0)
-        {
-            return PathOperationResult.Fail(PathOperationFailure.Empty);
-        }
-
-        var group = new GroupShape
-        {
-            Id = generator.Id,
-            Children = copies.ToImmutable(),
-            Name = generator.Name,
-            IsVisible = generator.IsVisible,
-            IsLocked = generator.IsLocked,
-        };
-        return PathOperationResult.Success(PathShapeOperations.ReplaceInPlace(document, found, [group]), [group.Id]);
+            return copies.ToImmutable();
+        });
     }
 
     /// <summary>Replaces a generator with its sources, unchanged, at the same place.</summary>
     public static PathOperationResult Release(Document document, Guid generatorId)
     {
         ArgumentNullException.ThrowIfNull(document);
-        if (Find(document, generatorId) is not { Shape: GroupShape generator } found)
-        {
-            return Invalid();
-        }
-
-        return PathOperationResult.Success(
-            PathShapeOperations.ReplaceInPlace(document, found, generator.Children),
-            [.. generator.Children.Select(child => child.Id)]);
+        return ContainerOperations.Release(document, generatorId, Type);
     }
 }

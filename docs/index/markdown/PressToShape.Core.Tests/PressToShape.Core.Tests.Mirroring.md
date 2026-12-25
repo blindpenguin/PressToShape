@@ -28,7 +28,7 @@ _(no documentation)_
 
 `public class MirrorDocumentTests`
 
-Source: `tests/PressToShape.Core.Tests/Mirroring/MirrorDocumentTests.cs:12-155`
+Source: `tests/PressToShape.Core.Tests/Mirroring/MirrorDocumentTests.cs:13-205`
 
 _(no documentation)_
 
@@ -42,6 +42,10 @@ _(no documentation)_
 - `public void Make_MirrorAsSource_Fails()` - _(no documentation)_
 - `public void Remove_LastSource_RemovesTheMirror()` - _(no documentation)_
 - `public void Expand_Mirror_GivesPlainShapesWithTheOpacity()` - _(no documentation)_
+- `public void AddAndRelease_MoveSources()` - _(no documentation)_
+- `public void Commands_OnAShapeThatIsNoUsableMirror_FailAsInvalid()` - _(no documentation)_
+- `public void SetSettings_SameSettings_GivesTheSameDocument()` - _(no documentation)_
+- `public void Transform_NestedMirror_TurnsTheInnerAxisToo()` - _(no documentation)_
 - `public void Transform_Mirror_TransformsTheResult(string transform)` - _(no documentation)_
 - `public void Generator_WithMirrorSource_CopiesItsResult()` - _(no documentation)_
 

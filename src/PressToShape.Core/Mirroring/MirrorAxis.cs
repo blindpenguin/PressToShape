@@ -1,4 +1,5 @@
 using System;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Mirroring;
 
@@ -14,7 +15,7 @@ public readonly record struct MirrorAxis
         X = x;
         Y = y;
         Angle = angle;
-        var (sin, cos) = Math.SinCos(angle * Math.PI / 180);
+        var (sin, cos) = PointMath.SinCos(angle);
         _normalX = Snapped(cos);
         _normalY = Snapped(sin);
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
 
@@ -130,7 +131,7 @@ public sealed record RadialGradientPaint : GradientPaint
     public BoxPoint Focal
     {
         get => _focal;
-        init => _focal = double.Hypot(value.X, value.Y) <= MaxFocal + 1e-9
+        init => _focal = PointMath.Length(value.X, value.Y) <= MaxFocal + 1e-9
             ? value
             : throw new ArgumentOutOfRangeException(nameof(Focal), value, "The focal point is outside the ellipse.");
     }
@@ -138,7 +139,7 @@ public sealed record RadialGradientPaint : GradientPaint
     /// <summary>The nearest point that can be a focal point.</summary>
     public static BoxPoint ClampFocal(BoxPoint point)
     {
-        var length = double.Hypot(point.X, point.Y);
+        var length = PointMath.Length(point.X, point.Y);
         return length <= MaxFocal ? point : new BoxPoint(point.X / length * MaxFocal, point.Y / length * MaxFocal);
     }
 }

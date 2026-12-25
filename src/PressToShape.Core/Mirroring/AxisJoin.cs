@@ -70,7 +70,7 @@ public static class AxisJoin
             {
                 var a = points[i];
                 var b = points[(i + 1) % points.Count];
-                size += closed ? (a.X * b.Y - b.X * a.Y) / 2 : i + 1 < points.Count ? Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y)) : 0;
+                size += closed ? (a.X * b.Y - b.X * a.Y) / 2 : i + 1 < points.Count ? PointMath.Distance(a.X, a.Y, b.X, b.Y) : 0;
             }
 
             if (chain.Side > 0)
@@ -173,7 +173,7 @@ public static class AxisJoin
         {
             double ax = arriving.InX!.Value - leaving.X, ay = arriving.InY!.Value - leaving.Y;
             double bx = leaving.OutX!.Value - leaving.X, by = leaving.OutY!.Value - leaving.Y;
-            var lengths = Math.Sqrt((ax * ax + ay * ay) * (bx * bx + by * by));
+            var lengths = PointMath.Length(ax, ay) * PointMath.Length(bx, by);
             if (lengths > 0 && ax * bx + ay * by < 0 && Math.Abs(ax * by - ay * bx) <= 1e-6 * lengths)
             {
                 type = NodeType.Smooth;

@@ -46,7 +46,7 @@ Which color of the color list of a generator a copy gets.
 
 `public static class GeneratorCopies`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:18-359`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:18-360`
 
 The copies of a generator as plain shapes. A generator is immutable, so its copies never change and are remembered for as long as the instance lives. The memo is static state for the same reason as in PressToShape.Core.Shapes.LiveShapeGeometry: hit test and export are static code.
 
@@ -63,7 +63,7 @@ The copies of a generator as plain shapes. A generator is immutable, so its copi
 
 `public readonly record GeneratorCopies.EndCopy : IEquatable<EndCopy>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:345-358`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:346-359`
 
 The first or the last copy, as it is drawn.
 
@@ -88,7 +88,7 @@ The first or the last copy, as it is drawn.
 
 `public sealed record GeneratorCopies.Result : IEquatable<Result>`
 
-Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:322-329`
+Source: `src/PressToShape.Core/Generators/GeneratorCopies.cs:323-330`
 
 The copies of a generator.
 
@@ -104,7 +104,7 @@ The copies of a generator.
 
 `internal static class GeneratorLayout`
 
-Source: `src/PressToShape.Core/Generators/GeneratorLayout.cs:12-173`
+Source: `src/PressToShape.Core/Generators/GeneratorLayout.cs:13-172`
 
 Turns the settings of a generator into its copies. A pure function. Positions are first computed in the frame of the layout (around the origin, not turned, not mirrored) and then mirrored, turned and moved to the origin.
 
@@ -223,7 +223,7 @@ The settings of a generator (see PressToShape.Core.Shapes.GroupShape): where the
 
 `public static class GeneratorTransforms`
 
-Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:13-133`
+Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:15-127`
 
 Move, turn, resize and mirror a whole generator: its sources and the frame of its layout change together, so it looks the same apart from the transform. Strokes are not scaled, as in every resize.
 

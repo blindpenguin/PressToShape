@@ -49,7 +49,7 @@ Cuts a sub-path where it crosses or touches an axis. The curves are split exactl
 
 `public readonly record MirrorAxis : IEquatable<MirrorAxis>`
 
-Source: `src/PressToShape.Core/Mirroring/MirrorAxis.cs:6-57`
+Source: `src/PressToShape.Core/Mirroring/MirrorAxis.cs:7-58`
 
 A mirror axis: a line through a point. At angle 0 it is vertical, and a positive angle turns it clockwise on the screen.
 
@@ -134,7 +134,7 @@ A side of a mirror axis. The positive side is the one the normal of the axis poi
 
 `public static class MirrorTransforms`
 
-Source: `src/PressToShape.Core/Mirroring/MirrorTransforms.cs:10-101`
+Source: `src/PressToShape.Core/Mirroring/MirrorTransforms.cs:12-95`
 
 Move, turn, resize and flip a whole mirror: its sources and its axes change together, so it looks the same apart from the transform.
 

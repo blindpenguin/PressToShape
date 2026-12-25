@@ -181,8 +181,8 @@ What the mouse does on the canvas: draw rectangles and ellipses, select, move an
 - `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
 - `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
-- `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
+- `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
 - `public MirrorHandle? HoverMirror(double x, double y)` - The axis handle under the pointer while nothing is dragged, or null.
 - `public bool IsGradientHandleDragging { get; }` - Whether a handle of one gradient is being dragged, not a new line.
@@ -291,11 +291,46 @@ Which color a pick from the canvas (the eyedropper) will set.
 - `public Stroke` - The stroke.
 - `public Stop` - The selected gradient stop.
 
+## CommandRunner (class)
+
+`internal sealed class CommandRunner`
+
+Source: `src/PressToShape.App/Workspace/CommandRunner.cs:15-109`
+
+Runs a document command for an editor: a success is applied as one step, anything else is explained to the user and changes nothing. A command can run off the UI thread, and the runner is busy meanwhile.
+
+**Members**
+
+- `public CommandRunner(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Func<PathOperationResult>, Task<PathOperationResult>>? background = null)` - _(no documentation)_
+- `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.CommandRunner.IsBusy changes.
+- `public bool IsBusy { get; private set; }` - Whether an operation is running off the UI thread. The editor state counts that as a drag in progress, which keeps undo, redo and the keys that edit from running meanwhile.
+- `public Task RunAsync(Document start, Func<PathOperationResult> operation, HistoryStepType step, bool background = false, Action? beforeEdit = null)` - Runs the operation, off the UI thread if asked, and applies the result if the document is still the one the work started from. A thrown argument, state or arithmetic error counts as a failed operation.
+- `public Task ApplyAsync(PathOperationResult result, HistoryStepType step, Action? beforeEdit = null, Action? afterEdit = null)` - Applies the result of an operation that already ran.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+
+## ContainerSelection (class)
+
+`internal static class ContainerSelection`
+
+Source: `src/PressToShape.App/Workspace/ContainerSelection.cs:12-40`
+
+What the editors of container objects (live shapes, generators, mirrors) do with the selection.
+
+**Members**
+
+- `public PathOperationResult RemoveAll(Document document, IReadOnlyList<Guid> ids, Func<Document, Guid, PathOperationResult> remove)` - Takes the sources out one after the other. A failure of one fails all, so nothing changes.
+- `public (Guid Container, IReadOnlyList<Guid> Others)? AddPlan(EditorState state, Func<GroupShape, bool> matches)` - The one selected container that matches and the other selected shapes, or null without both.
+
 ## CopyEndType (enum)
 
 `internal enum CopyEndType`
 
-Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:9-14`
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:10-15`
 
 Which copy of a generator has its handles open.
 
@@ -309,7 +344,7 @@ Which copy of a generator has its handles open.
 
 `internal readonly record CopyHandle : IEquatable<CopyHandle>`
 
-Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:30-30`
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:31-31`
 
 A handle of a copy, in document units.
 
@@ -324,7 +359,7 @@ A handle of a copy, in document units.
 
 `internal enum CopyHandleType`
 
-Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:17-24`
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:18-25`
 
 What a handle of the first or last copy changes.
 
@@ -340,7 +375,7 @@ What a handle of the first or last copy changes.
 
 `internal readonly record CopyMarker : IEquatable<CopyMarker>`
 
-Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:27-27`
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:28-28`
 
 The marker on the first or last copy, in document units.
 
@@ -355,7 +390,7 @@ The marker on the first or last copy, in document units.
 
 `internal readonly record CountStepper : IEquatable<CountStepper>`
 
-Source: `src/PressToShape.App/Workspace/CountSteppers.cs:18-18`
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:19-19`
 
 A stepper: its number, where its center is in screen pixels, and which of its arrows can act.
 
@@ -373,7 +408,7 @@ A stepper: its number, where its center is in screen pixels, and which of its ar
 
 `internal static class CountSteppers`
 
-Source: `src/PressToShape.App/Workspace/CountSteppers.cs:21-103`
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:22-104`
 
 The count steppers of a generator. Pure functions.
 
@@ -390,7 +425,7 @@ The count steppers of a generator. Pure functions.
 
 `internal enum CountType`
 
-Source: `src/PressToShape.App/Workspace/CountSteppers.cs:9-15`
+Source: `src/PressToShape.App/Workspace/CountSteppers.cs:10-16`
 
 Which number of a generator a stepper changes.
 
@@ -623,6 +658,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
+- `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
@@ -719,6 +755,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
+- Injected into `PressToShape.App.Workspace.CommandRunner`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DocumentSession`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
@@ -748,7 +785,7 @@ The line a flip mirrors on, through the center of the selection.
 
 `internal static class GeneratorBarPlacement`
 
-Source: `src/PressToShape.App/Workspace/GeneratorBarPlacement.cs:9-74`
+Source: `src/PressToShape.App/Workspace/GeneratorBarPlacement.cs:10-75`
 
 Where the floating bar of a generator goes. Pure functions, screen pixels.
 
@@ -782,7 +819,7 @@ Whether the floating bar of a generator is shown, kept in the settings file. The
 
 `internal static class GeneratorCopyHandles`
 
-Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:37-274`
+Source: `src/PressToShape.App/Workspace/GeneratorCopyHandles.cs:38-267`
 
 The markers on the first and last copy of a generator, the handles of one of them, and which settings a drag means. Pure functions, document units. A handle shows the copy as it is drawn and changes only the first or the last value of one property, so that this copy gets what was dragged: randomness stays and applies on top.
 
@@ -805,7 +842,7 @@ The markers on the first and last copy of a generator, the handles of one of the
 
 `internal sealed class GeneratorEditor`
 
-Source: `src/PressToShape.App/Workspace/GeneratorEditor.cs:21-221`
+Source: `src/PressToShape.App/Workspace/GeneratorEditor.cs:20-170`
 
 The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing. A drag of a setting shows every value with PressToShape.App.Workspace.GeneratorEditor.Preview and records one step with PressToShape.App.Workspace.GeneratorEditor.Commit.
 
@@ -843,7 +880,7 @@ The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator) f
 
 `internal readonly record GeneratorHandle : IEquatable<GeneratorHandle>`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:22-22`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:23-23`
 
 A handle and where it is, in document units.
 
@@ -858,7 +895,7 @@ A handle and where it is, in document units.
 
 `internal enum GeneratorHandleType`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:9-19`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:10-20`
 
 What a handle of a generator layout changes.
 
@@ -877,7 +914,7 @@ What a handle of a generator layout changes.
 
 `internal static class GeneratorHandles`
 
-Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:29-521`
+Source: `src/PressToShape.App/Workspace/GeneratorHandles.cs:30-516`
 
 Where the layout handles of a generator are and which settings a drag means. Pure functions, document units, like PressToShape.App.Workspace.RadiusHandles. A drag is always computed from the generator at the press and the press point, so a handle that is pressed beside its center does not jump. Sizes in "screen pixels" are turned into document units with the zoom.
 
@@ -1045,6 +1082,30 @@ The message ids (English texts) for the rows of the history list. Translate them
 - `public string Start { get; }` - The first row of the list: the state before the first kept step.
 - `public string MessageId(HistoryStepType type)` - The message id for the name of a step type.
 
+## IScreenNodeHandles (interface)
+
+`internal interface IScreenNodeHandles`
+
+Source: `src/PressToShape.App/Workspace/IScreenNodeHandles.cs:4-21`
+
+A node on the screen with the handles that are shown for it.
+
+**Members**
+
+- `public double X { get; }` - _(no documentation)_
+- `public double Y { get; }` - _(no documentation)_
+- `public double? InX { get; }` - _(no documentation)_
+- `public double? InY { get; }` - _(no documentation)_
+- `public double? OutX { get; }` - _(no documentation)_
+- `public double? OutY { get; }` - _(no documentation)_
+- `public bool HasIn { get; }` - _(no documentation)_
+- `public bool HasOut { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Workspace.ScreenOverlayNode`
+- Implemented by `PressToShape.App.Workspace.ScreenPathNode`
+
 ## InputPointerType (enum)
 
 `internal enum InputPointerType`
@@ -1176,7 +1237,7 @@ What a child does in its live shape, which decides how its outline is drawn.
 
 `internal sealed class LiveShapeEditor`
 
-Source: `src/PressToShape.App/Workspace/LiveShapeEditor.cs:20-291`
+Source: `src/PressToShape.App/Workspace/LiveShapeEditor.cs:19-198`
 
 The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive) for the selection: make one, add to it, take children out, expand it into a path, release it into its children and change the mode of a child. Each success is one history step and sets the selection. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
 
@@ -1184,7 +1245,7 @@ The commands on live shapes (see PressToShape.Core.Shapes.GroupShape.IsLive) for
 
 - `public LiveShapeEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null, Func<Func<PathOperationResult>, Task<PathOperationResult>>? background = null)` - _(no documentation)_
 - `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.LiveShapeEditor.IsBusy changes.
-- `public bool IsBusy { get; private set; }` - Whether Expand is computing a large live shape off the UI thread. The editor state counts that as a drag in progress, which keeps undo, redo and the commands that edit from running meanwhile.
+- `public bool IsBusy { get; }` - Whether Expand is computing a large live shape off the UI thread. The editor state counts that as a drag in progress, which keeps undo, redo and the commands that edit from running meanwhile.
 - `public bool CanMake { get; }` - Whether the selection is two or more rectangles, ellipses or closed paths that can become the children of a new live shape.
 - `public bool CanAdd { get; }` - Whether the selection is one live shape and one or more shapes that can become its children.
 - `public bool CanRemove { get; }` - Whether every selected shape is a child of a live shape that can be taken out.
@@ -1228,7 +1289,7 @@ What the canvas draws for live shapes (see PressToShape.Core.Shapes.GroupShape.I
 
 `internal static class LiveShapeTurns`
 
-Source: `src/PressToShape.App/Workspace/LiveShapeTurns.cs:10-70`
+Source: `src/PressToShape.App/Workspace/LiveShapeTurns.cs:11-75`
 
 Turns the gradients of the live shapes whose children were all rotated or flipped.
 
@@ -1291,7 +1352,7 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for t
 
 `internal sealed class MirrorEditor`
 
-Source: `src/PressToShape.App/Workspace/MirrorEditor.cs:20-201`
+Source: `src/PressToShape.App/Workspace/MirrorEditor.cs:19-166`
 
 The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
 
@@ -1326,7 +1387,7 @@ The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror) for the
 
 `internal readonly record MirrorHandle : IEquatable<MirrorHandle>`
 
-Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:21-21`
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:22-22`
 
 A handle of an axis, in document units.
 
@@ -1342,7 +1403,7 @@ A handle of an axis, in document units.
 
 `internal enum MirrorHandleType`
 
-Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:11-18`
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:12-19`
 
 What a handle of a mirror axis does.
 
@@ -1355,7 +1416,7 @@ What a handle of a mirror axis does.
 
 `internal static class MirrorHandles`
 
-Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:24-141`
+Source: `src/PressToShape.App/Workspace/MirrorHandles.cs:25-142`
 
 The axes of a mirror on the canvas: where they are drawn, their handles and what a drag does. Pure.
 
@@ -1466,7 +1527,7 @@ What a PressToShape.App.Workspace.NodeHit found.
 
 `internal static class NodeHits`
 
-Source: `src/PressToShape.App/Workspace/NodeHits.cs:10-148`
+Source: `src/PressToShape.App/Workspace/NodeHits.cs:10-141`
 
 Finds the node, handle or segment under a position, for Direct Select and the Node tool. Pure: it works on the positions on the screen.
 
@@ -1647,7 +1708,7 @@ What a PressToShape.App.Workspace.PathCommand does.
 
 `internal sealed class PathEditor`
 
-Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-278`
+Source: `src/PressToShape.App/Workspace/PathEditor.cs:19-221`
 
 The path operations on the selection: the boolean operations, Combine and Break Apart. Each success is one history step and the new shapes become the selection. A result that is empty or an operation that fails changes nothing and tells the user why. A command that cannot run has its Can... property false.
 
@@ -1655,7 +1716,7 @@ The path operations on the selection: the boolean operations, Combine and Break 
 
 - `public PathEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null, int backgroundNodeLimit = 70000, Func<Func<PathOperationResult>, Task<PathOperationResult>>? background = null, ITextOutliner? textOutliner = null)` - _(no documentation)_
 - `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.PathEditor.IsBusy changes.
-- `public bool IsBusy { get; private set; }` - Whether a boolean operation is running off the UI thread. While it is, the path commands cannot run, and neither can undo, redo and the other edits that wait for a drag to end (the editor state counts it as a drag in progress).
+- `public bool IsBusy { get; }` - Whether a boolean operation is running off the UI thread. While it is, the path commands cannot run, and neither can undo, redo and the other edits that wait for a drag to end (the editor state counts it as a drag in progress).
 - `public bool CanBoolean { get; }` - Whether at least two rectangles, ellipses or closed paths that are shown and not locked are selected, and nothing else. False while busy or while a drag is going on.
 - `public bool CanCombine { get; }` - Whether at least two rectangles, ellipses or paths (open ones too) that are shown and not locked are selected, and nothing else.
 - `public bool CanBreakApart { get; }` - Whether a path with several sub-paths that is shown and not locked is selected.
@@ -1708,7 +1769,7 @@ A point on the screen of the drawing that a Pen point or a node can snap to, in 
 
 `internal sealed class PathPointTargets`
 
-Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:30-261`
+Source: `src/PressToShape.App/Workspace/PathPointTargets.cs:30-259`
 
 The segment middles and the crossings of segments of the visible paths that are not excluded, for the Pen and the node tools. Only segments near a center (within PressToShape.App.Workspace.PathPointTargets.Radius of it, in document units) are used, so the work stays small on a big drawing: the caller builds the targets again when the pointer has moved far from the center. The rotation of a path is applied. Crossings are found among the near segments, also between segments of the same path; the place where two neighbouring segments meet is a node, not a crossing. Pure code.
 
@@ -1739,7 +1800,7 @@ What a path point target is.
 
 `internal sealed class PenDrawing`
 
-Source: `src/PressToShape.App/Workspace/PenDrawing.cs:13-172`
+Source: `src/PressToShape.App/Workspace/PenDrawing.cs:14-166`
 
 The state of a path that the Pen is drawing: the nodes so far and the gesture in progress. It knows nothing about the document, the zoom or the pointer device, so it is tested alone. Distances are in document units, the caller converts them from screen pixels. A press adds a corner node, a drag after it pulls out the handles (a symmetric node), a press on the first node closes the path and a press on the last node finishes it.
 
@@ -1842,7 +1903,7 @@ Which sections of the Properties tab are relevant for a tool.
 
 `internal static class RadiusHandles`
 
-Source: `src/PressToShape.App/Workspace/RadiusHandles.cs:12-157`
+Source: `src/PressToShape.App/Workspace/RadiusHandles.cs:13-147`
 
 Where the four radius handles of a rectangle are and which radius a pointer position means. Pure functions, document units, like PressToShape.App.Workspace.SelectionGeometry. A handle sits inside the rectangle on the diagonal of its corner: it is the same distance (the inset) from both sides of the corner. The inset runs from PressToShape.App.Workspace.RadiusHandles.MinInset screen pixels at radius 0 to half of the shorter side at the largest radius, in a straight line, so a handle never jumps when it is pressed and never lies on the corner resize handle.
 
@@ -1954,7 +2015,7 @@ What a recovery copy says about its drawing.
 
 `internal static class RingGeometry`
 
-Source: `src/PressToShape.App/Workspace/RingGeometry.cs:10-83`
+Source: `src/PressToShape.App/Workspace/RingGeometry.cs:11-84`
 
 The wedge math of the ring menu, on plain numbers in screen pixels. The ring is cut into count equal wedges. Wedge 0 is centered at the top and the others follow clockwise. Angles are in degrees, measured clockwise from the top. Points are given relative to the center of the ring, with y pointing down. Non-finite input never produces a hit.
 
@@ -2195,7 +2256,7 @@ Shapes that follow each other with the same layer are drawn together and then fa
 
 `internal readonly record ScreenLine : IEquatable<ScreenLine>`
 
-Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:10-10`
+Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:11-11`
 
 A line in screen pixels.
 
@@ -2269,7 +2330,7 @@ What the canvas shows for the node tools, in screen pixels of the canvas area: e
 
 ## ScreenOverlayNode (record)
 
-`internal readonly record ScreenOverlayNode : IEquatable<ScreenOverlayNode>`
+`internal readonly record ScreenOverlayNode : IEquatable<ScreenOverlayNode>, IScreenNodeHandles`
 
 Source: `src/PressToShape.App/Workspace/ScreenOverlayNode.cs:11-18`
 
@@ -2287,6 +2348,10 @@ One node of the overlay of the node tools, in screen pixels of the canvas area.
 - `public double Y { get; init; }` - Anchor y.
 - `public bool HasIn { get; }` - Whether the in handle is shown.
 - `public bool HasOut { get; }` - Whether the out handle is shown.
+
+**Relationships**
+
+- Implements `PressToShape.App.Workspace.IScreenNodeHandles`
 
 ## ScreenPath (record)
 
@@ -2308,7 +2373,7 @@ The outline of a path ready to draw: every node is already in screen pixels, rel
 
 ## ScreenPathNode (record)
 
-`internal readonly record ScreenPathNode : IEquatable<ScreenPathNode>`
+`internal readonly record ScreenPathNode : IEquatable<ScreenPathNode>, IScreenNodeHandles`
 
 Source: `src/PressToShape.App/Workspace/ScreenPathNode.cs:10-17`
 
@@ -2325,6 +2390,10 @@ A node of a PressToShape.App.Workspace.ScreenPath in screen pixels, relative to 
 - `public double Y { get; init; }` - Anchor y.
 - `public bool HasIn { get; }` - Whether the node has an in handle.
 - `public bool HasOut { get; }` - Whether the node has an out handle.
+
+**Relationships**
+
+- Implements `PressToShape.App.Workspace.IScreenNodeHandles`
 
 ## ScreenPenOverlay (record)
 
@@ -2345,7 +2414,7 @@ What the canvas shows over the unfinished path of the Pen, in screen pixels of t
 
 `internal readonly record ScreenPoint : IEquatable<ScreenPoint>`
 
-Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:7-7`
+Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:8-8`
 
 A point in screen pixels.
 
@@ -2371,7 +2440,7 @@ A point in screen pixels.
 
 `internal sealed record ScreenPolygon : IEquatable<ScreenPolygon>`
 
-Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:13-24`
+Source: `src/PressToShape.App/Workspace/ScreenPolygon.cs:14-30`
 
 A closed shape of straight lines in screen pixels, for example the turned outline of a shape. Always four points here.
 
@@ -2681,7 +2750,7 @@ The box around the selection, in document units: one shape gives its own (possib
 
 `internal static class SelectionGeometry`
 
-Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:8-158`
+Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:9-147`
 
 Where the selection frame and its handles are, and which handle a point hits. Pure functions, document units.
 
@@ -3439,7 +3508,7 @@ What the canvas has to do after a touch event, as decided by PressToShape.App.Wo
 
 `internal sealed class TouchGestureTracker`
 
-Source: `src/PressToShape.App/Workspace/TouchGestureTracker.cs:12-146`
+Source: `src/PressToShape.App/Workspace/TouchGestureTracker.cs:13-147`
 
 Decides what the fingers on the canvas mean. One finger acts with the active tool, like the mouse. A second finger cancels that action (so nothing stray stays in the drawing) and the two fingers then move and zoom the view around their midpoint. When a finger of the two lifts, the rest is ignored until every finger is up, so a lifting hand does not draw. Mouse and pen are not tracked. The tracker works on plain numbers and holds no document or view state. A pointer id only has to be unique from a finger's press to its release.
 

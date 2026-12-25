@@ -17,11 +17,6 @@ public class IndexAnalysisTests
 {
     private const string Shell = "T:App.ViewModels.ShellViewModel";
 
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     /// <summary>The analysis over both views of the same data, so every test runs against the model view and the file view.</summary>
     private static IEnumerable<IndexAnalysis> Analyses(IndexData data)
     {
@@ -37,7 +32,7 @@ public class IndexAnalysisTests
     {
         var app = XamlTestHost.AppProject("App", MvvmSampleData.ToolkitStubs, appSource);
         var projects = others.Prepend(app).ToArray();
-        var data = new IndexGenerator(new FakeProjects(projects), TestCompilation.RepoRoot, new InMemoryXamlFileSource()).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult().Data;
+        var data = new IndexGenerator(new FakeCompilationSource(projects), TestCompilation.RepoRoot, new InMemoryXamlFileSource()).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult().Data;
         return Analyses(data);
     }
 

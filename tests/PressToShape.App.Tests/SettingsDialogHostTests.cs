@@ -11,13 +11,6 @@ namespace PressToShape.App.Tests;
 
 public sealed class SettingsDialogHostTests
 {
-    private sealed class FakeShutdown : IAppShutdown
-    {
-        public int Calls { get; private set; }
-
-        public void Shutdown() => Calls++;
-    }
-
     private static SettingsViewModel NewSettings() =>
         new(SnapPreferences.InMemory(), FakeLocalizer.Create(), CultureInfo.GetCultureInfo("en"), defaultShowRulers: false, new AutosavePreferences(new MemorySettingsStore()));
 

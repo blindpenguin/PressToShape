@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
@@ -20,8 +19,7 @@ namespace PressToShape.App.Workspace;
 internal sealed class MirrorEditor
 {
     private readonly EditorState _state;
-    private readonly IMessageDialogs _messages;
-    private readonly ILocalizer _localizer;
+    private readonly CommandRunner _runner;
     private readonly Func<Guid> _newId;
 
     /// <param name="state">The editor state to work on.</param>
@@ -31,8 +29,7 @@ internal sealed class MirrorEditor
     public MirrorEditor(EditorState state, IMessageDialogs messages, ILocalizer localizer, Func<Guid>? idSource = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
-        _messages = messages ?? throw new ArgumentNullException(nameof(messages));
-        _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
+        _runner = new CommandRunner(state, messages, localizer);
         _newId = idSource ?? Guid.NewGuid;
     }
 
@@ -40,7 +37,7 @@ internal sealed class MirrorEditor
     public bool CanMake => CanStart && _state.HasSelection && MirrorOperations.Make(_state.Document, _state.SelectedShapeIds, Guid.NewGuid()).Succeeded;
 
     /// <summary>Whether the selection is one mirror and one or more shapes that can become its sources.</summary>
-    public bool CanAdd => CanStart && AddPlan() is { } plan && MirrorOperations.Add(_state.Document, plan.Mirror, plan.Others).Succeeded;
+    public bool CanAdd => CanStart && AddPlan() is { } plan && MirrorOperations.Add(_state.Document, plan.Container, plan.Others).Succeeded;
 
     /// <summary>Whether every selected shape is a source that can be taken out of its mirror.</summary>
     public bool CanRemove => CanStart && _state.HasSelection && RemoveAll(_state.Document, _state.SelectedShapeIds).Succeeded;
@@ -67,7 +64,7 @@ internal sealed class MirrorEditor
     /// <summary>Moves the selected shapes into the selected mirror.</summary>
     public Task AddAsync() =>
         CanAdd && AddPlan() is { } plan
-            ? ApplyAsync(MirrorOperations.Add(_state.Document, plan.Mirror, plan.Others), HistoryStepType.AddToMirror)
+            ? ApplyAsync(MirrorOperations.Add(_state.Document, plan.Container, plan.Others), HistoryStepType.AddToMirror)
             : Task.CompletedTask;
 
     /// <summary>Moves the selected sources out of their mirrors. They stay selected.</summary>
@@ -79,7 +76,7 @@ internal sealed class MirrorEditor
         }
 
         var result = RemoveAll(_state.Document, _state.SelectedShapeIds);
-        _state.LeaveAllGroups();
+        _state.LeaveEntered(group => group.Mirror is not null);
         return ApplyAsync(result, HistoryStepType.RemoveFromMirror);
     }
 
@@ -152,50 +149,18 @@ internal sealed class MirrorEditor
 
     private static MirrorSide Other(MirrorSide side) => side == MirrorSide.Positive ? MirrorSide.Negative : MirrorSide.Positive;
 
-    private static PathOperationResult RemoveAll(Document document, IReadOnlyList<Guid> ids)
-    {
-        var current = document;
-        foreach (var id in ids)
+    private static PathOperationResult RemoveAll(Document document, IReadOnlyList<Guid> ids) =>
+        ContainerSelection.RemoveAll(document, ids, MirrorOperations.Remove);
+
+    // The sources were selected while they moved inside, which opened the new mirror. It starts closed.
+    private Task ApplyAsync(PathOperationResult result, HistoryStepType step) =>
+        _runner.ApplyAsync(result, step, afterEdit: () =>
         {
-            var result = MirrorOperations.Remove(current, id);
-            if (!result.Succeeded)
-            {
-                return result;
-            }
-
-            current = result.Document!;
-        }
-
-        return PathOperationResult.Success(current, ids);
-    }
-
-    private async Task ApplyAsync(PathOperationResult result, HistoryStepType step)
-    {
-        if (result.Succeeded)
-        {
-            _state.Edit(step, _ => result.Document!);
-            _state.SetSelection(result.NewShapeIds);
-
-            // The sources were selected while they moved inside, which opened the new mirror. It starts closed.
             if (step == HistoryStepType.MakeMirror && _state.EnteredGroupId is { } entered && result.NewShapeIds.Contains(entered))
             {
                 _state.LeaveGroup();
             }
+        });
 
-            return;
-        }
-
-        var text = result.Failure == PathOperationFailure.Empty
-            ? _localizer.T("The operation left nothing, so nothing was changed.")
-            : _localizer.T("The operation could not be done.");
-        await _messages.ShowErrorAsync(text).ConfigureAwait(true);
-    }
-
-    private (Guid Mirror, IReadOnlyList<Guid> Others)? AddPlan()
-    {
-        var mirrors = _state.SelectedShapeIds.Where(id => _state.Document.FindShape(id)?.Shape is GroupShape { Mirror: not null }).ToList();
-        return mirrors.Count == 1 && _state.SelectedShapeIds.Length >= 2
-            ? (mirrors[0], _state.SelectedShapeIds.Where(id => id != mirrors[0]).ToImmutableArray())
-            : null;
-    }
+    private (Guid Container, IReadOnlyList<Guid> Others)? AddPlan() => ContainerSelection.AddPlan(_state, group => group.Mirror is not null);
 }

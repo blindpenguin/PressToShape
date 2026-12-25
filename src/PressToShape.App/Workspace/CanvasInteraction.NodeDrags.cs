@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -123,7 +124,7 @@ internal sealed partial class CanvasInteraction
         var snap = Snap([target.X], [target.Y], null);
         target = WithPathPoint(_nodeEditedIds, target.X, target.Y, (target.X + snap.OffsetX, target.Y + snap.OffsetY), _startDocument);
         var anchor = PathNodeEditing.NodePosition(path, _nodeHit.Index);
-        if (Math.Sqrt(Math.Pow(target.X - anchor.X, 2) + Math.Pow(target.Y - anchor.Y, 2)) * scale <= HandleSnapPixels)
+        if (PointMath.Distance(target.X, target.Y, anchor.X, anchor.Y) * scale <= HandleSnapPixels)
         {
             target = anchor;
         }

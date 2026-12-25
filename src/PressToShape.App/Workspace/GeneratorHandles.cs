@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -191,8 +192,8 @@ internal static class GeneratorHandles
         var bestDistance = double.MaxValue;
         foreach (var handle in Positions(generator, zoomPercent))
         {
-            var (dx, dy) = Turn(x - handle.X, y - handle.Y, -settings.Angle);
-            var distance = Math.Sqrt(dx * dx + dy * dy);
+            var (dx, dy) = PointMath.Rotate(x - handle.X, y - handle.Y, -settings.Angle);
+            var distance = PointMath.Length(dx, dy);
             if (Math.Abs(dx) <= half && Math.Abs(dy) <= half && distance < bestDistance - 1e-9)
             {
                 best = handle.Type;
@@ -217,7 +218,7 @@ internal static class GeneratorHandles
         var (px, py) = ToLocal(s, pressX, pressY);
         var (cx, cy) = ToLocal(s, x, y);
         var (firstX, firstY) = FirstOfGrid(s);
-        var outward = Math.Sqrt(cx * cx + cy * cy) - Math.Sqrt(px * px + py * py);
+        var outward = PointMath.Length(cx, cy) - PointMath.Length(px, py);
         var around = turned ?? TurnBetween(s, pressX, pressY, x, y);
         switch (type)
         {
@@ -361,7 +362,7 @@ internal static class GeneratorHandles
         var length = dx * dx + dy * dy;
         var t = length > 0 ? Math.Clamp(((p.X - a.X) * dx + (p.Y - a.Y) * dy) / length, 0, 1) : 0;
         var (ex, ey) = (p.X - a.X - t * dx, p.Y - a.Y - t * dy);
-        return Math.Sqrt(ex * ex + ey * ey);
+        return PointMath.Length(ex, ey);
     }
 
     private static double LastHalfSize(GroupShape generator)
@@ -447,7 +448,7 @@ internal static class GeneratorHandles
         var s = SettingsOf(generator);
         var start = Polar(from, s.StartAngle);
         var end = Polar(to, s.StartAngle + s.SweepAngle);
-        if (Math.Sqrt((end.X - start.X) * (end.X - start.X) + (end.Y - start.Y) * (end.Y - start.Y)) * scale >= KnobSpread)
+        if (PointMath.Distance(start.X, start.Y, end.X, end.Y) * scale >= KnobSpread)
         {
             return (start, end);
         }
@@ -499,23 +500,17 @@ internal static class GeneratorHandles
         return after with { OriginX = x, OriginY = y };
     }
 
-    private static (double X, double Y) Polar(double radius, double degrees) => Turn(radius, 0, degrees);
+    private static (double X, double Y) Polar(double radius, double degrees) => PointMath.Rotate(radius, 0, degrees);
 
     private static (double X, double Y) ToDocument(GeneratorSettings s, double x, double y)
     {
-        var (turnedX, turnedY) = Turn(s.Mirrored ? -x : x, y, s.Angle);
+        var (turnedX, turnedY) = PointMath.Rotate(s.Mirrored ? -x : x, y, s.Angle);
         return (s.OriginX + turnedX, s.OriginY + turnedY);
     }
 
     private static (double X, double Y) ToLocal(GeneratorSettings s, double x, double y)
     {
-        var (localX, localY) = Turn(x - s.OriginX, y - s.OriginY, -s.Angle);
+        var (localX, localY) = PointMath.Rotate(x - s.OriginX, y - s.OriginY, -s.Angle);
         return (s.Mirrored ? -localX : localX, localY);
-    }
-
-    private static (double X, double Y) Turn(double x, double y, double degrees)
-    {
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        return (x * cos - y * sin, x * sin + y * cos);
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
@@ -135,7 +136,7 @@ internal static class MirrorHandles
     // The direction from the move handle to the turn handle: downwards for a vertical axis.
     private static (double X, double Y) Direction(MirrorSettings settings, int axis)
     {
-        var (sin, cos) = Math.SinCos((settings.Angle + 90 * axis) * Math.PI / 180);
+        var (sin, cos) = PointMath.SinCos(settings.Angle + 90 * axis);
         return (-sin, cos);
     }
 }

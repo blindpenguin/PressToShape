@@ -45,3 +45,18 @@ _(no documentation)_
 - `public void Flatten_SameInputTwice_GivesEqualOutput()` - _(no documentation)_
 - `public void Flatten_BadTolerance_Throws(double tolerance)` - _(no documentation)_
 - `public void Flatten_SegmentWithANumberThatIsNotFinite_Throws()` - _(no documentation)_
+
+## PointMathTests (class)
+
+`public sealed class PointMathTests`
+
+Source: `tests/PressToShape.Core.Tests/Geometry/PointMathTests.cs:7-47`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SinCos_QuarterTurn_IsExact(double degrees, double sin, double cos)` - _(no documentation)_
+- `public void Rotate_AnyAngle_EqualsTheRotationMatrix(double degrees)` - _(no documentation)_
+- `public void Rotate_QuarterTurn_TurnsClockwiseOnTheScreen()` - _(no documentation)_
+- `public void Distance_TwoPoints_IsTheEuclideanDistance()` - _(no documentation)_

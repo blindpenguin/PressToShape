@@ -2,6 +2,8 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Mirroring;
@@ -15,7 +17,7 @@ public static class MirrorTransforms
         var settings = Settings(mirror);
         return mirror with
         {
-            Children = Map(mirror.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, group => Moved(group, dx, dy)),
+            Children = ShapeTree.MapLeaves(mirror.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, group => Moved(group, dx, dy)),
             Mirror = settings with { X = settings.X + dx, Y = settings.Y + dy },
         };
     }
@@ -24,14 +26,17 @@ public static class MirrorTransforms
     public static GroupShape Turned(GroupShape mirror, double pivotX, double pivotY, double degrees)
     {
         var settings = Settings(mirror);
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        (double X, double Y) Turn(double x, double y) =>
-            (pivotX + (x - pivotX) * cos - (y - pivotY) * sin, pivotY + (x - pivotX) * sin + (y - pivotY) * cos);
+        var turn = PointMath.SinCos(degrees);
+        (double X, double Y) Turn(double x, double y)
+        {
+            var (turnedX, turnedY) = PointMath.Rotate(x - pivotX, y - pivotY, turn);
+            return (pivotX + turnedX, pivotY + turnedY);
+        }
 
         var (axisX, axisY) = Turn(settings.X, settings.Y);
         return mirror with
         {
-            Children = Map(
+            Children = ShapeTree.MapLeaves(
                 mirror.Children,
                 shape =>
                 {
@@ -56,7 +61,7 @@ public static class MirrorTransforms
         var settings = Settings(mirror);
         return mirror with
         {
-            Children = Map(
+            Children = ShapeTree.MapLeaves(
                 mirror.Children,
                 shape => GeneratorTransforms.Sized(shape, pivotX, pivotY, factor),
                 group => Scaled(group, pivotX, pivotY, factor)),
@@ -71,7 +76,7 @@ public static class MirrorTransforms
         var line = new MirrorAxis(lineX, 0, 0);
         return mirror with
         {
-            Children = Map(mirror.Children, shape => ShapeReflection.Reflect(shape, line), group => Flipped(group, lineX)),
+            Children = ShapeTree.MapLeaves(mirror.Children, shape => ShapeReflection.Reflect(shape, line), group => Flipped(group, lineX)),
             // The normal of the first axis turns round, so its kept side is the other one. That of the second axis does not.
             Mirror = settings with
             {
@@ -81,17 +86,6 @@ public static class MirrorTransforms
             },
         };
     }
-
-    // Changes every shape that is not a group, also the ones in groups and live shapes. A mirror below takes its own transform.
-    private static ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change, Func<GroupShape, GroupShape> mirrored) =>
-    [
-        .. shapes.Select(shape => shape switch
-        {
-            GroupShape { Mirror: not null } mirror => mirrored(mirror),
-            GroupShape group => group with { Children = Map(group.Children, change, mirrored) },
-            _ => change(shape),
-        }),
-    ];
 
     private static MirrorSettings Settings(GroupShape mirror)
     {

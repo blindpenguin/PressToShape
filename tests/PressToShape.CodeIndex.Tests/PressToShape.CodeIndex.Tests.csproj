@@ -15,4 +15,9 @@
     <ItemGroup>
         <ProjectReference Include="..\..\tools\PressToShape.CodeIndex\PressToShape.CodeIndex.csproj"/>
     </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\PressToShape.App.Tests\RepoPaths.cs" Link="RepoPaths.cs"/>
+        <Using Include="PressToShape.App.Tests.RepoPaths" Alias="RepoPaths"/>
+    </ItemGroup>
 </Project>

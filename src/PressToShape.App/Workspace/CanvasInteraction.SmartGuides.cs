@@ -135,7 +135,7 @@ internal sealed partial class CanvasInteraction
         var scale = _state.ZoomPercent / 100;
         if (_pathPoints is not { } points
             || !ReferenceEquals(_pathPointsDocument, document)
-            || Math.Sqrt(Math.Pow(points.CenterX - x, 2) + Math.Pow(points.CenterY - y, 2)) > PathPointRebuildPixels / scale)
+            || PointMath.Distance(points.CenterX, points.CenterY, x, y) > PathPointRebuildPixels / scale)
         {
             _pathPoints = points = PathPointTargets.Build(document, excluded, x, y, PathPointRadiusPixels / scale);
             _pathPointsDocument = document;
@@ -155,9 +155,9 @@ internal sealed partial class CanvasInteraction
         }
 
         var target = PathPointsAt(excluded, x, y, source).Nearest(x, y, SmartTolerance);
-        var axisDistance = Math.Sqrt(Math.Pow(snapped.X - x, 2) + Math.Pow(snapped.Y - y, 2));
+        var axisDistance = PointMath.Distance(snapped.X, snapped.Y, x, y);
         var snappedByAxis = snapped.X != x || snapped.Y != y;
-        if (target is { } point && (!snappedByAxis || Math.Sqrt(Math.Pow(point.X - x, 2) + Math.Pow(point.Y - y, 2)) < axisDistance))
+        if (target is { } point && (!snappedByAxis || PointMath.Distance(point.X, point.Y, x, y) < axisDistance))
         {
             ShowSmart([new SmartMarker(SmartMarkerType.PathPoint, SnapAxis.X, point.X, point.X, point.Y, double.NaN)]);
             ShowNoSnap();

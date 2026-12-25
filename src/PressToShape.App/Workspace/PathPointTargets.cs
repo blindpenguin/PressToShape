@@ -126,7 +126,7 @@ internal sealed class PathPointTargets
                 continue;
             }
 
-            var distance = Math.Sqrt(Math.Pow(point.X - x, 2) + Math.Pow(point.Y - y, 2));
+            var distance = PointMath.Distance(point.X, point.Y, x, y);
             var closer = distance < bestDistance - SamePoint;
             var sameButBetterType = Math.Abs(distance - bestDistance) <= SamePoint && best is { Type: PathPointType.Crossing } && point.Type == PathPointType.SegmentMiddle;
             if (best is null || closer || sameButBetterType)
@@ -242,9 +242,7 @@ internal sealed class PathPointTargets
 
     // A point at the start or the end of a segment is a node of the path, not a crossing.
     private static bool IsEnd(Cubic curve, (double X, double Y) point) =>
-        Distance(curve.P0, point) < 1e-3 || Distance(curve.P3, point) < 1e-3;
-
-    private static double Distance((double X, double Y) a, (double X, double Y) b) => Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Y - b.Y, 2));
+        PointMath.Distance(curve.P0.X, curve.P0.Y, point.X, point.Y) < 1e-3 || PointMath.Distance(curve.P3.X, curve.P3.Y, point.X, point.Y) < 1e-3;
 
     private static void AddPoint(List<PathPointTarget> points, PathPointTarget point)
     {

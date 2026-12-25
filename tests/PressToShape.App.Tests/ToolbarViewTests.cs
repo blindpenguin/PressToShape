@@ -15,17 +15,10 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class ToolbarViewTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     [Fact]
     public void Toolbar_MinimumWindowWidth_ReachesEveryControlThroughTheFlyout() => HeadlessUi.Run(() =>
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var view = new ToolbarView { DataContext = shell.Toolbar };
         var window = new Window { Width = 900, Height = 200, Content = view };
         window.Show();

@@ -112,10 +112,9 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
-- Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverflowMenuViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Inherited by `PressToShape.App.ViewModels.Tablet.RecoveryDialogHost`
-- Inherited by `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SettingsCategoryViewModel`

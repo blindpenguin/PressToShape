@@ -77,7 +77,7 @@ internal static class XamlSampleData
         var app = TestCompilation.Project("App", XamlTestHost.Avalonia, AppSource);
         var lib = TestCompilation.Project("Lib", "namespace Lib { public class Marker { } }");
         var projects = reverse ? new[] { lib, app } : [app, lib];
-        var source = new FakeProjects(projects);
+        var source = new FakeCompilationSource(projects);
         var result = new IndexGenerator(source, TestCompilation.RepoRoot, Files()).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult();
         return result.Data;
     }
@@ -87,10 +87,5 @@ internal static class XamlSampleData
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(Data(reverse), sink);
         return sink;
-    }
-
-    private sealed class FakeProjects(ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
     }
 }

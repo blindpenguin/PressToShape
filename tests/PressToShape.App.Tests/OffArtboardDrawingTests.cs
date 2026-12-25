@@ -18,13 +18,6 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class OffArtboardDrawingTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     [Fact]
     public void Interaction_DragFullyOffTheArtboard_CreatesTheShape()
     {
@@ -44,7 +37,7 @@ public sealed class OffArtboardDrawingTests
     [InlineData(300, 300)] // on it
     public void View_DragOffTheArtboard_CreatesTheShape(double x, double y) => HeadlessUi.Run(() =>
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var view = new DesktopShellView { DataContext = shell };
         var window = new Window { Width = 1440, Height = 900, Content = view };
         window.Show();

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
 
@@ -62,7 +63,7 @@ public static partial class PathNodeEditing
         var node = buffer[index];
         var vectorX = x - node.X;
         var vectorY = y - node.Y;
-        var length = Math.Sqrt(vectorX * vectorX + vectorY * vectorY);
+        var length = PointMath.Length(vectorX, vectorY);
 
         double? inX = node.InX;
         double? inY = node.InY;
@@ -93,7 +94,7 @@ public static partial class PathNodeEditing
         var otherY = side == NodeHandleSide.In ? outY : inY;
         if (type != NodeType.Corner && otherX is { } ox && otherY is { } oy)
         {
-            var otherLength = type == NodeType.Symmetric ? length : Math.Sqrt((ox - node.X) * (ox - node.X) + (oy - node.Y) * (oy - node.Y));
+            var otherLength = type == NodeType.Symmetric ? length : PointMath.Distance(node.X, node.Y, ox, oy);
             if (otherLength > MinimumHandleLength || type == NodeType.Symmetric)
             {
                 otherX = node.X - vectorX / length * otherLength;

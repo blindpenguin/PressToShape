@@ -173,11 +173,11 @@ public static class Bezier
         var lengthSquared = dx * dx + dy * dy;
         if (lengthSquared == 0)
         {
-            return Math.Sqrt(DistanceSquared(point, start.X, start.Y));
+            return PointMath.Distance(start.X, start.Y, point.X, point.Y);
         }
 
         // Distance to the infinite line, which is what bounds the curve's deviation from the chord.
-        return Math.Abs((point.X - start.X) * dy - (point.Y - start.Y) * dx) / Math.Sqrt(lengthSquared);
+        return Math.Abs((point.X - start.X) * dy - (point.Y - start.Y) * dx) / PointMath.Length(dx, dy);
     }
 
     private static double DistanceSquared((double X, double Y) point, double x, double y)

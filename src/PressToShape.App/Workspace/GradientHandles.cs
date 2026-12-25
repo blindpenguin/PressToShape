@@ -128,7 +128,7 @@ internal static class GradientHandles
         {
             var handle = handles[i];
             var reach = handle.Type == GradientHandleType.Focal ? half / 2 : half;
-            if (double.Hypot(x - handle.X, y - handle.Y) <= reach)
+            if (PointMath.Distance(handle.X, handle.Y, x, y) <= reach)
             {
                 return handle;
             }
@@ -151,7 +151,7 @@ internal static class GradientHandles
         }
 
         var position = ((localX - from.X) * dx + (localY - from.Y) * dy) / lengthSquared;
-        return position is >= 0 and <= 1 && double.Hypot(localX - from.X - position * dx, localY - from.Y - position * dy) <= tolerance
+        return position is >= 0 and <= 1 && PointMath.Length(localX - from.X - position * dx, localY - from.Y - position * dy) <= tolerance
             ? position
             : null;
     }

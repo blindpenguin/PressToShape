@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
@@ -54,12 +55,10 @@ public static partial class TextOperations
         var path = PathShape.Create(contours, FillRule.EvenOdd);
         if (text.Rotation != 0)
         {
-            var radians = text.Rotation * Math.PI / 180;
-            var sin = Math.Sin(radians);
-            var cos = Math.Cos(radians);
             var vx = text.CenterX - path.CenterX;
             var vy = text.CenterY - path.CenterY;
-            path = path with { X = path.X + vx - (vx * cos - vy * sin), Y = path.Y + vy - (vx * sin + vy * cos) };
+            var (turnedX, turnedY) = PointMath.Rotate(vx, vy, text.Rotation);
+            path = path with { X = path.X + vx - turnedX, Y = path.Y + vy - turnedY };
         }
 
         return path with

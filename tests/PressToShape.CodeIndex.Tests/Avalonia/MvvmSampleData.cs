@@ -255,7 +255,7 @@ internal static class MvvmSampleData
             projects = [.. projects.Reverse()];
         }
 
-        return new IndexGenerator(new FakeProjects(projects), TestCompilation.RepoRoot, Files()).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult();
+        return new IndexGenerator(new FakeCompilationSource(projects), TestCompilation.RepoRoot, Files()).GenerateAsync(CancellationToken.None).GetAwaiter().GetResult();
     }
 
     public static IndexData Data(bool reverse = false) => Generate(reverse).Data;
@@ -265,10 +265,5 @@ internal static class MvvmSampleData
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(Data(reverse), sink);
         return sink;
-    }
-
-    private sealed class FakeProjects(ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
     }
 }

@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 8 symbols,
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5615 symbols, 22532 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5612 symbols, 22480 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (3 types)
@@ -31,12 +31,12 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5615 symbols, 2253
 - [PressToShape.App.ViewModels](PressToShape.App/PressToShape.App.ViewModels.md) (4 types)
 - [PressToShape.App.ViewModels.Desktop](PressToShape.App/PressToShape.App.ViewModels.Desktop.md) (5 types)
 - [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (63 types)
-- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (12 types)
+- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (14 types)
 - [PressToShape.App.Views](PressToShape.App/PressToShape.App.Views.md) (3 types)
 - [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (9 types)
 - [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (25 types)
 - [PressToShape.App.Views.Tablet](PressToShape.App/PressToShape.App.Views.Tablet.md) (8 types)
-- [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (180 types)
+- [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (183 types)
 - [PressToShapeApp.axaml](PressToShape.App/xaml/PressToShapeApp.axaml.md) (XAML, 0 bindings)
 - [Controls.axaml](PressToShape.App/xaml/Styles.Controls.axaml.md) (XAML, 9 bindings)
 - [Theme.axaml](PressToShape.App/xaml/Styles.Theme.axaml.md) (XAML, 0 bindings)
@@ -81,10 +81,10 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 5615 symbols, 2253
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 5427 symbols, 49969 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 5382 symbols, 50194 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (334 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (337 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 
 ## PressToShape.Benchmarks
@@ -96,19 +96,20 @@ Project file: `tests/PressToShape.Benchmarks/PressToShape.Benchmarks.csproj`. 10
 
 ## PressToShape.CodeIndex.Tests
 
-Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 917 symbols, 1799 relationships.
+Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 881 symbols, 1800 relationships.
 
 - [<global namespace>](PressToShape.CodeIndex.Tests/_global_namespace_.md) (1 types)
+- [PressToShape.App.Tests](PressToShape.CodeIndex.Tests/PressToShape.App.Tests.md) (1 types)
 - [PressToShape.CodeIndex.Tests](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.md) (56 types)
 
 ## PressToShape.Core
 
-Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1444 symbols, 6428 relationships.
+Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1458 symbols, 6413 relationships.
 
 - [PressToShape.Core](PressToShape.Core/PressToShape.Core.md) (1 types)
-- [PressToShape.Core.Documents](PressToShape.Core/PressToShape.Core.Documents.md) (22 types)
+- [PressToShape.Core.Documents](PressToShape.Core/PressToShape.Core.Documents.md) (24 types)
 - [PressToShape.Core.Generators](PressToShape.Core/PressToShape.Core.Generators.md) (19 types)
-- [PressToShape.Core.Geometry](PressToShape.Core/PressToShape.Core.Geometry.md) (5 types)
+- [PressToShape.Core.Geometry](PressToShape.Core/PressToShape.Core.Geometry.md) (6 types)
 - [PressToShape.Core.History](PressToShape.Core/PressToShape.Core.History.md) (2 types)
 - [PressToShape.Core.IO](PressToShape.Core/PressToShape.Core.IO.md) (16 types)
 - [PressToShape.Core.Masking](PressToShape.Core/PressToShape.Core.Masking.md) (3 types)
@@ -118,13 +119,13 @@ Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1444 symbols, 64
 
 ## PressToShape.Core.Tests
 
-Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 1844 symbols, 15427 relationships.
+Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 1855 symbols, 15570 relationships.
 
 - [<global namespace>](PressToShape.Core.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.Core.Tests](PressToShape.Core.Tests/PressToShape.Core.Tests.md) (17 types)
 - [PressToShape.Core.Tests.Documents](PressToShape.Core.Tests/PressToShape.Core.Tests.Documents.md) (26 types)
 - [PressToShape.Core.Tests.Generators](PressToShape.Core.Tests/PressToShape.Core.Tests.Generators.md) (10 types)
-- [PressToShape.Core.Tests.Geometry](PressToShape.Core.Tests/PressToShape.Core.Tests.Geometry.md) (2 types)
+- [PressToShape.Core.Tests.Geometry](PressToShape.Core.Tests/PressToShape.Core.Tests.Geometry.md) (3 types)
 - [PressToShape.Core.Tests.History](PressToShape.Core.Tests/PressToShape.Core.Tests.History.md) (1 types)
 - [PressToShape.Core.Tests.IO](PressToShape.Core.Tests/PressToShape.Core.Tests.IO.md) (25 types)
 - [PressToShape.Core.Tests.Mirroring](PressToShape.Core.Tests/PressToShape.Core.Tests.Mirroring.md) (4 types)

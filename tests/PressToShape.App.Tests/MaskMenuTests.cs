@@ -11,13 +11,6 @@ public class MaskMenuTests
     private static readonly string[] Names =
         ["Make Clipping Mask", "Make Opacity Mask", "Clip to Bottom Shape", "Add to Mask", "Remove from Mask", "Release Mask"];
 
-    private sealed class NoShutdown : Services.IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     [Fact]
     public void MakeClippingMaskCommand_FollowsTheSelectionAndRuns()
     {
@@ -38,7 +31,7 @@ public class MaskMenuTests
     [Fact]
     public void ObjectMenu_HasTheMaskCommands()
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
         var menu = shell.MenuBar.Menus.Single(item => item.PlainHeader == "Object").Children.Single(item => item.PlainHeader == "Mask");
 
@@ -48,7 +41,7 @@ public class MaskMenuTests
     [Fact]
     public void TabletOverflow_HasTheSameCommands()
     {
-        var shell = new ViewModels.Tablet.TabletShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
+        var shell = new ViewModels.Tablet.TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new ViewModels.Tablet.MessageDialogHost());
 
         var menu = shell.OverflowMenu.Items.Single(item => item.PlainHeader == "Mask");
 

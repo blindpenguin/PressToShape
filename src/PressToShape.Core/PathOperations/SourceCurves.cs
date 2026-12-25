@@ -99,7 +99,7 @@ internal sealed class SourceCurves
         var along = lengthSquared == 0 ? 0 : Math.Clamp(((x - edge.Ax) * dx + (y - edge.Ay) * dy) / lengthSquared, 0, 1);
         var nearX = edge.Ax + along * dx - x;
         var nearY = edge.Ay + along * dy - y;
-        var distance = Math.Sqrt(nearX * nearX + nearY * nearY);
+        var distance = PointMath.Length(nearX, nearY);
         if (distance > Reach)
         {
             return;

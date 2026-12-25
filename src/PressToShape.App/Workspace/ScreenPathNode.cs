@@ -7,7 +7,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="InY">Handle point on the side of the previous node, or <c>null</c> for no handle.</param>
 /// <param name="OutX">Handle point on the side of the next node, or <c>null</c> for no handle.</param>
 /// <param name="OutY">Handle point on the side of the next node, or <c>null</c> for no handle.</param>
-internal readonly record struct ScreenPathNode(double X, double Y, double? InX = null, double? InY = null, double? OutX = null, double? OutY = null)
+internal readonly record struct ScreenPathNode(double X, double Y, double? InX = null, double? InY = null, double? OutX = null, double? OutY = null) : IScreenNodeHandles
 {
     /// <summary>Whether the node has an in handle.</summary>
     public bool HasIn => InX.HasValue && InY.HasValue;

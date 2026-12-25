@@ -22,19 +22,12 @@ public class TabletViewsTests
 {
     private const double MinimumTouchTarget = 48;
 
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static TabletShellViewModel CreateShell(PressToShape.App.Localization.ILocalizer? localizer = null)
     {
         localizer ??= FakeLocalizer.Create();
         var host = new MessageDialogHost();
         var services = new FileServices(new MemorySettingsStore(), new FakeFileStore(), new FakeFileDialogs(), new OverlayMessageDialogs(host, localizer));
-        return new TabletShellViewModel(new NoShutdown(), localizer, services, host);
+        return new TabletShellViewModel(new FakeShutdown(), localizer, services, host);
     }
 
     private static (T View, Window Window) Show<T>(T view, bool touch, double width = 1280, double height = 400) where T : Control

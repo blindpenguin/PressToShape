@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -64,7 +65,11 @@ internal static class LiveShapeTurns
             return (x, y) => (toX + signX * (x - fromX), toY - signX * (y - fromY));
         }
 
-        var (sin, cos) = Math.SinCos((changed.Rotation - old.Rotation) * Math.PI / 180);
-        return (x, y) => (toX + (x - fromX) * cos - (y - fromY) * sin, toY + (x - fromX) * sin + (y - fromY) * cos);
+        var turn = PointMath.SinCos(changed.Rotation - old.Rotation);
+        return (x, y) =>
+        {
+            var (turnedX, turnedY) = PointMath.Rotate(x - fromX, y - fromY, turn);
+            return (toX + turnedX, toY + turnedY);
+        };
     }
 }

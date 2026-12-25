@@ -27,17 +27,10 @@ public class EditorShellAutosaveTests
         }
     }
 
-    private sealed class CountingShutdown : IAppShutdown
-    {
-        public int Count { get; private set; }
-
-        public void Shutdown() => Count++;
-    }
-
     private readonly FakeRecoveryStore _store = new();
     private readonly FakeRecoveryDialogs _dialogs = new();
     private readonly FakeMessageDialogs _messages = new();
-    private readonly CountingShutdown _shutdown = new();
+    private readonly FakeShutdown _shutdown = new();
     private readonly RecoveryDialogHost _host = new();
 
     private TabletShellViewModel Shell(IRecoveryDialogs? dialogs = null) => new(
@@ -117,7 +110,7 @@ public class EditorShellAutosaveTests
         Assert.True(await shell.RequestBackAsync());
         await start;
 
-        Assert.Equal(1, _shutdown.Count);
+        Assert.Equal(1, _shutdown.Calls);
         Assert.False(orphan.Deleted);
         Assert.True(orphan.Disposed);
     }

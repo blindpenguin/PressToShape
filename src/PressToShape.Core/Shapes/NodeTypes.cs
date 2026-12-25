@@ -1,4 +1,5 @@
 using System;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
 
@@ -78,8 +79,8 @@ public static class NodeTypes
         var ay = iy - y;
         var bx = ox - x;
         var by = oy - y;
-        inLength = Math.Sqrt(ax * ax + ay * ay);
-        outLength = Math.Sqrt(bx * bx + by * by);
+        inLength = PointMath.Length(ax, ay);
+        outLength = PointMath.Length(bx, by);
         if (inLength <= MinimumLength || outLength <= MinimumLength)
         {
             return true;

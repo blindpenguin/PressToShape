@@ -316,4 +316,23 @@ public class LiveShapeEditorTests
         Assert.Throws<ArgumentNullException>(() => new LiveShapeEditor(state, null!, FakeLocalizer.Create()));
         Assert.Throws<ArgumentNullException>(() => new LiveShapeEditor(state, new FakeMessageDialogs(), null!));
     }
+
+    [Fact]
+    public async Task RemoveAsync_ChildOfALiveShapeInsideAGroup_EntersThatGroup()
+    {
+        var source = new RectangleShape { Width = 20, Height = 10 };
+        var container = new GroupShape { Children = [new RectangleShape { Width = 5, Height = 5 }, source], IsLive = true };
+        var outer = new GroupShape { Children = [container, new EllipseShape { X = 40, Width = 10, Height = 10 }] };
+        var document = Document.Create("x");
+        var state = new EditorState(document.AddShapes(document.Layers[0].Id, [outer]));
+        var editor = new LiveShapeEditor(state, new FakeMessageDialogs(), FakeLocalizer.Create());
+        Assert.True(state.EnterGroup(outer.Id));
+        Assert.True(state.EnterGroup(container.Id));
+        state.SetSelection([source.Id]);
+
+        await editor.RemoveAsync();
+
+        Assert.Equal(outer.Id, state.EnteredGroupId);
+        Assert.Equal(source.Id, state.SelectedShapeId);
+    }
 }

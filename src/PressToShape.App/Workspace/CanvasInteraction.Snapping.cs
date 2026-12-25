@@ -227,7 +227,7 @@ internal sealed partial class CanvasInteraction
     private (double X, double Y) PenSnapped(double x, double y, double lastNodeDistance, double closeDistance)
     {
         var nodes = _pen.Nodes;
-        if ((nodes.Count > 0 && Distance(nodes[^1], x, y) <= lastNodeDistance) || (nodes.Count >= 3 && Distance(nodes[0], x, y) <= closeDistance))
+        if ((nodes.Count > 0 && PointMath.Distance(nodes[^1].X, nodes[^1].Y, x, y) <= lastNodeDistance) || (nodes.Count >= 3 && PointMath.Distance(nodes[0].X, nodes[0].Y, x, y) <= closeDistance))
         {
             ShowNoSnap();
             ShowSmart([]);
@@ -238,8 +238,6 @@ internal sealed partial class CanvasInteraction
         var excluded = _continued is { } continued ? new HashSet<Guid> { continued.Id } : [];
         return WithPathPoint(excluded, x, y, SnappedPoint(x, y));
     }
-
-    private static double Distance(DocumentNode node, double x, double y) => Math.Sqrt(Math.Pow(node.X - x, 2) + Math.Pow(node.Y - y, 2));
 
     // The distance the dragged nodes move for a pointer delta, corrected so the node that was grabbed lines up with a target. The other
     // nodes move by the same distance.

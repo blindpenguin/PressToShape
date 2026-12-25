@@ -35,11 +35,6 @@ public class AvaloniaPagesTests
         Assert.Contains("ViewLocator", line, StringComparison.Ordinal);
     }
 
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     [Fact]
     public async Task Views_DoNotListTheApplicationClass()
     {
@@ -47,7 +42,7 @@ public class AvaloniaPagesTests
         var xaml = new InMemoryXamlFileSource().Add(
             "src/App/App.axaml",
             "<Application xmlns=\"https://github.com/avaloniaui\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" x:Class=\"App.MyApp\"></Application>");
-        var data = (await new IndexGenerator(new FakeProjects(XamlTestHost.AppProject("App", Source)), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
+        var data = (await new IndexGenerator(new FakeCompilationSource(XamlTestHost.AppProject("App", Source)), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(data, sink);
 

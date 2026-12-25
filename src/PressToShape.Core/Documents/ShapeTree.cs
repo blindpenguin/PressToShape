@@ -37,6 +37,20 @@ internal static partial class ShapeTree
         return leaves;
     }
 
+    /// <summary>
+    /// Changes every shape that is not a group, also the ones in groups and live shapes, for a transform of a container. A mirror takes its
+    /// own transform through <paramref name="mirrored"/>, so that its axes follow.
+    /// </summary>
+    public static ImmutableArray<Shape> MapLeaves(ImmutableArray<Shape> shapes, Func<Shape, Shape> change, Func<GroupShape, GroupShape> mirrored) =>
+    [
+        .. shapes.Select(shape => shape switch
+        {
+            GroupShape { Mirror: not null } mirror => mirrored(mirror),
+            GroupShape group => group with { Children = MapLeaves(group.Children, change, mirrored) },
+            _ => change(shape),
+        }),
+    ];
+
     /// <summary>Finds a shape (or group) by id in the layers. Returns null if no shape has this id.</summary>
     public static Found? Find(ImmutableArray<Layer> layers, Guid id)
     {

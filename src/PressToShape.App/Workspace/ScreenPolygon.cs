@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.App.Workspace;
 
@@ -15,8 +16,13 @@ internal sealed record ScreenPolygon(IReadOnlyList<ScreenPoint> Points)
     /// <summary>The corners of a box turned around its center, in the order top left, top right, bottom right, bottom left.</summary>
     public static ScreenPolygon FromBox(double centerX, double centerY, double width, double height, double rotationDegrees)
     {
-        var (sin, cos) = Math.SinCos(rotationDegrees * Math.PI / 180);
-        ScreenPoint Corner(double dx, double dy) => new(centerX + dx * cos - dy * sin, centerY + dx * sin + dy * cos);
+        var turn = PointMath.SinCos(rotationDegrees);
+        ScreenPoint Corner(double dx, double dy)
+        {
+            var (x, y) = PointMath.Rotate(dx, dy, turn);
+            return new(centerX + x, centerY + y);
+        }
+
         var hw = width / 2;
         var hh = height / 2;
         return new ScreenPolygon([Corner(-hw, -hh), Corner(hw, -hh), Corner(hw, hh), Corner(-hw, hh)]);

@@ -12,11 +12,6 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class AvaloniaPagesPartTwoTests
 {
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private static string Page(string name, bool reverse = false) =>
         Encoding.UTF8.GetString(MvvmSampleData.Index(reverse).Files["markdown/avalonia/" + name]);
 
@@ -89,7 +84,7 @@ public class AvaloniaPagesPartTwoTests
                 public static class Setup { public static void Run(Microsoft.Extensions.DependencyInjection.IServiceCollection s) => Microsoft.Extensions.DependencyInjection.Extensions.AddSingleton<IA, A>(s); }
             }
             """;
-        var data = (await new IndexGenerator(new FakeProjects(TestCompilation.Project("App", Source)), TestCompilation.RepoRoot, null).GenerateAsync(CancellationToken.None)).Data;
+        var data = (await new IndexGenerator(new FakeCompilationSource(TestCompilation.Project("App", Source)), TestCompilation.RepoRoot, null).GenerateAsync(CancellationToken.None)).Data;
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(data, sink);
 

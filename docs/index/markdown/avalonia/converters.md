@@ -22,11 +22,11 @@ Turns a shortcut text such as "Ctrl+Shift+S" into a Avalonia.Input.KeyGesture so
 `T:PressToShape.App.Views.Editor.CoreColorBrushConverter` at src/PressToShape.App/Views/Editor/CoreColorConverter.cs:28, implements `IValueConverter`.
 Turns the Core color of a shape into a brush, for swatches. It does not convert back.
 
-- used at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:135
+- used at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:123
 - used at src/PressToShape.App/Views/Editor/GradientView.axaml:52
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:245
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:285
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:344
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:223
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:263
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:320
 
 ## CoreColorConverter
 
@@ -47,7 +47,7 @@ Turns the depth of a row of the object list into the width of the empty space in
 `T:PressToShape.App.Views.Editor.PaintBrushConverter` at src/PressToShape.App/Views/Editor/PaintBrushConverter.cs:10, implements `IValueConverter`.
 The brush of a swatch for a color or a gradient.
 
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:254
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:294
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:232
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:272
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36

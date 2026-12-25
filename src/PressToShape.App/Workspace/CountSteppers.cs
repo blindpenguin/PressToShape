@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -40,7 +41,7 @@ internal static class CountSteppers
         var settings = generator.Generator ?? throw new ArgumentException("The group is not a generator.", nameof(generator));
 
         var scale = zoomPercent / 100;
-        var (sin, cos) = Math.SinCos(generator.Rotation * Math.PI / 180);
+        var (sin, cos) = PointMath.SinCos(generator.Rotation);
         var halfWidth = Math.Max((Math.Abs(generator.Width * cos) + Math.Abs(generator.Height * sin)) / 2 * scale, SmallestHalfBox);
         var halfHeight = Math.Max((Math.Abs(generator.Width * sin) + Math.Abs(generator.Height * cos)) / 2 * scale, SmallestHalfBox);
         var x = CanvasMapping.ToScreen(generator.CenterX, originX, zoomPercent);

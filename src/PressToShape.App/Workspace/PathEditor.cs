@@ -19,11 +19,9 @@ namespace PressToShape.App.Workspace;
 internal sealed class PathEditor
 {
     private readonly EditorState _state;
-    private readonly IMessageDialogs _messages;
-    private readonly ILocalizer _localizer;
+    private readonly CommandRunner _runner;
     private readonly Func<Guid> _newId;
     private readonly int _backgroundNodeLimit;
-    private readonly Func<Func<PathOperationResult>, Task<PathOperationResult>> _background;
     private readonly ITextOutliner? _textOutliner;
 
     /// <param name="state">The editor state to work on.</param>
@@ -44,21 +42,23 @@ internal sealed class PathEditor
     {
         _textOutliner = textOutliner;
         _state = state ?? throw new ArgumentNullException(nameof(state));
-        _messages = messages ?? throw new ArgumentNullException(nameof(messages));
-        _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
         _newId = idSource ?? Guid.NewGuid;
         _backgroundNodeLimit = backgroundNodeLimit;
-        _background = background ?? (work => Task.Run(work));
+        _runner = new CommandRunner(state, messages, localizer, background);
     }
 
     /// <summary>Raised when <see cref="IsBusy"/> changes.</summary>
-    public event EventHandler? BusyChanged;
+    public event EventHandler? BusyChanged
+    {
+        add => _runner.BusyChanged += value;
+        remove => _runner.BusyChanged -= value;
+    }
 
     /// <summary>
     /// Whether a boolean operation is running off the UI thread. While it is, the path commands cannot run, and neither can undo, redo and the
     /// other edits that wait for a drag to end (the editor state counts it as a drag in progress).
     /// </summary>
-    public bool IsBusy { get; private set; }
+    public bool IsBusy => _runner.IsBusy;
 
     /// <summary>Whether at least two rectangles, ellipses or closed paths that are shown and not locked are selected, and nothing else. False while busy or while a drag is going on.</summary>
     public bool CanBoolean => CanStart && Selected() is { Count: >= 2 } selected && selected.All(location => IsOperand(location) && IsClosedOutline(location.Shape));
@@ -144,7 +144,7 @@ internal sealed class PathEditor
         var ids = _state.SelectedShapeIds;
         var id = _newId();
         var nodes = Selected().Sum(location => ToPathOrNull(location.Shape)?.NodeCount ?? 0);
-        await ApplyAsync(document, () => PathShapeOperations.Boolean(document, ids, type, id), StepOf(type), nodes > _backgroundNodeLimit).ConfigureAwait(true);
+        await _runner.RunAsync(document, () => PathShapeOperations.Boolean(document, ids, type, id), StepOf(type), nodes > _backgroundNodeLimit).ConfigureAwait(true);
     }
 
     /// <summary>Joins the selected shapes into one compound path, as one step.</summary>
@@ -158,7 +158,7 @@ internal sealed class PathEditor
         var document = _state.Document;
         var ids = _state.SelectedShapeIds;
         var id = _newId();
-        await ApplyAsync(document, () => PathShapeOperations.Combine(document, ids, id), HistoryStepType.Combine, background: false).ConfigureAwait(true);
+        await _runner.RunAsync(document, () => PathShapeOperations.Combine(document, ids, id), HistoryStepType.Combine).ConfigureAwait(true);
     }
 
     /// <summary>Splits every selected compound path into one path for each sub-path, as one step.</summary>
@@ -171,7 +171,7 @@ internal sealed class PathEditor
 
         var start = _state.Document;
         var targets = Selected().Where(location => IsOperand(location) && location.Shape is PathShape { SubPaths.Length: > 1 }).Select(location => location.Shape.Id).ToList();
-        await ApplyAsync(
+        await _runner.RunAsync(
             start,
             () =>
             {
@@ -191,64 +191,7 @@ internal sealed class PathEditor
 
                 return PathOperationResult.Success(document, created);
             },
-            HistoryStepType.BreakApart,
-            background: false).ConfigureAwait(true);
-    }
-
-    // Runs the operation, off the UI thread if asked. A success is applied as one step if the document is still the one the work started from.
-    // Anything else is explained to the user and changes nothing.
-    private async Task ApplyAsync(Document start, Func<PathOperationResult> operation, HistoryStepType step, bool background)
-    {
-        var result = background ? await RunInBackgroundAsync(operation).ConfigureAwait(true) : Guarded(operation);
-        if (!ReferenceEquals(_state.Document, start))
-        {
-            return;
-        }
-
-        if (result.Succeeded)
-        {
-            _state.Edit(step, _ => result.Document!);
-            _state.SetSelection(result.NewShapeIds);
-            return;
-        }
-
-        var text = result.Failure == PathOperationFailure.Empty
-            ? _localizer.T("The operation left nothing, so nothing was changed.")
-            : _localizer.T("The operation could not be done.");
-        await _messages.ShowErrorAsync(text).ConfigureAwait(true);
-    }
-
-    private async Task<PathOperationResult> RunInBackgroundAsync(Func<PathOperationResult> operation)
-    {
-        SetBusy(true);
-        try
-        {
-            return await _background(() => Guarded(operation)).ConfigureAwait(true);
-        }
-        finally
-        {
-            SetBusy(false);
-        }
-    }
-
-    // The editor state counts the work as a drag in progress, which is what keeps undo, redo and the keys that edit from running meanwhile.
-    private void SetBusy(bool busy)
-    {
-        IsBusy = busy;
-        _state.IsDragInProgress = busy;
-        BusyChanged?.Invoke(this, EventArgs.Empty);
-    }
-
-    private static PathOperationResult Guarded(Func<PathOperationResult> operation)
-    {
-        try
-        {
-            return operation();
-        }
-        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or ArithmeticException)
-        {
-            return PathOperationResult.Fail(PathOperationFailure.Invalid);
-        }
+            HistoryStepType.BreakApart).ConfigureAwait(true);
     }
 
     private bool CanStart => !IsBusy && !_state.IsDragInProgress;

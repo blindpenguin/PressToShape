@@ -12,13 +12,6 @@ namespace PressToShape.App.Tests;
 
 public class TabletShellViewModelTests
 {
-    private sealed class FakeShutdown : IAppShutdown
-    {
-        public int Calls { get; private set; }
-
-        public void Shutdown() => Calls++;
-    }
-
     private sealed class Fixture
     {
         public Fixture(bool overlayDialogs = false)

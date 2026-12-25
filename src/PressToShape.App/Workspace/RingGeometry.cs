@@ -1,4 +1,5 @@
 using System;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.App.Workspace;
 
@@ -34,7 +35,7 @@ internal static class RingGeometry
             return RingHit.Outside;
         }
 
-        var distance = Math.Sqrt(dx * dx + dy * dy);
+        var distance = PointMath.Length(dx, dy);
         if (distance < innerRadius)
         {
             return RingHit.Center;

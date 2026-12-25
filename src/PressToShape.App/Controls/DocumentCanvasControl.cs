@@ -692,15 +692,11 @@ internal sealed partial class DocumentCanvasControl : Control
         }
     }
 
-    // The nodes of the selected shapes as squares (the selected ones filled with the selection color) and the shown handles as lines ending
-    // in dots. Handles are drawn first so a node is never hidden by one. Sizes follow the handle size, so touch layouts get larger ones.
-    private void DrawNodeOverlay(DrawingContext context, ScreenNodeOverlay overlay, IBrush brush)
+    // The shown handles of nodes as lines ending in dots.
+    private void DrawNodeHandles<T>(DrawingContext context, IReadOnlyList<T> nodes, Pen pen, double dot)
+        where T : struct, IScreenNodeHandles
     {
-        var pen = new Pen(brush, OutlineThickness);
-        var size = double.IsFinite(HandleSize) && HandleSize > 0 ? HandleSize : SelectionOverlay.HandleSize;
-        var dot = size * 0.375;
-
-        foreach (var node in overlay.Nodes)
+        foreach (var node in nodes)
         {
             var anchor = new Point(node.X, node.Y);
             if (node.HasIn)
@@ -717,6 +713,16 @@ internal sealed partial class DocumentCanvasControl : Control
                 context.DrawEllipse(SelectionHandleFillBrush, pen, end, dot, dot);
             }
         }
+    }
+
+    // The nodes of the selected shapes as squares (the selected ones filled with the selection color) and the shown handles as lines ending
+    // in dots. Handles are drawn first so a node is never hidden by one. Sizes follow the handle size, so touch layouts get larger ones.
+    private void DrawNodeOverlay(DrawingContext context, ScreenNodeOverlay overlay, IBrush brush)
+    {
+        var pen = new Pen(brush, OutlineThickness);
+        var size = double.IsFinite(HandleSize) && HandleSize > 0 ? HandleSize : SelectionOverlay.HandleSize;
+
+        DrawNodeHandles(context, overlay.Nodes, pen, size * 0.375);
 
         foreach (var node in overlay.Nodes)
         {
@@ -732,25 +738,8 @@ internal sealed partial class DocumentCanvasControl : Control
     {
         var pen = new Pen(brush, OutlineThickness);
         var size = double.IsFinite(HandleSize) && HandleSize > 0 ? HandleSize : SelectionOverlay.HandleSize;
-        var dot = size * 0.375;
 
-        foreach (var node in overlay.Nodes)
-        {
-            var anchor = new Point(node.X, node.Y);
-            if (node.HasIn)
-            {
-                var end = new Point(node.InX!.Value, node.InY!.Value);
-                context.DrawLine(pen, anchor, end);
-                context.DrawEllipse(SelectionHandleFillBrush, pen, end, dot, dot);
-            }
-
-            if (node.HasOut)
-            {
-                var end = new Point(node.OutX!.Value, node.OutY!.Value);
-                context.DrawLine(pen, anchor, end);
-                context.DrawEllipse(SelectionHandleFillBrush, pen, end, dot, dot);
-            }
-        }
+        DrawNodeHandles(context, overlay.Nodes, pen, size * 0.375);
 
         for (var i = 0; i < overlay.Nodes.Count; i++)
         {

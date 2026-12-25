@@ -14,11 +14,6 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class ChainViewModelTests
 {
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private static ChainNode Root(string query)
     {
         var result = ChainViewTests.Sample().Build(query);
@@ -121,7 +116,7 @@ public class ChainViewModelTests
             + "<UserControl.KeyBindings><KeyBinding Gesture=\"Ctrl+G\" Command=\"{Binding Go}\" /></UserControl.KeyBindings>\n"
             + "<Button Command=\"{Binding Go}\" />\n</UserControl>");
         var app = XamlTestHost.AppProject("App", MvvmSampleData.ToolkitStubs, Source);
-        var data = (await new IndexGenerator(new FakeProjects(app), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
+        var data = (await new IndexGenerator(new FakeCompilationSource(app), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(data, sink);
 

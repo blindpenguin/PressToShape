@@ -93,7 +93,7 @@ internal sealed partial class CanvasInteraction
     private void ShowGradientDrag(double x, double y, bool shift)
     {
         // A press that hardly moves is a click and changes nothing.
-        _gradientMoved |= double.Hypot(x - _startX, y - _startY) * _state.ZoomPercent / 100 >= ClickPixels;
+        _gradientMoved |= PointMath.Distance(_startX, _startY, x, y) * _state.ZoomPercent / 100 >= ClickPixels;
         if (!_gradientMoved)
         {
             return;
@@ -210,7 +210,7 @@ internal sealed partial class CanvasInteraction
             return WithPaint(shape, slot, radial with { Focal = RadialGradientPaint.ClampFocal(focal) });
         }
 
-        var length2 = double.Hypot(offsetX, offsetY);
+        var length2 = PointMath.Length(offsetX, offsetY);
         if (length2 == 0)
         {
             return shape;
@@ -218,7 +218,7 @@ internal sealed partial class CanvasInteraction
 
         // The other axis turns along: it keeps its length, its side and stays square to the dragged one.
         var first = handle.Type == GradientHandleType.AxisX;
-        var otherLength = first ? double.Hypot(ellipse.YX, ellipse.YY) : double.Hypot(ellipse.XX, ellipse.XY);
+        var otherLength = first ? PointMath.Length(ellipse.YX, ellipse.YY) : PointMath.Length(ellipse.XX, ellipse.XY);
         var side = ellipse.XX * ellipse.YY - ellipse.XY * ellipse.YX < 0 ? -1 : 1;
         var turn = first ? side : -side;
         var (otherX, otherY) = (-offsetY / length2 * otherLength * turn, offsetX / length2 * otherLength * turn);
@@ -264,7 +264,7 @@ internal sealed partial class CanvasInteraction
                 foreach (var v in new[] { 0, 0.5, 1 })
                 {
                     var point = GradientHandles.ToDocument(shape, box, box.X + u * box.Width, box.Y + v * box.Height);
-                    var distance = double.Hypot(point.X - x, point.Y - y);
+                    var distance = PointMath.Distance(x, y, point.X, point.Y);
                     if (distance <= bestDistance)
                     {
                         (best, bestDistance) = (point, distance);
@@ -279,7 +279,7 @@ internal sealed partial class CanvasInteraction
     private static (double X, double Y) LockedTo45((double X, double Y) from, (double X, double Y) to)
     {
         var (dx, dy) = (to.X - from.X, to.Y - from.Y);
-        var length = double.Hypot(dx, dy);
+        var length = PointMath.Length(dx, dy);
         var (sin, cos) = Math.SinCos(Math.Round(Math.Atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4));
         return (from.X + length * cos, from.Y + length * sin);
     }

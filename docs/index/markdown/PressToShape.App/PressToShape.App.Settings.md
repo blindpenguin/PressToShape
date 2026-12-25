@@ -62,9 +62,9 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 
 `internal sealed class JsonFileSettingsStore : ISettingsStore`
 
-Source: `src/PressToShape.App/Settings/JsonFileSettingsStore.cs:13-96`
+Source: `src/PressToShape.App/Settings/JsonFileSettingsStore.cs:14-66`
 
-Stores settings as JSON in a file. The file content is treated as untrusted input: anything unreadable gives default settings. Saving writes a temporary file and then replaces the target, so a failed write does not damage an existing file.
+Stores settings as JSON in a file. The file content is treated as untrusted input: anything unreadable gives default settings. Saving is atomic (see PressToShape.App.Services.LocalFileStore.WriteAllBytesAtomic), so a failed write does not damage an existing file.
 
 **Members**
 

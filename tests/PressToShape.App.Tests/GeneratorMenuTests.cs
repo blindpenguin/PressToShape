@@ -10,14 +10,7 @@ namespace PressToShape.App.Tests;
 
 public class GeneratorMenuTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
-    private static DesktopShellViewModel Shell() => new(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+    private static DesktopShellViewModel Shell() => new(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
     private static MenuItemViewModel[] Items(DesktopShellViewModel shell) =>
         [.. shell.MenuBar.Menus.Single(menu => menu.PlainHeader == "Generator").Children.Where(item => item.Command is not null)];

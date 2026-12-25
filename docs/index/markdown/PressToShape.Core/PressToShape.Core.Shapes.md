@@ -22,7 +22,7 @@ How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are
 
 `public readonly record BoxPoint : IEquatable<BoxPoint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:16-16`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:17-17`
 
 A point or a vector in fractions of the box of a shape: (0, 0) is the top left corner and (1, 1) the bottom right one.
 
@@ -168,7 +168,7 @@ How the inside of a path is decided where it crosses itself.
 
 `public static class GradientGeometry`
 
-Source: `src/PressToShape.Core/Shapes/GradientGeometry.cs:16-169`
+Source: `src/PressToShape.Core/Shapes/GradientGeometry.cs:16-167`
 
 Where a gradient is on a shape, what color it has at a point, and what a new one looks like.
 
@@ -187,7 +187,7 @@ Where a gradient is on a shape, what color it has at a point, and what a new one
 
 `public abstract record GradientPaint : Paint, IEquatable<GradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:22-69`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:23-70`
 
 A gradient. Its geometry is relative to the box of the shape before the rotation, so it follows the shape. Beyond its ends the colors of the first and the last stop continue.
 
@@ -211,7 +211,7 @@ A gradient. Its geometry is relative to the box of the shape before the rotation
 
 `public readonly record GradientStop : IEquatable<GradientStop>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:11-11`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:12-12`
 
 A color of a gradient at a position.
 
@@ -339,7 +339,7 @@ A linear gradient in document units, in the frame of the shape before its rotati
 
 `public sealed record LinearGradientPaint : GradientPaint, IEquatable<LinearGradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:72-90`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:73-91`
 
 A gradient along a line. The bands are square to the line.
 
@@ -434,7 +434,7 @@ How the two handles of a node relate when one of them is edited. The type is a r
 
 `public static class NodeTypes`
 
-Source: `src/PressToShape.Core/Shapes/NodeTypes.cs:9-95`
+Source: `src/PressToShape.Core/Shapes/NodeTypes.cs:10-96`
 
 The rules that connect a PressToShape.Core.Shapes.NodeType with the handles of a node. A node counts as having its handles on one line when the sine of the angle between them is below 1e-6, and as equally long when the lengths differ by less than 1e-6 of the longer one.
 
@@ -538,7 +538,7 @@ A point of a PressToShape.Core.Shapes.PathShape as it is stored: the anchor and 
 
 `public partial static class PathNodeEditing`
 
-Source: `src/PressToShape.Core/Shapes/PathNodeEditing.Segments.cs:6-127`
+Source: `src/PressToShape.Core/Shapes/PathNodeEditing.Segments.cs:7-128`
 
 The rules for editing the nodes and handles of a PressToShape.Core.Shapes.PathShape. A node is addressed by its flat index across the sub-paths (see PressToShape.Core.Shapes.PathShape.Locate) and an edit changes only the sub-path that holds it. Every method takes the path and positions in the frame of the path before its rotation (see PressToShape.Core.Shapes.PathShape.ToLocal), changes nothing in place and returns a new path built with PressToShape.Core.Shapes.PathShape.Rebuilt, so every node that was not moved keeps its place on the screen, also for a rotated path.
 
@@ -631,7 +631,7 @@ A radial gradient in document units, in the frame of the shape before its rotati
 
 `public sealed record RadialGradientPaint : GradientPaint, IEquatable<RadialGradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:95-144`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:96-145`
 
 A gradient from a focal point to an ellipse. The ellipse is the unit circle mapped by the center and the two axes.
 
@@ -710,7 +710,7 @@ The outline of a rectangle with rounded corners, in the frame before any rotatio
 
 `public abstract record Shape : IEquatable<Shape>`
 
-Source: `src/PressToShape.Core/Shapes/Shape.cs:13-203`
+Source: `src/PressToShape.Core/Shapes/Shape.cs:13-182`
 
 A drawable shape with a position, a size and an appearance. Immutable: change it with with. Values are validated on creation and on with.
 
@@ -736,7 +736,6 @@ A drawable shape with a position, a size and an appearance. Immutable: change it
 - `public Bounds RotatedBounds { get; }` - The axis-aligned bounds of the turned box. Equal to PressToShape.Core.Shapes.Shape.Bounds without a rotation.
 - `public bool Contains(double x, double y)` - Whether the point lies inside the turned shape's geometry or on its edge. The stroke is ignored.
 - `protected bool ContainsLocal(double x, double y)` - Whether the point lies inside the shape's geometry before any rotation is applied.
-- `private protected (double Sin, double Cos) SinCos(double degrees)` - _(no documentation)_
 
 **Relationships**
 

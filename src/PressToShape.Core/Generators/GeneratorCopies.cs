@@ -111,7 +111,7 @@ public static class GeneratorCopies
         {
             var source = sources[placement.SourceIndex];
             var (sx, sy) = Factors(placement, stretches[placement.SourceIndex]);
-            var (sin, cos) = Math.SinCos((source.Rotation + placement.Rotation) * Math.PI / 180);
+            var (sin, cos) = PointMath.SinCos(source.Rotation + placement.Rotation);
             var width = source.Width * sx;
             var height = source.Height * sy;
             var extentX = (Math.Abs(width * cos) + Math.Abs(height * sin)) / 2;
@@ -234,7 +234,7 @@ public static class GeneratorCopies
 
         // A single shape is mirrored in its own frame. The shapes of a group also change sides inside the group.
         var mirrorsGroup = placement.Flipped && source is GroupShape { IsLive: false };
-        var (sin, cos) = Math.SinCos(placement.Rotation * Math.PI / 180);
+        var turn = PointMath.SinCos(placement.Rotation);
         var result = ImmutableArray.CreateBuilder<Shape>(parts.Shapes.Count);
 
         // One shape of the copy. A mask group places each shape in it; its mask keeps its own paint, so it shows the same as in the source.
@@ -273,10 +273,11 @@ public static class GeneratorCopies
                 },
                 _ => shape,
             };
+            var (turnedX, turnedY) = PointMath.Rotate(offsetX, offsetY, turn);
             return shape with
             {
-                X = placement.CenterX + offsetX * cos - offsetY * sin - width / 2,
-                Y = placement.CenterY + offsetX * sin + offsetY * cos - height / 2,
+                X = placement.CenterX + turnedX - width / 2,
+                Y = placement.CenterY + turnedY - height / 2,
                 Width = width,
                 Height = height,
                 Rotation = (mirrorsGroup ? -part.Rotation : part.Rotation) + placement.Rotation,

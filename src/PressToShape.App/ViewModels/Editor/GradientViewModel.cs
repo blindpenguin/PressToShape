@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 using Color = PressToShape.Core.Shapes.Color;
@@ -237,7 +238,6 @@ internal sealed partial class GradientViewModel : ViewModelBase
 
     private void SetAngle(double degrees)
     {
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
         Apply((shape, paint) =>
         {
             if (paint is not LinearGradientPaint linear)
@@ -249,11 +249,12 @@ internal sealed partial class GradientViewModel : ViewModelBase
             var box = GradientHandles.BoxOf(shape);
             var line = GradientGeometry.Resolve(linear, box);
             var (x, y) = ((line.StartX + line.EndX) / 2, (line.StartY + line.EndY) / 2);
-            var half = double.Hypot(line.EndX - line.StartX, line.EndY - line.StartY) / 2;
+            var half = PointMath.Distance(line.StartX, line.StartY, line.EndX, line.EndY) / 2;
+            var (dx, dy) = PointMath.Rotate(half, 0, degrees);
             return linear with
             {
-                Start = GradientGeometry.ToFraction(x - half * cos, y - half * sin, box),
-                End = GradientGeometry.ToFraction(x + half * cos, y + half * sin, box),
+                Start = GradientGeometry.ToFraction(x - dx, y - dy, box),
+                End = GradientGeometry.ToFraction(x + dx, y + dy, box),
             };
         });
     }

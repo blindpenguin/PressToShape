@@ -2,6 +2,19 @@
 
 Project: PressToShape.App
 
+## EventSubscription (class)
+
+`internal sealed class EventSubscription : IDisposable`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/EventSubscription.cs:6-9`
+
+Ends an event subscription when it is disposed.
+
+**Members**
+
+- `public EventSubscription(Action unsubscribe)` - Ends an event subscription when it is disposed.
+- `public void Dispose()` - _(no documentation)_
+
 ## MessageDialogHost (class)
 
 `internal partial sealed class MessageDialogHost : ViewModelBase`
@@ -25,22 +38,19 @@ Shows message dialogs inside the layout, for a platform without windows. The lay
 
 ## NewDocumentDialogHost (class)
 
-`internal partial sealed class NewDocumentDialogHost : ViewModelBase`
+`internal sealed class NewDocumentDialogHost : OverlayDialogHost<NewDocumentViewModel>`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/NewDocumentDialogHost.cs:13-51`
+Source: `src/PressToShape.App/ViewModels/Tablet/NewDocumentDialogHost.cs:7-15`
 
-Shows the new document dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
+Shows the new document dialog inside the layout. It is closed by Create, Open, Cancel or the Back button (dismiss).
 
 **Members**
 
-- `public NewDocumentViewModel? Current { get; private set; }` - _(no documentation)_
-- `public bool IsOpen { get; }` - _(no documentation)_
-- `public Task ShowAsync(NewDocumentViewModel viewModel)` - Shows the dialog and returns when it is closed, by Create, Open, Cancel or PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost.Dismiss.
-- `public void Dismiss()` - Closes the dialog without a choice (the Back button). Does nothing if nothing is shown.
+- `protected IDisposable Subscribe(NewDocumentViewModel viewModel, Action close)` - _(no documentation)_
 
 **Relationships**
 
-- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Injected into `PressToShape.App.Services.OverlayNewDocumentDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
@@ -71,6 +81,28 @@ The "..." menu of the tablet toolbar: the file actions, the edit actions, group,
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorBarPreferences`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
+
+## OverlayDialogHost<TViewModel> (class)
+
+`internal abstract partial class OverlayDialogHost<TViewModel> : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/OverlayDialogHost.cs:12-52`
+
+Shows a dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.OverlayDialogHost`1.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
+
+**Members**
+
+- `public TViewModel? Current { get; private set; }` - _(no documentation)_
+- `public bool IsOpen { get; }` - _(no documentation)_
+- `public Task ShowAsync(TViewModel viewModel)` - Shows the dialog and returns when the view model asks to be closed, or by PressToShape.App.ViewModels.Tablet.OverlayDialogHost`1.Dismiss.
+- `public void Dismiss()` - Closes the dialog without a choice. Does nothing if nothing is shown.
+- `protected IDisposable Subscribe(TViewModel viewModel, Action close)` - Calls close when the view model asks to be closed. Disposing the result ends that.
+
+**Relationships**
+
+- Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
+- Inherited by `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
 ## PanelButtonViewModel (class)
 
@@ -118,23 +150,20 @@ Shows the recovery dialog inside the layout, for a platform without windows. The
 
 ## SettingsDialogHost (class)
 
-`internal partial sealed class SettingsDialogHost : ViewModelBase`
+`internal sealed class SettingsDialogHost : OverlayDialogHost<SettingsViewModel>`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsDialogHost.cs:13-54`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsDialogHost.cs:7-18`
 
-Shows the settings inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.SettingsDialogHost.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
+Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
 
 **Members**
 
-- `public SettingsViewModel? Current { get; private set; }` - _(no documentation)_
-- `public bool IsOpen { get; }` - _(no documentation)_
-- `public Task ShowAsync(SettingsViewModel viewModel)` - Shows the settings and returns when they are closed, by OK, by Cancel or by PressToShape.App.ViewModels.Tablet.SettingsDialogHost.Dismiss.
 - `public void Back()` - The Back button: goes from a page to the list, and cancels from the list. Does nothing if nothing is shown.
-- `public void Dismiss()` - Closes the settings without applying anything. Does nothing if nothing is shown.
+- `protected IDisposable Subscribe(SettingsViewModel viewModel, Action close)` - _(no documentation)_
 
 **Relationships**
 
-- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Injected into `PressToShape.App.Services.OverlaySettingsDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 

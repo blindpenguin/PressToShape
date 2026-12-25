@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -110,13 +111,13 @@ internal static class SelectionGeometry
         foreach (var handle in Priority)
         {
             var (hx, hy) = HandlePosition(frame, handle, zoomPercent);
-            var (dx, dy) = Turn(x - hx, y - hy, -frame.Rotation);
+            var (dx, dy) = PointMath.Rotate(x - hx, y - hy, -frame.Rotation);
             if (Math.Abs(dx) > half || Math.Abs(dy) > half)
             {
                 continue;
             }
 
-            var distance = Math.Sqrt(dx * dx + dy * dy);
+            var distance = PointMath.Length(dx, dy);
             if (distance < bestDistance - 1e-9)
             {
                 best = handle;
@@ -140,19 +141,7 @@ internal static class SelectionGeometry
 
     private static (double X, double Y) ToDocument(SelectionFrame frame, double localX, double localY)
     {
-        var (x, y) = Turn(localX, localY, frame.Rotation);
+        var (x, y) = PointMath.Rotate(localX, localY, frame.Rotation);
         return (frame.CenterX + x, frame.CenterY + y);
-    }
-
-    private static (double X, double Y) Turn(double x, double y, double degrees)
-    {
-        if (degrees == 0)
-        {
-            return (x, y);
-        }
-
-        var radians = degrees * Math.PI / 180;
-        var (sin, cos) = Math.SinCos(radians);
-        return (x * cos - y * sin, x * sin + y * cos);
     }
 }

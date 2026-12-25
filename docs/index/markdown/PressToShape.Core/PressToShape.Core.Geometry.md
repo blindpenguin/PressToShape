@@ -88,3 +88,19 @@ Turns the cubic segments of a sub-path into a polyline whose points know where o
 **Members**
 
 - `public IReadOnlyList<FlatPoint> Flatten(IReadOnlyList<Cubic> segments, bool isClosed, int operand, int firstSegment, double tolerance)` - The points of one sub-path as a polyline. A straight segment (a cubic whose handle points lie on its end points) gives only its start point. A curve is cut into equal steps of t, as many as keep the curve within tolerance of the polyline. Every segment gives its points from t = 0 up to, but not including, the end, because the end is the start of the next segment. Only the last segment of an open sub-path also gives its end point, so a closed sub-path does not repeat its first point.
+
+## PointMath (class)
+
+`public static class PointMath`
+
+Source: `src/PressToShape.Core/Geometry/PointMath.cs:6-38`
+
+Rotation and distance of points, in one place. Angles are in degrees and turn clockwise on the screen (y points down).
+
+**Members**
+
+- `public (double Sin, double Cos) SinCos(double degrees)` - The sine and cosine of the angle. Exact at multiples of 90 degrees, so quarter turns leave no rounding noise.
+- `public (double X, double Y) Rotate(double x, double y, double degrees)` - The point turned around the origin by the angle.
+- `public (double X, double Y) Rotate(double x, double y, (double Sin, double Cos) turn)` - The point turned around the origin, with the result of PressToShape.Core.Geometry.PointMath.SinCos, for turning many points by one angle.
+- `public double Length(double x, double y)` - The length of the vector.
+- `public double Distance(double x1, double y1, double x2, double y2)` - The distance between two points.

@@ -54,7 +54,7 @@ internal static class CurveFitting
                 var middle = Bezier.Point(curve, (start.T + end.T) / 2);
                 var chordX = (polygon[from].X + polygon[to].X) / 2;
                 var chordY = (polygon[from].Y + polygon[to].Y) / 2;
-                if (Math.Sqrt(Math.Pow(middle.X - chordX, 2) + Math.Pow(middle.Y - chordY, 2)) <= BooleanEngine.Tolerance + 1e-3)
+                if (PointMath.Distance(middle.X, middle.Y, chordX, chordY) <= BooleanEngine.Tolerance + 1e-3)
                 {
                     return new Piece(from, to, start.Operand, start.Segment, start.T, end.T);
                 }

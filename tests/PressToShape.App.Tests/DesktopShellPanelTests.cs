@@ -17,16 +17,9 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class DesktopShellPanelTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static (DesktopShellViewModel Shell, DesktopShellView View, Window Window) Show(double width = 1440)
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         var view = new DesktopShellView { DataContext = shell };
         var window = new Window { Width = width, Height = 800, Content = view };
         window.Show();

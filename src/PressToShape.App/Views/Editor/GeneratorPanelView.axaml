@@ -32,28 +32,20 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding Rows.Text}" IsEnabled="{Binding Rows.IsEnabled}" Tag="{Binding Rows}"
                          AutomationProperties.Name="{loc:T 'Rows'}" IsVisible="{Binding IsGrid}" />
                 <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Horizontal spacing'}" TextWrapping="Wrap" IsVisible="{Binding IsGrid}" />
-                <TextBox Grid.Row="3" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding SpacingX.Text}" IsEnabled="{Binding SpacingX.IsEnabled}" Tag="{Binding SpacingX}"
-                         AutomationProperties.Name="{loc:T 'Horizontal spacing'}" IsVisible="{Binding IsGrid}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="3" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding SpacingX.Text}" IsEnabled="{Binding SpacingX.IsEnabled}" Tag="{Binding SpacingX}"
+                         AutomationProperties.Name="{loc:T 'Horizontal spacing'}" IsVisible="{Binding IsGrid}" />
                 <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Vertical spacing'}" TextWrapping="Wrap" IsVisible="{Binding IsGrid}" />
-                <TextBox Grid.Row="4" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding SpacingY.Text}" IsEnabled="{Binding SpacingY.IsEnabled}" Tag="{Binding SpacingY}"
-                         AutomationProperties.Name="{loc:T 'Vertical spacing'}" IsVisible="{Binding IsGrid}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="4" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding SpacingY.Text}" IsEnabled="{Binding SpacingY.IsEnabled}" Tag="{Binding SpacingY}"
+                         AutomationProperties.Name="{loc:T 'Vertical spacing'}" IsVisible="{Binding IsGrid}" />
                 <TextBlock Grid.Row="5" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Count'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="5" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding CircleCount.Text}" IsEnabled="{Binding CircleCount.IsEnabled}" Tag="{Binding CircleCount}"
                          AutomationProperties.Name="{loc:T 'Count'}" IsVisible="{Binding IsCircle}" />
                 <TextBlock Grid.Row="6" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
-                <TextBox Grid.Row="6" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding StartRadius.Text}" IsEnabled="{Binding StartRadius.IsEnabled}" Tag="{Binding StartRadius}"
-                         AutomationProperties.Name="{loc:T 'Radius'}" IsVisible="{Binding IsCircle}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="6" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding StartRadius.Text}" IsEnabled="{Binding StartRadius.IsEnabled}" Tag="{Binding StartRadius}"
+                         AutomationProperties.Name="{loc:T 'Radius'}" IsVisible="{Binding IsCircle}" />
                 <TextBlock Grid.Row="7" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Spiral end radius'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
-                <TextBox Grid.Row="7" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding EndRadius.Text}" IsEnabled="{Binding EndRadius.IsEnabled}" Tag="{Binding EndRadius}"
-                         AutomationProperties.Name="{loc:T 'Spiral end radius'}" IsVisible="{Binding IsCircle}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="7" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding EndRadius.Text}" IsEnabled="{Binding EndRadius.IsEnabled}" Tag="{Binding EndRadius}"
+                         AutomationProperties.Name="{loc:T 'Spiral end radius'}" IsVisible="{Binding IsCircle}" />
                 <TextBlock Grid.Row="8" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Starts at'}" TextWrapping="Wrap" IsVisible="{Binding IsCircle}" />
                 <TextBox Grid.Row="8" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding StartAngle.Text}" IsEnabled="{Binding StartAngle.IsEnabled}" Tag="{Binding StartAngle}"
                          AutomationProperties.Name="{loc:T 'Starts at'}" IsVisible="{Binding IsCircle}">
@@ -77,15 +69,11 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
                 <TextBlock Grid.Row="12" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Area width'}" TextWrapping="Wrap" IsVisible="{Binding IsScatter}" />
-                <TextBox Grid.Row="12" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding AreaWidth.Text}" IsEnabled="{Binding AreaWidth.IsEnabled}" Tag="{Binding AreaWidth}"
-                         AutomationProperties.Name="{loc:T 'Area width'}" IsVisible="{Binding IsScatter}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="12" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding AreaWidth.Text}" IsEnabled="{Binding AreaWidth.IsEnabled}" Tag="{Binding AreaWidth}"
+                         AutomationProperties.Name="{loc:T 'Area width'}" IsVisible="{Binding IsScatter}" />
                 <TextBlock Grid.Row="13" Grid.Column="0" Classes="label" Margin="0,4" Text="{loc:T 'Area height'}" TextWrapping="Wrap" IsVisible="{Binding IsScatter}" />
-                <TextBox Grid.Row="13" Grid.Column="1" Classes="field" Margin="0,4" Text="{Binding AreaHeight.Text}" IsEnabled="{Binding AreaHeight.IsEnabled}" Tag="{Binding AreaHeight}"
-                         AutomationProperties.Name="{loc:T 'Area height'}" IsVisible="{Binding IsScatter}">
-                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                </TextBox>
+                <TextBox Grid.Row="13" Grid.Column="1" Classes="field px" Margin="0,4" Text="{Binding AreaHeight.Text}" IsEnabled="{Binding AreaHeight.IsEnabled}" Tag="{Binding AreaHeight}"
+                         AutomationProperties.Name="{loc:T 'Area height'}" IsVisible="{Binding IsScatter}" />
                 <CheckBox Margin="0,4" Grid.Row="14" Grid.Column="1" Content="{loc:T 'Turn with the circle'}" IsChecked="{Binding TurnToCenter}" IsVisible="{Binding IsCircle}" />
             </Grid>
         </controls:CollapsibleSection>
@@ -194,10 +182,8 @@
                 </ItemsControl>
                 <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
                     <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Random position'}" TextWrapping="Wrap" IsVisible="{Binding ShowJitter}" />
-                    <TextBox Grid.Row="0" Grid.Column="1" Classes="field" Text="{Binding PositionJitter.Text}" IsEnabled="{Binding PositionJitter.IsEnabled}" Tag="{Binding PositionJitter}"
-                             AutomationProperties.Name="{loc:T 'Random position'}" IsVisible="{Binding ShowJitter}">
-                        <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                    </TextBox>
+                    <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Text="{Binding PositionJitter.Text}" IsEnabled="{Binding PositionJitter.IsEnabled}" Tag="{Binding PositionJitter}"
+                             AutomationProperties.Name="{loc:T 'Random position'}" IsVisible="{Binding ShowJitter}" />
                     <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Random mirroring'}" TextWrapping="Wrap" />
                     <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding FlipShare.Text}" IsEnabled="{Binding FlipShare.IsEnabled}" Tag="{Binding FlipShare}"
                              AutomationProperties.Name="{loc:T 'Random mirroring'}">

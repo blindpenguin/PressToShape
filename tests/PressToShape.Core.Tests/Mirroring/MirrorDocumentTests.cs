@@ -4,6 +4,7 @@ using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Mirroring;
+using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 using Xunit;
 
@@ -106,6 +107,55 @@ public class MirrorDocumentTests
         Assert.True(group.IsPlain);
         Assert.Equal(2, group.Children.Length);
         Assert.All(group.Children, child => Assert.Equal(0.5, child.Appearance.Opacity));
+    }
+
+    [Fact]
+    public void AddAndRelease_MoveSources()
+    {
+        var mirror = Mirror(new MirrorSettings { X = 30 }, Square);
+        var other = new EllipseShape { X = 0, Width = 5, Height = 5 };
+
+        var added = MirrorOperations.Add(With(mirror, other), mirror.Id, [other.Id]).Document!;
+        var released = MirrorOperations.Release(added, mirror.Id);
+
+        Assert.Equal([Square.Id, other.Id], Made(added, mirror.Id).Children.Select(child => child.Id));
+        Assert.Equal([Square.Id, other.Id], released.NewShapeIds);
+        Assert.Equal([Square.Id, other.Id], released.Document!.Layers[0].Shapes.Select(shape => shape.Id));
+    }
+
+    [Fact]
+    public void Commands_OnAShapeThatIsNoUsableMirror_FailAsInvalid()
+    {
+        var mirror = Mirror(new MirrorSettings(), Square) with { IsLocked = true };
+        var document = With(mirror);
+
+        Assert.Equal(PathOperationFailure.Invalid, MirrorOperations.Add(document, mirror.Id, [Square.Id]).Failure);
+        Assert.Equal(PathOperationFailure.Invalid, MirrorOperations.Remove(document, Square.Id).Failure);
+        Assert.Equal(PathOperationFailure.Invalid, MirrorOperations.SetSettings(document, mirror.Id, new MirrorSettings()).Failure);
+        Assert.Equal(PathOperationFailure.Invalid, MirrorOperations.Expand(document, mirror.Id, Guid.NewGuid).Failure);
+        Assert.Equal(PathOperationFailure.Invalid, MirrorOperations.Release(document, mirror.Id).Failure);
+    }
+
+    [Fact]
+    public void SetSettings_SameSettings_GivesTheSameDocument()
+    {
+        var mirror = Mirror(new MirrorSettings { X = 30 }, Square);
+        var document = With(mirror);
+
+        Assert.Same(document, MirrorOperations.SetSettings(document, mirror.Id, mirror.Mirror! with { }).Document);
+    }
+
+    [Fact]
+    public void Transform_NestedMirror_TurnsTheInnerAxisToo()
+    {
+        var inner = Mirror(new MirrorSettings { X = 30 }, Square);
+        var outer = Mirror(new MirrorSettings { X = 50 }, new GroupShape { Children = [inner] });
+
+        var turned = MirrorTransforms.Turned(outer, 0, 0, 90);
+
+        var turnedInner = (GroupShape)((GroupShape)turned.Children[0]).Children[0];
+        Assert.Equal(90, turnedInner.Mirror!.Angle);
+        Assert.Equal(30, turnedInner.Mirror.Y, 9);
     }
 
     [Theory]

@@ -17,11 +17,6 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class ChainViewTests
 {
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     internal static ChainBuilder Sample()
     {
         var sink = MvvmSampleData.Index();
@@ -229,7 +224,7 @@ public class ChainViewTests
         var xaml = new InMemoryXamlFileSource()
             .Add("src/App/A.axaml", $"<UserControl {Header} x:Class=\"App.Views.AView\" x:DataType=\"vm:AVm\"><views:BView DataContext=\"{{Binding B}}\" /></UserControl>")
             .Add("src/App/B.axaml", $"<UserControl {Header} x:Class=\"App.Views.BView\" x:DataType=\"vm:BVm\"><views:AView DataContext=\"{{Binding A}}\" /></UserControl>");
-        var data = (await new IndexGenerator(new FakeProjects(XamlTestHost.AppProject("App", Source)), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
+        var data = (await new IndexGenerator(new FakeCompilationSource(XamlTestHost.AppProject("App", Source)), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None)).Data;
         var sink = new InMemoryFileSink();
         IndexGenerator.Write(data, sink);
 

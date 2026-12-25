@@ -8,14 +8,7 @@ namespace PressToShape.App.Tests;
 
 public sealed class MenuBarSmartTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
-    private static DesktopShellViewModel CreateShell() => new(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+    private static DesktopShellViewModel CreateShell() => new(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
     private static MenuItemViewModel Find(DesktopShellViewModel shell, string header)
     {

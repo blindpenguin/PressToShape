@@ -8,7 +8,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="InY">The shown in handle point, or <c>null</c>.</param>
 /// <param name="OutX">The shown out handle point, or <c>null</c> when there is none or it is not shown.</param>
 /// <param name="OutY">The shown out handle point, or <c>null</c>.</param>
-internal readonly record struct ScreenOverlayNode(double X, double Y, bool IsSelected, double? InX = null, double? InY = null, double? OutX = null, double? OutY = null)
+internal readonly record struct ScreenOverlayNode(double X, double Y, bool IsSelected, double? InX = null, double? InY = null, double? OutX = null, double? OutY = null) : IScreenNodeHandles
 {
     /// <summary>Whether the in handle is shown.</summary>
     public bool HasIn => InX.HasValue && InY.HasValue;

@@ -71,7 +71,7 @@ internal static class NodeHits
             foreach (var (index, side) in VisibleHandles(path, selected))
             {
                 var handle = side == NodeHandleSide.In ? (X: nodes[index].InX!.Value, Y: nodes[index].InY!.Value) : (X: nodes[index].OutX!.Value, Y: nodes[index].OutY!.Value);
-                var distance = Distance(handle.X, handle.Y, x, y);
+                var distance = PointMath.Distance(handle.X, handle.Y, x, y);
                 if (distance <= bestDistance && (best.Type == NodeHitType.None || distance < bestDistance))
                 {
                     best = new NodeHit(NodeHitType.Handle, path.Id, index, side);
@@ -91,7 +91,7 @@ internal static class NodeHits
             var nodes = paths[p].ToDocumentNodes();
             for (var i = 0; i < nodes.Count; i++)
             {
-                var distance = Distance(nodes[i].X, nodes[i].Y, x, y);
+                var distance = PointMath.Distance(nodes[i].X, nodes[i].Y, x, y);
                 if (distance <= bestDistance && (best.Type == NodeHitType.None || distance < bestDistance))
                 {
                     best = new NodeHit(NodeHitType.Node, paths[p].Id, i);
@@ -118,7 +118,7 @@ internal static class NodeHits
                 }
 
                 var point = Bezier.Point(segments[i], t);
-                var distance = Distance(point.X, point.Y, x, y);
+                var distance = PointMath.Distance(point.X, point.Y, x, y);
                 if (distance <= bestDistance && (best.Type == NodeHitType.None || distance < bestDistance))
                 {
                     best = new NodeHit(NodeHitType.Segment, paths[p].Id, i, T: t);
@@ -137,12 +137,5 @@ internal static class NodeHits
         {
             handles.Add((index, side));
         }
-    }
-
-    private static double Distance(double x1, double y1, double x2, double y2)
-    {
-        var dx = x1 - x2;
-        var dy = y1 - y2;
-        return Math.Sqrt(dx * dx + dy * dy);
     }
 }

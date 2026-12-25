@@ -46,11 +46,6 @@ public class IndexGeneratorXamlTests
 
     private const string Shell = "<UserControl xmlns=\"https://github.com/avaloniaui\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" xmlns:vm=\"using:App.ViewModels\" x:Class=\"App.Views.ShellView\" x:DataType=\"vm:ShellViewModel\">\n<StackPanel Background=\"{DynamicResource LibBrush}\"><TextBlock Text=\"{Binding Title}\" /><ContentControl Content=\"{Binding Panel}\" /></StackPanel>\n</UserControl>";
 
-    private sealed class FakeSource(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private static (ProjectCompilation App, ProjectCompilation Lib) Projects(string appSource = AppSource)
     {
         var app = TestCompilation.Project("App", XamlTestHost.Avalonia, appSource);
@@ -64,7 +59,7 @@ public class IndexGeneratorXamlTests
         .Add("src/Lib/Res/Colors.axaml", $"<ResourceDictionary {Header}><SolidColorBrush x:Key=\"LibBrush\" /></ResourceDictionary>");
 
     private static Task<GenerateResult> Generate(IXamlFileSource? xaml, params ProjectCompilation[] projects) =>
-        new IndexGenerator(new FakeSource(projects), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None);
+        new IndexGenerator(new FakeCompilationSource(projects), TestCompilation.RepoRoot, xaml).GenerateAsync(CancellationToken.None);
 
     [Fact]
     public async Task GenerateAsync_WithXaml_PutsFilesAndEdgesIntoTheOwningProject()

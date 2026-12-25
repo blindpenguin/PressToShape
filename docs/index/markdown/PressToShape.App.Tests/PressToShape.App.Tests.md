@@ -550,7 +550,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewSnapTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:17-122`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:17-115`
 
 _(no documentation)_
 
@@ -1539,6 +1539,22 @@ _(no documentation)_
 - `public void ConvertBack_SixDigits_IsOpaque()` - _(no documentation)_
 - `public void ConvertBack_InvalidText_IsNotAColor(string text)` - _(no documentation)_
 
+## CommandRunnerTests (class)
+
+`public sealed class CommandRunnerTests`
+
+Source: `tests/PressToShape.App.Tests/CommandRunnerTests.cs:12-98`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task RunAsync_Success_IsOneStepBetweenTheHooksAndSelectsTheShapes()` - _(no documentation)_
+- `public Task RunAsync_Failure_ExplainsItAndChangesNothing(PathOperationFailure failure, string message)` - _(no documentation)_
+- `public Task RunAsync_ThrowingOperation_CountsAsFailed()` - _(no documentation)_
+- `public Task RunAsync_InBackground_IsBusyUntilTheWorkEnds()` - _(no documentation)_
+- `public Task RunAsync_DocumentChangedMeanwhile_DropsTheResult()` - _(no documentation)_
+
 ## CompoundPathNodeToolTests (class)
 
 `public class CompoundPathNodeToolTests`
@@ -1686,7 +1702,7 @@ _(no documentation)_
 
 `public class DesktopShellKeyBindingTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:17-169`
+Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:17-162`
 
 _(no documentation)_
 
@@ -1704,7 +1720,7 @@ _(no documentation)_
 
 `public sealed class DesktopShellPanelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-160`
+Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-153`
 
 _(no documentation)_
 
@@ -1721,7 +1737,7 @@ _(no documentation)_
 
 `public class DesktopShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-972`
+Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-965`
 
 _(no documentation)_
 
@@ -2187,7 +2203,7 @@ _(no documentation)_
 
 `public class EditorShellAutosaveTests`
 
-Source: `tests/PressToShape.App.Tests/EditorShellAutosaveTests.cs:14-176`
+Source: `tests/PressToShape.App.Tests/EditorShellAutosaveTests.cs:14-169`
 
 _(no documentation)_
 
@@ -2227,7 +2243,7 @@ _(no documentation)_
 
 `public class EditorShellViewModelRingTests`
 
-Source: `tests/PressToShape.App.Tests/EditorShellViewModelRingTests.cs:16-207`
+Source: `tests/PressToShape.App.Tests/EditorShellViewModelRingTests.cs:16-200`
 
 _(no documentation)_
 
@@ -2405,7 +2421,7 @@ _(no documentation)_
 
 `public sealed class EditorStateSnapTests`
 
-Source: `tests/PressToShape.App.Tests/EditorStateSnapTests.cs:9-122`
+Source: `tests/PressToShape.App.Tests/EditorStateSnapTests.cs:9-115`
 
 _(no documentation)_
 
@@ -2750,6 +2766,23 @@ A settings window that stays open until the test closes it.
 
 - Implements `PressToShape.App.Services.ISettingsDialogs`
 
+## FakeShutdown (class)
+
+`internal sealed class FakeShutdown : IAppShutdown`
+
+Source: `tests/PressToShape.App.Tests/FakeShutdown.cs:6-11`
+
+Counts the requests to close the app.
+
+**Members**
+
+- `public int Calls { get; private set; }` - _(no documentation)_
+- `public void Shutdown()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IAppShutdown`
+
 ## FakeSlot (class)
 
 `internal sealed class FakeSlot : IRecoverySlot`
@@ -2905,7 +2938,7 @@ _(no documentation)_
 
 `public class GeneratorEditorTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:13-140`
+Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:14-160`
 
 _(no documentation)_
 
@@ -2919,6 +2952,7 @@ _(no documentation)_
 - `public Task Change_ValueNotAccepted_ChangesNothing()` - _(no documentation)_
 - `public Task ShuffleExpandAndRelease_Work()` - _(no documentation)_
 - `public Task RemoveAsync_InsideTheGenerator_LeavesItAndRemovesIt()` - _(no documentation)_
+- `public Task RemoveAsync_SourceOfAGeneratorInsideAGroup_EntersThatGroup()` - _(no documentation)_
 
 ## GeneratorHandlesTests (class)
 
@@ -2980,7 +3014,7 @@ _(no documentation)_
 
 `public class GeneratorMenuTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorMenuTests.cs:11-48`
+Source: `tests/PressToShape.App.Tests/GeneratorMenuTests.cs:11-41`
 
 _(no documentation)_
 
@@ -2993,7 +3027,7 @@ _(no documentation)_
 
 `public class GeneratorMenuToolTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorMenuToolTests.cs:9-37`
+Source: `tests/PressToShape.App.Tests/GeneratorMenuToolTests.cs:9-30`
 
 _(no documentation)_
 
@@ -3595,7 +3629,7 @@ _(no documentation)_
 
 `public class LayersViewTests`
 
-Source: `tests/PressToShape.App.Tests/LayersViewTests.cs:24-172`
+Source: `tests/PressToShape.App.Tests/LayersViewTests.cs:24-165`
 
 _(no documentation)_
 
@@ -3634,7 +3668,7 @@ _(no documentation)_
 
 `public class LiveShapeCanvasTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:21-113`
+Source: `tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:21-106`
 
 _(no documentation)_
 
@@ -3647,7 +3681,7 @@ _(no documentation)_
 
 `public class LiveShapeEditorTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeEditorTests.cs:14-319`
+Source: `tests/PressToShape.App.Tests/LiveShapeEditorTests.cs:14-338`
 
 _(no documentation)_
 
@@ -3672,6 +3706,7 @@ _(no documentation)_
 - `public Task CanSetOperation_LiveShapeItselfSelected_False()` - _(no documentation)_
 - `public Task Commands_LockedLiveShape_CannotRun()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+- `public Task RemoveAsync_ChildOfALiveShapeInsideAGroup_EntersThatGroup()` - _(no documentation)_
 
 ## LiveShapeLayersTests (class)
 
@@ -3701,7 +3736,7 @@ _(no documentation)_
 
 `public class LiveShapeMenuTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:14-106`
+Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:14-99`
 
 _(no documentation)_
 
@@ -3848,7 +3883,7 @@ _(no documentation)_
 
 `public class MainWindowCloseTests`
 
-Source: `tests/PressToShape.App.Tests/MainWindowCloseTests.cs:13-70`
+Source: `tests/PressToShape.App.Tests/MainWindowCloseTests.cs:13-63`
 
 _(no documentation)_
 
@@ -3925,7 +3960,7 @@ _(no documentation)_
 
 `public class MaskMenuTests`
 
-Source: `tests/PressToShape.App.Tests/MaskMenuTests.cs:9-57`
+Source: `tests/PressToShape.App.Tests/MaskMenuTests.cs:9-50`
 
 _(no documentation)_
 
@@ -4015,7 +4050,7 @@ Settings kept in memory.
 
 `public sealed class MenuBarSmartTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:9-133`
+Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:9-126`
 
 _(no documentation)_
 
@@ -4034,7 +4069,7 @@ _(no documentation)_
 
 `public sealed class MenuBarSnapTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarSnapTests.cs:9-117`
+Source: `tests/PressToShape.App.Tests/MenuBarSnapTests.cs:9-110`
 
 _(no documentation)_
 
@@ -4052,7 +4087,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-786`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-779`
 
 _(no documentation)_
 
@@ -4110,7 +4145,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-113`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-106`
 
 _(no documentation)_
 
@@ -4209,7 +4244,7 @@ _(no documentation)_
 
 `public class MirrorEditorTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorEditorTests.cs:12-118`
+Source: `tests/PressToShape.App.Tests/MirrorEditorTests.cs:12-149`
 
 _(no documentation)_
 
@@ -4217,6 +4252,8 @@ _(no documentation)_
 
 - `public Task MakeAsync_Selection_IsOneStepAndSelectsTheClosedMirror()` - _(no documentation)_
 - `public Task AddAsync_MirrorAndShape_MovesTheShapeInside()` - _(no documentation)_
+- `public Task RemoveAsync_SourceOfAMirrorInsideAGroup_EntersThatGroup()` - _(no documentation)_
+- `public Task RemoveAsync_SourceOfATopLevelMirror_LeavesEveryGroup()` - _(no documentation)_
 - `public Task ExpandAsync_Mirror_GivesAPlainGroup()` - _(no documentation)_
 - `public Task ReleaseAsync_Mirror_GivesTheSourceBack()` - _(no documentation)_
 - `public void SwapSide_FirstAxis_KeepsTheOtherSideAsOneStep()` - _(no documentation)_
@@ -4284,7 +4321,7 @@ _(no documentation)_
 
 `public class MirrorMenuTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorMenuTests.cs:9-61`
+Source: `tests/PressToShape.App.Tests/MirrorMenuTests.cs:9-54`
 
 _(no documentation)_
 
@@ -4387,7 +4424,7 @@ _(no documentation)_
 
 `public sealed class NewDocumentDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-183`
+Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-176`
 
 _(no documentation)_
 
@@ -4633,7 +4670,7 @@ _(no documentation)_
 
 `public class ObjectCommandsTests`
 
-Source: `tests/PressToShape.App.Tests/ObjectCommandsTests.cs:13-232`
+Source: `tests/PressToShape.App.Tests/ObjectCommandsTests.cs:13-225`
 
 _(no documentation)_
 
@@ -4691,7 +4728,7 @@ _(no documentation)_
 
 `public sealed class OffArtboardDrawingTests`
 
-Source: `tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:18-65`
+Source: `tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:18-58`
 
 _(no documentation)_
 
@@ -5625,6 +5662,8 @@ Finds files in the repository, relative to the solution root, without hardcoded 
 **Members**
 
 - `public string Root { get; }` - _(no documentation)_
+- `public string Root { get; }` - _(no documentation)_
+- `public string Combine(string relativePath)` - _(no documentation)_
 - `public string Combine(string relativePath)` - _(no documentation)_
 
 ## RingGeometryTests (class)
@@ -5805,7 +5844,7 @@ _(no documentation)_
 
 `public class SelectionAndPropertiesIntegrationTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionAndPropertiesIntegrationTests.cs:21-333`
+Source: `tests/PressToShape.App.Tests/SelectionAndPropertiesIntegrationTests.cs:21-326`
 
 Selection, handles, properties, clipboard and history working together through the shell, the way a user drives them.
 
@@ -6213,7 +6252,7 @@ _(no documentation)_
 
 `public sealed class SettingsDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsDialogHostTests.cs:12-191`
+Source: `tests/PressToShape.App.Tests/SettingsDialogHostTests.cs:12-184`
 
 _(no documentation)_
 
@@ -6234,7 +6273,7 @@ _(no documentation)_
 
 `public sealed class SettingsStoreTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/SettingsStoreTests.cs:9-157`
+Source: `tests/PressToShape.App.Tests/SettingsStoreTests.cs:9-168`
 
 _(no documentation)_
 
@@ -6249,6 +6288,7 @@ _(no documentation)_
 - `public void Save_ToAnImpossiblePath_DoesNotThrow()` - _(no documentation)_
 - `public void FailedWrite_LeavesAnExistingFileUntouched()` - _(no documentation)_
 - `public void Save_LeavesNoTemporaryFiles()` - _(no documentation)_
+- `public void Save_WritesIndentedJsonWithoutAByteOrderMark()` - _(no documentation)_
 - `public void DefaultPath_IsInsideTheApplicationDataFolder()` - _(no documentation)_
 - `public void Constructor_RequiresAPath()` - _(no documentation)_
 
@@ -6551,7 +6591,7 @@ Finds the translatable texts in the App project, the way a gettext extraction wo
 
 `public sealed class StartDialogTests`
 
-Source: `tests/PressToShape.App.Tests/StartDialogTests.cs:13-124`
+Source: `tests/PressToShape.App.Tests/StartDialogTests.cs:13-117`
 
 _(no documentation)_
 
@@ -6749,7 +6789,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:13-489`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:13-482`
 
 _(no documentation)_
 
@@ -6790,7 +6830,7 @@ _(no documentation)_
 
 `public class TabletStatusBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:26-243`
+Source: `tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:26-236`
 
 _(no documentation)_
 
@@ -6851,7 +6891,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:20-917`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:20-910`
 
 _(no documentation)_
 
@@ -7173,7 +7213,7 @@ _(no documentation)_
 
 `public sealed class ToolbarViewTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewTests.cs:15-54`
+Source: `tests/PressToShape.App.Tests/ToolbarViewTests.cs:15-47`
 
 _(no documentation)_
 
@@ -7271,7 +7311,7 @@ _(no documentation)_
 
 `public class TranslationConsistencyTests`
 
-Source: `tests/PressToShape.App.Tests/TranslationConsistencyTests.cs:14-165`
+Source: `tests/PressToShape.App.Tests/TranslationConsistencyTests.cs:14-158`
 
 Guards the German catalog against the texts in the code. These tests read de.po directly and do not need msgfmt.
 
@@ -7286,6 +7326,18 @@ Guards the German catalog against the texts in the code. These tests read de.po 
 - `public void Ellipses_AreKeptInTheTranslation()` - _(no documentation)_
 - `public void AltMnemonics_ArePresentInBothLanguages_WhenTheEnglishTextHasOne()` - _(no documentation)_
 - `public void MenuMnemonics_AreUniquePerMenuLevel(string language)` - _(no documentation)_
+
+## UnitFieldTests (class)
+
+`public sealed class UnitFieldTests`
+
+Source: `tests/PressToShape.App.Tests/UnitFieldTests.cs:7-26`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PxClass_TwoFields_EachShowsItsOwnLabel()` - _(no documentation)_
 
 ## ViewGeometryTests (class)
 

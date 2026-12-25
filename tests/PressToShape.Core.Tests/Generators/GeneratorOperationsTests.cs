@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
+using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 using Xunit;
 
@@ -62,6 +63,35 @@ public class GeneratorOperationsTests
         Assert.Equal([Bottom.Id, Top.Id], Generator(added).Children.Select(c => c.Id));
         Assert.Equal([id, Bottom.Id], removed.Layers[0].Shapes.Select(s => s.Id));
         Assert.Equal([Top.Id, Bottom.Id], gone.Layers[0].Shapes.Select(s => s.Id));
+    }
+
+    [Fact]
+    public void Commands_OnAShapeThatIsNoUsableGenerator_FailAsInvalid()
+    {
+        var (made, id) = Made(Bottom);
+        var locked = made.UpdateShapes(new System.Collections.Generic.Dictionary<Guid, Shape> { [id] = Generator(made) with { IsLocked = true } });
+
+        foreach (var (document, target) in new[] { (With(Bottom), Bottom.Id), (locked, id) })
+        {
+            Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.Add(document, target, [Bottom.Id]).Failure);
+            Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.SetSettings(document, target, new GeneratorSettings()).Failure);
+            Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.Expand(document, target, Guid.NewGuid).Failure);
+            Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.Release(document, target).Failure);
+        }
+
+        Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.Remove(locked, Bottom.Id).Failure);
+        Assert.Equal(PathOperationFailure.Invalid, GeneratorOperations.Add(made, id, [id]).Failure);
+    }
+
+    [Fact]
+    public void SetSettings_SameSettings_GivesTheSameDocument()
+    {
+        var (document, id) = Made(Bottom);
+
+        var result = GeneratorOperations.SetSettings(document, id, Generator(document).Generator! with { });
+
+        Assert.Same(document, result.Document);
+        Assert.Equal([id], result.NewShapeIds);
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
 
@@ -95,7 +96,7 @@ public static partial class PathNodeEditing
         var end = nodes[endIndex];
         var lengthX = end.X - start.X;
         var lengthY = end.Y - start.Y;
-        if (start.HasOut || end.HasIn || Math.Sqrt(lengthX * lengthX + lengthY * lengthY) <= MinimumHandleLength)
+        if (start.HasOut || end.HasIn || PointMath.Length(lengthX, lengthY) <= MinimumHandleLength)
         {
             return path;
         }

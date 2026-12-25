@@ -140,7 +140,7 @@ public abstract record Shape
                 return Bounds;
             }
 
-            var (sin, cos) = SinCos(_rotation);
+            var (sin, cos) = PointMath.SinCos(_rotation);
             var halfWidth = Width / 2;
             var halfHeight = Height / 2;
 
@@ -157,11 +157,9 @@ public abstract record Shape
         if (_rotation != 0)
         {
             // Turn the point the opposite way around the center, then test against the unturned shape.
-            var (sin, cos) = SinCos(-_rotation);
-            var dx = x - CenterX;
-            var dy = y - CenterY;
-            x = CenterX + dx * cos - dy * sin;
-            y = CenterY + dx * sin + dy * cos;
+            var (dx, dy) = PointMath.Rotate(x - CenterX, y - CenterY, -_rotation);
+            x = CenterX + dx;
+            y = CenterY + dy;
         }
 
         return ContainsLocal(x, y);
@@ -169,25 +167,6 @@ public abstract record Shape
 
     /// <summary>Whether the point lies inside the shape's geometry before any rotation is applied.</summary>
     protected abstract bool ContainsLocal(double x, double y);
-
-    // Sine and cosine of an angle in degrees, exact for multiples of 90 so quarter turns have no rounding noise.
-    private protected static (double Sin, double Cos) SinCos(double degrees)
-    {
-        var quarter = degrees / 90;
-        if (quarter == Math.Floor(quarter))
-        {
-            return (((long)quarter % 4 + 4) % 4) switch
-            {
-                0 => (0, 1),
-                1 => (1, 0),
-                2 => (0, -1),
-                _ => (-1, 0),
-            };
-        }
-
-        var radians = degrees * Math.PI / 180;
-        return (Math.Sin(radians), Math.Cos(radians));
-    }
 
     private static double Normalize(double degrees)
     {

@@ -724,7 +724,7 @@ The start value, end value and randomness of one property of a generator.
 
 `internal partial sealed class GradientViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:30-396`
+Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:31-397`
 
 The gradient controls of the Properties tab: the type of the fill and of the stroke, and the stops and the angle of the gradient of one of them. Every change goes to all selected shapes, each in its own box, or to the defaults for new shapes without a selection.
 
@@ -1329,7 +1329,7 @@ One row of the object list: a layer header, a shape or a group. The values are d
 
 `internal enum PaintType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:18-24`
+Source: `src/PressToShape.App/ViewModels/Editor/GradientViewModel.cs:19-25`
 
 The type of a fill or stroke, in the order of the choices in the Properties tab.
 

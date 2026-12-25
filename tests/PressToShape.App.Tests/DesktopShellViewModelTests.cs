@@ -12,13 +12,6 @@ namespace PressToShape.App.Tests;
 
 public class DesktopShellViewModelTests
 {
-    private sealed class FakeShutdown : IAppShutdown
-    {
-        public int Calls { get; private set; }
-
-        public void Shutdown() => Calls++;
-    }
-
     private static MenuItemViewModel FindItem(DesktopShellViewModel shell, string header)
     {
         static System.Collections.Generic.IEnumerable<MenuItemViewModel> Flatten(System.Collections.Generic.IEnumerable<MenuItemViewModel> items) =>

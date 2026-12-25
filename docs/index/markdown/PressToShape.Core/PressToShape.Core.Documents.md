@@ -30,6 +30,42 @@ How PressToShape.Core.Documents.Document.Arrange changes the stacking order of s
 - `public Backward` - One place down, past the next sibling that is not moved.
 - `public ToBack` - Below all siblings.
 
+## ContainerOperations (class)
+
+`internal static class ContainerOperations`
+
+Source: `src/PressToShape.Core/Documents/ContainerOperations.cs:14-163`
+
+The rules that the commands on container objects (generators and mirrors) have in common. A container is a group that draws something else than its children, which are its sources. A failure changes nothing, and the input is never changed.
+
+**Members**
+
+- `public PathOperationResult Invalid()` - _(no documentation)_
+- `public bool IsUsable(Document document, Found found)` - _(no documentation)_
+- `public List<Found>? Sources(Document document, IReadOnlyList<Guid> ids)` - _(no documentation)_
+- `public Found? Find(Document document, Guid id, ContainerType type)` - _(no documentation)_
+- `public ImmutableArray<Shape> AsChildren(IEnumerable<Found> sources)` - _(no documentation)_
+- `public PathOperationResult Make(Document document, IReadOnlyList<Found> sources, GroupShape container)` - _(no documentation)_
+- `public PathOperationResult Add(Document document, Guid containerId, IReadOnlyList<Guid> ids, ContainerType type)` - _(no documentation)_
+- `public PathOperationResult Remove(Document document, Guid sourceId, ContainerType type)` - _(no documentation)_
+- `public PathOperationResult Change(Document document, Guid containerId, ContainerType type, Func<GroupShape, GroupShape> change)` - _(no documentation)_
+- `public PathOperationResult Expand(Document document, Guid containerId, ContainerType type, Func<Guid> newId, Func<GroupShape, Func<Shape, Shape>, ImmutableArray<Shape>> build)` - Replaces the container with a normal group of the built shapes, which keeps its id, name and flags. The build gets a function that makes an ordinary shape of its own from one that the container draws: a group has no opacity, so that of the container goes into it.
+- `public PathOperationResult Release(Document document, Guid containerId, ContainerType type)` - _(no documentation)_
+
+## ContainerType (record)
+
+`internal sealed record ContainerType : IEquatable<ContainerType>`
+
+Source: `src/PressToShape.Core/Documents/ContainerType.cs:9-9`
+
+What tells one type of container object apart for PressToShape.Core.Documents.ContainerOperations.
+
+**Members**
+
+- `public ContainerType(Func<GroupShape, bool> Matches, Func<GroupShape, string?> SourcesProblem)` - What tells one type of container object apart for PressToShape.Core.Documents.ContainerOperations.
+- `public Func<GroupShape, bool> Matches { get; init; }` - Whether a group is a container of this type.
+- `public Func<GroupShape, string?> SourcesProblem { get; init; }` - Why the children of a group cannot be the sources of such a container, or null.
+
 ## Document (record)
 
 `public sealed record Document : IEquatable<Document>`
@@ -128,7 +164,7 @@ Hide, lock and rename shapes and groups. A group's flags are its own: its childr
 
 `public partial static class GeneratorOperations`
 
-Source: `src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:12-74`
+Source: `src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:12-45`
 
 The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 
@@ -136,13 +172,11 @@ The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator). 
 
 - `public PathOperationResult Expand(Document document, Guid generatorId, Func<Guid> newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces a generator with a normal group of ordinary shapes that look like its copies: one shape for each copy, or a group for a copy of several shapes. The group keeps the id, name and flags of the generator. A group has no opacity, so the opacity of the generator is multiplied into each shape. Without a copy the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
 - `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId, int seed)` - Replaces the shapes with one generator that has them as its sources, lowest first, at the place of the lowest one. It is a 3 by 3 grid without variation around the middle of the shapes. The shapes must be visible and not locked, none may be a generator or hold one, or be inside a live shape or a generator.
-- `public PathOperationResult Add(Document document, Guid generatorId, IReadOnlyList<Guid> ids)` - Moves shapes into a generator as its top sources, in their stacking order. The shapes follow the rules of PressToShape.Core.Documents.GeneratorOperations.Make.
 - `public PathOperationResult Release(Document document, Guid generatorId)` - Replaces a generator with its sources, unchanged, at the same place.
+- `public PathOperationResult Add(Document document, Guid generatorId, IReadOnlyList<Guid> ids)` - Moves shapes into a generator as its top sources, in their stacking order. The shapes follow the rules of PressToShape.Core.Documents.GeneratorOperations.Make.
 - `public PathOperationResult Remove(Document document, Guid sourceId)` - Takes a source out of its generator. It goes directly above the generator. With the last source the generator goes.
 - `public PathOperationResult SetSettings(Document document, Guid generatorId, GeneratorSettings settings)` - Gives a generator new settings. The same settings give the same document.
 - `public PathOperationResult Shuffle(Document document, Guid generatorId, int seed)` - Gives a generator another seed.
-- `internal bool IsUsable(Document document, Found found)` - _(no documentation)_
-- `internal List<Found>? Sources(Document document, IReadOnlyList<Guid> ids)` - _(no documentation)_
 
 ## GroupOperations (class)
 
@@ -265,7 +299,7 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask). Ever
 
 `public static class MirrorOperations`
 
-Source: `src/PressToShape.Core/Documents/MirrorOperations.cs:16-165`
+Source: `src/PressToShape.Core/Documents/MirrorOperations.cs:16-98`
 
 The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 
@@ -388,6 +422,7 @@ The one place that walks nested shapes. All results are new values, the input is
 - `public int MaxDepth` - The deepest nesting of groups that the model accepts.
 - `public void HitTest(ImmutableArray<Shape> shapes, double x, double y, List<Shape> hits, Guid? enteredGroupId = null)` - Adds the shapes at the point to hits, topmost first. Groups are entered, never returned. Hidden shapes and hidden groups are skipped. A live group (see PressToShape.Core.Shapes.GroupShape.IsLive) is entered only where its result is, so a hole in it lets the click through, unless it is the entered group: then every visible child under the point is returned, also a cut-out one.
 - `public IReadOnlyList<Shape> Leaves(Shape shape)` - The shape itself if it is not a group or is a live group, otherwise all non-group shapes below it, bottom first.
+- `public ImmutableArray<Shape> MapLeaves(ImmutableArray<Shape> shapes, Func<Shape, Shape> change, Func<GroupShape, GroupShape> mirrored)` - Changes every shape that is not a group, also the ones in groups and live shapes, for a transform of a container. A mirror takes its own transform through mirrored, so that its axes follow.
 - `public Found? Find(ImmutableArray<Layer> layers, Guid id)` - Finds a shape (or group) by id in the layers. Returns null if no shape has this id.
 - `public ImmutableArray<Shape> Replace(ImmutableArray<Shape> shapes, IReadOnlyDictionary<Guid, Shape> replacements, ref int replaced)` - Replaces every shape whose id is a key of replacements, anywhere in the list. Ancestors are rebuilt, so their boxes are right. Shapes inside a replaced shape are not visited. Counts the replaced shapes in replaced.
 - `public ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change)` - Applies change to every shape and group in the list, children before the group around them. A change that returns its input leaves it alone. Returns the same array if nothing changes.
@@ -423,7 +458,7 @@ Where a shape was found: the layer, the enclosing groups from the outermost to t
 
 `public partial static class TextOperations`
 
-Source: `src/PressToShape.Core/Documents/TextOperations.Outlines.cs:8-75`
+Source: `src/PressToShape.Core/Documents/TextOperations.Outlines.cs:9-74`
 
 The operations on texts in a document: create, change the content, change the formatting and take over a measured size. The result is a new document, the input is never changed. A result that equals the input is the same instance, so the caller can tell that nothing changed.
 

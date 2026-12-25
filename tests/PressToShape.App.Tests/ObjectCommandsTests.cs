@@ -12,13 +12,6 @@ namespace PressToShape.App.Tests;
 
 public class ObjectCommandsTests
 {
-    private sealed class FakeShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static (DesktopShellViewModel Shell, Guid[] Ids) Create(int count)
     {
         var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());

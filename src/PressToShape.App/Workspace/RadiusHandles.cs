@@ -1,4 +1,5 @@
 using System;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -41,7 +42,7 @@ internal static class RadiusHandles
 
         var (signX, signY) = Direction(corner);
         var inset = InsetOf(rectangle, rectangle.EffectiveRadii[corner], zoomPercent);
-        var (x, y) = Turn(signX * (rectangle.Width / 2 - inset), signY * (rectangle.Height / 2 - inset), rectangle.Rotation);
+        var (x, y) = PointMath.Rotate(signX * (rectangle.Width / 2 - inset), signY * (rectangle.Height / 2 - inset), rectangle.Rotation);
         return (rectangle.CenterX + x, rectangle.CenterY + y);
     }
 
@@ -60,13 +61,13 @@ internal static class RadiusHandles
         foreach (var corner in Priority)
         {
             var (hx, hy) = Position(rectangle, corner, zoomPercent);
-            var (dx, dy) = Turn(x - hx, y - hy, -rectangle.Rotation);
+            var (dx, dy) = PointMath.Rotate(x - hx, y - hy, -rectangle.Rotation);
             if (Math.Abs(dx) > half || Math.Abs(dy) > half)
             {
                 continue;
             }
 
-            var distance = Math.Sqrt(dx * dx + dy * dy);
+            var distance = PointMath.Length(dx, dy);
             if (distance < bestDistance - 1e-9)
             {
                 best = corner;
@@ -125,7 +126,7 @@ internal static class RadiusHandles
     private static double PointerInset(RectangleShape rectangle, Corner corner, double x, double y)
     {
         var (signX, signY) = Direction(corner);
-        var (localX, localY) = Turn(x - rectangle.CenterX, y - rectangle.CenterY, -rectangle.Rotation);
+        var (localX, localY) = PointMath.Rotate(x - rectangle.CenterX, y - rectangle.CenterY, -rectangle.Rotation);
         var insetX = rectangle.Width / 2 - signX * localX;
         var insetY = rectangle.Height / 2 - signY * localY;
         return (insetX + insetY) / 2;
@@ -143,15 +144,4 @@ internal static class RadiusHandles
     };
 
     private static double Scale(double zoomPercent) => zoomPercent / 100;
-
-    private static (double X, double Y) Turn(double x, double y, double degrees)
-    {
-        if (degrees == 0)
-        {
-            return (x, y);
-        }
-
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        return (x * cos - y * sin, x * sin + y * cos);
-    }
 }

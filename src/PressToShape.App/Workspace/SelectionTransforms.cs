@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
@@ -86,7 +87,7 @@ internal static partial class SelectionTransforms
         }
 
         var (dx, dy) = SelectionGeometry.Direction(handle);
-        var (qx, qy) = Turn(pointerX - frame.CenterX, pointerY - frame.CenterY, -frame.Rotation);
+        var (qx, qy) = PointMath.Rotate(pointerX - frame.CenterX, pointerY - frame.CenterY, -frame.Rotation);
         double sx = 1, sy = 1, ax = 0, ay = 0;
         if (dx != 0)
         {
@@ -271,7 +272,7 @@ internal static partial class SelectionTransforms
         var anchorY = -frame.Height / 2;
         if (frame.IsSingle)
         {
-            var (cx, cy) = Turn(anchorX + newWidth / 2, anchorY + newHeight / 2, frame.Rotation);
+            var (cx, cy) = PointMath.Rotate(anchorX + newWidth / 2, anchorY + newHeight / 2, frame.Rotation);
             var centerX = frame.CenterX + cx;
             var centerY = frame.CenterY + cy;
             var factor = frame.Width > 0 ? newWidth / frame.Width : 1;
@@ -345,7 +346,7 @@ internal static partial class SelectionTransforms
     {
         var turned = shapes.Select(shape =>
         {
-            var (x, y) = Turn(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, delta);
+            var (x, y) = PointMath.Rotate(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, delta);
             if (shape is GroupShape { Generator: not null } generator)
             {
                 return GeneratorTransforms.Turned(generator, frame.CenterX, frame.CenterY, delta);
@@ -377,8 +378,8 @@ internal static partial class SelectionTransforms
 
         var scaled = shapes.Select(shape =>
         {
-            var (lx, ly) = Turn(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, -frame.Rotation);
-            var (cx, cy) = Turn(ax + (lx - ax) * sx, ay + (ly - ay) * sy, frame.Rotation);
+            var (lx, ly) = PointMath.Rotate(shape.CenterX - frame.CenterX, shape.CenterY - frame.CenterY, -frame.Rotation);
+            var (cx, cy) = PointMath.Rotate(ax + (lx - ax) * sx, ay + (ly - ay) * sy, frame.Rotation);
             if (shape is GroupShape { Generator: not null } generator)
             {
                 var sized = GeneratorTransforms.Scaled(generator, Math.Abs(sx));
@@ -424,28 +425,4 @@ internal static partial class SelectionTransforms
     private static double Sign(double value) => value < 0 ? -1 : 1;
 
     private static double AngleOf(double x, double y) => Math.Atan2(y, x) * 180 / Math.PI;
-
-    private static (double X, double Y) Turn(double x, double y, double degrees)
-    {
-        if (degrees == 0)
-        {
-            return (x, y);
-        }
-
-        // Quarter turns are exact, so four of them bring a shape back to the very same place.
-        var quarters = degrees / 90;
-        if (Math.Abs(quarters) < 1e15 && quarters == Math.Floor(quarters))
-        {
-            return (((long)quarters % 4 + 4) % 4) switch
-            {
-                0 => (x, y),
-                1 => (-y, x),
-                2 => (-x, -y),
-                _ => (y, -x),
-            };
-        }
-
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        return (x * cos - y * sin, x * sin + y * cos);
-    }
 }

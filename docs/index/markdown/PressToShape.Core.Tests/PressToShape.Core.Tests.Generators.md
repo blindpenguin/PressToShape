@@ -79,7 +79,7 @@ _(no documentation)_
 
 `public class GeneratorOperationsTests`
 
-Source: `tests/PressToShape.Core.Tests/Generators/GeneratorOperationsTests.cs:10-105`
+Source: `tests/PressToShape.Core.Tests/Generators/GeneratorOperationsTests.cs:11-135`
 
 _(no documentation)_
 
@@ -88,6 +88,8 @@ _(no documentation)_
 - `public void Make_Shapes_GivesAPlainGridAroundThem()` - _(no documentation)_
 - `public void Make_LockedOrGeneratorOrNothing_Fails()` - _(no documentation)_
 - `public void AddAndRemove_MoveSources()` - _(no documentation)_
+- `public void Commands_OnAShapeThatIsNoUsableGenerator_FailAsInvalid()` - _(no documentation)_
+- `public void SetSettings_SameSettings_GivesTheSameDocument()` - _(no documentation)_
 - `public void Shuffle_ChangesOnlyTheSeed()` - _(no documentation)_
 - `public void Expand_GivesAGroupThatLooksLikeTheCopies()` - _(no documentation)_
 - `public void Release_GivesTheSourcesBack()` - _(no documentation)_

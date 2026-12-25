@@ -45,6 +45,37 @@ public class MirrorEditorTests
     }
 
     [Fact]
+    public async Task RemoveAsync_SourceOfAMirrorInsideAGroup_EntersThatGroup()
+    {
+        var mirror = new GroupShape { Children = [MirrorFixture.Square], Mirror = new MirrorSettings { X = 100, Y = 15, Keep1 = MirrorSide.Negative } };
+        var outer = new GroupShape { Children = [mirror, new EllipseShape { X = 40, Width = 10, Height = 10 }] };
+        var document = Document.Create("x");
+        var state = new EditorState(document.AddShapes(document.Layers[0].Id, [outer]));
+        var editor = new MirrorEditor(state, new FakeMessageDialogs(), FakeLocalizer.Create());
+        Assert.True(state.EnterGroup(outer.Id));
+        Assert.True(state.EnterGroup(mirror.Id));
+        state.SetSelection([MirrorFixture.Square.Id]);
+
+        await editor.RemoveAsync();
+
+        Assert.Equal(outer.Id, state.EnteredGroupId);
+        Assert.Equal(MirrorFixture.Square.Id, state.SelectedShapeId);
+    }
+
+    [Fact]
+    public async Task RemoveAsync_SourceOfATopLevelMirror_LeavesEveryGroup()
+    {
+        var fixture = new MirrorFixture();
+        fixture.Enter();
+        fixture.State.SetSelection([MirrorFixture.Square.Id]);
+
+        await fixture.Editor.RemoveAsync();
+
+        Assert.Null(fixture.State.EnteredGroupId);
+        Assert.Equal(MirrorFixture.Square.Id, fixture.State.SelectedShapeId);
+    }
+
+    [Fact]
     public async Task ExpandAsync_Mirror_GivesAPlainGroup()
     {
         var fixture = new MirrorFixture();

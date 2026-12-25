@@ -72,11 +72,6 @@ public class CliAppTests
         }
     }
 
-    private sealed class FakeSource(IReadOnlyList<ProjectCompilation> projects, IReadOnlyList<LoadProblem> problems) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, problems));
-    }
-
     private sealed class Harness
     {
         public FakeFolder Folder { get; init; } = new();
@@ -98,7 +93,7 @@ public class CliAppTests
                 (solution, root) =>
                 {
                     SourceRequests.Add((solution, root));
-                    return new FakeSource([TestCompilation.Project("Core", Code)], Problems);
+                    return new FakeCompilationSource([TestCompilation.Project("Core", Code)], Problems);
                 },
                 _ => Folder);
             return await new CliApp(Out, Err, TestCompilation.RepoRoot, services).RunAsync(args, CancellationToken.None);

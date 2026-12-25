@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PressToShape.Core.Generators;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -70,7 +71,7 @@ internal static class GeneratorCopyHandles
         }
 
         var (dx, dy) = (last.CenterX - first.CenterX, last.CenterY - first.CenterY);
-        var aside = Math.Sqrt(dx * dx + dy * dy) * scale < MarkerSpread ? MarkerSpread / 2 / scale : 0;
+        var aside = PointMath.Length(dx, dy) * scale < MarkerSpread ? MarkerSpread / 2 / scale : 0;
         return
         [
             new CopyMarker(CopyEndType.First, first.CenterX - aside, first.CenterY),
@@ -86,7 +87,7 @@ internal static class GeneratorCopyHandles
         var bestDistance = double.MaxValue;
         foreach (var marker in Markers(generator, zoomPercent))
         {
-            var distance = Distance(x - marker.X, y - marker.Y);
+            var distance = PointMath.Length(x - marker.X, y - marker.Y);
             if (distance <= half && distance < bestDistance)
             {
                 (best, bestDistance) = (marker.End, distance);
@@ -168,7 +169,7 @@ internal static class GeneratorCopyHandles
         var bestDistance = double.MaxValue;
         foreach (var handle in Handles(generator, end, zoomPercent))
         {
-            var distance = Distance(x - handle.X, y - handle.Y);
+            var distance = PointMath.Length(x - handle.X, y - handle.Y);
             if (distance <= half && distance < bestDistance - 1e-9)
             {
                 (best, bestDistance) = (handle, distance);
@@ -193,14 +194,14 @@ internal static class GeneratorCopyHandles
 
         var scale = zoomPercent / 100;
         var p = copy.Progress;
-        var (px, py) = Turn(pressX - copy.CenterX, pressY - copy.CenterY, -(copy.SourceRotation + copy.Rotation));
-        var (cx, cy) = Turn(x - copy.CenterX, y - copy.CenterY, -(copy.SourceRotation + copy.Rotation));
+        var (px, py) = PointMath.Rotate(pressX - copy.CenterX, pressY - copy.CenterY, -(copy.SourceRotation + copy.Rotation));
+        var (cx, cy) = PointMath.Rotate(x - copy.CenterX, y - copy.CenterY, -(copy.SourceRotation + copy.Rotation));
         var (stretchX, stretchY) = copy.CanStretch ? (copy.StretchX, copy.StretchY) : (1.0, 1.0);
         switch (type)
         {
             case CopyHandleType.Size:
-                var halfAtFull = Distance(copy.SourceWidth * stretchX, copy.SourceHeight * stretchY) / 2;
-                var grown = halfAtFull > 0 ? (Distance(cx, cy) - Distance(px, py)) / halfAtFull * 100 : 0;
+                var halfAtFull = PointMath.Length(copy.SourceWidth * stretchX, copy.SourceHeight * stretchY) / 2;
+                var grown = halfAtFull > 0 ? (PointMath.Length(cx, cy) - PointMath.Length(px, py)) / halfAtFull * 100 : 0;
                 return s with { Size = Solve(s.Size, end, p, grown, 0, GeneratorSettings.MaxPercent) };
             case CopyHandleType.Width:
                 return s with { Width = Solve(s.Width, end, p, Percent(Math.Abs(cx) - Math.Abs(px), copy.SourceWidth * copy.Scale), 0, GeneratorSettings.MaxPercent) };
@@ -252,7 +253,7 @@ internal static class GeneratorCopyHandles
     {
         var (w, h) = HalfSize(copy);
         (w, h) = (Math.Max(w, SmallestHalf / scale), Math.Max(h, SmallestHalf / scale));
-        var (sin, cos) = Math.SinCos((copy.SourceRotation + copy.Rotation) * Math.PI / 180);
+        var (sin, cos) = PointMath.SinCos(copy.SourceRotation + copy.Rotation);
         var y = copy.CenterY + Math.Abs(w * sin) + Math.Abs(h * cos) + SliderDistance / scale;
         return ((copy.CenterX - SliderLength / 2 / scale, y), (copy.CenterX + SliderLength / 2 / scale, y));
     }
@@ -260,15 +261,7 @@ internal static class GeneratorCopyHandles
     // A point in the frame of the copy, in document units.
     private static (double X, double Y) At(GeneratorCopies.EndCopy copy, double x, double y)
     {
-        var (turnedX, turnedY) = Turn(x, y, copy.SourceRotation + copy.Rotation);
+        var (turnedX, turnedY) = PointMath.Rotate(x, y, copy.SourceRotation + copy.Rotation);
         return (copy.CenterX + turnedX, copy.CenterY + turnedY);
     }
-
-    private static (double X, double Y) Turn(double x, double y, double degrees)
-    {
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        return (x * cos - y * sin, x * sin + y * cos);
-    }
-
-    private static double Distance(double x, double y) => Math.Sqrt(x * x + y * y);
 }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
+using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
@@ -18,7 +20,7 @@ public static class GeneratorTransforms
         var settings = Settings(generator);
         return generator with
         {
-            Children = Map(generator.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, mirror => MirrorTransforms.Moved(mirror, dx, dy)),
+            Children = ShapeTree.MapLeaves(generator.Children, shape => shape with { X = shape.X + dx, Y = shape.Y + dy }, mirror => MirrorTransforms.Moved(mirror, dx, dy)),
             Generator = settings with { OriginX = settings.OriginX + dx, OriginY = settings.OriginY + dy },
         };
     }
@@ -27,14 +29,17 @@ public static class GeneratorTransforms
     public static GroupShape Turned(GroupShape generator, double pivotX, double pivotY, double degrees)
     {
         var settings = Settings(generator);
-        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
-        (double X, double Y) Turn(double x, double y) =>
-            (pivotX + (x - pivotX) * cos - (y - pivotY) * sin, pivotY + (x - pivotX) * sin + (y - pivotY) * cos);
+        var turn = PointMath.SinCos(degrees);
+        (double X, double Y) Turn(double x, double y)
+        {
+            var (turnedX, turnedY) = PointMath.Rotate(x - pivotX, y - pivotY, turn);
+            return (pivotX + turnedX, pivotY + turnedY);
+        }
 
         var (originX, originY) = Turn(settings.OriginX, settings.OriginY);
         return generator with
         {
-            Children = Map(generator.Children, shape =>
+            Children = ShapeTree.MapLeaves(generator.Children, shape =>
             {
                 var (x, y) = Turn(shape.CenterX, shape.CenterY);
                 return shape with { X = x - shape.Width / 2, Y = y - shape.Height / 2, Rotation = shape.Rotation + degrees };
@@ -53,7 +58,7 @@ public static class GeneratorTransforms
 
         return generator with
         {
-            Children = Map(generator.Children, shape => Sized(shape, pivotX, pivotY, factor), mirror => MirrorTransforms.Scaled(mirror, pivotX, pivotY, factor)),
+            Children = ShapeTree.MapLeaves(generator.Children, shape => Sized(shape, pivotX, pivotY, factor), mirror => MirrorTransforms.Scaled(mirror, pivotX, pivotY, factor)),
             Generator = settings with
             {
                 OriginX = pivotX + (settings.OriginX - pivotX) * factor,
@@ -75,7 +80,7 @@ public static class GeneratorTransforms
         var settings = Settings(generator);
         return generator with
         {
-            Children = Map(generator.Children, shape => ShapeMirroring.MirrorX(shape) with
+            Children = ShapeTree.MapLeaves(generator.Children, shape => ShapeMirroring.MirrorX(shape) with
             {
                 X = 2 * axisX - shape.CenterX - shape.Width / 2,
                 Rotation = -shape.Rotation,
@@ -119,15 +124,4 @@ public static class GeneratorTransforms
         ArgumentNullException.ThrowIfNull(generator);
         return generator.Generator ?? throw new ArgumentException("The group is not a generator.", nameof(generator));
     }
-
-    // Changes every shape that is not a group, also the ones in groups and live shapes. A mirror takes its own transform, so its axes follow.
-    private static ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change, Func<GroupShape, GroupShape> mirrored) =>
-    [
-        .. shapes.Select(shape => shape switch
-        {
-            GroupShape { Mirror: not null } mirror => mirrored(mirror),
-            GroupShape group => group with { Children = Map(group.Children, change, mirrored) },
-            _ => change(shape),
-        }),
-    ];
 }

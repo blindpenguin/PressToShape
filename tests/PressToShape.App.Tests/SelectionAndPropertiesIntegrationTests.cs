@@ -20,20 +20,13 @@ namespace PressToShape.App.Tests;
 /// <summary>Selection, handles, properties, clipboard and history working together through the shell, the way a user drives them.</summary>
 public class SelectionAndPropertiesIntegrationTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static readonly Color Red = Color.FromRgb(255, 0, 0);
 
     private sealed class Session
     {
         public Session(FakeMessageDialogs? messages = null)
         {
-            Shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(messages: messages));
+            Shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(messages: messages));
             Shell.Canvas.ViewportWidth = 2000;
             Shell.Canvas.ViewportHeight = 1200;
             Shell.State.SetZoom(100);

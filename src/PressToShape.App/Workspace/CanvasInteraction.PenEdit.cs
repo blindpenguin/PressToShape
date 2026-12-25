@@ -30,7 +30,7 @@ internal sealed partial class CanvasInteraction
         var nearestDistance = radius;
         for (var i = 0; i < nodes.Count; i++)
         {
-            var distance = Math.Sqrt(Math.Pow(nodes[i].X - x, 2) + Math.Pow(nodes[i].Y - y, 2));
+            var distance = PointMath.Distance(nodes[i].X, nodes[i].Y, x, y);
             if (distance <= nearestDistance)
             {
                 nearest = i;
@@ -59,7 +59,7 @@ internal sealed partial class CanvasInteraction
         {
             var t = Bezier.NearestParameter(segments[i], x, y);
             var point = Bezier.Point(segments[i], t);
-            if (t > 0 && t < 1 && Math.Sqrt(Math.Pow(point.X - x, 2) + Math.Pow(point.Y - y, 2)) <= radius)
+            if (t > 0 && t < 1 && PointMath.Distance(point.X, point.Y, x, y) <= radius)
             {
                 var changed = PathEditing.InsertNode(path, i, t);
                 _state.Edit(HistoryStepType.AddPathNode, document => document.UpdateShapes(new Dictionary<Guid, Shape> { [path.Id] = changed }));

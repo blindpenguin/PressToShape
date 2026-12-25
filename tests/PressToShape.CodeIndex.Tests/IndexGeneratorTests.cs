@@ -14,11 +14,6 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class IndexGeneratorTests
 {
-    private sealed class FakeSource(IReadOnlyList<ProjectCompilation> projects, params LoadProblem[] problems) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, problems));
-    }
-
     private static (ProjectCompilation Core, ProjectCompilation App) TwoProjects()
     {
         var core = TestCompilation.Project("Core", "namespace Core; public interface IService { void Run(); }");
@@ -35,7 +30,7 @@ public class IndexGeneratorTests
     {
         var (core, app) = TwoProjects();
 
-        var result = await Generate(new FakeSource([app, core]));
+        var result = await Generate(new FakeCompilationSource([app, core]));
 
         Assert.Equal(["App", "Core"], result.Data.Projects.Select(p => p.Name));
         Assert.Contains(result.Data.Projects[0].Symbols, s => s.Id == "T:App.Impl");
@@ -49,7 +44,7 @@ public class IndexGeneratorTests
     {
         var (core, app) = TwoProjects();
 
-        var result = await Generate(new FakeSource([core, app]));
+        var result = await Generate(new FakeCompilationSource([core, app]));
 
         var appEdges = result.Data.Projects.Single(p => p.Name == "App").Relationships;
         Assert.Contains(appEdges, e => e is { Type: RelationshipType.Implements, FromId: "T:App.Impl", ToId: "T:Core.IService" });
@@ -62,7 +57,7 @@ public class IndexGeneratorTests
         var (core, _) = TwoProjects();
         var problem = new LoadProblem("Broken", "3 compile errors", false);
 
-        var result = await Generate(new FakeSource([core], problem));
+        var result = await Generate(new FakeCompilationSource([core], [problem]));
 
         Assert.True(result.HasErrors);
         Assert.Equal(["Core"], result.Data.Projects.Select(p => p.Name));
@@ -75,7 +70,7 @@ public class IndexGeneratorTests
         var (core, _) = TwoProjects();
         var warning = new LoadProblem("PressToShape.Android", "workload missing", true);
 
-        var result = await Generate(new FakeSource([core], warning));
+        var result = await Generate(new FakeCompilationSource([core], [warning]));
 
         Assert.False(result.HasErrors);
         Assert.Equal([warning], result.Data.Warnings);
@@ -89,8 +84,8 @@ public class IndexGeneratorTests
 
         var first = new InMemoryFileSink();
         var second = new InMemoryFileSink();
-        IndexGenerator.Write((await Generate(new FakeSource([core, app], warning))).Data, first);
-        IndexGenerator.Write((await Generate(new FakeSource([app, core], warning))).Data, second);
+        IndexGenerator.Write((await Generate(new FakeCompilationSource([core, app], [warning]))).Data, first);
+        IndexGenerator.Write((await Generate(new FakeCompilationSource([app, core], [warning]))).Data, second);
 
         Assert.Equal(first.Files.Keys, second.Files.Keys);
         Assert.All(first.Files, pair => Assert.Equal(pair.Value, second.Files[pair.Key]));
@@ -104,7 +99,7 @@ public class IndexGeneratorTests
     {
         var sink = new InMemoryFileSink();
 
-        IndexGenerator.Write((await Generate(new FakeSource([]))).Data, sink);
+        IndexGenerator.Write((await Generate(new FakeCompilationSource([]))).Data, sink);
 
         Assert.Equal(0, JsonSerializer.Deserialize<IndexManifest>(sink.Files["manifest.json"], JsonIndexWriter.Options)!.SymbolCount);
         Assert.Empty(sink.Files["names.tsv"]);
@@ -117,7 +112,7 @@ public class IndexGeneratorTests
         using var cts = new CancellationTokenSource();
         await cts.CancelAsync();
 
-        await Assert.ThrowsAnyAsync<System.OperationCanceledException>(() => new IndexGenerator(new FakeSource([core]), TestCompilation.RepoRoot).GenerateAsync(cts.Token));
+        await Assert.ThrowsAnyAsync<System.OperationCanceledException>(() => new IndexGenerator(new FakeCompilationSource([core]), TestCompilation.RepoRoot).GenerateAsync(cts.Token));
     }
 }
 

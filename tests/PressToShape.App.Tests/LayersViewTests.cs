@@ -24,13 +24,6 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class LayersViewTests
 {
-    private sealed class NoShutdown : IAppShutdown
-    {
-        public void Shutdown()
-        {
-        }
-    }
-
     private static RectangleShape Rect(string name, double x = 0) => new() { Name = name, X = x, Width = 10, Height = 10 };
 
     private static (LayersView View, Window Window, EditorState State, LayersViewModel List, ObjectEditor Editor) Show(bool touch, params Shape[] shapes)
@@ -146,7 +139,7 @@ public class LayersViewTests
     [Fact]
     public void Inspector_ShowsTheLayersTabThroughTheViewLocator() => HeadlessUi.Run(() =>
     {
-        var shell = new DesktopShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+        var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
         shell.Inspector.ShowTab(InspectorTab.Layers);
 
         var view = new PressToShape.App.Views.Editor.InspectorView { DataContext = shell.Inspector };
@@ -163,7 +156,7 @@ public class LayersViewTests
     [Fact]
     public void TabletPanel_ShowsTheLayersListForTheLayersTab()
     {
-        var shell = new TabletShellViewModel(new NoShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
+        var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost());
         shell.Panel.Toggle(InspectorTab.Layers);
 
         Assert.Same(shell.Inspector.Layers, shell.Panel.Content);

@@ -53,10 +53,8 @@ public static class GradientGeometry
     {
         var centerX = box.X + box.Width / 2;
         var centerY = box.Y + box.Height / 2;
-        var (sin, cos) = Math.SinCos(-rotationDegrees * Math.PI / 180);
-        var dx = x - centerX;
-        var dy = y - centerY;
-        return (centerX + dx * cos - dy * sin, centerY + dx * sin + dy * cos);
+        var (dx, dy) = PointMath.Rotate(x - centerX, y - centerY, -rotationDegrees);
+        return (centerX + dx, centerY + dy);
     }
 
     /// <summary>The color that the paint has at a document position on a shape with this box and rotation.</summary>

@@ -260,11 +260,19 @@
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <!-- Numeric/text field with an optional suffix such as "px" (set InnerRightContent). The suffix gets space to the border. -->
+    <!-- Numeric/text field with an optional suffix: the class "px" below, or InnerRightContent for another one. The suffix gets space to the border. -->
     <Style Selector="TextBlock.unit">
         <Setter Property="Margin" Value="0,0,8,0" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <!-- A field with the pixel unit. The template gives every box its own label. -->
+    <Style Selector="TextBox.px">
+        <Setter Property="InnerRightContent">
+            <Template>
+                <TextBlock Classes="unit" Text="px" />
+            </Template>
+        </Setter>
     </Style>
     <Style Selector="TextBox.field">
         <Setter Property="MinHeight" Value="{DynamicResource FieldHeight}" />

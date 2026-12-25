@@ -12,11 +12,6 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class CliChainTests
 {
-    private sealed class FakeProjects(params ProjectCompilation[] projects) : ICompilationSource
-    {
-        public Task<LoadResult> LoadAsync(CancellationToken cancellationToken) => Task.FromResult(new LoadResult(projects, []));
-    }
-
     private sealed record Harness(StringWriter Out, StringWriter Err, Func<string[], Task<int>> Run);
 
     private static async Task<Harness> Start(bool generate = true)
@@ -26,7 +21,7 @@ public class CliChainTests
         var error = new StringWriter();
         var services = new CliServices(
             _ => TestCompilation.RepoRoot,
-            (_, _) => new FakeProjects(MvvmSampleData.Projects()),
+            (_, _) => new FakeCompilationSource(MvvmSampleData.Projects()),
             _ => folder,
             _ => MvvmSampleData.Files());
         Task<int> Run(string[] args) => new CliApp(output, error, TestCompilation.RepoRoot, services).RunAsync(args, CancellationToken.None);
@@ -207,7 +202,7 @@ public class CliChainTests
             (_, _) =>
             {
                 compiled++;
-                return new FakeProjects(MvvmSampleData.Projects());
+                return new FakeCompilationSource(MvvmSampleData.Projects());
             },
             _ => folder,
             _ => MvvmSampleData.Files());

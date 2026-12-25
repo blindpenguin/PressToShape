@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -30,7 +31,7 @@ internal static class GeneratorBarPlacement
 
         var steppers = CountSteppers.Of(generator, zoomPercent, originX, originY);
         var scale = zoomPercent / 100;
-        var (sin, cos) = Math.SinCos(generator.Rotation * Math.PI / 180);
+        var (sin, cos) = PointMath.SinCos(generator.Rotation);
         var halfHeight = Math.Max((Math.Abs(generator.Width * sin) + Math.Abs(generator.Height * cos)) / 2 * scale, CountSteppers.SmallestHalfBox);
         var centerX = CanvasMapping.ToScreen(generator.CenterX, originX, zoomPercent);
         var centerY = CanvasMapping.ToScreen(generator.CenterY, originY, zoomPercent);

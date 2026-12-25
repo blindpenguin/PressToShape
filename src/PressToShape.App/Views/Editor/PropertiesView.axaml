@@ -56,13 +56,9 @@
                     <Grid Margin="12,4,12,12" ColumnDefinitions="Auto,*,Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6"
                           IsEnabled="{Binding HasSelection}">
                         <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="X" Margin="0,0,6,0" />
-                        <TextBox Grid.Row="0" Grid.Column="1" Classes="field" Text="{Binding X.Text}" IsEnabled="{Binding X.IsEnabled}" Tag="{Binding X}" AutomationProperties.Name="{loc:T 'X position'}">
-<TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-</TextBox>
+                        <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Text="{Binding X.Text}" IsEnabled="{Binding X.IsEnabled}" Tag="{Binding X}" AutomationProperties.Name="{loc:T 'X position'}" />
                         <TextBlock Grid.Row="0" Grid.Column="2" Classes="label" Text="Y" Margin="8,0,6,0" />
-                        <TextBox Grid.Row="0" Grid.Column="3" Classes="field" Text="{Binding Y.Text}" IsEnabled="{Binding Y.IsEnabled}" Tag="{Binding Y}" AutomationProperties.Name="{loc:T 'Y position'}">
-<TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-</TextBox>
+                        <TextBox Grid.Row="0" Grid.Column="3" Classes="field px" Text="{Binding Y.Text}" IsEnabled="{Binding Y.IsEnabled}" Tag="{Binding Y}" AutomationProperties.Name="{loc:T 'Y position'}" />
                         <ToggleButton Grid.Row="0" Grid.RowSpan="2" Grid.Column="4" Classes="tool" Margin="8,0,0,0"
                                       IsChecked="{Binding KeepProportions}"
                                       ToolTip.Tip="{loc:T 'Keep proportions'}" AutomationProperties.Name="{loc:T 'Keep proportions'}">
@@ -70,13 +66,9 @@
                         </ToggleButton>
 
                         <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="W" Margin="0,0,6,0" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding Width.Text}" IsEnabled="{Binding Width.IsEnabled}" Tag="{Binding Width}" AutomationProperties.Name="{loc:T 'Width'}">
-<TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-</TextBox>
+                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field px" Text="{Binding Width.Text}" IsEnabled="{Binding Width.IsEnabled}" Tag="{Binding Width}" AutomationProperties.Name="{loc:T 'Width'}" />
                         <TextBlock Grid.Row="1" Grid.Column="2" Classes="label" Text="H" Margin="8,0,6,0" />
-                        <TextBox Grid.Row="1" Grid.Column="3" Classes="field" Text="{Binding Height.Text}" IsEnabled="{Binding Height.IsEnabled}" Tag="{Binding Height}" AutomationProperties.Name="{loc:T 'Height'}">
-<TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-</TextBox>
+                        <TextBox Grid.Row="1" Grid.Column="3" Classes="field px" Text="{Binding Height.Text}" IsEnabled="{Binding Height.IsEnabled}" Tag="{Binding Height}" AutomationProperties.Name="{loc:T 'Height'}" />
 
                         <materialIcons:MaterialIcon Grid.Row="2" Grid.Column="0" Kind="RotateRight" Width="16" Height="16" Margin="0,0,6,0" />
                         <TextBox Grid.Row="2" Grid.Column="1" Classes="field" Text="{Binding Rotation.Text}" IsEnabled="{Binding Rotation.IsEnabled}" Tag="{Binding Rotation}" AutomationProperties.Name="{loc:T 'Rotation'}">
@@ -112,32 +104,22 @@
                 <controls:CollapsibleSection Header="{loc:T 'Corners'}" IsExpanded="{Binding IsCornersExpanded}" IsVisible="{Binding ShowCorners}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="Auto,*,Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
                         <materialIcons:MaterialIcon Grid.Row="0" Grid.Column="0" Kind="RoundedCorner" Width="16" Height="16" Margin="0,0,6,0" />
-                        <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Classes="field" Text="{Binding LinkedRadius.Text}" IsEnabled="{Binding LinkedRadius.IsEnabled}" Tag="{Binding LinkedRadius}"
-                                 ToolTip.Tip="{loc:T 'Corner radius'}" AutomationProperties.Name="{loc:T 'Corner radius'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
+                        <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Classes="field px" Text="{Binding LinkedRadius.Text}" IsEnabled="{Binding LinkedRadius.IsEnabled}" Tag="{Binding LinkedRadius}"
+                                 ToolTip.Tip="{loc:T 'Corner radius'}" AutomationProperties.Name="{loc:T 'Corner radius'}" />
                         <ToggleButton Grid.Row="0" Grid.Column="4" Classes="tool" Margin="8,0,0,0"
                                       IsChecked="{Binding LinkCorners}"
                                       ToolTip.Tip="{loc:T 'Link corners'}" AutomationProperties.Name="{loc:T 'Link corners'}">
                             <materialIcons:MaterialIcon Kind="LinkVariant" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                         </ToggleButton>
 
-                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding TopLeftRadius.Text}" IsEnabled="{Binding TopLeftRadius.IsEnabled}" Tag="{Binding TopLeftRadius}"
-                                 ToolTip.Tip="{loc:T 'Top left radius'}" AutomationProperties.Name="{loc:T 'Top left radius'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
-                        <TextBox Grid.Row="1" Grid.Column="3" Classes="field" Margin="8,0,0,0" Text="{Binding TopRightRadius.Text}" IsEnabled="{Binding TopRightRadius.IsEnabled}" Tag="{Binding TopRightRadius}"
-                                 ToolTip.Tip="{loc:T 'Top right radius'}" AutomationProperties.Name="{loc:T 'Top right radius'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
-                        <TextBox Grid.Row="2" Grid.Column="1" Classes="field" Text="{Binding BottomLeftRadius.Text}" IsEnabled="{Binding BottomLeftRadius.IsEnabled}" Tag="{Binding BottomLeftRadius}"
-                                 ToolTip.Tip="{loc:T 'Bottom left radius'}" AutomationProperties.Name="{loc:T 'Bottom left radius'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
-                        <TextBox Grid.Row="2" Grid.Column="3" Classes="field" Margin="8,0,0,0" Text="{Binding BottomRightRadius.Text}" IsEnabled="{Binding BottomRightRadius.IsEnabled}" Tag="{Binding BottomRightRadius}"
-                                 ToolTip.Tip="{loc:T 'Bottom right radius'}" AutomationProperties.Name="{loc:T 'Bottom right radius'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
+                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field px" Text="{Binding TopLeftRadius.Text}" IsEnabled="{Binding TopLeftRadius.IsEnabled}" Tag="{Binding TopLeftRadius}"
+                                 ToolTip.Tip="{loc:T 'Top left radius'}" AutomationProperties.Name="{loc:T 'Top left radius'}" />
+                        <TextBox Grid.Row="1" Grid.Column="3" Classes="field px" Margin="8,0,0,0" Text="{Binding TopRightRadius.Text}" IsEnabled="{Binding TopRightRadius.IsEnabled}" Tag="{Binding TopRightRadius}"
+                                 ToolTip.Tip="{loc:T 'Top right radius'}" AutomationProperties.Name="{loc:T 'Top right radius'}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Classes="field px" Text="{Binding BottomLeftRadius.Text}" IsEnabled="{Binding BottomLeftRadius.IsEnabled}" Tag="{Binding BottomLeftRadius}"
+                                 ToolTip.Tip="{loc:T 'Bottom left radius'}" AutomationProperties.Name="{loc:T 'Bottom left radius'}" />
+                        <TextBox Grid.Row="2" Grid.Column="3" Classes="field px" Margin="8,0,0,0" Text="{Binding BottomRightRadius.Text}" IsEnabled="{Binding BottomRightRadius.IsEnabled}" Tag="{Binding BottomRightRadius}"
+                                 ToolTip.Tip="{loc:T 'Bottom right radius'}" AutomationProperties.Name="{loc:T 'Bottom right radius'}" />
                     </Grid>
                 </controls:CollapsibleSection>
 
@@ -155,10 +137,8 @@
                         </ComboBox>
 
                         <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Font size'}" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Text="{Binding FontSize.Text}" IsEnabled="{Binding FontSize.IsEnabled}" Tag="{Binding FontSize}"
-                                 ToolTip.Tip="{loc:T 'Font size'}" AutomationProperties.Name="{loc:T 'Font size'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
+                        <TextBox Grid.Row="1" Grid.Column="1" Classes="field px" Text="{Binding FontSize.Text}" IsEnabled="{Binding FontSize.IsEnabled}" Tag="{Binding FontSize}"
+                                 ToolTip.Tip="{loc:T 'Font size'}" AutomationProperties.Name="{loc:T 'Font size'}" />
 
                         <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="4">
                             <ToggleButton Classes="tool" IsChecked="{Binding IsBold}"
@@ -191,10 +171,8 @@
                                  ToolTip.Tip="{loc:T 'Line spacing'}" AutomationProperties.Name="{loc:T 'Line spacing'}" />
 
                         <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Text="{loc:T 'Letter spacing'}" />
-                        <TextBox Grid.Row="4" Grid.Column="1" Classes="field" Text="{Binding LetterSpacing.Text}" IsEnabled="{Binding LetterSpacing.IsEnabled}" Tag="{Binding LetterSpacing}"
-                                 ToolTip.Tip="{loc:T 'Letter spacing'}" AutomationProperties.Name="{loc:T 'Letter spacing'}">
-                            <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                        </TextBox>
+                        <TextBox Grid.Row="4" Grid.Column="1" Classes="field px" Text="{Binding LetterSpacing.Text}" IsEnabled="{Binding LetterSpacing.IsEnabled}" Tag="{Binding LetterSpacing}"
+                                 ToolTip.Tip="{loc:T 'Letter spacing'}" AutomationProperties.Name="{loc:T 'Letter spacing'}" />
                     </Grid>
                 </controls:CollapsibleSection>
 
@@ -303,11 +281,9 @@
                                       Click="OnStrokeNoneClick" AutomationProperties.Name="{loc:T 'No stroke'}" />
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="{loc:T 'Stroke width'}" />
-                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="field" Width="96" HorizontalAlignment="Left"
+                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="field px" Width="96" HorizontalAlignment="Left"
                                      Text="{Binding StrokeWidth.Text}" IsEnabled="{Binding StrokeWidth.IsEnabled}" Tag="{Binding StrokeWidth}"
-                                     AutomationProperties.Name="{loc:T 'Stroke width'}">
-                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                            </TextBox>
+                                     AutomationProperties.Name="{loc:T 'Stroke width'}" />
 
                             <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="2">
                                 <Button Classes="icon" IsEnabled="False" ToolTip.Tip="{loc:T 'Stroke cap'}" AutomationProperties.Name="{loc:T 'Stroke cap'}">
@@ -395,15 +371,11 @@
                     <StackPanel Margin="12,4,12,12" Spacing="8">
                         <Grid ColumnDefinitions="Auto,*,Auto,*">
                             <TextBlock Grid.Column="0" Classes="label" Text="X" Margin="0,0,6,0" />
-                            <TextBox Grid.Column="1" Classes="field" Text="{Binding NodeX.Text}" IsEnabled="{Binding NodeX.IsEnabled}" Tag="{Binding NodeX}"
-                                     AutomationProperties.Name="{loc:T 'Node X position'}">
-                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                            </TextBox>
+                            <TextBox Grid.Column="1" Classes="field px" Text="{Binding NodeX.Text}" IsEnabled="{Binding NodeX.IsEnabled}" Tag="{Binding NodeX}"
+                                     AutomationProperties.Name="{loc:T 'Node X position'}" />
                             <TextBlock Grid.Column="2" Classes="label" Text="Y" Margin="8,0,6,0" />
-                            <TextBox Grid.Column="3" Classes="field" Text="{Binding NodeY.Text}" IsEnabled="{Binding NodeY.IsEnabled}" Tag="{Binding NodeY}"
-                                     AutomationProperties.Name="{loc:T 'Node Y position'}">
-                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="px" /></TextBox.InnerRightContent>
-                            </TextBox>
+                            <TextBox Grid.Column="3" Classes="field px" Text="{Binding NodeY.Text}" IsEnabled="{Binding NodeY.IsEnabled}" Tag="{Binding NodeY}"
+                                     AutomationProperties.Name="{loc:T 'Node Y position'}" />
                         </Grid>
                         <StackPanel Spacing="8" IsVisible="{Binding ShowNodeTypeTools}">
                             <TextBlock Classes="label" Text="{loc:T 'Node type'}" />
