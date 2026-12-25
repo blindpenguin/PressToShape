@@ -116,11 +116,16 @@
                                     <Button Classes="swatchButton" ToolTip.Tip="{loc:T 'Color'}" AutomationProperties.Name="{loc:T 'Color'}">
                                         <Button.Flyout>
                                             <Flyout Placement="LeftEdgeAlignedTop" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
-                                                <ColorView IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
-                                                           ColorChanged="OnColorChanged" AutomationProperties.Name="{loc:T 'Color'}" />
+                                                <StackPanel Spacing="8">
+                                                    <ColorView x:Name="GeneratorColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="False"
+                                                               ColorChanged="OnColorChanged" AutomationProperties.Name="{loc:T 'Color'}" />
+                                                    <controls:HexColorBox Color="{Binding #GeneratorColorView.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
+                                                </StackPanel>
                                             </Flyout>
                                         </Button.Flyout>
-                                        <Border Classes="swatch" Background="{Binding Color.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                        <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}">
+                                            <Border CornerRadius="2" Background="{Binding Color.Color, Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                        </Border>
                                     </Button>
                                     <Button Classes="icon" Command="{Binding MoveUp}" ToolTip.Tip="{loc:T 'Move color up'}" AutomationProperties.Name="{loc:T 'Move color up'}">
                                         <materialIcons:MaterialIcon Kind="ArrowUp" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />

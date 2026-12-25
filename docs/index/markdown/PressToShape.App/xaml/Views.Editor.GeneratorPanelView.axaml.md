@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.GeneratorPanelView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:342 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:342)
+- `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:352 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:352)
 - `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:1)
 
 ## Bindings
@@ -101,50 +101,52 @@ Class: `PressToShape.App.Views.Editor.GeneratorPanelView`.
 - line 109: StackPanel.DataContext = Binding `Colors` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.Colors` (verified)
 - line 111: TextBlock.IsVisible = Binding `IsEmpty` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.IsEmpty` (verified)
 - line 112: ItemsControl.ItemsSource = Binding `Items` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Items` (verified)
-- line 123: Border.Background = Binding `Color.Color` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Color` (verified), converter x:Static local:CoreColorBrushConverter.Instance
-- line 125: Button.Command = Binding `MoveUp` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.MoveUp` (verified), command
-- line 128: Button.Command = Binding `MoveDown` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.MoveDown` (verified), command
-- line 131: Button.Command = Binding `Remove` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.Remove` (verified), command
-- line 139: Button.Command = Binding `AddCommand` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.AddCommand` (verified), command
-- line 140: Button.Command = Binding `CopyPaletteCommand` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.CopyPaletteCommand` (verified), command
-- line 144: ComboBox.ItemsSource = Binding `Targets` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Targets` (verified)
-- line 144: ComboBox.SelectedItem = Binding `Target` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Target` (verified)
-- line 148: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
-- line 153: ComboBox.ItemsSource = Binding `Modes` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Modes` (verified)
-- line 153: ComboBox.SelectedItem = Binding `Mode` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Mode` (verified)
-- line 157: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
-- line 166: controls:CollapsibleSection.IsExpanded = Binding `IsAdvancedExpanded` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.IsAdvancedExpanded` (verified)
-- line 169: ItemsControl.ItemsSource = Binding `Variations` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.Variations` (verified)
-- line 174: TextBlock.Text = Binding `Title` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Title` (verified)
-- line 175: TextBlock.Text = Binding `Unit` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Unit` (verified)
-- line 177: TextBox.IsEnabled = Binding `Random.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
-- line 177: TextBox.Tag = Binding `Random` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Random` (verified)
-- line 177: TextBox.Text = Binding `Random.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
-- line 178: TextBox.AutomationProperties.Name = Binding `RandomName` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.RandomName` (verified)
-- line 178: TextBox.ToolTip.Tip = Binding `RandomName` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.RandomName` (verified)
-- line 184: TextBlock.IsVisible = Binding `ShowJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ShowJitter` (verified)
-- line 185: TextBox.IsEnabled = Binding `PositionJitter.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
-- line 185: TextBox.Tag = Binding `PositionJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.PositionJitter` (verified)
-- line 185: TextBox.Text = Binding `PositionJitter.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
-- line 186: TextBox.IsVisible = Binding `ShowJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ShowJitter` (verified)
-- line 188: TextBox.IsEnabled = Binding `FlipShare.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
-- line 188: TextBox.Tag = Binding `FlipShare` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.FlipShare` (verified)
-- line 188: TextBox.Text = Binding `FlipShare.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
-- line 193: ComboBox.ItemsSource = Binding `Progressions` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.Progressions` (verified)
-- line 193: ComboBox.SelectedItem = Binding `ProgressBy` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ProgressBy` (verified)
-- line 197: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
-- line 202: ComboBox.ItemsSource = Binding `SourcePicks` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.SourcePicks` (verified)
-- line 202: ComboBox.SelectedItem = Binding `SourcePick` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.SourcePick` (verified)
-- line 206: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
+- line 122: controls:HexColorBox.Color = Binding `#GeneratorColorView.Color` -> `P:Avalonia.Controls.ColorView.Color` (verified), source ElementName=GeneratorColorView
+- line 127: Border.Background = Binding `Color.Color` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Color` (verified), converter x:Static local:CoreColorBrushConverter.Instance
+- line 130: Button.Command = Binding `MoveUp` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.MoveUp` (verified), command
+- line 133: Button.Command = Binding `MoveDown` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.MoveDown` (verified), command
+- line 136: Button.Command = Binding `Remove` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel.Remove` (verified), command
+- line 144: Button.Command = Binding `AddCommand` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.AddCommand` (verified), command
+- line 145: Button.Command = Binding `CopyPaletteCommand` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.CopyPaletteCommand` (verified), command
+- line 149: ComboBox.ItemsSource = Binding `Targets` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Targets` (verified)
+- line 149: ComboBox.SelectedItem = Binding `Target` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Target` (verified)
+- line 153: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
+- line 158: ComboBox.ItemsSource = Binding `Modes` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Modes` (verified)
+- line 158: ComboBox.SelectedItem = Binding `Mode` -> `P:PressToShape.App.ViewModels.Editor.GeneratorColorsViewModel.Mode` (verified)
+- line 162: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
+- line 171: controls:CollapsibleSection.IsExpanded = Binding `IsAdvancedExpanded` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.IsAdvancedExpanded` (verified)
+- line 174: ItemsControl.ItemsSource = Binding `Variations` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.Variations` (verified)
+- line 179: TextBlock.Text = Binding `Title` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Title` (verified)
+- line 180: TextBlock.Text = Binding `Unit` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Unit` (verified)
+- line 182: TextBox.IsEnabled = Binding `Random.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
+- line 182: TextBox.Tag = Binding `Random` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.Random` (verified)
+- line 182: TextBox.Text = Binding `Random.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
+- line 183: TextBox.AutomationProperties.Name = Binding `RandomName` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.RandomName` (verified)
+- line 183: TextBox.ToolTip.Tip = Binding `RandomName` -> `P:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel.RandomName` (verified)
+- line 189: TextBlock.IsVisible = Binding `ShowJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ShowJitter` (verified)
+- line 190: TextBox.IsEnabled = Binding `PositionJitter.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
+- line 190: TextBox.Tag = Binding `PositionJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.PositionJitter` (verified)
+- line 190: TextBox.Text = Binding `PositionJitter.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
+- line 191: TextBox.IsVisible = Binding `ShowJitter` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ShowJitter` (verified)
+- line 193: TextBox.IsEnabled = Binding `FlipShare.IsEnabled` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.IsEnabled` (verified)
+- line 193: TextBox.Tag = Binding `FlipShare` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.FlipShare` (verified)
+- line 193: TextBox.Text = Binding `FlipShare.Text` -> `P:PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Text` (verified)
+- line 198: ComboBox.ItemsSource = Binding `Progressions` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.Progressions` (verified)
+- line 198: ComboBox.SelectedItem = Binding `ProgressBy` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.ProgressBy` (verified)
+- line 202: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
+- line 207: ComboBox.ItemsSource = Binding `SourcePicks` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.SourcePicks` (verified)
+- line 207: ComboBox.SelectedItem = Binding `SourcePick` -> `P:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel.SourcePick` (verified)
+- line 211: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.ChoiceItem.Display` (verified)
 
 ## Resource references
 
-- line 126: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 126: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 129: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 129: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 132: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 132: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 126: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
+- line 131: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 131: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 134: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 134: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 137: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 137: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 
 ## Templates
 
@@ -152,14 +154,14 @@ Class: `PressToShape.App.Views.Editor.GeneratorPanelView`.
 - line 66: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
 - line 89: DataTemplate for `vm:GeneratorVariationViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`)
 - line 114: DataTemplate for `vm:GeneratorColorViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorColorViewModel`)
-- line 147: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
-- line 156: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
-- line 171: DataTemplate for `vm:GeneratorVariationViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`)
-- line 196: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
-- line 205: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
+- line 152: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
+- line 161: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
+- line 176: DataTemplate for `vm:GeneratorVariationViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`)
+- line 201: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
+- line 210: DataTemplate for `vm:ChoiceItem` (`T:PressToShape.App.ViewModels.Editor.ChoiceItem`)
 
 ## Event handlers
 
 - line 118: Flyout.Closed = `OnColorFlyoutClosed` -> `M:PressToShape.App.Views.Editor.GeneratorPanelView.OnColorFlyoutClosed(System.Object,System.EventArgs)` (verified)
 - line 118: Flyout.Opened = `OnColorFlyoutOpened` -> `M:PressToShape.App.Views.Editor.GeneratorPanelView.OnColorFlyoutOpened(System.Object,System.EventArgs)` (verified)
-- line 120: ColorView.ColorChanged = `OnColorChanged` -> `M:PressToShape.App.Views.Editor.GeneratorPanelView.OnColorChanged(System.Object,Avalonia.Controls.ColorChangedEventArgs)` (verified)
+- line 121: GeneratorColorView.ColorChanged = `OnColorChanged` -> `M:PressToShape.App.Views.Editor.GeneratorPanelView.OnColorChanged(System.Object,Avalonia.Controls.ColorChangedEventArgs)` (verified)

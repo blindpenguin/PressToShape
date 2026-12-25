@@ -43,7 +43,7 @@ public class LayersViewModelPathTests
     {
         var (_, list) = Create(null, Path());
 
-        Assert.Equal(["Layer", "Path"], list.Rows.Select(r => r.Name).ToArray());
+        Assert.Equal(["Layer", "Path 1"], list.Rows.Select(r => r.Name).ToArray());
     }
 
     [Fact]
@@ -59,11 +59,11 @@ public class LayersViewModelPathTests
     {
         var localizer = FakeLocalizer.Create("en", new Dictionary<string, string> { ["Path"] = "Pfad" });
         var (_, list) = Create(localizer, Path());
-        Assert.Equal("Path", list.Rows[1].Name);
+        Assert.Equal("Path 1", list.Rows[1].Name);
 
         localizer.SetLanguage("de");
 
-        Assert.Equal("Pfad", list.Rows[1].Name);
+        Assert.Equal("Pfad 1", list.Rows[1].Name);
     }
 
     [Fact]
@@ -106,7 +106,7 @@ public class LayersViewModelPathTests
         Assert.True(row.IsPath);
         Assert.False(row.IsRectangle);
         Assert.False(row.IsEllipse);
-        Assert.Equal("Path", row.Name);
+        Assert.Equal("Path 1", row.Name);
     }
 
     [Fact]

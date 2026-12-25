@@ -291,6 +291,40 @@ _(no documentation)_
 - `public void RemoveShapes_SomeContent_KeepsMaskGroup()` - _(no documentation)_
 - `public void RemoveShapes_MaskOfAnInnerMaskThatIsTheOuterMask_KeepsOuterMask()` - _(no documentation)_
 
+## ObjectNumberFieldTests (class)
+
+`public sealed class ObjectNumberFieldTests`
+
+Source: `tests/PressToShape.Core.Tests/ObjectNumberFieldTests.cs:10-61`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Number_Negative_Throws()` - _(no documentation)_
+- `public void ProjectFile_NumberedShape_KeepsItsNumber()` - _(no documentation)_
+- `public void ProjectFile_NegativeNumber_IsInvalid()` - _(no documentation)_
+- `public void Reidentify_Group_CopiesHaveNoNumbers()` - _(no documentation)_
+- `public void ObjectTypes_Group_TellsLiveFromPlain(bool live, ObjectType expected)` - _(no documentation)_
+
+## ObjectNumberingTests (class)
+
+`public sealed class ObjectNumberingTests`
+
+Source: `tests/PressToShape.Core.Tests/ObjectNumberingTests.cs:9-98`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_UnnumberedDocument_NumbersPerTypeBottomFirst()` - _(no documentation)_
+- `public void Apply_NewShape_GetsHighestPlusOne()` - _(no documentation)_
+- `public void Apply_ReorderedAndRebuiltShapes_KeepTheirNumbers()` - _(no documentation)_
+- `public void Apply_ChangedType_GetsTheNextNumberOfTheNewType()` - _(no documentation)_
+- `public void Apply_NewShapeWithATakenNumber_GetsAnotherOne()` - _(no documentation)_
+- `public void Apply_NothingToNumber_ReturnsTheSameInstance()` - _(no documentation)_
+- `public void Apply_ManyShapes_NumbersEachOnce()` - _(no documentation)_
+
 ## PaintTests (class)
 
 `public class PaintTests`

@@ -145,7 +145,7 @@ The floating bar of a generator. It reports its size and keeps its pointer input
 
 `public partial class GeneratorPanelView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11-46`
+Source: `src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml.cs:11-47`
 
 The settings of a generator in the Properties tab. The code-behind only forwards the pickers of the color list: their open, change and close. The number fields are handled by the Properties view around this one.
 
@@ -158,7 +158,7 @@ The settings of a generator in the Properties tab. The code-behind only forwards
 
 `public partial class GradientView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/GradientView.axaml.cs:10-43`
+Source: `src/PressToShape.App/Views/Editor/GradientView.axaml.cs:10-45`
 
 The gradient controls of the Properties tab. The code-behind only forwards the number fields and the stop's color picker.
 
@@ -168,6 +168,7 @@ The gradient controls of the Properties tab. The code-behind only forwards the n
 - `public GradientView()` - _(no documentation)_
 - `internal Button StopColorButton` _(generated)_ - _(no documentation)_
 - `internal ColorView StopColorView` _(generated)_ - _(no documentation)_
+- `internal HexColorBox StopHexBox` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## HistoryView (class)
@@ -297,7 +298,7 @@ _(no documentation)_
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-173`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-177`
 
 The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close, the pick, add-to-palette and recent-color buttons of the pickers, the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 
@@ -305,10 +306,12 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 
 - `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorView FillColorView` _(generated)_ - _(no documentation)_
+- `internal HexColorBox FillHexBox` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorView StrokeColorView` _(generated)_ - _(no documentation)_
-- `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
+- `internal HexColorBox StrokeHexBox` _(generated)_ - _(no documentation)_
+- `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 

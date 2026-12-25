@@ -116,7 +116,7 @@ public class PathEditorTextTests
 
         state.Undo();
 
-        Assert.Equal(text, state.Document.FindShape(text.Id)!.Shape);
+        Assert.Equal(text with { Number = 1 }, state.Document.FindShape(text.Id)!.Shape);
     }
 
     [Fact]

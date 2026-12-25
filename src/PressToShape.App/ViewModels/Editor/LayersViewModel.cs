@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -462,21 +463,8 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         {
             var hidden = hiddenAbove || !shape.IsVisible;
             var locked = lockedAbove || shape.IsLocked;
-            var type = shape switch
-            {
-                GroupShape { IsLive: true } => ObjectRowType.LiveShape,
-                GroupShape { Generator: not null } => ObjectRowType.Generator,
-                GroupShape { Mirror: not null } => ObjectRowType.Mirror,
-                GroupShape { Mask.Type: MaskType.Clipping } => ObjectRowType.ClippingMask,
-                GroupShape { Mask.Type: MaskType.Opacity } => ObjectRowType.OpacityMask,
-                GroupShape { Mask: not null } => ObjectRowType.ClipGroup,
-                GroupShape => ObjectRowType.Group,
-                EllipseShape => ObjectRowType.Ellipse,
-                PathShape => ObjectRowType.Path,
-                TextShape => ObjectRowType.Text,
-                _ => ObjectRowType.Rectangle,
-            };
-            rows.Add(new Described(shape.Id, type, depth, parentId, shape.Name.Length > 0 ? shape.Name : DefaultName(type), shape.Name, shape.IsVisible, shape.IsLocked, hidden, locked, shape.Id == maskId, shape.Id == baseId));
+            var type = RowTypeOf(ObjectTypes.Of(shape));
+            rows.Add(new Described(shape.Id, type, depth, parentId, shape.Name.Length > 0 ? shape.Name : NumberedName(type, shape.Number), shape.Name, shape.IsVisible, shape.IsLocked, hidden, locked, shape.Id == maskId, shape.Id == baseId));
             if (shape is GroupShape group)
             {
                 var isClipGroup = group.Mask?.Type == MaskType.Base;
@@ -485,6 +473,25 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
             }
         }
     }
+
+    private static ObjectRowType RowTypeOf(ObjectType type) => type switch
+    {
+        ObjectType.Ellipse => ObjectRowType.Ellipse,
+        ObjectType.Path => ObjectRowType.Path,
+        ObjectType.Text => ObjectRowType.Text,
+        ObjectType.Group => ObjectRowType.Group,
+        ObjectType.LiveShape => ObjectRowType.LiveShape,
+        ObjectType.Generator => ObjectRowType.Generator,
+        ObjectType.Mirror => ObjectRowType.Mirror,
+        ObjectType.ClippingMask => ObjectRowType.ClippingMask,
+        ObjectType.OpacityMask => ObjectRowType.OpacityMask,
+        ObjectType.ClipGroup => ObjectRowType.ClipGroup,
+        _ => ObjectRowType.Rectangle,
+    };
+
+    // An object that is still being drawn has no number yet.
+    private string NumberedName(ObjectRowType type, int number) =>
+        number == 0 ? DefaultName(type) : string.Create(CultureInfo.InvariantCulture, $"{DefaultName(type)} {number}");
 
     // The name of an object that has none. "Group" also is the command to group, which has another German text, so it has a context.
     private string DefaultName(ObjectRowType type) => type switch

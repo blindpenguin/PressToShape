@@ -27,7 +27,7 @@ public class MirrorEditorTests
         Assert.Equal(mirror.Id, state.SelectedShapeId);
         Assert.Null(state.EnteredGroupId);
         state.Undo();
-        Assert.Equal(square, Assert.Single(state.Document.Layers[0].Shapes));
+        Assert.Equal(square with { Number = 1 }, Assert.Single(state.Document.Layers[0].Shapes));
         Assert.False(state.CanUndo);
     }
 
@@ -96,7 +96,7 @@ public class MirrorEditorTests
 
         await fixture.Editor.ReleaseAsync();
 
-        Assert.Equal(MirrorFixture.Square, Assert.Single(fixture.Shapes));
+        Assert.Equal(MirrorFixture.Square with { Number = 1 }, Assert.Single(fixture.Shapes));
     }
 
     [Fact]

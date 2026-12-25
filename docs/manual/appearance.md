@@ -4,7 +4,9 @@ The **Appearance** section of the Properties panel sets **Fill**, **Stroke**, **
 
 ## Colors
 
-Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency), reuse one of the **Recent colors**, or use **Pick from canvas**.
+Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, or use **Pick from canvas**.
+
+A checkerboard behind a color means that it is partly or fully transparent.
 
 The **Palette** belongs to the document. **Add to palette** keeps the current color. Click a swatch to use it as fill, or `Shift`+click to use it as stroke.
 

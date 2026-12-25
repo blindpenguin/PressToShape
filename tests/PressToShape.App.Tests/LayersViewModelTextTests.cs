@@ -29,7 +29,7 @@ public class LayersViewModelTextTests
         var row = list.Rows.Single(r => r.Id == text.Id);
 
         Assert.Equal(ObjectRowType.Text, row.Type);
-        Assert.Equal("Text", row.Name);
+        Assert.Equal("Text 1", row.Name);
         Assert.True(row.IsText);
         Assert.False(row.IsRectangle);
         Assert.False(row.IsPath);
@@ -56,11 +56,11 @@ public class LayersViewModelTextTests
     {
         var localizer = FakeLocalizer.Create("en", new Dictionary<string, string> { ["Text"] = "Schrift" });
         var list = Create(localizer, Text());
-        Assert.Equal("Text", list.Rows[1].Name);
+        Assert.Equal("Text 1", list.Rows[1].Name);
 
         localizer.SetLanguage("de");
 
-        Assert.Equal("Schrift", list.Rows[1].Name);
+        Assert.Equal("Schrift 1", list.Rows[1].Name);
     }
 
     [Fact]
@@ -81,6 +81,6 @@ public class LayersViewModelTextTests
         var list = Create(null, new RectangleShape { Width = 1, Height = 1 }, new EllipseShape { Width = 1, Height = 1 });
 
         Assert.Equal([ObjectRowType.Layer, ObjectRowType.Ellipse, ObjectRowType.Rectangle], list.Rows.Select(r => r.Type).ToArray());
-        Assert.Equal(["Layer", "Ellipse", "Rectangle"], list.Rows.Select(r => r.Name).ToArray());
+        Assert.Equal(["Layer", "Ellipse 1", "Rectangle 1"], list.Rows.Select(r => r.Name).ToArray());
     }
 }

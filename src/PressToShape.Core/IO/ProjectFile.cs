@@ -243,6 +243,12 @@ public static partial class ProjectFile
             return null;
         }
 
+        if (dto.Number < 0)
+        {
+            failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A shape has a negative number.");
+            return null;
+        }
+
         if (!TryReadOperation(dto.Op, out var operation))
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "Unknown operation of a live shape child: " + dto.Op);
@@ -250,6 +256,11 @@ public static partial class ProjectFile
         }
 
         var shape = dto.Type == GroupType ? BuildGroup(dto, id, groupDepth, out failure) : BuildPlainShape(dto, id, out failure);
+        if (shape is not null && dto.Number is { } number)
+        {
+            shape = shape with { Number = number };
+        }
+
         return shape is null || operation == PathOperationType.Union ? shape : shape with { LiveOperation = operation };
     }
 
@@ -406,6 +417,7 @@ public static partial class ProjectFile
             Name = shape.Name.Length == 0 ? null : ReplaceLoneSurrogates(shape.Name),
             Visible = shape.IsVisible ? null : false,
             Locked = shape.IsLocked ? true : null,
+            Number = shape.Number == 0 ? null : shape.Number,
             Op = inLiveShape ? OperationToText(shape.LiveOperation) : null,
         };
 

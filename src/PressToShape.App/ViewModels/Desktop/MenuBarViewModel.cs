@@ -238,6 +238,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("Re_lease Generator"), command: generators.Release)),
             Submenu(N("Mi_rror"),
                 Item(N("_Mirror"), command: mirrors.Make),
+                Item(N("Mirror at _Center"), command: mirrors.MakeCentered),
                 Item(N("_Add to Mirror"), command: mirrors.Add),
                 Item(N("_Remove from Mirror"), command: mirrors.Remove),
                 Separator(),

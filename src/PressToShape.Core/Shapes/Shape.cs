@@ -20,6 +20,7 @@ public abstract record Shape
     private readonly Appearance _appearance = Appearance.Default;
     private readonly double _rotation;
     private readonly string _name = string.Empty;
+    private readonly int _number;
     private readonly PathOperationType _liveOperation = PathOperationType.Union;
 
     // Private protected, so only shape types inside Core exist.
@@ -86,6 +87,15 @@ public abstract record Shape
     {
         get => _name;
         init => _name = value ?? throw new ArgumentNullException(nameof(Name));
+    }
+
+    /// <summary>
+    /// Tells objects of one type apart, as in "Path 3". Never negative. 0 means not numbered yet, see <see cref="ObjectNumbering"/>.
+    /// </summary>
+    public int Number
+    {
+        get => _number;
+        init => _number = value >= 0 ? value : throw new ArgumentOutOfRangeException(nameof(Number), value, "The number must not be negative.");
     }
 
     /// <summary>Whether the object is shown. A hidden object is not drawn, not hit and not exported, and neither are the objects inside a hidden group.</summary>

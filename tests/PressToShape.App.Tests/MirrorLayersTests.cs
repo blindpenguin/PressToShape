@@ -20,7 +20,7 @@ public class MirrorLayersTests
 
         Assert.True(row.IsMirror);
         Assert.True(row.HasChildren);
-        Assert.Equal("Mirror", row.Name);
+        Assert.Equal("Mirror 1", row.Name);
     }
 
     [Fact]

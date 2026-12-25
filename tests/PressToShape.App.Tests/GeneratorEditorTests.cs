@@ -60,7 +60,7 @@ public class GeneratorEditorTests
         Assert.False(fixture.Editor.CanMake);
 
         fixture.State.Undo();
-        Assert.Equal(Square, Assert.Single(fixture.Shapes));
+        Assert.Equal(Square with { Number = 1 }, Assert.Single(fixture.Shapes));
         Assert.False(fixture.State.CanUndo);
     }
 
@@ -122,7 +122,7 @@ public class GeneratorEditorTests
         fixture.State.Undo();
         fixture.State.SetSelection([fixture.Generator.Id]);
         await fixture.Editor.ReleaseAsync();
-        Assert.Equal(Square, Assert.Single(fixture.Shapes));
+        Assert.Equal(Square with { Number = 1 }, Assert.Single(fixture.Shapes));
         Assert.Empty(fixture.Messages.Errors);
     }
 
@@ -136,7 +136,7 @@ public class GeneratorEditorTests
         await fixture.Editor.RemoveAsync();
 
         Assert.Null(fixture.State.EnteredGroupId);
-        Assert.Equal(Square, Assert.Single(fixture.Shapes));
+        Assert.Equal(Square with { Number = 1 }, Assert.Single(fixture.Shapes));
     }
 
     [Fact]

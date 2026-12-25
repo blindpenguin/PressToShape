@@ -92,12 +92,13 @@ public class ObjectEditorTests
         var state = new EditorState(document);
         state.SetSelection([a.Id, b.Id]);
         var editor = new ObjectEditor(state);
+        var before = state.Document;
 
         Assert.False(editor.CanGroup);
 
         editor.Group();
 
-        Assert.Same(document, state.Document);
+        Assert.Same(before, state.Document);
     }
 
     [Fact]

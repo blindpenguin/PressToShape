@@ -35,7 +35,7 @@ public class LiveShapeLayersTests
 
         var row = Row(f, f.Live.Id);
 
-        Assert.Equal("Live shape", row.Name);
+        Assert.Equal("Live shape 1", row.Name);
         Assert.True(row.IsLiveShape);
         Assert.False(row.IsGroup);
         Assert.True(row.HasChildren);
@@ -55,7 +55,7 @@ public class LiveShapeLayersTests
         var f = Create();
         f.List.SetExpanded(Row(f, f.Live.Id), true);
 
-        Assert.Equal(["Layer", "plain", "Live shape", "cutter", "base"], f.List.Rows.Select(r => r.Name));
+        Assert.Equal(["Layer", "plain", "Live shape 1", "cutter", "base"], f.List.Rows.Select(r => r.Name));
     }
 
     [Fact]

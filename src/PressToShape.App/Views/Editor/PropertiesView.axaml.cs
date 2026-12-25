@@ -36,6 +36,8 @@ public partial class PropertiesView : UserControl
         // Enter in a picker confirms its color. The picker raises no change when that is the color it already holds.
         FillColorView.AddHandler(KeyDownEvent, OnFillPickerKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
         StrokeColorView.AddHandler(KeyDownEvent, OnStrokePickerKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
+        FillHexBox.Chosen += (_, _) => Properties?.Fill.Choose(CoreColorConverter.ToCore(FillHexBox.Color));
+        StrokeHexBox.Chosen += (_, _) => Properties?.Stroke.Choose(CoreColorConverter.ToCore(StrokeHexBox.Color));
     }
 
     private void OnFillPickerKeyDown(object? sender, KeyEventArgs e)
@@ -67,6 +69,7 @@ public partial class PropertiesView : UserControl
 
     private void OnFillFlyoutClosed(object? sender, System.EventArgs e)
     {
+        FillHexBox.Commit();
         Properties?.Fill.EndEdit();
         CanvasFocus.RestoreAfterFlyout(FillSwatchButton);
     }
@@ -86,6 +89,7 @@ public partial class PropertiesView : UserControl
 
     private void OnStrokeFlyoutClosed(object? sender, System.EventArgs e)
     {
+        StrokeHexBox.Commit();
         Properties?.Stroke.EndEdit();
         CanvasFocus.RestoreAfterFlyout(StrokeSwatchButton);
     }

@@ -61,6 +61,12 @@ internal sealed class MirrorEditor
     public Task MakeAsync() =>
         CanMake ? ApplyAsync(MirrorOperations.Make(_state.Document, _state.SelectedShapeIds, _newId()), HistoryStepType.MakeMirror) : Task.CompletedTask;
 
+    /// <summary>Replaces the selected shapes with a mirror whose axis is in the middle of the artboard.</summary>
+    public Task MakeCenteredAsync() =>
+        CanMake
+            ? ApplyAsync(MirrorOperations.Make(_state.Document, _state.SelectedShapeIds, _newId(), _state.ArtboardWidth / 2), HistoryStepType.MakeMirror)
+            : Task.CompletedTask;
+
     /// <summary>Moves the selected shapes into the selected mirror.</summary>
     public Task AddAsync() =>
         CanAdd && AddPlan() is { } plan

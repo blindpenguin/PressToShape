@@ -6,6 +6,7 @@ namespace PressToShape.App.ViewModels.Editor;
 /// <summary>What the items of the Mirror menu do. A command is disabled while it cannot run.</summary>
 internal sealed record MirrorMenuCommands(
     ICommand Make,
+    ICommand MakeCentered,
     ICommand Add,
     ICommand Remove,
     ICommand SwapFirst,
@@ -19,6 +20,6 @@ internal sealed record MirrorMenuCommands(
     private static MirrorMenuCommands CreateDisabled()
     {
         ICommand None() => new RelayCommand(() => { }, () => false);
-        return new MirrorMenuCommands(None(), None(), None(), None(), None(), None(), None());
+        return new MirrorMenuCommands(None(), None(), None(), None(), None(), None(), None(), None());
     }
 }

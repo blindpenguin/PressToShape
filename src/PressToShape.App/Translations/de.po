@@ -1646,6 +1646,9 @@ msgstr "Sp_iegeln"
 msgid "_Mirror"
 msgstr "_Spiegeln"
 
+msgid "Mirror at _Center"
+msgstr "An der _Mitte spiegeln"
+
 msgid "_Add to Mirror"
 msgstr "Zur Spiegelung _hinzufügen"
 
@@ -1774,3 +1777,6 @@ msgstr "Über PressToShape"
 
 msgid "User _Manual"
 msgstr "Benutzer_handbuch"
+
+msgid "Hex color"
+msgstr "Hex-Farbe"

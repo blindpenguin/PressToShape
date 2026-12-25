@@ -16,7 +16,7 @@ public partial class GeneratorPanelView : UserControl
 
     private void OnColorFlyoutOpened(object? sender, System.EventArgs e)
     {
-        if (sender is Flyout { Content: ColorView view } && FieldOf(view) is { } field)
+        if (sender is Flyout { Content: Panel { Children: [ColorView view, ..] } } && FieldOf(view) is { } field)
         {
             view.Color = CoreColorConverter.ToAvalonia(field.Color);
             field.BeginEdit();
@@ -25,8 +25,9 @@ public partial class GeneratorPanelView : UserControl
 
     private void OnColorFlyoutClosed(object? sender, System.EventArgs e)
     {
-        if (sender is Flyout { Content: ColorView view })
+        if (sender is Flyout { Content: Panel { Children: [ColorView view, HexColorBox box] } })
         {
+            box.Commit();
             FieldOf(view)?.EndEdit();
         }
 

@@ -305,12 +305,58 @@ The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror). Every 
 
 **Members**
 
-- `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId)` - Replaces the shapes with one mirror that has them as its sources, lowest first, at the place of the lowest one. Its axis is vertical on the right edge of the shapes, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a mirror or hold one, or be inside a live shape, a generator or a mirror.
+- `public PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId, double? axisX = null)` - Replaces the shapes with one mirror that has them as its sources, lowest first, at the place of the lowest one. Its axis is vertical at axisX, or on the right edge of the shapes without one, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a mirror or hold one, or be inside a live shape, a generator or a mirror.
 - `public PathOperationResult Add(Document document, Guid mirrorId, IReadOnlyList<Guid> ids)` - Moves shapes into a mirror as its top sources, in their stacking order. The shapes follow the rules of PressToShape.Core.Documents.MirrorOperations.Make.
 - `public PathOperationResult Remove(Document document, Guid sourceId)` - Takes a source out of its mirror. It goes directly above the mirror. With the last source the mirror goes.
 - `public PathOperationResult SetSettings(Document document, Guid mirrorId, MirrorSettings settings)` - Gives a mirror new settings. The same settings give the same document.
 - `public PathOperationResult Expand(Document document, Guid mirrorId, Func<Guid> newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces a mirror with a normal group of ordinary shapes that look like its result. The group keeps the id, name and flags of the mirror, and the opacity of the mirror is multiplied into each shape. Without a shape the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
 - `public PathOperationResult Release(Document document, Guid mirrorId)` - Replaces a mirror with its sources, unchanged, at the same place.
+
+## ObjectNumbering (class)
+
+`public static class ObjectNumbering`
+
+Source: `src/PressToShape.Core/Documents/ObjectNumbering.cs:10-123`
+
+Gives every object of a document a number that tells it apart from the others of its type.
+
+**Members**
+
+- `public Document Apply(Document? before, Document after)` - Numbers after, the document that follows before. An object of before keeps its number as long as its type stays. Any other object keeps the number it has, unless another object of its type has it. An object without a number gets the highest of its type plus one, bottom first. Returns after itself if nothing changes.
+
+## ObjectType (enum)
+
+`public enum ObjectType`
+
+Source: `src/PressToShape.Core/Documents/ObjectType.cs:8-21`
+
+What the user sees an object as. Objects are numbered per type.
+
+**Members**
+
+- `public Rectangle` - _(no documentation)_
+- `public Ellipse` - _(no documentation)_
+- `public Path` - _(no documentation)_
+- `public Text` - _(no documentation)_
+- `public Group` - _(no documentation)_
+- `public LiveShape` - _(no documentation)_
+- `public Generator` - _(no documentation)_
+- `public Mirror` - _(no documentation)_
+- `public ClippingMask` - _(no documentation)_
+- `public OpacityMask` - _(no documentation)_
+- `public ClipGroup` - _(no documentation)_
+
+## ObjectTypes (class)
+
+`public static class ObjectTypes`
+
+Source: `src/PressToShape.Core/Documents/ObjectType.cs:24-44`
+
+Tells the PressToShape.Core.Documents.ObjectType of a shape.
+
+**Members**
+
+- `public ObjectType Of(Shape shape)` - _(no documentation)_
 
 ## PathOperationFailure (enum)
 
@@ -427,7 +473,7 @@ The one place that walks nested shapes. All results are new values, the input is
 - `public ImmutableArray<Shape> Replace(ImmutableArray<Shape> shapes, IReadOnlyDictionary<Guid, Shape> replacements, ref int replaced)` - Replaces every shape whose id is a key of replacements, anywhere in the list. Ancestors are rebuilt, so their boxes are right. Shapes inside a replaced shape are not visited. Counts the replaced shapes in replaced.
 - `public ImmutableArray<Shape> Map(ImmutableArray<Shape> shapes, Func<Shape, Shape> change)` - Applies change to every shape and group in the list, children before the group around them. A change that returns its input leaves it alone. Returns the same array if nothing changes.
 - `public ImmutableArray<Shape> Remove(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched)` - Removes the shapes with these ids, anywhere in the list. A group that loses its last child is removed too, and the boxes of the other ancestors are updated. Counts in matched how many of the ids were found, descendants of a removed group included.
-- `public Shape Reidentify(Shape shape, Func<Guid> newId)` - A copy of the shape and everything below it, each with a new id from newId.
+- `public Shape Reidentify(Shape shape, Func<Guid> newId)` - A copy of the shape and everything below it, each with a new id from newId and not numbered.
 - `public Shape Translate(Shape shape, double dx, double dy)` - A copy of the shape moved by the distance. A group moves all its leaves.
 - `public bool IsMaskObject(Found found)` - Whether the shape is the mask of a mask group or the base of a clip group, which keeps its place and its role.
 - `public int Depth(Shape shape)` - The number of group levels below and including this shape: 0 for a plain shape, 1 for a group of plain shapes.

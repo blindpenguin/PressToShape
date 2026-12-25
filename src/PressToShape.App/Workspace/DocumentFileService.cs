@@ -143,7 +143,7 @@ internal sealed class DocumentFileService
         }
 
         _state.ReplaceDocument(document);
-        _session.Reset(null, document);
+        _session.Reset(null, _state.Document);
         ReleaseUnlessCurrent(previous);
         _fitToWindow();
     }
@@ -316,7 +316,7 @@ internal sealed class DocumentFileService
         }
 
         _state.ReplaceDocument(document);
-        _session.Reset(path, document, hash);
+        _session.Reset(path, _state.Document, hash);
         _recent.Add(path);
         _fitToWindow();
         return true;

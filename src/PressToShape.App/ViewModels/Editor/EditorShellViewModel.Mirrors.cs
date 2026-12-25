@@ -13,6 +13,9 @@ internal partial class EditorShellViewModel
     [RelayCommand(CanExecute = nameof(CanMakeMirror))]
     private Task MakeMirror() => WithSelectTool(Mirrors.MakeAsync);
 
+    [RelayCommand(CanExecute = nameof(CanMakeMirror))]
+    private Task MakeCenteredMirror() => WithSelectTool(Mirrors.MakeCenteredAsync);
+
     [RelayCommand(CanExecute = nameof(CanAddToMirror))]
     private Task AddToMirror() => WithSelectTool(Mirrors.AddAsync);
 
@@ -50,6 +53,7 @@ internal partial class EditorShellViewModel
     private void NotifyMirrorCommands()
     {
         MakeMirrorCommand.NotifyCanExecuteChanged();
+        MakeCenteredMirrorCommand.NotifyCanExecuteChanged();
         AddToMirrorCommand.NotifyCanExecuteChanged();
         RemoveFromMirrorCommand.NotifyCanExecuteChanged();
         SwapMirrorFirstCommand.NotifyCanExecuteChanged();

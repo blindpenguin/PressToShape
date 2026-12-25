@@ -336,6 +336,7 @@ Autosave and recovery of the shell.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
+- `public IAsyncRelayCommand MakeCenteredMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror.
 - `public IAsyncRelayCommand MakeClipGroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup.
 - `public IAsyncRelayCommand MakeClippingMaskCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClippingMask`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClippingMask.
 - `public IAsyncRelayCommand MakeGeneratorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeGenerator`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeGenerator.
@@ -887,7 +888,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:23-504`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:24-511`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -1006,14 +1007,15 @@ The settings of the one selected mask group in the Properties tab. Every change 
 
 `internal sealed record MirrorMenuCommands : IEquatable<MirrorMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/MirrorMenuCommands.cs:7-24`
+Source: `src/PressToShape.App/ViewModels/Editor/MirrorMenuCommands.cs:7-25`
 
 What the items of the Mirror menu do. A command is disabled while it cannot run.
 
 **Members**
 
-- `public MirrorMenuCommands(ICommand Make, ICommand Add, ICommand Remove, ICommand SwapFirst, ICommand SwapSecond, ICommand Expand, ICommand Release)` - What the items of the Mirror menu do. A command is disabled while it cannot run.
+- `public MirrorMenuCommands(ICommand Make, ICommand MakeCentered, ICommand Add, ICommand Remove, ICommand SwapFirst, ICommand SwapSecond, ICommand Expand, ICommand Release)` - What the items of the Mirror menu do. A command is disabled while it cannot run.
 - `public ICommand Make { get; init; }` - _(no documentation)_
+- `public ICommand MakeCentered { get; init; }` - _(no documentation)_
 - `public ICommand Add { get; init; }` - _(no documentation)_
 - `public ICommand Remove { get; init; }` - _(no documentation)_
 - `public ICommand SwapFirst { get; init; }` - _(no documentation)_

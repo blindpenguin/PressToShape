@@ -23,13 +23,15 @@ internal sealed class GradientStopBar : Control
 
     public static readonly StyledProperty<IBrush?> SelectedOutlineProperty = AvaloniaProperty.Register<GradientStopBar, IBrush?>(nameof(SelectedOutline));
 
+    public static readonly StyledProperty<IBrush?> CheckerProperty = AvaloniaProperty.Register<GradientStopBar, IBrush?>(nameof(Checker));
+
     private GradientViewModel? _viewModel;
     private bool _dragging;
 
     static GradientStopBar()
     {
         FocusableProperty.OverrideDefaultValue<GradientStopBar>(true);
-        AffectsRender<GradientStopBar>(StopSizeProperty, OutlineProperty, SelectedOutlineProperty);
+        AffectsRender<GradientStopBar>(StopSizeProperty, OutlineProperty, SelectedOutlineProperty, CheckerProperty);
     }
 
     /// <summary>The diameter of a stop.</summary>
@@ -49,6 +51,13 @@ internal sealed class GradientStopBar : Control
     {
         get => GetValue(SelectedOutlineProperty);
         set => SetValue(SelectedOutlineProperty, value);
+    }
+
+    /// <summary>Drawn behind the gradient and the stops, so that transparent colors show as such.</summary>
+    public IBrush? Checker
+    {
+        get => GetValue(CheckerProperty);
+        set => SetValue(CheckerProperty, value);
     }
 
     // The bar leaves half a stop at each end, so the outer stops are not cut off.
@@ -73,16 +82,19 @@ internal sealed class GradientStopBar : Control
             startPoint: new RelativePoint(0, 0, RelativeUnit.Relative),
             endPoint: new RelativePoint(1, 0, RelativeUnit.Relative));
         var bar = new Rect(StopSize / 2, (Bounds.Height - StopSize) / 2, BarWidth, StopSize);
+        context.DrawRectangle(Checker, null, bar);
         context.DrawRectangle(brush, new Pen(Outline), bar);
 
         for (var i = 0; i < viewModel.Stops.Length; i++)
         {
             var selected = i == viewModel.SelectedStop;
             var stop = viewModel.Stops[i];
+            var center = new Point(XOf(stop.Position), Bounds.Height / 2);
+            context.DrawEllipse(Checker, null, center, StopSize / 2 + 1, StopSize / 2 + 1);
             context.DrawEllipse(
                 new ImmutableSolidColorBrush(DocumentCanvasControl.ToAvalonia(stop.Color)),
                 new Pen(selected ? SelectedOutline : Outline, selected ? 3 : 1),
-                new Point(XOf(stop.Position), Bounds.Height / 2),
+                center,
                 StopSize / 2 + 1,
                 StopSize / 2 + 1);
         }

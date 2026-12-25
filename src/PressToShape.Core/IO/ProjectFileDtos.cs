@@ -67,6 +67,10 @@ internal sealed class ShapeDto
 
     [JsonPropertyName("id")] public string? Id { get; set; }
 
+    [JsonPropertyName("number")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Number { get; set; }
+
     [JsonPropertyName("x")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? X { get; set; }

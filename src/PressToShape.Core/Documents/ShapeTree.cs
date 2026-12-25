@@ -92,7 +92,7 @@ internal static partial class ShapeTree
     public static ImmutableArray<Shape> Remove(ImmutableArray<Shape> shapes, IReadOnlySet<Guid> ids, ref int matched) =>
         RemoveIn(shapes, ids, ref matched, 0);
 
-    /// <summary>A copy of the shape and everything below it, each with a new id from <paramref name="newId"/>.</summary>
+    /// <summary>A copy of the shape and everything below it, each with a new id from <paramref name="newId"/> and not numbered.</summary>
     public static Shape Reidentify(Shape shape, Func<Guid> newId)
     {
         ArgumentNullException.ThrowIfNull(shape);
@@ -338,12 +338,12 @@ internal static partial class ShapeTree
     {
         if (shape is not GroupShape group)
         {
-            return shape with { Id = newId() };
+            return shape with { Id = newId(), Number = 0 };
         }
 
         CheckDepth(depth + 1);
         var children = group.Children.Select(child => ReidentifyIn(child, newId, depth + 1)).ToImmutableArray();
-        return group with { Id = newId(), Children = children };
+        return group with { Id = newId(), Number = 0, Children = children };
     }
 
     private static Shape TranslateIn(Shape shape, double dx, double dy, int depth)

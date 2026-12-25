@@ -148,6 +148,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ReleaseGeneratorCommand);
         MirrorCommands = new MirrorMenuCommands(
             MakeMirrorCommand,
+            MakeCenteredMirrorCommand,
             AddToMirrorCommand,
             RemoveFromMirrorCommand,
             SwapMirrorFirstCommand,

@@ -6,6 +6,8 @@ A mirror draws your shapes together with their reflection, and both update while
 2. Choose **Mirror > Mirror**. A vertical axis appears on the right edge of the selection.
 3. Drag the handles on the dashed axis to move or turn it. `Shift` turns in steps of 15 degrees.
 
+For a pair, such as two eyes, draw one of them and choose **Mirror > Mirror at Center**. The axis is then in the middle of the artboard.
+
 ![The balloon is a mirror: only one half is drawn, the other is its reflection](images/mirrors.png)
 
 ## Settings

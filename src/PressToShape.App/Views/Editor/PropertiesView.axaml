@@ -206,8 +206,9 @@
                                 <Button.Flyout>
                                     <Flyout Placement="LeftEdgeAlignedTop" Opened="OnFillFlyoutOpened" Closed="OnFillFlyoutClosed">
                                         <StackPanel Spacing="8">
-                                            <ColorView x:Name="FillColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
+                                            <ColorView x:Name="FillColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="False"
                                                        ColorChanged="OnFillColorChanged" AutomationProperties.Name="{loc:T 'Fill color'}" />
+                                            <controls:HexColorBox x:Name="FillHexBox" Color="{Binding #FillColorView.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <Button Content="{loc:T 'Add to palette'}" Click="OnFillAddToPaletteClick" />
                                                 <Button Content="{loc:T 'Pick from canvas'}" Click="OnFillPickClick" />
@@ -220,7 +221,9 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="coreShapes:Color">
                                                         <Button Classes="swatchButton" Click="OnFillRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
-                                                            <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                            <Border Classes="smallSwatch" Background="{DynamicResource CheckerboardBrush}">
+                                                                <Border CornerRadius="2" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                            </Border>
                                                         </Button>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
@@ -229,8 +232,9 @@
                                     </Flyout>
                                 </Button.Flyout>
                                 <Panel>
-                                    <Border Classes="swatch" Background="{Binding Fill.Paint, Converter={x:Static local:PaintBrushConverter.Instance}}"
-                                            IsVisible="{Binding Fill.HasColor}" />
+                                    <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Fill.HasColor}">
+                                        <Border CornerRadius="2" Background="{Binding Fill.Paint, Converter={x:Static local:PaintBrushConverter.Instance}}" />
+                                    </Border>
                                     <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Fill.HasColor}">
                                         <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Fill.IsMixed}" />
                                     </Border>
@@ -246,8 +250,9 @@
                                 <Button.Flyout>
                                     <Flyout Placement="LeftEdgeAlignedTop" Opened="OnStrokeFlyoutOpened" Closed="OnStrokeFlyoutClosed">
                                         <StackPanel Spacing="8">
-                                            <ColorView x:Name="StrokeColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="True" HexInputAlphaPosition="Trailing"
+                                            <ColorView x:Name="StrokeColorView" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="False"
                                                        ColorChanged="OnStrokeColorChanged" AutomationProperties.Name="{loc:T 'Stroke color'}" />
+                                            <controls:HexColorBox x:Name="StrokeHexBox" Color="{Binding #StrokeColorView.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <Button Content="{loc:T 'Add to palette'}" Click="OnStrokeAddToPaletteClick" />
                                                 <Button Content="{loc:T 'Pick from canvas'}" Click="OnStrokePickClick" />
@@ -260,7 +265,9 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="coreShapes:Color">
                                                         <Button Classes="swatchButton" Click="OnStrokeRecentClick" ToolTip.Tip="{loc:T 'Recent colors'}" AutomationProperties.Name="{loc:T 'Recent colors'}">
-                                                            <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                            <Border Classes="smallSwatch" Background="{DynamicResource CheckerboardBrush}">
+                                                                <Border CornerRadius="2" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                                            </Border>
                                                         </Button>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
@@ -269,8 +276,9 @@
                                     </Flyout>
                                 </Button.Flyout>
                                 <Panel>
-                                    <Border Classes="swatch" Background="{Binding Stroke.Paint, Converter={x:Static local:PaintBrushConverter.Instance}}"
-                                            IsVisible="{Binding Stroke.HasColor}" />
+                                    <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Stroke.HasColor}">
+                                        <Border CornerRadius="2" Background="{Binding Stroke.Paint, Converter={x:Static local:PaintBrushConverter.Instance}}" />
+                                    </Border>
                                     <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Stroke.HasColor}">
                                         <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Stroke.IsMixed}" />
                                     </Border>
@@ -317,7 +325,9 @@
                                                     <MenuItem Header="{loc:T 'Remove swatch'}" Click="OnRemoveSwatchClick" />
                                                 </ContextMenu>
                                             </Button.ContextMenu>
-                                            <Border Classes="smallSwatch" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                            <Border Classes="smallSwatch" Background="{DynamicResource CheckerboardBrush}">
+                                                <Border CornerRadius="2" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                            </Border>
                                         </Button>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

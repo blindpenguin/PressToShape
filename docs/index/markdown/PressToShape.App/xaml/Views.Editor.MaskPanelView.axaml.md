@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.MaskPanelView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:346 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:346)
+- `T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:356 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:356)
 - `T:PressToShape.App.ViewModels.Editor.MaskPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/MaskPanelView.axaml:1)
 
 ## Bindings

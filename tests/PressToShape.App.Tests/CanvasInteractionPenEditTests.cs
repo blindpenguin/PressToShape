@@ -130,7 +130,7 @@ public class CanvasInteractionPenEditTests
         Click(interaction, 50, 150);
         interaction.DiscardPen();
 
-        Assert.Equal(path, Only(state));
+        Assert.Equal(path with { Number = 1 }, Only(state));
         Assert.Equal(steps, state.History.Steps.Count);
         Assert.Null(state.PenContinuedId);
     }
@@ -144,7 +144,7 @@ public class CanvasInteractionPenEditTests
         Click(interaction, 100, 100);
         interaction.FinishPen();
 
-        Assert.Equal(path, Only(state));
+        Assert.Equal(path with { Number = 1 }, Only(state));
         Assert.Equal(steps, state.History.Steps.Count);
     }
 
@@ -353,7 +353,7 @@ public class CanvasInteractionPenEditTests
         Click(interaction, 50, 1);
         state.Undo();
 
-        Assert.Equal(path, Only(state));
+        Assert.Equal(path with { Number = 1 }, Only(state));
     }
 
     [Fact]

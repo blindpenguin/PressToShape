@@ -1069,6 +1069,19 @@ The handles around a selection. The eight resize handles sit on the frame, Press
 - `public Left` - _(no documentation)_
 - `public Rotate` - _(no documentation)_
 
+## HexColor (class)
+
+`internal static class HexColor`
+
+Source: `src/PressToShape.App/Workspace/HexColor.cs:9-33`
+
+A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
+
+**Members**
+
+- `public bool TryParse(string? text, out Color color)` - _(no documentation)_
+- `public string Format(Color color)` - "#RRGGBB", or "#RRGGBBAA" if the color is not opaque.
+
 ## HistoryStepNames (class)
 
 `internal static class HistoryStepNames`
@@ -1352,7 +1365,7 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask) for t
 
 `internal sealed class MirrorEditor`
 
-Source: `src/PressToShape.App/Workspace/MirrorEditor.cs:19-166`
+Source: `src/PressToShape.App/Workspace/MirrorEditor.cs:19-172`
 
 The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror) for the selection, and the changes of their settings. Each success is one history step. A command that cannot run has its Can... property false, a command that fails tells the user and changes nothing.
 
@@ -1366,6 +1379,7 @@ The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror) for the
 - `public bool CanSwapSecond { get; }` - Whether the selected mirror has a second axis whose side can be swapped.
 - `public GroupShape? Selected { get; }` - The one selected mirror that is shown and not locked, or null.
 - `public Task MakeAsync()` - Replaces the selected shapes with a mirror.
+- `public Task MakeCenteredAsync()` - Replaces the selected shapes with a mirror whose axis is in the middle of the artboard.
 - `public Task AddAsync()` - Moves the selected shapes into the selected mirror.
 - `public Task RemoveAsync()` - Moves the selected sources out of their mirrors. They stay selected.
 - `public Task ExpandAsync()` - Replaces the selected mirror with a group of its result.

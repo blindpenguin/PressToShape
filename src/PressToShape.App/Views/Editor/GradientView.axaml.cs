@@ -12,6 +12,7 @@ public partial class GradientView : UserControl
     public GradientView()
     {
         InitializeComponent();
+        StopHexBox.Chosen += (_, _) => Gradient?.StopColor.Choose(CoreColorConverter.ToCore(StopHexBox.Color));
         NumberFieldBehavior.Attach(this);
     }
 
@@ -28,6 +29,7 @@ public partial class GradientView : UserControl
 
     private void OnStopFlyoutClosed(object? sender, EventArgs e)
     {
+        StopHexBox.Commit();
         Gradient?.StopColor.EndEdit();
         CanvasFocus.RestoreAfterFlyout(StopColorButton);
     }

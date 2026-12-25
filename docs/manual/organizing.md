@@ -4,6 +4,8 @@
 
 The **Layers** tab lists the layers and the objects in them, topmost first. You can show, hide and lock each layer and object, rename by double-clicking, and drag rows to reorder them.
 
+An object is called by its type and a number, such as **Path 3**. A name you type replaces this; clear the name to get the number back.
+
 The buttons above the list add, duplicate, delete, move and merge layers; the **Layer** menu has the same commands. Drop selected objects on another layer to move them there.
 
 ## Groups

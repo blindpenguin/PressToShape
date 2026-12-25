@@ -93,7 +93,7 @@ public class ClipGroupEditingTests
         var rows = layers.Rows.Where(row => !row.IsLayer).ToList();
 
         Assert.True(rows[0].IsClipGroup);
-        Assert.Equal("Clip Group", rows[0].Name);
+        Assert.Equal("Clip Group 1", rows[0].Name);
         Assert.Equal(_base.Id, rows.Single(row => row.IsBase).Id);
         Assert.DoesNotContain(rows, row => row.IsMask);
     }

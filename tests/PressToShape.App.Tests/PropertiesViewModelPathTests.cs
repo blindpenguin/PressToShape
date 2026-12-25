@@ -221,7 +221,7 @@ public class PropertiesViewModelPathTests
         f.Properties.ClosePathCommand.Execute(null);
 
         Assert.True(((PathShape)f.Get(path)).SubPaths[0].IsClosed);
-        Assert.Equal(rectangle, f.Get(rectangle));
+        Assert.Equal(rectangle with { Number = 1 }, f.Get(rectangle));
     }
 
     [Fact]

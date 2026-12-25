@@ -80,6 +80,15 @@
             <SolidColorBrush x:Key="RingCenterBrush">#F0202026</SolidColorBrush>
             <SolidColorBrush x:Key="RingIconBrush">#E8E8EE</SolidColorBrush>
             <SolidColorBrush x:Key="RingIconUnavailableBrush">#5E5E6B</SolidColorBrush>
+            <!-- Behind a color that may be transparent. -->
+            <DrawingBrush x:Key="CheckerboardBrush" TileMode="Tile" DestinationRect="0,0,8,8">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#B4B4BC" Geometry="M0,0 H8 V8 H0 Z" />
+                        <GeometryDrawing Brush="#7C7C86" Geometry="M0,0 H4 V4 H0 Z M4,4 H8 V8 H4 Z" />
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="Light">
@@ -154,6 +163,15 @@
             <SolidColorBrush x:Key="RingCenterBrush">#F0FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="RingIconBrush">#1E1E26</SolidColorBrush>
             <SolidColorBrush x:Key="RingIconUnavailableBrush">#A8A8B5</SolidColorBrush>
+            <!-- Behind a color that may be transparent. -->
+            <DrawingBrush x:Key="CheckerboardBrush" TileMode="Tile" DestinationRect="0,0,8,8">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H8 V8 H0 Z" />
+                        <GeometryDrawing Brush="#CBCBD1" Geometry="M0,0 H4 V4 H0 Z M4,4 H8 V8 H4 Z" />
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>

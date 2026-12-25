@@ -22,7 +22,7 @@ public class GeneratorLayersTests
 
         var row = list.Rows.Single(r => r.Id == generator.Id);
 
-        Assert.Equal("Generator", row.Name);
+        Assert.Equal("Generator 1", row.Name);
         Assert.True(row.IsGenerator);
         Assert.True(row.HasChildren);
         Assert.False(editor.CanUngroup);

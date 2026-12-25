@@ -96,7 +96,7 @@ public class LayersViewTests
 
         var group = list.Rows.Single(r => r.IsGroup);
         Assert.DoesNotContain("a", Texts(view));
-        Assert.Contains("Group", Texts(view));
+        Assert.Contains("Group 1", Texts(view));
 
         list.SetExpanded(group, true);
         Dispatcher.UIThread.RunJobs();

@@ -31,7 +31,7 @@ internal sealed partial class EditorState : ObservableObject
     {
         Snapping = snapping ?? SnapPreferences.InMemory();
         Align = align ?? AlignPreferences.InMemory();
-        Document = document ?? Document.Create(string.Empty);
+        Document = ObjectNumbering.Apply(null, document ?? Document.Create(string.Empty));
         ActiveLayerId = Document.Layers[^1].Id;
         History = new DocumentHistory(Document);
     }
@@ -161,6 +161,7 @@ internal sealed partial class EditorState : ObservableObject
         }
 
         RememberSelection();
+        after = ObjectNumbering.Apply(Document, after);
         Document = after;
         if (extend ? History.RecordOrExtend(type, after) : History.Record(type, after))
         {
@@ -182,6 +183,7 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Records the current document as one step, if it differs from the last recorded one.</summary>
     public void Commit(HistoryStepType type)
     {
+        Document = ObjectNumbering.Apply(History.Current, Document);
         if (History.Record(type, Document))
         {
             RaiseHistoryChanged();
@@ -193,7 +195,7 @@ internal sealed partial class EditorState : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(document);
 
-        Document = document;
+        Document = document = ObjectNumbering.Apply(null, document);
 
         // A new or opened document is unrelated to the old one, so the top layer is active, as at the start.
         ActiveLayerId = document.Layers[^1].Id;

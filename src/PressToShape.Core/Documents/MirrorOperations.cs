@@ -19,10 +19,10 @@ public static class MirrorOperations
 
     /// <summary>
     /// Replaces the shapes with one mirror that has them as its sources, lowest first, at the place of the lowest one. Its axis is vertical
-    /// on the right edge of the shapes, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a
+    /// at <paramref name="axisX"/>, or on the right edge of the shapes without one, and it joins the halves. The shapes must be visible and not locked, none may be a generator or a
     /// mirror or hold one, or be inside a live shape, a generator or a mirror.
     /// </summary>
-    public static PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId)
+    public static PathOperationResult Make(Document document, IReadOnlyList<Guid> ids, Guid newId, double? axisX = null)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(ids);
@@ -41,7 +41,7 @@ public static class MirrorOperations
         var boxes = shapes.Select(shape => shape.RotatedBounds).ToList();
         var settings = new MirrorSettings
         {
-            X = boxes.Max(box => box.X + box.Width),
+            X = axisX ?? boxes.Max(box => box.X + box.Width),
             Y = (boxes.Min(box => box.Y) + boxes.Max(box => box.Y + box.Height)) / 2,
         };
         settings = settings with { Keep1 = MirrorGeometry.LargerSide(shapes, MirrorAxis.Of(settings, 0)) };

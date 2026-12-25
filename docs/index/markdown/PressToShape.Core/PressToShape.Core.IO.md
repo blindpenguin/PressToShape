@@ -36,7 +36,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:267-274`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:271-278`
 
 _(no documentation)_
 
@@ -50,7 +50,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:321-350`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:325-354`
 
 _(no documentation)_
 
@@ -69,7 +69,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:352-357`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:356-361`
 
 _(no documentation)_
 
@@ -111,7 +111,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:254-264`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:258-268`
 
 _(no documentation)_
 
@@ -125,7 +125,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:230-252`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:234-256`
 
 _(no documentation)_
 
@@ -143,7 +143,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:289-319`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:293-323`
 
 _(no documentation)_
 
@@ -215,7 +215,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-228`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:64-232`
 
 _(no documentation)_
 
@@ -223,6 +223,7 @@ _(no documentation)_
 
 - `public string? Type { get; set; }` - _(no documentation)_
 - `public string? Id { get; set; }` - _(no documentation)_
+- `public int? Number { get; set; }` - _(no documentation)_
 - `public double? X { get; set; }` - _(no documentation)_
 - `public double? Y { get; set; }` - _(no documentation)_
 - `public double? Width { get; set; }` - _(no documentation)_
@@ -262,7 +263,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:277-286`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:281-290`
 
 _(no documentation)_
 

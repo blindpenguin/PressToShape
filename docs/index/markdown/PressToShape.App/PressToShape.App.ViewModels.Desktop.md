@@ -62,7 +62,7 @@ Root of the desktop layout. Adds the menu bar, the toolbar and the status bar to
 
 `internal sealed class MenuBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-285`
+Source: `src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs:20-286`
 
 The complete menu structure. The File actions, the Edit actions, the group, arrange, lock and hide items, the Layer menu, Quit, the zoom items, the Window items the languages and, where the layout passes them, the Help items have behavior. Everything else has no command and is therefore disabled until its feature exists.
 

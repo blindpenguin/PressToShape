@@ -35,7 +35,7 @@ public class MaskLayersViewModelTests
     {
         var (list, _, group) = Create(type);
 
-        Assert.Equal(name, group.Name);
+        Assert.Equal(name + " 1", group.Name);
         Assert.Equal(type == MaskType.Clipping, group.IsClippingMask);
         Assert.True(group.HasChildren);
         Assert.True(Row(list, _mask.Id).IsMask);

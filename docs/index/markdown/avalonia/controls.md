@@ -71,9 +71,24 @@ The stops of a gradient on a bar. A press on a stop selects it and drags it, a p
 
 **Properties**
 
+- `Checker` (Styled, `IBrush?`, default not set) at line 26
 - `Outline` (Styled, `IBrush?`, default not set) at line 22
 - `SelectedOutline` (Styled, `IBrush?`, default not set) at line 24
 - `StopSize` (Styled, `double`, default 14) at line 20
+
+**Events**
+
+none found
+
+
+## HexColorBox
+
+`T:PressToShape.App.Controls.HexColorBox` at src/PressToShape.App/Controls/HexColorBox.cs:17, base `TextBox`.
+A text field for a color in hex. It shows PressToShape.App.Controls.HexColorBox.Color, and takes a typed color on Enter or when it is left. An entry that is no color, and Escape, bring back the shown color.
+
+**Properties**
+
+- `Color` (Styled, `Color`, default not set) at line 19
 
 **Events**
 

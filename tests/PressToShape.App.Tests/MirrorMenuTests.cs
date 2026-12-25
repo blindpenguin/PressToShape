@@ -38,7 +38,7 @@ public class MirrorMenuTests
 
         var menu = shell.MenuBar.Menus.Single(item => item.PlainHeader == "Mirror");
 
-        Assert.Equal(Names, menu.Children.Where(item => item.Command is not null).Select(item => item.PlainHeader));
+        Assert.Equal([Names[0], "Mirror at Center", .. Names[1..]], menu.Children.Where(item => item.Command is not null).Select(item => item.PlainHeader));
         Assert.Contains(shell.Toolbar.TransformActions, button => button.Name == "Mirror");
     }
 

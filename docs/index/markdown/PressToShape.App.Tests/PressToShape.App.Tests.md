@@ -2452,6 +2452,20 @@ _(no documentation)_
 - `public void ARectangleAllowsTheFourCornerIndices()` - _(no documentation)_
 - `public void ANodeIndexBeyondThePathIsDroppedWhenTheDocumentChanges()` - _(no documentation)_
 
+## EditorStateNumberingTests (class)
+
+`public sealed class EditorStateNumberingTests`
+
+Source: `tests/PressToShape.App.Tests/EditorStateNumberingTests.cs:11-54`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Edit_NewShapes_AreNumberedAndKeptByUndoAndRedo()` - _(no documentation)_
+- `public void Commit_PreviewedShape_IsNumberedThen()` - _(no documentation)_
+- `public void ReplaceDocument_UnnumberedShapes_AreNumbered()` - _(no documentation)_
+
 ## EditorStatePenTests (class)
 
 `public class EditorStatePenTests`
@@ -3475,6 +3489,21 @@ The application of the headless UI tests: the real theme and control styles, but
 
 - `public void Initialize()` - _(no documentation)_
 
+## HexColorBoxTests (class)
+
+`public class HexColorBoxTests`
+
+Source: `tests/PressToShape.App.Tests/HexColorBoxTests.cs:13-75`
+
+_(no documentation)_
+
+**Members**
+
+- `public void TryParse_Color_ReadsTheChannels(string text, byte r, byte g, byte b, byte a)` - _(no documentation)_
+- `public void TryParse_NoColor_IsFalse(string text)` - _(no documentation)_
+- `public void Enter_TypedColor_SetsItAndReportsIt()` - _(no documentation)_
+- `public void Key_InvalidOrCanceledEntry_ShowsTheColorAgain(PhysicalKey key, string typed)` - _(no documentation)_
+
 ## HistoryViewModelTests (class)
 
 `public class HistoryViewModelTests`
@@ -4347,6 +4376,18 @@ _(no documentation)_
 
 - `public void Render_FadedMirror_DoesNotThrow()` - _(no documentation)_
 
+## MirrorCenteredTests (class)
+
+`public sealed class MirrorCenteredTests`
+
+Source: `tests/PressToShape.App.Tests/MirrorCenteredTests.cs:9-26`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task MakeCenteredAsync_Selection_PutsTheAxisInTheMiddleOfTheArtboard()` - _(no documentation)_
+
 ## MirrorDrawingTests (class)
 
 `public class MirrorDrawingTests`
@@ -4816,7 +4857,7 @@ _(no documentation)_
 
 `public class ObjectEditorTests`
 
-Source: `tests/PressToShape.App.Tests/ObjectEditorTests.cs:11-389`
+Source: `tests/PressToShape.App.Tests/ObjectEditorTests.cs:11-390`
 
 _(no documentation)_
 
@@ -5323,17 +5364,19 @@ _(no documentation)_
 
 `public class PropertiesViewColorTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewColorTests.cs:20-123`
+Source: `tests/PressToShape.App.Tests/PropertiesViewColorTests.cs:20-168`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Swatches_HaveACheckerboardBehindTheColor()` - _(no documentation)_
 - `public void NothingSelected_ColorControlsAreEnabled_StrokeWidthAndOpacityAreNot()` - _(no documentation)_
 - `public void ShiftClickOnASwatch_AppliesItToTheStroke_AndAPlainClickToTheFill()` - _(no documentation)_
 - `public void TheApp_IncludesTheColorPickerTheme()` - _(no documentation)_
 - `public void TheColorPicker_WithTheAppsStyles_HasASize()` - _(no documentation)_
 - `public void EnterInThePicker_OnAShapeWithoutStroke_AppliesTheShownColor()` - _(no documentation)_
+- `public void TypedHexColor_IsAppliedAsOneStep_ByEnterOrByClosingThePicker(bool enter)` - _(no documentation)_
 
 ## PropertiesViewCornersTests (class)
 

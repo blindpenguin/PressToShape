@@ -40,6 +40,21 @@ public class PropertiesViewColorTests
         view.GetVisualDescendants().OfType<TextBox>().First(box => AutomationProperties.GetName(box) == automationName);
 
     [Fact]
+    public void Swatches_HaveACheckerboardBehindTheColor() => HeadlessUi.Run(() =>
+    {
+        var (window, view, _, _) = Show(Document.Create("L").AddSwatch(Color.FromRgb(255, 0, 0) with { A = 0 }));
+
+        var boards = view.GetVisualDescendants().OfType<Border>()
+            .Where(border => border.Classes.Contains("swatch") || border.Classes.Contains("smallSwatch"))
+            .Where(border => border.Child is Border);
+
+        Assert.NotEmpty(boards);
+        Assert.All(boards, board => Assert.IsType<Avalonia.Media.DrawingBrush>(board.Background));
+
+        window.Close();
+    });
+
+    [Fact]
     public void NothingSelected_ColorControlsAreEnabled_StrokeWidthAndOpacityAreNot() => HeadlessUi.Run(() =>
     {
         var (window, view, _, _) = Show();
@@ -118,6 +133,36 @@ public class PropertiesViewColorTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.NotNull(state.Document.Layers[0].Shapes[0].Appearance.Stroke);
+        window.Close();
+    });
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TypedHexColor_IsAppliedAsOneStep_ByEnterOrByClosingThePicker(bool enter) => HeadlessUi.Run(() =>
+    {
+        var (window, view, state, _) = Show();
+        var shape = new RectangleShape { Width = 10, Height = 10, Appearance = new Appearance { Stroke = null } };
+        state.Edit(HistoryStepType.DrawRectangle, d => d.AddShape(state.ActiveLayerId, shape));
+        state.SetSelection([shape.Id]);
+        Dispatcher.UIThread.RunJobs();
+        var steps = state.History.Steps.Count;
+        var swatch = Named<Button>(view, "StrokeSwatchButton");
+        swatch.Flyout!.ShowAt(swatch);
+        Dispatcher.UIThread.RunJobs();
+        var box = (PressToShape.App.Controls.HexColorBox)((StackPanel)((Flyout)swatch.Flyout).Content!).Children[1];
+
+        box.Text = "00ff00";
+        if (enter)
+        {
+            box.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
+        }
+
+        swatch.Flyout.Hide();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(Color.FromRgb(0, 255, 0), state.Document.Layers[0].Shapes[0].Appearance.Stroke!.FlatColor);
+        Assert.Equal(steps + 1, state.History.Steps.Count);
         window.Close();
     });
 }

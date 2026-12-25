@@ -116,7 +116,7 @@ How far a glyph run moves the pen. It is the sum of the glyph advances, not the 
 
 `internal sealed class GradientStopBar : Control`
 
-Source: `src/PressToShape.App/Controls/GradientStopBar.cs:18-223`
+Source: `src/PressToShape.App/Controls/GradientStopBar.cs:18-235`
 
 The stops of a gradient on a bar. A press on a stop selects it and drags it, a press elsewhere adds one. With the keyboard: left and right move the selected stop (with Shift by 10 percent), up and down select, Insert adds and Delete removes. The data context is a PressToShape.App.ViewModels.Editor.GradientViewModel.
 
@@ -125,9 +125,11 @@ The stops of a gradient on a bar. A press on a stop selects it and drags it, a p
 - `public StyledProperty<double> StopSizeProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> OutlineProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> SelectedOutlineProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> CheckerProperty` - _(no documentation)_
 - `public double StopSize { get; set; }` - The diameter of a stop.
 - `public IBrush? Outline { get; set; }` - _(no documentation)_
 - `public IBrush? SelectedOutline { get; set; }` - _(no documentation)_
+- `public IBrush? Checker { get; set; }` - Drawn behind the gradient and the stops, so that transparent colors show as such.
 - `public double XOf(double position)` - Where the stop at the position is drawn.
 - `public void Render(DrawingContext context)` - _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
@@ -138,6 +140,26 @@ The stops of a gradient on a bar. A press on a stop selects it and drags it, a p
 - `protected void OnPointerReleased(PointerReleasedEventArgs e)` - _(no documentation)_
 - `protected void OnPointerCaptureLost(PointerCaptureLostEventArgs e)` - _(no documentation)_
 - `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
+
+## HexColorBox (class)
+
+`internal sealed class HexColorBox : TextBox`
+
+Source: `src/PressToShape.App/Controls/HexColorBox.cs:17-86`
+
+A text field for a color in hex. It shows PressToShape.App.Controls.HexColorBox.Color, and takes a typed color on Enter or when it is left. An entry that is no color, and Escape, bring back the shown color.
+
+**Members**
+
+- `public StyledProperty<Color> ColorProperty` - _(no documentation)_
+- `public HexColorBox()` - _(no documentation)_
+- `public EventHandler? Chosen` - Raised when the user confirmed a color with Enter, also when it is the one already shown.
+- `public Color Color { get; set; }` - _(no documentation)_
+- `protected Type StyleKeyOverride { get; }` - _(no documentation)_
+- `public bool Commit()` - Takes the typed color. Returns false, and shows the color again, if the text is no color.
+- `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
+- `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
+- `protected void OnLostFocus(FocusChangedEventArgs e)` - _(no documentation)_
 
 ## MaskPixels (class)
 

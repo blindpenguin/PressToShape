@@ -52,7 +52,7 @@ public class LayersViewModelTests
 
         f.Editor.Group();
 
-        Assert.Equal(["Layer", "Group"], Names(f));
+        Assert.Equal(["Layer", "Group 1"], Names(f));
         Assert.True(f.List.Rows[1].IsSelected);
         Assert.False(f.List.Rows[1].IsExpanded);
     }
@@ -91,7 +91,7 @@ public class LayersViewModelTests
     {
         var f = Create([Rect(), new EllipseShape { Width = 5, Height = 5 }, Group(string.Empty, Rect())]);
 
-        Assert.Equal(["Layer", "Group", "Ellipse", "Rectangle"], Names(f));
+        Assert.Equal(["Layer", "Group 1", "Ellipse 1", "Rectangle 1"], Names(f));
         Assert.Equal(string.Empty, f.List.Rows[1].StoredName);
     }
 
@@ -106,11 +106,11 @@ public class LayersViewModelTests
         });
         var f = Create([Rect(), Group(string.Empty, Rect())], localizer);
 
-        Assert.Equal(["Layer", "Group", "Rectangle"], Names(f));
+        Assert.Equal(["Layer", "Group 1", "Rectangle 1"], Names(f));
 
         localizer.SetLanguage("de");
 
-        Assert.Equal(["Layer", "Gruppe", "Rechteck"], Names(f));
+        Assert.Equal(["Layer", "Gruppe 1", "Rechteck 1"], Names(f));
     }
 
     [Fact]
@@ -336,7 +336,7 @@ public class LayersViewModelTests
         row.EditText = "  ";
         row.CommitRenameCommand.Execute(null);
 
-        Assert.Equal("Rectangle", row.Name);
+        Assert.Equal("Rectangle 1", row.Name);
     }
 
     [Fact]

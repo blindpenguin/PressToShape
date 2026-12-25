@@ -710,7 +710,7 @@ The outline of a rectangle with rounded corners, in the frame before any rotatio
 
 `public abstract record Shape : IEquatable<Shape>`
 
-Source: `src/PressToShape.Core/Shapes/Shape.cs:13-182`
+Source: `src/PressToShape.Core/Shapes/Shape.cs:13-192`
 
 A drawable shape with a position, a size and an appearance. Immutable: change it with with. Values are validated on creation and on with.
 
@@ -725,6 +725,7 @@ A drawable shape with a position, a size and an appearance. Immutable: change it
 - `public double Rotation { get; init; }` - Rotation in degrees around the center of the box. Positive angles turn clockwise on the screen (y grows downward). Finite. Stored normalized to at least 0 and less than 360. The default is 0.
 - `public Appearance Appearance { get; init; }` - Fill, stroke and opacity.
 - `public string Name { get; init; }` - The name the user gave the object. Not null. Empty means the object has no name of its own, and the app shows a default text.
+- `public int Number { get; init; }` - Tells objects of one type apart, as in "Path 3". Never negative. 0 means not numbered yet, see PressToShape.Core.Documents.ObjectNumbering.
 - `public bool IsVisible { get; init; }` - Whether the object is shown. A hidden object is not drawn, not hit and not exported, and neither are the objects inside a hidden group.
 - `public bool IsLocked { get; init; }` - Whether the object is locked. Tools decide what a lock means, the model still reports hits.
 - `public PathOperationType LiveOperation { get; init; }` - How this shape is combined with the shapes below it when it is a child of a live group (see PressToShape.Core.Shapes.GroupShape.IsLive): Union adds it, Difference cuts it out, Intersection keeps only the overlap and Exclusion removes the overlap. It has no effect on the bottom child, nor outside a live group. The default is Union.
