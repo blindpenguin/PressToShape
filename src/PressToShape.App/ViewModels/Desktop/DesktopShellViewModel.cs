@@ -54,5 +54,8 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
     private void ToggleProperties() => Panels.ShowProperties = !Panels.ShowProperties;
 
     [RelayCommand]
+    private void ToggleRulers() => State.Snapping.ShowRulers = !State.Snapping.ShowRulers;
+
+    [RelayCommand]
     private void Quit() => _shutdown.Shutdown();
 }

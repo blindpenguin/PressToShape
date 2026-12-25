@@ -20,6 +20,7 @@
         <KeyBinding Gesture="Ctrl+NumPad0" Command="{Binding FitArtboardCommand}" />
         <KeyBinding Gesture="Ctrl+D1" Command="{Binding ActualSizeCommand}" />
         <KeyBinding Gesture="Ctrl+NumPad1" Command="{Binding ActualSizeCommand}" />
+        <KeyBinding Gesture="Ctrl+R" Command="{Binding ToggleRulersCommand}" />
         <KeyBinding Gesture="F4" Command="{Binding TogglePropertiesCommand}" />
         <KeyBinding Gesture="Ctrl+Q" Command="{Binding QuitCommand}" />
         <KeyBinding Gesture="Ctrl+N" Command="{Binding NewCommand}" />
