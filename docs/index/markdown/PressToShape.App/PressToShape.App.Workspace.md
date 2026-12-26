@@ -159,7 +159,7 @@ On Android one press of the Back key arrives twice: as the Escape key, which clo
 
 `internal sealed class BrushPreferences`
 
-Source: `src/PressToShape.App/Workspace/BrushPreferences.cs:12-145`
+Source: `src/PressToShape.App/Workspace/BrushPreferences.cs:12-161`
 
 The settings of the Brush tool, kept in the settings file. The stored values are untrusted: a missing, damaged or invalid value gives the default for that value. A number that is set outside its range is brought into it. Every real change is saved at once and raises PressToShape.App.Workspace.BrushPreferences.Changed.
 
@@ -177,6 +177,7 @@ The settings of the Brush tool, kept in the settings file. The stored values are
 - `public double Smoothing { get; set; }` - From 0 to 100 percent.
 - `public bool TaperEnds { get; set; }` - _(no documentation)_
 - `public bool UsePressure { get; set; }` - _(no documentation)_
+- `public bool ExtendStrokes { get; set; }` - Whether a stroke that starts at the end of a line carries it on.
 - `public double Step(double width, bool wider, double maximum)` - The width one key press further: 1 more or less up to a width of 10, 2 up to 30, 5 up to 80 and 10 beyond, kept from 1 to maximum.
 
 **Relationships**
@@ -233,7 +234,7 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-148`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-170`
 
 The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 
@@ -269,10 +270,11 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public CopyHandle? HoverCopyHandle(double x, double y)` - The handle of the open copy under the pointer while nothing is dragged, or null.
 - `public bool DiscardPen()` - Drops the unfinished path of the Pen (the Escape key). Returns whether there was one.
 - `public CopyEndType HoverMarker(double x, double y)` - The marker under the pointer while nothing is dragged.
+- `public ((double X, double Y) Start, (double X, double Y) End, int Near)? BrushEnds((double X, double Y)? pointer, InputPointerType type)` - The two ends of the line a stroke can carry on, in document units, and which of them a press at the pointer would carry on (0 the first, 1 the last, -1 none). Null without such a line.
 - `public void BeginGuideFromRuler(GuideOrientation orientation)` - Starts the making of a guide from a ruler: a new guide follows the pointer. Guides are shown from now on, because a new guide would be invisible otherwise. Moves arrive through PressToShape.App.Workspace.CanvasInteraction.PointerMoved, the end through PressToShape.App.Workspace.CanvasInteraction.EndGuideDrag.
-- `public void BrushMoved(IReadOnlyList<BrushSample> samples)` - The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.
 - `internal bool IsSnapSuspended { get; }` - Whether the last pointer event suspended snapping (the Ctrl key was held).
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
+- `public void BrushMoved(IReadOnlyList<BrushSample> samples)` - The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
@@ -784,7 +786,7 @@ What the node tools and the Pen edit: a path, or a rectangle or an ellipse seen 
 
 Source: `src/PressToShape.App/Workspace/EditorState.Align.cs:3-7`
 
-State shared by all regions of the editor shell: the document, its undo history, active tool, zoom and selection summary. View models observe it through PropertyChanged, so every route that changes a value stays in sync. This class is the only place that changes the document: edits go through PressToShape.App.Workspace.EditorState.Edit, a drag through PressToShape.App.Workspace.EditorState.Preview and PressToShape.App.Workspace.EditorState.Commit, and a new or opened document through PressToShape.App.Workspace.EditorState.ReplaceDocument.
+Which line the next brush stroke can carry on.
 
 **Members**
 
@@ -795,6 +797,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public Guid? PenContinuedId { get; set; }` - _(no documentation)_
 - `public TextDefaults TextDefaults { get; set; }` - _(no documentation)_
 - `public PenPreferences Pen { get; }` - The switch that keeps fingers from drawing.
+- `public Guid? BrushTargetId { get; set; }` - _(no documentation)_
 - `public CropSession? Crop { get; private set; }` - _(no documentation)_
 - `public ImmutableHashSet<NodeRef> SelectedNodes { get; private set; }` - _(no documentation)_
 - `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
@@ -802,6 +805,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public PaintSlot GradientSlot { get; set; }` - _(no documentation)_
 - `public WidthPointRef? SelectedWidthPoint { get; set; }` - _(no documentation)_
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
+- `public Guid? BrushContinuedId { get; set; }` - _(no documentation)_
 - `public bool CanCrop { get; }` - Whether exactly one image is selected, shown and not locked, and nothing else is going on.
 - `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
 - `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
@@ -813,6 +817,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public PathShape WithStroke(PathShape path)` - The path as it takes width points: a path without a stroke gets one in the current stroke color (black if there is none), with the stroke width it has stored, or 1.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void BeginCrop()` - Starts crop mode for the selected image. Does nothing when PressToShape.App.Workspace.EditorState.CanCrop is false.
+- `public PathShape? BrushTarget { get; }` - The line a brush stroke carries on if it starts at one of its ends: the one selected path, or with nothing selected the one of the last stroke. Only a single open line that can be seen and changed counts, and none while extending is switched off.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
@@ -2570,6 +2575,21 @@ One connected screen.
 - `public double Scaling { get; init; }` - Screen pixels per window unit.
 - `public PixelRect WorkingArea { get; init; }` - The part of the screen windows can use, in screen pixels.
 
+## ScreenBrushEnds (record)
+
+`internal readonly record ScreenBrushEnds : IEquatable<ScreenBrushEnds>`
+
+Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:10-10`
+
+The marks at the two ends of the line a stroke can carry on, in screen pixels.
+
+**Members**
+
+- `public ScreenBrushEnds((double X, double Y) Start, (double X, double Y) End, int Near)` - The marks at the two ends of the line a stroke can carry on, in screen pixels.
+- `public (double X, double Y) End { get; init; }` - The last end.
+- `public int Near { get; init; }` - The end a press at the pointer would carry on: 0 the first, 1 the last, -1 none.
+- `public (double X, double Y) Start { get; init; }` - The first end.
+
 ## ScreenBrushRing (record)
 
 `internal readonly record ScreenBrushRing : IEquatable<ScreenBrushRing>`
@@ -4052,9 +4072,9 @@ The icons of the tablet tool column, in order. Text is a group of one tool.
 
 `internal static class ToolSelection`
 
-Source: `src/PressToShape.App/Workspace/ToolSelection.cs:11-27`
+Source: `src/PressToShape.App/Workspace/ToolSelection.cs:12-30`
 
-Whether the selection stays when the user chooses a tool. A drawing tool starts something new, so nothing stays selected, unless it can work on what is selected: the Pen adds to a path, and the Node and Width tools edit shapes that are or convert to paths.
+Whether the selection stays when the user chooses a tool. A drawing tool starts something new, so nothing stays selected, unless it can work on what is selected: the Pen and the Brush add to a path, and the Node and Width tools edit shapes that are or convert to paths.
 
 **Members**
 

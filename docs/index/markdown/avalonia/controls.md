@@ -5,10 +5,14 @@ Classes that derive from `Avalonia.Controls.Control` and have no XAML file, read
 ## BrushStrokeControl
 
 `T:PressToShape.App.Controls.BrushStrokeControl` at src/PressToShape.App/Controls/BrushStrokeControl.cs:16, base `Control`.
-The brush stroke being drawn and the ring at the pointer of the Brush, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
+The brush stroke being drawn, the ring at the pointer of the Brush and the ends it can carry on, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
 
 **Properties**
 
+- `EndBrush` (Styled, `IBrush?`, default not set) at line 42
+- `EndFillBrush` (Styled, `IBrush?`, default not set) at line 45
+- `EndSize` (Styled, `double`, default not set) at line 48
+- `Ends` (Styled, `ScreenBrushEnds?`, default not set) at line 39
 - `OriginX` (Styled, `double`, default not set) at line 24
 - `OriginY` (Styled, `double`, default not set) at line 27
 - `Ring` (Styled, `ScreenBrushRing?`, default not set) at line 30

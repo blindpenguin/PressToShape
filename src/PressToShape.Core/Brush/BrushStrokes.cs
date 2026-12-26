@@ -122,20 +122,31 @@ public static partial class BrushStrokes
                 travelled += StrokeSmoothing.Distance(points[i - 1], points[i]);
             }
 
-            var factor = PressureFactor(points[i], options);
-
-            if (options.TaperEnds && taper > 0)
-            {
-                factor *= Math.Clamp(Math.Min(travelled, total - travelled) / taper, 0, 1);
-            }
-
-            result.Add((travelled, factor));
+            result.Add((travelled, Factor(points[i], options, travelled, total, taper)));
         }
 
         return (result, total);
     }
 
-    internal static double PressureFactor(BrushSample sample, BrushOptions options) =>
+    // The width factor of a point that lies this far along a stroke of this length.
+    internal static double Factor(BrushSample sample, BrushOptions options, double length, double total, double taper)
+    {
+        var factor = PressureFactor(sample, options);
+        if (options.StartFactor is { } start)
+        {
+            var share = Math.Clamp(length / (TaperWidths * options.Width), 0, 1);
+            factor = start + ((factor - start) * share);
+        }
+
+        if (options.TaperEnds && taper > 0)
+        {
+            factor *= Math.Clamp((options.StartFactor is null ? Math.Min(length, total - length) : total - length) / taper, 0, 1);
+        }
+
+        return factor;
+    }
+
+    private static double PressureFactor(BrushSample sample, BrushOptions options) =>
         options.UsePressure && sample.Pressure is { } pressure && double.IsFinite(pressure)
             ? LightTouch + ((1 - LightTouch) * Math.Clamp(pressure, 0, 1))
             : 1;

@@ -219,6 +219,7 @@ internal sealed partial class EditorState : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(document);
 
+        BrushTargetId = null;
         Document = document = ObjectNumbering.Apply(null, document);
 
         // A new or opened document is unrelated to the old one, so the top layer is active, as at the start.
@@ -503,6 +504,11 @@ internal sealed partial class EditorState : ObservableObject
             // Shapes that are gone, or that are now hidden or locked (also through a layer or a group), leave the selection.
             var selectable = SelectionQueries.SelectableWithParents(value, SelectedShapeIds.ToHashSet());
             SetSelectionCore(SelectedShapeIds.Where(selectable.ContainsKey).ToImmutableArray());
+        }
+
+        if (BrushTargetId is { } brushTarget && value.FindShape(brushTarget) is null)
+        {
+            BrushTargetId = null;
         }
 
         LeaveEnteredGroupIfGone(value);

@@ -29,7 +29,14 @@ internal sealed partial class CanvasInteraction
 
     private double PixelSize => 100 / _state.ZoomPercent;
 
-    private BrushOptions BrushOptions => new(_state.Brush.Width, _state.Brush.TaperEnds, _state.Brush.UsePressure);
+    private BrushOptions BrushOptions => _extendOptions ?? new(_state.Brush.Width, _state.Brush.TaperEnds, _state.Brush.UsePressure);
+
+    // A stroke that carries on a line has its look, and does not close on itself.
+    private Appearance BrushLine => _extendOptions is null
+        ? _state.DefaultAppearance with { Fill = null, Stroke = BrushPaint, StrokeWidth = _state.Brush.Width }
+        : _extendTarget!.Appearance with { Fill = null };
+
+    private double BrushCloseDistance => _extendOptions is null ? CloseDistancePixels * PixelSize : -1;
 
     // The line color: the current stroke, or the current fill without one.
     private Paint BrushPaint =>
@@ -42,10 +49,13 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
+        var target = _state.BrushTarget;
         _state.ClearSelection();
+        _state.BrushTargetId = target?.Id;
         _brushMoved = false;
         _brushPreview = new BrushPreview(BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize);
         BeginDrag(DragType.Brushing, x, y);
+        FindExtension(target, x, y);
         var sample = new BrushSample(x, y, pressure);
         _brushSamples.Add(sample);
         _brushPreview.Add([sample]);
@@ -77,10 +87,16 @@ internal sealed partial class CanvasInteraction
             _brushMoved |= PointMath.Distance(first.X, first.Y, sample.X, sample.Y) >= reach;
         }
 
-        _brushPreview!.Add(taken);
+        _brushPreview!.Add(Eased(taken));
+        DecideExtension();
         if (_brushMoved)
         {
-            _state.Draft = null;
+            // While a line is carried on, the draft is the part of it that stays.
+            if (_extendBase is null)
+            {
+                _state.Draft = null;
+            }
+
             ShowBrush();
         }
     }
@@ -94,18 +110,24 @@ internal sealed partial class CanvasInteraction
             _brushSamples.Add(last with { X = x, Y = y });
         }
 
+        if (_extendOptions is not null && TryReleaseExtension(x, y))
+        {
+            return;
+        }
+
         var shape = BrushShape();
         EndDrag();
         if (shape is not null && _state.CanDraw)
         {
             _state.Edit(HistoryStepType.DrawBrush, document => _state.WithDrawnShape(document, shape));
+            _state.BrushTargetId = shape.Id;
         }
     }
 
     // The path of the recorded stroke, or null if it makes none.
     private PathShape? BrushShape() => !_brushMoved
         ? BrushDot()
-        : LineShape(BrushStrokes.Line(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize));
+        : LineShape(BrushStrokes.Line(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, BrushCloseDistance));
 
     // A click beside the artboard would leave a dot that is easy to miss, so it makes none.
     private bool IsOffArtboard(BrushSample sample) =>
@@ -129,7 +151,7 @@ internal sealed partial class CanvasInteraction
         ? null
         : PathShape.Create([line]) with
         {
-            Appearance = _state.DefaultAppearance with { Fill = null, Stroke = BrushPaint, StrokeWidth = _state.Brush.Width },
+            Appearance = BrushLine,
         };
 
     private void ShowBrush()
@@ -138,7 +160,7 @@ internal sealed partial class CanvasInteraction
         _state.BrushStroke = new BrushStrokeState(
             preview.Frozen,
             preview.End,
-            _state.DefaultAppearance with { Fill = null, Stroke = BrushPaint, StrokeWidth = _state.Brush.Width },
+            BrushLine,
             MirrorAxes());
     }
 

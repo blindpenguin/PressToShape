@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-82`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-85`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -34,6 +34,7 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? BrushSmoothing { get; set; }` - The smoothing of the brush in percent (raw JSON value).
 - `public JsonElement? BrushTaper { get; set; }` - Whether the ends of a filled stroke taper (raw JSON value). Missing means on.
 - `public JsonElement? BrushPressure { get; set; }` - Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.
+- `public JsonElement? BrushExtend { get; set; }` - Whether a brush stroke carries on a line it starts at.
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## IPaletteStore (interface)

@@ -23,6 +23,7 @@ internal sealed class BrushPreferences
     private double _smoothing;
     private bool _taperEnds;
     private bool _usePressure;
+    private bool _extendStrokes;
 
     /// <param name="store">The settings file.</param>
     /// <param name="persist">Whether changes are saved. When false the values only live as long as this object.</param>
@@ -36,6 +37,7 @@ internal sealed class BrushPreferences
         _smoothing = ReadNumber(settings.BrushSmoothing, 0, MaxSmoothing, DefaultSmoothing);
         _taperEnds = ReadBool(settings.BrushTaper);
         _usePressure = ReadBool(settings.BrushPressure);
+        _extendStrokes = ReadBool(settings.BrushExtend);
     }
 
     /// <summary>Preferences that are kept only in memory, with the defaults.</summary>
@@ -94,6 +96,20 @@ internal sealed class BrushPreferences
             {
                 _usePressure = value;
                 Save(settings => settings.BrushPressure = JsonSerializer.SerializeToElement(value));
+            }
+        }
+    }
+
+    /// <summary>Whether a stroke that starts at the end of a line carries it on.</summary>
+    public bool ExtendStrokes
+    {
+        get => _extendStrokes;
+        set
+        {
+            if (value != _extendStrokes)
+            {
+                _extendStrokes = value;
+                Save(settings => settings.BrushExtend = JsonSerializer.SerializeToElement(value));
             }
         }
     }

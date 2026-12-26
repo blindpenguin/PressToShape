@@ -41,9 +41,9 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-77`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-104`
 
-What the canvas shows for the Brush: the ring at the pointer.
+What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.
 
 **Members**
 
@@ -69,14 +69,15 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
-- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
+- `public ScreenBrushEnds? BrushEnds { get; }` - The marks at the ends of the line the next stroke can carry on, or null without one. Not while something is dragged.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
-- `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
 - `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null, HandleLayout handleLayout = Desktop)` - _(no documentation)_
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
+- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
+- `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
 - `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
@@ -130,7 +131,7 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved. The position is in screen pixels of the canvas area.
 - `public bool IsBrushing { get; }` - Whether a brush stroke is being drawn, so the view passes on every recorded position.
 - `public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up. The position is in screen pixels of the canvas area.
-- `public void PointerHover(double screenX, double screenY)` - The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.
+- `public void PointerHover(double screenX, double screenY, InputPointerType inputType = Mouse)` - The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.
 - `public void PointerLeft()` - The pointer left the canvas: no handle is hovered any more.
 - `public void FinishPen()` - Finishes a path the Pen is drawing, as Enter does. Does nothing without one.
 - `public bool KeyPressed(CanvasKey key, bool shift)` - A key went down on the canvas. The arrow keys move the selection by 1 unit, with shift by 10. Escape leaves the entered group, or clears the selection, or ends a pick from the canvas, or cancels the drag of a radius handle. Nothing else happens during a drag.
@@ -1790,7 +1791,7 @@ Where the preview of an export stands.
 
 `internal partial sealed class PropertiesViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Brush.cs:7-37`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Brush.cs:7-44`
 
 The Brush section: the settings of the tool, which never change the document.
 
@@ -1852,6 +1853,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
+- `public bool ExtendStrokes { get; set; }` - _(no documentation)_
 - `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.

@@ -66,6 +66,17 @@ Pressure and tapering become [width points](#line-width), so you can correct the
 
 ![The Brush with its settings in the Properties panel](images/drawing-brush.png)
 
+### Carry on a line
+
+With **Extend strokes** on, you can draw a long line in several short strokes. The Brush marks the two ends of one open line: the selected one, or without a selection the one you drew last. A mark grows when the mouse or a hovering pen is near enough.
+
+- **Extend:** start at a mark and draw on. The line keeps its color and width.
+- **Redraw the end:** start on the line a little before an end and draw towards that end. The rest of the line is replaced.
+- **Close:** end the stroke on the other mark.
+- **Join:** end the stroke on the end of another open line in the same layer and group. The two become one line.
+
+Any open path with a single part works, also one made with the Pen. Every stroke is one step to undo. A click still makes a dot, and a stroke that starts somewhere else makes a new line.
+
 **Smoothing** decides how closely the result follows your hand: 0 % keeps every detail, higher values give calmer curves with fewer nodes. Sharp turns stay sharp.
 
 - `[` and `]` make the brush narrower or wider.

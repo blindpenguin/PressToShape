@@ -243,7 +243,7 @@ public partial class CanvasAreaView : UserControl
         }
         else
         {
-            viewModel.PointerHover(position.X, position.Y);
+            viewModel.PointerHover(position.X, position.Y, e.Pointer.Type == PointerType.Pen ? InputPointerType.Pen : InputPointerType.Mouse);
         }
     }
 

@@ -6,9 +6,9 @@ Project: PressToShape.App
 
 `internal sealed class BrushStrokeControl : Control`
 
-Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-221`
+Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-281`
 
-The brush stroke being drawn and the ring at the pointer of the Brush, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
+The brush stroke being drawn, the ring at the pointer of the Brush and the ends it can carry on, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
 
 **Members**
 
@@ -19,6 +19,10 @@ The brush stroke being drawn and the ring at the pointer of the Brush, above the
 - `public StyledProperty<ScreenBrushRing?> RingProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> RingBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> RingHaloBrushProperty` - _(no documentation)_
+- `public StyledProperty<ScreenBrushEnds?> EndsProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> EndBrushProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> EndFillBrushProperty` - _(no documentation)_
+- `public StyledProperty<double> EndSizeProperty` - _(no documentation)_
 - `public BrushStrokeControl()` - _(no documentation)_
 - `public BrushStrokeState? Stroke { get; set; }` - _(no documentation)_
 - `public double ZoomPercent { get; set; }` - _(no documentation)_
@@ -27,6 +31,10 @@ The brush stroke being drawn and the ring at the pointer of the Brush, above the
 - `public ScreenBrushRing? Ring { get; set; }` - _(no documentation)_
 - `public IBrush? RingBrush { get; set; }` - _(no documentation)_
 - `public IBrush? RingHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
+- `public ScreenBrushEnds? Ends { get; set; }` - _(no documentation)_
+- `public IBrush? EndBrush { get; set; }` - The outline of an end mark, and the fill of the one a press would carry on.
+- `public IBrush? EndFillBrush { get; set; }` - _(no documentation)_
+- `public double EndSize { get; set; }` - _(no documentation)_
 - `internal int CachedPieces { get; }` - How many finished pieces have their geometry.
 - `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_

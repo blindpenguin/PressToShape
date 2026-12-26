@@ -27,11 +27,18 @@ internal partial class PropertiesViewModel
         set => _state.Brush.UsePressure = value;
     }
 
+    public bool ExtendStrokes
+    {
+        get => _state.Brush.ExtendStrokes;
+        set => _state.Brush.ExtendStrokes = value;
+    }
+
     private void RefreshBrushValues()
     {
         BrushWidth.SetValue(_state.Brush.Width);
         BrushSmoothing.SetValue(_state.Brush.Smoothing);
         OnPropertyChanged(nameof(TaperEnds));
         OnPropertyChanged(nameof(UsePressure));
+        OnPropertyChanged(nameof(ExtendStrokes));
     }
 }

@@ -10,7 +10,7 @@ using PressToShape.Core.Mirroring;
 namespace PressToShape.App.Controls;
 
 /// <summary>
-/// The brush stroke being drawn and the ring at the pointer of the Brush, above the drawing. Only this control redraws while the pen
+/// The brush stroke being drawn, the ring at the pointer of the Brush and the ends it can carry on, above the drawing. Only this control redraws while the pen
 /// moves. The finished pieces of a stroke are turned into geometry once.
 /// </summary>
 internal sealed class BrushStrokeControl : Control
@@ -36,8 +36,22 @@ internal sealed class BrushStrokeControl : Control
     public static readonly StyledProperty<IBrush?> RingHaloBrushProperty =
         AvaloniaProperty.Register<BrushStrokeControl, IBrush?>(nameof(RingHaloBrush));
 
+    public static readonly StyledProperty<ScreenBrushEnds?> EndsProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, ScreenBrushEnds?>(nameof(Ends));
+
+    public static readonly StyledProperty<IBrush?> EndBrushProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, IBrush?>(nameof(EndBrush));
+
+    public static readonly StyledProperty<IBrush?> EndFillBrushProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, IBrush?>(nameof(EndFillBrush));
+
+    public static readonly StyledProperty<double> EndSizeProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, double>(nameof(EndSize));
+
     // The ring keeps this width at every zoom.
     private const double RingThickness = 1;
+
+    private const double NearGrowth = 1.5;
 
     // The geometry of the finished pieces, for the stroke and the drawing mode it was made for.
     private readonly List<StreamGeometry> _frozen = [];
@@ -47,7 +61,8 @@ internal sealed class BrushStrokeControl : Control
     static BrushStrokeControl()
     {
         AffectsRender<BrushStrokeControl>(
-            StrokeProperty, ZoomPercentProperty, OriginXProperty, OriginYProperty, RingProperty, RingBrushProperty, RingHaloBrushProperty);
+            StrokeProperty, ZoomPercentProperty, OriginXProperty, OriginYProperty, RingProperty, RingBrushProperty, RingHaloBrushProperty,
+            EndsProperty, EndBrushProperty, EndFillBrushProperty, EndSizeProperty);
     }
 
     public BrushStrokeControl()
@@ -98,6 +113,31 @@ internal sealed class BrushStrokeControl : Control
         set => SetValue(RingHaloBrushProperty, value);
     }
 
+    public ScreenBrushEnds? Ends
+    {
+        get => GetValue(EndsProperty);
+        set => SetValue(EndsProperty, value);
+    }
+
+    /// <summary>The outline of an end mark, and the fill of the one a press would carry on.</summary>
+    public IBrush? EndBrush
+    {
+        get => GetValue(EndBrushProperty);
+        set => SetValue(EndBrushProperty, value);
+    }
+
+    public IBrush? EndFillBrush
+    {
+        get => GetValue(EndFillBrushProperty);
+        set => SetValue(EndFillBrushProperty, value);
+    }
+
+    public double EndSize
+    {
+        get => GetValue(EndSizeProperty);
+        set => SetValue(EndSizeProperty, value);
+    }
+
     /// <summary>How many finished pieces have their geometry.</summary>
     internal int CachedPieces => _frozen.Count;
 
@@ -114,6 +154,7 @@ internal sealed class BrushStrokeControl : Control
     public override void Render(DrawingContext context)
     {
         DrawStroke(context);
+        DrawEnds(context);
         DrawRing(context);
     }
 
@@ -204,6 +245,25 @@ internal sealed class BrushStrokeControl : Control
         }
 
         return copies;
+    }
+
+    private void DrawEnds(DrawingContext context)
+    {
+        if (Ends is not { } ends || EndBrush is not { } brush || EndFillBrush is not { } fill)
+        {
+            return;
+        }
+
+        var near = ends.Near;
+        Draw(ends.Start, near == 0);
+        Draw(ends.End, near == 1);
+
+        // A round mark, larger and filled with the outline color when a press there would carry the line on.
+        void Draw((double X, double Y) at, bool active)
+        {
+            var radius = EndSize / 2 * (active ? NearGrowth : 1);
+            context.DrawEllipse(active ? brush : fill, new Pen(active ? fill : brush, RingThickness), new Point(at.X, at.Y), radius, radius);
+        }
     }
 
     private void DrawRing(DrawingContext context)

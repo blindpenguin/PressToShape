@@ -76,6 +76,9 @@ internal sealed class AppSettings
     /// <summary>Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.</summary>
     public JsonElement? BrushPressure { get; set; }
 
+    /// <summary>Whether a brush stroke carries on a line it starts at.</summary>
+    public JsonElement? BrushExtend { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

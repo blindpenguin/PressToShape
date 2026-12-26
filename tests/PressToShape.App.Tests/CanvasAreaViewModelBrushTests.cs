@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using PressToShape.Core.History;
+using PressToShape.Core.Shapes;
 using Xunit;
 
 namespace PressToShape.App.Tests;
@@ -74,5 +76,25 @@ public sealed class CanvasAreaViewModelBrushTests
         canvas.BrushMoved([(160, 100, null), (180, 110, null), (200, 120, null)]);
 
         Assert.Equal([nameof(canvas.BrushRing), nameof(canvas.BrushStroke)], raised);
+    }
+
+    [Fact]
+    public void BrushEnds_WithALine_MarksBothEndsAndTheOneNearThePointer()
+    {
+        var (state, canvas) = Create();
+        var line = PathShape.Create([new DocumentNode(100, 100), new DocumentNode(300, 100)]);
+        state.Edit(HistoryStepType.DrawBrush, document => document.AddShape(state.ActiveLayerId, line));
+        var without = canvas.BrushEnds;
+
+        state.SelectOnly(line.Id);
+        var far = canvas.BrushEnds!.Value;
+        var (x, y) = far.End;
+        canvas.PointerHover(x + 5, y);
+
+        Assert.Null(without);
+        Assert.Equal(-1, far.Near);
+        Assert.Equal(1, canvas.BrushEnds!.Value.Near);
+        state.Brush.ExtendStrokes = false;
+        Assert.Null(canvas.BrushEnds);
     }
 }

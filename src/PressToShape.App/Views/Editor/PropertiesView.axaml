@@ -201,6 +201,7 @@
                         <StackPanel Spacing="4">
                             <CheckBox Content="{loc:T 'Taper ends'}" IsChecked="{Binding TaperEnds}" AutomationProperties.Name="{loc:T 'Taper ends'}" />
                             <CheckBox Content="{loc:T 'Use pressure'}" IsChecked="{Binding UsePressure}" AutomationProperties.Name="{loc:T 'Use pressure'}" />
+                            <CheckBox Content="{loc:T 'Extend strokes'}" IsChecked="{Binding ExtendStrokes}" AutomationProperties.Name="{loc:T 'Extend strokes'}" />
                         </StackPanel>
                     </StackPanel>
                 </controls:CollapsibleSection>

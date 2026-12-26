@@ -2,17 +2,35 @@
 
 Project: PressToShape.Core
 
+## BrushExtendHit (record)
+
+`public readonly record BrushExtendHit : IEquatable<BrushExtendHit>`
+
+Source: `src/PressToShape.Core/Brush/PathExtension.cs:15-15`
+
+Where a stroke takes up an open line.
+
+**Members**
+
+- `public BrushExtendHit(bool AtStart, double Position, bool IsTail, (double X, double Y) Point, (double X, double Y) Direction)` - Where a stroke takes up an open line.
+- `public bool AtStart { get; init; }` - Whether it is the start of the line that is carried on, not its end.
+- `public (double X, double Y) Direction { get; init; }` - The unit direction of the line there, towards the end that is carried on.
+- `public bool IsTail { get; init; }` - Whether the cut lies before the end, so the part behind it is replaced.
+- `public (double X, double Y) Point { get; init; }` - The point of the cut.
+- `public double Position { get; init; }` - Where the line is cut: the segment index plus the share of its length, counted from the start of the line.
+
 ## BrushOptions (record)
 
 `public readonly record BrushOptions : IEquatable<BrushOptions>`
 
-Source: `src/PressToShape.Core/Brush/BrushOptions.cs:7-7`
+Source: `src/PressToShape.Core/Brush/BrushOptions.cs:11-11`
 
 How a brush stroke is built.
 
 **Members**
 
-- `public BrushOptions(double Width, bool TaperEnds, bool UsePressure)` - How a brush stroke is built.
+- `public BrushOptions(double Width, bool TaperEnds, bool UsePressure, double? StartFactor = null)` - How a brush stroke is built.
+- `public double? StartFactor { get; init; }` - For a stroke that carries on a line: the share of the width it starts with, changing to its own over the length of a taper. Its start does not narrow.
 - `public bool TaperEnds { get; init; }` - Whether the stroke narrows towards both ends.
 - `public bool UsePressure { get; init; }` - Whether reported stylus pressure changes the width.
 - `public double Width { get; init; }` - The brush width in document units.
@@ -25,7 +43,7 @@ How a brush stroke is built.
 
 `public sealed class BrushPreview`
 
-Source: `src/PressToShape.Core/Brush/BrushPreview.cs:17-228`
+Source: `src/PressToShape.Core/Brush/BrushPreview.cs:17-224`
 
 The line shown while a brush stroke is drawn. Positions are added as they arrive. The part that no later position can change is frozen into pieces, and only the end near the pen is worked out again, so a call costs the same however long the stroke is. The finished path is not made from this but by PressToShape.Core.Brush.BrushStrokes.Line.
 
@@ -90,7 +108,7 @@ One recorded pointer position of a brush stroke, in document units.
 
 `public partial static class BrushStrokes`
 
-Source: `src/PressToShape.Core/Brush/BrushStrokes.cs:13-176`
+Source: `src/PressToShape.Core/Brush/BrushStrokes.cs:13-187`
 
 Turns the recorded positions of a brush stroke into path data. pixelSize is the size of one screen pixel in document units, so smoothing and accuracy look the same at any zoom. No movement makes these methods throw.
 
@@ -104,7 +122,7 @@ Turns the recorded positions of a brush stroke into path data. pixelSize is the 
 - `public DocumentSubPath? Line(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)` - The line along the movement, or null when there is no movement. It is closed when it ends within closeDistance of its start and was more than twice that far away from it in between, unless its ends are tapered. Pressure and taper become width points.
 - `public DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)` - The smoothed movement as straight pieces, or null when there is no movement: what PressToShape.Core.Brush.BrushStrokes.Line is fitted to, for showing a stroke that is still being drawn. Curves fitted anew after every move would shift parts that are already drawn.
 - `public DocumentSubPath Dot(double x, double y, double radius)` - A round dot, for a click.
-- `internal double PressureFactor(BrushSample sample, BrushOptions options)` - _(no documentation)_
+- `internal double Factor(BrushSample sample, BrushOptions options, double length, double total, double taper)` - _(no documentation)_
 
 ## CubicFitter (class)
 
@@ -117,6 +135,25 @@ Fits cubic beziers to a polyline: least squares, and a split at the worst point 
 **Members**
 
 - `public DocumentSubPath Fit(IReadOnlyList<(double X, double Y)> points, IReadOnlyList<int> corners, bool closed, double tolerance)` - The path through the points, at most about tolerance away from them. Corner points become corner nodes, every other joint a smooth node. Needs at least two points, and three for a closed path.
+
+## PathExtension (class)
+
+`public partial static class PathExtension`
+
+Source: `src/PressToShape.Core/Brush/PathExtension.Combine.cs:9-142`
+
+Carries on an open line with a brush stroke: finds the end a stroke starts at, cuts the line there and puts the pieces together. The lines are sub-paths as they stand on the screen, so a rotated path has its rotation applied first.
+
+**Members**
+
+- `public double JoinFactor(DocumentSubPath line, double strokeWidth)` - The width factor at which something is joined to the end of the line: the one it has the length of a taper before its end, and at least half way along.
+- `public bool IsSimpleOpen(PathShape path)` - Whether the path is one open line, which a stroke can carry on.
+- `public DocumentSubPath JoinReady(DocumentSubPath line, double strokeWidth)` - The line with its end ready for more: it keeps its join width up to the end, so a taper is filled.
+- `public BrushExtendHit? Find(DocumentSubPath line, double x, double y, double endReach, double grab, double backReach)` - The end of the line within endReach of the point, or else the place within grab of the line that is at most backReach of its length before an end. Null when there is neither.
+- `public DocumentSubPath Combine(DocumentSubPath line, DocumentSubPath part, double strokeWidth)` - The line followed by the new part, which starts at the end of the line.
+- `public DocumentSubPath Close(DocumentSubPath line, double strokeWidth)` - The line closed: its last node, which lies at or near the first, becomes the first.
+- `public DocumentSubPath Join(DocumentSubPath line, DocumentSubPath other, bool otherAtStart, double widthScale, double strokeWidth)` - The line followed by another line, which starts or ends near the end of the line.
+- `public DocumentSubPath Trim(DocumentSubPath line, BrushExtendHit hit)` - The line turned so that the end being carried on is its last node, and cut at the hit.
 
 ## StrokeSmoothing (class)
 

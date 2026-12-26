@@ -85,3 +85,24 @@ _(no documentation)_
 - `public void Line_Taper_PointsBothEndsOverFourBrushWidths()` - _(no documentation)_
 - `public void Line_EndingAtItsStart_ClosesOnlyWithoutTaper(bool taper, bool closed)` - _(no documentation)_
 - `public void LinePreview_Taper_HasThePointedEnds()` - _(no documentation)_
+
+## PathExtensionTests (class)
+
+`public class PathExtensionTests`
+
+Source: `tests/PressToShape.Core.Tests/Brush/PathExtensionTests.cs:8-126`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Find_AtAnEnd_GivesThatEnd(double x, double y, bool atStart, double position, double heading)` - _(no documentation)_
+- `public void Find_ShortlyBeforeAnEnd_GivesTheTail()` - _(no documentation)_
+- `public void Find_FarFromTheEnds_GivesNothing(double x, double y)` - _(no documentation)_
+- `public void Trim_TailAtTheStart_TurnsTheLineAndCutsIt()` - _(no documentation)_
+- `public void Combine_TaperedEnd_LeavesNoThinSpotAndOneNodeAtTheJoin()` - _(no documentation)_
+- `public void Combine_EvenLines_HaveNoWidthPoints()` - _(no documentation)_
+- `public void Close_BackAtTheStart_GivesAClosedLineWithoutAThinSpot()` - _(no documentation)_
+- `public void Join_OtherLine_ScalesItsWidthAndKeepsNoGap(bool atStart)` - _(no documentation)_
+- `public void Combine_ManyWidthPoints_StaysWithinTheLimit()` - _(no documentation)_
+- `public void Line_WithAStartFactor_StartsThereDespiteALightTouch()` - _(no documentation)_

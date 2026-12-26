@@ -5,7 +5,7 @@ using PressToShape.Core.Brush;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-/// <summary>What the canvas shows for the Brush: the ring at the pointer.</summary>
+/// <summary>What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.</summary>
 internal partial class CanvasAreaViewModel
 {
     /// <summary>A ring smaller than this across, in screen pixels, cannot be seen, so the crosshair marks the position instead.</summary>
@@ -19,6 +19,26 @@ internal partial class CanvasAreaViewModel
     /// <summary>The ring that stands for the pointer of the Brush, or <c>null</c> when the pointer is something else.</summary>
     public ScreenBrushRing? BrushRing =>
         _brushPointer is var (x, y) && CursorType == CanvasCursorType.Hidden ? new ScreenBrushRing(x, y, BrushDiameter) : null;
+
+    // The type of the pointer that hovers, which decides how near to an end it has to be.
+    private InputPointerType _brushPointerType;
+
+    /// <summary>The marks at the ends of the line the next stroke can carry on, or null without one. Not while something is dragged.</summary>
+    public ScreenBrushEnds? BrushEnds
+    {
+        get
+        {
+            if (!IsBrushTool || _state.IsDragInProgress
+                || _interaction.BrushEnds(_brushPointer is var (x, y) ? (ToDocumentX(x), ToDocumentY(y)) : null, _brushPointerType) is not { } ends)
+            {
+                return null;
+            }
+
+            (double X, double Y) OnScreen((double X, double Y) point) =>
+                (OriginX + (point.X * ZoomPercent / 100), OriginY + (point.Y * ZoomPercent / 100));
+            return new ScreenBrushEnds(OnScreen(ends.Start), OnScreen(ends.End), ends.Near);
+        }
+    }
 
     private double BrushDiameter => _state.Brush.Width * ZoomPercent / 100;
 
@@ -66,6 +86,12 @@ internal partial class CanvasAreaViewModel
         {
             _brushPointer = position;
             OnPropertyChanged(nameof(BrushRing));
+
+            // There are no marks during a drag, and a pen movement must not rebuild them.
+            if (!_state.IsDragInProgress)
+            {
+                OnPropertyChanged(nameof(BrushEnds));
+            }
         }
     }
 
@@ -73,5 +99,6 @@ internal partial class CanvasAreaViewModel
     {
         OnPropertyChanged(nameof(CursorType));
         OnPropertyChanged(nameof(BrushRing));
+        OnPropertyChanged(nameof(BrushEnds));
     }
 }

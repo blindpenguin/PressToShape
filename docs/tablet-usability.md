@@ -2,7 +2,7 @@
 
 Status: **collected** (2026-12-26). Observations of the owner on the tablet, with ideas. Nothing here is decided or built.
 Each item that is picked up goes through a spec.
-Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`), and item 3 (spec `pen-only-drawing`).
+Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`), item 3 (spec `pen-only-drawing`), item 5 (spec `brush-performance`) and item 6 (spec `brush-extend-path`).
 
 ## 1. The Properties panel opens and closes slowly
 
@@ -90,6 +90,9 @@ Desktop not tried.
 **Problem:** after lifting the pen, for example to move the view, the line cannot be extended.
 
 **Ideas:** drawing from an end of a path continues it. A larger step: short strokes that build up one longer brush line.
+
+**Done** (spec `brush-extend-path`, 2026-12-26): a Brush stroke from an end of a line carries it on, redraws its tail, closes it
+or joins another line.
 
 ## Suggested order
 

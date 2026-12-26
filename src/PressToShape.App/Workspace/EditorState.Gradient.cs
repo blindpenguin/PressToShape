@@ -30,6 +30,10 @@ internal sealed partial class EditorState
     {
         StopShapeId = null;
         CancelCrop();
+        if (!value.IsEmpty && (value.Length > 1 || value[0] != BrushTargetId))
+        {
+            BrushTargetId = null;
+        }
     }
 
     partial void OnGradientSlotChanged(PaintSlot value) => SelectedStop = 0;

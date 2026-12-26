@@ -315,6 +315,23 @@ _(no documentation)_
 - `public void Constructor_DamagedValues_GivesTheDefaults()` - _(no documentation)_
 - `public void Step_GrowsWithTheWidth(double width, bool wider, double expected)` - _(no documentation)_
 
+## BrushTargetTests (class)
+
+`public sealed class BrushTargetTests`
+
+Source: `tests/PressToShape.App.Tests/BrushTargetTests.cs:11-90`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Target_WithNothingSelected_IsTheLineOfTheLastStroke()` - _(no documentation)_
+- `public void Target_WithASelectedLine_IsThatLine_AndTheLastOneIsForgotten()` - _(no documentation)_
+- `public void Target_SwitchedOff_IsNone()` - _(no documentation)_
+- `public void Target_AfterChoosingAToolAndBack_IsKept(string tool)` - _(no documentation)_
+- `public void Target_DeletedOrDocumentReplaced_IsForgotten()` - _(no documentation)_
+- `public void Target_Locked_IsNone()` - _(no documentation)_
+
 ## CameraTests (class)
 
 `public class CameraTests`
@@ -365,7 +382,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewModelBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelBrushTests.cs:9-78`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelBrushTests.cs:11-100`
 
 _(no documentation)_
 
@@ -376,6 +393,7 @@ _(no documentation)_
 - `public void PointerLeft_HidesTheRing()` - _(no documentation)_
 - `public void TouchDrag_ShowsTheStrokeButNoRing()` - _(no documentation)_
 - `public void BrushMoved_WhileDrawing_RaisesOnlyTheStrokeAndTheRing()` - _(no documentation)_
+- `public void BrushEnds_WithALine_MarksBothEndsAndTheOneNearThePointer()` - _(no documentation)_
 
 ## CanvasAreaViewModelDoubleTapTests (class)
 
@@ -789,6 +807,28 @@ _(no documentation)_
 - `public void Guides_ReachTheControl()` - _(no documentation)_
 - `public void Desktop_ShowsTheRulersByDefault()` - _(no documentation)_
 - `public void Tablet_HidesTheRulersByDefault_AndShowsThemWhenTheSettingSaysSo()` - _(no documentation)_
+
+## CanvasInteractionBrushExtendTests (class)
+
+`public sealed class CanvasInteractionBrushExtendTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushExtendTests.cs:12-212`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Stroke_FromAnEnd_ExtendsTheLine(double x1, double y1, double x2, double y2, double first, double last)` - _(no documentation)_
+- `public void Stroke_FromBesideAnEnd_LeavesNoJog()` - _(no documentation)_
+- `public void Undo_AfterExtending_GivesTheLineBack()` - _(no documentation)_
+- `public void Stroke_ShortlyBeforeAnEndTowardsIt_ReplacesTheTail()` - _(no documentation)_
+- `public void Stroke_NotFromAnEndOrTowardsIt_IsANewLine(double x1, double y1, double x2, double y2)` - _(no documentation)_
+- `public void Stroke_SwitchedOff_IsANewLine()` - _(no documentation)_
+- `public void Stroke_BackToTheOtherEnd_ClosesTheLine()` - _(no documentation)_
+- `public void Stroke_EndingOnAnotherLine_JoinsIt(double x1, double y1, double x2, double y2)` - _(no documentation)_
+- `public void Stroke_EndingOnALineOfAnotherLayer_DoesNotJoin()` - _(no documentation)_
+- `public void Move_WhileExtending_HidesTheLineAndShowsItsRest()` - _(no documentation)_
+- `public void Click_AtAnEnd_AddsADot()` - _(no documentation)_
 
 ## CanvasInteractionBrushTests (class)
 

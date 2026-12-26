@@ -93,7 +93,11 @@
                                          OriginY="{Binding OriginY}"
                                          Ring="{Binding BrushRing}"
                                          RingBrush="{DynamicResource BrushCursorBrush}"
-                                         RingHaloBrush="{DynamicResource BrushCursorHaloBrush}" />
+                                         RingHaloBrush="{DynamicResource BrushCursorHaloBrush}"
+                                         Ends="{Binding BrushEnds}"
+                                         EndBrush="{DynamicResource SelectionOutlineBrush}"
+                                         EndFillBrush="{DynamicResource SelectionHandleFillBrush}"
+                                         EndSize="{DynamicResource SelectionHandleSize}" />
             <!-- The editor of the text that is typed on the canvas. It sits over the canvas and is empty when no text is edited. -->
             <controls:TextEditorControl x:Name="TextEditor"
                                         Shape="{Binding EditedTextShape}"

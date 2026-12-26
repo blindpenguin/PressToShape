@@ -725,6 +725,7 @@ internal sealed partial class CanvasInteraction
         _brushSamples.Clear();
         _brushPreview = null;
         _state.BrushStroke = null;
+        ClearExtension();
         _state.SelectionBox = null;
         _startShapes = [];
         _startDocument = null;

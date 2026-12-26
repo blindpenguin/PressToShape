@@ -139,7 +139,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// The shape that the canvas leaves out because something else shows it: the path that the Pen is continuing (the draft shows it), or the
     /// text that is being edited (the editor shows it). <c>null</c> when none is.
     /// </summary>
-    public Guid? HiddenShapeId => _state.Crop?.ImageId ?? _state.PenContinuedId ?? (_state.TextEdit is { IsNew: false } edit ? edit.TextId : null);
+    public Guid? HiddenShapeId => _state.Crop?.ImageId ?? _state.PenContinuedId ?? _state.BrushContinuedId ?? (_state.TextEdit is { IsNew: false } edit ? edit.TextId : null);
 
     /// <summary>
     /// The pointer shape: a closed hand while the view is being dragged, a resize or rotate cursor over or while dragging a handle,
@@ -628,8 +628,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     }
 
     /// <summary>The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.</summary>
-    public void PointerHover(double screenX, double screenY)
+    public void PointerHover(double screenX, double screenY, InputPointerType inputType = InputPointerType.Mouse)
     {
+        _brushPointerType = inputType;
         if (_state.ActiveTool == Tool.Pen && !_panning)
         {
             // The Pen shows the next segment up to the pointer while no button is down.
@@ -1018,6 +1019,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.IsDragInProgress):
                 Bar?.Refresh();
+                OnPropertyChanged(nameof(BrushEnds));
+                break;
+            case nameof(EditorState.BrushTargetId):
+                OnPropertyChanged(nameof(BrushEnds));
                 break;
             case nameof(EditorState.Crop):
                 SetHover(null);
@@ -1043,6 +1048,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 OnPropertyChanged(nameof(WidthPoints));
                 break;
             case nameof(EditorState.PenContinuedId):
+            case nameof(EditorState.BrushContinuedId):
                 OnPropertyChanged(nameof(HiddenShapeId));
                 break;
             case nameof(EditorState.TextEdit):

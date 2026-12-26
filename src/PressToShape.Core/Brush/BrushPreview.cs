@@ -196,11 +196,7 @@ public sealed class BrushPreview
         var even = true;
         void Add(BrushSample sample, double length)
         {
-            var factor = BrushStrokes.PressureFactor(sample, _options);
-            if (_options.TaperEnds && taper > 0)
-            {
-                factor *= Math.Clamp(Math.Min(length, total - length) / taper, 0, 1);
-            }
+            var factor = BrushStrokes.Factor(sample, _options, length, total, taper);
 
             even &= Math.Abs(factor - 1) <= WidthReduction.Tolerance;
             points.Add((sample.X, sample.Y));
