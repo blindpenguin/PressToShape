@@ -274,6 +274,25 @@ public class TabletViewsTests
         window.Close();
     });
 
+    // ---- touch sizes ----
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TouchButton_IsTallerThanItsLabel_AndCentersIt(bool toggle) => HeadlessUi.Run(() =>
+    {
+        ContentControl button = toggle ? new ToggleButton { Content = "Delete" } : new Button { Content = "Delete" };
+        button.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        var (view, window) = Show(button, touch: true);
+
+        var label = view.GetVisualDescendants().OfType<TextBlock>().Single();
+        var center = label.TranslatePoint(new Point(0, label.Bounds.Height / 2), view)!.Value.Y;
+        Assert.True(view.Bounds.Height > label.Bounds.Height * 2);
+        Assert.Equal(view.Bounds.Height / 2, center, 1.0);
+
+        window.Close();
+    });
+
     // ---- floating panel ----
 
     private static (TabletPanelView View, Window Window) ShowPanel(TabletShellViewModel shell, bool touch) =>

@@ -462,8 +462,8 @@ The tabbed panel of the tablet layout, with an icon for each tab. All state is i
 
 - view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:1); 0 commands, 7 test classes
 - view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:29 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:29); 0 commands, 7 test classes
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:280); 0 commands, 7 test classes
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:301); 0 commands, 7 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:299); 0 commands, 7 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:320); 0 commands, 7 test classes
 
 ### TabletSettingsView
 
@@ -489,7 +489,7 @@ The root of the tablet layout. The code-behind has view-only jobs that need the 
 - view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:168); 1 commands, 23 test classes
 - view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:184); 1 commands, 23 test classes
 - view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:202); 1 commands, 23 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:439); 1 commands, 23 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:458); 1 commands, 23 test classes
 
 ### TabletStatusBarView
 
@@ -513,23 +513,23 @@ _(no documentation)_
 
 - view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24); 0 commands, 3 test classes
 - view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:1); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:689); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:705); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:721); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:737); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:750); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:768); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:789); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:807); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:708); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:724); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:740); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:756); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:769); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:787); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:808); 0 commands, 3 test classes
 - view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:826); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:866); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:880); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:898); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:914); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:929); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:959); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:984); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:845); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:885); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:899); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:917); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:933); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:948); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:978); 0 commands, 3 test classes
 - view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:1003); 0 commands, 3 test classes
+- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:1022); 0 commands, 3 test classes
 
 ### TabletToolbarView
 
@@ -546,7 +546,7 @@ The compact toolbar of the tablet layout. All behavior is in PressToShape.App.Vi
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:219); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:240); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:264); 0 commands, 2 test classes
-- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:846); 0 commands, 2 test classes
+- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:865); 0 commands, 2 test classes
 
 ## View models without a view
 

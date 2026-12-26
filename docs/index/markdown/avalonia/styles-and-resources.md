@@ -19,7 +19,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Controls.axaml
 
-- 2 resources, 76 styles
+- 2 resources, 77 styles
 - style `^:pointerover /template/ Border#PART_LayoutRoot` at line 37, 1 setters
 - style `^:pointerover` at line 40, 1 setters
 - style `^:selected` at line 43, 1 setters
@@ -86,16 +86,17 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 375, 1 setters
 - style `RadioButton.anchor` at line 380, 1 setters
 - style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 388, 1 setters
-- style `.touch RadioButton` at line 391, 1 setters
-- style `.touch TextBox.textEditor` at line 394, 1 setters
-- style `Path.ringWedge` at line 402, 3 setters
-- style `Path.ringWedge.hovered` at line 407, 1 setters
-- style `Path.ringWedge.focused` at line 410, 3 setters
-- style `Path.ringWedge.unavailable.hovered` at line 415, 1 setters
-- style `materialIcons|MaterialIcon.ringIcon` at line 418, 3 setters
-- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 423, 1 setters
-- style `Ellipse.ringCenter` at line 426, 3 setters
-- style `TextBlock.ringCenterText` at line 431, 4 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton` at line 392, 1 setters
+- style `.touch RadioButton` at line 395, 1 setters
+- style `.touch TextBox.textEditor` at line 398, 1 setters
+- style `Path.ringWedge` at line 406, 3 setters
+- style `Path.ringWedge.hovered` at line 411, 1 setters
+- style `Path.ringWedge.focused` at line 414, 3 setters
+- style `Path.ringWedge.unavailable.hovered` at line 419, 1 setters
+- style `materialIcons|MaterialIcon.ringIcon` at line 422, 3 setters
+- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 427, 1 setters
+- style `Ellipse.ringCenter` at line 430, 3 setters
+- style `TextBlock.ringCenterText` at line 435, 4 setters
 
 ### src/PressToShape.App/Styles/Theme.axaml
 

@@ -388,6 +388,10 @@
     <Style Selector=".touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton">
         <Setter Property="MinHeight" Value="{DynamicResource TouchTargetSize}" />
     </Style>
+    <!-- A button that is made taller for touch keeps its label in the middle; the theme would leave it at the top. -->
+    <Style Selector=".touch Button, .touch ToggleButton, .touch DropDownButton">
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
     <Style Selector=".touch RadioButton">
         <Setter Property="MinWidth" Value="{DynamicResource TouchTargetSize}" />
     </Style>

@@ -8368,7 +8368,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1016`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1035`
 
 _(no documentation)_
 
@@ -8385,6 +8385,7 @@ _(no documentation)_
 - `public void Toolbar_HasThePanelIconsInOrder_AndTheOpenOneIsChecked()` - _(no documentation)_
 - `public void Toolbar_DuplicateAndDelete_AreDisabledWithoutASelection_AndActOnIt()` - _(no documentation)_
 - `public void Toolbar_FitsInOneRow_AtTheTabletWidths(int width)` - _(no documentation)_
+- `public void TouchButton_IsTallerThanItsLabel_AndCentersIt(bool toggle)` - _(no documentation)_
 - `public void Panel_WhileClosed_IsHiddenAndShowsNoContent()` - _(no documentation)_
 - `public void Panel_ClosedAndOpenedAgain_KeepsTheViewAndItsScrollPosition()` - _(no documentation)_
 - `public void Panel_AfterADrawingOpened_HasThePropertiesViewBuiltButNotShown()` - _(no documentation)_
