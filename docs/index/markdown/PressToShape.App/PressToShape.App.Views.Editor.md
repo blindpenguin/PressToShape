@@ -65,6 +65,30 @@ _(no documentation)_
 - `internal TextBox GridSpacingBox` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## ColorPickerView (class)
+
+`public partial class ColorPickerView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:16-110`
+
+The content of a fill or stroke picker flyout. The host calls PressToShape.App.Views.Editor.ColorPickerView.Open and PressToShape.App.Views.Editor.ColorPickerView.Close with the flyout and hides it on PressToShape.App.Views.Editor.ColorPickerView.CloseRequested. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel and its color fields.
+
+**Members**
+
+- `internal ColorView Picker` _(generated)_ - _(no documentation)_
+- `internal HexColorBox HexBox` _(generated)_ - _(no documentation)_
+- `internal Button NoneButton` _(generated)_ - _(no documentation)_
+- `public StyledProperty<bool> ShowNoneProperty` - _(no documentation)_
+- `public StyledProperty<string> LabelProperty` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `public ColorPickerView()` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised when the flyout must be hidden before the next action.
+- `public bool IsStroke { get; set; }` - Whether the picker edits the stroke. Otherwise it edits the fill.
+- `public bool ShowNone { get; set; }` - Whether the picker offers "None". The Properties panel has a check box for it instead.
+- `public string Label { get; set; }` - The accessible name of the color view.
+- `public void Open()` - The flyout opened: shows the color of the field and begins the edit.
+- `public void Close()` - The flyout closed: takes a typed color and ends the edit.
+
 ## CoreColorBrushConverter (class)
 
 `internal sealed class CoreColorBrushConverter : IValueConverter`
@@ -329,19 +353,17 @@ The brush of a swatch for a color or a gradient.
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-177`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:14-102`
 
-The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close, the pick, add-to-palette and recent-color buttons of the pickers, the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
+The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close (see PressToShape.App.Views.Editor.ColorPickerView), the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 
 **Members**
 
 - `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
-- `internal ColorView FillColorView` _(generated)_ - _(no documentation)_
-- `internal HexColorBox FillHexBox` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
-- `internal ColorView StrokeColorView` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
-- `internal HexColorBox StrokeHexBox` _(generated)_ - _(no documentation)_
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `internal Button MaskButton` _(generated)_ - _(no documentation)_
@@ -404,13 +426,19 @@ _(no documentation)_
 
 `public partial class SwatchesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/SwatchesView.axaml.cs:6-12`
+Source: `src/PressToShape.App/Views/Editor/SwatchesView.axaml.cs:6-32`
 
-The fill and stroke swatches with the swap and reset buttons. Used by the desktop tool column and the tablet tool column.
+The fill and stroke swatches with the swap and reset buttons. Used by the desktop tool column.
 
 **Members**
 
 - `public SwatchesView()` - _(no documentation)_
+- `internal Button StrokeSquare` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
+- `internal Border StrokePaint` _(generated)_ - _(no documentation)_
+- `internal Button FillSquare` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
+- `internal Border FillPaint` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## ToolboxView (class)

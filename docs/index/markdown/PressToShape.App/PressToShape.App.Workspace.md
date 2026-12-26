@@ -1265,7 +1265,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-134`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-136`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 

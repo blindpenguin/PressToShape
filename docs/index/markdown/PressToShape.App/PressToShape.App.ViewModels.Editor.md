@@ -1764,6 +1764,8 @@ The Brush section: the settings of the tool, which never change the document.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown as one step, if the opacity changed.
+- `public void SwapColors()` - Exchanges fill and stroke of each selected object, or of the preset when nothing is selected.
+- `public void ResetColors()` - Gives the selection, or the preset, the start colors of the app. Width and line style stay.
 
 **Relationships**
 
@@ -1781,6 +1783,7 @@ The Brush section: the settings of the tool, which never change the document.
 - Depends on (constructor) `PressToShape.App.Workspace.SelectionEditor`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 
 ## RecoveryCandidate (record)
@@ -2086,6 +2089,28 @@ Status bar of both layouts: selection summary and the busy text on the left, zoo
 - Depends on (constructor) `PressToShape.App.Workspace.PathEditor`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
+## SwatchesViewModel (class)
+
+`internal partial sealed class SwatchesViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Editor/SwatchesViewModel.cs:11-44`
+
+The fill and stroke squares of the tool column. They show and change what the Appearance section of the Properties panel does (the selection, or the next shapes when nothing is selected) through the PressToShape.App.ViewModels.Editor.PropertiesViewModel, so there is one source of truth.
+
+**Members**
+
+- `public SwatchesViewModel(PropertiesViewModel properties)` - _(no documentation)_
+- `public IRelayCommand ResetColorsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.SwatchesViewModel.ResetColors`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.SwatchesViewModel.ResetColors.
+- `public IRelayCommand SwapColorsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.SwatchesViewModel.SwapColors`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.SwatchesViewModel.SwapColors.
+- `public PropertiesViewModel Properties { get; }` - The fill and stroke fields, the recent colors and the palette that the pickers of the squares use.
+- `public bool IsEnabled { get; }` - Whether there are a fill and a stroke to edit.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
+
 ## ToolItemViewModel (class)
 
 `internal partial sealed class ToolItemViewModel : LocalizedViewModel`
@@ -2114,23 +2139,23 @@ One button of the tool column.
 
 `internal partial sealed class ToolboxViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ToolboxViewModel.cs:11-79`
+Source: `src/PressToShape.App/ViewModels/Editor/ToolboxViewModel.cs:11-70`
 
-State of the tool column: tool list, active tool, shortcut lookup, and the (not yet usable) color swatch commands.
+State of the tool column: tool list, active tool, shortcut lookup, and the color squares below the tools.
 
 **Members**
 
-- `public IRelayCommand ResetColorsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ToolboxViewModel.ResetColors`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.ToolboxViewModel.ResetColors.
 - `public IRelayCommand<Tool> SelectToolCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ToolboxViewModel.SelectTool(PressToShape.App.Workspace.Tool)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.ToolboxViewModel.SelectTool.
-- `public IRelayCommand SwapColorsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ToolboxViewModel.SwapColors`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.ToolboxViewModel.SwapColors.
-- `public ToolboxViewModel(EditorState state, ILocalizer localizer)` - _(no documentation)_
+- `public ToolboxViewModel(EditorState state, ILocalizer localizer, SwatchesViewModel? swatches = null)` - _(no documentation)_
 - `public IReadOnlyList<ToolItemViewModel> Tools { get; }` - All tools in display order.
+- `public SwatchesViewModel? Swatches { get; }` - _(no documentation)_
 - `public Tool ActiveTool { get; }` - _(no documentation)_
 - `public bool TrySelectByKey(char key)` - Selects the tool for a shortcut key. Returns false if the key has no tool.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`

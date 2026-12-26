@@ -6,8 +6,9 @@
              xmlns:vm="using:PressToShape.App.ViewModels.Editor"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="96" d:DesignHeight="120"
+             xmlns:editor="using:PressToShape.App.Views.Editor"
              x:Class="PressToShape.App.Views.Editor.SwatchesView"
-             x:DataType="vm:ToolboxViewModel">
+             x:DataType="vm:SwatchesViewModel">
 
     <!-- The size of the swap and reset buttons is set in a style of this view, because a DynamicResource written on the button itself loses against the Button.icon style. -->
     <UserControl.Styles>
@@ -17,19 +18,62 @@
             <Setter Property="Width" Value="{DynamicResource SwatchButtonSize}" />
             <Setter Property="Height" Value="{DynamicResource SwatchButtonSize}" />
         </Style>
+        <Style Selector="Button.swatchSquare">
+            <Setter Property="Width" Value="{DynamicResource SwatchSize}" />
+            <Setter Property="Height" Value="{DynamicResource SwatchSize}" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.swatchSquare:disabled">
+            <Setter Property="Opacity" Value="0.4" />
+        </Style>
+        <Style Selector="Button.swatchSquare Border">
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
     </UserControl.Styles>
 
-    <!-- Fill and stroke swatches with swap and reset (disabled until colors exist) -->
+    <!-- The fill square lies over the stroke ring. Without a color they are empty, with a "?" for different colors. -->
     <Grid Width="{DynamicResource SwatchAreaWidth}" Height="{DynamicResource SwatchAreaHeight}"
           Margin="{DynamicResource SwatchAreaMargin}" HorizontalAlignment="Center">
-        <Border Width="{DynamicResource SwatchSize}" Height="{DynamicResource SwatchSize}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                Background="{DynamicResource ControlBackgroundBrush}"
-                BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="2"
-                CornerRadius="3" ToolTip.Tip="{loc:T 'Stroke color'}" />
-        <Border Width="{DynamicResource SwatchSize}" Height="{DynamicResource SwatchSize}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,4,0,0"
-                Background="{DynamicResource AppAccentBrush}"
-                BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                CornerRadius="3" ToolTip.Tip="{loc:T 'Fill color'}" />
+        <Button x:Name="StrokeSquare" Classes="swatchSquare" IsEnabled="{Binding IsEnabled}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
+            <Button.Flyout>
+                <Flyout Placement="RightEdgeAlignedBottom" Opened="OnStrokeFlyoutOpened" Closed="OnStrokeFlyoutClosed">
+                    <editor:ColorPickerView x:Name="StrokePicker" IsStroke="True" ShowNone="True" Label="{loc:T 'Stroke color'}"
+                                            DataContext="{Binding Properties}" CloseRequested="OnStrokeCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Background="{DynamicResource ToolColumnBackgroundBrush}" />
+                <Border x:Name="StrokePaint" BorderThickness="{DynamicResource SwatchRingThickness}"
+                        BorderBrush="{Binding Properties.Stroke.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" IsVisible="{Binding Properties.Stroke.HasColor}" />
+                <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Text="?" IsVisible="{Binding Properties.Stroke.IsMixed}" />
+                <!-- Light edges, so that a dark stroke stands out from the column and does not look like no stroke. -->
+                <Border BorderBrush="{DynamicResource TextSecondaryBrush}" BorderThickness="1" />
+                <Border Margin="{DynamicResource SwatchRingThickness}" BorderBrush="{DynamicResource TextSecondaryBrush}" BorderThickness="1"
+                        IsVisible="{Binding Properties.Stroke.HasColor}" />
+            </Panel>
+        </Button>
+        <Button x:Name="FillSquare" Classes="swatchSquare" IsEnabled="{Binding IsEnabled}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,4,0,0"
+                ToolTip.Tip="{loc:T 'Fill color'}" AutomationProperties.Name="{loc:T 'Fill color'}">
+            <Button.Flyout>
+                <Flyout Placement="RightEdgeAlignedBottom" Opened="OnFillFlyoutOpened" Closed="OnFillFlyoutClosed">
+                    <editor:ColorPickerView x:Name="FillPicker" ShowNone="True" Label="{loc:T 'Fill color'}"
+                                            DataContext="{Binding Properties}" CloseRequested="OnFillCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Background="{DynamicResource ControlBackgroundBrush}" />
+                <Border x:Name="FillPaint" Background="{Binding Properties.Fill.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" IsVisible="{Binding Properties.Fill.HasColor}" />
+                <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="?" IsVisible="{Binding Properties.Fill.IsMixed}" />
+                <Border BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" />
+            </Panel>
+        </Button>
         <Button Classes="icon swatchAction"
                 HorizontalAlignment="Right" VerticalAlignment="Top"
                 Command="{Binding SwapColorsCommand}"

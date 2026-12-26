@@ -1,6 +1,6 @@
 # Appearance
 
-The **Appearance** section of the Properties panel sets **Fill**, **Stroke**, **Stroke width**, the stroke's ends and corners, and **Opacity** of the selection. With nothing selected, it sets what new shapes get.
+The **Appearance** section of the Properties panel sets **Fill**, **Stroke**, **Stroke width**, the stroke's ends and corners, and **Opacity** of the selection. With nothing selected, it sets what new shapes get: set fill, stroke and stroke width first, then draw. These presets are not saved when the app closes. The brush keeps its own width, new text has no stroke, and opacity can only be set on a selection.
 
 ## Line ends and corners
 
@@ -27,6 +27,8 @@ A group, mirror, generator or mask group has no single look to copy: double-clic
 ## Colors
 
 Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, or use **Pick from canvas**.
+
+On the desktop, the two squares below the tools show the same fill and stroke: the filled square is the fill, the ring is the stroke, and `?` means that the selected shapes differ. Click one to open the same color picker, which there also has a **None** button. **Swap fill and stroke** exchanges the two, and **Reset colors** brings back the colors the app starts with; both leave the stroke width as it is.
 
 A checkerboard behind a color means that it is partly or fully transparent.
 

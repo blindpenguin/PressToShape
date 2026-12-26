@@ -36,6 +36,23 @@ public class DefaultAppearanceTests
         Assert.Equal(Custom, DrawWith(ellipse ? Tool.Ellipse : Tool.Rectangle, Custom).Appearance);
 
     [Fact]
+    public void Draw_PenPath_UsesTheDefaultStrokeWidth()
+    {
+        var state = new EditorState(Document.Create("L")) { ActiveTool = Tool.Pen, DefaultAppearance = Custom };
+        var interaction = new CanvasInteraction(state);
+        foreach (var (x, y) in new[] { (10, 10), (60, 60) })
+        {
+            interaction.PointerPressed(x, y);
+            interaction.PointerReleased(x, y);
+        }
+
+        interaction.FinishPen();
+
+        var path = Assert.Single(state.Document.Layers.SelectMany(layer => layer.Shapes));
+        Assert.Equal(Custom.StrokeWidth, path.Appearance.StrokeWidth);
+    }
+
+    [Fact]
     public void Draw_UnchangedDefault_ShapeUsesModelDefault() =>
         Assert.Equal(Appearance.Default, DrawWith(Tool.Rectangle, null).Appearance);
 

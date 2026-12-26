@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.GeneratorPanelView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:426 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:426)
+- `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:363 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:363)
 - `T:PressToShape.App.ViewModels.Editor.GeneratorPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:1)
 
 ## Bindings

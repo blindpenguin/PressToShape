@@ -55,13 +55,13 @@ public class PropertiesViewColorTests
     });
 
     [Fact]
-    public void NothingSelected_ColorControlsAreEnabled_StrokeWidthAndOpacityAreNot() => HeadlessUi.Run(() =>
+    public void NothingSelected_ColorControlsAndStrokeWidthAreEnabled_OpacityIsNot() => HeadlessUi.Run(() =>
     {
         var (window, view, _, _) = Show();
 
         Assert.True(Named<Button>(view, "FillSwatchButton").IsEnabled);
         Assert.True(Named<Button>(view, "StrokeSwatchButton").IsEnabled);
-        Assert.False(TextBoxNamed(view, "Stroke width").IsEnabled);
+        Assert.True(TextBoxNamed(view, "Stroke width").IsEnabled);
         Assert.False(Named<Slider>(view, "OpacitySlider").IsEnabled);
 
         window.Close();
@@ -126,7 +126,7 @@ public class PropertiesViewColorTests
         var swatch = Named<Button>(view, "StrokeSwatchButton");
         swatch.Flyout!.ShowAt(swatch);
         Dispatcher.UIThread.RunJobs();
-        var picker = (ColorView)((StackPanel)((Flyout)swatch.Flyout).Content!).Children[0];
+        var picker = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<ColorView>("Picker")!;
 
         picker.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
         swatch.Flyout.Hide();
@@ -150,7 +150,7 @@ public class PropertiesViewColorTests
         var swatch = Named<Button>(view, "StrokeSwatchButton");
         swatch.Flyout!.ShowAt(swatch);
         Dispatcher.UIThread.RunJobs();
-        var box = (PressToShape.App.Controls.HexColorBox)((StackPanel)((Flyout)swatch.Flyout).Content!).Children[1];
+        var box = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<PressToShape.App.Controls.HexColorBox>("HexBox")!;
 
         box.Text = "00ff00";
         if (enter)

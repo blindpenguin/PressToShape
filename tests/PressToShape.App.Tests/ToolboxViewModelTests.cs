@@ -92,15 +92,6 @@ public class ToolboxViewModelTests
     }
 
     [Fact]
-    public void SwatchCommands_ExistButCannotExecute()
-    {
-        var toolbox = new ToolboxViewModel(new EditorState(), FakeLocalizer.Create());
-
-        Assert.False(toolbox.SwapColorsCommand.CanExecute(null));
-        Assert.False(toolbox.ResetColorsCommand.CanExecute(null));
-    }
-
-    [Fact]
     public void ToolNamesAndTooltips_AreTranslated_AndRefreshOnLanguageChange()
     {
         var localizer = FakeLocalizer.Create("en", new Dictionary<string, string>

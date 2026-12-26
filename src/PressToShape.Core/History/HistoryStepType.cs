@@ -345,4 +345,10 @@ public enum HistoryStepType
 
     /// <summary>A width preset was applied to lines.</summary>
     ApplyWidthPreset,
+
+    /// <summary>Fill and stroke of shapes were exchanged.</summary>
+    SwapColors,
+
+    /// <summary>Fill and stroke of shapes were set back to the start colors.</summary>
+    ResetColors,
 }

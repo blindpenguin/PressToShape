@@ -7,15 +7,17 @@ using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-/// <summary>State of the tool column: tool list, active tool, shortcut lookup, and the (not yet usable) color swatch commands.</summary>
+/// <summary>State of the tool column: tool list, active tool, shortcut lookup, and the color squares below the tools.</summary>
 internal sealed partial class ToolboxViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public ToolboxViewModel(EditorState state, ILocalizer localizer)
+    /// <param name="swatches">The fill and stroke squares. Without them the squares cannot be used.</param>
+    public ToolboxViewModel(EditorState state, ILocalizer localizer, SwatchesViewModel? swatches = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         _state = state ?? throw new ArgumentNullException(nameof(state));
+        Swatches = swatches;
 
         var items = new List<ToolItemViewModel>();
         foreach (var definition in ToolDefinitions.All)
@@ -29,6 +31,8 @@ internal sealed partial class ToolboxViewModel : ViewModelBase
 
     /// <summary>All tools in display order.</summary>
     public IReadOnlyList<ToolItemViewModel> Tools { get; }
+
+    public SwatchesViewModel? Swatches { get; }
 
     public Tool ActiveTool => _state.ActiveTool;
 
@@ -48,19 +52,6 @@ internal sealed partial class ToolboxViewModel : ViewModelBase
         _state.ActiveTool = definition.Tool;
         return true;
     }
-
-    // Fill/stroke swatches, swap and reset exist but cannot execute until a later spec gives them behavior.
-    [RelayCommand(CanExecute = nameof(CanUseSwatches))]
-    private void SwapColors()
-    {
-    }
-
-    [RelayCommand(CanExecute = nameof(CanUseSwatches))]
-    private void ResetColors()
-    {
-    }
-
-    private static bool CanUseSwatches() => false;
 
     private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
     {

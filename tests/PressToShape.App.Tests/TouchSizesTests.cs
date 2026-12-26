@@ -114,7 +114,7 @@ public class TouchSizesTests
         // The column is as wide as it was: the swatch area (44), the padding (4 + 4) and the border (1).
         Assert.Equal(53, view.DesiredSize.Width);
         // The swap and reset buttons keep their 20 dp: a size on the button itself would lose against the Button.icon style.
-        var swatchButtons = view.GetVisualDescendants().OfType<Button>().Where(b => b is not ToggleButton).ToList();
+        var swatchButtons = view.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("swatchAction")).ToList();
         Assert.Equal(2, swatchButtons.Count);
         Assert.All(swatchButtons, b => Assert.Equal((20, 20), (b.Bounds.Width, b.Bounds.Height)));
 

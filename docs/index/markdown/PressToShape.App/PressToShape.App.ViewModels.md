@@ -120,6 +120,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Editor.PaletteViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.RingSlotViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.SnappingSettingsPageViewModel`
+- Inherited by `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Inherited by `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`

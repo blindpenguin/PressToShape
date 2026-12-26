@@ -2002,7 +2002,7 @@ _(no documentation)_
 
 `public class DefaultAppearanceTests`
 
-Source: `tests/PressToShape.App.Tests/DefaultAppearanceTests.cs:9-54`
+Source: `tests/PressToShape.App.Tests/DefaultAppearanceTests.cs:9-71`
 
 _(no documentation)_
 
@@ -2010,6 +2010,7 @@ _(no documentation)_
 
 - `public void DefaultAppearance_NewState_IsTheModelDefault()` - _(no documentation)_
 - `public void Draw_ChangedDefault_ShapeUsesIt(bool ellipse)` - _(no documentation)_
+- `public void Draw_PenPath_UsesTheDefaultStrokeWidth()` - _(no documentation)_
 - `public void Draw_UnchangedDefault_ShapeUsesModelDefault()` - _(no documentation)_
 - `public void UndoRedoAndReplaceDocument_DoNotChangeTheDefault()` - _(no documentation)_
 
@@ -6145,7 +6146,7 @@ _(no documentation)_
 **Members**
 
 - `public void Swatches_HaveACheckerboardBehindTheColor()` - _(no documentation)_
-- `public void NothingSelected_ColorControlsAreEnabled_StrokeWidthAndOpacityAreNot()` - _(no documentation)_
+- `public void NothingSelected_ColorControlsAndStrokeWidthAreEnabled_OpacityIsNot()` - _(no documentation)_
 - `public void ShiftClickOnASwatch_AppliesItToTheStroke_AndAPlainClickToTheFill()` - _(no documentation)_
 - `public void TheApp_IncludesTheColorPickerTheme()` - _(no documentation)_
 - `public void TheColorPicker_WithTheAppsStyles_HasASize()` - _(no documentation)_
@@ -6333,7 +6334,7 @@ _(no documentation)_
 
 `public class PropertiesViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-928`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-1012`
 
 _(no documentation)_
 
@@ -6349,6 +6350,12 @@ _(no documentation)_
 - `public void SetStrokeJoin_NothingSelected_ChangesTheDefaultWithoutAStep()` - _(no documentation)_
 - `public void CommitPendingEdits_AppliesOnlyTheFieldsBeingEdited_AsOneStepEach()` - _(no documentation)_
 - `public void NothingSelected_DisablesEverything_AndShowsTheHeader()` - _(no documentation)_
+- `public void NothingSelected_StrokeWidth_ShowsAndSetsThePresetWithoutAStep()` - _(no documentation)_
+- `public void Selection_StrokeWidth_LeavesThePreset()` - _(no documentation)_
+- `public void SwapColors_Selection_EachShapeSwapsItsOwnInOneStep()` - _(no documentation)_
+- `public void ResetColors_Selection_RestoresTheStartColorsOnly()` - _(no documentation)_
+- `public void SwapAndResetColors_NothingSelected_ChangeThePresetWithoutAStep()` - _(no documentation)_
+- `public void ResetColors_AlreadyTheStartColors_MakesNoStep()` - _(no documentation)_
 - `public void NothingSelected_ColorFieldsStayEnabled_AndShowTheDefaults()` - _(no documentation)_
 - `public void NothingSelected_ColorEdit_ChangesTheDefaultsAndNotTheDocumentOrHistory()` - _(no documentation)_
 - `public void NothingSelected_NoneAndSetColor_ChangeTheDefaults()` - _(no documentation)_
@@ -7795,6 +7802,31 @@ _(no documentation)_
 - `public Task Release_PickedFile_MakesTheReferenceUnknown()` - _(no documentation)_
 - `public Task Release_UnknownPath_DoesNothing()` - _(no documentation)_
 
+## SwatchesViewModelTests (class)
+
+`public class SwatchesViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/SwatchesViewModelTests.cs:11-47`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Commands_NothingSelected_ChangeThePreset()` - _(no documentation)_
+- `public void Commands_OnlyAnImageSelected_AreDisabled()` - _(no documentation)_
+
+## SwatchesViewTests (class)
+
+`public class SwatchesViewTests`
+
+Source: `tests/PressToShape.App.Tests/SwatchesViewTests.cs:15-44`
+
+_(no documentation)_
+
+**Members**
+
+- `public void NoneInThePickerOfASquare_RemovesTheFillInOneStep()` - _(no documentation)_
+
 ## SwitchableCommand (class)
 
 `internal sealed class SwitchableCommand : ICommand`
@@ -8306,7 +8338,7 @@ _(no documentation)_
 
 `public class ToolboxViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolboxViewModelTests.cs:9-123`
+Source: `tests/PressToShape.App.Tests/ToolboxViewModelTests.cs:9-114`
 
 _(no documentation)_
 
@@ -8319,7 +8351,6 @@ _(no documentation)_
 - `public void TrySelectByKey_KnownKey_SelectsTool(char key, string expectedTool)` - _(no documentation)_
 - `public void TrySelectByKey_UnknownKey_ReturnsFalse_AndKeepsTool(char key)` - _(no documentation)_
 - `public void ToolbarItem_ToolTip_ContainsNameAndShortcut()` - _(no documentation)_
-- `public void SwatchCommands_ExistButCannotExecute()` - _(no documentation)_
 - `public void ToolNamesAndTooltips_AreTranslated_AndRefreshOnLanguageChange()` - _(no documentation)_
 
 ## TouchGestureTrackerTests (class)

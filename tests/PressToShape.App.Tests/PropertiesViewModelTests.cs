@@ -207,13 +207,97 @@ public class PropertiesViewModelTests
         Assert.False(f.Properties.HasSelection);
         Assert.True(f.Properties.ShowNothingSelectedHint);
         Assert.Equal("Nothing selected", f.Properties.Header);
-        foreach (var field in new[] { f.Properties.X, f.Properties.Y, f.Properties.Width, f.Properties.Height, f.Properties.Rotation, f.Properties.StrokeWidth, f.Properties.OpacityPercent })
+        foreach (var field in new[] { f.Properties.X, f.Properties.Y, f.Properties.Width, f.Properties.Height, f.Properties.Rotation, f.Properties.OpacityPercent })
         {
             Assert.False(field.IsEnabled);
             Assert.Equal(string.Empty, field.Text);
         }
 
         Assert.False(f.Properties.ResetTransformCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public void NothingSelected_StrokeWidth_ShowsAndSetsThePresetWithoutAStep()
+    {
+        var f = new Fixture();
+        var document = f.State.Document;
+
+        Assert.True(f.Properties.StrokeWidth.IsEnabled);
+        Assert.Equal("1", f.Properties.StrokeWidth.Text);
+
+        Type(f.Properties.StrokeWidth, "7");
+
+        Assert.Equal(7, f.State.DefaultAppearance.StrokeWidth);
+        Assert.Equal("7", f.Properties.StrokeWidth.Text);
+        Assert.Same(document, f.State.Document);
+        Assert.False(f.State.CanUndo);
+    }
+
+    [Fact]
+    public void Selection_StrokeWidth_LeavesThePreset()
+    {
+        var f = new Fixture();
+        f.Add(Rect());
+
+        Type(f.Properties.StrokeWidth, "7");
+
+        Assert.Equal(Appearance.Default.StrokeWidth, f.State.DefaultAppearance.StrokeWidth);
+    }
+
+    [Fact]
+    public void SwapColors_Selection_EachShapeSwapsItsOwnInOneStep()
+    {
+        var f = new Fixture();
+        var gradient = GradientGeometry.Default(false, Red, GradientHandles.BoxOf(Rect()));
+        var ids = f.Add(
+            Rect(appearance: Appearance.Default with { Fill = Red, Stroke = null, StrokeWidth = 4 }),
+            Rect(appearance: Appearance.Default with { Fill = gradient, Stroke = Green }));
+
+        f.Properties.SwapColors();
+
+        Assert.Equal(Appearance.Default with { Fill = null, Stroke = Red, StrokeWidth = 4 }, f.Shape(ids[0]).Appearance);
+        Assert.Equal(Appearance.Default with { Fill = Green, Stroke = gradient }, f.Shape(ids[1]).Appearance);
+        Assert.Equal(HistoryStepType.SwapColors, f.LastStep);
+    }
+
+    [Fact]
+    public void ResetColors_Selection_RestoresTheStartColorsOnly()
+    {
+        var f = new Fixture();
+        var ids = f.Add(Rect(appearance: Appearance.Default with { Fill = Red, Stroke = null, StrokeWidth = 4, Opacity = 0.5 }));
+
+        f.Properties.ResetColors();
+
+        Assert.Equal(Appearance.Default with { StrokeWidth = 4, Opacity = 0.5 }, f.Shape(ids[0]).Appearance);
+        Assert.Equal(HistoryStepType.ResetColors, f.LastStep);
+    }
+
+    [Fact]
+    public void SwapAndResetColors_NothingSelected_ChangeThePresetWithoutAStep()
+    {
+        var f = new Fixture();
+
+        f.Properties.SwapColors();
+
+        Assert.Equal(Appearance.Default.Stroke, f.State.DefaultAppearance.Fill);
+        Assert.Equal(Appearance.Default.Fill, f.State.DefaultAppearance.Stroke);
+
+        f.Properties.ResetColors();
+
+        Assert.Equal(Appearance.Default, f.State.DefaultAppearance);
+        Assert.False(f.State.CanUndo);
+    }
+
+    [Fact]
+    public void ResetColors_AlreadyTheStartColors_MakesNoStep()
+    {
+        var f = new Fixture();
+        f.Add(Rect());
+        var last = f.LastStep;
+
+        f.Properties.ResetColors();
+
+        Assert.Equal(last, f.LastStep);
     }
 
     [Fact]

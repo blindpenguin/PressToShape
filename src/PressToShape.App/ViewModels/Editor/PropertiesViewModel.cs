@@ -71,7 +71,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         Width = new NumberFieldViewModel(localizer, 0, MaxCoordinate, value => Transform(HistoryStepType.ChangeSize, (shapes, frame) => SelectionTransforms.SetSize(shapes, frame, value, null, KeepProportions)));
         Height = new NumberFieldViewModel(localizer, 0, MaxCoordinate, value => Transform(HistoryStepType.ChangeSize, (shapes, frame) => SelectionTransforms.SetSize(shapes, frame, null, value, KeepProportions)));
         Rotation = new NumberFieldViewModel(localizer, -MaxCoordinate, MaxCoordinate, value => Transform(HistoryStepType.ChangeRotation, (shapes, frame) => SelectionTransforms.SetRotation(shapes, frame, value)));
-        StrokeWidth = new NumberFieldViewModel(localizer, 0, MaxStrokeWidth, value => _editor.Apply(HistoryStepType.ChangeStrokeWidth, shape => shape with { Appearance = shape.Appearance with { StrokeWidth = value } }));
+        StrokeWidth = new NumberFieldViewModel(localizer, 0, MaxStrokeWidth, SetStrokeWidth);
         DashLength = new NumberFieldViewModel(localizer, StrokeDash.MinLength, StrokeDash.MaxLength, value => SetDashLength(value, null));
         GapLength = new NumberFieldViewModel(localizer, StrokeDash.MinLength, StrokeDash.MaxLength, value => SetDashLength(null, value));
         OpacityPercent = new NumberFieldViewModel(localizer, 0, 100, value => _editor.Apply(HistoryStepType.ChangeOpacity, shape => shape with { Appearance = shape.Appearance with { Opacity = value / 100 } }));
@@ -395,6 +395,27 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         AddRecent((target == ColorPickTarget.Stroke ? Stroke : Fill).Color);
     }
 
+    /// <summary>Exchanges fill and stroke of each selected object, or of the preset when nothing is selected.</summary>
+    public void SwapColors() =>
+        SetColorNow(HistoryStepType.SwapColors, null, appearance => appearance with { Fill = appearance.Stroke, Stroke = appearance.Fill });
+
+    /// <summary>Gives the selection, or the preset, the start colors of the app. Width and line style stay.</summary>
+    public void ResetColors() =>
+        SetColorNow(HistoryStepType.ResetColors, null, appearance => appearance with { Fill = Appearance.Default.Fill, Stroke = Appearance.Default.Stroke });
+
+    private void SetStrokeWidth(double width)
+    {
+        Func<Appearance, Appearance> change = appearance => appearance with { StrokeWidth = width };
+        if (_state.HasSelection)
+        {
+            _editor.Apply(HistoryStepType.ChangeStrokeWidth, shape => shape with { Appearance = change(shape.Appearance) });
+        }
+        else
+        {
+            _state.DefaultAppearance = change(_state.DefaultAppearance);
+        }
+    }
+
     private void SetColorNow(HistoryStepType type, Color? color, Func<Appearance, Appearance> change)
     {
         if (_state.HasSelection)
@@ -459,13 +480,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         var values = SelectionValues.From(shapes);
         if (values is null)
         {
-            foreach (var field in new[] { X, Y, Width, Height, Rotation, StrokeWidth, OpacityPercent })
+            foreach (var field in new[] { X, Y, Width, Height, Rotation, OpacityPercent })
             {
                 field.SetValue(null);
             }
 
-            // Without a selection the color fields edit the defaults for the next shapes.
+            // Without a selection the color and stroke width fields edit the defaults for the next shapes.
             var defaults = _state.DefaultAppearance;
+            StrokeWidth.SetValue(defaults.StrokeWidth);
             Fill.SetEnabled(true);
             Stroke.SetEnabled(true);
             Fill.SetValue(defaults.Fill, false);

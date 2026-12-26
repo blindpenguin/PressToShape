@@ -70,7 +70,6 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
                 }
             };
         }
-        Toolbox = new ToolboxViewModel(State, localizer);
         Editor = new SelectionEditor(State);
         _appearance = new AppearanceEditor(State);
         Objects = new ObjectEditor(State);
@@ -134,6 +133,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ReleaseMaskCommand);
 
         Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks, MaskCommands);
+        Toolbox = new ToolboxViewModel(State, localizer, new SwatchesViewModel(Inspector.Properties));
         FileCommands = new FileMenuCommands(
             NewCommand,
             OpenCommand,

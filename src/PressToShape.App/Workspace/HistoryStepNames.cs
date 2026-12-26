@@ -129,6 +129,8 @@ internal static class HistoryStepNames
         HistoryStepType.MoveWidthPoint => N("Move width point"),
         HistoryStepType.DeleteWidthPoint => N("Delete width point"),
         HistoryStepType.ApplyWidthPreset => N("Apply width preset"),
+        HistoryStepType.SwapColors => N("Swap fill and stroke"),
+        HistoryStepType.ResetColors => N("Reset colors"),
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown history step type."),
     };
 }
