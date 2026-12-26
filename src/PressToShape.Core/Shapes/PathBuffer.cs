@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 
 namespace PressToShape.Core.Shapes;
@@ -13,6 +14,7 @@ internal sealed class PathBuffer
     private readonly PathShape _path;
     private readonly List<List<DocumentNode>> _nodes;
     private readonly List<bool> _closed;
+    private readonly List<ImmutableArray<WidthPoint>> _widths;
 
     private PathBuffer(PathShape path)
     {
@@ -20,6 +22,7 @@ internal sealed class PathBuffer
         var subPaths = path.ToDocumentSubPaths();
         _nodes = subPaths.Select(subPath => new List<DocumentNode>(subPath.Nodes)).ToList();
         _closed = subPaths.Select(subPath => subPath.IsClosed).ToList();
+        _widths = subPaths.Select(subPath => subPath.Widths).ToList();
     }
 
     /// <summary>The number of sub-paths.</summary>
@@ -37,6 +40,9 @@ internal sealed class PathBuffer
 
     /// <summary>Whether a sub-path is closed.</summary>
     public bool IsClosed(int subPath) => _closed[subPath];
+
+    /// <summary>Gives a sub-path other width points, for an edit that changed its segments.</summary>
+    public void SetWidths(int subPath, ImmutableArray<WidthPoint> widths) => _widths[subPath] = widths;
 
     /// <summary>The node with the flat index.</summary>
     public DocumentNode this[int flatIndex]
@@ -65,7 +71,7 @@ internal sealed class PathBuffer
         {
             if (_nodes[i].Count >= 2)
             {
-                subPaths.Add(new DocumentSubPath(_nodes[i], _closed[i]));
+                subPaths.Add(new DocumentSubPath(_nodes[i], _closed[i]) { Widths = _widths[i] });
             }
         }
 

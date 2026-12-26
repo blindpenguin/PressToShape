@@ -2,30 +2,11 @@
 
 Project: PressToShape.Core.Tests
 
-## BrushFilledTests (class)
-
-`public sealed class BrushFilledTests`
-
-Source: `tests/PressToShape.Core.Tests/Brush/BrushFilledTests.cs:11-116`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Filled_StraightStroke_HasTheBrushWidthAndRoundEnds()` - _(no documentation)_
-- `public void Filled_Taper_NarrowsBothEnds()` - _(no documentation)_
-- `public void Filled_Pressure_SetsTheWidth(double pressure, double height)` - _(no documentation)_
-- `public void Filled_PressureOffOrNotReported_UsesTheFullWidth()` - _(no documentation)_
-- `public void Filled_Click_GivesADotWithoutTaper()` - _(no documentation)_
-- `public void Filled_CrossingStroke_FillsTheCrossingAndKeepsTheLoopOpen()` - _(no documentation)_
-- `public void Filled_NoPositions_ReturnsNothing()` - _(no documentation)_
-- `public void Filled_LongStroke_IsQuick(double width)` - _(no documentation)_
-
 ## BrushLineTests (class)
 
 `public sealed class BrushLineTests`
 
-Source: `tests/PressToShape.Core.Tests/Brush/BrushLineTests.cs:11-167`
+Source: `tests/PressToShape.Core.Tests/Brush/BrushLineTests.cs:11-169`
 
 _(no documentation)_
 
@@ -54,3 +35,19 @@ _(no documentation)_
 **Members**
 
 - `public int Winding(IReadOnlyList<DocumentSubPath> paths, double x, double y)` - _(no documentation)_
+
+## BrushWidthTests (class)
+
+`public sealed class BrushWidthTests`
+
+Source: `tests/PressToShape.Core.Tests/Brush/BrushWidthTests.cs:10-74`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Line_Pressure_GivesFewPointsThatFollowItWithinTheTolerance()` - _(no documentation)_
+- `public void Line_NoPressureReported_IsEven()` - _(no documentation)_
+- `public void Line_Taper_PointsBothEndsOverFourBrushWidths()` - _(no documentation)_
+- `public void Line_EndingAtItsStart_ClosesOnlyWithoutTaper(bool taper, bool closed)` - _(no documentation)_
+- `public void LinePreview_Taper_HasThePointedEnds()` - _(no documentation)_

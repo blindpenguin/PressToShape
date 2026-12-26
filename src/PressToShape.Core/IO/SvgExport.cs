@@ -8,6 +8,7 @@ using System.Text;
 using System.Xml;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Mirroring;
+using PressToShape.Core.PathOperations;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 
@@ -156,6 +157,12 @@ public static partial class SvgExport
         var fill = context.IsGeometry ? null : WriteFillOrStroke(writer, painted.Fill, shape, context);
         var stroke = context.IsGeometry || painted.StrokeWidth <= 0 ? null : WriteFillOrStroke(writer, painted.Stroke, shape, context);
 
+        if (!context.IsGeometry && shape is PathShape varying && WidthStrokeGeometry.Applies(varying))
+        {
+            WriteVaryingStroke(writer, varying, painted, fill, stroke);
+            return;
+        }
+
         switch (shape)
         {
             case RectangleShape rounded when !rounded.EffectiveRadii.IsUniform || IsDashedAndRounded(rounded):
@@ -215,6 +222,48 @@ public static partial class SvgExport
         if (shape is TextShape textShape)
         {
             WriteTextLines(writer, textShape, context.Measurer);
+        }
+
+        writer.WriteEndElement();
+    }
+
+    // SVG has no stroke of varying width, so the stroke is written as the filled outline it covers, over the fill, in a group that
+    // turns both and gives them one opacity. A gradient of the stroke keeps the box of the shape.
+    private static void WriteVaryingStroke(XmlWriter writer, PathShape path, Appearance appearance, PaintValue? fill, PaintValue? stroke)
+    {
+        writer.WriteStartElement("g", SvgNamespace);
+        if (appearance.Opacity < 1)
+        {
+            writer.WriteAttributeString("opacity", Number(appearance.Opacity));
+        }
+
+        if (path.Rotation != 0)
+        {
+            writer.WriteAttributeString("transform", $"rotate({Number(path.Rotation)} {Number(path.CenterX)} {Number(path.CenterY)})");
+        }
+
+        if (fill is { } filled)
+        {
+            writer.WriteStartElement("path", SvgNamespace);
+            writer.WriteAttributeString("d", PathData(path));
+            if (path.FillRule == FillRule.EvenOdd)
+            {
+                writer.WriteAttributeString("fill-rule", "evenodd");
+            }
+
+            writer.WriteAttributeString("fill", filled.Value);
+            WriteAlpha(writer, "fill-opacity", filled.Alpha);
+            writer.WriteEndElement();
+        }
+
+        var outline = StrokeOutliner.Outline(path.ToDocumentSubPaths(), appearance);
+        if (stroke is { } stroked && outline.Count > 0)
+        {
+            writer.WriteStartElement("path", SvgNamespace);
+            writer.WriteAttributeString("d", string.Join(' ', outline.Select(SubPathData)));
+            writer.WriteAttributeString("fill", stroked.Value);
+            WriteAlpha(writer, "fill-opacity", stroked.Alpha);
+            writer.WriteEndElement();
         }
 
         writer.WriteEndElement();

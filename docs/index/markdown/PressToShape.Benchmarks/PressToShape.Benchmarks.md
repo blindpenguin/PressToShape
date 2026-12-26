@@ -126,3 +126,17 @@ How long the shape operations take on a large drawing: a grid of rectangles and 
 - `public bool Values()` - _(no documentation)_
 - `public byte[] SaveProject()` - _(no documentation)_
 - `public byte[] ExportSvg()` - _(no documentation)_
+
+## WidthStrokeBenchmarks (class)
+
+`public class WidthStrokeBenchmarks`
+
+Source: `tests/PressToShape.Benchmarks/WidthStrokeBenchmarks.cs:10-32`
+
+What a drag of a width point costs: the stroke pieces of a wavy line, computed anew for every move.
+
+**Members**
+
+- `public int Nodes { get; set; }` - _(no documentation)_
+- `public void Setup()` - _(no documentation)_
+- `public int Pieces()` - _(no documentation)_

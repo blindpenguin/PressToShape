@@ -61,7 +61,7 @@ The edge or center that the Align commands line up.
 
 `internal sealed class AppearanceEditor`
 
-Source: `src/PressToShape.App/Workspace/AppearanceEditor.cs:10-69`
+Source: `src/PressToShape.App/Workspace/AppearanceEditor.cs:10-83`
 
 Copy Appearance and Paste Appearance: takes the look of one object and gives it to the selected ones.
 
@@ -155,24 +155,11 @@ On Android one press of the Back key arrives twice: as the Escape key, which clo
 - `public void NoteClosed(long nowMs)` - A menu or flyout was closed now.
 - `public bool ConsumeIfSamePress(long nowMs)` - Whether a back request now is the second half of a press that already closed something. Answers true once for each close.
 
-## BrushModeType (enum)
-
-`internal enum BrushModeType`
-
-Source: `src/PressToShape.App/Workspace/BrushModeType.cs:4-11`
-
-What a stroke of the Brush becomes.
-
-**Members**
-
-- `public Line` - A path along the movement with a stroke.
-- `public Filled` - The filled outline of what the brush covered.
-
 ## BrushPreferences (class)
 
 `internal sealed class BrushPreferences`
 
-Source: `src/PressToShape.App/Workspace/BrushPreferences.cs:12-163`
+Source: `src/PressToShape.App/Workspace/BrushPreferences.cs:12-145`
 
 The settings of the Brush tool, kept in the settings file. The stored values are untrusted: a missing, damaged or invalid value gives the default for that value. A number that is set outside its range is brought into it. Every real change is saved at once and raises PressToShape.App.Workspace.BrushPreferences.Changed.
 
@@ -186,8 +173,7 @@ The settings of the Brush tool, kept in the settings file. The stored values are
 - `public BrushPreferences(ISettingsStore store, bool persist = true)` - _(no documentation)_
 - `public BrushPreferences InMemory()` - Preferences that are kept only in memory, with the defaults.
 - `public EventHandler? Changed` - Raised after a value changed.
-- `public BrushModeType Mode { get; set; }` - _(no documentation)_
-- `public double Width { get; set; }` - The width of a filled stroke in document units.
+- `public double Width { get; set; }` - The stroke width of the next line in document units.
 - `public double Smoothing { get; set; }` - From 0 to 100 percent.
 - `public bool TaperEnds { get; set; }` - _(no documentation)_
 - `public bool UsePressure { get; set; }` - _(no documentation)_
@@ -197,25 +183,6 @@ The settings of the Brush tool, kept in the settings file. The stored values are
 
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Injected into `PressToShape.App.Workspace.EditorState`
-
-## BrushPreview (record)
-
-`internal sealed record BrushPreview : IEquatable<BrushPreview>`
-
-Source: `src/PressToShape.App/Workspace/BrushPreview.cs:10-10`
-
-A filled brush stroke while it is drawn, in document units.
-
-**Members**
-
-- `public BrushPreview(IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces, Paint Fill, double Opacity)` - A filled brush stroke while it is drawn, in document units.
-- `public Paint Fill { get; init; }` - The paint of the stroke.
-- `public double Opacity { get; init; }` - From 0 to 1.
-- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces { get; init; }` - Convex pieces that are filled together with the non-zero rule.
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.Core.Shapes.Paint`
 
 ## CanvasCursorType (enum)
 
@@ -245,7 +212,7 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:16-145`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-113`
 
 The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 
@@ -260,11 +227,12 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void PickPendingPaint()` - Takes the whole paint at the point the finger is down on (a long press). Does nothing without a pending pick.
 - `public MirrorHandle? DraggedMirrorHandle { get; }` - The axis handle being dragged, or null.
 - `public bool IsGeneratorDragging { get; }` - Whether a layout handle of a generator is being dragged.
+- `public bool IsWidthDragging { get; }` - Whether a width point or handle is being dragged.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
 - `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
-- `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
 - `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
+- `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
@@ -351,14 +319,14 @@ The one mapping between screen pixels and document units. Drawing and picking bo
 
 `internal partial static class CanvasScene`
 
-Source: `src/PressToShape.App/Workspace/CanvasScene.Brush.cs:5-16`
+Source: `src/PressToShape.App/Workspace/CanvasScene.Generator.cs:13-147`
 
 Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
 
 **Members**
 
-- `public ScreenBrushStroke BuildBrushStroke(BrushPreview stroke, double zoomPercent, double originX, double originY)` - The stroke being drawn, moved and scaled to the screen.
 - `public bool HasFadedGenerator(Document document)` - Whether a generator, mirror or mask group that is faded is in the document.
+- `public IReadOnlyList<ScreenWidthPoint> BuildWidthPoints(Document document, ImmutableArray<Guid> selectedShapeIds, WidthPointRef? selected, Tool tool, double zoomPercent, double originX, double originY, HandleLayout layout)` - The width points of the selected lines for the Width tool, where the tool grabs them (see PressToShape.App.Workspace.WidthHandles). Empty for the other tools.
 - `public IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)` - Builds the shapes in drawing order: layers bottom first, shapes bottom first, so later shapes cover earlier ones. Groups are flattened: only the shapes in them are drawn, in order. Hidden layers, hidden shapes and the shapes of hidden groups are left out. Locked shapes are drawn like any other.
 - `public ScreenShape BuildShape(Shape shape, double zoomPercent, double originX, double originY, ITextMeasurer? measurer = null)` - Converts one shape, for example a shape that is still being drawn and is not in a document.
 
@@ -807,6 +775,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public Guid? EnteredGroupId { get; private set; }` - _(no documentation)_
 - `public PaintSlot GradientSlot { get; set; }` - _(no documentation)_
 - `public ImmutableHashSet<NodeRef> SelectedNodes { get; private set; }` - _(no documentation)_
+- `public WidthPointRef? SelectedWidthPoint { get; set; }` - _(no documentation)_
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
 - `public bool CanCrop { get; }` - Whether exactly one image is selected, shown and not locked, and nothing else is going on.
@@ -816,6 +785,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public ImageShape? CroppedImage { get; }` - The image that is being cropped, as the document has it.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
+- `public PathShape WithStroke(PathShape path)` - The path as it takes width points: a path without a stroke gets one in the current stroke color (black if there is none), with the stroke width it has stored, or 1.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void BeginCrop()` - Starts crop mode for the selected image. Does nothing when PressToShape.App.Workspace.EditorState.CanCrop is false.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
@@ -824,11 +794,13 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
+- `public IReadOnlyList<Shape> WidthTargets()` - The selected paths, rectangles and ellipses (those below selected groups too) that are visible and not locked.
 - `public void ClearGuideSelection()` - Clears the guide selection.
 - `public void SetCropFrame(ImageCrop frame)` - Shows another part while cropping.
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
 - `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
+- `public void ApplyWidthPreset(WidthPresetType preset, double nibAngle)` - Gives every target the line shape, as one step. A rectangle or an ellipse becomes a path and a shape without a stroke gets one. The even preset only takes points away, so it leaves shapes without points alone.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public void ConfirmCrop()` - Applies the crop as one step and ends crop mode. No step if the frame is the one the image has.
@@ -843,11 +815,14 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
+- `public double? SelectedWidthFactor { get; }` - The factor at the selected width point, or null without one.
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
+- `public void SetSelectedWidthFactor(double factor)` - Gives the selected width point another factor, as one step.
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
 - `public Guid? SelectedShapeId { get; }` - The id of the selected shape if exactly one shape is selected, otherwise null.
 - `public int SelectedCount { get; }` - How many shapes are selected.
 - `public bool HasSelection { get; }` - Whether at least one shape is selected.
+- `public void DeleteSelectedWidthPoint()` - Deletes the selected width point as one step.
 - `public Shape? Draft { get; set; }` - _(no documentation)_
 - `public Tool ActiveTool { get; set; }` - _(no documentation)_
 - `public ColorPickTarget ColorPick { get; private set; }` - _(no documentation)_
@@ -859,7 +834,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public bool LinkCornerRadii { get; set; }` - _(no documentation)_
 - `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
 - `public Appearance? CopiedAppearance { get; set; }` - _(no documentation)_
-- `public BrushPreview? BrushStroke { get; set; }` - _(no documentation)_
+- `public ImmutableArray<(double Share, double Factor)>? CopiedWidths { get; set; }` - The width points that go with PressToShape.App.Workspace.EditorState.CopiedAppearance: those of the first line of a path (empty for an even one), or null for an object that cannot have any, which leaves those of the targets alone.
 - `public Document? PreviewDocument { get; set; }` - _(no documentation)_
 - `public SelectionBox? SelectionBox { get; set; }` - _(no documentation)_
 - `public double ArtboardWidth { get; }` - Artboard width of the current document.
@@ -1290,7 +1265,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-129`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-134`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -2192,7 +2167,7 @@ The sections of the Properties tab. Combined as flags to say which ones a tool s
 
 `internal static class PropertiesSections`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-29`
+Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-30`
 
 Which sections of the Properties tab are relevant for a tool.
 
@@ -2475,7 +2450,7 @@ One connected screen.
 
 `internal readonly record ScreenBrushRing : IEquatable<ScreenBrushRing>`
 
-Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:13-13`
+Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:4-4`
 
 The ring that shows the width of the Brush, in screen pixels.
 
@@ -2485,25 +2460,6 @@ The ring that shows the width of the Brush, in screen pixels.
 - `public double Diameter { get; init; }` - _(no documentation)_
 - `public double X { get; init; }` - _(no documentation)_
 - `public double Y { get; init; }` - _(no documentation)_
-
-## ScreenBrushStroke (record)
-
-`internal sealed record ScreenBrushStroke : IEquatable<ScreenBrushStroke>`
-
-Source: `src/PressToShape.App/Workspace/ScreenBrush.cs:10-10`
-
-A filled brush stroke being drawn, in screen pixels.
-
-**Members**
-
-- `public ScreenBrushStroke(IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces, Paint Fill, double Opacity)` - A filled brush stroke being drawn, in screen pixels.
-- `public Paint Fill { get; init; }` - The paint.
-- `public double Opacity { get; init; }` - From 0 to 1.
-- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces { get; init; }` - Convex pieces that are filled together with the non-zero rule.
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.Core.Shapes.Paint`
 
 ## ScreenCopyHandle (record)
 
@@ -2617,7 +2573,7 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 
 `internal sealed record ScreenImage : IEquatable<ScreenImage>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:58-58`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:60-60`
 
 The picture that fills the box of an image.
 
@@ -2656,7 +2612,7 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:88-88`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:90-90`
 
 Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
 
@@ -2691,7 +2647,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:69-84`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:71-86`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -2852,6 +2808,7 @@ A point in screen pixels.
 - Injected into `PressToShape.App.Workspace.ScreenLine`
 - Injected into `PressToShape.App.Workspace.ScreenMirrorHandle`
 - Injected into `PressToShape.App.Workspace.ScreenRadiusHandle`
+- Injected into `PressToShape.App.Workspace.ScreenWidthPoint`
 
 ## ScreenPolygon (record)
 
@@ -2927,13 +2884,13 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:32-52`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:33-54`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
 **Members**
 
-- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp, StrokeDash Dash = default(StrokeDash), ScreenImage? Image = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
+- `public ScreenShape(ScreenShapeType Type, double X, double Y, double Width, double Height, Paint? Fill, Paint? Stroke, double StrokeWidth, double Opacity, double RotationDegrees = 0, bool IsDimmed = false, ScreenPath? Path = null, CornerRadii? Corners = null, ScreenText? Text = null, ScreenLayer? Layer = null, ScreenMask? Masked = null, StrokeCapType StrokeCap = Flat, StrokeJoinType StrokeJoin = Sharp, StrokeDash Dash = default(StrokeDash), ScreenImage? Image = null, IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces = null)` - A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 - `public ScreenShapeType Type { get; init; }` - Rectangle, ellipse, path or text.
 - `public double X { get; init; }` - Left edge in screen pixels.
 - `public double Y { get; init; }` - Top edge in screen pixels.
@@ -2954,6 +2911,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public StrokeJoinType StrokeJoin { get; init; }` - How the corners of the stroke look.
 - `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes.
 - `public ScreenImage? Image { get; init; }` - The picture of an image. null for every type except PressToShape.App.Workspace.ScreenShapeType.Image.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces { get; init; }` - What the stroke of a path with width points covers, relative to the top left corner of the box; filled with the non-zero rule in place of a pen line. null for an even stroke.
 
 **Relationships**
 
@@ -3070,6 +3028,26 @@ One line of a text ready to draw. Positions are in screen pixels from the top le
 - `public double Baseline { get; init; }` - The baseline of the line, from the top edge of the box.
 - `public string Text { get; init; }` - The characters of the line.
 - `public double X { get; init; }` - Where the line starts, from the left edge of the box. It follows the alignment.
+
+## ScreenWidthPoint (record)
+
+`internal sealed record ScreenWidthPoint : IEquatable<ScreenWidthPoint>`
+
+Source: `src/PressToShape.App/Workspace/CanvasScene.Width.cs:10-10`
+
+A width point with its two handles, in screen pixels of the canvas area.
+
+**Members**
+
+- `public ScreenWidthPoint(ScreenPoint Center, ScreenPoint First, ScreenPoint Second, bool IsSelected)` - A width point with its two handles, in screen pixels of the canvas area.
+- `public ScreenPoint Center { get; init; }` - _(no documentation)_
+- `public ScreenPoint First { get; init; }` - _(no documentation)_
+- `public bool IsSelected { get; init; }` - _(no documentation)_
+- `public ScreenPoint Second { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.ScreenPoint`
 
 ## SelectionAlignment (class)
 
@@ -3835,7 +3813,7 @@ _(no documentation)_
 
 `internal enum Tool`
 
-Source: `src/PressToShape.App/Workspace/Tool.cs:4-18`
+Source: `src/PressToShape.App/Workspace/Tool.cs:4-19`
 
 The drawing and editing tools shown in the tool column.
 
@@ -3846,6 +3824,7 @@ The drawing and editing tools shown in the tool column.
 - `public Pen` - _(no documentation)_
 - `public Brush` - _(no documentation)_
 - `public Node` - _(no documentation)_
+- `public Width` - _(no documentation)_
 - `public Text` - _(no documentation)_
 - `public Rectangle` - _(no documentation)_
 - `public Ellipse` - _(no documentation)_
@@ -3879,7 +3858,7 @@ Display data for one tool: name, optional single-key shortcut and icon.
 
 `internal static class ToolDefinitions`
 
-Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-35`
+Source: `src/PressToShape.App/Workspace/ToolDefinitions.cs:9-36`
 
 The ordered list of tools, in the order shown in the mockup, with Illustrator-style shortcuts.
 
@@ -3927,7 +3906,7 @@ The icons of the tablet tool column, in order. Text is a group of one tool.
 
 Source: `src/PressToShape.App/Workspace/ToolSelection.cs:11-27`
 
-Whether the selection stays when the user chooses a tool. A drawing tool starts something new, so nothing stays selected, unless it can work on what is selected: the Pen adds to a path, and the Node tool edits shapes that are or convert to paths.
+Whether the selection stays when the user chooses a tool. A drawing tool starts something new, so nothing stays selected, unless it can work on what is selected: the Pen adds to a path, and the Node and Width tools edit shapes that are or convert to paths.
 
 **Members**
 
@@ -4035,6 +4014,100 @@ The math of the view over the drawing, on plain numbers in screen pixels: where 
 - `public double ClampPan(double pan, double viewport, double artboardScreen)` - Limits the offset to what PressToShape.App.Workspace.ViewGeometry.PanLimit allows. A non-finite offset becomes zero.
 - `public double PanAfterZoom(double pan, double viewport, double oldZoom, double newZoom, double artboardDocumentSize, double anchor)` - The offset that keeps the document point under anchor (a screen position on this axis) at the same place when the zoom changes. The result is not limited yet, call PressToShape.App.Workspace.ViewGeometry.ClampPan with the new artboard size.
 - `public double WheelZoom(double zoomPercent, double deltaY)` - The zoom after a wheel turn: zoom * 1.1^deltaY, kept in the zoom range. Non-finite input leaves the zoom unchanged.
+
+## WidthHandles (class)
+
+`internal static class WidthHandles`
+
+Source: `src/PressToShape.App/Workspace/WidthHandles.cs:33-175`
+
+Where the width points and their handles are. The paths are the ones on the screen (rotation applied, see PressToShape.App.Workspace.EditablePath.AsOnScreen). Used for the hit tests and for drawing.
+
+**Members**
+
+- `public double GrabSize` - The size of the area that grabs a point or a handle with a mouse or a pen, in screen pixels.
+- `public double TouchGrabSize` - The same for a finger.
+- `public IReadOnlyList<WidthPointGeometry> Of(IReadOnlyList<PathShape> paths, double zoomPercent, HandleLayout layout)` - The width points of the paths.
+- `public WidthHit Hit(IReadOnlyList<PathShape> paths, double x, double y, double zoomPercent, double grabSize, HandleLayout layout)` - The point or handle nearest to the position, or else the line under it.
+- `public (double Position, double Distance) Nearest(DocumentSubPath line, double x, double y)` - The place of a sub-path nearest to the position, and its distance.
+- `public ((double X, double Y) Center, (double X, double Y) Normal) At(DocumentSubPath line, double position)` - The point at a position of a sub-path and the unit direction across the line there.
+- `public double StrokeWidthOf(Shape shape)` - The stroke width that width factors count against. A shape that gets its first point with a width of 0 gets 1.
+
+## WidthHit (record)
+
+`internal readonly record WidthHit : IEquatable<WidthHit>`
+
+Source: `src/PressToShape.App/Workspace/WidthHandles.cs:27-27`
+
+What the Width tool has under the pointer.
+
+**Members**
+
+- `public WidthHit(WidthHitType Type, WidthPointRef Ref, double Position, int Side)` - What the Width tool has under the pointer.
+- `public double Position { get; init; }` - The position on the sub-path, for a hit on the line.
+- `public WidthPointRef Ref { get; init; }` - _(no documentation)_
+- `public int Side { get; init; }` - +1 or -1 for the handle along or against the normal.
+- `public WidthHitType Type { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.WidthPointRef`
+
+## WidthHitType (enum)
+
+`internal enum WidthHitType`
+
+Source: `src/PressToShape.App/Workspace/WidthHandles.cs:8-14`
+
+_(no documentation)_
+
+**Members**
+
+- `public None` - _(no documentation)_
+- `public Point` - _(no documentation)_
+- `public Handle` - _(no documentation)_
+- `public Line` - _(no documentation)_
+
+## WidthPointGeometry (record)
+
+`internal sealed record WidthPointGeometry : IEquatable<WidthPointGeometry>`
+
+Source: `src/PressToShape.App/Workspace/WidthHandles.cs:17-22`
+
+A width point in document units, with the direction across its line and its two handles.
+
+**Members**
+
+- `public WidthPointGeometry(WidthPointRef Ref, (double X, double Y) Center, (double X, double Y) Normal, (double X, double Y) First, (double X, double Y) Second)` - A width point in document units, with the direction across its line and its two handles.
+- `public WidthPointRef Ref { get; init; }` - _(no documentation)_
+- `public (double X, double Y) Center { get; init; }` - _(no documentation)_
+- `public (double X, double Y) Normal { get; init; }` - _(no documentation)_
+- `public (double X, double Y) First { get; init; }` - _(no documentation)_
+- `public (double X, double Y) Second { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Workspace.WidthPointRef`
+
+## WidthPointRef (record)
+
+`internal readonly record WidthPointRef : IEquatable<WidthPointRef>`
+
+Source: `src/PressToShape.App/Workspace/WidthPointRef.cs:6-6`
+
+One width point of a path: the shape, the sub-path and the index of the point on it.
+
+**Members**
+
+- `public WidthPointRef(Guid ShapeId, int SubPath, int Index)` - One width point of a path: the shape, the sub-path and the index of the point on it.
+- `public int Index { get; init; }` - _(no documentation)_
+- `public Guid ShapeId { get; init; }` - _(no documentation)_
+- `public int SubPath { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.WidthHit`
+- Injected into `PressToShape.App.Workspace.WidthPointGeometry`
 
 ## WindowPlacement (record)
 

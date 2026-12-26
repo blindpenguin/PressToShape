@@ -12,6 +12,8 @@ public sealed class BrushLineTests
 {
     private const double Close = 8;
 
+    private static readonly BrushOptions Plain = new(8, TaperEnds: false, UsePressure: false);
+
     [Theory]
     [InlineData(50)]
     [InlineData(100)]
@@ -19,7 +21,7 @@ public sealed class BrushLineTests
     {
         var samples = Arc(300, jitter: 0.6);
 
-        var line = BrushStrokes.Line(samples, smoothing, 1, Close)!;
+        var line = BrushStrokes.Line(samples, Plain, smoothing, 1, Close)!;
 
         Assert.False(line.IsClosed);
         Assert.InRange(line.Nodes.Count, 2, 20);
@@ -38,7 +40,7 @@ public sealed class BrushLineTests
         var drawn = 0;
         for (var count = 20; count <= samples.Count; count += 7)
         {
-            var preview = BrushStrokes.LinePreview(samples.Take(count).ToList(), smoothing, 1, Close)!;
+            var preview = BrushStrokes.LinePreview(samples.Take(count).ToList(), Plain, smoothing, 1, Close)!;
             if (before is not null)
             {
                 // Only the newest end may still settle: the smoothing and corner window behind the pointer.
@@ -56,7 +58,7 @@ public sealed class BrushLineTests
         // A mouse reports whole pixels, so even a clean arc arrives as small stairs.
         var samples = Arc(300, jitter: 0).Select(sample => new BrushSample(Math.Round(sample.X), Math.Round(sample.Y))).ToList();
 
-        var line = BrushStrokes.Line(samples, 0, 1, Close)!;
+        var line = BrushStrokes.Line(samples, Plain, 0, 1, Close)!;
 
         Assert.InRange(line.Nodes.Count, 2, 30);
         Assert.All(samples, sample => Assert.InRange(DistanceTo(line, sample.X, sample.Y), 0, 1.5));
@@ -67,7 +69,7 @@ public sealed class BrushLineTests
     {
         var samples = Segment(0, 0, 200, 0).Concat(Segment(200, 0, 200, 200)).ToList();
 
-        var line = BrushStrokes.Line(samples, 50, 1, Close)!;
+        var line = BrushStrokes.Line(samples, Plain, 50, 1, Close)!;
 
         var corner = Assert.Single(line.Nodes, node => Math.Abs(node.X - 200) < 4 && Math.Abs(node.Y) < 4);
         Assert.Equal(NodeType.Corner, corner.Type);
@@ -82,7 +84,7 @@ public sealed class BrushLineTests
             .Select(i => new BrushSample(100 * Math.Cos(i * Math.PI / 100), 100 * Math.Sin(i * Math.PI / 100)))
             .ToList();
 
-        var line = BrushStrokes.Line(samples, 50, 1, Close)!;
+        var line = BrushStrokes.Line(samples, Plain, 50, 1, Close)!;
 
         Assert.True(line.IsClosed);
         Assert.InRange(DistanceTo(line, 100, 0), 0, 3);
@@ -93,7 +95,7 @@ public sealed class BrushLineTests
     {
         var samples = Segment(0, 0, 10, 0).Concat(Segment(10, 0, 2, 3)).ToList();
 
-        var line = BrushStrokes.Line(samples, 0, 1, Close)!;
+        var line = BrushStrokes.Line(samples, Plain, 0, 1, Close)!;
 
         Assert.False(line.IsClosed);
     }
@@ -103,7 +105,7 @@ public sealed class BrushLineTests
     {
         var samples = Arc(30, jitter: 0);
 
-        var line = BrushStrokes.Line(samples, 50, 0.1, 0.8)!;
+        var line = BrushStrokes.Line(samples, Plain, 50, 0.1, 0.8)!;
 
         Assert.All(samples, sample => Assert.InRange(DistanceTo(line, sample.X, sample.Y), 0, 0.6));
     }
@@ -111,9 +113,9 @@ public sealed class BrushLineTests
     [Fact]
     public void Line_NoMovement_ReturnsNull()
     {
-        Assert.Null(BrushStrokes.Line([], 50, 1, Close));
-        Assert.Null(BrushStrokes.Line([new(5, 5)], 50, 1, Close));
-        Assert.Null(BrushStrokes.Line([new(5, 5), new(5, 5), new(double.NaN, 1)], 50, 1, Close));
+        Assert.Null(BrushStrokes.Line([], Plain, 50, 1, Close));
+        Assert.Null(BrushStrokes.Line([new(5, 5)], Plain, 50, 1, Close));
+        Assert.Null(BrushStrokes.Line([new(5, 5), new(5, 5), new(double.NaN, 1)], Plain, 50, 1, Close));
     }
 
     [Theory]
@@ -132,7 +134,7 @@ public sealed class BrushLineTests
 
         foreach (var samples in movements)
         {
-            var line = BrushStrokes.Line(samples, smoothing, 1, Close);
+            var line = BrushStrokes.Line(samples, Plain, smoothing, 1, Close);
 
             Assert.NotNull(line);
             var shape = PathShape.Create([line]);

@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
@@ -11,17 +10,10 @@ internal partial class PropertiesViewModel
 
     [ObservableProperty] public partial bool IsBrushExpanded { get; set; } = true;
 
-    public bool IsLineMode => _state.Brush.Mode == BrushModeType.Line;
-
-    public bool IsFilledMode => _state.Brush.Mode == BrushModeType.Filled;
-
-    /// <summary>The width of a filled stroke.</summary>
+    /// <summary>The stroke width of the next line.</summary>
     public NumberFieldViewModel BrushWidth { get; }
 
     public NumberFieldViewModel BrushSmoothing { get; }
-
-    /// <summary>The stroke width of the next line. The field of the Appearance section is empty without a selection.</summary>
-    public NumberFieldViewModel LineWidth { get; }
 
     public bool TaperEnds
     {
@@ -35,19 +27,10 @@ internal partial class PropertiesViewModel
         set => _state.Brush.UsePressure = value;
     }
 
-    [RelayCommand]
-    private void UseLineMode() => _state.Brush.Mode = BrushModeType.Line;
-
-    [RelayCommand]
-    private void UseFilledMode() => _state.Brush.Mode = BrushModeType.Filled;
-
     private void RefreshBrushValues()
     {
         BrushWidth.SetValue(_state.Brush.Width);
         BrushSmoothing.SetValue(_state.Brush.Smoothing);
-        LineWidth.SetValue(_state.DefaultAppearance.StrokeWidth);
-        OnPropertyChanged(nameof(IsLineMode));
-        OnPropertyChanged(nameof(IsFilledMode));
         OnPropertyChanged(nameof(TaperEnds));
         OnPropertyChanged(nameof(UsePressure));
     }

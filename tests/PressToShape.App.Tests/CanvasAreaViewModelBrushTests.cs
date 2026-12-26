@@ -7,10 +7,9 @@ namespace PressToShape.App.Tests;
 
 public sealed class CanvasAreaViewModelBrushTests
 {
-    private static (EditorState State, CanvasAreaViewModel Canvas) Create(BrushModeType mode = BrushModeType.Filled)
+    private static (EditorState State, CanvasAreaViewModel Canvas) Create()
     {
         var state = new EditorState(Document.Create("x")) { ActiveTool = Tool.Brush };
-        state.Brush.Mode = mode;
         return (state, new CanvasAreaViewModel(state) { ViewportWidth = 800, ViewportHeight = 600 });
     }
 
@@ -30,7 +29,8 @@ public sealed class CanvasAreaViewModelBrushTests
     [Fact]
     public void PointerHover_ThinLine_ShowsTheCrosshair()
     {
-        var (_, canvas) = Create(BrushModeType.Line);
+        var (state, canvas) = Create();
+        state.Brush.Width = 2;
 
         canvas.PointerHover(100, 120);
 
@@ -57,7 +57,7 @@ public sealed class CanvasAreaViewModelBrushTests
         canvas.TouchPressed(1, 100, 100);
         canvas.TouchMoved(1, 200, 100);
 
-        Assert.NotEmpty(canvas.BrushStroke!.Pieces);
+        Assert.NotNull(canvas.Draft);
         Assert.Null(canvas.BrushRing);
     }
 }

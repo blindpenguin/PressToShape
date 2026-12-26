@@ -153,7 +153,11 @@ public static class LiveShapeGeometry
             {
                 0 => [],
                 1 => operands[0].Outline.SubPaths,
-                _ => BooleanEngine.Compute(operands, cancellationToken),
+                _ => WidthTransfer.Apply(
+                    [.. operands.SelectMany(operand => operand.Outline.SubPaths)],
+                    BooleanEngine.Compute(operands, cancellationToken),
+                    reach: 0.5,
+                    fade: live.Appearance.StrokeWidth),
             };
             if (subPaths.Count == 0)
             {

@@ -18,15 +18,14 @@ none found
 
 ## DocumentCanvasControl
 
-`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:9, base `Control`.
-The filled brush stroke being drawn, and the ring at the pointer of the Brush.
+`T:PressToShape.App.Controls.DocumentCanvasControl` at src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:10, base `Control`.
+The ring at the pointer of the Brush.
 
 **Properties**
 
-- `BrushCursorBrush` (Styled, `IBrush?`, default not set) at line 17
-- `BrushCursorHaloBrush` (Styled, `IBrush?`, default not set) at line 20
-- `BrushRing` (Styled, `ScreenBrushRing?`, default not set) at line 14
-- `BrushStroke` (Styled, `ScreenBrushStroke?`, default not set) at line 11
+- `BrushCursorBrush` (Styled, `IBrush?`, default not set) at line 15
+- `BrushCursorHaloBrush` (Styled, `IBrush?`, default not set) at line 18
+- `BrushRing` (Styled, `ScreenBrushRing?`, default not set) at line 12
 - `CropOverlay` (Styled, `CropOverlay?`, default not set) at line 11
 - `DimOpacity` (Styled, `double`, default 0.35) at line 106
 - `Document` (Styled, `Document?`, default not set) at line 22
@@ -63,6 +62,7 @@ The filled brush stroke being drawn, and the ring at the pointer of the Brush.
 - `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 134
 - `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 122
 - `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 58
+- `WidthPoints` (Styled, `IReadOnlyList<ScreenWidthPoint>?`, default not set) at line 12
 - `ZoomPercent` (Styled, `double`, default 100) at line 26
 
 **Events**

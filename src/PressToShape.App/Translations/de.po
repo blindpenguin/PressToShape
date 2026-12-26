@@ -1827,12 +1827,6 @@ msgstr "PDF-Dokument"
 msgid "The file could not be made."
 msgstr "Die Datei konnte nicht erstellt werden."
 
-msgid "Line"
-msgstr "Linie"
-
-msgid "Filled outline"
-msgstr "Gefüllte Form"
-
 msgid "Smoothing"
 msgstr "Glättung"
 
@@ -2082,3 +2076,42 @@ msgstr "Bild"
 
 msgid "The file stores its pictures in an old format that is no longer supported."
 msgstr "Die Datei speichert ihre Bilder in einem alten Format, das nicht mehr unterstützt wird."
+
+msgid "Add width point"
+msgstr "Breitenpunkt hinzufügen"
+
+msgid "Change line width"
+msgstr "Linienbreite ändern"
+
+msgid "Move width point"
+msgstr "Breitenpunkt verschieben"
+
+msgid "Delete width point"
+msgstr "Breitenpunkt löschen"
+
+msgid "Apply width preset"
+msgstr "Breitenvorlage anwenden"
+
+msgid "Point width"
+msgstr "Punktbreite"
+
+msgid "Even width"
+msgstr "Gleichmäßige Breite"
+
+msgid "Taper both ends"
+msgstr "Beidseitig zuspitzen"
+
+msgid "Taper start"
+msgstr "Anfang zuspitzen"
+
+msgid "Taper end"
+msgstr "Ende zuspitzen"
+
+msgid "Swell in middle"
+msgstr "In der Mitte verdicken"
+
+msgid "Nib"
+msgstr "Breitfeder"
+
+msgid "Nib angle"
+msgstr "Federwinkel"

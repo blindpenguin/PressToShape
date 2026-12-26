@@ -178,6 +178,10 @@ internal sealed class ShapeDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Closed { get; set; }
 
+    [JsonPropertyName("widths")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<List<double>?>? Widths { get; set; }
+
     // Only for a path: written only as "evenodd", and missing means the non-zero rule.
     [JsonPropertyName("fillRule")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -337,6 +341,11 @@ internal sealed class SubPathDto
     [JsonPropertyName("closed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Closed { get; set; }
+
+    // Each entry is a position and a factor; written only for a line that has width points.
+    [JsonPropertyName("widths")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<List<double>?>? Widths { get; set; }
 }
 
 // A node of a path. The handle points are written only for a node that has them, and then in pairs.

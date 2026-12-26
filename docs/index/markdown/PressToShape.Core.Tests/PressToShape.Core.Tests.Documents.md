@@ -629,6 +629,18 @@ _(no documentation)_
 - `public void StrokeToPath_Group_ReachesInsideAndKeepsTheSelection()` - _(no documentation)_
 - `public void StrokeToPath_HiddenLockedOrUnstroked_FailsWithoutChange()` - _(no documentation)_
 
+## PathShapeOperationsWidthTests (class)
+
+`public class PathShapeOperationsWidthTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/PathShapeOperationsWidthTests.cs:9-28`
+
+_(no documentation)_
+
+**Members**
+
+- `public void CombineAndBreakApart_KeepTheWidthsOfEachLine()` - _(no documentation)_
+
 ## ShapeTreeTests (class)
 
 `public class ShapeTreeTests`

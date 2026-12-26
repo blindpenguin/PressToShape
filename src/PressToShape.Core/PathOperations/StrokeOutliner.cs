@@ -31,6 +31,9 @@ public static partial class StrokeOutliner
     // Join pieces reach this far into their neighbours. With edges that only touch, the union sometimes leaves a wedge out.
     private const double Overlap = 0.002;
 
+    // The longest step of a line whose width changes, in document units.
+    private const double WidthStep = 1;
+
     // Points put on long edges, so the fitted curve is checked along the whole edge.
     private const double SampleSpacing = 2;
 
@@ -45,6 +48,21 @@ public static partial class StrokeOutliner
         ArgumentNullException.ThrowIfNull(subPaths);
         ArgumentNullException.ThrowIfNull(appearance);
 
+        var pieces = Pieces(subPaths, appearance, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        return pieces.Count == 0 ? [] : [.. BooleanEngine.Union(pieces).Select(Fitted).OfType<DocumentSubPath>()];
+    }
+
+    /// <summary>
+    /// The convex pieces that together cover the stroke, all wound the same way, not united: filled with the non-zero rule they show
+    /// the stroke. Empty if the stroke covers no area.
+    /// </summary>
+    /// <inheritdoc cref="Outline(IReadOnlyList{DocumentSubPath}, Appearance, CancellationToken)" path="/param"/>
+    public static IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces(IReadOnlyList<DocumentSubPath> subPaths, Appearance appearance, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(subPaths);
+        ArgumentNullException.ThrowIfNull(appearance);
+
         var half = appearance.StrokeWidth / 2;
         if (!(half > 0))
         {
@@ -55,34 +73,34 @@ public static partial class StrokeOutliner
         var cap = dash.CapFor(appearance.StrokeCap);
         var pattern = dash.Pattern(appearance.StrokeCap).Select(length => length * appearance.StrokeWidth).ToArray();
         var pieces = new List<IReadOnlyList<(double X, double Y)>>();
-        var builder = new PieceBuilder(half, cap, appearance.StrokeJoin, pieces);
+        var builder = new PieceBuilder(cap, appearance.StrokeJoin, pieces);
         foreach (var subPath in subPaths)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var line = Line(subPath);
+            var line = Line(subPath, half);
             foreach (var run in pattern.Length == 0 ? [line] : Dashes(line, pattern))
             {
                 builder.Add(run);
             }
         }
 
-        cancellationToken.ThrowIfCancellationRequested();
-        return pieces.Count == 0 ? [] : [.. BooleanEngine.Union(pieces).Select(Fitted).OfType<DocumentSubPath>()];
+        return pieces;
     }
 
     // A polyline with the direction it has where it has no length (a dot).
     private sealed record Run(List<Vertex> Points, bool IsClosed, (double X, double Y) Direction);
 
     // IsNode marks the nodes of the path, where the join of the stroke applies; the other points only approximate curves.
-    private readonly record struct Vertex(double X, double Y, bool IsNode);
+    private readonly record struct Vertex(double X, double Y, bool IsNode, double Half);
 
-    private static Run Line(DocumentSubPath subPath)
+    // With width points the line is cut into short steps, so the width changes smoothly; without them it keeps the half width.
+    private static Run Line(DocumentSubPath subPath, double half)
     {
         var segments = PathShape.BuildSegments(subPath.Nodes, subPath.IsClosed);
         var points = new List<Vertex>();
         foreach (var point in Flattening.Flatten(segments, subPath.IsClosed, 0, 0, FlattenTolerance))
         {
-            Append(points, new Vertex(point.X, point.Y, point.T is 0 or 1));
+            Append(points, new Vertex(point.X, point.Y, point.T is 0 or 1, half));
         }
 
         if (subPath.IsClosed && points.Count > 1 && Same(points[0], points[^1]))
@@ -90,7 +108,44 @@ public static partial class StrokeOutliner
             points.RemoveAt(points.Count - 1);
         }
 
-        return new Run(points, subPath.IsClosed && points.Count > 2, (1, 0));
+        var isClosed = subPath.IsClosed && points.Count > 2;
+        if (!subPath.Widths.IsEmpty)
+        {
+            points = Widened(points, isClosed, WidthProfile.Of(subPath.Widths, new ArcLengths(segments), subPath.IsClosed), half);
+        }
+
+        return new Run(points, isClosed, (1, 0));
+    }
+
+    // The points with the half width of the profile at their place, and more of them where a straight run is long.
+    private static List<Vertex> Widened(List<Vertex> points, bool isClosed, WidthProfile profile, double half)
+    {
+        var result = new List<Vertex>(points.Count);
+        double travelled = 0;
+        var count = isClosed ? points.Count : points.Count - 1;
+        for (var i = 0; i < count; i++)
+        {
+            var from = points[i];
+            var to = points[(i + 1) % points.Count];
+            var length = PointMath.Distance(from.X, from.Y, to.X, to.Y);
+            var steps = Math.Max(1, (int)Math.Ceiling(length / WidthStep));
+            for (var k = 0; k < steps; k++)
+            {
+                var t = (double)k / steps;
+                var x = from.X + ((to.X - from.X) * t);
+                var y = from.Y + ((to.Y - from.Y) * t);
+                result.Add(new Vertex(x, y, k == 0 && from.IsNode, half * profile.FactorAt(travelled + (length * t))));
+            }
+
+            travelled += length;
+        }
+
+        if (!isClosed && points.Count > 0)
+        {
+            result.Add(points[^1] with { Half = half * profile.FactorAt(travelled) });
+        }
+
+        return result;
     }
 
     private static void Append(List<Vertex> points, Vertex point)
@@ -125,7 +180,7 @@ public static partial class StrokeOutliner
             while (length - done > left)
             {
                 done += left;
-                var cut = new Vertex(from.X + direction.X * done, from.Y + direction.Y * done, false);
+                var cut = new Vertex(from.X + direction.X * done, from.Y + direction.Y * done, false, from.Half + ((to.Half - from.Half) * done / length));
                 if (index % 2 == 0)
                 {
                     Append(current, cut);

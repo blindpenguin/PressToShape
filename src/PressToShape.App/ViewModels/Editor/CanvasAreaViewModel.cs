@@ -113,6 +113,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
             _state.GradientSlot, _state.SelectedStop, _state.StopShapeId, _interaction.HandleLayout)));
 
+    /// <summary>The width points of the selected lines (Width tool only).</summary>
+    public IReadOnlyList<ScreenWidthPoint> WidthPoints => _state.Crop is not null ? [] : CanvasScene.BuildWidthPoints(
+        _state.Document, _state.SelectedShapeIds, _state.SelectedWidthPoint, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _interaction.HandleLayout);
+
     /// <summary>The group that was entered, or <c>null</c>. The canvas dims everything outside it.</summary>
     /// <summary>The outlines of the children of the live shapes that show them, in screen space.</summary>
     internal IReadOnlyList<LiveChildOutline> LiveOutlines =>
@@ -641,7 +645,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging || _interaction.IsWidthDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();
@@ -884,6 +888,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         OnPropertyChanged(nameof(LiveOutlines));
         OnPropertyChanged(nameof(PenOverlay));
         OnPropertyChanged(nameof(NodeOverlay));
+        OnPropertyChanged(nameof(WidthPoints));
         OnPropertyChanged(nameof(SnapGuidesOnScreen));
         NotifyGuidesChanged();
         OnPropertyChanged(nameof(EditedTextShape));
@@ -949,9 +954,6 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             case nameof(EditorState.PreviewDocument):
                 OnPropertyChanged(nameof(Document));
                 break;
-            case nameof(EditorState.BrushStroke):
-                OnPropertyChanged(nameof(BrushStroke));
-                break;
             case nameof(EditorState.DefaultAppearance):
                 NotifyBrushChanged();
                 break;
@@ -960,6 +962,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.SelectedNodes):
                 OnPropertyChanged(nameof(NodeOverlay));
+                break;
+            case nameof(EditorState.SelectedWidthPoint):
+                OnPropertyChanged(nameof(WidthPoints));
                 break;
             case nameof(EditorState.PenContinuedId):
                 OnPropertyChanged(nameof(HiddenShapeId));

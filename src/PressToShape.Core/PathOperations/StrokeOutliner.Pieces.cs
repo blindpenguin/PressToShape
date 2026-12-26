@@ -8,10 +8,8 @@ namespace PressToShape.Core.PathOperations;
 public static partial class StrokeOutliner
 {
     // The convex pieces of the stroke of one line, all wound the same way so that the non-zero rule adds them up.
-    private sealed class PieceBuilder(double half, StrokeCapType cap, StrokeJoinType join, List<IReadOnlyList<(double X, double Y)>> pieces)
+    private sealed class PieceBuilder(StrokeCapType cap, StrokeJoinType join, List<IReadOnlyList<(double X, double Y)>> pieces)
     {
-        private readonly double _arcStep = Math.Min(MaxArcStep, 2 * Math.Acos(Math.Max(0, 1 - FlattenTolerance / half)));
-
         public void Add(Run run)
         {
             var points = run.Points;
@@ -28,8 +26,9 @@ public static partial class StrokeOutliner
                 var from = points[i];
                 var to = points[(i + 1) % points.Count];
                 var direction = Direction(from, to);
-                var (nx, ny) = (-direction.Y * half, direction.X * half);
-                Piece((from.X + nx, from.Y + ny), (to.X + nx, to.Y + ny), (to.X - nx, to.Y - ny), (from.X - nx, from.Y - ny));
+                var (ax, ay) = (-direction.Y * from.Half, direction.X * from.Half);
+                var (bx, by) = (-direction.Y * to.Half, direction.X * to.Half);
+                Piece((from.X + ax, from.Y + ay), (to.X + bx, to.Y + by), (to.X - bx, to.Y - by), (from.X - ax, from.Y - ay));
                 if (i > 0 || run.IsClosed)
                 {
                     Join(from, Direction(points[(i - 1 + points.Count) % points.Count], from), direction);
@@ -52,6 +51,12 @@ public static partial class StrokeOutliner
         // The end of a line that goes on in the given direction.
         private void Cap(Vertex at, (double X, double Y) direction)
         {
+            var half = at.Half;
+            if (half <= 0)
+            {
+                return;
+            }
+
             var (nx, ny) = (-direction.Y * half, direction.X * half);
             var (dx, dy) = (direction.X * half, direction.Y * half);
             var (x, y) = (at.X - direction.X * Overlap, at.Y - direction.Y * Overlap);
@@ -61,7 +66,7 @@ public static partial class StrokeOutliner
                     Piece((x + nx, y + ny), (at.X + nx + dx, at.Y + ny + dy), (at.X - nx + dx, at.Y - ny + dy), (x - nx, y - ny));
                     break;
                 case StrokeCapType.Round:
-                    Piece([(x + nx, y + ny), (at.X + nx, at.Y + ny), .. Arc((at.X, at.Y), (nx, ny), -Math.PI), (at.X - nx, at.Y - ny), (x - nx, y - ny)]);
+                    Piece([(x + nx, y + ny), (at.X + nx, at.Y + ny), .. Arc((at.X, at.Y), (nx, ny), -Math.PI, half), (at.X - nx, at.Y - ny), (x - nx, y - ny)]);
                     break;
             }
         }
@@ -69,9 +74,10 @@ public static partial class StrokeOutliner
         // Fills the gap on the outer side of a turn.
         private void Join(Vertex at, (double X, double Y) into, (double X, double Y) outOf)
         {
+            var half = at.Half;
             var cross = into.X * outOf.Y - into.Y * outOf.X;
             var dot = into.X * outOf.X + into.Y * outOf.Y;
-            if (Math.Abs(cross) < 1e-9 && dot > 0)
+            if (half <= 0 || (Math.Abs(cross) < 1e-9 && dot > 0))
             {
                 return;
             }
@@ -88,7 +94,7 @@ public static partial class StrokeOutliner
             if (type == StrokeJoinType.Round)
             {
                 var sweep = Math.Atan2(first.X * second.Y - first.Y * second.X, first.X * second.X + first.Y * second.Y);
-                Piece([apex, a, .. Arc((at.X, at.Y), first, sweep), b]);
+                Piece([apex, a, .. Arc((at.X, at.Y), first, sweep, half), b]);
                 return;
             }
 
@@ -104,9 +110,10 @@ public static partial class StrokeOutliner
         }
 
         // The points between the ends of the arc around the center that starts at the offset and turns by the sweep.
-        private IEnumerable<(double X, double Y)> Arc((double X, double Y) center, (double X, double Y) offset, double sweep)
+        private static IEnumerable<(double X, double Y)> Arc((double X, double Y) center, (double X, double Y) offset, double sweep, double radius)
         {
-            var steps = Math.Max(1, (int)Math.Ceiling(Math.Abs(sweep) / _arcStep));
+            var arcStep = Math.Min(MaxArcStep, 2 * Math.Acos(Math.Max(0, 1 - (FlattenTolerance / radius))));
+            var steps = Math.Max(1, (int)Math.Ceiling(Math.Abs(sweep) / arcStep));
             for (var i = 1; i < steps; i++)
             {
                 var (x, y) = PointMath.Rotate(offset.X, offset.Y, sweep * i / steps * 180 / Math.PI);

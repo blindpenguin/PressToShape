@@ -8,11 +8,11 @@ Project: PressToShape.Core
 
 Source: `src/PressToShape.Core/Brush/BrushOptions.cs:7-7`
 
-How a filled brush stroke is built.
+How a brush stroke is built.
 
 **Members**
 
-- `public BrushOptions(double Width, bool TaperEnds, bool UsePressure)` - How a filled brush stroke is built.
+- `public BrushOptions(double Width, bool TaperEnds, bool UsePressure)` - How a brush stroke is built.
 - `public bool TaperEnds { get; init; }` - Whether the stroke narrows towards both ends.
 - `public bool UsePressure { get; init; }` - Whether reported stylus pressure changes the width.
 - `public double Width { get; init; }` - The brush width in document units.
@@ -36,16 +36,15 @@ One recorded pointer position of a brush stroke, in document units.
 
 `public partial static class BrushStrokes`
 
-Source: `src/PressToShape.Core/Brush/BrushStrokes.Filled.cs:10-200`
+Source: `src/PressToShape.Core/Brush/BrushStrokes.cs:13-175`
 
 Turns the recorded positions of a brush stroke into path data. pixelSize is the size of one screen pixel in document units, so smoothing and accuracy look the same at any zoom. No movement makes these methods throw.
 
 **Members**
 
-- `public DocumentSubPath? Line(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)` - The line along the movement, or null when there is no movement. It is closed when it ends within closeDistance of its start and was more than twice that far away from it in between.
-- `public IReadOnlyList<DocumentSubPath> Filled(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize)` - The outline of everything the brush covered, as closed sub-paths that are filled with the non-zero rule, so loops stay open and crossings are filled. A movement that goes nowhere gives a round dot. Empty when there is no position.
-- `public DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)` - The smoothed movement as straight pieces, or null when there is no movement: what PressToShape.Core.Brush.BrushStrokes.Line is fitted to, for showing a stroke that is still being drawn. Curves fitted anew after every move would shift parts that are already drawn.
-- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize)` - The convex pieces that together cover the stroke, all wound the same way, without the merging and fitting of PressToShape.Core.Brush.BrushStrokes.Filled. Drawn with the non-zero rule they show the stroke while it is being made.
+- `public DocumentSubPath? Line(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)` - The line along the movement, or null when there is no movement. It is closed when it ends within closeDistance of its start and was more than twice that far away from it in between, unless its ends are tapered. Pressure and taper become width points.
+- `public DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)` - The smoothed movement as straight pieces, or null when there is no movement: what PressToShape.Core.Brush.BrushStrokes.Line is fitted to, for showing a stroke that is still being drawn. Curves fitted anew after every move would shift parts that are already drawn.
+- `public DocumentSubPath Dot(double x, double y, double radius)` - A round dot, for a click.
 
 ## CubicFitter (class)
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Brush;
@@ -23,24 +24,45 @@ public static partial class BrushStrokes
     /// <summary>A sharp turn is judged at least over this distance to each side, in screen pixels.</summary>
     private const double CornerReach = 6;
 
+    /// <summary>The share of the width that is left at no pressure.</summary>
+    private const double LightTouch = 0.1;
+
+    /// <summary>Each tapered end is this many brush widths long, but at most half the stroke.</summary>
+    private const double TaperWidths = 4;
+
+    // The handle length of a quarter circle, as a share of the radius.
+    private const double QuarterCircle = 0.5522847498;
+
     /// <summary>
     /// The line along the movement, or null when there is no movement. It is closed when it ends within
-    /// <paramref name="closeDistance"/> of its start and was more than twice that far away from it in between.
+    /// <paramref name="closeDistance"/> of its start and was more than twice that far away from it in between, unless its ends are
+    /// tapered. Pressure and taper become width points.
     /// </summary>
     /// <param name="samples">The recorded positions.</param>
+    /// <param name="options">Width, taper and pressure.</param>
     /// <param name="smoothing">From 0 to 100 percent.</param>
     /// <param name="pixelSize">One screen pixel in document units.</param>
     /// <param name="closeDistance">In document units.</param>
-    public static DocumentSubPath? Line(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)
+    public static DocumentSubPath? Line(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)
     {
-        var (points, corners, closed) = Center(samples, smoothing, pixelSize, closeDistance);
+        var (points, corners, closed) = Center(samples, smoothing, pixelSize, options.TaperEnds ? -1 : closeDistance);
         if (points.Count < 2)
         {
             return null;
         }
 
         var tolerance = (0.5 + Fraction(smoothing) * 3) * pixelSize;
-        return CubicFitter.Fit([.. points.Select(point => (point.X, point.Y))], corners, closed, tolerance);
+        var line = CubicFitter.Fit([.. points.Select(point => (point.X, point.Y))], corners, closed, tolerance);
+        var (factors, length) = Factors(points, options, closed);
+        if (IsEven(factors))
+        {
+            return line;
+        }
+
+        // The fitted line is a little shorter or longer than the movement, so the widths keep their share of the length.
+        var lengths = new ArcLengths(PathShape.SegmentsOf(line));
+        var widths = WidthReduction.Reduce([.. factors.Select(sample => (sample.Length / length * lengths.Total, sample.Factor))], lengths, closed);
+        return line with { Widths = [.. widths] };
     }
 
     /// <summary>
@@ -48,13 +70,77 @@ public static partial class BrushStrokes
     /// a stroke that is still being drawn. Curves fitted anew after every move would shift parts that are already drawn.
     /// </summary>
     /// <inheritdoc cref="Line" path="/param"/>
-    public static DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)
+    public static DocumentSubPath? LinePreview(IReadOnlyList<BrushSample> samples, BrushOptions options, double smoothing, double pixelSize, double closeDistance)
     {
-        var (points, _, closed) = Center(samples, smoothing, pixelSize, closeDistance);
-        return points.Count < 2
-            ? null
-            : new DocumentSubPath([.. points.Select(point => new DocumentNode(point.X, point.Y, null, null, null, null, NodeType.Corner))], closed);
+        var (points, _, closed) = Center(samples, smoothing, pixelSize, options.TaperEnds ? -1 : closeDistance);
+        if (points.Count < 2)
+        {
+            return null;
+        }
+
+        var line = new DocumentSubPath([.. points.Select(point => new DocumentNode(point.X, point.Y, null, null, null, null, NodeType.Corner))], closed);
+        var (factors, _) = Factors(points, options, closed);
+        if (IsEven(factors))
+        {
+            return line;
+        }
+
+        // Segment i starts at point i, so the points need no lengths. A very long stroke takes every few of them.
+        var step = (points.Count / WidthPoint.MaxPerSubPath) + 1;
+        return line with
+        {
+            Widths = [.. Enumerable.Range(0, points.Count).Where(i => i % step == 0 || i == points.Count - 1).Select(i => new WidthPoint(i, factors[i].Factor))],
+        };
     }
+
+    /// <summary>A round dot, for a click.</summary>
+    public static DocumentSubPath Dot(double x, double y, double radius)
+    {
+        var handle = radius * QuarterCircle;
+        return new DocumentSubPath(
+            [
+                new DocumentNode(x + radius, y, x + radius, y - handle, x + radius, y + handle, NodeType.Symmetric),
+                new DocumentNode(x, y + radius, x + handle, y + radius, x - handle, y + radius, NodeType.Symmetric),
+                new DocumentNode(x - radius, y, x - radius, y + handle, x - radius, y - handle, NodeType.Symmetric),
+                new DocumentNode(x, y - radius, x - handle, y - radius, x + handle, y - radius, NodeType.Symmetric),
+            ],
+            isClosed: true);
+    }
+
+    // The width factor at every point, with its length along the movement, and the whole length.
+    private static (List<(double Length, double Factor)> Samples, double Length) Factors(List<BrushSample> points, BrushOptions options, bool closed)
+    {
+        var open = StrokeSmoothing.Length(points);
+        var total = closed ? open + StrokeSmoothing.Distance(points[^1], points[0]) : open;
+        var taper = Math.Min(TaperWidths * options.Width, total / 2);
+        var result = new List<(double Length, double Factor)>(points.Count);
+        double travelled = 0;
+        for (var i = 0; i < points.Count; i++)
+        {
+            if (i > 0)
+            {
+                travelled += StrokeSmoothing.Distance(points[i - 1], points[i]);
+            }
+
+            double factor = 1;
+            if (options.UsePressure && points[i].Pressure is { } pressure && double.IsFinite(pressure))
+            {
+                factor = LightTouch + ((1 - LightTouch) * Math.Clamp(pressure, 0, 1));
+            }
+
+            if (options.TaperEnds && taper > 0)
+            {
+                factor *= Math.Clamp(Math.Min(travelled, total - travelled) / taper, 0, 1);
+            }
+
+            result.Add((travelled, factor));
+        }
+
+        return (result, total);
+    }
+
+    private static bool IsEven(List<(double Length, double Factor)> factors) =>
+        factors.All(sample => Math.Abs(sample.Factor - 1) <= WidthReduction.Tolerance);
 
     // The smoothed movement with its corners, and whether it closes on itself.
     private static (List<BrushSample> Points, List<int> Corners, bool Closed) Center(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double closeDistance)

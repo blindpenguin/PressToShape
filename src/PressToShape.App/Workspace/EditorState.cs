@@ -142,8 +142,11 @@ internal sealed partial class EditorState : ObservableObject
     /// </summary>
     [ObservableProperty] public partial Appearance? CopiedAppearance { get; set; }
 
-    /// <summary>The filled brush stroke that is being drawn, or <c>null</c>. A line stroke is shown as the <see cref="Draft"/>. Not part of the document.</summary>
-    [ObservableProperty] public partial BrushPreview? BrushStroke { get; set; }
+    /// <summary>
+    /// The width points that go with <see cref="CopiedAppearance"/>: those of the first line of a path (empty for an even one), or
+    /// <c>null</c> for an object that cannot have any, which leaves those of the targets alone.
+    /// </summary>
+    public ImmutableArray<(double Share, double Factor)>? CopiedWidths { get; set; }
 
     /// <summary>What the canvas shows instead of <see cref="Document"/> while a result is tried out, or <c>null</c>. Not part of the document.</summary>
     [ObservableProperty] public partial Document? PreviewDocument { get; set; }
@@ -218,6 +221,7 @@ internal sealed partial class EditorState : ObservableObject
         History.Reset(document);
         ResetPen();
         ClearNodeSelection();
+        SelectedWidthPoint = null;
         TextEdit = null;
         RaiseHistoryChanged();
     }
@@ -450,6 +454,7 @@ internal sealed partial class EditorState : ObservableObject
         }
 
         ClearNodeSelection();
+        SelectedWidthPoint = null;
         OnPropertyChanged(nameof(SelectedShapeId));
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(HasSelection));
@@ -482,6 +487,7 @@ internal sealed partial class EditorState : ObservableObject
     {
         CancelCrop();
         PruneNodeSelection(value);
+        PruneWidthSelection(value);
         if (SelectedGuideId is { } guideId && value.FindGuide(guideId) is null)
         {
             SelectedGuideId = null;

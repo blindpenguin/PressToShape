@@ -16,7 +16,7 @@ public static partial class ProjectFile
     private static PathShape? BuildPath(ShapeDto dto, Guid id, Appearance appearance, string name, bool visible, bool locked, out ProjectFileResult? failure)
     {
         failure = null;
-        if (dto.SubPaths is not null && (dto.Nodes is not null || dto.Closed is not null))
+        if (dto.SubPaths is not null && (dto.Nodes is not null || dto.Closed is not null || dto.Widths is not null))
         {
             failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A path has both nodes and sub-paths.");
             return null;
@@ -41,7 +41,7 @@ public static partial class ProjectFile
                 return null;
             }
 
-            sources = [new SubPathDto { Nodes = dto.Nodes, Closed = dto.Closed }];
+            sources = [new SubPathDto { Nodes = dto.Nodes, Closed = dto.Closed, Widths = dto.Widths }];
         }
 
         if (dto.FillRule is not null && dto.FillRule != EvenOddText)
@@ -87,7 +87,15 @@ public static partial class ProjectFile
                 nodes.Add(new PathNode(x, y, nodeDto.InX, nodeDto.InY, nodeDto.OutX, nodeDto.OutY, type));
             }
 
-            subPaths.Add(new SubPath(nodes.MoveToImmutable(), source.Closed ?? false));
+            if (source.Widths?.Any(entry => entry is not { Count: 2 }) == true)
+            {
+                failure = ProjectFileResult.Failure(ProjectFileError.InvalidValue, "A width point is not a position and a factor.");
+                return null;
+            }
+
+            // A value out of range or a point off the line or out of order makes the constructors throw, which Read turns into InvalidValue.
+            var widths = source.Widths?.Select(entry => new WidthPoint(entry![0], entry[1])).ToImmutableArray() ?? [];
+            subPaths.Add(new SubPath(nodes.MoveToImmutable(), source.Closed ?? false) { Widths = widths });
         }
 
         return new PathShape
@@ -114,6 +122,7 @@ public static partial class ProjectFile
         {
             dto.Nodes = NodeDtos(path.SubPaths[0]);
             dto.Closed = path.SubPaths[0].IsClosed ? true : null;
+            dto.Widths = WidthDtos(path.SubPaths[0]);
         }
         else
         {
@@ -121,11 +130,16 @@ public static partial class ProjectFile
             {
                 Nodes = NodeDtos(subPath),
                 Closed = subPath.IsClosed ? true : null,
+                Widths = WidthDtos(subPath),
             }));
         }
 
         dto.FillRule = path.FillRule == FillRule.EvenOdd ? EvenOddText : null;
     }
+
+    private static List<List<double>?>? WidthDtos(SubPath subPath) => subPath.Widths.IsEmpty
+        ? null
+        : [.. subPath.Widths.Select(point => (List<double>?)[point.Position, point.Factor])];
 
     private static List<NodeDto?> NodeDtos(SubPath subPath) =>
         new(subPath.Nodes.Select(node => (NodeDto?)new NodeDto

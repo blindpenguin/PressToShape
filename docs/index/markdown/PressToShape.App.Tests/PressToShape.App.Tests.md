@@ -167,6 +167,21 @@ _(no documentation)_
 - `public void CanPaste_NothingCopiedOrNothingSelected_IsFalse()` - _(no documentation)_
 - `public void Copy_Shape_LeavesTheDocumentAndTheObjectClipboardAlone()` - _(no documentation)_
 
+## AppearanceWidthTests (class)
+
+`public class AppearanceWidthTests`
+
+Source: `tests/PressToShape.App.Tests/AppearanceWidthTests.cs:9-59`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Paste_FromAPathWithPoints_PutsThemAtTheSameShares()` - _(no documentation)_
+- `public void Paste_FromAPathWithPoints_ConvertsARectangle()` - _(no documentation)_
+- `public void Paste_FromAnEvenPath_RemovesThePoints()` - _(no documentation)_
+- `public void Paste_FromARectangle_LeavesThePoints()` - _(no documentation)_
+
 ## AutosaveControllerTests (class)
 
 `public class AutosaveControllerTests`
@@ -283,7 +298,7 @@ _(no documentation)_
 
 `public sealed class BrushPreferencesTests`
 
-Source: `tests/PressToShape.App.Tests/BrushPreferencesTests.cs:8-80`
+Source: `tests/PressToShape.App.Tests/BrushPreferencesTests.cs:8-77`
 
 _(no documentation)_
 
@@ -312,7 +327,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:19-78`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:19-77`
 
 _(no documentation)_
 
@@ -732,26 +747,25 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-259`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-229`
 
 _(no documentation)_
 
 **Members**
 
-- `public void Release_LineMode_AddsAnUnselectedPathWithoutFill()` - _(no documentation)_
-- `public void Release_FilledMode_FillsWithTheFillColor()` - _(no documentation)_
-- `public void Release_FilledModeWithAGradientFill_UsesTheGradient()` - _(no documentation)_
-- `public void Release_FilledModeWithoutFill_UsesTheStrokeColorOrTheDefault(bool hasStroke)` - _(no documentation)_
-- `public void Release_FilledClick_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)` - _(no documentation)_
-- `public void Release_FilledDragOutsideTheArtboard_AddsTheStroke()` - _(no documentation)_
+- `public void Release_Stroke_AddsAnUnselectedPathWithoutFillInTheBrushWidth()` - _(no documentation)_
+- `public void Release_PenPressure_AddsWidthPoints()` - _(no documentation)_
+- `public void Release_WithoutStrokeColor_UsesTheFillColorOrTheDefault(bool hasFill)` - _(no documentation)_
+- `public void Release_Click_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)` - _(no documentation)_
+- `public void Release_DragOutsideTheArtboard_AddsTheStroke()` - _(no documentation)_
 - `public void Release_Stroke_IsOneUndoStep()` - _(no documentation)_
-- `public void Release_Click_AddsADotOnlyWhenFilled(int mode, int shapes)` - _(no documentation)_
+- `public void Release_Click_AddsAFilledDotOfTheBrushWidth()` - _(no documentation)_
 - `public void Drag_ShowsTheStrokeWithoutChangingTheDocument()` - _(no documentation)_
 - `public void Interrupted_Stroke_AddsNothing(bool abort)` - _(no documentation)_
 - `public void Press_WithASelection_ClearsIt()` - _(no documentation)_
 - `public void Release_SnappingOn_KeepsThePositions()` - _(no documentation)_
 - `public void Press_LockedLayer_DrawsNothing()` - _(no documentation)_
-- `public void Release_InEnteredMirror_AddsASource(int mode)` - _(no documentation)_
+- `public void Release_InEnteredMirror_AddsASource()` - _(no documentation)_
 
 ## CanvasInteractionContextMenuTests (class)
 
@@ -1518,6 +1532,25 @@ _(no documentation)_
 - `public void ToolChange_Selection_IsKeptOnlyIfTheToolCanWorkOnIt(object value, string shape, bool kept)` - _(no documentation)_
 - `public void ToolChange_FromAPenDrawingToRectangle_FinishesThePathAndSelectsNothing()` - _(no documentation)_
 
+## CanvasInteractionWidthTests (class)
+
+`public class CanvasInteractionWidthTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasInteractionWidthTests.cs:10-146`
+
+_(no documentation)_
+
+**Members**
+
+- `public void DragFromTheLine_AddsAPointWithTheDraggedWidthAsOneStep()` - _(no documentation)_
+- `public void ClickOnTheLine_AddsNothing()` - _(no documentation)_
+- `public void DragAHandle_ChangesTheWidthByTheMovement()` - _(no documentation)_
+- `public void DragAHandleOfAZeroWidth_GrabsItAtTheMinimumDistance()` - _(no documentation)_
+- `public void DragThePoint_MovesItAlongTheLine()` - _(no documentation)_
+- `public void Abort_RestoresTheLine()` - _(no documentation)_
+- `public void Delete_RemovesTheSelectedPointAndKeepsTheShape()` - _(no documentation)_
+- `public void DragOnARectangleWithoutStroke_ConvertsItAndAddsAStrokeInOneStep()` - _(no documentation)_
+
 ## CanvasMappingTests (class)
 
 `public class CanvasMappingTests`
@@ -1704,6 +1737,19 @@ _(no documentation)_
 - `public void Build_EmptyText_HasNoLines()` - _(no documentation)_
 - `public void Build_WithoutAMeasurer_TextHasNoLines()` - _(no documentation)_
 - `public void BuildShape_OtherShapes_HaveNoText()` - _(no documentation)_
+
+## CanvasSceneWidthTests (class)
+
+`public class CanvasSceneWidthTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasSceneWidthTests.cs:8-29`
+
+_(no documentation)_
+
+**Members**
+
+- `public void BuildShape_WidthPoints_GivesScaledPiecesRelativeToTheBox()` - _(no documentation)_
+- `public void BuildShape_EvenStroke_HasNoPieces()` - _(no documentation)_
 
 ## ClipGroupEditingTests (class)
 
@@ -6138,7 +6184,7 @@ _(no documentation)_
 
 `public sealed class PropertiesViewModelBrushTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelBrushTests.cs:8-78`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelBrushTests.cs:9-57`
 
 _(no documentation)_
 
@@ -6146,8 +6192,7 @@ _(no documentation)_
 
 - `public void ShowBrush_FollowsTheTool(int tool, bool expected)` - _(no documentation)_
 - `public void Fields_Edited_ChangeTheSettingsAndNotTheDocument()` - _(no documentation)_
-- `public void LineWidth_Edited_SetsTheStrokeWidthOfTheNextLine()` - _(no documentation)_
-- `public void StepBrushWidth_ChangesTheWidthOfTheMode(int mode, double filled, double line)` - _(no documentation)_
+- `public void StepBrushWidth_ChangesTheBrushWidthOnly()` - _(no documentation)_
 - `public void StepBrushWidth_OtherTool_DoesNothing()` - _(no documentation)_
 
 ## PropertiesViewModelCornersTests (class)
@@ -6459,6 +6504,23 @@ _(no documentation)_
 - `public void Buttons_AreShownAndBoundToTheirCommand(string name, string command)` - _(no documentation)_
 - `public void Buttons_OnTheTabletLayout_StayInsideThePanel()` - _(no documentation)_
 - `public void AlignToDropdown_ShowsTheSixEntriesAndWritesThePreference()` - _(no documentation)_
+
+## PropertiesWidthTests (class)
+
+`public class PropertiesWidthTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesWidthTests.cs:17-121`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ShowWidth_WithALine_FollowsTheTool(int tool, bool expected)` - _(no documentation)_
+- `public void ShowWidth_NothingSelected_IsFalse()` - _(no documentation)_
+- `public void Preset_SeveralShapes_ChangesThemInOneStep()` - _(no documentation)_
+- `public void Preset_EvenOnARectangle_DoesNothing()` - _(no documentation)_
+- `public void PointWidth_Typed_SetsTheFactorAsOneStep()` - _(no documentation)_
+- `public void View_ShowsThePresetsAndThePointField(bool touch)` - _(no documentation)_
 
 ## RadiusHandlesTests (class)
 
@@ -8384,6 +8446,21 @@ _(no documentation)_
 - `public void WheelZoom_StopsAtTheZoomLimits(double zoom, double delta, double expected)` - _(no documentation)_
 - `public void WheelZoom_NonFiniteDelta_LeavesTheZoomUnchanged(double delta)` - _(no documentation)_
 - `public void RandomZoomPanAndResizeSteps_KeepTheArtboardVisibleAndEverythingFinite()` - _(no documentation)_
+
+## WidthPointOverlayTests (class)
+
+`public class WidthPointOverlayTests`
+
+Source: `tests/PressToShape.App.Tests/WidthPointOverlayTests.cs:15-88`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WidthPoints_ShowTheHandlesAcrossTheTurnedLine()` - _(no documentation)_
+- `public void WidthPoints_MarkTheSelectedOneAndNotifyTheView()` - _(no documentation)_
+- `public void WidthPoints_OtherTool_IsEmpty()` - _(no documentation)_
+- `public void Render_WidthPoints_DoesNotThrow()` - _(no documentation)_
 
 ## WindowPlacementTests (class)
 

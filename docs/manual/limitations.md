@@ -4,7 +4,8 @@ PressToShape is in development. These are things you might expect that are not t
 
 ## Drawing and editing
 
-- Pen pressure works only in the filled outline of the [Brush](drawing.md). The Brush does not snap.
+- Pen pressure works only with the [Brush](drawing.md). The Brush does not snap.
+- A line is equally wide on both sides, and its width cannot jump at one place. Text has no width points.
 - No star, polygon, arc or spiral tools.
 - No eraser, knife or scissors.
 - No skew, and no rotating or scaling around a point you choose.

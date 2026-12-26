@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
 using PressToShape.Core.Geometry;
 
 namespace PressToShape.Core.Shapes;
@@ -46,6 +48,13 @@ public static class PathEditing
             inserted = new DocumentNode(left.P3.X, left.P3.Y, left.P2.X, left.P2.Y, right.P1.X, right.P1.Y, NodeType.Smooth);
         }
 
+        var source = path.ToDocumentSubPaths()[subPath];
+        if (!source.Widths.IsEmpty)
+        {
+            var share = new ArcLengths([path.Segments()[segmentIndex]]).ShareAt(0, t);
+            buffer.SetWidths(subPath, WidthRemap.Inserted(source.Widths, local, share));
+        }
+
         nodes.Insert(local + 1, inserted);
         return buffer.Build()!;
     }
@@ -64,6 +73,9 @@ public static class PathEditing
 
         var (subPath, local) = path.Locate(index);
         var buffer = PathBuffer.From(path);
+        var source = path.ToDocumentSubPaths()[subPath];
+        var kept = Enumerable.Range(0, source.Nodes.Count).Where(node => node != local).ToList();
+        buffer.SetWidths(subPath, WidthRemap.Removed(source, kept));
         buffer.Nodes(subPath).RemoveAt(local);
         return buffer.Build();
     }
@@ -121,12 +133,33 @@ public static class PathEditing
         ArgumentOutOfRangeException.ThrowIfNegative(subPathIndex);
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(subPathIndex, path.SubPaths.Length);
 
-        var subPaths = new List<DocumentSubPath>(path.ToDocumentSubPaths())
-        {
-            [subPathIndex] = new DocumentSubPath(nodes, isClosed),
-        };
+        var subPaths = new List<DocumentSubPath>(path.ToDocumentSubPaths());
+        subPaths[subPathIndex] = new DocumentSubPath(nodes, isClosed) { Widths = Continued(subPaths[subPathIndex], nodes, isClosed) };
         return path.Rebuilt(subPaths, path.FillRule);
     }
+
+    // The widths of a sub-path that was continued or closed: the new nodes start at its first node, or at its last one if it was
+    // continued from its start and so runs the other way now.
+    private static ImmutableArray<WidthPoint> Continued(DocumentSubPath before, IReadOnlyList<DocumentNode> nodes, bool isClosed)
+    {
+        if (before.Widths.IsEmpty)
+        {
+            return [];
+        }
+
+        var segments = before.IsClosed ? before.Nodes.Count : before.Nodes.Count - 1;
+        var count = isClosed ? nodes.Count : nodes.Count - 1;
+        if (SamePlace(nodes[0], before.Nodes[0]))
+        {
+            return WidthRemap.Fit(before.Widths, count, isClosed);
+        }
+
+        return SamePlace(nodes[0], before.Nodes[^1])
+            ? WidthRemap.Fit(WidthRemap.Reversed(before.Widths, segments, isClosed: false), count, isClosed)
+            : [];
+    }
+
+    private static bool SamePlace(DocumentNode a, DocumentNode b) => Math.Abs(a.X - b.X) < 1e-6 && Math.Abs(a.Y - b.Y) < 1e-6;
 
     // A handle that lies exactly on its anchor is the same as no handle. Splitting a curve shortens the handle of the node next to the new
     // node along its own direction, so a symmetric node stays on its line but is no longer equally long: it becomes smooth.

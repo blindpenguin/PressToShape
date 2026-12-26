@@ -41,7 +41,16 @@ public static class AxisJoin
             return null;
         }
 
-        return PathShape.Create(subPaths, path.FillRule) with
+        // A place on the reflected side takes its width from where it was reflected from.
+        var kept = crosses ? side : chains.Select(chain => chain.Side).FirstOrDefault(chainSide => chainSide != 0);
+        var widened = WidthTransfer.Apply(
+            path.WithRotationApplied().ToDocumentSubPaths(),
+            subPaths,
+            reach: 0.5,
+            fade: path.Appearance.StrokeWidth,
+            fold: point => axis.Distance(point.X, point.Y) * kept < 0 ? axis.Reflect(point.X, point.Y) : point);
+
+        return PathShape.Create(widened, path.FillRule) with
         {
             Id = path.Id,
             Name = path.Name,

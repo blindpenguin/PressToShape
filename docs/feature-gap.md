@@ -23,7 +23,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Node / curve tool, Direct Select | Done: select and move nodes and handles, bend segments, node types, pick shapes inside groups | MVP |
 | Star | Out: not planned, the tool was removed | Out of scope |
 | Spiral | Out: not planned, the tool was removed | Out of scope |
-| Freehand pencil / brush with pen pressure | Done: the Brush (B) draws a smoothed line or a filled outline with tapered ends; stylus pressure in the filled outline (not checked with a pen on a device yet) | Unplanned |
+| Freehand pencil / brush with pen pressure | Done: the Brush (B) draws a smoothed line; stylus pressure and tapered ends become width points (not checked with a pen on a device yet) | Unplanned |
 | Line and polyline | Done (an open path of the Pen) | Unplanned |
 | Rounded corners on rectangles | Done: four radii per rectangle, set in the Properties panel or by radius handles, saved, exported to SVG | Unplanned |
 | Arc, pie and polygon (n sides) | Missing | Unplanned |
@@ -57,6 +57,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Color picker, palette, recent colors, eyedropper | Done | MVP |
 | Stroke cap and join | Done: canvas, project file and exports | Unplanned |
 | Dashes | Done: dashed, dotted, dash-dot and one own dash and gap, in stroke widths. No longer sequences or offset | Unplanned |
+| Variable line width | Done: width points on paths, rectangles and ellipses with the Width tool (W) and presets (taper, swell, nib); canvas, project file and exports. Both sides equal, no text | Unplanned |
 | Stroke alignment | Missing | Unplanned |
 | Gradients (linear, radial) | Done: fill and stroke of rectangles, ellipses, paths, text and live shapes; any number of stops with alpha, radial with focal point; Gradient tool with handles on the canvas, stop bar in Properties, eyedropper takes a color or with Ctrl (long press) the whole gradient; saved and exported to SVG. No gradient swatches, spread modes, conic gradients or one gradient across several shapes | After MVP |
 | Patterns, mesh gradients | Missing | Unplanned |
@@ -104,7 +105,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Feature | State | Stage |
 |---|---|---|
 | Convert object to path | Done: rectangles and ellipses (also inside selected groups) become paths that look the same, one undo step, `Ctrl+Shift+O` on the desktop, also in the tablet Path submenu | After MVP |
-| Stroke to path | Done: rectangles, ellipses and paths, with width, cap, join and dashes, within 0.1 px; a filled shape becomes a group of fill and outline | After MVP |
+| Stroke to path | Done: rectangles, ellipses and paths, with width, width points, cap, join and dashes, within 0.1 px; a filled shape becomes a group of fill and outline | After MVP |
 | Union, difference, intersection, exclusion | Done: on rectangles, ellipses and closed paths, curves are kept where unchanged, one undo step, large inputs run in the background | After MVP |
 | Live shapes | Done: a group can be made live, each child is added, subtracted, intersected or excluded, the result updates while shapes move, Expand makes a plain path, Release gives the shapes back, saved in the project file and exported to SVG as one path | After MVP |
 | Generators | Done: shapes become the sources of copies in a grid, circle or scatter layout, with start, end and random values for size, rotation, opacity and more, an own color list, shuffle, canvas handles, Expand and Release, saved in the project file and exported to SVG | After MVP |
@@ -150,7 +151,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 |---|---|---|
 | Tablet layout, floating panels, grouped tools | Done | MVP |
 | Pinch zoom, two-finger pan, long press | Done | MVP |
-| Pen pressure | Done for the filled outline of the Brush only (not checked on a device yet) | Unplanned |
+| Pen pressure | Done for the Brush, as width points (not checked on a device yet) | Unplanned |
 | Pen tilt | Missing | Unplanned |
 | Palm rejection | Shelved, see [palm-detection.md](palm-detection.md) | Unplanned |
 | Ring context menu (right-click, long press, Menu key): group, ungroup, duplicate, delete, lock, hide, arrange; paste and select all on empty canvas | Done (fixed slots; the barrel button of a pen is not checked on a device yet) | Unplanned |

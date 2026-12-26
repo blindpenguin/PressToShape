@@ -11,6 +11,7 @@ Each tool has a key.
 | Pen | `P` | Draw paths |
 | Brush | `B` | Draw by hand |
 | Node / Curve | `N` | Edit nodes and curves |
+| Width | `W` | Make parts of a line thick or thin |
 | Text | `T` | Add text |
 | Rectangle | `M` | Draw rectangles |
 | Ellipse | `L` | Draw ellipses |
@@ -44,19 +45,40 @@ A selected rectangle has a handle near each corner. Drag one to round all corner
 
 ## Draw by hand with the Brush
 
-Choose the **Brush** (`B`) and drag. The **Brush** section of the Properties panel has two modes:
+Choose the **Brush** (`B`) and drag. It draws a path along your movement in the stroke color (in the fill color when **Stroke** is **None**), with no fill. The **Brush** section of the Properties panel sets how:
 
-- **Line** draws a path along your movement with the stroke color, stroke width, cap, join and opacity, and no fill. If you end close to where you started, the path closes. A single click draws nothing.
-- **Filled outline** draws a filled shape in the fill color (in the stroke color when **Fill** is **None**), like a real brush stroke. **Taper ends** makes it start and end thin, and **Use pressure** makes it wider the harder you press with a stylus. A mouse always draws at the full **Width**. A single click on the artboard makes a dot; a click beside it adds nothing.
+- **Width** is the stroke width of the line.
+- **Use pressure** makes the line wider the harder you press with a stylus. A mouse always draws at the full width.
+- **Taper ends** makes the line start and end in a point.
+
+Pressure and tapering become [width points](#line-width), so you can correct the line afterwards. If you end close to where you started, the path closes, unless **Taper ends** is on. A single click on the artboard makes a dot; a click beside it adds nothing.
 
 ![The Brush with its settings in the Properties panel](images/drawing-brush.png)
 
 **Smoothing** decides how closely the result follows your hand: 0 % keeps every detail, higher values give calmer curves with fewer nodes. Sharp turns stay sharp.
 
-- `[` and `]` make the brush narrower or wider (in **Line** mode: the stroke width).
+- `[` and `]` make the brush narrower or wider.
 - `Escape` during a stroke throws it away.
 - Each stroke is its own path. It is not selected afterwards, so you can draw the next one right away. Edit it like any path with the node tools.
 - The Brush does not snap to the grid, guides or objects.
+
+## Line width
+
+A line does not need the same width everywhere. Paths, rectangles and ellipses can have **width points**, each with its width in percent of the stroke width: 0 % is a sharp tip, 100 % the plain width, 1000 % the most. Between the points the width changes smoothly.
+
+![The Width tool on a path, with the Width section in the Properties panel](images/drawing-width.png)
+
+Choose the **Width** tool (`W`) and click a line to select it.
+
+- Drag away from a place on the line to add a point there and set its width. Drag towards the line to make it thinner.
+- Drag one of the two handles of a point to change its width.
+- Drag the point itself to move it along the line.
+- Click a point to select it. Type its **Point width** in the **Width** section of the Properties panel, or press `Delete` to remove it.
+- `Escape` during a drag puts the line back.
+
+The **Width** section also has ready-made shapes, with the Width, Select and Direct Select tools: **Even width** (removes the points), **Taper both ends**, **Taper start**, **Taper end**, **Swell in middle** and **Nib**, which draws like a flat pen held at the **Nib angle**. A shape replaces the points of every selected line, which you can then change one by one.
+
+A rectangle or an ellipse turns into a path when it gets its first point. A shape without a stroke gets one. Width points stay at their place when you edit nodes, and go along into the project file, every export and **Stroke to Path**.
 
 ## Edit nodes
 
@@ -84,7 +106,7 @@ Sharp corners and the ends of open lines stay where they are.
 
 ## Turn a stroke into a shape
 
-**Path > Stroke to Path** turns the stroke of a rectangle, ellipse or path into a filled path with the same look, including its width, caps, corners and dashes. You can then edit its outline or use it with the [boolean operations](booleans.md).
+**Path > Stroke to Path** turns the stroke of a rectangle, ellipse or path into a filled path with the same look, including its width and width points, caps, corners and dashes. You can then edit its outline or use it with the [boolean operations](booleans.md).
 
 - A shape without fill is replaced by the outline.
 - A shape with fill becomes a group: the shape without its stroke, with the outline on top. If the shape is transparent, the outline is cut out of the lower part, so it looks as before.

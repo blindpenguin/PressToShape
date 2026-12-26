@@ -1,6 +1,6 @@
 namespace PressToShape.Core.Brush;
 
-/// <summary>How a filled brush stroke is built.</summary>
+/// <summary>How a brush stroke is built.</summary>
 /// <param name="Width">The brush width in document units.</param>
 /// <param name="TaperEnds">Whether the stroke narrows towards both ends.</param>
 /// <param name="UsePressure">Whether reported stylus pressure changes the width.</param>

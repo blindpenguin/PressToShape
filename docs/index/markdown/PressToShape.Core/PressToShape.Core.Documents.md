@@ -435,7 +435,7 @@ The path operations on a document: the boolean operations, Combine, Break Apart,
 
 `internal sealed record PathShapeOperations.Operand : IEquatable<Operand>`
 
-Source: `src/PressToShape.Core/Documents/PathShapeOperations.cs:171-171`
+Source: `src/PressToShape.Core/Documents/PathShapeOperations.cs:176-176`
 
 _(no documentation)_
 

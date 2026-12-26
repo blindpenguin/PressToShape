@@ -9,6 +9,8 @@ namespace PressToShape.Core.Shapes;
 /// </summary>
 public sealed record SubPath
 {
+    private readonly ImmutableArray<WidthPoint> _widths = [];
+
     /// <summary>Creates a sub-path.</summary>
     /// <param name="nodes">The nodes in drawing order, at least two.</param>
     /// <param name="isClosed">Whether the last node connects back to the first one.</param>
@@ -32,4 +34,12 @@ public sealed record SubPath
 
     /// <summary>The number of segments: the nodes minus 1 when open, the nodes when closed.</summary>
     public int SegmentCount => IsClosed ? Nodes.Length : Nodes.Length - 1;
+
+    /// <summary>The places where the stroke has its own width, in order. Empty for an even stroke.</summary>
+    /// <exception cref="ArgumentException">A point is off the line, out of order, or there are too many.</exception>
+    public ImmutableArray<WidthPoint> Widths
+    {
+        get => _widths;
+        init => _widths = WidthPoint.Checked(value, SegmentCount, IsClosed);
+    }
 }

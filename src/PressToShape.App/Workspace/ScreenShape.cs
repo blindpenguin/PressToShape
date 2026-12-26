@@ -29,6 +29,7 @@ namespace PressToShape.App.Workspace;
 /// <param name="StrokeJoin">How the corners of the stroke look.</param>
 /// <param name="Dash">How the stroke is broken into dashes.</param>
 /// <param name="Image">The picture of an image. <c>null</c> for every type except <see cref="ScreenShapeType.Image"/>.</param>
+/// <param name="StrokePieces">What the stroke of a path with width points covers, relative to the top left corner of the box; filled with the non-zero rule in place of a pen line. <c>null</c> for an even stroke.</param>
 internal readonly record struct ScreenShape(
     ScreenShapeType Type,
     double X,
@@ -49,7 +50,8 @@ internal readonly record struct ScreenShape(
     StrokeCapType StrokeCap = StrokeCapType.Flat,
     StrokeJoinType StrokeJoin = StrokeJoinType.Sharp,
     StrokeDash Dash = default,
-    ScreenImage? Image = null);
+    ScreenImage? Image = null,
+    IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces = null);
 
 /// <summary>The picture that fills the box of an image.</summary>
 /// <param name="Picture">The picture.</param>

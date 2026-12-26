@@ -14,6 +14,9 @@ namespace PressToShape.Core.Documents;
 /// </summary>
 public static partial class PathShapeOperations
 {
+    // How far a boolean result may be from an operand's line to count as a part of it: more than the engine's flattening and fitting.
+    private const double WidthReach = 0.5;
+
     /// <summary>
     /// Replaces the shapes with one path that is the result of the operation. The operands are rectangles, ellipses and closed paths that
     /// are visible and not locked (a group, an open path or a hidden or locked shape makes the operation <see cref="PathOperationFailure.Invalid"/>),
@@ -44,6 +47,8 @@ public static partial class PathShapeOperations
             return PathOperationResult.Fail(PathOperationFailure.Empty);
         }
 
+        var fade = operands[0].Found.Shape.Appearance.StrokeWidth;
+        subPaths = WidthTransfer.Apply([.. outlines.SelectMany(outline => outline.SubPaths)], subPaths, WidthReach, fade);
         return Replace(document, operands, subPaths, newId);
     }
 

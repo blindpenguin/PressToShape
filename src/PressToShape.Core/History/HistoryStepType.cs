@@ -330,4 +330,19 @@ public enum HistoryStepType
 
     /// <summary>The visible part of an image was changed.</summary>
     CropImage,
+
+    /// <summary>A width point was added to a line.</summary>
+    AddWidthPoint,
+
+    /// <summary>The width at a width point was changed.</summary>
+    ChangeWidth,
+
+    /// <summary>A width point was moved along its line.</summary>
+    MoveWidthPoint,
+
+    /// <summary>A width point was deleted.</summary>
+    DeleteWidthPoint,
+
+    /// <summary>A width preset was applied to lines.</summary>
+    ApplyWidthPreset,
 }

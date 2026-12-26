@@ -20,7 +20,7 @@ All lengths are multiples of the stroke width, so a thicker line keeps its look.
 
 ## Copy and paste an appearance
 
-**Edit > Copy Appearance** (`Ctrl+Alt+C`) takes the look of the selected shape, text or live shape: fill, stroke, stroke width, cap, join, dashes and opacity. **Edit > Paste Appearance** (`Ctrl+Alt+V`) gives it to everything that is selected. In a group or mirror each shape inside gets it, and in a generator its source shapes. Locked and hidden objects stay as they are.
+**Edit > Copy Appearance** (`Ctrl+Alt+C`) takes the look of the selected shape, text or live shape: fill, stroke, stroke width, cap, join, dashes and opacity, and from a path its [width points](drawing.md#line-width). **Edit > Paste Appearance** (`Ctrl+Alt+V`) gives it to everything that is selected. In a group or mirror each shape inside gets it, and in a generator its source shapes. Locked and hidden objects stay as they are. Width points go to every path, rectangle and ellipse, at the same share of its length; a copy of a path without any removes them, and a copy of a rectangle, ellipse or text leaves them as they are.
 
 A group, mirror, generator or mask group has no single look to copy: double-click into it and select one shape. The copied look is kept apart from copied objects and stays until the app is closed. Both commands are in the desktop layout only.
 

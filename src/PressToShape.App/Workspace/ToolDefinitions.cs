@@ -15,6 +15,7 @@ internal static class ToolDefinitions
         new(Tool.Pen, N("Pen"), 'P', MaterialIconKind.Pen),
         new(Tool.Brush, N("Brush"), 'B', MaterialIconKind.Brush),
         new(Tool.Node, N("Node / Curve"), 'N', MaterialIconKind.VectorBezier),
+        new(Tool.Width, N("Width"), 'W', MaterialIconKind.ArrowExpandVertical),
         new(Tool.Text, N("Text"), 'T', MaterialIconKind.FormatText),
         new(Tool.Rectangle, N("Rectangle"), 'M', MaterialIconKind.SquareRoundedOutline),
         new(Tool.Ellipse, N("Ellipse"), 'L', MaterialIconKind.EllipseOutline),

@@ -29,7 +29,7 @@ public sealed class CanvasAreaViewBrushTests
         window.MouseMove(InWindow(viewport, window, 200, 120));
         Dispatcher.UIThread.RunJobs();
 
-        Assert.NotNull(control.BrushStroke);
+        Assert.NotNull(control.Draft);
         Assert.NotNull(control.BrushRing);
         Assert.NotNull(control.BrushCursorBrush);
         Assert.NotNull(control.BrushCursorHaloBrush);
@@ -41,7 +41,7 @@ public sealed class CanvasAreaViewBrushTests
         window.MouseUp(InWindow(viewport, window, 200, 120), MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
-        Assert.Null(control.BrushStroke);
+        Assert.Null(control.Draft);
         Assert.Single(state.Document.Layers[0].Shapes);
         window.Close();
     });
@@ -64,7 +64,6 @@ public sealed class CanvasAreaViewBrushTests
     private static (EditorState State, Window Window, Control Viewport, DocumentCanvasControl Canvas) Show()
     {
         var state = new EditorState(Document.Create("L")) { ActiveTool = Tool.Brush };
-        state.Brush.Mode = BrushModeType.Filled;
         var view = new CanvasAreaView { DataContext = new CanvasAreaViewModel(state) };
         var window = new Window { Content = view, Width = 800, Height = 600 };
         window.Show();

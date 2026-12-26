@@ -23,6 +23,18 @@ internal static class Shots
         new("getting-started", "getting-started.p2s", Select("Sun")),
         new("drawing-nodes", "landscape.p2s", Select(Tool.Node, "Hill")),
         new("drawing-brush", "landscape.p2s", Select(Tool.Brush, [])),
+        new("drawing-width", "landscape.p2s", shell =>
+        {
+            Select(Tool.Width, "Hill")(shell);
+
+            // Thick enough to show in the picture.
+            var id = shell.State.SelectedShapeIds[0];
+            var hill = shell.State.Document.FindShape(id)!.Shape;
+            shell.State.Edit(HistoryStepType.ChangeStrokeWidth, document => document.UpdateShapes(
+                new Dictionary<Guid, Shape> { [id] = hill with { Appearance = hill.Appearance with { StrokeWidth = 24 } } }));
+            shell.State.ApplyWidthPreset(WidthPresetType.Nib, 45);
+            shell.State.SelectedWidthPoint = new WidthPointRef(shell.State.SelectedShapeIds[0], 0, 1);
+        }),
         new("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
         new("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),
         new("booleans-live-shape", "landscape.p2s", Select("Cloud")),

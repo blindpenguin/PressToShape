@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Geometry;
+using PressToShape.Core.PathOperations;
 
 namespace PressToShape.Core.Shapes;
 
@@ -81,7 +82,8 @@ public sealed partial record PathShape
     /// Whether the point (before any rotation) hits the path. The inside counts for the closed sub-paths, and for all sub-paths if the path has
     /// a fill (an open sub-path with a fill is filled as if it were closed). The sub-paths are counted together with the fill rule, so a
     /// sub-path inside another one is a hole. An open sub-path, or any sub-path of a path with a stroke, is also hit near its outline: within half the
-    /// stroke width, but at least a few document units. The closing line of an open sub-path is not part of the outline.
+    /// stroke width, but at least a few document units. The closing line of an open sub-path is not part of the outline. With width points
+    /// the drawn width counts instead of the stroke width.
     /// </summary>
     protected override bool ContainsLocal(double x, double y)
     {
@@ -93,10 +95,34 @@ public sealed partial record PathShape
         }
 
         var hasStroke = Appearance.Stroke is not null && Appearance.StrokeWidth > 0;
-        var margin = Math.Max(hasStroke ? Appearance.StrokeWidth / 2 : 0, MinimumHitMargin);
         for (var i = 0; i < outlines.Count; i++)
         {
+            var margin = Math.Max(hasStroke && _subPaths[i].Widths.IsEmpty ? Appearance.StrokeWidth / 2 : 0, MinimumHitMargin);
             if ((!_subPaths[i].IsClosed || hasStroke) && IsNearOutline(outlines[i], x, y, margin))
+            {
+                return true;
+            }
+        }
+
+        return WidthStrokeGeometry.Applies(this) && IsInPieces(WidthStrokeGeometry.SolidPieces(this), x, y);
+    }
+
+    // The pieces overlap and are wound the same way, so being in any one of them is being on the stroke.
+    private static bool IsInPieces(IReadOnlyList<IReadOnlyList<(double X, double Y)>> pieces, double x, double y)
+    {
+        foreach (var piece in pieces)
+        {
+            var inside = false;
+            for (int i = 0, j = piece.Count - 1; i < piece.Count; j = i++)
+            {
+                var (a, b) = (piece[i], piece[j]);
+                if ((a.Y > y) != (b.Y > y) && x < a.X + ((y - a.Y) * (b.X - a.X) / (b.Y - a.Y)))
+                {
+                    inside = !inside;
+                }
+            }
+
+            if (inside)
             {
                 return true;
             }

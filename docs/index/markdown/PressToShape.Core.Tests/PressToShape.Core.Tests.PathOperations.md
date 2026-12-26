@@ -127,3 +127,32 @@ _(no documentation)_
 - `public void Outline_Dotted_GivesRoundDots()` - _(no documentation)_
 - `public void Outline_ClosedDashed_JoinsTheDashOverTheStart()` - _(no documentation)_
 - `public void Outline_NoWidth_IsEmpty()` - _(no documentation)_
+
+## StrokeOutlinerWidthTests (class)
+
+`public class StrokeOutlinerWidthTests`
+
+Source: `tests/PressToShape.Core.Tests/PathOperations/StrokeOutlinerWidthTests.cs:8-70`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Outline_Swell_IsWiderInTheMiddle()` - _(no documentation)_
+- `public void Outline_TaperedEnds_ArePointed()` - _(no documentation)_
+- `public void Outline_Cap_HasTheWidthOfItsEnd(StrokeCapType cap, double length)` - _(no documentation)_
+- `public void Outline_DashedSwell_HasDashesOfTheLocalWidth()` - _(no documentation)_
+- `public void Outline_ClosedLineWithJoin_CoversTheCorner()` - _(no documentation)_
+
+## WidthStrokeGeometryTests (class)
+
+`public class WidthStrokeGeometryTests`
+
+Source: `tests/PressToShape.Core.Tests/PathOperations/WidthStrokeGeometryTests.cs:7-34`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Contains_InsideASwellAndADashGap_IsHit()` - _(no documentation)_
+- `public void Pieces_SameShape_AreComputedOnce()` - _(no documentation)_

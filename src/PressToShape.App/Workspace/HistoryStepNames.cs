@@ -124,6 +124,11 @@ internal static class HistoryStepNames
         HistoryStepType.DistributeShapes => N("Distribute"),
         HistoryStepType.ImportImage => N("Import image"),
         HistoryStepType.CropImage => N("Crop image"),
+        HistoryStepType.AddWidthPoint => N("Add width point"),
+        HistoryStepType.ChangeWidth => N("Change line width"),
+        HistoryStepType.MoveWidthPoint => N("Move width point"),
+        HistoryStepType.DeleteWidthPoint => N("Delete width point"),
+        HistoryStepType.ApplyWidthPreset => N("Apply width preset"),
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown history step type."),
     };
 }

@@ -19,7 +19,10 @@ public static class PathReversal
         var reversed = new List<DocumentSubPath>(path.SubPaths.Length);
         foreach (var subPath in path.ToDocumentSubPaths())
         {
-            reversed.Add(new DocumentSubPath(Reversed(subPath), subPath.IsClosed));
+            reversed.Add(new DocumentSubPath(Reversed(subPath), subPath.IsClosed)
+            {
+                Widths = WidthRemap.Reversed(subPath.Widths, subPath.IsClosed ? subPath.Nodes.Count : subPath.Nodes.Count - 1, subPath.IsClosed),
+            });
         }
 
         return path.Rebuilt(reversed, path.FillRule);

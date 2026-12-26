@@ -59,7 +59,7 @@ public static class ShapeMirroring
                 nodes.Add(new PathNode(1 - node.X, node.Y, node.InX is { } inX ? 1 - inX : null, node.InY, node.OutX is { } outX ? 1 - outX : null, node.OutY, node.Type));
             }
 
-            result.Add(new SubPath(nodes.MoveToImmutable(), subPath.IsClosed));
+            result.Add(new SubPath(nodes.MoveToImmutable(), subPath.IsClosed) { Widths = subPath.Widths });
         }
 
         return result.MoveToImmutable();

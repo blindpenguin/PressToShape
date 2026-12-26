@@ -9,10 +9,9 @@ namespace PressToShape.App.Tests;
 
 public sealed class CanvasInteractionBrushTests
 {
-    private static (EditorState State, CanvasInteraction Canvas) Create(BrushModeType mode = BrushModeType.Line)
+    private static (EditorState State, CanvasInteraction Canvas) Create()
     {
         var state = new EditorState(Document.Create("x")) { ActiveTool = Tool.Brush };
-        state.Brush.Mode = mode;
         return (state, new CanvasInteraction(state));
     }
 
@@ -31,64 +30,46 @@ public sealed class CanvasInteractionBrushTests
     private static PathShape Single(EditorState state) => Assert.IsType<PathShape>(Assert.Single(state.Document.Layers[0].Shapes));
 
     [Fact]
-    public void Release_LineMode_AddsAnUnselectedPathWithoutFill()
+    public void Release_Stroke_AddsAnUnselectedPathWithoutFillInTheBrushWidth()
     {
         var (state, canvas) = Create();
+        state.Brush.Width = 12;
 
         Stroke(canvas);
 
         var path = Single(state);
         Assert.Null(path.Appearance.Fill);
         Assert.Equal(Appearance.Default.Stroke, path.Appearance.Stroke);
+        Assert.Equal(12, path.Appearance.StrokeWidth);
         Assert.Empty(state.SelectedShapeIds);
         Assert.Equal(1, path.Number);
         Assert.Null(state.Draft);
     }
 
     [Fact]
-    public void Release_FilledMode_FillsWithTheFillColor()
+    public void Release_PenPressure_AddsWidthPoints()
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
-        var defaults = state.DefaultAppearance;
+        var (state, canvas) = Create();
+        state.Brush.TaperEnds = false;
 
-        Stroke(canvas);
+        Stroke(canvas, pressure: 0.5);
 
-        var path = Single(state);
-        Assert.Equal(Appearance.Default.Fill, path.Appearance.Fill);
-        Assert.Null(path.Appearance.Stroke);
-        Assert.All(path.SubPaths, subPath => Assert.True(subPath.IsClosed));
-        Assert.Equal(defaults, state.DefaultAppearance);
-        Assert.Null(state.BrushStroke);
-    }
-
-    [Fact]
-    public void Release_FilledModeWithAGradientFill_UsesTheGradient()
-    {
-        var (state, canvas) = Create(BrushModeType.Filled);
-        Paint gradient = new LinearGradientPaint { Stops = [new(0, Color.FromRgb(200, 0, 0)), new(1, Color.FromRgb(0, 0, 200))], Start = new(0, 0), End = new(1, 0) };
-        state.DefaultAppearance = state.DefaultAppearance with { Fill = gradient };
-
-        canvas.PointerPressed(100, 100);
-        canvas.PointerMoved(200, 100);
-        var preview = state.BrushStroke!.Fill;
-        canvas.PointerReleased(200, 100);
-
-        Assert.Equal(gradient, preview);
-        Assert.Equal(gradient, Single(state).Appearance.Fill);
+        Assert.All(Single(state).SubPaths[0].Widths, point => Assert.Equal(0.55, point.Factor, 0.06));
+        Assert.NotEmpty(Single(state).SubPaths[0].Widths);
     }
 
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void Release_FilledModeWithoutFill_UsesTheStrokeColorOrTheDefault(bool hasStroke)
+    public void Release_WithoutStrokeColor_UsesTheFillColorOrTheDefault(bool hasFill)
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
-        var stroke = hasStroke ? Color.FromRgb(200, 0, 0) : (Color?)null;
-        state.DefaultAppearance = state.DefaultAppearance with { Fill = null, Stroke = stroke };
+        var (state, canvas) = Create();
+        var fill = hasFill ? Color.FromRgb(200, 0, 0) : (Color?)null;
+        state.DefaultAppearance = state.DefaultAppearance with { Fill = fill, Stroke = null };
 
         Stroke(canvas);
 
-        Assert.Equal((Paint?)stroke ?? Appearance.Default.Stroke, Single(state).Appearance.Fill);
+        Assert.Equal((Paint?)fill ?? Appearance.Default.Stroke, Single(state).Appearance.Stroke);
     }
 
     // The artboard of a new document is 1200 by 800.
@@ -98,13 +79,13 @@ public sealed class CanvasInteractionBrushTests
     [InlineData(1201, 100, 0)]
     [InlineData(0, 0, 1)]
     [InlineData(1200, 800, 1)]
-    public void Release_FilledClick_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)
+    public void Release_Click_AddsADotOnlyOnTheArtboard(double x, double y, int shapes)
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
+        var (state, canvas) = Create();
         var steps = state.History.Steps.Count;
 
         canvas.PointerPressed(x, y);
-        var previewShown = state.BrushStroke is not null;
+        var previewShown = state.Draft is not null;
         canvas.PointerReleased(x, y);
 
         Assert.Equal(shapes == 1, previewShown);
@@ -113,13 +94,13 @@ public sealed class CanvasInteractionBrushTests
     }
 
     [Fact]
-    public void Release_FilledDragOutsideTheArtboard_AddsTheStroke()
+    public void Release_DragOutsideTheArtboard_AddsTheStroke()
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
+        var (state, canvas) = Create();
 
         canvas.PointerPressed(-200, -100);
         canvas.PointerMoved(-100, -100);
-        var previewShown = state.BrushStroke is not null;
+        var previewShown = state.Draft is not null;
         canvas.PointerReleased(-50, -100);
 
         Assert.True(previewShown);
@@ -138,33 +119,27 @@ public sealed class CanvasInteractionBrushTests
         Assert.Empty(state.Document.Layers[0].Shapes);
     }
 
-    [Theory]
-    [InlineData((int)BrushModeType.Line, 0)]
-    [InlineData((int)BrushModeType.Filled, 1)]
-    public void Release_Click_AddsADotOnlyWhenFilled(int mode, int shapes)
+    [Fact]
+    public void Release_Click_AddsAFilledDotOfTheBrushWidth()
     {
-        var (state, canvas) = Create((BrushModeType)mode);
+        var (state, canvas) = Create();
+        state.Brush.Width = 20;
 
-        canvas.PointerPressed(50, 50);
-        canvas.PointerReleased(50.5, 50);
+        canvas.PointerPressed(50, 60);
+        canvas.PointerReleased(50.5, 60);
 
-        Assert.Equal(shapes, state.Document.Layers[0].Shapes.Length);
+        var dot = Single(state);
+        Assert.Equal((40, 50, 20, 20), (dot.X, dot.Y, dot.Width, dot.Height));
+        Assert.Equal(Appearance.Default.Stroke, dot.Appearance.Fill);
+        Assert.Null(dot.Appearance.Stroke);
     }
 
     [Fact]
     public void Drag_ShowsTheStrokeWithoutChangingTheDocument()
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
+        var (state, canvas) = Create();
         var document = state.Document;
 
-        canvas.PointerPressed(100, 100);
-        canvas.PointerMoved(200, 100);
-
-        Assert.NotEmpty(state.BrushStroke!.Pieces);
-        Assert.Same(document, state.Document);
-
-        state.Brush.Mode = BrushModeType.Line;
-        canvas.Cancel();
         canvas.PointerPressed(100, 100);
         canvas.PointerMoved(200, 100);
 
@@ -177,7 +152,7 @@ public sealed class CanvasInteractionBrushTests
     [InlineData(false)]
     public void Interrupted_Stroke_AddsNothing(bool abort)
     {
-        var (state, canvas) = Create(BrushModeType.Filled);
+        var (state, canvas) = Create();
         canvas.PointerPressed(100, 100);
         canvas.PointerMoved(200, 100);
 
@@ -193,7 +168,7 @@ public sealed class CanvasInteractionBrushTests
         canvas.PointerReleased(250, 100);
 
         Assert.Empty(state.Document.Layers[0].Shapes);
-        Assert.Null(state.BrushStroke);
+        Assert.Null(state.Draft);
         Assert.False(state.History.CanUndo);
     }
 
@@ -235,21 +210,16 @@ public sealed class CanvasInteractionBrushTests
         Assert.Empty(state.Document.Layers[0].Shapes);
     }
 
-    [Theory]
-    [InlineData((int)BrushModeType.Line)]
-    [InlineData((int)BrushModeType.Filled)]
-    public void Release_InEnteredMirror_AddsASource(int mode)
+    [Fact]
+    public void Release_InEnteredMirror_AddsASource()
     {
         var fixture = new MirrorFixture();
         fixture.Enter();
         fixture.State.ActiveTool = Tool.Brush;
-        fixture.State.Brush.Mode = (BrushModeType)mode;
 
         fixture.Canvas.PointerPressed(40, 40);
         fixture.Canvas.PointerMoved(70, 60);
-        var previewed = mode == (int)BrushModeType.Line
-            ? Assert.IsType<PathShape>(fixture.State.Draft).SubPaths.Length
-            : fixture.State.BrushStroke!.Pieces.Count;
+        var previewed = Assert.IsType<PathShape>(fixture.State.Draft).SubPaths.Length;
         fixture.Canvas.PointerReleased(70, 60);
 
         Assert.Equal(0, previewed % 2);

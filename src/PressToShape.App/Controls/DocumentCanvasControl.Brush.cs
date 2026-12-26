@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
@@ -5,12 +6,9 @@ using PressToShape.App.Workspace;
 
 namespace PressToShape.App.Controls;
 
-/// <summary>The filled brush stroke being drawn, and the ring at the pointer of the Brush.</summary>
+/// <summary>The ring at the pointer of the Brush.</summary>
 internal sealed partial class DocumentCanvasControl
 {
-    public static readonly StyledProperty<ScreenBrushStroke?> BrushStrokeProperty =
-        AvaloniaProperty.Register<DocumentCanvasControl, ScreenBrushStroke?>(nameof(BrushStroke));
-
     public static readonly StyledProperty<ScreenBrushRing?> BrushRingProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, ScreenBrushRing?>(nameof(BrushRing));
 
@@ -19,12 +17,6 @@ internal sealed partial class DocumentCanvasControl
 
     public static readonly StyledProperty<IBrush?> BrushCursorHaloBrushProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, IBrush?>(nameof(BrushCursorHaloBrush));
-
-    public ScreenBrushStroke? BrushStroke
-    {
-        get => GetValue(BrushStrokeProperty);
-        set => SetValue(BrushStrokeProperty, value);
-    }
 
     public ScreenBrushRing? BrushRing
     {
@@ -45,33 +37,26 @@ internal sealed partial class DocumentCanvasControl
         set => SetValue(BrushCursorHaloBrushProperty, value);
     }
 
-    private void DrawBrushStroke(DrawingContext context)
+    // Convex pieces that add up to one area with the non-zero rule.
+    private static StreamGeometry ToGeometry(IReadOnlyList<IReadOnlyList<(double X, double Y)>> pieces, double x, double y)
     {
-        if (BrushStroke is not { Pieces.Count: > 0 } stroke)
-        {
-            return;
-        }
-
         var geometry = new StreamGeometry();
         using (var path = geometry.Open())
         {
             path.SetFillRule(FillRule.NonZero);
-            foreach (var piece in stroke.Pieces)
+            foreach (var piece in pieces)
             {
-                path.BeginFigure(new Point(piece[0].X, piece[0].Y), isFilled: true);
+                path.BeginFigure(new Point(x + piece[0].X, y + piece[0].Y), isFilled: true);
                 foreach (var point in piece.Skip(1))
                 {
-                    path.LineTo(new Point(point.X, point.Y));
+                    path.LineTo(new Point(x + point.X, y + point.Y));
                 }
 
                 path.EndFigure(isClosed: true);
             }
         }
 
-        using (context.PushOpacity(stroke.Opacity))
-        {
-            context.DrawGeometry(PaintBrushes.Create(stroke.Fill, geometry.Bounds), null, geometry);
-        }
+        return geometry;
     }
 
     private void DrawBrushRing(DrawingContext context)

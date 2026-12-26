@@ -8,6 +8,7 @@ internal enum Tool
     Pen,
     Brush,
     Node,
+    Width,
     Text,
     Rectangle,
     Ellipse,

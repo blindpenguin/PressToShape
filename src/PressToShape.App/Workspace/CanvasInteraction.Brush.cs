@@ -4,7 +4,6 @@ using System.Linq;
 using PressToShape.Core.Brush;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
-using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -27,8 +26,9 @@ internal sealed partial class CanvasInteraction
 
     private BrushOptions BrushOptions => new(_state.Brush.Width, _state.Brush.TaperEnds, _state.Brush.UsePressure);
 
-    private Paint BrushFill =>
-        _state.DefaultAppearance.Fill ?? _state.DefaultAppearance.Stroke ?? Appearance.Default.Stroke!;
+    // The line color: the current stroke, or the current fill without one.
+    private Paint BrushPaint =>
+        _state.DefaultAppearance.Stroke ?? _state.DefaultAppearance.Fill ?? Appearance.Default.Stroke!;
 
     private void PressWithBrush(double x, double y, double? pressure)
     {
@@ -67,24 +67,9 @@ internal sealed partial class CanvasInteraction
     }
 
     // The path of the recorded stroke, or null if it makes none.
-    private PathShape? BrushShape()
-    {
-        var isClick = IsBrushClick();
-        if (_state.Brush.Mode == BrushModeType.Line)
-        {
-            return isClick ? null : BrushLine();
-        }
-
-        if (isClick && IsOffArtboard(_brushSamples[0]))
-        {
-            return null;
-        }
-
-        var outline = BrushStrokes.Filled(isClick ? [_brushSamples[0]] : _brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize);
-        return outline.Count == 0
-            ? null
-            : PathShape.Create(outline) with { Appearance = _state.DefaultAppearance with { Fill = BrushFill, Stroke = null } };
-    }
+    private PathShape? BrushShape() => IsBrushClick()
+        ? BrushDot()
+        : LineShape(BrushStrokes.Line(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize));
 
     private bool IsBrushClick()
     {
@@ -97,49 +82,32 @@ internal sealed partial class CanvasInteraction
     private bool IsOffArtboard(BrushSample sample) =>
         sample.X < 0 || sample.Y < 0 || sample.X > _state.Document.ArtboardWidth || sample.Y > _state.Document.ArtboardHeight;
 
-    private PathShape? BrushLine() =>
-        BrushStrokes.Line(_brushSamples, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize) is { } line
-            ? LineShape(line)
-            : null;
+    private PathShape? BrushDot()
+    {
+        var sample = _brushSamples[0];
+        if (IsOffArtboard(sample))
+        {
+            return null;
+        }
 
-    private PathShape LineShape(DocumentSubPath line) =>
-        PathShape.Create([line]) with { Appearance = _state.DefaultAppearance with { Fill = null } };
+        return PathShape.Create([BrushStrokes.Dot(sample.X, sample.Y, _state.Brush.Width / 2)]) with
+        {
+            Appearance = _state.DefaultAppearance with { Fill = BrushPaint, Stroke = null },
+        };
+    }
+
+    private PathShape? LineShape(DocumentSubPath? line) => line is null
+        ? null
+        : PathShape.Create([line]) with
+        {
+            Appearance = _state.DefaultAppearance with { Fill = null, Stroke = BrushPaint, StrokeWidth = _state.Brush.Width },
+        };
 
     private void ShowBrush()
     {
-        if (_state.Brush.Mode == BrushModeType.Line)
-        {
-            var preview = BrushStrokes.LinePreview(_brushSamples, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize);
-            _state.Draft = preview is null ? null : WithReflections(LineShape(preview));
-            return;
-        }
-
-        if (IsOffArtboard(_brushSamples[0]) && IsBrushClick())
-        {
-            _state.BrushStroke = null;
-            return;
-        }
-
-        var pieces = BrushStrokes.Pieces(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize);
-        _state.BrushStroke = new BrushPreview(WithReflections(pieces), BrushFill, _state.DefaultAppearance.Opacity);
-    }
-
-    // Inside a mirror the preview shows the reflections too. A reflection turns a piece around, so its points are reversed:
-    // otherwise it would cancel the piece it lies on.
-    private IReadOnlyList<IReadOnlyList<(double X, double Y)>> WithReflections(IReadOnlyList<IReadOnlyList<(double X, double Y)>> pieces)
-    {
-        if (_state.EnteredMirror?.Mirror is not { } settings)
-        {
-            return pieces;
-        }
-
-        var all = new List<IReadOnlyList<(double X, double Y)>>(pieces);
-        for (var axis = 0; axis < (settings.SecondAxis ? 2 : 1); axis++)
-        {
-            var line = MirrorAxis.Of(settings, axis);
-            all.AddRange(all.Select(piece => piece.Select(point => line.Reflect(point.X, point.Y)).Reverse().ToList()).ToList());
-        }
-
-        return all;
+        var preview = IsBrushClick()
+            ? BrushDot()
+            : LineShape(BrushStrokes.LinePreview(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize));
+        _state.Draft = preview is null ? null : WithReflections(preview);
     }
 }

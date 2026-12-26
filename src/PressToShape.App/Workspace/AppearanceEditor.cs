@@ -23,6 +23,7 @@ internal sealed class AppearanceEditor
     {
         if (Source() is { } source)
         {
+            _state.CopiedWidths = source is PathShape path ? WidthSharing.Of(path.ToDocumentSubPaths()[0]) : null;
             _state.CopiedAppearance = source.Appearance;
         }
     }
@@ -37,14 +38,27 @@ internal sealed class AppearanceEditor
 
         // An image keeps no fill and no stroke, so it is compared after the paste: it may already look the same.
         var replacements = Targets()
-            .Select(shape => (Old: shape, New: shape with { Appearance = appearance }))
-            .Where(pair => pair.New.Appearance != pair.Old.Appearance)
+            .Select(shape => (Old: shape, New: WithWidths(shape, _state.CopiedWidths) with { Appearance = appearance }))
+            .Where(pair => pair.New.Appearance != pair.Old.Appearance || !SameWidths(pair.Old, pair.New))
             .ToDictionary(pair => pair.Old.Id, pair => pair.New);
         if (replacements.Count > 0)
         {
             _state.Edit(HistoryStepType.PasteAppearance, document => document.UpdateShapes(replacements));
         }
     }
+
+    // A rectangle or an ellipse becomes a path when it gets points.
+    private static Shape WithWidths(Shape shape, IReadOnlyList<(double Share, double Factor)>? widths) => widths switch
+    {
+        null => shape,
+        _ when shape is PathShape path => WidthSharing.Apply(path, widths),
+        { Count: > 0 } when ShapeConversion.ToPath(shape) is { } converted => WidthSharing.Apply(converted, widths),
+        _ => shape,
+    };
+
+    private static bool SameWidths(Shape before, Shape after) => before is PathShape old && after is PathShape changed
+        ? old.SubPaths.Zip(changed.SubPaths).All(pair => pair.First.Widths.SequenceEqual(pair.Second.Widths))
+        : ReferenceEquals(before.GetType(), after.GetType());
 
     private bool IsBusy => _state.IsDragInProgress || _state.TextEdit is not null;
 

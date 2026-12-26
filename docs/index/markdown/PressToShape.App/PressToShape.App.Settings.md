@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-82`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-79`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -29,7 +29,6 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? WindowPlacement { get; set; }` - Position, size and maximized state of the desktop window (raw JSON value).
 - `public JsonElement? Export { get; set; }` - The size factor and background of the last PNG export.
 - `public JsonElement? DocumentSettingsUnit { get; set; }` - The unit last applied in Document Settings: "px", "mm" or "in" (raw JSON value). Missing or unknown means px.
-- `public JsonElement? BrushMode { get; set; }` - The mode of the brush: the text "line" or "filled" (raw JSON value). Missing or unknown means a line.
 - `public JsonElement? BrushWidth { get; set; }` - The width of a filled brush stroke in document units (raw JSON value).
 - `public JsonElement? BrushSmoothing { get; set; }` - The smoothing of the brush in percent (raw JSON value).
 - `public JsonElement? BrushTaper { get; set; }` - Whether the ends of a filled stroke taper (raw JSON value). Missing means on.

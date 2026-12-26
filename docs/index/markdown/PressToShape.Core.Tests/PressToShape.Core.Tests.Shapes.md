@@ -675,3 +675,71 @@ _(no documentation)_
 - `public void With_InvalidValue_Throws()` - _(no documentation)_
 - `public void Contains_Point_IsInsideTheBox(double x, double y, bool expected)` - _(no documentation)_
 - `public void Contains_RotatedQuarterTurn_FollowsTheTurnedBox()` - _(no documentation)_
+
+## WidthEditingTests (class)
+
+`public class WidthEditingTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/WidthEditingTests.cs:9-81`
+
+_(no documentation)_
+
+**Members**
+
+- `public void AddSetMoveDelete_ChangeThePoints()` - _(no documentation)_
+- `public void Apply_Preset_ShapesStartMiddleAndEnd(WidthPresetType preset, double start, double middle, double end)` - _(no documentation)_
+- `public void Apply_TaperEndOnClosedLine_PointsAtTheStartNode()` - _(no documentation)_
+- `public void Apply_Nib_IsThickAcrossTheAngle()` - _(no documentation)_
+- `public void Reduce_FollowsTheSamplesWithFewPoints()` - _(no documentation)_
+
+## WidthPathEditingTests (class)
+
+`public class WidthPathEditingTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/WidthPathEditingTests.cs:7-83`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Create_KeepsWidths()` - _(no documentation)_
+- `public void Reverse_TurnsPositionsRound()` - _(no documentation)_
+- `public void InsertNode_KeepsThePlaceOfThePoints()` - _(no documentation)_
+- `public void RemoveNode_SharesTheJoinedLength()` - _(no documentation)_
+- `public void RemoveNode_AtAnEnd_DropsThePointsThatAreCutOff()` - _(no documentation)_
+- `public void ReplaceSubPath_ContinuedFromTheStart_TurnsPositionsRound()` - _(no documentation)_
+- `public void WithClosed_Opening_DropsPointsOfTheClosingSegment()` - _(no documentation)_
+
+## WidthProfileTests (class)
+
+`public class WidthProfileTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/WidthProfileTests.cs:8-90`
+
+_(no documentation)_
+
+**Members**
+
+- `public void FactorAt_NoPoints_IsPlain()` - _(no documentation)_
+- `public void FactorAt_OnePointInTheMiddle_LeavesOpenEndsPlain()` - _(no documentation)_
+- `public void FactorAt_PointsAtTheEnds_ReachZeroWithoutGoingBelow()` - _(no documentation)_
+- `public void FactorAt_SinglePointOnClosedLine_FadesToPlainHalfALapAway()` - _(no documentation)_
+- `public void FactorAt_ClosedLine_FlowsAcrossTheStart()` - _(no documentation)_
+- `public void ArcLengths_PositionAndLength_AreInverse()` - _(no documentation)_
+- `public void Widths_OffTheLine_AreRejected(double position)` - _(no documentation)_
+- `public void Widths_OutOfOrder_AreRejected()` - _(no documentation)_
+
+## WidthTransferTests (class)
+
+`public class WidthTransferTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/WidthTransferTests.cs:12-85`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Union_KeepsTheWidthOnSurvivingParts()` - _(no documentation)_
+- `public void Apply_NoWidths_ReturnsTheResults()` - _(no documentation)_
+- `public void Simplify_KeepsTheSwellAtItsPlace()` - _(no documentation)_
+- `public void MirrorJoin_GivesBothHalvesTheWidth()` - _(no documentation)_

@@ -557,3 +557,18 @@ _(no documentation)_
 
 - `public void WriteThenRead_RotatedAndFlippedShapes_AreEqual()` - _(no documentation)_
 - `public void ToUtf8_RotatedShapes_TurnAroundTheirCenter()` - _(no documentation)_
+
+## WidthFileTests (class)
+
+`public class WidthFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/WidthFileTests.cs:11-85`
+
+_(no documentation)_
+
+**Members**
+
+- `public void WriteAndRead_KeepTheWidthPoints(int lines)` - _(no documentation)_
+- `public void Read_InvalidWidths_Fails(string widths)` - _(no documentation)_
+- `public void Svg_VaryingStroke_IsAFilledOutlineOverTheFill()` - _(no documentation)_
+- `public void Svg_GradientStroke_KeepsTheBoxOfTheShape()` - _(no documentation)_

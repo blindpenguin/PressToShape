@@ -138,12 +138,19 @@ public static partial class PathNodeEditing
             return path;
         }
 
+        var before = path.ToDocumentSubPaths();
         var buffer = PathBuffer.From(path);
         var flat = 0;
         for (var subPath = 0; subPath < buffer.SubPathCount; subPath++)
         {
             var nodes = buffer.Nodes(subPath);
-            var kept = nodes.Where((_, index) => !removed.Contains(flat + index)).ToList();
+            var staying = Enumerable.Range(0, nodes.Count).Where(index => !removed.Contains(flat + index)).ToList();
+            if (staying.Count < nodes.Count)
+            {
+                buffer.SetWidths(subPath, WidthRemap.Removed(before[subPath], staying));
+            }
+
+            var kept = staying.Select(index => nodes[index]).ToList();
             flat += nodes.Count;
             nodes.Clear();
             nodes.AddRange(kept);

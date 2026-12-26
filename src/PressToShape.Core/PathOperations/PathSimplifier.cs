@@ -55,7 +55,9 @@ public static class PathSimplifier
             }
 
             changed = true;
-            return fitted;
+
+            // Every place of the result is near the line it was made from, so there is no new stretch.
+            return WidthTransfer.Apply([subPath], [fitted], double.PositiveInfinity, fade: 0)[0];
         }).ToList();
         return changed ? path.Rebuilt(subPaths, path.FillRule) : path;
     }

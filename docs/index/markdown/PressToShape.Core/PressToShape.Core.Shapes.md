@@ -129,15 +129,17 @@ A point of a path in document units, in the frame of the path before its rotatio
 
 `public sealed record DocumentSubPath : IEquatable<DocumentSubPath>`
 
-Source: `src/PressToShape.Core/Shapes/DocumentSubPath.cs:10-33`
+Source: `src/PressToShape.Core/Shapes/DocumentSubPath.cs:11-48`
 
 One run of connected nodes in document units, in the frame of the path before its rotation. Used to build and edit a PressToShape.Core.Shapes.PathShape, which stores its sub-paths as fractions of its box (PressToShape.Core.Shapes.SubPath). Immutable by convention: the list is not changed.
 
 **Members**
 
 - `public DocumentSubPath(IReadOnlyList<DocumentNode> nodes, bool isClosed = false)` - Creates a sub-path.
+- `public DocumentSubPath WithClosed(bool isClosed)` - The same nodes, closed or open. Opening drops the width points on the closing segment.
 - `public IReadOnlyList<DocumentNode> Nodes { get; }` - The nodes in drawing order, at least two.
 - `public bool IsClosed { get; }` - Whether the last node connects back to the first one.
+- `public ImmutableArray<WidthPoint> Widths { get; init; }` - The places where the stroke has its own width, in order. Empty for an even stroke.
 
 ## EllipseShape (record)
 
@@ -427,7 +429,7 @@ What a live shape (see PressToShape.Core.Shapes.GroupShape.IsLive) looks like: t
 
 `public static class LiveShapeGeometry`
 
-Source: `src/PressToShape.Core/Shapes/LiveShapeGeometry.cs:20-192`
+Source: `src/PressToShape.Core/Shapes/LiveShapeGeometry.cs:20-196`
 
 The shape of a live shape (see PressToShape.Core.Shapes.GroupShape.IsLive): its visible children are combined from the bottom up, each with its PressToShape.Core.Shapes.Shape.LiveOperation (the bottom one is where the result starts), using PressToShape.Core.PathOperations.BooleanEngine. A live group is immutable, so its result never changes, and it is remembered for as long as the group instance lives. The memo is static state on purpose: PressToShape.Core.Documents.Document.HitTest, the project file and the SVG export are static code that must reach the result of a shape instance, and the memo only caches a pure function of an immutable value, which the garbage collector clears with the instance. A live shape with more nodes than PressToShape.Core.PathOperations.BooleanEngine.BackgroundNodeLimit is not computed by PressToShape.Core.Shapes.LiveShapeGeometry.Compute and the other readers: they find the result only after PressToShape.Core.Shapes.LiveShapeGeometry.ComputeNow or PressToShape.Core.Shapes.LiveShapeGeometry.Prime put it in, so a caller can compute it off the UI thread.
 
@@ -526,15 +528,13 @@ What fills or strokes a shape: a flat color (PressToShape.Core.Shapes.SolidPaint
 
 - Inherited by `PressToShape.Core.Shapes.GradientPaint`
 - Inherited by `PressToShape.Core.Shapes.SolidPaint`
-- Injected into `PressToShape.App.Workspace.BrushPreview`
-- Injected into `PressToShape.App.Workspace.ScreenBrushStroke`
 - Injected into `PressToShape.App.Workspace.ScreenShape`
 
 ## PathBuffer (class)
 
 `internal sealed class PathBuffer`
 
-Source: `src/PressToShape.Core/Shapes/PathBuffer.cs:11-74`
+Source: `src/PressToShape.Core/Shapes/PathBuffer.cs:12-80`
 
 The nodes of a PressToShape.Core.Shapes.PathShape in document coordinates as lists that an edit can change, one list per sub-path. A node is addressed by its flat index (see PressToShape.Core.Shapes.PathShape.Locate). PressToShape.Core.Shapes.PathBuffer.Build makes the edited path.
 
@@ -544,6 +544,7 @@ The nodes of a PressToShape.Core.Shapes.PathShape in document coordinates as lis
 - `public PathBuffer From(PathShape path)` - A buffer with the nodes of the path.
 - `public List<DocumentNode> Nodes(int subPath)` - The nodes of a sub-path. The list can be changed.
 - `public bool IsClosed(int subPath)` - Whether a sub-path is closed.
+- `public void SetWidths(int subPath, ImmutableArray<WidthPoint> widths)` - Gives a sub-path other width points, for an edit that changed its segments.
 - `public DocumentNode this[int flatIndex] { get; set; }` - The node with the flat index.
 - `public PathShape? Build()` - The edited path, built from the current nodes with PressToShape.Core.Shapes.PathShape.Rebuilt. A sub-path with fewer than two nodes is dropped. Returns null if no sub-path is left.
 
@@ -555,7 +556,7 @@ The nodes of a PressToShape.Core.Shapes.PathShape in document coordinates as lis
 
 `public static class PathEditing`
 
-Source: `src/PressToShape.Core/Shapes/PathEditing.cs:8-147`
+Source: `src/PressToShape.Core/Shapes/PathEditing.cs:10-180`
 
 Operations that change the nodes of a PressToShape.Core.Shapes.PathShape: add a point, delete a point, continue an open sub-path. Nodes and segments are addressed by their flat index across the sub-paths. Every result is a new path, the input is never changed.
 
@@ -610,7 +611,7 @@ The rules for editing the nodes and handles of a PressToShape.Core.Shapes.PathSh
 
 `public static class PathReversal`
 
-Source: `src/PressToShape.Core/Shapes/PathReversal.cs:7-53`
+Source: `src/PressToShape.Core/Shapes/PathReversal.cs:7-56`
 
 Reverses the direction of a PressToShape.Core.Shapes.PathShape without changing how it looks.
 
@@ -622,7 +623,7 @@ Reverses the direction of a PressToShape.Core.Shapes.PathShape without changing 
 
 `public partial sealed record PathShape : Shape, IEquatable<PathShape>`
 
-Source: `src/PressToShape.Core/Shapes/PathShape.Geometry.cs:8-181`
+Source: `src/PressToShape.Core/Shapes/PathShape.Geometry.cs:9-207`
 
 A path of line and cubic bezier segments made of one or more sub-paths, each open or closed. The box (PressToShape.Core.Shapes.Shape.X, PressToShape.Core.Shapes.Shape.Y, PressToShape.Core.Shapes.Shape.Width, PressToShape.Core.Shapes.Shape.Height) is the tight bounds of all the curves, and the nodes are stored as fractions of that box (see PressToShape.Core.Shapes.PathNode), so changing the box with with moves, resizes and (with the rotation) turns the whole path, like any other shape. Build one from document coordinates with PressToShape.Core.Shapes.PathShape.Create. A node or a segment is addressed by one flat index that counts across the sub-paths, the first sub-path first (see PressToShape.Core.Shapes.PathShape.Locate). Immutable: change it with with.
 
@@ -637,10 +638,10 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - `public int SegmentCount { get; }` - The number of segments in all sub-paths together.
 - `public PathShape Create(IReadOnlyList<DocumentNode> nodes, bool isClosed = false, FillRule fillRule = NonZero)` - Creates a path from one sub-path of nodes in document coordinates, in the frame before any rotation. See PressToShape.Core.Shapes.PathShape.Create.
 - `public (double X, double Y) ToLocal(double x, double y)` - Turns a position on the screen into the frame of the path before its rotation (the frame PressToShape.Core.Shapes.PathShape.Create and PressToShape.Core.Shapes.PathShape.ToDocumentNodes use): the inverse of the turn around the center of the box.
-- `public (double X, double Y) FromLocal(double x, double y)` - Turns a position in the frame of the path before its rotation into the position on the screen: the turn around the center of the box.
 - `public PathShape Create(IReadOnlyList<DocumentSubPath> subPaths, FillRule fillRule = NonZero)` - Creates a path from sub-paths in document coordinates, in the frame before any rotation. The box becomes the tight bounds of the curves (the end points and the extremes of the curved segments, not the handle points). A handle point that no segment uses, such as the in handle of the first node of an open sub-path, does not count. If one side of the box has size 0, every node stores 0 on that side.
+- `public (double X, double Y) FromLocal(double x, double y)` - Turns a position in the frame of the path before its rotation into the position on the screen: the turn around the center of the box.
 - `public (double Dx, double Dy) ToLocalDelta(double dx, double dy)` - Turns a distance on the screen into a distance in the frame of the path before its rotation.
-- `protected bool ContainsLocal(double x, double y)` - Whether the point (before any rotation) hits the path. The inside counts for the closed sub-paths, and for all sub-paths if the path has a fill (an open sub-path with a fill is filled as if it were closed). The sub-paths are counted together with the fill rule, so a sub-path inside another one is a hole. An open sub-path, or any sub-path of a path with a stroke, is also hit near its outline: within half the stroke width, but at least a few document units. The closing line of an open sub-path is not part of the outline.
+- `protected bool ContainsLocal(double x, double y)` - Whether the point (before any rotation) hits the path. The inside counts for the closed sub-paths, and for all sub-paths if the path has a fill (an open sub-path with a fill is filled as if it were closed). The sub-paths are counted together with the fill rule, so a sub-path inside another one is a hole. An open sub-path, or any sub-path of a path with a stroke, is also hit near its outline: within half the stroke width, but at least a few document units. The closing line of an open sub-path is not part of the outline. With width points the drawn width counts instead of the stroke width.
 - `public IReadOnlyList<DocumentSubPath> ToDocumentSubPaths()` - The sub-paths in document coordinates, in the frame before the rotation. The inverse of PressToShape.Core.Shapes.PathShape.Create for the current box.
 - `public IReadOnlyList<DocumentNode> ToDocumentNodes()` - The nodes of all sub-paths in document coordinates, in the frame before the rotation, as one list in flat index order (see PressToShape.Core.Shapes.PathShape.Locate).
 - `public IReadOnlyList<Cubic> Segments()` - The segments of all sub-paths in document coordinates, in the frame before the rotation, in flat segment index order. A line is a cubic with its handles on its end points.
@@ -650,6 +651,7 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - `public (int SubPath, int Segment) LocateSegment(int flatIndex)` - Turns a flat segment index into the sub-path that holds the segment and the index of the segment inside it (the segment starts at the node with that index).
 - `public int FirstSegmentIndex(int subPathIndex)` - The flat index of the first segment of a sub-path.
 - `public PathShape WithRotationApplied()` - The same shape (same id, appearance, name and flags) with its rotation applied to every node and handle point, so it has no rotation itself and its positions are the ones on the screen. For hit tests, drawing and the boolean operations, not for storing as the edited shape.
+- `public IReadOnlyList<Cubic> SegmentsOf(DocumentSubPath line)` - The segments of one line, one for each pair of neighbouring nodes.
 - `internal List<Cubic> BuildSegments(IReadOnlyList<DocumentNode> nodes, bool isClosed)` - _(no documentation)_
 
 **Relationships**
@@ -923,7 +925,7 @@ How the corners of a stroke look.
 
 `public sealed record SubPath : IEquatable<SubPath>`
 
-Source: `src/PressToShape.Core/Shapes/SubPath.cs:10-35`
+Source: `src/PressToShape.Core/Shapes/SubPath.cs:10-45`
 
 One run of connected nodes of a PressToShape.Core.Shapes.PathShape, open or closed. The nodes are stored the way the path stores them, as fractions of the box of the whole path (see PressToShape.Core.Shapes.PathNode). Immutable.
 
@@ -933,6 +935,7 @@ One run of connected nodes of a PressToShape.Core.Shapes.PathShape, open or clos
 - `public ImmutableArray<PathNode> Nodes { get; }` - The nodes in drawing order, at least two.
 - `public bool IsClosed { get; }` - Whether the last node connects back to the first one.
 - `public int SegmentCount { get; }` - The number of segments: the nodes minus 1 when open, the nodes when closed.
+- `public ImmutableArray<WidthPoint> Widths { get; init; }` - The places where the stroke has its own width, in order. Empty for an even stroke.
 
 ## TextAlignType (enum)
 
@@ -1018,3 +1021,133 @@ A text with one font setting for the whole object. Point text (PressToShape.Core
 
 - Inherits `PressToShape.Core.Shapes.Shape`
 - Injected into `PressToShape.App.Workspace.TextEditSession`
+
+## WidthEditing (class)
+
+`public static class WidthEditing`
+
+Source: `src/PressToShape.Core/Shapes/WidthEditing.cs:12-85`
+
+Changes the width points of one sub-path of a PressToShape.Core.Shapes.PathShape. A point is addressed by the sub-path and its index there. The nodes stay as they are. Every result is a new path, or the same instance when nothing changes.
+
+**Members**
+
+- `public (PathShape Path, int Index) Add(PathShape path, int subPath, double position, double factor)` - Adds a point, or sets the factor of the point already at that position. Returns the path and the index of the point.
+- `public PathShape SetFactor(PathShape path, int subPath, int index, double factor)` - Gives a point another factor, clamped to 0 to PressToShape.Core.Shapes.WidthPoint.MaxFactor.
+- `public (PathShape Path, int Index) Move(PathShape path, int subPath, int index, double position)` - Moves a point along its line. It may pass other points, but it stops short of landing on one. Returns the path and the new index.
+- `public PathShape Delete(PathShape path, int subPath, int index)` - Removes a point.
+- `public PathShape Clear(PathShape path)` - Removes every point, which gives an even stroke.
+- `internal PathShape Replaced(PathShape path, IReadOnlyList<ImmutableArray<WidthPoint>> widths)` - The path with the given points on each sub-path, in the order of the sub-paths.
+
+## WidthPoint (record)
+
+`public readonly record WidthPoint : IEquatable<WidthPoint>`
+
+Source: `src/PressToShape.Core/Shapes/WidthPoint.cs:10-54`
+
+A place on a sub-path with its own stroke width. PressToShape.Core.Shapes.WidthPoint.Position is the index of the segment plus the share of that segment's length, so a point keeps its place when other segments change. PressToShape.Core.Shapes.WidthPoint.Factor is a share of the stroke width.
+
+**Members**
+
+- `public double MaxFactor` - The widest a spot may be: ten times the stroke width.
+- `public int MaxPerSubPath` - The most width points one sub-path may have.
+- `public WidthPoint(double position, double factor)` - _(no documentation)_
+- `public double Position { get; }` - _(no documentation)_
+- `public double Factor { get; }` - _(no documentation)_
+- `internal ImmutableArray<WidthPoint> Checked(ImmutableArray<WidthPoint> points, int segmentCount, bool isClosed)` - _(no documentation)_
+
+## WidthPresetType (enum)
+
+`public enum WidthPresetType`
+
+Source: `src/PressToShape.Core/Shapes/WidthPresetType.cs:4-12`
+
+The line shapes of PressToShape.Core.Shapes.WidthPresets.
+
+**Members**
+
+- `public Even` - _(no documentation)_
+- `public TaperBoth` - _(no documentation)_
+- `public TaperStart` - _(no documentation)_
+- `public TaperEnd` - _(no documentation)_
+- `public Swell` - _(no documentation)_
+- `public Nib` - _(no documentation)_
+
+## WidthPresets (class)
+
+`public static class WidthPresets`
+
+Source: `src/PressToShape.Core/Shapes/WidthPresets.cs:13-103`
+
+Common line shapes, made once as ordinary width points that replace the ones there were. On a closed line the start node counts as both ends.
+
+**Members**
+
+- `public PathShape Apply(PathShape path, WidthPresetType preset, double nibAngle = 45)` - _(no documentation)_
+
+## WidthProfile (class)
+
+`public sealed class WidthProfile`
+
+Source: `src/PressToShape.Core/Shapes/WidthProfile.cs:13-136`
+
+The stroke width factor at any length along a sub-path. Between the width points it changes smoothly and never overshoots them. An open end without a point of its own has the plain stroke width. On a closed line the width flows across the start, and a single point fades to the plain width half a lap away.
+
+**Members**
+
+- `public WidthProfile(IReadOnlyList<(double Length, double Factor)> points, double length, bool isClosed)` - _(no documentation)_
+- `public WidthProfile Of(IReadOnlyList<WidthPoint> widths, ArcLengths lengths, bool isClosed)` - The profile of a sub-path that has the given segment lengths.
+- `public double FactorAt(double length)` - The factor at the length from the start of the line.
+
+## WidthReduction (class)
+
+`public static class WidthReduction`
+
+Source: `src/PressToShape.Core/Shapes/WidthReduction.cs:9-66`
+
+Describes a recorded or computed width along a line with few width points.
+
+**Members**
+
+- `public double Tolerance` - How far the result may be from the samples, as a share of the stroke width.
+- `public IReadOnlyList<WidthPoint> Reduce(IReadOnlyList<(double Length, double Factor)> samples, ArcLengths lengths, bool isClosed)` - Width points that follow the samples within PressToShape.Core.Shapes.WidthReduction.Tolerance, starting with the ends and adding the worst sample until that holds.
+
+## WidthRemap (class)
+
+`internal static class WidthRemap`
+
+Source: `src/PressToShape.Core/Shapes/WidthRemap.cs:10-108`
+
+Moves the width points of a sub-path to their new positions when its segments change.
+
+**Members**
+
+- `public ImmutableArray<WidthPoint> Fit(ImmutableArray<WidthPoint> widths, int segmentCount, bool isClosed)` - The points that still lie on a sub-path with this many segments, for example after opening a closed one.
+- `public ImmutableArray<WidthPoint> Reversed(ImmutableArray<WidthPoint> widths, int segmentCount, bool isClosed)` - The points of a sub-path that now runs the other way. A closed sub-path keeps its first node.
+- `public ImmutableArray<WidthPoint> Inserted(ImmutableArray<WidthPoint> widths, int segment, double share)` - The points after a node was added on a segment, at the given share of the segment's length.
+- `public ImmutableArray<WidthPoint> Removed(DocumentSubPath before, IReadOnlyList<int> kept)` - The points after nodes were removed. A segment that joins several old ones gives each point the share of the joined lengths that lies before it. Points on the cut off ends of an open sub-path are dropped.
+
+## WidthSharing (class)
+
+`public static class WidthSharing`
+
+Source: `src/PressToShape.Core/Shapes/WidthSharing.cs:12-51`
+
+The width points of one line by their share of its length (0 to 1), so they can be given to lines of another shape and length.
+
+**Members**
+
+- `public ImmutableArray<(double Share, double Factor)> Of(DocumentSubPath line)` - The points of the line, each with its share of the length.
+- `public PathShape Apply(PathShape path, IReadOnlyList<(double Share, double Factor)> points)` - The path with the points on each of its lines. No points remove those of the path.
+
+## WidthTransfer (class)
+
+`public static class WidthTransfer`
+
+Source: `src/PressToShape.Core/Shapes/WidthTransfer.cs:12-168`
+
+Gives rebuilt outlines the widths of the lines they were made from: every place of a result takes the width of the nearest place of a source, and the points are then reduced (see PressToShape.Core.Shapes.WidthReduction).
+
+**Members**
+
+- `public IReadOnlyList<DocumentSubPath> Apply(IReadOnlyList<DocumentSubPath> sources, IReadOnlyList<DocumentSubPath> results, double reach, double fade, Func<(double X, double Y), (double X, double Y)>? fold = null)` - The results with width points. Without width points on any source they come back as they are.

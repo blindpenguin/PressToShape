@@ -23,7 +23,7 @@ A run of nodes of one sub-path that lies on one side of an axis.
 
 `public static class AxisJoin`
 
-Source: `src/PressToShape.Core/Mirroring/AxisJoin.cs:10-185`
+Source: `src/PressToShape.Core/Mirroring/AxisJoin.cs:10-194`
 
 Joins a path with its reflection into seamless outlines.
 

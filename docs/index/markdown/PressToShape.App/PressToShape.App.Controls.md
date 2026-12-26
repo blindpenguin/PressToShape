@@ -19,31 +19,31 @@ A titled section whose whole header row toggles the content. Used by the inspect
 
 `internal partial sealed class DocumentCanvasControl : Control`
 
-Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:9-89`
+Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:10-74`
 
-The filled brush stroke being drawn, and the ring at the pointer of the Brush.
+The ring at the pointer of the Brush.
 
 **Members**
 
-- `public StyledProperty<ScreenBrushStroke?> BrushStrokeProperty` - _(no documentation)_
 - `public StyledProperty<CropOverlay?> CropOverlayProperty` - _(no documentation)_
 - `public StyledProperty<ScreenBrushRing?> BrushRingProperty` - _(no documentation)_
+- `public StyledProperty<IReadOnlyList<ScreenWidthPoint>?> WidthPointsProperty` - The width points of the Width tool.
 - `public CropOverlay? CropOverlay { get; set; }` - _(no documentation)_
-- `public StyledProperty<IBrush?> ImagePlaceholderBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> BrushCursorBrushProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> ImagePlaceholderBrushProperty` - _(no documentation)_
+- `public IReadOnlyList<ScreenWidthPoint>? WidthPoints { get; set; }` - _(no documentation)_
 - `public StyledProperty<IBrush?> BrushCursorHaloBrushProperty` - _(no documentation)_
 - `public IBrush? ImagePlaceholderBrush { get; set; }` - _(no documentation)_
-- `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
-- `public ScreenBrushStroke? BrushStroke { get; set; }` - _(no documentation)_
-- `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
-- `public void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1)` - Draws the shapes of a scene, and nothing of the editor, into a context whose pixels are the screen pixels of the scene. Unlike the canvas it throws if something cannot be drawn.
 - `public ScreenBrushRing? BrushRing { get; set; }` - _(no documentation)_
+- `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
+- `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
+- `public IBrush? BrushCursorBrush { get; set; }` - _(no documentation)_
+- `public void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1)` - Draws the shapes of a scene, and nothing of the editor, into a context whose pixels are the screen pixels of the scene. Unlike the canvas it throws if something cannot be drawn.
 - `public StyledProperty<double> OriginXProperty` - Position of the artboard's left edge in this control, in screen pixels.
 - `public StyledProperty<double> OriginYProperty` - Position of the artboard's top edge in this control, in screen pixels.
-- `public IBrush? BrushCursorBrush { get; set; }` - _(no documentation)_
+- `public IBrush? BrushCursorHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
 - `public StyledProperty<ScreenShape?> DraftProperty` - The shape that is being drawn, in screen space. It is not part of the document.
 - `public StyledProperty<SelectionOverlay?> OverlayProperty` - What is drawn for the selection, in screen space: outlines, frame, handles and the box being dragged.
-- `public IBrush? BrushCursorHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
 - `public StyledProperty<ScreenPenOverlay?> PenOverlayProperty` - The nodes and handles of the path that the Pen is drawing, in screen space. They are drawn over the shapes.
 - `public StyledProperty<ScreenNodeOverlay?> NodeOverlayProperty` - The nodes and handles of the selected shapes for Direct Select and the Node tool, in screen space. They are drawn over the shapes.
 - `public StyledProperty<Guid?> HiddenShapeIdProperty` - A shape that is not drawn because the draft takes its place (a path that is being continued). null hides nothing.

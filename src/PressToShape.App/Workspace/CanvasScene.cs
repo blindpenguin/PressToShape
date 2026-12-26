@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Documents;
+using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -141,8 +142,12 @@ internal static partial class CanvasScene
             StrokeCap: appearance.StrokeCap,
             StrokeJoin: appearance.StrokeJoin,
             Dash: appearance.Dash,
-            Image: shape is ImageShape image ? new ScreenImage(image.Picture, image.Crop, image.IsFlipped) : null);
+            Image: shape is ImageShape image ? new ScreenImage(image.Picture, image.Crop, image.IsFlipped) : null,
+            StrokePieces: shape is PathShape varying && WidthStrokeGeometry.Applies(varying) ? BuildStrokePieces(varying, scale) : null);
     }
+
+    private static IReadOnlyList<IReadOnlyList<(double X, double Y)>> BuildStrokePieces(PathShape path, double scale) =>
+        [.. WidthStrokeGeometry.Pieces(path).Select(piece => piece.Select(point => ((point.X - path.X) * scale, (point.Y - path.Y) * scale)).ToArray())];
 
     // The lines are laid out at the size of the document and then scaled, so the line breaks do not change with the zoom.
     private static ScreenText BuildText(TextShape text, double scale, ITextMeasurer? measurer)

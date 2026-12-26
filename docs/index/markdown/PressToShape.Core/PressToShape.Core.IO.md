@@ -37,7 +37,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:321-328`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:325-332`
 
 _(no documentation)_
 
@@ -51,7 +51,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:375-404`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:384-413`
 
 _(no documentation)_
 
@@ -70,7 +70,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:406-411`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:415-420`
 
 _(no documentation)_
 
@@ -96,7 +96,7 @@ _(no documentation)_
 
 `internal sealed class ImageDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:278-282`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:282-286`
 
 _(no documentation)_
 
@@ -124,7 +124,7 @@ _(no documentation)_
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:308-318`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:312-322`
 
 _(no documentation)_
 
@@ -138,7 +138,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:284-306`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:288-310`
 
 _(no documentation)_
 
@@ -156,7 +156,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:343-373`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:352-382`
 
 _(no documentation)_
 
@@ -231,7 +231,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:69-276`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:69-280`
 
 _(no documentation)_
 
@@ -263,6 +263,7 @@ _(no documentation)_
 - `public List<NodeDto?>? Nodes { get; set; }` - _(no documentation)_
 - `public List<SubPathDto?>? SubPaths { get; set; }` - _(no documentation)_
 - `public bool? Closed { get; set; }` - _(no documentation)_
+- `public List<List<double>?>? Widths { get; set; }` - _(no documentation)_
 - `public string? FillRule { get; set; }` - _(no documentation)_
 - `public bool? Live { get; set; }` - _(no documentation)_
 - `public string? Op { get; set; }` - _(no documentation)_
@@ -287,7 +288,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:331-340`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:335-349`
 
 _(no documentation)_
 
@@ -295,6 +296,7 @@ _(no documentation)_
 
 - `public List<NodeDto?>? Nodes { get; set; }` - _(no documentation)_
 - `public bool? Closed { get; set; }` - _(no documentation)_
+- `public List<List<double>?>? Widths { get; set; }` - _(no documentation)_
 
 ## SvgExport (class)
 

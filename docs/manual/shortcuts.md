@@ -58,6 +58,7 @@
 | Pen | `P` |
 | Brush | `B` |
 | Node / Curve | `N` |
+| Width | `W` |
 | Text | `T` |
 | Rectangle | `M` |
 | Ellipse | `L` |

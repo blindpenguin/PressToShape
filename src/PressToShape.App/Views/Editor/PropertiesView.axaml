@@ -201,23 +201,11 @@
 
                 <controls:CollapsibleSection Header="{loc:T 'Brush'}" IsExpanded="{Binding IsBrushExpanded}" IsVisible="{Binding ShowBrush}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">
-                        <TextBlock Classes="label" Text="{loc:T 'Mode'}" />
-                        <WrapPanel ItemSpacing="4" LineSpacing="4">
-                            <Button Classes="choice" Classes.selected="{Binding IsLineMode}" Command="{Binding UseLineModeCommand}"
-                                    Content="{loc:T 'Line'}" AutomationProperties.Name="{loc:T 'Line'}" />
-                            <Button Classes="choice" Classes.selected="{Binding IsFilledMode}" Command="{Binding UseFilledModeCommand}"
-                                    Content="{loc:T 'Filled outline'}" AutomationProperties.Name="{loc:T 'Filled outline'}" />
-                        </WrapPanel>
-
                         <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
-                            <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" IsVisible="{Binding IsFilledMode}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left" IsVisible="{Binding IsFilledMode}"
+                            <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left"
                                      Text="{Binding BrushWidth.Text}" IsEnabled="{Binding BrushWidth.IsEnabled}" Tag="{Binding BrushWidth}"
                                      AutomationProperties.Name="{loc:T 'Width'}" />
-                            <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Stroke width'}" IsVisible="{Binding IsLineMode}" />
-                            <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left" IsVisible="{Binding IsLineMode}"
-                                     Text="{Binding LineWidth.Text}" IsEnabled="{Binding LineWidth.IsEnabled}" Tag="{Binding LineWidth}"
-                                     AutomationProperties.Name="{loc:T 'Stroke width'}" />
 
                             <TextBlock Grid.Row="1" Classes="label" Text="{loc:T 'Smoothing'}" />
                             <TextBox Grid.Row="1" Grid.Column="1" Classes="field" Width="96" HorizontalAlignment="Left"
@@ -227,7 +215,7 @@
                             </TextBox>
                         </Grid>
 
-                        <StackPanel Spacing="4" IsVisible="{Binding IsFilledMode}">
+                        <StackPanel Spacing="4">
                             <CheckBox Content="{loc:T 'Taper ends'}" IsChecked="{Binding TaperEnds}" AutomationProperties.Name="{loc:T 'Taper ends'}" />
                             <CheckBox Content="{loc:T 'Use pressure'}" IsChecked="{Binding UsePressure}" AutomationProperties.Name="{loc:T 'Use pressure'}" />
                         </StackPanel>
@@ -440,6 +428,41 @@
                 <local:MirrorPanelView DataContext="{Binding Mirror}" IsVisible="{Binding $parent[UserControl].((vm:PropertiesViewModel)DataContext).ShowMirror}" />
 
                 <local:MaskPanelView DataContext="{Binding Mask}" IsVisible="{Binding $parent[UserControl].((vm:PropertiesViewModel)DataContext).ShowMask}" />
+
+                <controls:CollapsibleSection Header="{loc:T 'Width'}" IsExpanded="{Binding IsWidthExpanded}" IsVisible="{Binding ShowWidth}">
+                    <StackPanel Margin="12,4,12,12" Spacing="8">
+                        <Grid ColumnDefinitions="100,Auto,*" IsVisible="{Binding ShowWidthPoint}">
+                            <TextBlock Classes="label" Text="{loc:T 'Point width'}" />
+                            <TextBox Grid.Column="1" Classes="field" Width="96" Text="{Binding PointWidth.Text}" IsEnabled="{Binding PointWidth.IsEnabled}"
+                                     Tag="{Binding PointWidth}" AutomationProperties.Name="{loc:T 'Point width'}">
+                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+                            </TextBox>
+                        </Grid>
+                        <Button Classes="choice" Command="{Binding DeleteWidthPointCommand}" IsVisible="{Binding ShowWidthPoint}"
+                                Content="{loc:T 'Delete width point'}" AutomationProperties.Name="{loc:T 'Delete width point'}" />
+                        <WrapPanel ItemSpacing="4" LineSpacing="4">
+                            <Button Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.Even}"
+                                    Content="{loc:T 'Even width'}" AutomationProperties.Name="{loc:T 'Even width'}" />
+                            <Button Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.TaperBoth}"
+                                    Content="{loc:T 'Taper both ends'}" AutomationProperties.Name="{loc:T 'Taper both ends'}" />
+                            <Button Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.TaperStart}"
+                                    Content="{loc:T 'Taper start'}" AutomationProperties.Name="{loc:T 'Taper start'}" />
+                            <Button Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.TaperEnd}"
+                                    Content="{loc:T 'Taper end'}" AutomationProperties.Name="{loc:T 'Taper end'}" />
+                            <Button Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.Swell}"
+                                    Content="{loc:T 'Swell in middle'}" AutomationProperties.Name="{loc:T 'Swell in middle'}" />
+                        </WrapPanel>
+                        <Grid ColumnDefinitions="100,Auto,Auto,*">
+                            <TextBlock Classes="label" Text="{loc:T 'Nib angle'}" />
+                            <TextBox Grid.Column="1" Classes="field" Width="96" Text="{Binding NibAngle.Text}" IsEnabled="{Binding NibAngle.IsEnabled}"
+                                     Tag="{Binding NibAngle}" AutomationProperties.Name="{loc:T 'Nib angle'}">
+                                <TextBox.InnerRightContent><TextBlock Classes="unit" Text="°" /></TextBox.InnerRightContent>
+                            </TextBox>
+                            <Button Grid.Column="2" Margin="4,0,0,0" Classes="choice" Command="{Binding ApplyWidthPresetCommand}" CommandParameter="{x:Static coreShapes:WidthPresetType.Nib}"
+                                    Content="{loc:T 'Nib'}" AutomationProperties.Name="{loc:T 'Nib'}" />
+                        </Grid>
+                    </StackPanel>
+                </controls:CollapsibleSection>
 
                 <controls:CollapsibleSection Header="{loc:T 'Path'}" IsExpanded="{Binding IsPathExpanded}" IsVisible="{Binding ShowPath}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">

@@ -49,7 +49,7 @@ internal sealed partial class PropertiesViewModel
         _editor.Apply(
             HistoryStepType.ChangePath,
             shape => shape is PathShape path && path.SubPaths.Any(subPath => subPath.IsClosed != closed)
-                ? path.Rebuilt([.. path.ToDocumentSubPaths().Select(subPath => new DocumentSubPath(subPath.Nodes, closed))], path.FillRule)
+                ? path.Rebuilt([.. path.ToDocumentSubPaths().Select(subPath => subPath.WithClosed(closed))], path.FillRule)
                 : shape);
 
     private void SetFillRule(FillRule rule) =>

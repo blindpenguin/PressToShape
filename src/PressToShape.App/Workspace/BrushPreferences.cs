@@ -17,12 +17,8 @@ internal sealed class BrushPreferences
     public const double MaxSmoothing = 100;
     public const double DefaultSmoothing = 50;
 
-    private const string LineText = "line";
-    private const string FilledText = "filled";
-
     private readonly ISettingsStore _store;
     private readonly bool _persist;
-    private BrushModeType _mode;
     private double _width;
     private double _smoothing;
     private bool _taperEnds;
@@ -36,7 +32,6 @@ internal sealed class BrushPreferences
         _persist = persist;
 
         var settings = _store.Load();
-        _mode = settings.BrushMode is { ValueKind: JsonValueKind.String } mode && mode.GetString() == FilledText ? BrushModeType.Filled : BrushModeType.Line;
         _width = ReadNumber(settings.BrushWidth, MinWidth, MaxWidth, DefaultWidth);
         _smoothing = ReadNumber(settings.BrushSmoothing, 0, MaxSmoothing, DefaultSmoothing);
         _taperEnds = ReadBool(settings.BrushTaper);
@@ -49,20 +44,7 @@ internal sealed class BrushPreferences
     /// <summary>Raised after a value changed.</summary>
     public event EventHandler? Changed;
 
-    public BrushModeType Mode
-    {
-        get => _mode;
-        set
-        {
-            if (value != _mode && Enum.IsDefined(value))
-            {
-                _mode = value;
-                Save(settings => settings.BrushMode = JsonSerializer.SerializeToElement(value == BrushModeType.Filled ? FilledText : LineText));
-            }
-        }
-    }
-
-    /// <summary>The width of a filled stroke in document units.</summary>
+    /// <summary>The stroke width of the next line in document units.</summary>
     public double Width
     {
         get => _width;

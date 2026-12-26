@@ -88,7 +88,7 @@ public sealed partial record PathShape : Shape
                     node.Type));
             }
 
-            stored.Add(new SubPath(nodes.MoveToImmutable(), subPath.IsClosed));
+            stored.Add(new SubPath(nodes.MoveToImmutable(), subPath.IsClosed) { Widths = subPath.Widths });
         }
 
         return new PathShape
@@ -108,7 +108,7 @@ public sealed partial record PathShape : Shape
         var result = new List<DocumentSubPath>(_subPaths.Length);
         foreach (var subPath in _subPaths)
         {
-            result.Add(new DocumentSubPath(ToDocumentNodes(subPath), subPath.IsClosed));
+            result.Add(new DocumentSubPath(ToDocumentNodes(subPath), subPath.IsClosed) { Widths = subPath.Widths });
         }
 
         return result;
@@ -236,7 +236,7 @@ public sealed partial record PathShape : Shape
                 nodes.Add(new DocumentNode(anchor.X, anchor.Y, handleIn?.X, handleIn?.Y, handleOut?.X, handleOut?.Y, node.Type));
             }
 
-            turned.Add(new DocumentSubPath(nodes, subPath.IsClosed));
+            turned.Add(new DocumentSubPath(nodes, subPath.IsClosed) { Widths = subPath.Widths });
         }
 
         var fresh = Create(turned, FillRule);
@@ -288,6 +288,13 @@ public sealed partial record PathShape : Shape
         }
 
         return new Bounds(left, top, right - left, bottom - top);
+    }
+
+    /// <summary>The segments of one line, one for each pair of neighbouring nodes.</summary>
+    public static IReadOnlyList<Cubic> SegmentsOf(DocumentSubPath line)
+    {
+        ArgumentNullException.ThrowIfNull(line);
+        return BuildSegments(line.Nodes, line.IsClosed);
     }
 
     internal static List<Cubic> BuildSegments(IReadOnlyList<DocumentNode> nodes, bool isClosed)

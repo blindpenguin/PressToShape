@@ -91,6 +91,7 @@ internal sealed partial class CanvasInteraction
         Gradient,
         Brushing,
         Cropping,
+        Width,
     }
 
     /// <summary>Whether a drag is in progress.</summary>
@@ -173,6 +174,9 @@ internal sealed partial class CanvasInteraction
             case Tool.Gradient:
                 PressWithGradientTool(x, y, inputType);
                 break;
+            case Tool.Width:
+                PressWithWidthTool(x, y, shift, inputType);
+                break;
             case Tool.Brush:
                 PressWithBrush(x, y, pressure);
                 break;
@@ -247,6 +251,9 @@ internal sealed partial class CanvasInteraction
             case DragType.Generator:
                 ShowGeneratorDrag(x, y);
                 break;
+            case DragType.Width:
+                ShowWidthDrag(x, y);
+                break;
             case DragType.Mirror:
                 ShowMirrorDrag(x, y, shift);
                 break;
@@ -311,6 +318,13 @@ internal sealed partial class CanvasInteraction
         if (_drag == DragType.Gradient)
         {
             ReleaseGradient(x, y, shift);
+            return;
+        }
+
+        if (_drag == DragType.Width)
+        {
+            ShowWidthDrag(x, y);
+            EndDrag();
             return;
         }
 
@@ -451,11 +465,16 @@ internal sealed partial class CanvasInteraction
         }
 
         if (_drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle or DragType.Bending
-            or DragType.RoundingCorners or DragType.Gradient or DragType.Generator or DragType.CopyHandle or DragType.Mirror or DragType.MovingGuide or DragType.CreatingGuide
+            or DragType.RoundingCorners or DragType.Gradient or DragType.Generator or DragType.CopyHandle or DragType.Mirror or DragType.MovingGuide or DragType.CreatingGuide or DragType.Width
             && _startDocument is { } original
             && !ReferenceEquals(original, _state.Document))
         {
             _state.Preview(original);
+        }
+
+        if (_drag == DragType.Width)
+        {
+            _state.SelectedWidthPoint = _widthSelectionAtPress;
         }
 
         if (_drag == DragType.Cropping && _cropAtPress is { } frame)
@@ -481,6 +500,13 @@ internal sealed partial class CanvasInteraction
 
         if (TryDeleteStop())
         {
+            return;
+        }
+
+        if (_state.ActiveTool == Tool.Width && _state.SelectedWidthPoint is not null)
+        {
+            Cancel();
+            _state.DeleteSelectedWidthPoint();
             return;
         }
 
@@ -618,7 +644,7 @@ internal sealed partial class CanvasInteraction
         _startX = x;
         _startY = y;
         _isDragHeld = drag is DragType.Moving or DragType.Resizing or DragType.Rotating or DragType.MovingNodes or DragType.MovingHandle
-            or DragType.Bending;
+            or DragType.Bending or DragType.Width;
         _state.IsDragInProgress = true;
     }
 
@@ -683,6 +709,7 @@ internal sealed partial class CanvasInteraction
             DragType.Bending => HistoryStepType.BendSegment,
             DragType.RoundingCorners => HistoryStepType.ChangeCornerRadius,
             DragType.Gradient => HistoryStepType.ChangeGradient,
+            DragType.Width => _widthStep,
             DragType.Generator or DragType.CopyHandle => HistoryStepType.ChangeGenerator,
             DragType.Mirror => HistoryStepType.ChangeMirror,
             DragType.MovingGuide => _guideDeleted ? HistoryStepType.DeleteGuide : HistoryStepType.MoveGuide,
@@ -693,9 +720,9 @@ internal sealed partial class CanvasInteraction
         _shiftHandleClick = default;
         ClearSnap();
         _nodeMarquee = false;
+        _widthPath = null;
         _pressedUnselected = null;
         _state.Draft = null;
-        _state.BrushStroke = null;
         _brushSamples.Clear();
         _state.SelectionBox = null;
         _startShapes = [];

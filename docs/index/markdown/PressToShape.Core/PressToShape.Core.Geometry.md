@@ -2,6 +2,24 @@
 
 Project: PressToShape.Core
 
+## ArcLengths (class)
+
+`public sealed class ArcLengths`
+
+Source: `src/PressToShape.Core/Geometry/ArcLengths.cs:10-109`
+
+Converts between a length along the segments of a sub-path and a position on them: the segment index plus the share of that segment's length.
+
+**Members**
+
+- `public ArcLengths(IReadOnlyList<Cubic> segments)` - _(no documentation)_
+- `public int SegmentCount { get; }` - _(no documentation)_
+- `public double Total { get; }` - _(no documentation)_
+- `public double LengthAt(double position)` - The length from the start to the position. Positions beyond an end count as that end.
+- `public double PositionAt(double length)` - The position at the length. The inverse of PressToShape.Core.Geometry.ArcLengths.LengthAt.
+- `public double ParameterAt(int segment, double share)` - The curve parameter of the point that lies the given share of the segment's length along it.
+- `public double ShareAt(int segment, double t)` - The share of the segment's length that lies before the curve parameter. The inverse of PressToShape.Core.Geometry.ArcLengths.ParameterAt.
+
 ## Bezier (class)
 
 `public static class Bezier`

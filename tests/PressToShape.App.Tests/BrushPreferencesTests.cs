@@ -12,7 +12,6 @@ public sealed class BrushPreferencesTests
     {
         var brush = new BrushPreferences(new Store());
 
-        Assert.Equal(BrushModeType.Line, brush.Mode);
         Assert.Equal((8, 50, true, true), (brush.Width, brush.Smoothing, brush.TaperEnds, brush.UsePressure));
     }
 
@@ -20,11 +19,10 @@ public sealed class BrushPreferencesTests
     public void Set_Values_AreReadAgain()
     {
         var store = new Store();
-        _ = new BrushPreferences(store) { Mode = BrushModeType.Filled, Width = 33, Smoothing = 70, TaperEnds = false, UsePressure = false };
+        _ = new BrushPreferences(store) { Width = 33, Smoothing = 70, TaperEnds = false, UsePressure = false };
 
         var brush = new BrushPreferences(store);
 
-        Assert.Equal(BrushModeType.Filled, brush.Mode);
         Assert.Equal((33, 70, false, false), (brush.Width, brush.Smoothing, brush.TaperEnds, brush.UsePressure));
     }
 
@@ -44,14 +42,13 @@ public sealed class BrushPreferencesTests
     {
         var store = new Store();
         var settings = store.Load();
-        settings.BrushMode = JsonSerializer.SerializeToElement(3);
         settings.BrushWidth = JsonSerializer.SerializeToElement(-1);
         settings.BrushSmoothing = JsonSerializer.SerializeToElement("much");
         settings.BrushTaper = JsonSerializer.SerializeToElement("no");
 
         var brush = new BrushPreferences(store);
 
-        Assert.Equal((BrushModeType.Line, 8, 50, true), (brush.Mode, brush.Width, brush.Smoothing, brush.TaperEnds));
+        Assert.Equal((8, 50, true), (brush.Width, brush.Smoothing, brush.TaperEnds));
     }
 
     [Theory]

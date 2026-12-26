@@ -182,7 +182,6 @@ internal sealed partial class DocumentCanvasControl : Control
             OriginXProperty,
             OriginYProperty,
             DraftProperty,
-            BrushStrokeProperty,
             BrushRingProperty,
             BrushCursorBrushProperty,
             BrushCursorHaloBrushProperty,
@@ -190,6 +189,7 @@ internal sealed partial class DocumentCanvasControl : Control
             MirrorAxisBrushProperty,
             PenOverlayProperty,
             NodeOverlayProperty,
+            WidthPointsProperty,
             HiddenShapeIdProperty,
             TextMeasurerProperty,
             LiveResultsProperty,
@@ -479,7 +479,6 @@ internal sealed partial class DocumentCanvasControl : Control
             DrawWithOpacity(context, draft);
         }
 
-        DrawBrushStroke(context);
         DrawLiveOutlines(context);
 
         if (Overlay is { } overlay && SelectionBrush is { } brush)
@@ -497,6 +496,11 @@ internal sealed partial class DocumentCanvasControl : Control
         if (NodeOverlay is { } nodeOverlay && SelectionBrush is { } nodeBrush)
         {
             DrawNodeOverlay(context, nodeOverlay, nodeBrush);
+        }
+
+        if (WidthPoints is { Count: > 0 } widthPoints && SelectionBrush is { } widthBrush)
+        {
+            DrawWidthPoints(context, widthPoints, widthBrush);
         }
 
         DrawRulerGuides(context);
@@ -939,6 +943,13 @@ internal sealed partial class DocumentCanvasControl : Control
 
         if (PaintBrushes.Create(shape.Stroke, bounds) is { } stroke)
         {
+            if (shape.StrokePieces is { } pieces)
+            {
+                // One geometry, so a see-through stroke is not darker where its pieces overlap.
+                context.DrawGeometry(stroke, null, ToGeometry(pieces, shape.X, shape.Y));
+                return;
+            }
+
             var pen = DocumentPen(stroke, shape);
             context.DrawGeometry(null, pen, ToGeometry(outline, shape, forFill: false));
         }

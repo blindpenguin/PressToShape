@@ -67,7 +67,7 @@ The boolean operation that combines the outlines of shapes.
 
 `public static class PathSimplifier`
 
-Source: `src/PressToShape.Core/PathOperations/PathSimplifier.cs:14-129`
+Source: `src/PressToShape.Core/PathOperations/PathSimplifier.cs:14-131`
 
 Draws a path with fewer nodes: each sub-path is sampled and fitted anew. Sharp corners and the ends of open sub-paths stay.
 
@@ -94,11 +94,26 @@ The curves of the operands of a boolean operation, flattened, with an index by p
 
 `public partial static class StrokeOutliner`
 
-Source: `src/PressToShape.Core/PathOperations/StrokeOutliner.Pieces.cs:8-134`
+Source: `src/PressToShape.Core/PathOperations/StrokeOutliner.Pieces.cs:8-141`
 
 The area that the stroke of some sub-paths covers, as closed sub-paths that are filled with the non-zero rule. The curves are flattened, a dash pattern cuts the lines into dashes, and convex pieces for the segments, joins and caps are united. Clipper2's own offsetting is not used, because it squares off long miters where the canvas and SVG bevel them.
 
 **Members**
 
 - `public IReadOnlyList<DocumentSubPath> Outline(IReadOnlyList<DocumentSubPath> subPaths, Appearance appearance, CancellationToken cancellationToken = default(CancellationToken))` - The outline of the stroke of the sub-paths. Empty if the stroke covers no area.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces(IReadOnlyList<DocumentSubPath> subPaths, Appearance appearance, CancellationToken cancellationToken = default(CancellationToken))` - The convex pieces that together cover the stroke, all wound the same way, not united: filled with the non-zero rule they show the stroke. Empty if the stroke covers no area.
 - `internal DocumentSubPath Straightened(DocumentSubPath path)` - _(no documentation)_
+
+## WidthStrokeGeometry (class)
+
+`public static class WidthStrokeGeometry`
+
+Source: `src/PressToShape.Core/PathOperations/WidthStrokeGeometry.cs:13-29`
+
+The stroke pieces (see PressToShape.Core.PathOperations.StrokeOutliner.Pieces) of a path that has width points, in document coordinates before the rotation. A shape is immutable, so its pieces are computed once and remembered for as long as the instance lives, as PressToShape.Core.Shapes.LiveShapeGeometry does with its results.
+
+**Members**
+
+- `public bool Applies(PathShape path)` - Whether the stroke of the shape is drawn from pieces: it shows a stroke and a sub-path has width points.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Pieces(PathShape path)` - What the stroke covers as it is drawn, with its dashes.
+- `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> SolidPieces(PathShape path)` - What the stroke covers without its dashes, for hit tests: a dashed line is hit like a solid one.

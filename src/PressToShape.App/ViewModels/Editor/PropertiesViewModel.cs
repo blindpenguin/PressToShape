@@ -108,7 +108,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         BrushWidth = new NumberFieldViewModel(localizer, BrushPreferences.MinWidth, BrushPreferences.MaxWidth, value => _state.Brush.Width = value);
         BrushSmoothing = new NumberFieldViewModel(localizer, 0, BrushPreferences.MaxSmoothing, value => _state.Brush.Smoothing = value);
-        LineWidth = new NumberFieldViewModel(localizer, 0, MaxStrokeWidth, value => _state.DefaultAppearance = _state.DefaultAppearance with { StrokeWidth = value });
+        PointWidth = new NumberFieldViewModel(localizer, 0, WidthPoint.MaxFactor * 100, SetPointWidth);
+        NibAngle = new NumberFieldViewModel(localizer, -360, 360, SetNibAngle);
         _state.Brush.Changed += (_, _) => RefreshBrushValues();
 
         _state.PropertyChanged += OnStateChanged;
@@ -117,6 +118,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         AlignTo = new AlignTargetViewModel(_state.Align, localizer);
         RefreshValues();
         RefreshBrushValues();
+        RefreshWidthValues();
     }
 
     public NumberFieldViewModel X { get; }
@@ -156,7 +158,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         Generator?.CommitPendingEdits();
         Mirror?.CommitPendingEdits();
-        foreach (var field in new[] { BrushWidth, BrushSmoothing, LineWidth, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
+        foreach (var field in new[] { BrushWidth, BrushSmoothing, PointWidth, NibAngle, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
             {
@@ -511,10 +513,15 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         {
             case nameof(EditorState.Document):
                 RefreshValues();
+                RefreshWidthValues();
                 break;
             case nameof(EditorState.SelectedShapeIds):
                 _previewBase = null;
                 RefreshValues();
+                RefreshWidthValues();
+                break;
+            case nameof(EditorState.SelectedWidthPoint):
+                RefreshWidthValues();
                 break;
             case nameof(EditorState.SelectedNodes):
                 RefreshNodeValues();
@@ -537,6 +544,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowBrush));
+                RefreshWidthValues();
                 OnPropertyChanged(nameof(ShowCorners));
                 OnPropertyChanged(nameof(ShowText));
                 RefreshTextValues();

@@ -61,9 +61,6 @@ internal sealed class AppSettings
     /// <summary>The unit last applied in Document Settings: "px", "mm" or "in" (raw JSON value). Missing or unknown means px.</summary>
     public JsonElement? DocumentSettingsUnit { get; set; }
 
-    /// <summary>The mode of the brush: the text "line" or "filled" (raw JSON value). Missing or unknown means a line.</summary>
-    public JsonElement? BrushMode { get; set; }
-
     /// <summary>The width of a filled brush stroke in document units (raw JSON value).</summary>
     public JsonElement? BrushWidth { get; set; }
 
