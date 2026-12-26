@@ -9,8 +9,8 @@ namespace PressToShape.Core.Shapes;
 /// </summary>
 public readonly record struct WidthPoint
 {
-    /// <summary>The widest a spot may be: ten times the stroke width.</summary>
-    public const double MaxFactor = 10;
+    /// <summary>A safety bound against absurd values, for example from a damaged file. It is not meant to limit drawing.</summary>
+    public const double MaxFactor = 10_000;
 
     /// <summary>The most width points one sub-path may have.</summary>
     public const int MaxPerSubPath = 1_000;

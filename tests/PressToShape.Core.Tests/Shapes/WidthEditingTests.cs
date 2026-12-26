@@ -14,7 +14,7 @@ public class WidthEditingTests
     public void AddSetMoveDelete_ChangeThePoints()
     {
         var (path, first) = WidthEditing.Add(Line(), 0, 1.5, 3);
-        (path, var second) = WidthEditing.Add(path, 0, 0.5, 20);
+        (path, var second) = WidthEditing.Add(path, 0, 0.5, 20_000);
 
         Assert.Equal((0, 0), (first, second));
         Assert.Equal(WidthPoint.MaxFactor, path.SubPaths[0].Widths[0].Factor);

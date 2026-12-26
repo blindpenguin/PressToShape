@@ -1049,7 +1049,7 @@ A place on a sub-path with its own stroke width. PressToShape.Core.Shapes.WidthP
 
 **Members**
 
-- `public double MaxFactor` - The widest a spot may be: ten times the stroke width.
+- `public double MaxFactor` - A safety bound against absurd values, for example from a damaged file. It is not meant to limit drawing.
 - `public int MaxPerSubPath` - The most width points one sub-path may have.
 - `public WidthPoint(double position, double factor)` - _(no documentation)_
 - `public double Position { get; }` - _(no documentation)_

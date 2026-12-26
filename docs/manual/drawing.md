@@ -64,7 +64,7 @@ Pressure and tapering become [width points](#line-width), so you can correct the
 
 ## Line width
 
-A line does not need the same width everywhere. Paths, rectangles and ellipses can have **width points**, each with its width in percent of the stroke width: 0 % is a sharp tip, 100 % the plain width, 1000 % the most. Between the points the width changes smoothly.
+A line does not need the same width everywhere. Paths, rectangles and ellipses can have **width points**, each with its width in percent of the stroke width: 0 % is a sharp tip, 100 % the plain width, and there is no practical upper limit. Between the points the width changes smoothly.
 
 ![The Width tool on a path, with the Width section in the Properties panel](images/drawing-width.png)
 

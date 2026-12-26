@@ -11,7 +11,7 @@ Comic and illustration line art is core hobbyist work (`product.md`). The featur
 ## Terms
 
 - **Stroke width**: the object's existing width setting.
-- **Width point**: a place on a line with its own width, given as a share of the stroke width (0 % to 1000 %). It is equal on both sides of the line.
+- **Width point**: a place on a line with its own width, given as a share of the stroke width (0 % or more; there is no practical upper limit, only a safety bound of 1,000,000 % against absurd values). It is equal on both sides of the line.
 
 ## Requirements
 

@@ -40,7 +40,7 @@ On the sub-path, not in `Appearance`: a point belongs to a place on one line, an
 ### Core
 | Component | Purpose |
 |---|---|
-| `Shapes/WidthPoint.cs` | `readonly record struct WidthPoint(double Position, double Factor)`, Factor 0 to 10 |
+| `Shapes/WidthPoint.cs` | `readonly record struct WidthPoint(double Position, double Factor)`, Factor 0 to 10,000 (1,000,000 %: a safety bound, not a design limit) |
 | `SubPath.Widths`, `DocumentSubPath.Widths` | init-only, default empty, sorted by position. `Create`, `Rebuilt`, `PathBuffer`, `WithRotationApplied` pass them through |
 | `Shapes/WidthProfile.cs` | factor at any arc length. Monotone cubic interpolation (no overshoot, never below 0). Virtual 100 % points at open ends without a point; a single point on a closed line gets a virtual 100 % point half a lap away |
 | `Shapes/WidthEditing.cs` | add, set, move, delete, clear |
@@ -96,7 +96,7 @@ SVG: a path with width points is written as its fill element plus a filled outli
 
 ## Error Handling
 
-1. **Invalid widths in a file** (not finite, factor outside 0 to 10, position outside the segments, not sorted): reported as invalid project data.
+1. **Invalid widths in a file** (not finite, factor outside 0 to 10,000, position outside the segments, not sorted): reported as invalid project data.
 2. **Outline fails or covers nothing**: canvas and export show no stroke for that sub-path, never crash.
 3. **Too many points**: at most 1,000 per sub-path; more in a file is invalid.
 

@@ -37,7 +37,7 @@ public class WidthFileTests
     [Theory]
     [InlineData("[[0.5]]")]
     [InlineData("[null]")]
-    [InlineData("[[0.5,11]]")]
+    [InlineData("[[0.5,10001]]")]
     [InlineData("[[0.5,-1]]")]
     [InlineData("[[2,1]]")]
     [InlineData("[[0.5,1],[0.2,1]]")]
