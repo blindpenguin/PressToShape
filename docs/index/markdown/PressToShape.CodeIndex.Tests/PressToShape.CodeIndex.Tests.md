@@ -427,6 +427,20 @@ The agent rule file is documentation that must stay true: it names real commands
 - `public void Rule_HasNoAbsolutePathsAndNoWordKind()` - _(no documentation)_
 - `public void ProjectOverview_PointsToTheRuleAndReadmeDescribesChain()` - _(no documentation)_
 
+## SourcePathsTests (class)
+
+`public class SourcePathsTests`
+
+Source: `tests/PressToShape.CodeIndex.Tests/SourcePathsTests.cs:8-31`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Of_FileOfTheRepository_IsRelativeToIt()` - _(no documentation)_
+- `public void Of_FileOutsideTheRepository_KeepsOnlyItsName()` - _(no documentation)_
+- `public void Of_FileMadeByTheBuild_KeepsOnlyItsName(params string[] folders)` - _(no documentation)_
+
 ## SymbolExtractorTests (class)
 
 `public class SymbolExtractorTests`

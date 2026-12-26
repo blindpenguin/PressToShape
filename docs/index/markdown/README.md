@@ -112,11 +112,11 @@ Project file: `tests/PressToShape.Benchmarks/PressToShape.Benchmarks.csproj`. 10
 
 ## PressToShape.CodeIndex.Tests
 
-Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 884 symbols, 1800 relationships.
+Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 889 symbols, 1806 relationships.
 
 - [<global namespace>](PressToShape.CodeIndex.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.App.Tests](PressToShape.CodeIndex.Tests/PressToShape.App.Tests.md) (1 types)
-- [PressToShape.CodeIndex.Tests](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.md) (23 types)
+- [PressToShape.CodeIndex.Tests](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.md) (24 types)
 - [PressToShape.CodeIndex.Tests.Avalonia](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Avalonia.md) (9 types)
 - [PressToShape.CodeIndex.Tests.Chain](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Chain.md) (6 types)
 - [PressToShape.CodeIndex.Tests.Xaml](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Xaml.md) (18 types)

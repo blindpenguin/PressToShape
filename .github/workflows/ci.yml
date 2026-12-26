@@ -56,7 +56,8 @@ jobs:
       - name: Check the code index
         run: |
           export JavaSdkDirectory="$JAVA_HOME"
-          dotnet restore src/PressToShape.Android
+          # The check reads Debug builds, and the Release restore leaves out the Debug-only packages.
+          dotnet restore
           dotnet run --project tools/PressToShape.CodeIndex -c Release -- check
       - name: Test
         run: |

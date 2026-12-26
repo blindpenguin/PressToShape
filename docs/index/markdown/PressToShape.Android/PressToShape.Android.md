@@ -50,7 +50,7 @@ _(no documentation)_
 
 `public partial class Resource : ResourceConstant`
 
-Source: `src/PressToShape.Android/obj/Debug/net10.0-android/__Microsoft.Android.Resource.Designer.cs:15-16`
+Source: `generated/__Microsoft.Android.Resource.Designer.cs:15-16`
 
 Android Resource Designer class. Exposes the Android Resource designer assembly into the project Namespace.
 

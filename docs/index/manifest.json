@@ -33,8 +33,8 @@
     {
       "Name": "PressToShape.CodeIndex.Tests",
       "Path": "tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj",
-      "SymbolCount": 884,
-      "RelationshipCount": 1800,
+      "SymbolCount": 889,
+      "RelationshipCount": 1806,
       "XamlFileCount": 0
     },
     {
@@ -73,7 +73,7 @@
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 18979,
-  "RelationshipCount": 114623,
+  "SymbolCount": 18984,
+  "RelationshipCount": 114629,
   "Warnings": []
 }

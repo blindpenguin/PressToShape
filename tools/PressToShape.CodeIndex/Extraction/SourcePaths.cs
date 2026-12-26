@@ -1,10 +1,14 @@
 using System;
 using System.IO;
+using System.Linq;
 using Microsoft.CodeAnalysis;
 
 namespace PressToShape.CodeIndex.Extraction;
 
-/// <summary>Turns syntax tree paths into index paths: repo-relative with <c>/</c>, or <c>generated/&lt;hint&gt;</c> for generator output.</summary>
+/// <summary>
+/// Turns syntax tree paths into index paths: repo-relative with <c>/</c>, or <c>generated/&lt;name&gt;</c> for sources that are not files of
+/// the repository: generator output, files the build makes under <c>obj</c> and files of packages.
+/// </summary>
 internal static class SourcePaths
 {
     public static string Of(ProjectCompilation project, SyntaxTree tree, string repoRoot)
@@ -19,9 +23,11 @@ internal static class SourcePaths
             return string.Empty;
         }
 
-        // Generated sources have no real file, so only the generator's hint name is kept. This also keeps machine paths out of the index.
-        return project.IsGenerated(tree)
+        var parts = Path.GetRelativePath(repoRoot, path).Replace('\\', '/').Split('/');
+
+        // The index is the same on every machine, so it holds no path that depends on where things lie or on what was built before.
+        return project.IsGenerated(tree) || Path.IsPathRooted(parts[0]) || parts[0] == ".." || parts.Contains("obj")
             ? "generated/" + path.Replace('\\', '/').Split('/')[^1]
-            : Path.GetRelativePath(repoRoot, path).Replace('\\', '/');
+            : string.Join('/', parts);
     }
 }
