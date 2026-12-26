@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Linq;
 using System.Text;
@@ -23,13 +24,13 @@ internal static class ApplicationPage
 
         foreach (var app in facts.Applications.OrderBy(a => a.Id, StringComparer.Ordinal))
         {
-            text.Append($"### {app.Name}\n\n`{app.Id}` in {app.File}.\n\n");
+            text.Append(CultureInfo.InvariantCulture, $"### {app.Name}\n\n`{app.Id}` in {app.File}.\n\n");
             foreach (var method in app.Overrides.OrderBy(m => m.Line))
             {
-                text.Append($"- `{method.Name}` at line {method.Line}: creates {Created(method.Created)}\n");
+                text.Append(CultureInfo.InvariantCulture, $"- `{method.Name}` at line {method.Line}: creates {Created(method.Created)}\n");
                 foreach (var branch in method.Branches)
                 {
-                    text.Append($"  - when the lifetime is `{branch.LifetimeType}` (line {branch.Line}): creates {Created(branch.Created)}\n");
+                    text.Append(CultureInfo.InvariantCulture, $"  - when the lifetime is `{branch.LifetimeType}` (line {branch.Line}): creates {Created(branch.Created)}\n");
                 }
             }
 

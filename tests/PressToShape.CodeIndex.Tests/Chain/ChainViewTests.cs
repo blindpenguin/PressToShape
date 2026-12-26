@@ -1,3 +1,5 @@
+using PressToShape.CodeIndex.Tests.Avalonia;
+using PressToShape.CodeIndex.Tests.Xaml;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,15 +7,12 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using PressToShape.CodeIndex.Chain;
-using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Output;
 using PressToShape.CodeIndex.Query;
-using PressToShape.CodeIndex.Xaml;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Chain;
 
 public class ChainViewTests
 {
@@ -146,7 +145,7 @@ public class ChainViewTests
 
         var viewModelTests = Find(root.Children.Single(c => c.Label.StartsWith("View model", StringComparison.Ordinal)), "Tests");
         Assert.Equal("Test class ShellViewModelTests", Assert.Single(viewModelTests.Children).Label);
-        Assert.Equal("Tests (none)", root.Children.Last().Label);
+        Assert.Equal("Tests (none)", root.Children[^1].Label);
     }
 
     [Fact]

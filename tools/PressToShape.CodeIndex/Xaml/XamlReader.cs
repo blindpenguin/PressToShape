@@ -109,7 +109,7 @@ internal static class XamlReader
         var line = Line(attribute);
         if (value.StartsWith('{') && !value.StartsWith("{}", StringComparison.Ordinal))
         {
-            MarkupExtensionParser.TryParse(value, out var parsed);
+            _ = MarkupExtensionParser.TryParse(value, out var parsed);
             return new XamlAttribute(name, value, line, XamlAttributeRole.MarkupExtension, parsed);
         }
 

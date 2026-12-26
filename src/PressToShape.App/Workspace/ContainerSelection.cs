@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Documents;
-using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;

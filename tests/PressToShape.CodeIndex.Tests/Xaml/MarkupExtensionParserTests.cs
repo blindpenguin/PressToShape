@@ -3,7 +3,7 @@ using System.Linq;
 using PressToShape.CodeIndex.Xaml;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class MarkupExtensionParserTests
 {

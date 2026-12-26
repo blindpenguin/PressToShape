@@ -8,6 +8,8 @@ namespace PressToShape.App.Tests;
 
 public sealed class SettingsStoreTests : IDisposable
 {
+    private static readonly string[] SettingsJsonItems = ["settings.json"];
+
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "PressToShape.Tests." + Guid.NewGuid().ToString("N"));
 
     private string SettingsPath => Path.Combine(_folder, "settings.json");
@@ -137,7 +139,7 @@ public sealed class SettingsStoreTests : IDisposable
         store.Save(new AppSettings { Language = "de" });
         store.Save(new AppSettings { Language = "en" });
 
-        Assert.Equal(new[] { "settings.json" }, Directory.GetFiles(_folder).Select(Path.GetFileName));
+        Assert.Equal(SettingsJsonItems, Directory.GetFiles(_folder).Select(Path.GetFileName));
     }
 
     [Fact]

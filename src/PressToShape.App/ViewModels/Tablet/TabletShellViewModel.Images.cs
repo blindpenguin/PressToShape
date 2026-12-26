@@ -19,7 +19,7 @@ internal sealed partial class TabletShellViewModel
 {
     private IIncomingPictures? _incoming;
     private IPictureImporter _importer = null!;
-    private ICamera? _camera;
+    private readonly ICamera? _camera;
     private bool _ready;
 
     /// <summary>Done when the pictures that arrived last were dealt with, or are left waiting.</summary>
@@ -29,7 +29,7 @@ internal sealed partial class TabletShellViewModel
 
     // The photo goes into the open drawing like an imported picture.
     [RelayCommand(CanExecute = nameof(CanTakePhoto))]
-    private Task TakePhotoAsync() =>
+    private Task<bool> TakePhotoAsync() =>
         GuardAsync(async () =>
         {
             Canvas.CommitTextEditCommand.Execute(null);
@@ -91,7 +91,7 @@ internal sealed partial class TabletShellViewModel
         }
     }
 
-    private Task ReceiveAsync(IReadOnlyList<PictureSource> sources) =>
+    private Task<bool> ReceiveAsync(IReadOnlyList<PictureSource> sources) =>
         GuardAsync(async () =>
         {
             await SwitchAsync(() => Gallery.IsOpen ? StartDrawingOfAsync(sources) : AddToDrawingAsync(sources));

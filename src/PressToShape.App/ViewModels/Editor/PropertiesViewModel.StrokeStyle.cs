@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.Input;
-using PressToShape.App.Localization;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 

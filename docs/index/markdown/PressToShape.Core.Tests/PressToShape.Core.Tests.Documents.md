@@ -96,7 +96,7 @@ _(no documentation)_
 
 `public sealed class DocumentGuideTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/DocumentGuideTests.cs:10-153`
+Source: `tests/PressToShape.Core.Tests/Documents/DocumentGuideTests.cs:9-152`
 
 _(no documentation)_
 
@@ -168,7 +168,7 @@ _(no documentation)_
 
 `public class DocumentLayerTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/DocumentLayerTests.cs:10-205`
+Source: `tests/PressToShape.Core.Tests/Documents/DocumentLayerTests.cs:10-208`
 
 _(no documentation)_
 
@@ -356,7 +356,7 @@ _(no documentation)_
 
 `public class LayerReorderTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/LayerReorderTests.cs:10-159`
+Source: `tests/PressToShape.Core.Tests/Documents/LayerReorderTests.cs:10-158`
 
 _(no documentation)_
 
@@ -401,7 +401,7 @@ _(no documentation)_
 
 `public class LiveGroupModelTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/LiveGroupModelTests.cs:10-169`
+Source: `tests/PressToShape.Core.Tests/Documents/LiveGroupModelTests.cs:9-168`
 
 _(no documentation)_
 
@@ -482,7 +482,7 @@ _(no documentation)_
 
 `public class LiveShapeHitTestTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeHitTestTests.cs:10-129`
+Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeHitTestTests.cs:9-128`
 
 _(no documentation)_
 
@@ -503,7 +503,7 @@ _(no documentation)_
 
 `public class LiveShapeMakeAddTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeMakeAddTests.cs:12-430`
+Source: `tests/PressToShape.Core.Tests/Documents/LiveShapeMakeAddTests.cs:11-429`
 
 _(no documentation)_
 
@@ -632,7 +632,7 @@ _(no documentation)_
 
 `public class PathShapeOperationsStrokeTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/PathShapeOperationsStrokeTests.cs:10-151`
+Source: `tests/PressToShape.Core.Tests/Documents/PathShapeOperationsStrokeTests.cs:8-149`
 
 _(no documentation)_
 
@@ -691,7 +691,7 @@ _(no documentation)_
 
 `public class TextOperationsTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/TextOperationsTests.cs:10-257`
+Source: `tests/PressToShape.Core.Tests/Documents/TextOperationsTests.cs:9-256`
 
 _(no documentation)_
 

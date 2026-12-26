@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -101,7 +102,7 @@ internal static class XamlMarkdownWriter
             var command = binding.IsCommand ? ", command" : string.Empty;
             var converter = binding.Converter is null ? string.Empty : $", converter {binding.Converter}";
             var source = binding.Source is null ? string.Empty : $", source {binding.Source}";
-            text.Append($"- line {binding.Line}: {ElementName(elements, binding.ElementId)}.{binding.Property} = {binding.BindingType} `{binding.Path}` -> {target}{command}{converter}{source}\n");
+            text.Append(CultureInfo.InvariantCulture, $"- line {binding.Line}: {ElementName(elements, binding.ElementId)}.{binding.Property} = {binding.BindingType} `{binding.Path}` -> {target}{command}{converter}{source}\n");
         }
     }
 
@@ -116,7 +117,7 @@ internal static class XamlMarkdownWriter
         foreach (var reference in file.ResourceRefs.OrderBy(r => r.Line).ThenBy(r => r.Id, StringComparer.Ordinal))
         {
             var target = reference.TargetIds.Count == 0 ? $"unresolved: {reference.Reason}" : string.Join(", ", reference.TargetIds.Select(t => $"`{t}`")) + " (verified)";
-            text.Append($"- line {reference.Line}: {ElementName(elements, reference.ElementId)}.{reference.Property} = {reference.RefType} `{reference.Key}` -> {target}\n");
+            text.Append(CultureInfo.InvariantCulture, $"- line {reference.Line}: {ElementName(elements, reference.ElementId)}.{reference.Property} = {reference.RefType} `{reference.Key}` -> {target}\n");
         }
     }
 
@@ -127,7 +128,7 @@ internal static class XamlMarkdownWriter
             text.Append("\n## Resources defined\n\n");
             foreach (var resource in file.Resources.OrderBy(r => r.Line).ThenBy(r => r.Id, StringComparer.Ordinal))
             {
-                text.Append($"- line {resource.Line}: `{resource.Key}` ({resource.Type}){(resource.Variant is null ? string.Empty : $", theme {resource.Variant}")}\n");
+                text.Append(CultureInfo.InvariantCulture, $"- line {resource.Line}: `{resource.Key}` ({resource.Type}){(resource.Variant is null ? string.Empty : $", theme {resource.Variant}")}\n");
             }
         }
 
@@ -138,7 +139,7 @@ internal static class XamlMarkdownWriter
             {
                 var setters = style.Setters.Count == 0 ? string.Empty : $", sets {string.Join(", ", style.Setters)}";
                 var keys = style.ResourceKeys.Count == 0 ? string.Empty : $", uses {string.Join(", ", style.ResourceKeys)}";
-                text.Append($"- line {style.Line}: `{style.Selector}`{(style.Key is null ? string.Empty : $" (key {style.Key})")}{setters}{keys}\n");
+                text.Append(CultureInfo.InvariantCulture, $"- line {style.Line}: `{style.Selector}`{(style.Key is null ? string.Empty : $" (key {style.Key})")}{setters}{keys}\n");
             }
         }
 
@@ -147,7 +148,7 @@ internal static class XamlMarkdownWriter
             text.Append("\n## Templates\n\n");
             foreach (var template in file.Templates.OrderBy(t => t.Line).ThenBy(t => t.Id, StringComparer.Ordinal))
             {
-                text.Append($"- line {template.Line}: {template.TemplateType}{(template.Key is null ? string.Empty : $" `{template.Key}`")}{(template.Target is null ? string.Empty : $" for `{template.Target}`")}{(template.TargetId is null ? string.Empty : $" (`{template.TargetId}`)")}\n");
+                text.Append(CultureInfo.InvariantCulture, $"- line {template.Line}: {template.TemplateType}{(template.Key is null ? string.Empty : $" `{template.Key}`")}{(template.Target is null ? string.Empty : $" for `{template.Target}`")}{(template.TargetId is null ? string.Empty : $" (`{template.TargetId}`)")}\n");
             }
         }
     }
@@ -163,7 +164,7 @@ internal static class XamlMarkdownWriter
         foreach (var handler in file.Handlers.OrderBy(h => h.Line).ThenBy(h => h.Id, StringComparer.Ordinal))
         {
             var target = handler.TargetId is null ? $"unresolved: {handler.Reason}" : $"`{handler.TargetId}` ({Mark(handler.Confidence)})";
-            text.Append($"- line {handler.Line}: {ElementName(elements, handler.ElementId)}.{handler.Event} = `{handler.Handler}` -> {target}\n");
+            text.Append(CultureInfo.InvariantCulture, $"- line {handler.Line}: {ElementName(elements, handler.ElementId)}.{handler.Event} = `{handler.Handler}` -> {target}\n");
         }
     }
 

@@ -4,7 +4,6 @@ using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
 using PressToShape.Core.Mirroring;
-using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 using Xunit;
 

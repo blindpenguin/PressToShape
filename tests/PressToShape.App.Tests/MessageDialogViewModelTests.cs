@@ -9,12 +9,18 @@ namespace PressToShape.App.Tests;
 
 public class MessageDialogViewModelTests
 {
+    private static readonly string[] SaveDonTSaveItems = ["Save", "Don't save", "Cancel"];
+    private static readonly bool[] FlagsTrueFalseFalse = [true, false, false];
+    private static readonly bool[] FlagsFalseFalseTrue = [false, false, true];
+    private static readonly string[] AddReplaceCancelItems = ["Add", "Replace", "Cancel"];
+    private static readonly string[] SpeichernNichtSpeichernAbbrechenItems = ["Speichern", "Nicht speichern", "Abbrechen"];
+
     [Fact]
     public void ForUnsavedChanges_HasSaveDontSaveAndCancelInThatOrder()
     {
         var dialog = MessageDialogViewModel.ForUnsavedChanges(FakeLocalizer.Create(), "plan.p2s");
 
-        Assert.Equal(new[] { "Save", "Don't save", "Cancel" }, dialog.Buttons.Select(b => b.Text));
+        Assert.Equal(SaveDonTSaveItems, dialog.Buttons.Select(b => b.Text));
         Assert.Equal(
             new[] { (int)UnsavedChoice.Save, (int)UnsavedChoice.DontSave, (int)UnsavedChoice.Cancel },
             dialog.Buttons.Select(b => b.Result));
@@ -25,8 +31,8 @@ public class MessageDialogViewModelTests
     {
         var dialog = MessageDialogViewModel.ForUnsavedChanges(FakeLocalizer.Create(), "plan.p2s");
 
-        Assert.Equal(new[] { true, false, false }, dialog.Buttons.Select(b => b.IsDefault));
-        Assert.Equal(new[] { false, false, true }, dialog.Buttons.Select(b => b.IsCancel));
+        Assert.Equal(FlagsTrueFalseFalse, dialog.Buttons.Select(b => b.IsDefault));
+        Assert.Equal(FlagsFalseFalseTrue, dialog.Buttons.Select(b => b.IsCancel));
         Assert.Equal((int)UnsavedChoice.Cancel, dialog.CancelResult);
     }
 
@@ -37,11 +43,11 @@ public class MessageDialogViewModelTests
     {
         var dialog = MessageDialogViewModel.ForPaletteImport(FakeLocalizer.Create(), escapeCancels);
 
-        Assert.Equal(new[] { "Add", "Replace", "Cancel" }, dialog.Buttons.Select(b => b.Text));
+        Assert.Equal(AddReplaceCancelItems, dialog.Buttons.Select(b => b.Text));
         Assert.Equal(
             new[] { (int)PaletteImportChoice.Add, (int)PaletteImportChoice.Replace, (int)PaletteImportChoice.Cancel },
             dialog.Buttons.Select(b => b.Result));
-        Assert.Equal(new[] { true, false, false }, dialog.Buttons.Select(b => b.IsDefault));
+        Assert.Equal(FlagsTrueFalseFalse, dialog.Buttons.Select(b => b.IsDefault));
         Assert.Equal(new[] { false, false, escapeCancels }, dialog.Buttons.Select(b => b.IsCancel));
         Assert.Equal((int)PaletteImportChoice.Cancel, dialog.CancelResult);
     }
@@ -69,7 +75,7 @@ public class MessageDialogViewModelTests
 
         var dialog = MessageDialogViewModel.ForUnsavedChanges(FakeLocalizer.Create("de", german), "a.p2s");
 
-        Assert.Equal(new[] { "Speichern", "Nicht speichern", "Abbrechen" }, dialog.Buttons.Select(b => b.Text));
+        Assert.Equal(SpeichernNichtSpeichernAbbrechenItems, dialog.Buttons.Select(b => b.Text));
         Assert.Equal("„a.p2s“ hat Änderungen. Speichern?", dialog.Message);
         Assert.Equal("Nicht gespeicherte Änderungen", dialog.Title);
     }

@@ -167,7 +167,7 @@ public class BezierTests
         Assert.Equal(1, t, 6);
     }
 
-    private static double DistanceToPolyline(System.Collections.Generic.IReadOnlyList<(double X, double Y)> line, (double X, double Y) p)
+    private static double DistanceToPolyline(System.Collections.Generic.List<(double X, double Y)> line, (double X, double Y) p)
     {
         var best = double.PositiveInfinity;
         for (var i = 0; i + 1 < line.Count; i++)

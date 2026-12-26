@@ -7,7 +7,6 @@ using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
-using PressToShape.Core.Tests;
 using Xunit;
 
 namespace PressToShape.App.Tests;
@@ -43,7 +42,6 @@ public sealed class DocumentFileServiceNewTests
                 Dialogs,
                 Messages,
                 FakeLocalizer.Create(),
-                new FakeTextMeasurer(),
                 () => FitCount++,
                 withDialog ? NewDialogs : null);
         }

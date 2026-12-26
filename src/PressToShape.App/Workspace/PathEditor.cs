@@ -32,7 +32,7 @@ internal sealed class PathEditor
     /// <param name="localizer">Translates the messages.</param>
     /// <param name="idSource">Creates the ids of new shapes. Defaults to new GUIDs, tests pass their own.</param>
     /// <param name="backgroundNodeLimit">The total node count of the operands above which a boolean operation runs off the UI thread. Defaults to <see cref="BooleanEngine.BackgroundNodeLimit"/>.</param>
-    /// <param name="background">Runs the work off the UI thread. Defaults to <see cref="Task.Run(Func{PathOperationResult})"/>, tests pass their own to control when the work ends.</param>
+    /// <param name="background">Runs the work off the UI thread. Defaults to <c>Task.Run</c>, tests pass their own to control when the work ends.</param>
     /// <param name="textOutliner">Gives the glyph contours of texts. Without one texts cannot be converted.</param>
     public PathEditor(
         EditorState state,

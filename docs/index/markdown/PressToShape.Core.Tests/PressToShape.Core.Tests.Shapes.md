@@ -70,7 +70,7 @@ _(no documentation)_
 
 `public class CompoundPathShapeTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/CompoundPathShapeTests.cs:10-251`
+Source: `tests/PressToShape.Core.Tests/Shapes/CompoundPathShapeTests.cs:8-249`
 
 _(no documentation)_
 
@@ -230,7 +230,7 @@ _(no documentation)_
 
 `public class PathEditingTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/PathEditingTests.cs:10-313`
+Source: `tests/PressToShape.Core.Tests/Shapes/PathEditingTests.cs:9-315`
 
 _(no documentation)_
 
@@ -260,7 +260,7 @@ _(no documentation)_
 
 `public class PathNodeEditingMoveTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/PathNodeEditingMoveTests.cs:9-322`
+Source: `tests/PressToShape.Core.Tests/Shapes/PathNodeEditingMoveTests.cs:8-321`
 
 _(no documentation)_
 
@@ -297,7 +297,7 @@ _(no documentation)_
 
 `public class PathNodeEditingSegmentTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/PathNodeEditingSegmentTests.cs:9-321`
+Source: `tests/PressToShape.Core.Tests/Shapes/PathNodeEditingSegmentTests.cs:8-320`
 
 _(no documentation)_
 
@@ -403,7 +403,7 @@ _(no documentation)_
 
 `public class PathShapeGeometryTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/PathShapeGeometryTests.cs:9-200`
+Source: `tests/PressToShape.Core.Tests/Shapes/PathShapeGeometryTests.cs:8-199`
 
 _(no documentation)_
 
@@ -446,7 +446,7 @@ _(no documentation)_
 
 `public class PathShapeTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/PathShapeTests.cs:10-229`
+Source: `tests/PressToShape.Core.Tests/Shapes/PathShapeTests.cs:9-228`
 
 _(no documentation)_
 
@@ -543,7 +543,7 @@ _(no documentation)_
 
 `public class ShapeConversionTests`
 
-Source: `tests/PressToShape.Core.Tests/Shapes/ShapeConversionTests.cs:8-174`
+Source: `tests/PressToShape.Core.Tests/Shapes/ShapeConversionTests.cs:7-173`
 
 _(no documentation)_
 

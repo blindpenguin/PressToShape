@@ -1,12 +1,11 @@
+using PressToShape.CodeIndex.Tests.Xaml;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Output;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 /// <summary>
 /// A small MVVM solution for the chain and page tests: a model project, an app project (views, view models, services, a control, converters, the application class)

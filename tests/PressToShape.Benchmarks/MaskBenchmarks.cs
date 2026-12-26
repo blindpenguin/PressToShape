@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -17,6 +18,7 @@ namespace PressToShape.Benchmarks;
 /// least 30 times a second (33 ms). The content has four paths of 100 nodes, the mask or base is a fifth one.
 /// </summary>
 [MemoryDiagnoser]
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "BenchmarkDotNet releases it in the global cleanup, or the process ends.")]
 public class MaskBenchmarks
 {
     private const int Width = 1920;

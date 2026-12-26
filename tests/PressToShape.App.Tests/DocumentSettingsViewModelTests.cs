@@ -1,5 +1,3 @@
-using System.Linq;
-using PressToShape.App.Localization;
 using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Editor;
 using Xunit;
@@ -116,7 +114,7 @@ public class DocumentSettingsViewModelTests
         var dialog = Make();
 
         dialog.Anchors[4].IsSelected = false;
-        dialog.Anchors.Last().IsSelected = true;
+        dialog.Anchors[^1].IsSelected = true;
 
         Assert.Equal((1d, 1d), (dialog.Anchor.X, dialog.Anchor.Y));
     }

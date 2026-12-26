@@ -12,6 +12,15 @@ namespace PressToShape.App.Tests;
 
 public class HistoryViewModelTests
 {
+    private static readonly string[] StartDrawRectangleDrawItems = ["Start", "Draw rectangle", "Draw ellipse", "Hide layer"];
+    private static readonly int[] Numbers0123 = [0, 1, 2, 3];
+    private static readonly bool[] FlagsFalseFalseFalseTrue = [false, false, false, true];
+    private static readonly bool[] FlagsFalseTrueFalseFalse = [false, true, false, false];
+    private static readonly bool[] FlagsFalseFalseTrueTrue = [false, false, true, true];
+    private static readonly bool[] FlagsFalseFalseTrueFalse = [false, false, true, false];
+    private static readonly string[] StartDrawRectangleMoveItems = ["Start", "Draw rectangle", "Move shape"];
+    private static readonly string[] AnfangRechteckZeichnenItems = ["Anfang", "Rechteck zeichnen"];
+
     private static (EditorState State, HistoryViewModel History) Create(PressToShape.App.Localization.Localizer? localizer = null)
     {
         var state = new EditorState(Document.Create("L"));
@@ -46,9 +55,9 @@ public class HistoryViewModelTests
         state.Edit(HistoryStepType.DrawEllipse, d => d.AddShape(state.ActiveLayerId, new EllipseShape { Width = 2, Height = 2 }));
         state.UpdateLayer(state.ActiveLayerId, l => l with { IsVisible = false }, HistoryStepType.HideLayer);
 
-        Assert.Equal(new[] { "Start", "Draw rectangle", "Draw ellipse", "Hide layer" }, Names(history));
-        Assert.Equal(new[] { 0, 1, 2, 3 }, history.Items.Select(i => i.Index));
-        Assert.Equal(new[] { false, false, false, true }, history.Items.Select(i => i.IsCurrent));
+        Assert.Equal(StartDrawRectangleDrawItems, Names(history));
+        Assert.Equal(Numbers0123, history.Items.Select(i => i.Index));
+        Assert.Equal(FlagsFalseFalseFalseTrue, history.Items.Select(i => i.IsCurrent));
         Assert.Same(history.Items[3], history.SelectedItem);
     }
 
@@ -98,12 +107,12 @@ public class HistoryViewModelTests
         state.Undo();
 
         Assert.True(rows.SequenceEqual(history.Items));
-        Assert.Equal(new[] { false, true, false, false }, history.Items.Select(i => i.IsCurrent));
-        Assert.Equal(new[] { false, false, true, true }, history.Items.Select(i => i.IsRedoable));
+        Assert.Equal(FlagsFalseTrueFalseFalse, history.Items.Select(i => i.IsCurrent));
+        Assert.Equal(FlagsFalseFalseTrueTrue, history.Items.Select(i => i.IsRedoable));
         Assert.Same(history.Items[1], history.SelectedItem);
 
         state.Redo();
-        Assert.Equal(new[] { false, false, true, false }, history.Items.Select(i => i.IsCurrent));
+        Assert.Equal(FlagsFalseFalseTrueFalse, history.Items.Select(i => i.IsCurrent));
         Assert.Same(history.Items[2], history.SelectedItem);
     }
 
@@ -186,7 +195,7 @@ public class HistoryViewModelTests
 
         state.Edit(HistoryStepType.MoveShape, d => d.AddShape(state.ActiveLayerId, new RectangleShape { Width = 1, Height = 1 }));
 
-        Assert.Equal(new[] { "Start", "Draw rectangle", "Move shape" }, Names(history));
+        Assert.Equal(StartDrawRectangleMoveItems, Names(history));
         Assert.False(oldRows.SequenceEqual(history.Items));
         Assert.Same(history.Items[2], history.SelectedItem);
         Assert.DoesNotContain(history.Items, i => i.IsRedoable);
@@ -235,7 +244,7 @@ public class HistoryViewModelTests
 
         localizer.SetLanguage("de");
 
-        Assert.Equal(new[] { "Anfang", "Rechteck zeichnen" }, Names(history));
+        Assert.Equal(AnfangRechteckZeichnenItems, Names(history));
         Assert.Contains(string.Empty, raised);
     }
 

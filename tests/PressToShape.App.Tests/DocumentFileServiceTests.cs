@@ -11,13 +11,20 @@ using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
-using PressToShape.Core.Tests;
 using Xunit;
 
 namespace PressToShape.App.Tests;
 
 public sealed class DocumentFileServiceTests : IDisposable
 {
+    private static readonly string[] WorkDrawingP2sItems = ["/work/drawing.p2s"];
+    private static readonly string[] OtherBP2sWorkItems = ["/other/b.p2s", "/work/a.p2s"];
+    private static readonly string[] WorkOP2sItems = ["/work/o.p2s"];
+    private static readonly string[] AP2sBP2sItems = ["/a.p2s", "/b.p2s"];
+    private static readonly string[] KeptP2sItems = ["/kept.p2s"];
+    private static readonly string[] BrokenP2sItems = ["/broken.p2s"];
+    private static readonly string[] RoundP2sItems = ["round.p2s"];
+
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "PressToShape.Tests." + Guid.NewGuid().ToString("N"));
 
     public void Dispose()
@@ -44,7 +51,7 @@ public sealed class DocumentFileServiceTests : IDisposable
             State = new EditorState(Document.Create("Layer 1"));
             Session = new DocumentSession(State);
             Recent = new RecentFiles(new MemorySettingsStore());
-            Service = new DocumentFileService(State, Session, Recent, Files, Dialogs, Messages, Localizer, new FakeTextMeasurer(), () => FitCount++,
+            Service = new DocumentFileService(State, Session, Recent, Files, Dialogs, Messages, Localizer, () => FitCount++,
                 export: new FakeExportDialogs().Services());
         }
 
@@ -86,7 +93,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         Assert.True(ProjectFile.Read(s.Fake.Files["/work/drawing.p2s"]).Succeeded);
         Assert.Equal("/work/drawing.p2s", s.Session.Path);
         Assert.False(s.Session.IsDirty);
-        Assert.Equal(new[] { "/work/drawing.p2s" }, s.Recent.Paths);
+        Assert.Equal(WorkDrawingP2sItems, s.Recent.Paths);
     }
 
     [Fact]
@@ -183,7 +190,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         Assert.Equal("/other/b.p2s", s.Session.Path);
         Assert.Empty(ProjectFile.Read(s.Fake.Files["/work/a.p2s"]).Document!.Layers[0].Shapes);
         Assert.Equal(2, ProjectFile.Read(s.Fake.Files["/other/b.p2s"]).Document!.Layers[0].Shapes.Length);
-        Assert.Equal(new[] { "/other/b.p2s", "/work/a.p2s" }, s.Recent.Paths);
+        Assert.Equal(OtherBP2sWorkItems, s.Recent.Paths);
     }
 
     [Fact]
@@ -311,7 +318,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         Assert.True(s.Fake.Files.ContainsKey("/out/x.SVG"));
         Assert.False(s.Session.IsDirty);
         Assert.Equal("/work/drawing.p2s", s.Session.Path);
-        Assert.Equal(new[] { "/work/drawing.p2s" }, s.Recent.Paths);
+        Assert.Equal(WorkDrawingP2sItems, s.Recent.Paths);
     }
 
     [Fact]
@@ -355,8 +362,8 @@ public sealed class DocumentFileServiceTests : IDisposable
     {
         var s = new Setup();
 
-        Assert.Throws<ArgumentNullException>(() => new DocumentFileService(null!, s.Session, s.Recent, s.Files, s.Dialogs, s.Messages, s.Localizer, new FakeTextMeasurer(), () => { }));
-        Assert.Throws<ArgumentNullException>(() => new DocumentFileService(s.State, s.Session, s.Recent, s.Files, s.Dialogs, s.Messages, s.Localizer, new FakeTextMeasurer(), null!));
+        Assert.Throws<ArgumentNullException>(() => new DocumentFileService(null!, s.Session, s.Recent, s.Files, s.Dialogs, s.Messages, s.Localizer, () => { }));
+        Assert.Throws<ArgumentNullException>(() => new DocumentFileService(s.State, s.Session, s.Recent, s.Files, s.Dialogs, s.Messages, s.Localizer, null!));
     }
 
     [Fact]
@@ -555,7 +562,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         Assert.False(s.Session.IsDirty);
         Assert.Null(s.State.SelectedShapeId);
         Assert.Equal(s.State.Document.Layers[0].Id, s.State.ActiveLayerId);
-        Assert.Equal(new[] { "/work/o.p2s" }, s.Recent.Paths);
+        Assert.Equal(WorkOP2sItems, s.Recent.Paths);
         Assert.Equal(1, s.FitCount);
         Assert.Empty(s.Messages.Errors);
     }
@@ -678,7 +685,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         await s.Service.OpenRecentAsync("/a.p2s");
 
         Assert.Single(s.State.Document.Layers[0].Shapes);
-        Assert.Equal(new[] { "/a.p2s", "/b.p2s" }, s.Recent.Paths);
+        Assert.Equal(AP2sBP2sItems, s.Recent.Paths);
         Assert.Equal("/a.p2s", s.Session.Path);
     }
 
@@ -706,7 +713,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         await s.Service.OpenRecentAsync("/gone.p2s");
 
         Assert.Equal("Could not open “gone.p2s”. The file was not found.", Assert.Single(s.Messages.Errors));
-        Assert.Equal(new[] { "/kept.p2s" }, s.Recent.Paths);
+        Assert.Equal(KeptP2sItems, s.Recent.Paths);
     }
 
     [Fact]
@@ -719,7 +726,7 @@ public sealed class DocumentFileServiceTests : IDisposable
         await s.Service.OpenRecentAsync("/broken.p2s");
 
         Assert.Single(s.Messages.Errors);
-        Assert.Equal(new[] { "/broken.p2s" }, s.Recent.Paths);
+        Assert.Equal(BrokenP2sItems, s.Recent.Paths);
     }
 
     [Fact]
@@ -751,7 +758,7 @@ public sealed class DocumentFileServiceTests : IDisposable
 
         Assert.Equal(2, reader.State.Document.Layers[0].Shapes.Length);
         Assert.Equal(writer.State.Document.Layers[0].Shapes[1].Id, reader.State.Document.Layers[0].Shapes[1].Id);
-        Assert.Equal(new[] { "round.p2s" }, Directory.GetFiles(_folder).Select(Path.GetFileName).ToArray());
+        Assert.Equal(RoundP2sItems, Directory.GetFiles(_folder).Select(Path.GetFileName).ToArray());
         Assert.False(reader.Session.IsDirty);
     }
 

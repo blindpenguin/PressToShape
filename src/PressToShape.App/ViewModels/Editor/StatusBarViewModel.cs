@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -105,6 +106,7 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
     public string SelectionSummary => SelectionSummaryText.Format(Localizer, _state.SelectedCount);
 
     /// <summary>Path length of the selection, for example "Path length: 2,480.6 px". Empty until selections exist.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Bound from XAML, which needs an instance member.")]
     public string PathLengthText => string.Empty;
 
     public bool ShowPathLength => _state.HasSelection && PathLengthText.Length > 0;

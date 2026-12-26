@@ -96,7 +96,7 @@ internal sealed class IndexReader
         return manifest;
     }
 
-    private IReadOnlyList<NameEntry> ReadNames()
+    private List<NameEntry> ReadNames()
     {
         _ = Manifest;
         var bytes = _source.Read(IndexLayout.NamesPath) ?? throw Missing(IndexLayout.NamesPath);

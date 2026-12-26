@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -7,6 +8,7 @@ using PressToShape.Core.Shapes;
 namespace PressToShape.Core.Documents;
 
 /// <summary>The rules a document's layers must follow. A broken value never becomes a document.</summary>
+[SuppressMessage("Usage", "CA2208:Instantiate argument exceptions correctly", Justification = "The parameter name tells which property of the document is invalid.")]
 internal static class DocumentValidation
 {
     /// <summary>The most sources a mirror may have.</summary>

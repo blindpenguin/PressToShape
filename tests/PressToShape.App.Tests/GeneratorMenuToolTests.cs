@@ -1,6 +1,5 @@
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.Workspace;
-using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 using Xunit;
 

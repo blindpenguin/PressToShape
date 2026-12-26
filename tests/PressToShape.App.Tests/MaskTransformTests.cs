@@ -23,7 +23,7 @@ public class MaskTransformTests
         return document with { Layers = [document.Layers[0] with { Shapes = [shape] }] };
     }
 
-    private Guid[] Targets(Shape top, Guid selected) =>
+    private static Guid[] Targets(Shape top, Guid selected) =>
         [.. SelectionQueries.SelectedTransformLeaves(With(top), [selected]).Select(shape => shape.Id)];
 
     [Fact]

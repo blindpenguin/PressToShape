@@ -1,3 +1,4 @@
+using PressToShape.CodeIndex.Tests.Avalonia;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using PressToShape.CodeIndex.Output;
 using PressToShape.CodeIndex.Query;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Chain;
 
 public class IndexViewTests
 {

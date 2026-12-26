@@ -7,11 +7,11 @@ Class: `PressToShape.App.Views.Desktop.DesktopShellView`.
 
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellFocusTests.cs:25)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellHelpKeyTests.cs:21)
-- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:23)
-- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:23)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:22)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:22)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DesktopShellRulerKeyTests.cs:18)
-- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:27)
-- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:41)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:26)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:40)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:1)
 
 ## Bindings

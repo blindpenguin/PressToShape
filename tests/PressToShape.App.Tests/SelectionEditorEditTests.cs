@@ -1,15 +1,15 @@
 using System;
 using System.Linq;
 using PressToShape.App.Workspace;
-using PressToShape.Core.Documents;
 using PressToShape.Core.History;
-using PressToShape.Core.Shapes;
 using Xunit;
 
 namespace PressToShape.App.Tests;
 
 public class SelectionEditorEditTests
 {
+    private static readonly double[] Values10210 = [1.0, 21.0];
+
     private static (EditorState State, SelectionEditor Editor, Guid[] Ids) Create(int count = 2)
     {
         var state = new EditorState();
@@ -29,7 +29,7 @@ public class SelectionEditorEditTests
 
         Assert.Equal(steps + 1, state.History.Steps.Count);
         Assert.Equal(HistoryStepType.NudgeShapes, state.History.Steps[^1]);
-        Assert.Equal(new[] { 1.0, 21.0 }, ids.Select(id => X(state, id)));
+        Assert.Equal(Values10210, ids.Select(id => X(state, id)));
         Assert.Equal(ids, state.SelectedShapeIds);
     }
 

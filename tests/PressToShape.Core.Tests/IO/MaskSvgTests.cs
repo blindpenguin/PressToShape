@@ -61,7 +61,7 @@ public class MaskSvgTests
 
         var svg = Export(Masked(new MaskSettings(), Box(), inner));
 
-        var ids = svg.Descendants().Select(e => (string?)e.Attribute("id")).Where(id => id?.StartsWith("mask-") == true).ToList();
+        var ids = svg.Descendants().Select(e => (string?)e.Attribute("id")).Where(id => id?.StartsWith("mask-", System.StringComparison.Ordinal) == true).ToList();
         Assert.Equal(2, ids.Distinct().Count());
         Assert.Equal(2, ids.Count);
         Assert.Single(svg.Descendants(Svg + "mask"));

@@ -32,7 +32,7 @@ _(no documentation)_
 
 `public class ActionsPanelViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs:12-149`
+Source: `tests/PressToShape.App.Tests/ActionsPanelViewModelTests.cs:13-150`
 
 _(no documentation)_
 
@@ -104,7 +104,7 @@ _(no documentation)_
 
 `public class AppArchitectureTests`
 
-Source: `tests/PressToShape.App.Tests/AppArchitectureTests.cs:11-61`
+Source: `tests/PressToShape.App.Tests/AppArchitectureTests.cs:10-60`
 
 _(no documentation)_
 
@@ -151,7 +151,7 @@ _(no documentation)_
 
 `public class AppearanceEditorTests`
 
-Source: `tests/PressToShape.App.Tests/AppearanceEditorTests.cs:13-157`
+Source: `tests/PressToShape.App.Tests/AppearanceEditorTests.cs:12-156`
 
 _(no documentation)_
 
@@ -171,7 +171,7 @@ _(no documentation)_
 
 `public class AppearanceWidthTests`
 
-Source: `tests/PressToShape.App.Tests/AppearanceWidthTests.cs:9-59`
+Source: `tests/PressToShape.App.Tests/AppearanceWidthTests.cs:8-58`
 
 _(no documentation)_
 
@@ -186,7 +186,7 @@ _(no documentation)_
 
 `public class AutosaveControllerTests`
 
-Source: `tests/PressToShape.App.Tests/AutosaveControllerTests.cs:13-181`
+Source: `tests/PressToShape.App.Tests/AutosaveControllerTests.cs:13-182`
 
 _(no documentation)_
 
@@ -329,7 +329,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:19-77`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:18-76`
 
 _(no documentation)_
 
@@ -376,7 +376,7 @@ _(no documentation)_
 
 `public class CanvasAreaViewModelDoubleTapTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelDoubleTapTests.cs:12-182`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelDoubleTapTests.cs:11-181`
 
 _(no documentation)_
 
@@ -416,7 +416,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewModelGuideTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelGuideTests.cs:12-280`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelGuideTests.cs:10-278`
 
 _(no documentation)_
 
@@ -571,7 +571,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewModelSnapNudgeTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSnapNudgeTests.cs:12-152`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSnapNudgeTests.cs:11-151`
 
 _(no documentation)_
 
@@ -749,7 +749,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:10-229`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:9-228`
 
 _(no documentation)_
 
@@ -867,7 +867,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionGuideTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionGuideTests.cs:11-294`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionGuideTests.cs:9-292`
 
 _(no documentation)_
 
@@ -895,7 +895,7 @@ _(no documentation)_
 
 `public class CanvasInteractionLiveShapeTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionLiveShapeTests.cs:11-158`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionLiveShapeTests.cs:10-157`
 
 _(no documentation)_
 
@@ -957,7 +957,7 @@ _(no documentation)_
 
 `public class CanvasInteractionNodeSelectTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionNodeSelectTests.cs:11-365`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionNodeSelectTests.cs:10-364`
 
 _(no documentation)_
 
@@ -1129,7 +1129,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionSmartLabelTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionSmartLabelTests.cs:10-176`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionSmartLabelTests.cs:9-175`
 
 _(no documentation)_
 
@@ -1257,7 +1257,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionSnapMoveTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionSnapMoveTests.cs:11-262`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionSnapMoveTests.cs:10-261`
 
 _(no documentation)_
 
@@ -1480,7 +1480,7 @@ _(no documentation)_
 
 `public class CanvasInteractionTextTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionTextTests.cs:12-495`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionTextTests.cs:11-494`
 
 _(no documentation)_
 
@@ -1538,7 +1538,7 @@ _(no documentation)_
 
 `public class CanvasInteractionWidthTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionWidthTests.cs:11-163`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionWidthTests.cs:10-162`
 
 _(no documentation)_
 
@@ -1689,7 +1689,7 @@ _(no documentation)_
 
 `public class CanvasSceneTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasSceneTests.cs:10-257`
+Source: `tests/PressToShape.App.Tests/CanvasSceneTests.cs:10-261`
 
 _(no documentation)_
 
@@ -1777,7 +1777,7 @@ _(no documentation)_
 
 `public class ColorEditorViewTests`
 
-Source: `tests/PressToShape.App.Tests/ColorEditorViewTests.cs:16-79`
+Source: `tests/PressToShape.App.Tests/ColorEditorViewTests.cs:15-78`
 
 _(no documentation)_
 
@@ -1847,7 +1847,7 @@ _(no documentation)_
 
 `public sealed class CommandRunnerTests`
 
-Source: `tests/PressToShape.App.Tests/CommandRunnerTests.cs:12-98`
+Source: `tests/PressToShape.App.Tests/CommandRunnerTests.cs:11-97`
 
 _(no documentation)_
 
@@ -1903,7 +1903,7 @@ _(no documentation)_
 
 `public class CountStepperTests`
 
-Source: `tests/PressToShape.App.Tests/CountStepperTests.cs:11-163`
+Source: `tests/PressToShape.App.Tests/CountStepperTests.cs:10-162`
 
 _(no documentation)_
 
@@ -2046,7 +2046,7 @@ _(no documentation)_
 
 `public sealed class DefaultPathCollection`
 
-Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:10-14`
+Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:11-16`
 
 _(no documentation)_
 
@@ -2058,7 +2058,7 @@ _(no documentation)_
 
 `public sealed class DefaultPathTests`
 
-Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:16-40`
+Source: `tests/PressToShape.App.Tests/DefaultPathTests.cs:18-42`
 
 _(no documentation)_
 
@@ -2111,7 +2111,7 @@ _(no documentation)_
 
 `public class DesktopShellHelpTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellHelpTests.cs:11-66`
+Source: `tests/PressToShape.App.Tests/DesktopShellHelpTests.cs:10-65`
 
 _(no documentation)_
 
@@ -2126,7 +2126,7 @@ _(no documentation)_
 
 `public class DesktopShellKeyBindingTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:17-162`
+Source: `tests/PressToShape.App.Tests/DesktopShellKeyBindingTests.cs:16-161`
 
 _(no documentation)_
 
@@ -2144,7 +2144,7 @@ _(no documentation)_
 
 `public sealed class DesktopShellPanelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:17-153`
+Source: `tests/PressToShape.App.Tests/DesktopShellPanelTests.cs:16-152`
 
 _(no documentation)_
 
@@ -2173,7 +2173,7 @@ _(no documentation)_
 
 `public class DesktopShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-970`
+Source: `tests/PressToShape.App.Tests/DesktopShellViewModelTests.cs:13-975`
 
 _(no documentation)_
 
@@ -2272,7 +2272,7 @@ _(no documentation)_
 
 `public class DocumentCanvasControlClipGroupTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentCanvasControlClipGroupTests.cs:15-117`
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlClipGroupTests.cs:15-115`
 
 _(no documentation)_
 
@@ -2421,7 +2421,7 @@ _(no documentation)_
 
 `public sealed class DocumentCanvasControlSmartTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentCanvasControlSmartTests.cs:14-117`
+Source: `tests/PressToShape.App.Tests/DocumentCanvasControlSmartTests.cs:14-119`
 
 _(no documentation)_
 
@@ -2481,7 +2481,7 @@ _(no documentation)_
 
 `public sealed class DocumentFileServiceNewTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceNewTests.cs:15-309`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceNewTests.cs:14-307`
 
 _(no documentation)_
 
@@ -2506,7 +2506,7 @@ _(no documentation)_
 
 `public sealed class DocumentFileServiceReleaseTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceReleaseTests.cs:15-236`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceReleaseTests.cs:11-232`
 
 _(no documentation)_
 
@@ -2532,7 +2532,7 @@ _(no documentation)_
 
 `public class DocumentFileServiceRestoreTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceRestoreTests.cs:12-106`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceRestoreTests.cs:10-104`
 
 _(no documentation)_
 
@@ -2549,7 +2549,7 @@ _(no documentation)_
 
 `public sealed class DocumentFileServiceTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/DocumentFileServiceTests.cs:19-820`
+Source: `tests/PressToShape.App.Tests/DocumentFileServiceTests.cs:18-827`
 
 _(no documentation)_
 
@@ -2668,7 +2668,7 @@ _(no documentation)_
 
 `public class DocumentSettingsViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/DocumentSettingsViewModelTests.cs:9-123`
+Source: `tests/PressToShape.App.Tests/DocumentSettingsViewModelTests.cs:7-121`
 
 _(no documentation)_
 
@@ -2772,7 +2772,7 @@ _(no documentation)_
 
 `public sealed class EditorShellTransformCommandsTests`
 
-Source: `tests/PressToShape.App.Tests/EditorShellTransformCommandsTests.cs:14-185`
+Source: `tests/PressToShape.App.Tests/EditorShellTransformCommandsTests.cs:13-184`
 
 _(no documentation)_
 
@@ -2838,7 +2838,7 @@ _(no documentation)_
 
 `public class EditorStateActiveLayerTests`
 
-Source: `tests/PressToShape.App.Tests/EditorStateActiveLayerTests.cs:10-114`
+Source: `tests/PressToShape.App.Tests/EditorStateActiveLayerTests.cs:9-113`
 
 _(no documentation)_
 
@@ -2914,7 +2914,7 @@ _(no documentation)_
 
 `public sealed class EditorStateNumberingTests`
 
-Source: `tests/PressToShape.App.Tests/EditorStateNumberingTests.cs:11-54`
+Source: `tests/PressToShape.App.Tests/EditorStateNumberingTests.cs:10-53`
 
 _(no documentation)_
 
@@ -2986,7 +2986,7 @@ _(no documentation)_
 
 `public sealed class EditorStateSnapTests`
 
-Source: `tests/PressToShape.App.Tests/EditorStateSnapTests.cs:9-115`
+Source: `tests/PressToShape.App.Tests/EditorStateSnapTests.cs:8-114`
 
 _(no documentation)_
 
@@ -3087,7 +3087,7 @@ _(no documentation)_
 
 `public class ExportServiceTests`
 
-Source: `tests/PressToShape.App.Tests/ExportServiceTests.cs:13-111`
+Source: `tests/PressToShape.App.Tests/ExportServiceTests.cs:12-110`
 
 _(no documentation)_
 
@@ -3574,7 +3574,7 @@ Records the addresses instead of opening a browser.
 
 `public class GalleryImageImportTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryImageImportTests.cs:14-67`
+Source: `tests/PressToShape.App.Tests/GalleryImageImportTests.cs:13-66`
 
 _(no documentation)_
 
@@ -3588,7 +3588,7 @@ _(no documentation)_
 
 `public class GalleryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryViewModelTests.cs:17-222`
+Source: `tests/PressToShape.App.Tests/GalleryViewModelTests.cs:15-220`
 
 _(no documentation)_
 
@@ -3613,7 +3613,7 @@ _(no documentation)_
 
 `public class GalleryViewTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryViewTests.cs:20-136`
+Source: `tests/PressToShape.App.Tests/GalleryViewTests.cs:18-134`
 
 _(no documentation)_
 
@@ -3687,7 +3687,7 @@ _(no documentation)_
 
 `public class GeneratorCopyDragTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorCopyDragTests.cs:11-149`
+Source: `tests/PressToShape.App.Tests/GeneratorCopyDragTests.cs:10-148`
 
 _(no documentation)_
 
@@ -3758,7 +3758,7 @@ _(no documentation)_
 
 `public class GeneratorEditorTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:14-160`
+Source: `tests/PressToShape.App.Tests/GeneratorEditorTests.cs:13-159`
 
 _(no documentation)_
 
@@ -3838,7 +3838,7 @@ _(no documentation)_
 
 `public class GeneratorMenuTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorMenuTests.cs:11-41`
+Source: `tests/PressToShape.App.Tests/GeneratorMenuTests.cs:8-38`
 
 _(no documentation)_
 
@@ -3851,7 +3851,7 @@ _(no documentation)_
 
 `public class GeneratorMenuToolTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorMenuToolTests.cs:9-30`
+Source: `tests/PressToShape.App.Tests/GeneratorMenuToolTests.cs:8-29`
 
 _(no documentation)_
 
@@ -3897,7 +3897,7 @@ _(no documentation)_
 
 `public class GeneratorSourceEditingTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorSourceEditingTests.cs:10-51`
+Source: `tests/PressToShape.App.Tests/GeneratorSourceEditingTests.cs:9-50`
 
 _(no documentation)_
 
@@ -3910,7 +3910,7 @@ _(no documentation)_
 
 `public class GeneratorTransformTests`
 
-Source: `tests/PressToShape.App.Tests/GeneratorTransformTests.cs:11-78`
+Source: `tests/PressToShape.App.Tests/GeneratorTransformTests.cs:10-77`
 
 _(no documentation)_
 
@@ -3944,7 +3944,7 @@ _(no documentation)_
 
 `public class GlyphOutlinesTests`
 
-Source: `tests/PressToShape.App.Tests/GlyphOutlinesTests.cs:12-202`
+Source: `tests/PressToShape.App.Tests/GlyphOutlinesTests.cs:11-201`
 
 _(no documentation)_
 
@@ -3968,7 +3968,7 @@ _(no documentation)_
 
 `public class GlyphRunAdvanceTests`
 
-Source: `tests/PressToShape.App.Tests/GlyphRunAdvanceTests.cs:13-63`
+Source: `tests/PressToShape.App.Tests/GlyphRunAdvanceTests.cs:12-62`
 
 _(no documentation)_
 
@@ -3984,7 +3984,7 @@ _(no documentation)_
 
 `public class GradientColorFieldTests`
 
-Source: `tests/PressToShape.App.Tests/GradientColorFieldTests.cs:8-37`
+Source: `tests/PressToShape.App.Tests/GradientColorFieldTests.cs:7-36`
 
 _(no documentation)_
 
@@ -3997,7 +3997,7 @@ _(no documentation)_
 
 `public class GradientEyedropperTests`
 
-Source: `tests/PressToShape.App.Tests/GradientEyedropperTests.cs:11-98`
+Source: `tests/PressToShape.App.Tests/GradientEyedropperTests.cs:10-97`
 
 _(no documentation)_
 
@@ -4073,7 +4073,7 @@ _(no documentation)_
 
 `public class GradientViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/GradientViewModelTests.cs:12-131`
+Source: `tests/PressToShape.App.Tests/GradientViewModelTests.cs:10-129`
 
 _(no documentation)_
 
@@ -4152,7 +4152,7 @@ _(no documentation)_
 
 `public class HeadProjectReferenceTests`
 
-Source: `tests/PressToShape.App.Tests/HeadProjectReferenceTests.cs:9-49`
+Source: `tests/PressToShape.App.Tests/HeadProjectReferenceTests.cs:9-52`
 
 _(no documentation)_
 
@@ -4166,7 +4166,7 @@ _(no documentation)_
 
 `internal static class HeadlessUi`
 
-Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:40-79`
+Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:39-78`
 
 Runs code on the one thread that owns the headless Avalonia platform. Avalonia must be used from a single thread, xUnit v2 uses many. The test classes that use it belong to the collection PressToShape.App.Tests.HeadlessUi.CollectionName, so they run one after the other: a test that lets the dispatcher run its jobs (to lay out a window) would otherwise also run the jobs of a test of another class, in the middle of its own steps.
 
@@ -4180,7 +4180,7 @@ Runs code on the one thread that owns the headless Avalonia platform. Avalonia m
 
 `internal sealed class HeadlessUiApp : Application`
 
-Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:19-33`
+Source: `tests/PressToShape.App.Tests/HeadlessUi.cs:18-32`
 
 The application of the headless UI tests: the real theme and control styles, but not the real startup, which would read and write the user's settings file. Avalonia's xUnit integration needs xunit v3, so the tests use PressToShape.App.Tests.HeadlessUi.Run``1 instead.
 
@@ -4207,7 +4207,7 @@ _(no documentation)_
 
 `public class HistoryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-250`
+Source: `tests/PressToShape.App.Tests/HistoryViewModelTests.cs:13-259`
 
 _(no documentation)_
 
@@ -4245,7 +4245,7 @@ _(no documentation)_
 
 `public class ImageEditingTests`
 
-Source: `tests/PressToShape.App.Tests/ImageEditingTests.cs:13-121`
+Source: `tests/PressToShape.App.Tests/ImageEditingTests.cs:12-120`
 
 _(no documentation)_
 
@@ -4285,7 +4285,7 @@ _(no documentation)_
 
 `public class IncomingPicturesTests`
 
-Source: `tests/PressToShape.App.Tests/IncomingPicturesTests.cs:14-104`
+Source: `tests/PressToShape.App.Tests/IncomingPicturesTests.cs:13-103`
 
 _(no documentation)_
 
@@ -4302,7 +4302,7 @@ _(no documentation)_
 
 `public class InspectorViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:9-140`
+Source: `tests/PressToShape.App.Tests/InspectorViewModelTests.cs:8-141`
 
 _(no documentation)_
 
@@ -4436,7 +4436,7 @@ _(no documentation)_
 
 `public class LayersViewLayerTests`
 
-Source: `tests/PressToShape.App.Tests/LayersViewLayerTests.cs:22-159`
+Source: `tests/PressToShape.App.Tests/LayersViewLayerTests.cs:20-159`
 
 _(no documentation)_
 
@@ -4555,7 +4555,7 @@ _(no documentation)_
 
 `public class LayersViewTests`
 
-Source: `tests/PressToShape.App.Tests/LayersViewTests.cs:24-165`
+Source: `tests/PressToShape.App.Tests/LayersViewTests.cs:22-163`
 
 _(no documentation)_
 
@@ -4607,7 +4607,7 @@ _(no documentation)_
 
 `public class LiveShapeCanvasTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:21-106`
+Source: `tests/PressToShape.App.Tests/LiveShapeCanvasTests.cs:20-105`
 
 _(no documentation)_
 
@@ -4675,7 +4675,7 @@ _(no documentation)_
 
 `public class LiveShapeMenuTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:13-92`
+Source: `tests/PressToShape.App.Tests/LiveShapeMenuTests.cs:10-89`
 
 _(no documentation)_
 
@@ -4717,7 +4717,7 @@ _(no documentation)_
 
 `public class LiveShapeTurnsTests`
 
-Source: `tests/PressToShape.App.Tests/LiveShapeTurnsTests.cs:10-74`
+Source: `tests/PressToShape.App.Tests/LiveShapeTurnsTests.cs:9-73`
 
 _(no documentation)_
 
@@ -4751,7 +4751,7 @@ _(no documentation)_
 
 `public sealed class LocalFileStoreTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/LocalFileStoreTests.cs:10-206`
+Source: `tests/PressToShape.App.Tests/LocalFileStoreTests.cs:10-208`
 
 _(no documentation)_
 
@@ -5009,7 +5009,7 @@ Settings kept in memory.
 
 `public sealed class MenuBarSmartTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:9-126`
+Source: `tests/PressToShape.App.Tests/MenuBarSmartTests.cs:8-125`
 
 _(no documentation)_
 
@@ -5028,7 +5028,7 @@ _(no documentation)_
 
 `public sealed class MenuBarSnapTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarSnapTests.cs:9-110`
+Source: `tests/PressToShape.App.Tests/MenuBarSnapTests.cs:8-109`
 
 _(no documentation)_
 
@@ -5046,7 +5046,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:13-777`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTests.cs:12-776`
 
 _(no documentation)_
 
@@ -5103,7 +5103,7 @@ _(no documentation)_
 
 `public class MenuBarViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:12-106`
+Source: `tests/PressToShape.App.Tests/MenuBarViewModelTransformTests.cs:10-103`
 
 _(no documentation)_
 
@@ -5169,7 +5169,7 @@ _(no documentation)_
 
 `public class MessageDialogViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-153`
+Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-159`
 
 _(no documentation)_
 
@@ -5191,7 +5191,7 @@ _(no documentation)_
 
 `public class MirrorCanvasRenderTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorCanvasRenderTests.cs:14-32`
+Source: `tests/PressToShape.App.Tests/MirrorCanvasRenderTests.cs:13-31`
 
 _(no documentation)_
 
@@ -5232,7 +5232,7 @@ _(no documentation)_
 
 `public class MirrorEditorTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorEditorTests.cs:12-149`
+Source: `tests/PressToShape.App.Tests/MirrorEditorTests.cs:10-147`
 
 _(no documentation)_
 
@@ -5311,7 +5311,7 @@ _(no documentation)_
 
 `public class MirrorMenuTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorMenuTests.cs:9-54`
+Source: `tests/PressToShape.App.Tests/MirrorMenuTests.cs:8-53`
 
 _(no documentation)_
 
@@ -5354,7 +5354,7 @@ _(no documentation)_
 
 `public class MirrorSceneTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorSceneTests.cs:10-57`
+Source: `tests/PressToShape.App.Tests/MirrorSceneTests.cs:9-56`
 
 _(no documentation)_
 
@@ -5369,7 +5369,7 @@ _(no documentation)_
 
 `public class MirrorSelectionTests`
 
-Source: `tests/PressToShape.App.Tests/MirrorSelectionTests.cs:8-50`
+Source: `tests/PressToShape.App.Tests/MirrorSelectionTests.cs:7-49`
 
 _(no documentation)_
 
@@ -5427,7 +5427,7 @@ _(no documentation)_
 
 `public sealed class NewDocumentDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:17-182`
+Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:16-181`
 
 _(no documentation)_
 
@@ -5508,7 +5508,7 @@ _(no documentation)_
 
 `public sealed class NewDocumentWindowTests`
 
-Source: `tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:13-84`
+Source: `tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:12-83`
 
 _(no documentation)_
 
@@ -5538,7 +5538,7 @@ _(no documentation)_
 
 `public class NodeEditorTests`
 
-Source: `tests/PressToShape.App.Tests/NodeEditorTests.cs:12-532`
+Source: `tests/PressToShape.App.Tests/NodeEditorTests.cs:10-530`
 
 _(no documentation)_
 
@@ -5648,7 +5648,7 @@ _(no documentation)_
 
 `public class NumberFieldViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/NumberFieldViewModelTests.cs:9-243`
+Source: `tests/PressToShape.App.Tests/NumberFieldViewModelTests.cs:9-246`
 
 _(no documentation)_
 
@@ -5688,7 +5688,7 @@ _(no documentation)_
 
 `public class ObjectCommandsTests`
 
-Source: `tests/PressToShape.App.Tests/ObjectCommandsTests.cs:13-225`
+Source: `tests/PressToShape.App.Tests/ObjectCommandsTests.cs:11-223`
 
 _(no documentation)_
 
@@ -5746,7 +5746,7 @@ _(no documentation)_
 
 `public sealed class OffArtboardDrawingTests`
 
-Source: `tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:18-58`
+Source: `tests/PressToShape.App.Tests/OffArtboardDrawingTests.cs:17-57`
 
 _(no documentation)_
 
@@ -5772,7 +5772,7 @@ _(no documentation)_
 
 `public sealed class OpenSettingsCommandTests`
 
-Source: `tests/PressToShape.App.Tests/OpenSettingsCommandTests.cs:11-118`
+Source: `tests/PressToShape.App.Tests/OpenSettingsCommandTests.cs:10-117`
 
 _(no documentation)_
 
@@ -5803,7 +5803,7 @@ _(no documentation)_
 
 `public class OverlayMessageDialogsTests`
 
-Source: `tests/PressToShape.App.Tests/OverlayMessageDialogsTests.cs:10-124`
+Source: `tests/PressToShape.App.Tests/OverlayMessageDialogsTests.cs:10-127`
 
 _(no documentation)_
 
@@ -5823,7 +5823,7 @@ _(no documentation)_
 
 `public class PaletteCommandsTests`
 
-Source: `tests/PressToShape.App.Tests/PaletteCommandsTests.cs:10-35`
+Source: `tests/PressToShape.App.Tests/PaletteCommandsTests.cs:9-34`
 
 _(no documentation)_
 
@@ -5927,7 +5927,7 @@ _(no documentation)_
 
 `public class PalettesSettingsPageViewTests`
 
-Source: `tests/PressToShape.App.Tests/PalettesSettingsPageViewTests.cs:17-67`
+Source: `tests/PressToShape.App.Tests/PalettesSettingsPageViewTests.cs:15-65`
 
 _(no documentation)_
 
@@ -6030,7 +6030,7 @@ _(no documentation)_
 
 `public class PathEditorConvertReverseTests`
 
-Source: `tests/PressToShape.App.Tests/PathEditorConvertReverseTests.cs:11-188`
+Source: `tests/PressToShape.App.Tests/PathEditorConvertReverseTests.cs:10-187`
 
 _(no documentation)_
 
@@ -6150,7 +6150,7 @@ _(no documentation)_
 
 `public class PenDrawingTests`
 
-Source: `tests/PressToShape.App.Tests/PenDrawingTests.cs:8-460`
+Source: `tests/PressToShape.App.Tests/PenDrawingTests.cs:8-462`
 
 _(no documentation)_
 
@@ -6255,7 +6255,7 @@ _(no documentation)_
 
 `public class PropertiesOpacitySliderTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesOpacitySliderTests.cs:11-95`
+Source: `tests/PressToShape.App.Tests/PropertiesOpacitySliderTests.cs:9-93`
 
 _(no documentation)_
 
@@ -6293,7 +6293,7 @@ _(no documentation)_
 
 `public class PropertiesTextTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesTextTests.cs:14-406`
+Source: `tests/PressToShape.App.Tests/PropertiesTextTests.cs:13-405`
 
 _(no documentation)_
 
@@ -6347,7 +6347,7 @@ _(no documentation)_
 
 `public class PropertiesViewCornersTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewCornersTests.cs:18-133`
+Source: `tests/PressToShape.App.Tests/PropertiesViewCornersTests.cs:17-132`
 
 _(no documentation)_
 
@@ -6495,7 +6495,7 @@ _(no documentation)_
 
 `public class PropertiesViewModelPathTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelPathTests.cs:12-282`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelPathTests.cs:10-280`
 
 _(no documentation)_
 
@@ -6524,7 +6524,7 @@ _(no documentation)_
 
 `public class PropertiesViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:14-1012`
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelTests.cs:13-1011`
 
 _(no documentation)_
 
@@ -6615,7 +6615,7 @@ _(no documentation)_
 
 `public class PropertiesViewNodeTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewNodeTests.cs:17-205`
+Source: `tests/PressToShape.App.Tests/PropertiesViewNodeTests.cs:16-207`
 
 _(no documentation)_
 
@@ -6647,7 +6647,7 @@ _(no documentation)_
 
 `public class PropertiesViewPathOperationsTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewPathOperationsTests.cs:16-240`
+Source: `tests/PressToShape.App.Tests/PropertiesViewPathOperationsTests.cs:16-242`
 
 _(no documentation)_
 
@@ -6668,7 +6668,7 @@ _(no documentation)_
 
 `public class PropertiesViewPathTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewPathTests.cs:16-119`
+Source: `tests/PressToShape.App.Tests/PropertiesViewPathTests.cs:16-121`
 
 _(no documentation)_
 
@@ -6683,7 +6683,7 @@ _(no documentation)_
 
 `public class PropertiesViewTextTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewTextTests.cs:20-210`
+Source: `tests/PressToShape.App.Tests/PropertiesViewTextTests.cs:19-213`
 
 _(no documentation)_
 
@@ -6705,7 +6705,7 @@ _(no documentation)_
 
 `public class PropertiesViewTransformTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewTransformTests.cs:18-117`
+Source: `tests/PressToShape.App.Tests/PropertiesViewTransformTests.cs:17-118`
 
 _(no documentation)_
 
@@ -6719,7 +6719,7 @@ _(no documentation)_
 
 `public class PropertiesWidthTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesWidthTests.cs:17-121`
+Source: `tests/PressToShape.App.Tests/PropertiesWidthTests.cs:17-123`
 
 _(no documentation)_
 
@@ -6789,7 +6789,7 @@ _(no documentation)_
 
 `public sealed class RecentFilesTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/RecentFilesTests.cs:12-297`
+Source: `tests/PressToShape.App.Tests/RecentFilesTests.cs:12-302`
 
 _(no documentation)_
 
@@ -6937,7 +6937,7 @@ _(no documentation)_
 
 `public class RingMenuContentTests`
 
-Source: `tests/PressToShape.App.Tests/RingMenuContentTests.cs:12-113`
+Source: `tests/PressToShape.App.Tests/RingMenuContentTests.cs:11-112`
 
 _(no documentation)_
 
@@ -7039,7 +7039,7 @@ _(no documentation)_
 
 `public class RulerTicksTests`
 
-Source: `tests/PressToShape.App.Tests/RulerTicksTests.cs:7-111`
+Source: `tests/PressToShape.App.Tests/RulerTicksTests.cs:7-113`
 
 _(no documentation)_
 
@@ -7059,7 +7059,7 @@ _(no documentation)_
 
 `public class SelectionAlignmentTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionAlignmentTests.cs:9-144`
+Source: `tests/PressToShape.App.Tests/SelectionAlignmentTests.cs:9-147`
 
 _(no documentation)_
 
@@ -7083,7 +7083,7 @@ _(no documentation)_
 
 `public class SelectionAndPropertiesIntegrationTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionAndPropertiesIntegrationTests.cs:21-326`
+Source: `tests/PressToShape.App.Tests/SelectionAndPropertiesIntegrationTests.cs:19-328`
 
 Selection, handles, properties, clipboard and history working together through the shell, the way a user drives them.
 
@@ -7128,7 +7128,7 @@ _(no documentation)_
 
 `public class SelectionEditorEditTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionEditorEditTests.cs:11-185`
+Source: `tests/PressToShape.App.Tests/SelectionEditorEditTests.cs:9-185`
 
 _(no documentation)_
 
@@ -7152,7 +7152,7 @@ _(no documentation)_
 
 `public class SelectionEditorGroupTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionEditorGroupTests.cs:13-274`
+Source: `tests/PressToShape.App.Tests/SelectionEditorGroupTests.cs:13-276`
 
 _(no documentation)_
 
@@ -7179,7 +7179,7 @@ _(no documentation)_
 
 `public class SelectionEditorTransformTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionEditorTransformTests.cs:13-446`
+Source: `tests/PressToShape.App.Tests/SelectionEditorTransformTests.cs:12-445`
 
 _(no documentation)_
 
@@ -7380,7 +7380,7 @@ _(no documentation)_
 
 `public class SelectionTransformsQuarterTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionTransformsQuarterTests.cs:10-245`
+Source: `tests/PressToShape.App.Tests/SelectionTransformsQuarterTests.cs:9-244`
 
 _(no documentation)_
 
@@ -7403,7 +7403,7 @@ _(no documentation)_
 
 `public class SelectionTransformsTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionTransformsTests.cs:10-537`
+Source: `tests/PressToShape.App.Tests/SelectionTransformsTests.cs:10-529`
 
 _(no documentation)_
 
@@ -7494,7 +7494,7 @@ _(no documentation)_
 
 `public sealed class SettingsDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsDialogHostTests.cs:12-184`
+Source: `tests/PressToShape.App.Tests/SettingsDialogHostTests.cs:11-183`
 
 _(no documentation)_
 
@@ -7515,7 +7515,7 @@ _(no documentation)_
 
 `public sealed class SettingsStoreTests : IDisposable`
 
-Source: `tests/PressToShape.App.Tests/SettingsStoreTests.cs:9-168`
+Source: `tests/PressToShape.App.Tests/SettingsStoreTests.cs:9-170`
 
 _(no documentation)_
 
@@ -7606,7 +7606,7 @@ _(no documentation)_
 
 `public class ShortcutPageTests`
 
-Source: `tests/PressToShape.App.Tests/ShortcutPageTests.cs:14-66`
+Source: `tests/PressToShape.App.Tests/ShortcutPageTests.cs:13-65`
 
 _(no documentation)_
 
@@ -7673,7 +7673,7 @@ _(no documentation)_
 
 `public sealed class SmartSnapSpacingTests`
 
-Source: `tests/PressToShape.App.Tests/SmartSnapSpacingTests.cs:12-140`
+Source: `tests/PressToShape.App.Tests/SmartSnapSpacingTests.cs:12-138`
 
 _(no documentation)_
 
@@ -7791,7 +7791,7 @@ _(no documentation)_
 
 `public sealed class SnapperExtrasTests`
 
-Source: `tests/PressToShape.App.Tests/SnapperExtrasTests.cs:11-218`
+Source: `tests/PressToShape.App.Tests/SnapperExtrasTests.cs:10-217`
 
 _(no documentation)_
 
@@ -7877,7 +7877,7 @@ Finds the translatable texts in the App project, the way a gettext extraction wo
 
 `public sealed class StartDialogTests`
 
-Source: `tests/PressToShape.App.Tests/StartDialogTests.cs:13-117`
+Source: `tests/PressToShape.App.Tests/StartDialogTests.cs:12-116`
 
 _(no documentation)_
 
@@ -7894,7 +7894,7 @@ _(no documentation)_
 
 `public sealed class StatusBarSnapViewTests`
 
-Source: `tests/PressToShape.App.Tests/StatusBarSnapViewTests.cs:17-122`
+Source: `tests/PressToShape.App.Tests/StatusBarSnapViewTests.cs:16-121`
 
 _(no documentation)_
 
@@ -8162,7 +8162,7 @@ _(no documentation)_
 
 `public class TabletStatusBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:26-236`
+Source: `tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:25-237`
 
 _(no documentation)_
 
@@ -8223,7 +8223,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-927`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-930`
 
 _(no documentation)_
 
@@ -8303,7 +8303,7 @@ Helpers that put shapes into the editor state and select them, the way tools wou
 
 `internal sealed class TestShell : EditorShellViewModel`
 
-Source: `tests/PressToShape.App.Tests/TestShell.cs:10-60`
+Source: `tests/PressToShape.App.Tests/TestShell.cs:9-59`
 
 The smallest shell: only what the base class gives every layout, with fake files, dialogs and settings. For testing the parts of a layout.
 
@@ -8349,7 +8349,7 @@ _(no documentation)_
 
 `public class TextEditResultTests`
 
-Source: `tests/PressToShape.App.Tests/TextEditResultTests.cs:11-79`
+Source: `tests/PressToShape.App.Tests/TextEditResultTests.cs:10-78`
 
 _(no documentation)_
 
@@ -8385,7 +8385,7 @@ _(no documentation)_
 
 `public class TextEditorControlTests`
 
-Source: `tests/PressToShape.App.Tests/TextEditorControlTests.cs:17-236`
+Source: `tests/PressToShape.App.Tests/TextEditorControlTests.cs:14-233`
 
 _(no documentation)_
 
@@ -8458,7 +8458,7 @@ _(no documentation)_
 
 `public class ToolGroupViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:9-136`
+Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-135`
 
 _(no documentation)_
 
@@ -8508,7 +8508,7 @@ _(no documentation)_
 
 `public class ToolbarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-190`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTests.cs:10-199`
 
 _(no documentation)_
 
@@ -8531,7 +8531,7 @@ _(no documentation)_
 
 `public class ToolbarViewModelTransformTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewModelTransformTests.cs:9-102`
+Source: `tests/PressToShape.App.Tests/ToolbarViewModelTransformTests.cs:9-104`
 
 _(no documentation)_
 
@@ -8546,7 +8546,7 @@ _(no documentation)_
 
 `public sealed class ToolbarViewTests`
 
-Source: `tests/PressToShape.App.Tests/ToolbarViewTests.cs:15-47`
+Source: `tests/PressToShape.App.Tests/ToolbarViewTests.cs:14-46`
 
 _(no documentation)_
 
@@ -8614,7 +8614,7 @@ _(no documentation)_
 
 `public class TouchSizesTests`
 
-Source: `tests/PressToShape.App.Tests/TouchSizesTests.cs:23-385`
+Source: `tests/PressToShape.App.Tests/TouchSizesTests.cs:23-388`
 
 _(no documentation)_
 
@@ -8643,7 +8643,7 @@ _(no documentation)_
 
 `public class TranslationConsistencyTests`
 
-Source: `tests/PressToShape.App.Tests/TranslationConsistencyTests.cs:14-158`
+Source: `tests/PressToShape.App.Tests/TranslationConsistencyTests.cs:13-157`
 
 Guards the German catalog against the texts in the code. These tests read de.po directly and do not need msgfmt.
 

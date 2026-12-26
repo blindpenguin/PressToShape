@@ -1,3 +1,4 @@
+using PressToShape.CodeIndex.Tests.Xaml;
 using System.Collections.Generic;
 using System.Linq;
 using PressToShape.CodeIndex.Avalonia;
@@ -5,7 +6,7 @@ using PressToShape.CodeIndex.Avalonia.Model;
 using PressToShape.CodeIndex.Extraction;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 public class ControlFactsTests
 {

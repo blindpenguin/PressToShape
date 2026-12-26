@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,7 +51,7 @@ internal static class ViewsPage
         var symbol = view.SymbolOf(viewId)!;
         var xaml = view.Relationships.Where(e => e.Type == RelationshipType.CodeBehind && e.ToId == viewId).Select(e => view.XamlFileOf(e.FromId)).FirstOrDefault(f => f is not null);
         text.Append("### ").Append(symbol.Name).Append("\n\n");
-        text.Append("`").Append(viewId).Append("` at ").Append(symbol.File).Append(':').Append(symbol.StartLine).Append(". ");
+        text.Append('`').Append(viewId).Append("` at ").Append(symbol.File).Append(':').Append(symbol.StartLine).Append(". ");
         text.Append(xaml is null ? "No XAML file." : $"XAML: `{xaml.File}`, {xaml.Bindings.Count} bindings.").Append('\n');
         text.Append(PageText.Summary(symbol.Doc)).Append("\n\n");
 
@@ -66,7 +67,7 @@ internal static class ViewsPage
             var commands = analysis.Commands(link.ViewModelId);
             var tests = analysis.TestsFor([link.ViewModelId]);
             var where = link.File is null ? string.Empty : $" ({link.File}:{link.Line})";
-            text.Append($"- view model `{name}` (`{link.ViewModelId}`), {PageText.Mark(link.Confidence)}: {link.Reason}{where}; {commands.Count} commands, {tests.Count} test classes\n");
+            text.Append(CultureInfo.InvariantCulture, $"- view model `{name}` (`{link.ViewModelId}`), {PageText.Mark(link.Confidence)}: {link.Reason}{where}; {commands.Count} commands, {tests.Count} test classes\n");
         }
 
         text.Append('\n');

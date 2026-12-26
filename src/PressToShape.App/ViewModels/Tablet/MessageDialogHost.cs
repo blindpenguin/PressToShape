@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ namespace PressToShape.App.ViewModels.Tablet;
 /// Shows message dialogs inside the layout, for a platform without windows. The layout shows <see cref="Current"/> over everything else
 /// while it is not <c>null</c>. Only one dialog is shown at a time: a second request waits until the first is closed.
 /// </summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The semaphore lives as long as the layout and never creates a wait handle.")]
 internal sealed partial class MessageDialogHost : ViewModelBase
 {
     private readonly SemaphoreSlim _turn = new(1, 1);

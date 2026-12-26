@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -62,6 +63,7 @@ internal sealed class OperationRelationshipWalker
         }
     }
 
+    [SuppressMessage("Design", "CA1068:CancellationToken parameters must come last", Justification = "The params array has to be last.")]
     private void VisitBodies(ISymbol? owner, SyntaxNode member, Context context, CancellationToken ct, bool signature, params SyntaxNode?[] roots)
     {
         var fromId = owner?.OriginalDefinition.GetDocumentationCommentId();

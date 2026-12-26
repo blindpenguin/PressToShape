@@ -191,7 +191,7 @@ internal sealed class IndexAnalysis
     private HashSet<string> BoundCommandIds() =>
         _view.XamlFiles.SelectMany(f => f.Bindings).Where(b => b.IsCommand && b.TargetId is not null).Select(b => b.TargetId!).ToHashSet(StringComparer.Ordinal);
 
-    private IReadOnlyList<Place> BoundAt(string propertyId) =>
+    private List<Place> BoundAt(string propertyId) =>
         _view.XamlFiles
             .SelectMany(f => f.Bindings.Where(b => b.TargetId == propertyId).Select(b => new Place(b.Id, XamlIds.Describe(b.Id), $"{f.File}:{b.Line}")))
             .OrderBy(p => p.Location, StringComparer.Ordinal)

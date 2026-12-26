@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -27,6 +28,7 @@ internal enum PreviewState
 /// The export dialog: the format, its options and a preview. The size in pixels keeps the proportions of the artboard, with no side larger
 /// than <see cref="MaxSide"/>, and is remembered as a multiple of the artboard's size.
 /// </summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The token source has no timer or wait handle; it is cancelled when the dialog closes.")]
 internal sealed partial class ExportViewModel : LocalizedViewModel
 {
     /// <summary>The largest width or height of a picture in pixels.</summary>

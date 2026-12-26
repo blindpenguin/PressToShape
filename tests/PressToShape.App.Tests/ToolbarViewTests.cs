@@ -5,7 +5,6 @@ using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PressToShape.App.Controls;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.Views.Desktop;
 using Xunit;

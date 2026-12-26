@@ -1,6 +1,5 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia.Headless;
 using Avalonia.Threading;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;

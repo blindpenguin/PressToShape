@@ -12,6 +12,8 @@ namespace PressToShape.App.Tests;
 
 public class SelectionEditorGroupTests
 {
+    private static readonly double[] Values0000 = [0.0, 0.0, 30.0, 10.0, 0.0];
+
     private static readonly Color Red = new(255, 0, 0, 255);
     private static readonly Color Blue = new(0, 0, 255, 255);
 
@@ -29,7 +31,7 @@ public class SelectionEditorGroupTests
         return (state, new SelectionEditor(state, () => new Guid(counter++, 0, 0, new byte[8])));
     }
 
-    private static IReadOnlyList<Shape> Leaves(EditorState state) =>
+    private static List<Shape> Leaves(EditorState state) =>
         state.Document.Layers.SelectMany(layer => layer.Shapes).SelectMany(shape => shape.Leaves()).ToList();
 
     private static Shape Find(EditorState state, Guid id) => state.Document.FindShape(id)!.Shape;
@@ -171,7 +173,7 @@ public class SelectionEditorGroupTests
 
         var values = SelectionValues.From([group])!;
 
-        Assert.Equal(new[] { 0.0, 0.0, 30.0, 10.0, 0.0 }, new[] { values.X, values.Y, values.Width, values.Height, values.Rotation });
+        Assert.Equal(Values0000, new[] { values.X, values.Y, values.Width, values.Height, values.Rotation });
         Assert.False(values.IsSingle);
         Assert.True(values.Fill.IsMixed);
         Assert.False(values.Opacity.IsMixed);

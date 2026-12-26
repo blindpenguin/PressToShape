@@ -9,6 +9,9 @@ namespace PressToShape.App.Tests;
 
 public class OverlayMessageDialogsTests
 {
+    private static readonly string[] CancelItems = ["Cancel"];
+    private static readonly string[] SaveDonTSaveItems = ["Save", "Don't save", "Cancel"];
+
     private readonly MessageDialogHost _host = new();
     private readonly OverlayMessageDialogs _dialogs;
 
@@ -48,7 +51,7 @@ public class OverlayMessageDialogsTests
         var question = PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges(FakeLocalizer.Create(), "plan.p2s");
         var error = PressToShape.App.ViewModels.MessageDialogViewModel.ForError(FakeLocalizer.Create(), "Oops");
 
-        Assert.Equal(new[] { "Cancel" }, question.Buttons.Where(b => b.IsCancel).Select(b => b.Text));
+        Assert.Equal(CancelItems, question.Buttons.Where(b => b.IsCancel).Select(b => b.Text));
         Assert.Single(error.Buttons, b => b.IsCancel);
     }
 
@@ -59,7 +62,7 @@ public class OverlayMessageDialogsTests
 
         Assert.Equal("Unsaved changes", _host.Current!.Title);
         Assert.Equal("“plan.p2s” has unsaved changes. Save them before continuing?", _host.Current.Message);
-        Assert.Equal(new[] { "Save", "Don't save", "Cancel" }, _host.Current.Buttons.Select(b => b.Text));
+        Assert.Equal(SaveDonTSaveItems, _host.Current.Buttons.Select(b => b.Text));
 
         _host.Dismiss();
         await task;

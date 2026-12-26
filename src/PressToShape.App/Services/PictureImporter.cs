@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -102,6 +103,7 @@ internal sealed class PictureImporter : IPictureImporter
         return bitmap;
     }
 
+    [SuppressMessage("Usage", "CA2201:Do not raise reserved exception types", Justification = "Skia returns null when it cannot allocate; the importer handles that as out of memory.")]
     private static byte[]? Encode(SKBitmap decoded, PictureHeader header)
     {
         var scale = Math.Min(1.0, (double)PictureData.MaxSide / Math.Max(decoded.Width, decoded.Height));
@@ -125,6 +127,7 @@ internal sealed class PictureImporter : IPictureImporter
     }
 
     // The picture turned as its EXIF orientation says, or null if it is upright already.
+    [SuppressMessage("Usage", "CA2201:Do not raise reserved exception types", Justification = "Skia returns null when it cannot allocate; the importer handles that as out of memory.")]
     private static SKBitmap? Upright(SKBitmap source, int orientation)
     {
         float width = source.Width;

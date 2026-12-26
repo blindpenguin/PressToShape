@@ -21,6 +21,9 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class TabletViewsTests
 {
+    private static readonly string[] UndoRedoDuplicateDeleteItems = ["Undo", "Redo", "Duplicate", "Delete", "More options"];
+    private static readonly string[] PropertiesLayersHistoryItems = ["Properties", "Layers", "History"];
+
     private const double MinimumTouchTarget = 48;
 
     private static TabletShellViewModel CreateShell(PressToShape.App.Localization.ILocalizer? localizer = null)
@@ -102,7 +105,7 @@ public class TabletViewsTests
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: false);
 
-        foreach (var name in new[] { "Undo", "Redo", "Duplicate", "Delete", "More options" })
+        foreach (var name in UndoRedoDuplicateDeleteItems)
         {
             Assert.NotNull(Named<Button>(view, name));
         }
@@ -214,7 +217,7 @@ public class TabletViewsTests
     {
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolbarView { DataContext = shell.Toolbar }, touch: true);
-        var icons = new[] { "Properties", "Layers", "History" }.Select(n => Named<ToggleButton>(view, n)).ToList();
+        var icons = PropertiesLayersHistoryItems.Select(n => Named<ToggleButton>(view, n)).ToList();
         var lefts = icons.Select(i => i.TranslatePoint(new Point(0, 0), window)!.Value.X).ToList();
         Assert.Equal(lefts.OrderBy(x => x), lefts);
         Assert.All(icons, i => Assert.NotEqual(true, i.IsChecked));

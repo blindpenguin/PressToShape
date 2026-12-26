@@ -91,7 +91,7 @@ internal static class XamlPrinter
     private static void PrintHandlers(IReadOnlyList<XamlHandlerRecord> handlers, Action<string> line) =>
         Section(handlers.Select(h => $"line {h.Line}: {h.Event} = {h.Handler} -> {(h.TargetId is null ? $"unresolved ({h.Reason})" : h.TargetId + " (verified)")}").ToList(), "Event handlers", line);
 
-    private static void Section(IReadOnlyList<string> entries, string title, Action<string> line)
+    private static void Section(List<string> entries, string title, Action<string> line)
     {
         if (entries.Count == 0)
         {

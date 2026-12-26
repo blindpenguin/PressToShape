@@ -21,7 +21,7 @@ The actions panel. The only thing it does itself is to scroll back to the top wh
 
 `public partial class GalleryView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:13-40`
+Source: `src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:11-38`
 
 The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, and the release that ends a long press does not open the drawing.
 
@@ -29,8 +29,8 @@ The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" 
 
 - `internal Button NewButton` _(generated)_ - _(no documentation)_
 - `internal Button ImportButton` _(generated)_ - _(no documentation)_
-- `internal TextBlock EmptyText` _(generated)_ - _(no documentation)_
 - `public GalleryView()` - _(no documentation)_
+- `internal TextBlock EmptyText` _(generated)_ - _(no documentation)_
 - `internal ScrollViewer Scroller` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 

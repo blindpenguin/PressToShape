@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PressToShape.App.Controls;
@@ -26,6 +25,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class TabletStatusBarViewTests
 {
+    private static readonly string[] ZoomOutZoomInItems = ["Zoom out", "Zoom in", "Fit artboard in window"];
+
     private static TabletShellViewModel CreateShell(PressToShape.App.Localization.ILocalizer? localizer = null)
     {
         localizer ??= FakeLocalizer.Create();
@@ -126,7 +127,7 @@ public class TabletStatusBarViewTests
         var shell = CreateShell();
         var (view, window) = Show(new TabletStatusBarView { DataContext = shell.StatusBar }, touch: true);
 
-        foreach (var name in new[] { "Zoom out", "Zoom in", "Fit artboard in window" })
+        foreach (var name in ZoomOutZoomInItems)
         {
             Assert.NotNull(Named<Button>(view, name));
         }

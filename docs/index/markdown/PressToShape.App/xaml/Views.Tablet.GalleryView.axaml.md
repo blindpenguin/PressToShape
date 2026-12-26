@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.GalleryView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.GalleryViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/GalleryViewTests.cs:52)
+- `T:PressToShape.App.ViewModels.Tablet.GalleryViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/GalleryViewTests.cs:50)
 - `T:PressToShape.App.ViewModels.Tablet.GalleryViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43)
 - `T:PressToShape.App.ViewModels.Tablet.GalleryViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/GalleryView.axaml:1)
 

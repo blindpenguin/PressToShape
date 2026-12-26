@@ -5,7 +5,7 @@ using PressToShape.CodeIndex.Xaml;
 using PressToShape.CodeIndex.Xaml.Model;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class XamlBindingTests
 {

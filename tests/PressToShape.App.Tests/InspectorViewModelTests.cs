@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
@@ -8,6 +7,8 @@ namespace PressToShape.App.Tests;
 
 public class InspectorViewModelTests
 {
+    private static readonly string[] StartHideLayerItems = ["Start", "Hide layer"];
+
     [Fact]
     public void DefaultTab_IsProperties()
     {
@@ -80,7 +81,7 @@ public class InspectorViewModelTests
 
         state.Edit(PressToShape.Core.History.HistoryStepType.HideLayer, d => d.UpdateLayer(state.ActiveLayerId, l => l with { IsVisible = false }));
 
-        Assert.Equal(new[] { "Start", "Hide layer" }, inspector.History.Items.Select(i => i.Name));
+        Assert.Equal(StartHideLayerItems, inspector.History.Items.Select(i => i.Name));
     }
 
     [Fact]

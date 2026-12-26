@@ -69,7 +69,7 @@ public sealed class AtomicFileWriterTests : IDisposable
 
         Assert.Throws<ArgumentException>(() => writer.Write(path, Bytes("x")));
 
-        Assert.False(Directory.Exists(Path.GetDirectoryName(_root)!) && Directory.GetFiles(Path.GetDirectoryName(_root)!, "*", SearchOption.AllDirectories).Any());
+        Assert.False(Directory.Exists(Path.GetDirectoryName(_root)!) && Directory.GetFiles(Path.GetDirectoryName(_root)!, "*", SearchOption.AllDirectories).Length > 0);
     }
 
     [Fact]

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,6 +76,7 @@ internal sealed partial class DocumentSettingsViewModel : LocalizedViewModel
     public DocumentAnchorViewModel Anchor => Anchors.First(a => a.IsSelected);
 
     /// <summary>The unit names for the unit box. Units are not translated.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Bound from XAML, which needs an instance member.")]
     public IReadOnlyList<string> UnitNames => StoredUnits;
 
     [ObservableProperty]

@@ -3,12 +3,10 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Output;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 public class AvaloniaPagesPartTwoTests
 {

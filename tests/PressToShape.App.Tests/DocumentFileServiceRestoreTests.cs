@@ -1,10 +1,8 @@
-using System.IO;
 using System.Threading.Tasks;
 using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.IO;
-using PressToShape.Core.Tests;
 using Xunit;
 
 namespace PressToShape.App.Tests;
@@ -24,7 +22,7 @@ public class DocumentFileServiceRestoreTests
     {
         _session = new DocumentSession(_state);
         _service = new DocumentFileService(
-            _state, _session, new RecentFiles(new MemorySettingsStore()), _files, _dialogs, _messages, FakeLocalizer.Create(), new FakeTextMeasurer(), () => { });
+            _state, _session, new RecentFiles(new MemorySettingsStore()), _files, _dialogs, _messages, FakeLocalizer.Create(), () => { });
     }
 
     private static Document Drawing(double width) => Document.Create("Layer").WithArtboardSize(width, 100);

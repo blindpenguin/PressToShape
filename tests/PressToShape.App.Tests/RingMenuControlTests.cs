@@ -71,7 +71,7 @@ public class RingMenuControlTests
 
         public int Steps => Shell.State.History.Steps.Count;
 
-        public IReadOnlyList<Path> Wedges => Ring.GetVisualDescendants().OfType<Path>().Where(p => p.Classes.Contains("ringWedge")).ToList();
+        public List<Path> Wedges => Ring.GetVisualDescendants().OfType<Path>().Where(p => p.Classes.Contains("ringWedge")).ToList();
 
         public TextBlock CenterText => Ring.GetVisualDescendants().OfType<TextBlock>().Single();
 

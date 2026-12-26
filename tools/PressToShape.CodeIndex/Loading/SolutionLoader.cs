@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -85,7 +86,7 @@ internal sealed class SolutionLoader : ICompilationSource
         var errors = compilation.GetDiagnostics(ct).Where(d => d.Severity == DiagnosticSeverity.Error).ToList();
         if (errors.Count > 0)
         {
-            var messages = errors.Take(MaxMessagesPerProject).Select(d => $"{d.Id}: {d.GetMessage()}");
+            var messages = errors.Take(MaxMessagesPerProject).Select(d => $"{d.Id}: {d.GetMessage(CultureInfo.InvariantCulture)}");
             problems.Add(new LoadProblem(project.Name, Scrub($"{errors.Count} compile errors, first: {string.Join(" | ", messages)}"), isWarning));
             return null;
         }

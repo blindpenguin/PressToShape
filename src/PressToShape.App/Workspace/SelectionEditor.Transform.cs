@@ -63,7 +63,7 @@ internal sealed partial class SelectionEditor
 
     // The objects that align and distribute work on: the selected shapes and groups that can be selected and that have no selected group
     // around them (a group is one object, its members move with it).
-    private IReadOnlyList<Shape> Units()
+    private List<Shape> Units()
     {
         var selected = SelectionQueries.SelectedSelectable(_state.Document, _state.SelectedShapeIds);
         var ids = selected.Select(shape => shape.Id).ToHashSet();
@@ -71,7 +71,7 @@ internal sealed partial class SelectionEditor
     }
 
     // The index of the key object among the units (which are in document order). The first of equal areas wins, so it is the lowest in the stack.
-    private int KeyIndex(IReadOnlyList<Shape> units, AlignTarget target)
+    private int KeyIndex(List<Shape> units, AlignTarget target)
     {
         var order = _state.SelectedShapeIds;
         var best = 0;

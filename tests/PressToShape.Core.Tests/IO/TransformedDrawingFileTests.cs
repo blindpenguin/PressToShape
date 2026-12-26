@@ -11,7 +11,6 @@ namespace PressToShape.Core.Tests.IO;
 // What rotate 90° and flip leave in a drawing: a rotation of 90, 180, 270 or a mirrored one (360 - angle), swapped corner radii and mirrored path nodes.
 public class TransformedDrawingFileTests
 {
-    private static readonly XNamespace Svg = "http://www.w3.org/2000/svg";
 
     private static Document Drawing()
     {

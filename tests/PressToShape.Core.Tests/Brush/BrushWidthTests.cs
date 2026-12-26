@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using PressToShape.Core.Brush;
 using PressToShape.Core.Geometry;

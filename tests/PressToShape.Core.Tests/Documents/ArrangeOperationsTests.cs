@@ -23,7 +23,7 @@ public class ArrangeOperationsTests
 
     private static string Order(GroupShape group) => string.Join(string.Empty, group.Children.Select(s => s.Name));
 
-    private static IReadOnlySet<Guid> Ids(params Shape[] shapes) => shapes.Select(s => s.Id).ToHashSet();
+    private static HashSet<Guid> Ids(params Shape[] shapes) => shapes.Select(s => s.Id).ToHashSet();
 
     private static (Document Document, Shape A, Shape B, Shape C, Shape D) Four()
     {

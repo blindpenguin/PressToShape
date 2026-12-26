@@ -12,6 +12,14 @@ namespace PressToShape.Core.Tests.IO;
 
 public class SvgExportTests
 {
+    private static readonly string[] BottomTopItems = ["Bottom", "Top"];
+    private static readonly string[] Layer1Layer2Items = ["layer-1", "layer-2"];
+    private static readonly string[] Items1020530Items = ["10", "-20.5", "30", "40"];
+    private static readonly string[] XYWidthHeightItems = ["x", "y", "width", "height"];
+    private static readonly string[] Items25451525Items = ["25", "45", "15", "25"];
+    private static readonly string[] CxCyRxRyItems = ["cx", "cy", "rx", "ry"];
+    private static readonly string[] RectEllipseRectItems = ["rect", "ellipse", "rect"];
+
     private static readonly XNamespace Svg = "http://www.w3.org/2000/svg";
     private static readonly XNamespace Ink = "http://www.inkscape.org/namespaces/inkscape";
 
@@ -67,9 +75,9 @@ public class SvgExportTests
 
         var groups = Export(document).Root!.Elements(Svg + "g").ToList();
 
-        Assert.Equal(new[] { "Bottom", "Top" }, groups.Select(g => (string?)g.Attribute(Ink + "label")));
+        Assert.Equal(BottomTopItems, groups.Select(g => (string?)g.Attribute(Ink + "label")));
         Assert.All(groups, g => Assert.Equal("layer", (string?)g.Attribute(Ink + "groupmode")));
-        Assert.Equal(new[] { "layer-1", "layer-2" }, groups.Select(g => (string?)g.Attribute("id")));
+        Assert.Equal(Layer1Layer2Items, groups.Select(g => (string?)g.Attribute("id")));
     }
 
     [Fact]
@@ -97,7 +105,7 @@ public class SvgExportTests
         var rect = OnlyShape(Export(OneLayer(new RectangleShape { X = 10, Y = -20.5, Width = 30, Height = 40 })));
 
         Assert.Equal(Svg + "rect", rect.Name);
-        Assert.Equal(new[] { "10", "-20.5", "30", "40" }, new[] { "x", "y", "width", "height" }.Select(n => (string?)rect.Attribute(n)));
+        Assert.Equal(Items1020530Items, XYWidthHeightItems.Select(n => (string?)rect.Attribute(n)));
     }
 
     [Fact]
@@ -106,7 +114,7 @@ public class SvgExportTests
         var ellipse = OnlyShape(Export(OneLayer(new EllipseShape { X = 10, Y = 20, Width = 30, Height = 50 })));
 
         Assert.Equal(Svg + "ellipse", ellipse.Name);
-        Assert.Equal(new[] { "25", "45", "15", "25" }, new[] { "cx", "cy", "rx", "ry" }.Select(n => (string?)ellipse.Attribute(n)));
+        Assert.Equal(Items25451525Items, CxCyRxRyItems.Select(n => (string?)ellipse.Attribute(n)));
     }
 
     [Fact]
@@ -119,7 +127,7 @@ public class SvgExportTests
 
         var names = svg.Root!.Elements(Svg + "g").Single().Elements().Select(e => e.Name.LocalName);
 
-        Assert.Equal(new[] { "rect", "ellipse", "rect" }, names);
+        Assert.Equal(RectEllipseRectItems, names);
     }
 
     [Fact]

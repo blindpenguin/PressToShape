@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
@@ -94,7 +93,7 @@ public sealed class CanvasAreaViewModelSnapNudgeTests
 
         Assert.Equal((120, 100), (Find(state, shape.Id).X, Find(state, shape.Id).Y));
         Assert.Equal(steps + 1, state.History.Steps.Count);
-        Assert.Equal(HistoryStepType.NudgeShapes, state.History.Steps.Last());
+        Assert.Equal(HistoryStepType.NudgeShapes, state.History.Steps[^1]);
     }
 
     [Fact]

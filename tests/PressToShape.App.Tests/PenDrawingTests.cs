@@ -7,6 +7,8 @@ namespace PressToShape.App.Tests;
 
 public class PenDrawingTests
 {
+    private static readonly double[] Values00600 = [0.0, 60.0];
+
     private const double Near = 3;
     private const double Close = 6;
 
@@ -146,7 +148,7 @@ public class PenDrawingTests
         var preview = pen.PreviewShape!;
         Assert.Equal(2, preview.SubPaths[0].Nodes.Length);
         Assert.False(preview.ToDocumentNodes()[0].HasOut);
-        Assert.Equal(new[] { 0.0, 60.0 }, preview.ToDocumentNodes().Select(n => n.X));
+        Assert.Equal(Values00600, preview.ToDocumentNodes().Select(n => n.X));
     }
 
     [Fact]

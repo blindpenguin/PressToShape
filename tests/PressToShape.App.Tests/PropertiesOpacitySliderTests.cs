@@ -1,6 +1,4 @@
 using System;
-using System.Linq;
-using PressToShape.App.Localization;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.History;

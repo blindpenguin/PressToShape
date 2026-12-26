@@ -121,7 +121,7 @@ internal static class BindingCollector
     {
         var key = converter.FirstPositionalText ?? converter.NamedText("ResourceKey");
         var lookup = key is null ? ResourceLookup.NotFound() : context.Resources.Resolve(context.Document, node, key);
-        var hit = lookup.Hits.FirstOrDefault();
+        var hit = lookup.Hits.Count > 0 ? lookup.Hits[0] : null;
         var type = hit is null ? null : context.Types.Resolve(hit.Document, hit.Node, hit.Node.TypeText);
         if (hit is null || type?.SolutionId is null)
         {

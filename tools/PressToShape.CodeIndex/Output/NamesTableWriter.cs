@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using PressToShape.CodeIndex.Model;
-using PressToShape.CodeIndex.Xaml.Model;
 
 namespace PressToShape.CodeIndex.Output;
 

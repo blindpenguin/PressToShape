@@ -1,6 +1,5 @@
 using System;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Generators;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;

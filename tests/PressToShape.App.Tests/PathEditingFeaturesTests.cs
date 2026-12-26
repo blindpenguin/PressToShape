@@ -187,7 +187,7 @@ public class PathEditingFeaturesTests
         Assert.Equal(path.X, group.X);
         objects.Ungroup();
 
-        Assert.Equal(2, state.Document.Layers[0].Shapes.Count());
+        Assert.Equal(2, state.Document.Layers[0].Shapes.Length);
         Assert.Equal(path.SubPaths[0].Nodes, Current(state, path.Id).SubPaths[0].Nodes);
     }
 

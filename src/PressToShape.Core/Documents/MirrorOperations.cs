@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
 using PressToShape.Core.Mirroring;
-using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;

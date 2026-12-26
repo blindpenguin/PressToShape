@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Generators;
-using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;

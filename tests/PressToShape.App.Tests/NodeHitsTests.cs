@@ -24,7 +24,7 @@ public class NodeHitsTests
         return path with { Rotation = rotation };
     }
 
-    private static IReadOnlySet<NodeRef> Selected(PathShape path, params int[] indices) =>
+    private static ImmutableHashSet<NodeRef> Selected(PathShape path, params int[] indices) =>
         indices.Select(i => new NodeRef(path.Id, i)).ToImmutableHashSet();
 
     [Fact]

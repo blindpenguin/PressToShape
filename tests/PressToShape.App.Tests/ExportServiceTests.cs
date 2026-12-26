@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Tests;
 using Xunit;
 
 namespace PressToShape.App.Tests;
@@ -26,7 +25,7 @@ public class ExportServiceTests
         _session = new DocumentSession(_state);
         var settings = new MemorySettingsStore();
         _service = new DocumentFileService(_state, _session, new RecentFiles(settings, true), _files, _fileDialogs, _messages,
-            FakeLocalizer.Create("en", null), new FakeTextMeasurer(), () => { }, export: new ExportServices(_dialogs, _exporter, settings));
+            FakeLocalizer.Create("en", null), () => { }, export: new ExportServices(_dialogs, _exporter, settings));
     }
 
     [Fact]

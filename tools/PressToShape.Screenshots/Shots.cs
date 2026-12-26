@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia.Controls;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
@@ -62,7 +61,7 @@ internal static class Shots
         }),
     ];
 
-    private static Window ExportDialog(DesktopShellViewModel shell) => new ExportWindow
+    private static ExportWindow ExportDialog(DesktopShellViewModel shell) => new ExportWindow
     {
         // No waiting before the preview: the picture must not depend on time.
         DataContext = new ExportViewModel(
@@ -73,7 +72,7 @@ internal static class Shots
             (_, _) => Task.CompletedTask),
     };
 
-    private static Window DocumentSettingsDialog(DesktopShellViewModel shell) => new DocumentSettingsWindow
+    private static DocumentSettingsWindow DocumentSettingsDialog(DesktopShellViewModel shell) => new DocumentSettingsWindow
     {
         DataContext = new DocumentSettingsViewModel(
             LocalizationHost.Localizer,

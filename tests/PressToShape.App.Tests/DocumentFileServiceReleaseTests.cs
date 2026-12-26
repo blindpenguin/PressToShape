@@ -1,11 +1,7 @@
 using System.Threading.Tasks;
-using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.History;
 using PressToShape.Core.IO;
-using PressToShape.Core.Shapes;
-using PressToShape.Core.Tests;
 using System.IO;
 using Xunit;
 
@@ -24,7 +20,7 @@ public sealed class DocumentFileServiceReleaseTests
         {
             State = new EditorState(Document.Create("Layer 1"));
             Session = new DocumentSession(State);
-            Service = new DocumentFileService(State, Session, new RecentFiles(new MemorySettingsStore()), Store, Dialogs, Messages, FakeLocalizer.Create(), new FakeTextMeasurer(), () => { }, export: new FakeExportDialogs().Services());
+            Service = new DocumentFileService(State, Session, new RecentFiles(new MemorySettingsStore()), Store, Dialogs, Messages, FakeLocalizer.Create(), () => { }, export: new FakeExportDialogs().Services());
         }
 
         public EditorState State { get; }

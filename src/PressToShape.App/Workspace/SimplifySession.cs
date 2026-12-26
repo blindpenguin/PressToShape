@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,6 +16,7 @@ namespace PressToShape.App.Workspace;
 /// Simplify while its bar is open: the paths of the selection are tried out at a strength and shown on the canvas. The document only
 /// changes with <see cref="ApplyAsync"/>. A change of the document, the selection or the tool closes the session.
 /// </summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The token source has no timer or wait handle; it is cancelled when the session ends.")]
 internal sealed class SimplifySession
 {
     /// <summary>The strength every session starts with: gentle, so the first preview barely changes the shape.</summary>

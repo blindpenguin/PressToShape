@@ -71,7 +71,7 @@ internal static class ScreenshotRenderer
         }
     }
 
-    private static Bitmap RenderDialog(Window dialog)
+    private static WriteableBitmap RenderDialog(Window dialog)
     {
         try
         {
@@ -97,7 +97,7 @@ internal static class ScreenshotRenderer
         }
     }
 
-    private static Bitmap Capture(Window window) =>
+    private static WriteableBitmap Capture(Window window) =>
         window.CaptureRenderedFrame() ?? throw new InvalidOperationException("Nothing was rendered.");
 
     // Layout and rendering post further work, so a few rounds are needed.

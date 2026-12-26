@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,7 +66,7 @@ public class ActionsPanelViewModelTests
         foreach (var (key, command) in map)
         {
             var parts = key.Split(':', 2);
-            Find(panel, int.Parse(parts[0]), parts[1]).Command.Execute(null);
+            Find(panel, int.Parse(parts[0], CultureInfo.InvariantCulture), parts[1]).Command.Execute(null);
 
             Assert.True(command.Executions == 1, key);
         }

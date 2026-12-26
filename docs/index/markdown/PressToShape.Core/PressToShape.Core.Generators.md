@@ -223,7 +223,7 @@ The settings of a generator (see PressToShape.Core.Shapes.GroupShape): where the
 
 `public static class GeneratorTransforms`
 
-Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:15-127`
+Source: `src/PressToShape.Core/Generators/GeneratorTransforms.cs:13-125`
 
 Move, turn, resize and mirror a whole generator: its sources and the frame of its layout change together, so it looks the same apart from the transform. Strokes are not scaled, as in every resize.
 

@@ -5,7 +5,7 @@ using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Output;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 public class AvaloniaModelTests
 {

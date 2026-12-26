@@ -1,9 +1,7 @@
 using System;
 using System.Linq;
 using System.Windows.Input;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
-using PressToShape.App.ViewModels.Editor;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 using Xunit;

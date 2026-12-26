@@ -16,7 +16,7 @@ internal sealed partial class ChainBuilder
     }
 
     /// <summary>A section node with a count in its label. An empty section says "none" and has no children.</summary>
-    private static ChainNode Section(string title, IReadOnlyList<ChainNode> nodes) =>
+    private static ChainNode Section(string title, List<ChainNode> nodes) =>
         ChainNode.Of(nodes.Count == 0 ? $"{title} (none)" : $"{title} ({nodes.Count})", children: nodes);
 
     private static string? LocationOf(string? file, int? line) => file is null ? null : line is { } l ? $"{file}:{l}" : file;
@@ -122,7 +122,7 @@ internal sealed partial class ChainBuilder
         return Section("Look and feel", nodes);
     }
 
-    private ChainNode ResourceNode(XamlResourceRefRecord reference, IReadOnlyList<string> targets)
+    private ChainNode ResourceNode(XamlResourceRefRecord reference, List<string> targets)
     {
         var label = $"{reference.RefType} {reference.Key}";
         if (targets.Count == 0)

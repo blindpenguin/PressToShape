@@ -54,7 +54,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
-        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs,
+        _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, FitToWindow, services.NewDocumentDialogs,
             () => Canvas!.CommitTextEditCommand.Execute(null),
             services.ExportDialogs is null ? null : new ExportServices(services.ExportDialogs, services.DocumentExporter ?? new DocumentExporter(TextMeasurer), services.Settings), services.Palettes);
         _paletteFiles = new PaletteFileService(State, services.Files, services.Dialogs, services.Messages, localizer,

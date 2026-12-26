@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using PressToShape.App.Localization;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
@@ -11,6 +9,8 @@ namespace PressToShape.App.Tests;
 
 public class MenuBarViewModelTransformTests
 {
+    private static readonly string[] AlignLeftAlignCenterItems = ["Align Left", "Align Center", "Align Right", "Align Top", "Align Middle", "Align Bottom", "-", "Distribute Horizontally", "Distribute Vertically"];
+
     private static readonly string[] CommandNames =
     [
         "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom",
@@ -87,10 +87,7 @@ public class MenuBarViewModelTransformTests
         var align = Find(menu, "Align");
 
         Assert.Equal(
-            new[]
-            {
-                "Align Left", "Align Center", "Align Right", "Align Top", "Align Middle", "Align Bottom", "-", "Distribute Horizontally", "Distribute Vertically",
-            },
+            AlignLeftAlignCenterItems,
             align.Children.Select(item => item.IsSeparator ? "-" : Clean(item.Header)));
     }
 

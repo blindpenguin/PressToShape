@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Threading.Tasks;
-using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;

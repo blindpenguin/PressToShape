@@ -39,7 +39,7 @@ internal static class TestCompilation
 
     public static ProjectCompilation Project(params string[] sources) => Project("Test", sources);
 
-    private static IReadOnlyList<MetadataReference> LoadReferences()
+    private static List<MetadataReference> LoadReferences()
     {
         var trusted = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") ?? string.Empty;
         return trusted.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)

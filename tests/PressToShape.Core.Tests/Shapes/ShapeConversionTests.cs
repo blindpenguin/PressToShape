@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using PressToShape.Core.Shapes;
 using Xunit;
 

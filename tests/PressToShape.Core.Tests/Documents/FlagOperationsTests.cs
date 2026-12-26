@@ -19,7 +19,7 @@ public class FlagOperationsTests
         return document.AddShapes(document.Layers[0].Id, shapes);
     }
 
-    private static IReadOnlySet<Guid> Ids(params Shape[] shapes) => shapes.Select(s => s.Id).ToHashSet();
+    private static HashSet<Guid> Ids(params Shape[] shapes) => shapes.Select(s => s.Id).ToHashSet();
 
     [Fact]
     public void SetHidden_Leaf_HidesOnlyThatLeaf()

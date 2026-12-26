@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Services;
-using PressToShape.App.ViewModels;
 using PressToShape.App.ViewModels.Desktop;
 using Xunit;
 

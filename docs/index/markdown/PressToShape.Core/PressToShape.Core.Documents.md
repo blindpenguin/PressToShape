@@ -146,7 +146,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 `internal static class DocumentValidation`
 
-Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:10-247`
+Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:11-249`
 
 The rules a document's layers must follow. A broken value never becomes a document.
 
@@ -180,7 +180,7 @@ Hide, lock and rename shapes and groups. A group's flags are its own: its childr
 
 `public partial static class GeneratorOperations`
 
-Source: `src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:12-45`
+Source: `src/PressToShape.Core/Documents/GeneratorOperations.Expand.cs:10-43`
 
 The commands on generators (see PressToShape.Core.Shapes.GroupShape.Generator). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 
@@ -328,7 +328,7 @@ The commands on mask groups (see PressToShape.Core.Shapes.GroupShape.Mask). Ever
 
 `public static class MirrorOperations`
 
-Source: `src/PressToShape.Core/Documents/MirrorOperations.cs:16-98`
+Source: `src/PressToShape.Core/Documents/MirrorOperations.cs:14-96`
 
 The commands on mirrors (see PressToShape.Core.Shapes.GroupShape.Mirror). Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 
@@ -426,14 +426,14 @@ The result of a path operation on a document: the new document and the shapes it
 
 `public partial static class PathShapeOperations`
 
-Source: `src/PressToShape.Core/Documents/PathShapeOperations.StrokeToPath.cs:12-158`
+Source: `src/PressToShape.Core/Documents/PathShapeOperations.StrokeToPath.cs:12-154`
 
 The path operations on a document: the boolean operations, Combine, Break Apart, and converting shapes to paths and reversing paths. Every method checks the shapes first and returns a failure without changing anything if they cannot be used. The result is a new document, the input is never changed.
 
 **Members**
 
 - `public IReadOnlyList<Guid> StrokedShapeIds(Document document, IEnumerable<Guid> selectedIds)` - The ids of the shapes that PressToShape.Core.Documents.PathShapeOperations.StrokeToPath would take: the rectangles, ellipses and paths with a drawn stroke among the selected shapes and the shapes inside selected groups, each once, that are shown and not locked. Children of live shapes are left out, because their strokes are not drawn.
-- `public PathOperationResult Boolean(Document document, IReadOnlyList<Guid> ids, PathOperationType type, Guid newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces the shapes with one path that is the result of the operation. The operands are rectangles, ellipses and closed paths that are visible and not locked (a group, an open path or a hidden or locked shape makes the operation PressToShape.Core.Documents.PathOperationFailure.Invalid), at least two. They are combined from the lowest in the document upward (see PressToShape.Core.PathOperations.BooleanEngine.Compute). The result sits where the lowest operand was (same layer and group, same place in the stack) and takes its fill, stroke, opacity, name and flags. It has no rotation and the even-odd fill rule, so holes show. If nothing is left the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
+- `public PathOperationResult Boolean(Document document, IReadOnlyList<Guid> ids, PathOperationType type, Guid newId, CancellationToken cancellationToken = default(CancellationToken))` - Replaces the shapes with one path that is the result of the operation. The operands are rectangles, ellipses and closed paths that are visible and not locked (a group, an open path or a hidden or locked shape makes the operation PressToShape.Core.Documents.PathOperationFailure.Invalid), at least two. They are combined from the lowest in the document upward (see BooleanEngine.Compute). The result sits where the lowest operand was (same layer and group, same place in the stack) and takes its fill, stroke, opacity, name and flags. It has no rotation and the even-odd fill rule, so holes show. If nothing is left the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
 - `public PathOperationResult StrokeToPath(Document document, IReadOnlyList<Guid> selectedIds, Func<Guid> newId, CancellationToken cancellationToken = default(CancellationToken))` - Turns the strokes of the shapes found by PressToShape.Core.Documents.PathShapeOperations.StrokedShapeIds into filled paths that look the same. A shape without a fill becomes the outline. A shape with a fill becomes a group of the shape without its stroke and the outline; below full opacity the outline is cut out of the lower shape, so they do not show through each other. A stroke that covers no area is left as it is. The result's new shapes are the selection with each replaced shape standing for itself. Without a change the failure is PressToShape.Core.Documents.PathOperationFailure.Empty.
 - `public PathOperationResult Combine(Document document, IReadOnlyList<Guid> ids, Guid newId)` - Replaces the shapes with one path that holds all their sub-paths unchanged, in document coordinates. The operands are rectangles, ellipses and paths (open ones too) that are visible and not locked, at least two. The result sits where the lowest operand was, takes its fill, stroke, opacity, name and flags, has no rotation and the even-odd fill rule, so a small circle inside a big one becomes a hole.
 - `public PathOperationResult BreakApart(Document document, Guid id, Func<Guid> newId)` - Replaces a path that has several sub-paths with one path for each of them, in the same place, in the original order. Each keeps the appearance, name, flags, rotation and fill rule of the original and stays where it was on the screen. A hole becomes a separate filled path. A path with one sub-path, another type of shape, or a hidden or locked path is PressToShape.Core.Documents.PathOperationFailure.Invalid.
@@ -515,7 +515,7 @@ The one place that walks nested shapes. All results are new values, the input is
 
 `public readonly record ShapeTree.Found : IEquatable<Found>`
 
-Source: `src/PressToShape.Core/Documents/ShapeTree.cs:24-28`
+Source: `src/PressToShape.Core/Documents/ShapeTree.cs:25-29`
 
 Where a shape was found: the layer, the enclosing groups from the outermost to the innermost, and the shape.
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ internal static class StylesPage
         foreach (var file in files)
         {
             var variants = file.Resources.Select(r => r.Variant).Where(v => v is not null).Distinct().OrderBy(v => v, StringComparer.Ordinal).ToList();
-            text.Append($"### {file.File}\n\n- {file.Resources.Count} resources, {file.Styles.Count} styles");
+            text.Append(CultureInfo.InvariantCulture, $"### {file.File}\n\n- {file.Resources.Count} resources, {file.Styles.Count} styles");
             text.Append(variants.Count == 0 ? string.Empty : ", variants " + string.Join(", ", variants)).Append('\n');
             foreach (var include in Includes(view, file))
             {

@@ -5,7 +5,6 @@ using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.View;
-using Avalonia;
 using Avalonia.Android;
 using PressToShape.App;
 

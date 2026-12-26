@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using Xunit;
 

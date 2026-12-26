@@ -11,6 +11,11 @@ namespace PressToShape.App.Tests;
 
 public sealed class RecentFilesTests : IDisposable
 {
+    private static readonly string[] AP2sItems = ["/a.p2s"];
+    private static readonly string[] BP2sAP2sItems = ["/b.p2s", "/a.p2s"];
+    private static readonly string[] AP2sCP2sItems = ["/a.p2s", "/c.p2s", "/b.p2s"];
+    private static readonly string[] BP2sItems = ["/b.p2s"];
+
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "PressToShape.Tests." + Guid.NewGuid().ToString("N"));
 
     private sealed class MemoryStore : ISettingsStore
@@ -99,7 +104,7 @@ public sealed class RecentFilesTests : IDisposable
 
         recent.Add("/a.p2s");
 
-        Assert.Equal(new[] { "/a.p2s" }, recent.Paths);
+        Assert.Equal(AP2sItems, recent.Paths);
         Assert.Equal(1, store.SaveCount);
     }
 
@@ -117,7 +122,7 @@ public sealed class RecentFilesTests : IDisposable
         recent.Add("/a.p2s");
         recent.Add("/b.p2s");
 
-        Assert.Equal(new[] { "/b.p2s", "/a.p2s" }, recent.Paths);
+        Assert.Equal(BP2sAP2sItems, recent.Paths);
     }
 
     [Fact]
@@ -130,7 +135,7 @@ public sealed class RecentFilesTests : IDisposable
 
         recent.Add("/a.p2s");
 
-        Assert.Equal(new[] { "/a.p2s", "/c.p2s", "/b.p2s" }, recent.Paths);
+        Assert.Equal(AP2sCP2sItems, recent.Paths);
     }
 
     [Fact]
@@ -182,7 +187,7 @@ public sealed class RecentFilesTests : IDisposable
 
         recent.Remove("/a.p2s");
 
-        Assert.Equal(new[] { "/b.p2s" }, recent.Paths);
+        Assert.Equal(BP2sItems, recent.Paths);
     }
 
     [Fact]
@@ -217,7 +222,7 @@ public sealed class RecentFilesTests : IDisposable
 
         var second = new RecentFiles(store);
 
-        Assert.Equal(new[] { "/b.p2s", "/a.p2s" }, second.Paths);
+        Assert.Equal(BP2sAP2sItems, second.Paths);
     }
 
     [Fact]
@@ -273,7 +278,7 @@ public sealed class RecentFilesTests : IDisposable
         recent.Add("/b.p2s");
 
         var again = new RecentFiles(new JsonFileSettingsStore(path));
-        Assert.Equal(new[] { "/b.p2s", "/a.p2s" }, again.Paths);
+        Assert.Equal(BP2sAP2sItems, again.Paths);
         Assert.Equal("de", new JsonFileSettingsStore(path).Load().Language);
         Assert.Contains("\"RecentFiles\"", File.ReadAllText(path), StringComparison.Ordinal);
     }
@@ -292,6 +297,6 @@ public sealed class RecentFilesTests : IDisposable
 
         recent.Add("/a.p2s");
 
-        Assert.Equal(new[] { "/a.p2s" }, view);
+        Assert.Equal(AP2sItems, view);
     }
 }

@@ -7,7 +7,6 @@ using PressToShape.App.Services;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.Mirroring;
-using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;

@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -20,6 +19,10 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesViewTextTests
 {
+    private static readonly string[] FontSizeLineSpacingItems = ["Font size", "Line spacing", "Letter spacing"];
+    private static readonly string[] BoldItalicAlignLeftItems = ["Bold", "Italic", "Align Left", "Align Center", "Align Right"];
+    private static readonly string[] InterMonoSerifMonoItems = ["Inter", "Mono", "Serif", "Mono"];
+
     private sealed class Fonts : IFontCatalog
     {
         public System.Collections.Generic.IReadOnlyList<string> Families { get; } = ["Inter", "Serif", "Mono"];
@@ -61,12 +64,12 @@ public class PropertiesViewTextTests
         var (_, _, view, window, _) = Show();
 
         Assert.True(Named<ComboBox>(view, "Font")!.IsEffectivelyVisible);
-        foreach (var name in new[] { "Font size", "Line spacing", "Letter spacing" })
+        foreach (var name in FontSizeLineSpacingItems)
         {
             Assert.True(Named<TextBox>(view, name)!.IsEffectivelyVisible, name);
         }
 
-        foreach (var name in new[] { "Bold", "Italic", "Align Left", "Align Center", "Align Right" })
+        foreach (var name in BoldItalicAlignLeftItems)
         {
             Assert.True(Named<ToggleButton>(view, name)!.IsEffectivelyVisible, name);
         }
@@ -174,7 +177,7 @@ public class PropertiesViewTextTests
         var (state, _, view, window, text) = Show();
         var combo = Named<ComboBox>(view, "Font")!;
 
-        foreach (var name in new[] { "Inter", "Mono", "Serif", "Mono" })
+        foreach (var name in InterMonoSerifMonoItems)
         {
             combo.SelectedItem = combo.Items.Cast<FontFamilyItem>().Single(item => item.Name == name);
             Dispatcher.UIThread.RunJobs();

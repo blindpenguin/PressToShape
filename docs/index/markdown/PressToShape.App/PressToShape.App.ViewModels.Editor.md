@@ -54,16 +54,16 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
-- `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
+- `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
-- `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
+- `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
-- `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
+- `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
 - `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
@@ -247,7 +247,7 @@ One count stepper on the canvas. PressToShape.App.ViewModels.Editor.CountStepper
 
 `internal sealed class CountSteppersViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CountSteppersViewModel.cs:16-158`
+Source: `src/PressToShape.App/ViewModels/Editor/CountSteppersViewModel.cs:15-157`
 
 The count steppers of the one selected generator (Select tool). A click is one history step. A held arrow previews every repeat and records one step on release.
 
@@ -317,7 +317,7 @@ One of the nine places of the artboard that can stay put when its size changes.
 
 `internal partial sealed class DocumentSettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/DocumentSettingsViewModel.cs:18-203`
+Source: `src/PressToShape.App/ViewModels/Editor/DocumentSettingsViewModel.cs:19-205`
 
 The Document Settings dialog: the artboard size in a unit and the anchor that stays put. A side the user has not typed in keeps the exact size of the document, whatever the unit shows.
 
@@ -382,7 +382,7 @@ What the clipboard, delete and selection items of the Edit menu do. Undo and Red
 
 `internal abstract partial class EditorShellViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Autosave.cs:13-143`
+Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Autosave.cs:14-145`
 
 Autosave and recovery of the shell.
 
@@ -493,8 +493,8 @@ Autosave and recovery of the shell.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
 - `protected Task StartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
 - `private protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true, HandleLayout handleLayout = Desktop)` - _(no documentation)_
-- `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
+- `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
 - `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
 - `protected Task ReportFailureAsync()` - _(no documentation)_
@@ -544,7 +544,7 @@ Autosave and recovery of the shell.
 
 `internal partial sealed class ExportViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:30-354`
+Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:31-356`
 
 The export dialog: the format, its options and a preview. The size in pixels keeps the proportions of the artboard, with no side larger than PressToShape.App.ViewModels.Editor.ExportViewModel.MaxSide, and is remembered as a multiple of the artboard's size.
 
@@ -620,7 +620,7 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 
 `internal sealed record FontFamilyItem : IEquatable<FontFamilyItem>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Text.cs:20-20`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Text.cs:19-19`
 
 A font family in the list of the Properties tab.
 
@@ -1251,7 +1251,7 @@ How the new document dialog ended.
 
 `internal sealed class NewDocumentPresetGroupViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:31-45`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:30-44`
 
 A titled group of presets.
 
@@ -1271,7 +1271,7 @@ A titled group of presets.
 
 `internal partial sealed class NewDocumentPresetViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:11-28`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:10-27`
 
 One preset of the new document dialog: its translated name, its size in px and whether it is the chosen one.
 
@@ -1293,7 +1293,7 @@ One preset of the new document dialog: its translated name, its size in px and w
 
 `internal sealed record NewDocumentRecentEntry : IEquatable<NewDocumentRecentEntry>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:48-55`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentPresetViewModels.cs:47-54`
 
 A recent file in the list of the dialog.
 
@@ -1309,7 +1309,7 @@ A recent file in the list of the dialog.
 
 `internal partial sealed class NewDocumentViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:17-310`
+Source: `src/PressToShape.App/ViewModels/Editor/NewDocumentViewModel.cs:16-309`
 
 The content of the new document dialog: the presets, the custom size with its unit and orientation, the recent files and the Open button. The dialog ends with an PressToShape.App.ViewModels.Editor.NewDocumentViewModel.Outcome. Opening a file is done by the callbacks of the creator, because that needs the file service.
 
@@ -1467,7 +1467,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:11-171`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:12-173`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -1543,7 +1543,7 @@ The type of a fill or stroke, in the order of the choices in the Properties tab.
 
 `internal sealed record PaletteItem : IEquatable<PaletteItem>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:17-17`
+Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:16-16`
 
 One palette of the list of the Palettes page.
 
@@ -1634,7 +1634,7 @@ The swatches saved with the document, shown in the Appearance section. Adding an
 
 `internal partial sealed class PalettesSettingsPageViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:23-247`
+Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:22-246`
 
 The Palettes page of the settings. It edits its own copy of the stored palettes, which PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.SaveAsync writes after OK. Cancel just drops the copy.
 
@@ -1701,7 +1701,7 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 
 `internal enum PreviewState`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:19-24`
+Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:20-25`
 
 Where the preview of an export stands.
 
@@ -1746,49 +1746,49 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IRelayCommand UseEvenOddFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill.
 - `public IRelayCommand UseNonZeroFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill.
 - `public NumberFieldViewModel BrushWidth { get; }` - The stroke width of the next line.
-- `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
 - `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
+- `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
+- `public bool ShowWidth { get; }` - Whether the section is shown: the tool is Width or a selection tool, and a path, rectangle or ellipse is selected.
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel LinkedRadius { get; }` - The radius of all four corners. Empty when the four differ. An entry sets all four radii.
-- `public bool TaperEnds { get; set; }` - _(no documentation)_
-- `public bool ShowWidth { get; }` - Whether the section is shown: the tool is Width or a selection tool, and a path, rectangle or ellipse is selected.
 - `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
+- `public bool TaperEnds { get; set; }` - _(no documentation)_
+- `public bool ShowWidthPoint { get; }` - Whether the field and the delete button of one point are shown.
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopLeftRadius { get; }` - The radius of the top left corner.
+- `public bool IsWidthExpanded { get; set; }` - _(no documentation)_
 - `public bool ShowLiveMode { get; }` - Whether exactly one shape is selected and it is a child of a live shape: its mode can be shown.
-- `public bool ShowWidthPoint { get; }` - Whether the field and the delete button of one point are shown.
 - `public object? StrokeDashValue { get; }` - The dash style to picture on the button: a PressToShape.Core.Shapes.StrokeDashType, or null if the selected shapes differ.
 - `public bool IsPathOpen { get; }` - Whether every sub-path of every selected path is open.
 - `public NumberFieldViewModel NodeY { get; }` - The Y of the only selected node on the screen, in document units. Disabled without exactly one selected node.
 - `public NumberFieldViewModel TopRightRadius { get; }` - The radius of the top right corner.
-- `public bool IsWidthExpanded { get; set; }` - _(no documentation)_
+- `public NumberFieldViewModel DashLength { get; }` - The dash of a custom style.
+- `public NumberFieldViewModel PointWidth { get; }` - The width at the selected point in percent of the stroke width.
 - `public bool ShowLiveEmptyHint { get; }` - Whether one live shape is selected whose result is empty, so the hint is shown.
 - `public bool UsePressure { get; set; }` - _(no documentation)_
-- `public NumberFieldViewModel DashLength { get; }` - The dash of a custom style.
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
-- `public NumberFieldViewModel PointWidth { get; }` - The width at the selected point in percent of the stroke width.
-- `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
 - `public NumberFieldViewModel GapLength { get; }` - The gap of a custom style.
+- `public NumberFieldViewModel NibAngle { get; }` - The angle of the Nib preset in degrees. A setting of the panel, which changes nothing by itself.
+- `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
-- `public NumberFieldViewModel NibAngle { get; }` - The angle of the Nib preset in degrees. A setting of the panel, which changes nothing by itself.
-- `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
+- `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
-- `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public string StrokeDashText { get; }` - _(no documentation)_
+- `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
 - `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
-- `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
 - `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
+- `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
 - `public bool IsNodeSymmetric { get; }` - Whether every selected node is symmetric.
 - `public bool IsLiveModeIntersect { get; }` - Whether the selected child intersects.
 - `public bool IsSolidDash { get; }` - _(no documentation)_
@@ -1807,8 +1807,8 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool HasTextSelected { get; }` - Whether at least one text is selected.
 - `public bool ShowText { get; }` - Whether the Text section is shown: the Text tool, or a tool with the section while a text is selected.
 - `public string StrokeJoinText { get; }` - _(no documentation)_
-- `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
 - `public FontFamilyItem? SelectedFont { get; set; }` - The chosen font, or null when the selected texts differ. Choosing one applies it.
+- `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
 - `public bool IsFlatCap { get; }` - _(no documentation)_
 - `public bool IsRoundCap { get; }` - _(no documentation)_
 - `public bool IsSquareCap { get; }` - _(no documentation)_
@@ -2165,7 +2165,7 @@ The page of the settings window for the Snapping category. It only gives its vie
 
 `internal partial sealed class StatusBarViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:12-162`
+Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:13-164`
 
 Status bar of both layouts: selection summary and the busy text on the left, zoom controls on the right.
 

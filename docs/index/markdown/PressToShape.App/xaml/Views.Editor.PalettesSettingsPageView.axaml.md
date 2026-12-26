@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.PalettesSettingsPageView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PalettesSettingsPageViewTests.cs:28)
+- `T:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/PalettesSettingsPageViewTests.cs:26)
 - `T:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:1)
 
 ## Bindings

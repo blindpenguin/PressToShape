@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PressToShape.App.ViewModels.Desktop;
-using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views;
 using PressToShape.App.Views.Editor;
 using PressToShape.Core.Shapes;

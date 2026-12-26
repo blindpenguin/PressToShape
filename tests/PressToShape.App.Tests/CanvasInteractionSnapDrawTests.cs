@@ -125,7 +125,7 @@ public sealed class CanvasInteractionSnapDrawTests
         interaction.PointerReleased(396, 180);
 
         Assert.Equal(steps + 1, state.History.Steps.Count);
-        Assert.Equal(HistoryStepType.DrawRectangle, state.History.Steps.Last());
+        Assert.Equal(HistoryStepType.DrawRectangle, state.History.Steps[^1]);
         Assert.Empty(state.SnapGuides);
     }
 

@@ -1,17 +1,17 @@
+using PressToShape.CodeIndex.Tests.Avalonia;
+using PressToShape.CodeIndex.Tests.Xaml;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 using PressToShape.CodeIndex.Chain;
 using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Output;
 using PressToShape.CodeIndex.Query;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Chain;
 
 public class IndexAnalysisTests
 {

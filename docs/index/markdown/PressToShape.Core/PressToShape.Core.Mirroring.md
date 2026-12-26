@@ -134,7 +134,7 @@ A side of a mirror axis. The positive side is the one the normal of the axis poi
 
 `public static class MirrorTransforms`
 
-Source: `src/PressToShape.Core/Mirroring/MirrorTransforms.cs:12-95`
+Source: `src/PressToShape.Core/Mirroring/MirrorTransforms.cs:10-93`
 
 Move, turn, resize and flip a whole mirror: its sources and its axes change together, so it looks the same apart from the transform.
 

@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;

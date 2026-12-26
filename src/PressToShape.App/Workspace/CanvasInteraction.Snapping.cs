@@ -322,6 +322,6 @@ internal sealed partial class CanvasInteraction
         _ => SpacingSides.None,
     };
 
-    private static IReadOnlyList<SnapCandidate>? OnAxis(IReadOnlyList<SnapCandidate>? candidates, SnapAxis axis) =>
+    private static List<SnapCandidate>? OnAxis(IReadOnlyList<SnapCandidate>? candidates, SnapAxis axis) =>
         candidates?.Where(c => c.Axis == axis).ToList();
 }

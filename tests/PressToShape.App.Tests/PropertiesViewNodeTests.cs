@@ -4,7 +4,6 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PressToShape.App.Controls;
-using PressToShape.App.Localization;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Views.Editor;
 using PressToShape.App.Workspace;
@@ -17,6 +16,9 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesViewNodeTests
 {
+    private static readonly string[] CornerSmoothSymmetricStraightItems = ["Corner", "Smooth", "Symmetric", "Straight segment", "Curved segment"];
+    private static readonly string[] NodeXPositionNodeItems = ["Node X position", "Node Y position"];
+
     private static (EditorState State, PropertiesViewModel Properties, PropertiesView View, Window Window, PathShape Path) Show(string tool, bool touch = false)
     {
         var path = PathShape.Create([new DocumentNode(0, 100), new DocumentNode(100, 100), new DocumentNode(200, 100), new DocumentNode(300, 150)]);
@@ -53,7 +55,7 @@ public class PropertiesViewNodeTests
 
         Assert.True(Field(view, "Node X position")!.IsEffectivelyVisible);
         Assert.True(Field(view, "Node Y position")!.IsEffectivelyVisible);
-        foreach (var name in new[] { "Corner", "Smooth", "Symmetric", "Straight segment", "Curved segment" })
+        foreach (var name in CornerSmoothSymmetricStraightItems)
         {
             Assert.True(Choice(view, name)!.IsEffectivelyVisible, name);
         }
@@ -150,14 +152,14 @@ public class PropertiesViewNodeTests
         state.SetNodeSelection([new NodeRef(path.Id, 2)]);
         Dispatcher.UIThread.RunJobs();
 
-        foreach (var name in new[] { "Corner", "Smooth", "Symmetric", "Straight segment", "Curved segment" })
+        foreach (var name in CornerSmoothSymmetricStraightItems)
         {
             var button = Choice(view, name)!;
             Assert.True(button.Bounds.Height >= 48, $"{name} is {button.Bounds.Height} high");
             Assert.True(button.Bounds.Width >= 48, $"{name} is {button.Bounds.Width} wide");
         }
 
-        foreach (var name in new[] { "Node X position", "Node Y position" })
+        foreach (var name in NodeXPositionNodeItems)
         {
             Assert.True(Field(view, name)!.Bounds.Height >= 48, name);
         }
@@ -193,7 +195,7 @@ public class PropertiesViewNodeTests
         state.SetNodeSelection([new NodeRef(path.Id, 1)]);
         Dispatcher.UIThread.RunJobs();
 
-        foreach (var name in new[] { "Corner", "Smooth", "Symmetric", "Straight segment", "Curved segment" })
+        foreach (var name in CornerSmoothSymmetricStraightItems)
         {
             var button = Choice(view, name)!;
             var right = button.TranslatePoint(new Point(button.Bounds.Width, 0), view)!.Value.X;

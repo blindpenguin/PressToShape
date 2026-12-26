@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.IO;
 using PressToShape.App.Services;
@@ -8,6 +9,7 @@ namespace PressToShape.App.Tests;
 
 // The test changes environment variables of the process, so nothing else may run at the same time.
 [CollectionDefinition(Name, DisableParallelization = true)]
+[SuppressMessage("Naming", "CA1711:Identifiers should not have incorrect suffix", Justification = "An xUnit collection definition.")]
 public sealed class DefaultPathCollection
 {
     public const string Name = "Environment";

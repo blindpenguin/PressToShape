@@ -6,14 +6,14 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 53: creates `JsonFileSettingsStore` (line 56), `Localizer` (line 57), `EmbeddedCatalogSource` (line 58)
-- `OnFrameworkInitializationCompleted` at line 66: creates `LocalRecoveryStore` (line 73), `ResumeHooks` (line 74), `HeadCamera` (line 76)
+- `Initialize` at line 55: creates `JsonFileSettingsStore` (line 58), `Localizer` (line 59), `EmbeddedCatalogSource` (line 60)
+- `OnFrameworkInitializationCompleted` at line 68: creates `LocalRecoveryStore` (line 75), `ResumeHooks` (line 76), `HeadCamera` (line 78)
 
 ### HeadlessUiApp
 
 `T:PressToShape.App.Tests.HeadlessUiApp` in tests/PressToShape.App.Tests/HeadlessUi.cs.
 
-- `Initialize` at line 21: creates `ViewLocator` (line 26)
+- `Initialize` at line 20: creates `ViewLocator` (line 25)
 
 ## View locator convention
 

@@ -51,8 +51,8 @@ public sealed partial record PathShape
     }
 
     /// <summary>
-    /// Turns a position on the screen into the frame of the path before its rotation (the frame <see cref="Create"/> and
-    /// <see cref="ToDocumentNodes"/> use): the inverse of the turn around the center of the box.
+    /// Turns a position on the screen into the frame of the path before its rotation (the frame <c>Create</c> and
+    /// <c>ToDocumentNodes</c> use): the inverse of the turn around the center of the box.
     /// </summary>
     public (double X, double Y) ToLocal(double x, double y)
     {

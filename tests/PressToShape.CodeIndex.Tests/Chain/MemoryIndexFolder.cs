@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using PressToShape.CodeIndex.Output;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Chain;
 
 /// <summary>An index folder in memory, with the stale-file removal of the real one, for command line tests.</summary>
 internal sealed class MemoryIndexFolder : IIndexFolder

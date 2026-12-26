@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using Xunit;

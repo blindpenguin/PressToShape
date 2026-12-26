@@ -8,6 +8,9 @@ namespace PressToShape.App.Tests;
 
 public class SelectionAlignmentTests
 {
+    private static readonly double[] Values00225 = [0.0, 22.5, 45.0, 67.5, 90.0];
+    private static readonly double[] Values00150 = [0.0, 15.0, 30.0];
+
     private static readonly Bounds A = new(10, 20, 30, 40);
     private static readonly Bounds B = new(100, 5, 50, 10);
     private static readonly Bounds Artboard = new(0, 0, 800, 600);
@@ -98,7 +101,7 @@ public class SelectionAlignmentTests
         var offsets = SelectionAlignment.Distribute(units, DistributeAxis.Vertical);
 
         var starts = units.Select((unit, i) => unit.Y + offsets[i].Dy).ToList();
-        Assert.Equal(new[] { 0.0, 22.5, 45.0, 67.5, 90.0 }, starts);
+        Assert.Equal(Values00225, starts);
         Assert.All(offsets, offset => Assert.Equal(0, offset.Dx));
     }
 
@@ -122,7 +125,7 @@ public class SelectionAlignmentTests
         var offsets = SelectionAlignment.Distribute(units, DistributeAxis.Horizontal);
 
         // Span 80, sizes 150, so the gap is -35 and the starts are 0, 15, 30.
-        Assert.Equal(new[] { 0.0, 15.0, 30.0 }, units.Select((unit, i) => unit.X + offsets[i].Dx));
+        Assert.Equal(Values00150, units.Select((unit, i) => unit.X + offsets[i].Dx));
     }
 
     [Fact]

@@ -26,7 +26,7 @@ _(no documentation)_
 
 `public class GeneratorEndCopyTests`
 
-Source: `tests/PressToShape.Core.Tests/Generators/GeneratorEndCopyTests.cs:8-68`
+Source: `tests/PressToShape.Core.Tests/Generators/GeneratorEndCopyTests.cs:7-67`
 
 _(no documentation)_
 
@@ -79,7 +79,7 @@ _(no documentation)_
 
 `public class GeneratorOperationsTests`
 
-Source: `tests/PressToShape.Core.Tests/Generators/GeneratorOperationsTests.cs:11-135`
+Source: `tests/PressToShape.Core.Tests/Generators/GeneratorOperationsTests.cs:10-134`
 
 _(no documentation)_
 
@@ -144,7 +144,7 @@ _(no documentation)_
 
 `public class ProjectFileGeneratorTests`
 
-Source: `tests/PressToShape.Core.Tests/Generators/ProjectFileGeneratorTests.cs:12-74`
+Source: `tests/PressToShape.Core.Tests/Generators/ProjectFileGeneratorTests.cs:11-73`
 
 _(no documentation)_
 

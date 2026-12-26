@@ -478,7 +478,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public IRecoveryStore? Recovery { get; init; }` - Keeps the recovery copies. null turns autosave and recovery off.
 - `public IRecoveryDialogs? RecoveryDialogs { get; init; }` - Offers the waiting copies at start. null offers none.
 - `public TimeProvider? Time { get; init; }` - The clock of autosave. null uses the system clock, tests pass their own.
-- `public IExportDialogs? ExportDialogs { get; init; }` - _(no documentation)_
+- `public IExportDialogs? ExportDialogs { get; init; }` - Asks what to export. null where there is none: nothing is exported then.
 - `public IDocumentExporter? DocumentExporter { get; init; }` - Makes the exported files. null draws with Avalonia, tests pass a fake.
 - `public IDocumentSettingsDialogs? DocumentSettingsDialogs { get; init; }` - Shows the Document Settings dialog. null where there is none: the menu item is then disabled.
 - `public IPictureImporter? PictureImporter { get; init; }` - Turns files into pictures. null uses SkiaSharp, tests pass their own.
@@ -589,7 +589,7 @@ Lets view models close the application without referencing Avalonia types.
 
 `internal interface ICamera`
 
-Source: `src/PressToShape.App/Services/ICamera.cs:8-15`
+Source: `src/PressToShape.App/Services/ICamera.cs:7-14`
 
 Takes a photo with the camera app of the device.
 
@@ -702,7 +702,7 @@ Shows the export dialog: a modal window on the desktop, an overlay inside the la
 
 `internal interface IFileDialogs`
 
-Source: `src/PressToShape.App/Services/IFileDialogs.cs:8-30`
+Source: `src/PressToShape.App/Services/IFileDialogs.cs:7-29`
 
 The file pickers. Each returns a local file path, or null if the user cancelled.
 
@@ -1357,7 +1357,7 @@ A picture, or why there is none.
 
 `internal sealed class PictureImporter : IPictureImporter`
 
-Source: `src/PressToShape.App/Services/PictureImporter.cs:13-166`
+Source: `src/PressToShape.App/Services/PictureImporter.cs:14-169`
 
 Imports pictures with SkiaSharp. A file that is upright and small enough keeps its bytes, only without its descriptive data, so it loses no quality. Another one is decoded, turned, scaled and encoded again in its own format.
 

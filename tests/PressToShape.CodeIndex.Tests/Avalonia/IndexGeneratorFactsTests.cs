@@ -1,14 +1,13 @@
-using System.Collections.Generic;
+using PressToShape.CodeIndex.Tests.Xaml;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Xaml;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 public class IndexGeneratorFactsTests
 {

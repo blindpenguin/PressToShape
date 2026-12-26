@@ -1,4 +1,3 @@
-using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Masking;
 using PressToShape.Core.Geometry;

@@ -1,8 +1,6 @@
-using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.History;
 using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 using Xunit;

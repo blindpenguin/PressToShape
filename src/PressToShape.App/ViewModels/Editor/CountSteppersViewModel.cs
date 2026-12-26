@@ -4,7 +4,6 @@ using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
-using PressToShape.Core.Generators;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Editor;

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -75,6 +76,7 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     public bool HasChildren => IsLayer || IsGroup || IsLiveShape || IsGenerator || IsMirror || IsClippingMask || IsOpacityMask || IsClipGroup;
 
     /// <summary>Whether the row can be renamed in the list. Every row can: layers, groups and shapes.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Command predicate of the row, part of its instance surface.")]
     public bool CanRename => true;
 
     /// <summary>The name that is shown: the name the user gave, or the translated name of the type.</summary>

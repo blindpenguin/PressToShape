@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -346,6 +347,7 @@ internal static partial class ShapeTree
         return group with { Id = newId(), Number = 0, Children = children };
     }
 
+    [SuppressMessage("Performance", "CA1859:Use concrete types when possible for improved performance", Justification = "A shape that is not a group is returned too.")]
     private static Shape TranslateIn(Shape shape, double dx, double dy, int depth)
     {
         if (shape is not GroupShape group)

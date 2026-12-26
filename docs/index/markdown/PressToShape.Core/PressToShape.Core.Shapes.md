@@ -26,7 +26,7 @@ How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are
 
 `public readonly record BoxPoint : IEquatable<BoxPoint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:17-17`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:16-16`
 
 A point or a vector in fractions of the box of a shape: (0, 0) is the top left corner and (1, 1) the bottom right one.
 
@@ -193,7 +193,7 @@ Where a gradient is on a shape, what color it has at a point, and what a new one
 
 `public abstract record GradientPaint : Paint, IEquatable<GradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:23-70`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:22-69`
 
 A gradient. Its geometry is relative to the box of the shape before the rotation, so it follows the shape. Beyond its ends the colors of the first and the last stop continue.
 
@@ -217,7 +217,7 @@ A gradient. Its geometry is relative to the box of the shape before the rotation
 
 `public readonly record GradientStop : IEquatable<GradientStop>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:12-12`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:11-11`
 
 A color of a gradient at a position.
 
@@ -288,7 +288,6 @@ Measures and wraps a text. The model has no text engine, so the app implements t
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
-- Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.Core.IO.SvgExport.Writing`
 
@@ -392,7 +391,7 @@ A linear gradient in document units, in the frame of the shape before its rotati
 
 `public sealed record LinearGradientPaint : GradientPaint, IEquatable<LinearGradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:73-91`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:72-90`
 
 A gradient along a line. The bands are square to the line.
 
@@ -637,7 +636,7 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - `public int NodeCount { get; }` - The number of nodes in all sub-paths together.
 - `public int SegmentCount { get; }` - The number of segments in all sub-paths together.
 - `public PathShape Create(IReadOnlyList<DocumentNode> nodes, bool isClosed = false, FillRule fillRule = NonZero)` - Creates a path from one sub-path of nodes in document coordinates, in the frame before any rotation. See PressToShape.Core.Shapes.PathShape.Create.
-- `public (double X, double Y) ToLocal(double x, double y)` - Turns a position on the screen into the frame of the path before its rotation (the frame PressToShape.Core.Shapes.PathShape.Create and PressToShape.Core.Shapes.PathShape.ToDocumentNodes use): the inverse of the turn around the center of the box.
+- `public (double X, double Y) ToLocal(double x, double y)` - Turns a position on the screen into the frame of the path before its rotation (the frame Create and ToDocumentNodes use): the inverse of the turn around the center of the box.
 - `public PathShape Create(IReadOnlyList<DocumentSubPath> subPaths, FillRule fillRule = NonZero)` - Creates a path from sub-paths in document coordinates, in the frame before any rotation. The box becomes the tight bounds of the curves (the end points and the extremes of the curved segments, not the handle points). A handle point that no segment uses, such as the in handle of the first node of an open sub-path, does not count. If one side of the box has size 0, every node stores 0 on that side.
 - `public (double X, double Y) FromLocal(double x, double y)` - Turns a position in the frame of the path before its rotation into the position on the screen: the turn around the center of the box.
 - `public (double Dx, double Dy) ToLocalDelta(double dx, double dy)` - Turns a distance on the screen into a distance in the frame of the path before its rotation.
@@ -686,7 +685,7 @@ A radial gradient in document units, in the frame of the shape before its rotati
 
 `public sealed record RadialGradientPaint : GradientPaint, IEquatable<RadialGradientPaint>`
 
-Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:96-145`
+Source: `src/PressToShape.Core/Shapes/GradientPaint.cs:95-144`
 
 A gradient from a focal point to an ellipse. The ellipse is the unit circle mapped by the center and the two axes.
 

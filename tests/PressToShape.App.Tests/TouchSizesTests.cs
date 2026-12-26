@@ -23,6 +23,9 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class TouchSizesTests
 {
+    private static readonly double[] Values400 = [40.0];
+    private static readonly double[] Values560 = [56.0];
+
     private const string ThemeFile = "src/PressToShape.App/Styles/Theme.axaml";
     private const double MinimumTouchTarget = 48;
 
@@ -109,7 +112,7 @@ public class TouchSizesTests
         Assert.Equal(ToolDefinitions.All.Count, buttons.Count);
         Assert.All(buttons, b => Assert.Equal(36, b.Bounds.Width));
         Assert.All(buttons, b => Assert.Equal(36, b.Bounds.Height));
-        Assert.Equal(new[] { 40.0 }, RowDistances(buttons, window));
+        Assert.Equal(Values400, RowDistances(buttons, window));
         Assert.Single(buttons.Select(b => Math.Round(b.TranslatePoint(new Point(0, 0), window)!.Value.X)).Distinct());
         // The column is as wide as it was: the swatch area (44), the padding (4 + 4) and the border (1).
         Assert.Equal(53, view.DesiredSize.Width);
@@ -146,7 +149,7 @@ public class TouchSizesTests
         Assert.All(buttons, b => Assert.Equal(48, b.Bounds.Width));
         Assert.All(buttons, b => Assert.Equal(48, b.Bounds.Height));
         Assert.Single(buttons.Select(b => Math.Round(b.TranslatePoint(new Point(0, 0), window)!.Value.X)).Distinct());
-        Assert.Equal(new[] { 56.0 }, RowDistances(buttons, window));
+        Assert.Equal(Values560, RowDistances(buttons, window));
 
         window.Close();
     });

@@ -248,7 +248,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 
 `internal partial sealed class MessageDialogHost : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/MessageDialogHost.cs:12-50`
+Source: `src/PressToShape.App/ViewModels/Tablet/MessageDialogHost.cs:13-52`
 
 Shows message dialogs inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.MessageDialogHost.Current over everything else while it is not null. Only one dialog is shown at a time: a second request waits until the first is closed.
 
@@ -288,7 +288,7 @@ Shows the new document dialog inside the layout. It is closed by Create, Open, C
 
 `internal abstract partial class OverlayDialogHost<TViewModel> : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/OverlayDialogHost.cs:12-52`
+Source: `src/PressToShape.App/ViewModels/Tablet/OverlayDialogHost.cs:13-54`
 
 Shows a dialog inside the layout, for a platform without windows. The layout shows PressToShape.App.ViewModels.Tablet.OverlayDialogHost`1.Current over the editor while it is not null. Only one is shown at a time: a second request waits until the first is closed.
 

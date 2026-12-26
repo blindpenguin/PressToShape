@@ -1,7 +1,7 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using PressToShape.App.Localization;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
@@ -147,7 +147,7 @@ public class PropertiesViewModelNodeTests
         f.Select(2);
         var position = PathNodeEditing.NodePosition(f.Path, 2);
 
-        Assert.Equal(Math.Round(position.X).ToString(), f.Properties.NodeX.Text);
+        Assert.Equal(Math.Round(position.X).ToString(CultureInfo.CurrentCulture), f.Properties.NodeX.Text);
 
         f.Properties.NodeX.Text = "333";
         f.Properties.NodeX.Commit();

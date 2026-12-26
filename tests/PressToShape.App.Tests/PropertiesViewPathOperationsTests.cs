@@ -16,6 +16,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesViewPathOperationsTests
 {
+    private static readonly string[] UnionDifferenceIntersectionExclusionItems = ["Union", "Difference", "Intersection", "Exclusion"];
+
     private static readonly string[] Names = ["Union", "Difference", "Intersection", "Exclusion", "Combine"];
 
     private static (TestShell Shell, PropertiesView View, Window Window) Show(bool touch = false)
@@ -152,7 +154,7 @@ public class PropertiesViewPathOperationsTests
         var buttons = OperationButtons(view).ToDictionary(b => AutomationProperties.GetName(b)!);
 
         Assert.NotNull(Header(view, "Path Operations"));
-        foreach (var name in new[] { "Union", "Difference", "Intersection", "Exclusion" })
+        foreach (var name in UnionDifferenceIntersectionExclusionItems)
         {
             Assert.False(buttons[name].IsEffectivelyEnabled, name);
         }

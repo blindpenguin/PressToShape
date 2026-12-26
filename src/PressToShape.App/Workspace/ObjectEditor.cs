@@ -160,7 +160,7 @@ internal sealed class ObjectEditor
 
     private IReadOnlyList<Shape> SelectedShapes() => SelectionQueries.SelectedShapes(_state.Document, _state.SelectedShapeIds);
 
-    private IReadOnlySet<Guid> Existing(IEnumerable<Guid> ids)
+    private HashSet<Guid> Existing(IEnumerable<Guid> ids)
     {
         var wanted = ids.ToHashSet();
         return SelectionQueries.SelectedShapes(_state.Document, wanted).Select(shape => shape.Id).ToHashSet();

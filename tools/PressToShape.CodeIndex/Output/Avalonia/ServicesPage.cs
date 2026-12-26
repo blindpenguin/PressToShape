@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Linq;
 using System.Text;
@@ -74,7 +75,7 @@ internal static class ServicesPage
 
         foreach (var edge in registrations)
         {
-            text.Append($"- `{analysis.NameOf(edge.FromId)}` -> `{analysis.NameOf(edge.ToId)}` ({PageText.Mark(edge.Confidence)}): {edge.Reason} ({edge.File}:{edge.Line})\n");
+            text.Append(CultureInfo.InvariantCulture, $"- `{analysis.NameOf(edge.FromId)}` -> `{analysis.NameOf(edge.ToId)}` ({PageText.Mark(edge.Confidence)}): {edge.Reason} ({edge.File}:{edge.Line})\n");
         }
     }
 }

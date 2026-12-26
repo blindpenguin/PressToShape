@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Generators;
-using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 using Xunit;
 

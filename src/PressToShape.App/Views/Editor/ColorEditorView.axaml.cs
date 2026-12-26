@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using PressToShape.App.Workspace;
 using AvaloniaColor = Avalonia.Media.Color;
 using CoreColor = PressToShape.Core.Shapes.Color;
 

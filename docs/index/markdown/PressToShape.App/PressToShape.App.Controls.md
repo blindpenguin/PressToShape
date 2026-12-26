@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class CollapsibleSection : HeaderedContentControl`
 
-Source: `src/PressToShape.App/Controls/CollapsibleSection.cs:12-22`
+Source: `src/PressToShape.App/Controls/CollapsibleSection.cs:11-21`
 
 A titled section whose whole header row toggles the content. Used by the inspector panels. The look is defined in Styles/Controls.axaml.
 
@@ -158,7 +158,7 @@ The stops of a gradient on a bar. A press on a stop selects it and drags it, a p
 
 `internal sealed class HexColorBox : TextBox`
 
-Source: `src/PressToShape.App/Controls/HexColorBox.cs:17-86`
+Source: `src/PressToShape.App/Controls/HexColorBox.cs:16-85`
 
 A text field for a color in hex. It shows PressToShape.App.Controls.HexColorBox.Color, and takes a typed color on Enter or when it is left. An entry that is no color, and Escape, bring back the shown color.
 

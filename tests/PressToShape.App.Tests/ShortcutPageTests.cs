@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using PressToShape.App.Services;
-using PressToShape.App.ViewModels;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.Workspace;
 using Xunit;

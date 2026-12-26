@@ -9,6 +9,9 @@ namespace PressToShape.Core.Tests.Documents;
 
 public class DocumentLayerTests
 {
+    private static readonly string[] BottomTopItems = ["Bottom", "Top"];
+    private static readonly string[] BCItems = ["B", "C"];
+
     private static readonly Guid LayerA = new("aaaaaaaa-0000-0000-0000-000000000001");
     private static readonly Guid LayerB = new("aaaaaaaa-0000-0000-0000-000000000002");
     private static readonly Guid ShapeA = new("bbbbbbbb-0000-0000-0000-000000000001");
@@ -91,7 +94,7 @@ public class DocumentLayerTests
 
         var changed = original.AddLayer(top);
 
-        Assert.Equal(new[] { "Bottom", "Top" }, changed.Layers.Select(l => l.Name));
+        Assert.Equal(BottomTopItems, changed.Layers.Select(l => l.Name));
         Assert.Single(original.Layers);
     }
 
@@ -128,7 +131,7 @@ public class DocumentLayerTests
 
         var changed = document.RemoveLayer(LayerA);
 
-        Assert.Equal(new[] { "B", "C" }, changed.Layers.Select(l => l.Name));
+        Assert.Equal(BCItems, changed.Layers.Select(l => l.Name));
         Assert.Equal(3, document.Layers.Length);
     }
 

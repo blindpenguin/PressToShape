@@ -6,12 +6,10 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using PressToShape.CodeIndex.Cli;
-using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using PressToShape.CodeIndex.Output;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class CliXamlTests
 {

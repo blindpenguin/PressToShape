@@ -1,5 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
@@ -10,6 +10,7 @@ using Xunit;
 
 namespace PressToShape.App.Tests;
 
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The controllers hold no timer of their own; the tests end with the fixture.")]
 public class AutosaveControllerTests
 {
     private readonly EditorState _state = new(Document.Create("Layer"));

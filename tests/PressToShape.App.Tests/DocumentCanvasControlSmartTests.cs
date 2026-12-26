@@ -14,6 +14,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public sealed class DocumentCanvasControlSmartTests
 {
+    private static readonly string[] RulerGuideBrushRulerGuideSelectedBrushRuItems = ["RulerGuideBrush", "RulerGuideSelectedBrush", "RulerGuideActiveBrush", "SmartGuideBrush", "SmartGuideTextBrush", "SmartGuideLabelBackgroundBrush"];
+
     // The headless tests draw without pixels, so these tests check that the control renders every kind of marker and guide without throwing
     // and that the properties are wired for a redraw. Where the lines go is decided by the view model, which has its own tests.
     private static void Render(DocumentCanvasControl control)
@@ -105,7 +107,7 @@ public sealed class DocumentCanvasControlSmartTests
     [Fact]
     public void ThemeBrushes_ExistForBothVariants() => HeadlessUi.Run(() =>
     {
-        foreach (var key in new[] { "RulerGuideBrush", "RulerGuideSelectedBrush", "RulerGuideActiveBrush", "SmartGuideBrush", "SmartGuideTextBrush", "SmartGuideLabelBackgroundBrush" })
+        foreach (var key in RulerGuideBrushRulerGuideSelectedBrushRuItems)
         {
             foreach (var variant in new[] { Avalonia.Styling.ThemeVariant.Light, Avalonia.Styling.ThemeVariant.Dark })
             {

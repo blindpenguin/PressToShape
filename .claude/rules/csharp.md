@@ -17,3 +17,12 @@ paths:
 - Prefer dependency injection and constructor parameters over static state and service locators.
 - No dead code, commented-out code, or unused usings. Comments explain why, not what.
 - Run `dotnet format` before finishing and keep the build warning-free.
+
+## Enforced by the build
+
+`Directory.Build.props` and `.editorconfig` make these errors: every compiler warning, the recommended .NET analyzers,
+file-scoped namespaces that match folders, naming of types, members, interfaces and private fields, `var` when the type is
+apparent, unused usings and private members, `readonly` fields and broken doc references. Tests may use underscores in names.
+
+Not checked by the build: the `Async` suffix, dead or commented-out code, and the async, dispose and exception rules beyond
+what the analyzers find. Fix a finding; suppress it only at the spot, with `[SuppressMessage]` and a `Justification`.

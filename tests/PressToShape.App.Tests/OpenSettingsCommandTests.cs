@@ -1,6 +1,5 @@
 using System;
 using System.Threading.Tasks;
-using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Editor;

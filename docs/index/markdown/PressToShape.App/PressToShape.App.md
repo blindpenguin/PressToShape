@@ -20,7 +20,7 @@ Chooses the layout, in this one place, by the kind of application: an applicatio
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:16-121`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:17-123`
 
 _(no documentation)_
 

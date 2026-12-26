@@ -24,7 +24,7 @@ public class CanvasSceneMaskTests
     {
         var document = Document.Create("Layer");
         document = document with { Layers = [document.Layers[0] with { Shapes = [shape] }] };
-        return CanvasScene.Build(document, 100, 0, 0).First();
+        return CanvasScene.Build(document, 100, 0, 0)[0];
     }
 
     [Fact]

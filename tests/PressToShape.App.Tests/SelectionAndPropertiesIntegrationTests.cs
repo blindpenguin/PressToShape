@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
-using PressToShape.Core.Documents;
 using PressToShape.Core.History;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
@@ -20,6 +18,10 @@ namespace PressToShape.App.Tests;
 /// <summary>Selection, handles, properties, clipboard and history working together through the shell, the way a user drives them.</summary>
 public class SelectionAndPropertiesIntegrationTests
 {
+    private static readonly string[] StartDrawRectangleDrawItems = ["Start", "Draw rectangle", "Draw rectangle", "Draw rectangle"];
+    private static readonly string[] Items120130Items = ["120", "130"];
+    private static readonly string[] Items33080Items = ["330", "80"];
+
     private static readonly Color Red = Color.FromRgb(255, 0, 0);
 
     private sealed class Session
@@ -75,7 +77,7 @@ public class SelectionAndPropertiesIntegrationTests
             Canvas.PointerReleased(x + dx, y + dy, shift);
         }
 
-        public IReadOnlyList<string> HistoryNames => Shell.Inspector.History.Items.Select(i => i.Name).ToList();
+        public List<string> HistoryNames => Shell.Inspector.History.Items.Select(i => i.Name).ToList();
 
         public string CurrentRow => Shell.Inspector.History.Items.Single(i => i.IsCurrent).Name;
     }
@@ -99,7 +101,7 @@ public class SelectionAndPropertiesIntegrationTests
         s.DrawRectangle(300, 100, 400, 160);
         s.DrawRectangle(600, 400, 700, 460);
         Assert.Equal(3, s.Shapes.Count());
-        Assert.Equal(new[] { "Start", "Draw rectangle", "Draw rectangle", "Draw rectangle" }, s.HistoryNames);
+        Assert.Equal(StartDrawRectangleDrawItems, s.HistoryNames);
 
         // Select the first two with a selection box.
         s.Drag(50, 50, 450, 200);
@@ -115,13 +117,13 @@ public class SelectionAndPropertiesIntegrationTests
         s.Drag(120, 120, 140, 150); // press inside the first shape
         Assert.Equal(steps + 1, s.HistoryNames.Count);
         Assert.Equal("Move shape", s.CurrentRow);
-        Assert.Equal(new[] { "120", "130" }, Fields(s).Take(2));
+        Assert.Equal(Items120130Items, Fields(s).Take(2));
         Assert.Equal(2, s.State.SelectedCount);
 
         // Resize through the bottom right handle.
         s.DragHandle(HandleType.BottomRight, 30, 20);
         Assert.Equal("Resize shapes", s.CurrentRow);
-        Assert.Equal(new[] { "330", "80" }, Fields(s).Skip(2).Take(2));
+        Assert.Equal(Items33080Items, Fields(s).Skip(2).Take(2));
 
         // Rotate the group through the rotate handle: a quarter turn.
         var (rx, ry) = s.HandleOnScreen(HandleType.Rotate);

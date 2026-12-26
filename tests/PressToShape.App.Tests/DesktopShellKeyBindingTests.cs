@@ -4,7 +4,6 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.Views.Desktop;
 using PressToShape.Core.History;

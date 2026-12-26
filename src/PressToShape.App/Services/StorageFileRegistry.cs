@@ -40,7 +40,7 @@ internal sealed class StorageFileRegistry
     /// <summary>Whether a path is a reference of this registry. Such a name is the user's choice in the system picker and is never changed by the app.</summary>
     public static bool IsReference(string path) => path is not null && path.StartsWith(Prefix, StringComparison.Ordinal);
 
-    /// <summary>Finds the file of a reference that <see cref="Register"/> gave out.</summary>
+    /// <summary>Finds the file of a reference that <see cref="Register(IStorageFile)"/> gave out.</summary>
     public bool TryGet(string reference, out IPickedFile? file)
     {
         file = null;

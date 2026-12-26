@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Editor;
 

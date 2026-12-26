@@ -40,7 +40,7 @@ _(no documentation)_
 
 `public sealed class BrushWidthTests`
 
-Source: `tests/PressToShape.Core.Tests/Brush/BrushWidthTests.cs:10-74`
+Source: `tests/PressToShape.Core.Tests/Brush/BrushWidthTests.cs:9-73`
 
 _(no documentation)_
 

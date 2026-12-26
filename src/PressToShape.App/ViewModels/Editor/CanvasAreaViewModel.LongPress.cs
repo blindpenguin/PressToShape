@@ -1,4 +1,3 @@
-using System;
 using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;

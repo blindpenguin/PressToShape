@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.Shapes;
@@ -9,6 +8,9 @@ namespace PressToShape.Core.Tests.Shapes;
 
 public class PathEditingTests
 {
+    private static readonly int[] Numbers023 = [0, 2, 3];
+    private static readonly int[] Numbers01 = [0, 1];
+
     private static DocumentNode Corner(double x, double y) => new(x, y);
 
     private static PathShape Curve(bool closed = false) =>
@@ -203,12 +205,12 @@ public class PathEditingTests
 
         var inserted = PathEditing.InsertNode(path, 0, 0.5);
         var insertedNodes = inserted.ToDocumentNodes();
-        var afterInsert = new[] { 0, 2, 3 }.Select(i => Visible(inserted, insertedNodes[i])).ToList();
+        var afterInsert = Numbers023.Select(i => Visible(inserted, insertedNodes[i])).ToList();
 
         var removed = PathEditing.RemoveNode(path, 2);
         Assert.NotNull(removed);
         var removedNodes = removed.ToDocumentNodes();
-        var afterRemove = new[] { 0, 1 }.Select(i => Visible(removed, removedNodes[i])).ToList();
+        var afterRemove = Numbers01.Select(i => Visible(removed, removedNodes[i])).ToList();
 
         for (var i = 0; i < afterInsert.Count; i++)
         {

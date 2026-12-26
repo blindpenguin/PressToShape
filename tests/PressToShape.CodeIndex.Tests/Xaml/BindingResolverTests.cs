@@ -1,11 +1,10 @@
-using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using PressToShape.CodeIndex.Extraction;
 using PressToShape.CodeIndex.Xaml;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class BindingResolverTests
 {

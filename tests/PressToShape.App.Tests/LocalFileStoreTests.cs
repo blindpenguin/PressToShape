@@ -9,6 +9,8 @@ namespace PressToShape.App.Tests;
 
 public sealed class LocalFileStoreTests : IDisposable
 {
+    private static readonly string[] AP2sItems = ["a.p2s"];
+
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "PressToShape.Tests." + Guid.NewGuid().ToString("N"));
     private readonly LocalFileStore _store = new();
 
@@ -34,7 +36,7 @@ public sealed class LocalFileStoreTests : IDisposable
 
     private string PathOf(string name) => Path.Combine(_folder, name);
 
-    private string[] FilesIn(string folder) => Directory.GetFiles(folder).Select(Path.GetFileName).Cast<string>().OrderBy(n => n).ToArray();
+    private static string[] FilesIn(string folder) => Directory.GetFiles(folder).Select(Path.GetFileName).Cast<string>().OrderBy(n => n).ToArray();
 
     [Fact]
     public async Task Write_NewFileInNewFolder_CreatesBoth()
@@ -63,7 +65,7 @@ public sealed class LocalFileStoreTests : IDisposable
         await _store.WriteAllBytesAtomicAsync(PathOf("a.p2s"), [1]);
         await _store.WriteAllBytesAtomicAsync(PathOf("a.p2s"), [2]);
 
-        Assert.Equal(new[] { "a.p2s" }, FilesIn(_folder));
+        Assert.Equal(AP2sItems, FilesIn(_folder));
     }
 
     [Fact]
@@ -114,7 +116,7 @@ public sealed class LocalFileStoreTests : IDisposable
         }
 
         Assert.Equal(new byte[] { 7, 7, 7 }, File.ReadAllBytes(PathOf("a.p2s")));
-        Assert.Equal(new[] { "a.p2s" }, FilesIn(_folder));
+        Assert.Equal(AP2sItems, FilesIn(_folder));
     }
 
     private bool CanWriteDespiteMode()

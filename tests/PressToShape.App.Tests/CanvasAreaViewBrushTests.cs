@@ -11,7 +11,6 @@ using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Views.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Shapes;
 using Xunit;
 
 namespace PressToShape.App.Tests;

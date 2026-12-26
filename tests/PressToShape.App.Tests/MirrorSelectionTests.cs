@@ -1,4 +1,3 @@
-using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Shapes;
 using Xunit;
@@ -39,7 +38,7 @@ public class MirrorSelectionTests
     public void SnapTargets_Mirror_UseTheDrawnResult()
     {
         var fixture = new MirrorFixture(others: new EllipseShape { X = 300, Width = 10, Height = 10 });
-        var other = fixture.Shapes.Last();
+        var other = fixture.Shapes[^1];
 
         var targets = SnapTargets.Collect(fixture.State.Document, new System.Collections.Generic.HashSet<System.Guid> { other.Id }, includeGuides: false);
         var snap = Snapper.Snap([189], [], targets, new SnapSettings(SnapToGrid: false, SnapToObjects: true, GridSpacing: 10), 100);

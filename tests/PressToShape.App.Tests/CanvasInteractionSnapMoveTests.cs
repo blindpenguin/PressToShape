@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -235,7 +234,7 @@ public sealed class CanvasInteractionSnapMoveTests
         scene.Interaction.PointerReleased(125 + 148, 125);
 
         Assert.Equal(steps + 1, scene.State.History.Steps.Count);
-        Assert.Equal(HistoryStepType.MoveShape, scene.State.History.Steps.Last());
+        Assert.Equal(HistoryStepType.MoveShape, scene.State.History.Steps[^1]);
     }
 
     [Fact]

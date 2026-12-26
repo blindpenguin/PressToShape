@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
-using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
@@ -12,6 +11,14 @@ namespace PressToShape.App.Tests;
 
 public class MenuBarViewModelTests
 {
+    private static readonly string[] FileEditObjectLayerItems = ["File", "Edit", "Object", "Layer", "Path", "Generator", "Mirror", "Text", "View", "Window", "Help"];
+    private static readonly string[] NewOpenSaveSaveItems = ["New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…", "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)", "Properties", "Layers", "History", "English", "Deutsch", "Add Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel", "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides"];
+    private static readonly string[] AddLayerDuplicateLayerItems = ["Add Layer", "Duplicate Layer", "Delete Layer", "-", "Merge Down", "-", "Move Up", "Move Down", "-", "Move Selection"];
+    private static readonly string[] EnglishDeutschItems = ["English", "Deutsch"];
+    private static readonly string[] TwoP2sOneP2sItems = ["two.p2s", "one.p2s"];
+    private static readonly string[] OtherWorkItems = ["/other", "/work"];
+    private static readonly string[] RecentWorkOneP2sItems = ["recent /work/one.p2s"];
+
     private sealed class Fixture
     {
         public EditorState State { get; } = new();
@@ -138,7 +145,7 @@ public class MenuBarViewModelTests
         var f = new Fixture();
 
         Assert.Equal(
-            new[] { "File", "Edit", "Object", "Layer", "Path", "Generator", "Mirror", "Text", "View", "Window", "Help" },
+            FileEditObjectLayerItems,
             f.Menu.Menus.Select(m => Clean(m.Header)));
     }
 
@@ -153,15 +160,7 @@ public class MenuBarViewModelTests
             .OrderBy(h => h)
             .ToList();
 
-        var expected = new[]
-        {
-            "New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…",
-            "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)",
-            "Properties", "Layers", "History",
-            "English", "Deutsch",
-            "Add Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel",
-            "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides",
-        }.OrderBy(h => h);
+        var expected = NewOpenSaveSaveItems.OrderBy(h => h);
 
         Assert.Equal(expected, enabledLeaves);
     }
@@ -252,7 +251,7 @@ public class MenuBarViewModelTests
         var menu = f.Menu.Menus.Single(m => Clean(m.Header) == "Layer");
 
         Assert.Equal(
-            new[] { "Add Layer", "Duplicate Layer", "Delete Layer", "-", "Merge Down", "-", "Move Up", "Move Down", "-", "Move Selection" },
+            AddLayerDuplicateLayerItems,
             menu.Children.Select(i => i.IsSeparator ? "-" : Clean(i.Header)));
         Assert.Equal(["To Layer Above", "To Layer Below"], Find(f, "Move Selection").Children.Select(i => Clean(i.Header)));
     }
@@ -412,8 +411,8 @@ public class MenuBarViewModelTests
     public void Headers_ChangeWithTheLanguage()
     {
         var f = new Fixture();
-        var file = f.Menu.Menus.First();
-        var newItem = file.Children.First();
+        var file = f.Menu.Menus[0];
+        var newItem = file.Children[0];
         Assert.Equal("_File", file.Header);
         Assert.Equal("_New", newItem.Header);
 
@@ -437,7 +436,7 @@ public class MenuBarViewModelTests
     public void LanguageChange_NotifiesAllProperties_SoBindingsRefresh()
     {
         var f = new Fixture();
-        var item = f.Menu.Menus.First();
+        var item = f.Menu.Menus[0];
         var names = new List<string?>();
         item.PropertyChanged += (_, e) => names.Add(e.PropertyName);
 
@@ -468,7 +467,7 @@ public class MenuBarViewModelTests
 
         Assert.Contains(language, view.Children);
         Assert.True(language.IsEnabled);
-        Assert.Equal(new[] { "English", "Deutsch" }, language.Children.Select(c => c.Header));
+        Assert.Equal(EnglishDeutschItems, language.Children.Select(c => c.Header));
         Assert.All(language.Children, c =>
         {
             Assert.True(c.IsCheckable);
@@ -482,7 +481,7 @@ public class MenuBarViewModelTests
         var f = new Fixture();
         f.Localizer.SetLanguage("de");
 
-        Assert.Equal(new[] { "English", "Deutsch" }, LanguageMenu(f).Children.Select(c => c.Header));
+        Assert.Equal(EnglishDeutschItems, LanguageMenu(f).Children.Select(c => c.Header));
     }
 
     [Fact]
@@ -596,8 +595,8 @@ public class MenuBarViewModelTests
         f.Recent.Add("/work/one.p2s");
         f.Recent.Add("/other/two.p2s");
 
-        Assert.Equal(new[] { "two.p2s", "one.p2s" }, submenu.Children.Select(c => c.Header));
-        Assert.Equal(new[] { "/other", "/work" }, submenu.Children.Select(c => c.ToolTip));
+        Assert.Equal(TwoP2sOneP2sItems, submenu.Children.Select(c => c.Header));
+        Assert.Equal(OtherWorkItems, submenu.Children.Select(c => c.ToolTip));
         Assert.All(submenu.Children, c => Assert.True(c.IsEnabled));
     }
 
@@ -609,7 +608,7 @@ public class MenuBarViewModelTests
 
         Find(f, "Open Recent").Children[0].Command!.Execute(null);
 
-        Assert.Equal(new[] { "recent /work/one.p2s" }, f.FileCalls);
+        Assert.Equal(RecentWorkOneP2sItems, f.FileCalls);
     }
 
     [Fact]

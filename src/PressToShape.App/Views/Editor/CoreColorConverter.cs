@@ -1,7 +1,6 @@
 using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
-using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using AvaloniaColor = Avalonia.Media.Color;
 using CoreColor = PressToShape.Core.Shapes.Color;

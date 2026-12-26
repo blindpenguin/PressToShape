@@ -1,5 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using PressToShape.App.Localization;
 using PressToShape.Core.Documents;
@@ -29,12 +29,14 @@ internal sealed class LayerEditor
     }
 
     /// <summary>Always true: a layer can be added to any document.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "One of the Can properties of the editor, read through the instance.")]
     public bool CanAdd => true;
 
     /// <summary>Whether the active layer can be deleted: a document keeps at least one layer.</summary>
     public bool CanDelete => _state.Document.Layers.Length > 1;
 
     /// <summary>Always true: the active layer can be duplicated.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "One of the Can properties of the editor, read through the instance.")]
     public bool CanDuplicate => true;
 
     /// <summary>Whether the active layer can be merged into the one below: there is one, and neither of the two is hidden or locked.</summary>

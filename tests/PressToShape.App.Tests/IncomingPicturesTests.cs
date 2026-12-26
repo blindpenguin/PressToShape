@@ -5,7 +5,6 @@ using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Images;
-using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
 using Xunit;
 

@@ -87,7 +87,7 @@ internal static class MarkdownWriter
     {
         var text = new StringBuilder();
         text.Append("# ").Append(ns.Length == 0 ? "(global namespace)" : ns).Append("\n\n");
-        text.Append("Project: ").Append(project.Name).Append("\n");
+        text.Append("Project: ").Append(project.Name).Append('\n');
 
         foreach (var type in types)
         {
@@ -111,7 +111,7 @@ internal static class MarkdownWriter
         text.Append(type.Doc.HasDocumentation && type.Doc.Summary is { } summary ? summary : NoDocumentation).Append('\n');
         if (type.Doc.Remarks is { } remarks)
         {
-            text.Append("\n").Append(remarks).Append('\n');
+            text.Append('\n').Append(remarks).Append('\n');
         }
 
         var members = context.Children(type.Id).Where(s => !IsType(s) && IsListed(s)).OrderBy(s => s.StartLine).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();

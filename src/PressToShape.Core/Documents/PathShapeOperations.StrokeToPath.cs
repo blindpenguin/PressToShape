@@ -128,10 +128,6 @@ public static partial class PathShapeOperations
         return path with { Appearance = appearance with { Fill = fill } };
     }
 
-    private static DocumentSubPath Moved(DocumentSubPath subPath, double dx, double dy) =>
-        new([.. subPath.Nodes.Select(node => new DocumentNode(node.X + dx, node.Y + dy, node.InX + dx, node.InY + dy, node.OutX + dx, node.OutY + dy, node.Type))], subPath.IsClosed);
-
-    // A gradient is given in fractions of the box. The same gradient for another box, whose frame is shifted against the old one.
     private static Paint? Moved(Paint? paint, Bounds from, Bounds to, double dx, double dy)
     {
         BoxPoint Point(double x, double y) => GradientGeometry.ToFraction(x + dx, y + dy, to);

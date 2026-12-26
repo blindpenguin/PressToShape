@@ -9,7 +9,6 @@ using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.Core.Documents;
 using PressToShape.Core.IO;
-using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
 
@@ -30,7 +29,6 @@ internal sealed class DocumentFileService
     private readonly IFileDialogs _dialogs;
     private readonly IMessageDialogs _messages;
     private readonly ILocalizer _localizer;
-    private readonly ITextMeasurer _measurer;
     private readonly Action _fitToWindow;
     private readonly Action? _finishEditing;
     private readonly INewDocumentDialogs? _newDocumentDialogs;
@@ -46,7 +44,6 @@ internal sealed class DocumentFileService
         IFileDialogs dialogs,
         IMessageDialogs messages,
         ILocalizer localizer,
-        ITextMeasurer measurer,
         Action fitToWindow,
         INewDocumentDialogs? newDocumentDialogs = null,
         Action? finishEditing = null,
@@ -60,7 +57,6 @@ internal sealed class DocumentFileService
         _dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
         _messages = messages ?? throw new ArgumentNullException(nameof(messages));
         _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
-        _measurer = measurer ?? throw new ArgumentNullException(nameof(measurer));
         _fitToWindow = fitToWindow ?? throw new ArgumentNullException(nameof(fitToWindow));
         _newDocumentDialogs = newDocumentDialogs;
         _finishEditing = finishEditing;

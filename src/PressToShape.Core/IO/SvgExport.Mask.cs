@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -155,7 +154,7 @@ public static partial class SvgExport
     private sealed record Writing(ITextMeasurer Measurer, StrongBox<int> Masks, StrongBox<int> Gradients, MaskPaint Paint = MaskPaint.AsDrawn, bool IsGeometry = false, PaintPart Part = PaintPart.Both)
     {
         /// <summary>The id of the definition of each picture that is shown.</summary>
-        public IReadOnlyDictionary<PictureData, string> Pictures { get; init; } = new Dictionary<PictureData, string>();
+        public Dictionary<PictureData, string> Pictures { get; init; } = new Dictionary<PictureData, string>();
 
         public Appearance Painted(Appearance appearance) => Part switch
         {

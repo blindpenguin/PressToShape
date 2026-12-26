@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;

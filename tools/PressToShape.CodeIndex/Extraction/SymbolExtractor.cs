@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -143,7 +144,7 @@ internal sealed class SymbolExtractor
              ?? (symbol.ContainingNamespace is { IsGlobalNamespace: false } ns ? ns.GetDocumentationCommentId() : null),
     };
 
-    private static IReadOnlyList<IParameterSymbol> ParametersOf(ISymbol symbol) => symbol switch
+    private static ImmutableArray<IParameterSymbol> ParametersOf(ISymbol symbol) => symbol switch
     {
         IMethodSymbol method => method.Parameters,
         IPropertySymbol property => property.Parameters,

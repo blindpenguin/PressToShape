@@ -9,6 +9,15 @@ namespace PressToShape.App.Tests;
 
 public class ToolbarViewModelTests
 {
+    private static readonly string[] NewOpenSaveItems = ["New", "Open", "Save"];
+    private static readonly string[] UndoRedoItems = ["Undo", "Redo"];
+    private static readonly string[] AlignLeftAlignCenterItems = ["Align Left", "Align Center", "Align Right"];
+    private static readonly string[] Rotate90FlipHorizontalItems = ["Rotate 90°", "Flip Horizontal", "Mirror"];
+    private static readonly string[] AlignTopAlignMiddleItems = ["Align Top", "Align Middle", "Align Bottom"];
+    private static readonly string[] DistributeHorizontallyDistributeVerticalItems = ["Distribute horizontally", "Distribute vertically", "Export"];
+    private static readonly string[] UnionDifferenceIntersectionExclusionItems = ["Union", "Difference", "Intersection", "Exclusion", "Combine"];
+    private static readonly string[] GroupUngroupItems = ["Group", "Ungroup"];
+
     private static ObjectMenuCommands NoObjects()
     {
         var none = new SwitchableCommand(false);
@@ -20,14 +29,14 @@ public class ToolbarViewModelTests
     {
         var toolbar = new ToolbarViewModel(new EditorState(), FakeLocalizer.Create(), new SwitchableCommand(false), new SwitchableCommand(false), NoObjects(), PathMenuCommands.Disabled);
 
-        Assert.Equal(new[] { "New", "Open", "Save" }, toolbar.FileActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Undo", "Redo" }, toolbar.HistoryActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Align Left", "Align Center", "Align Right" }, toolbar.HorizontalAlignActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Rotate 90°", "Flip Horizontal", "Mirror" }, toolbar.TransformActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Align Top", "Align Middle", "Align Bottom" }, toolbar.VerticalAlignActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Distribute horizontally", "Distribute vertically", "Export" }, toolbar.OtherActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Union", "Difference", "Intersection", "Exclusion", "Combine" }, toolbar.PathActions.Select(b => b.Name));
-        Assert.Equal(new[] { "Group", "Ungroup" }, toolbar.GroupActions.Select(b => b.Name));
+        Assert.Equal(NewOpenSaveItems, toolbar.FileActions.Select(b => b.Name));
+        Assert.Equal(UndoRedoItems, toolbar.HistoryActions.Select(b => b.Name));
+        Assert.Equal(AlignLeftAlignCenterItems, toolbar.HorizontalAlignActions.Select(b => b.Name));
+        Assert.Equal(Rotate90FlipHorizontalItems, toolbar.TransformActions.Select(b => b.Name));
+        Assert.Equal(AlignTopAlignMiddleItems, toolbar.VerticalAlignActions.Select(b => b.Name));
+        Assert.Equal(DistributeHorizontallyDistributeVerticalItems, toolbar.OtherActions.Select(b => b.Name));
+        Assert.Equal(UnionDifferenceIntersectionExclusionItems, toolbar.PathActions.Select(b => b.Name));
+        Assert.Equal(GroupUngroupItems, toolbar.GroupActions.Select(b => b.Name));
     }
 
     [Fact]

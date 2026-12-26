@@ -4,7 +4,7 @@ using System.Linq;
 using PressToShape.CodeIndex.Xaml;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public sealed class XamlReaderTests : IDisposable
 {

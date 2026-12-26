@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Immutable;
-using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.Mirroring;

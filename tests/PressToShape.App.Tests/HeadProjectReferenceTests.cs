@@ -8,12 +8,15 @@ namespace PressToShape.App.Tests;
 
 public class HeadProjectReferenceTests
 {
+    private static readonly string[] PressToShapeCoreItems = ["PressToShape.Core"];
+    private static readonly string[] PressToShapeAppItems = ["PressToShape.App"];
+
     [Fact]
     public void App_ProjectReferences_OnlyCore()
     {
         var references = ReadProjectReferences("src/PressToShape.App/PressToShape.App.csproj");
 
-        Assert.Equal(new[] { "PressToShape.Core" }, references);
+        Assert.Equal(PressToShapeCoreItems, references);
     }
 
     [Theory]
@@ -23,7 +26,7 @@ public class HeadProjectReferenceTests
     {
         var references = ReadProjectReferences(csprojPath);
 
-        Assert.Equal(new[] { "PressToShape.App" }, references);
+        Assert.Equal(PressToShapeAppItems, references);
     }
 
     [Fact]

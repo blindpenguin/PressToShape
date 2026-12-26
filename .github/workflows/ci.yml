@@ -36,7 +36,14 @@ jobs:
           dotnet-version: 10.0.x
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
-      # The Android project is not built here: it needs the Android workload and JDK 21. The nightly workflow builds it.
+      # The code index includes the Android project, so the workload and JDK 21 are needed to read it. It is not built here; the nightly
+      # workflow builds it.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Android workload
+        run: dotnet workload install android
       - name: Build
         run: |
           dotnet build src/PressToShape.Desktop -c Release
@@ -45,6 +52,12 @@ jobs:
           dotnet build tests/PressToShape.CodeIndex.Tests -c Release
           dotnet build tests/PressToShape.CursorImages.Tests -c Release
           dotnet build tests/PressToShape.Screenshots.Tests -c Release
+          dotnet build tests/PressToShape.Benchmarks -c Release
+      - name: Check the code index
+        run: |
+          export JavaSdkDirectory="$JAVA_HOME"
+          dotnet restore src/PressToShape.Android
+          dotnet run --project tools/PressToShape.CodeIndex -c Release -- check
       - name: Test
         run: |
           dotnet test tests/PressToShape.Core.Tests -c Release --no-build
@@ -66,7 +79,8 @@ jobs:
             tests/PressToShape.App.Tests \
             tests/PressToShape.CodeIndex.Tests \
             tests/PressToShape.CursorImages.Tests \
-            tests/PressToShape.Screenshots.Tests; do
+            tests/PressToShape.Screenshots.Tests \
+            tests/PressToShape.Benchmarks; do
             echo "::group::dotnet format $project"
             dotnet format "$project" --verify-no-changes
             echo "::endgroup::"

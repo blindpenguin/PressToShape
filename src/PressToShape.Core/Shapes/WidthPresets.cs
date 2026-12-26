@@ -78,7 +78,7 @@ public static class WidthPresets
     }
 
     // A slanted pen nib: widest across its angle, thinnest along it.
-    private static List<(double Length, double Factor)> Nib(IReadOnlyList<Cubic> segments, ArcLengths lengths, double angle)
+    private static List<(double Length, double Factor)> Nib(List<Cubic> segments, ArcLengths lengths, double angle)
     {
         var nib = angle * Math.PI / 180;
         var samples = new List<(double Length, double Factor)>();

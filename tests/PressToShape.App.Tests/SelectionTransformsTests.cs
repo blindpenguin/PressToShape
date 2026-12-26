@@ -20,14 +20,6 @@ public class SelectionTransformsTests
         return (shapes, SelectionGeometry.FrameOf(shapes)!);
     }
 
-    private static (double X, double Y) Local(SelectionFrame frame, double x, double y)
-    {
-        var radians = -frame.Rotation * Math.PI / 180;
-        var dx = x - frame.CenterX;
-        var dy = y - frame.CenterY;
-        return (dx * Math.Cos(radians) - dy * Math.Sin(radians), dx * Math.Sin(radians) + dy * Math.Cos(radians));
-    }
-
     private static (double X, double Y) Corner(Shape shape, int dx, int dy)
     {
         var frame = SelectionGeometry.FrameOf([shape])!;
@@ -492,7 +484,7 @@ public class SelectionTransformsTests
         var handles = Enum.GetValues<HandleType>();
         for (var run = 0; run < 300; run++)
         {
-            IReadOnlyList<Shape> shapes = Enumerable.Range(0, random.Next(1, 4))
+            var shapes = Enumerable.Range(0, random.Next(1, 4))
                 .Select(_ => (Shape)Rect(random.NextDouble() * 500, random.NextDouble() * 500, random.NextDouble() * 300, random.NextDouble() * 300, random.Next(0, 360)))
                 .ToList();
             var frame = SelectionGeometry.FrameOf(shapes)!;

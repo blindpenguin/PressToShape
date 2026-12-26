@@ -1,4 +1,3 @@
-using System.Linq;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.Core.Shapes;
 using Xunit;

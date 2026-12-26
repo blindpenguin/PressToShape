@@ -1,9 +1,7 @@
 using System.Linq;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using Avalonia.VisualTree;
 using PressToShape.App.Controls;
 using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Editor;

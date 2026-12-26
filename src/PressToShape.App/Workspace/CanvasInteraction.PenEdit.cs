@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using PressToShape.Core.Documents;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
 using PressToShape.Core.Shapes;

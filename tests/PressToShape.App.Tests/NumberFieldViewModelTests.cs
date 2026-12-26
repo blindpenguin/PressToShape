@@ -8,6 +8,9 @@ namespace PressToShape.App.Tests;
 
 public class NumberFieldViewModelTests
 {
+    private static readonly double[] Values70 = [7.0];
+    private static readonly double[] Values100 = [10.0];
+
     private static (NumberFieldViewModel Field, List<double> Applied, Localizer Localizer) Create(string language = "en", double min = -1000, double max = 1000, double? value = 10)
     {
         var localizer = FakeLocalizer.Create(language);
@@ -126,7 +129,7 @@ public class NumberFieldViewModelTests
         field.Text = "7";
         field.Commit();
 
-        Assert.Equal(new[] { 7.0 }, applied);
+        Assert.Equal(Values70, applied);
         Assert.Equal("10", field.Text);
     }
 
@@ -184,7 +187,7 @@ public class NumberFieldViewModelTests
         field.Text = "10";
         field.Commit();
 
-        Assert.Equal(new[] { 10.0 }, applied);
+        Assert.Equal(Values100, applied);
     }
 
     [Fact]

@@ -4,12 +4,12 @@ Classes that derive from `Avalonia.Controls.Control` and have no XAML file, read
 
 ## CollapsibleSection
 
-`T:PressToShape.App.Controls.CollapsibleSection` at src/PressToShape.App/Controls/CollapsibleSection.cs:12, base `HeaderedContentControl`.
+`T:PressToShape.App.Controls.CollapsibleSection` at src/PressToShape.App/Controls/CollapsibleSection.cs:11, base `HeaderedContentControl`.
 A titled section whose whole header row toggles the content. Used by the inspector panels. The look is defined in Styles/Controls.axaml.
 
 **Properties**
 
-- `IsExpanded` (Styled, `bool`, default true) at line 14
+- `IsExpanded` (Styled, `bool`, default true) at line 13
 
 **Events**
 
@@ -89,12 +89,12 @@ none found
 
 ## HexColorBox
 
-`T:PressToShape.App.Controls.HexColorBox` at src/PressToShape.App/Controls/HexColorBox.cs:17, base `TextBox`.
+`T:PressToShape.App.Controls.HexColorBox` at src/PressToShape.App/Controls/HexColorBox.cs:16, base `TextBox`.
 A text field for a color in hex. It shows PressToShape.App.Controls.HexColorBox.Color, and takes a typed color on Enter or when it is left. An entry that is no color, and Escape, bring back the shown color.
 
 **Properties**
 
-- `Color` (Styled, `Color`, default not set) at line 19
+- `Color` (Styled, `Color`, default not set) at line 18
 
 **Events**
 

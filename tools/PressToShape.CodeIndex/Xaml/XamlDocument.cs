@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 
 namespace PressToShape.CodeIndex.Xaml;
@@ -32,6 +33,7 @@ internal sealed class XamlDocument
     public string? XClass => Root.AttributeValue("x:Class");
 
     /// <summary>Finds the namespace of a prefix, looking at the node and then at its ancestors. The empty prefix is the default namespace.</summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Belongs to the document, whose namespaces it is about.")]
     public string? ResolvePrefix(XamlNode node, string prefix)
     {
         for (var current = node; current is not null; current = current.Parent)

@@ -20,7 +20,7 @@ internal sealed class LiveShapeResults
     private readonly Dictionary<Guid, Run> _running = [];
     private readonly HashSet<Guid> _failed = [];
 
-    /// <param name="background">Runs the work off the UI thread. Defaults to <see cref="Task.Run(Func{LiveResult})"/>, tests pass their own to control when the work ends.</param>
+    /// <param name="background">Runs the work off the UI thread. Defaults to <c>Task.Run</c>, tests pass their own to control when the work ends.</param>
     public LiveShapeResults(Func<Func<LiveResult>, Task<LiveResult>>? background = null)
     {
         _background = background ?? (work => Task.Run(work));

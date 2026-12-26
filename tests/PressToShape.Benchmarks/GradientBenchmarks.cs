@@ -1,4 +1,4 @@
-using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Avalonia;
@@ -19,6 +19,7 @@ namespace PressToShape.Benchmarks;
 /// drag move changes the gradient, builds the handles of all shapes and redraws.
 /// </summary>
 [MemoryDiagnoser]
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "BenchmarkDotNet releases it in the global cleanup, or the process ends.")]
 public class GradientBenchmarks
 {
     private const int Width = 1920;

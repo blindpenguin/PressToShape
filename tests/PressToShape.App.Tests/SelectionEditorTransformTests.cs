@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;

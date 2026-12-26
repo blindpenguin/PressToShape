@@ -7,7 +7,7 @@ using PressToShape.CodeIndex.Output;
 using PressToShape.CodeIndex.Query;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class XamlQueryTests
 {

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -16,6 +17,7 @@ namespace PressToShape.App;
 public partial class PressToShapeApp : Application
 {
     // Keeps the language preference (which saves the language on change) alive for the app's lifetime.
+    [SuppressMessage("CodeQuality", "IDE0052:Remove unread private members", Justification = "Held so that the preference, which saves the language, lives as long as the app.")]
     private LanguagePreference? _languagePreference;
     private ISettingsStore? _settingsStore;
 

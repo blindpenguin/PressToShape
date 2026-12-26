@@ -1,9 +1,6 @@
-using System.Collections.Generic;
-using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Workspace;
-using PressToShape.Core.History;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Editor;

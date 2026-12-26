@@ -17,6 +17,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesWidthTests
 {
+    private static readonly string[] PointWidthDeleteWidthItems = ["Point width", "Delete width point", "Even width", "Taper both ends", "Taper start", "Taper end", "Swell in middle", "Nib angle", "Nib"];
+
     private static (EditorState State, PropertiesViewModel Properties) Create(Tool tool, params Shape[] shapes)
     {
         var document = Document.Create("x");
@@ -110,7 +112,7 @@ public class PropertiesWidthTests
         window.Show();
         Dispatcher.UIThread.RunJobs();
 
-        foreach (var name in new[] { "Point width", "Delete width point", "Even width", "Taper both ends", "Taper start", "Taper end", "Swell in middle", "Nib angle", "Nib" })
+        foreach (var name in PointWidthDeleteWidthItems)
         {
             var control = view.GetVisualDescendants().OfType<Control>().FirstOrDefault(c => AutomationProperties.GetName(c) == name);
             Assert.True(control?.IsEffectivelyVisible, name);

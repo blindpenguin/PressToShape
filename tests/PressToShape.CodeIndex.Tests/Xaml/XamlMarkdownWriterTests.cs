@@ -3,10 +3,9 @@ using System.Linq;
 using System.Text;
 using PressToShape.CodeIndex.Model;
 using PressToShape.CodeIndex.Output;
-using PressToShape.CodeIndex.Xaml.Model;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Xaml;
 
 public class XamlMarkdownWriterTests
 {

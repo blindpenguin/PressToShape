@@ -21,8 +21,6 @@ public sealed class SmartSnapSpacingTests
     // Two boxes 10 wide with a gap of 30 between them (x 0..10 and 40..50), in a row at y 0..10.
     private static readonly (double, double, double, double)[] Row = [(0, 0, 10, 10), (40, 0, 10, 10)];
 
-    private static SnapCandidate? Only(IReadOnlyList<SnapCandidate> candidates, SnapAxis axis) => candidates.SingleOrDefault(c => c.Axis == axis);
-
     [Fact]
     public void EqualToAnExistingGap_OnTheRightOfANeighbour()
     {

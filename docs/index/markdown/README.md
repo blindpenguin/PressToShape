@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 28 symbols
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7281 symbols, 28919 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7278 symbols, 28908 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (4 types)
@@ -94,7 +94,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7281 symbols, 2891
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6190 symbols, 56484 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6269 symbols, 56552 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (417 types)
@@ -109,15 +109,18 @@ Project file: `tests/PressToShape.Benchmarks/PressToShape.Benchmarks.csproj`. 10
 
 ## PressToShape.CodeIndex.Tests
 
-Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 881 symbols, 1800 relationships.
+Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.csproj`. 884 symbols, 1800 relationships.
 
 - [<global namespace>](PressToShape.CodeIndex.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.App.Tests](PressToShape.CodeIndex.Tests/PressToShape.App.Tests.md) (1 types)
-- [PressToShape.CodeIndex.Tests](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.md) (56 types)
+- [PressToShape.CodeIndex.Tests](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.md) (23 types)
+- [PressToShape.CodeIndex.Tests.Avalonia](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Avalonia.md) (9 types)
+- [PressToShape.CodeIndex.Tests.Chain](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Chain.md) (6 types)
+- [PressToShape.CodeIndex.Tests.Xaml](PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.Xaml.md) (18 types)
 
 ## PressToShape.Core
 
-Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1885 symbols, 8217 relationships.
+Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1884 symbols, 8203 relationships.
 
 - [PressToShape.Core](PressToShape.Core/PressToShape.Core.md) (1 types)
 - [PressToShape.Core.Brush](PressToShape.Core/PressToShape.Core.Brush.md) (5 types)
@@ -134,7 +137,7 @@ Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 1885 symbols, 82
 
 ## PressToShape.Core.Tests
 
-Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 2139 symbols, 17792 relationships.
+Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 2148 symbols, 17800 relationships.
 
 - [<global namespace>](PressToShape.Core.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.Core.Tests](PressToShape.Core.Tests/PressToShape.Core.Tests.md) (20 types)

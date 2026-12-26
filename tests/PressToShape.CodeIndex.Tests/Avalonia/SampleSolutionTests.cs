@@ -2,7 +2,7 @@ using System.Linq;
 using PressToShape.CodeIndex.Model;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Avalonia;
 
 public class SampleSolutionTests
 {

@@ -5,7 +5,6 @@ using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using PressToShape.App.Controls;
-using PressToShape.Core.Documents;
 using PressToShape.Core.Shapes;
 using Xunit;
 

@@ -20,7 +20,7 @@ public static partial class PathShapeOperations
     /// <summary>
     /// Replaces the shapes with one path that is the result of the operation. The operands are rectangles, ellipses and closed paths that
     /// are visible and not locked (a group, an open path or a hidden or locked shape makes the operation <see cref="PathOperationFailure.Invalid"/>),
-    /// at least two. They are combined from the lowest in the document upward (see <see cref="BooleanEngine.Compute"/>). The result sits where the
+    /// at least two. They are combined from the lowest in the document upward (see <c>BooleanEngine.Compute</c>). The result sits where the
     /// lowest operand was (same layer and group, same place in the stack) and takes its fill, stroke, opacity, name and flags. It has no rotation
     /// and the even-odd fill rule, so holes show. If nothing is left the failure is <see cref="PathOperationFailure.Empty"/>.
     /// </summary>

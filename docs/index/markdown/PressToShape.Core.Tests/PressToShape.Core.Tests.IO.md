@@ -6,7 +6,7 @@ Project: PressToShape.Core.Tests
 
 `public class ClipGroupFileTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/ClipGroupFileTests.cs:11-41`
+Source: `tests/PressToShape.Core.Tests/IO/ClipGroupFileTests.cs:10-40`
 
 _(no documentation)_
 
@@ -222,7 +222,7 @@ _(no documentation)_
 
 `public class ProjectFileGroupTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/ProjectFileGroupTests.cs:13-239`
+Source: `tests/PressToShape.Core.Tests/IO/ProjectFileGroupTests.cs:12-238`
 
 _(no documentation)_
 
@@ -355,7 +355,7 @@ _(no documentation)_
 
 `public class ProjectFileTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/ProjectFileTests.cs:13-307`
+Source: `tests/PressToShape.Core.Tests/IO/ProjectFileTests.cs:12-306`
 
 _(no documentation)_
 
@@ -509,7 +509,7 @@ _(no documentation)_
 
 `public class SvgExportTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/SvgExportTests.cs:13-359`
+Source: `tests/PressToShape.Core.Tests/IO/SvgExportTests.cs:13-367`
 
 _(no documentation)_
 
@@ -571,7 +571,7 @@ _(no documentation)_
 
 `public class TransformedDrawingFileTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/TransformedDrawingFileTests.cs:12-58`
+Source: `tests/PressToShape.Core.Tests/IO/TransformedDrawingFileTests.cs:12-57`
 
 _(no documentation)_
 

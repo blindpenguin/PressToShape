@@ -6,9 +6,9 @@ Class: `PressToShape.App.Views.Desktop.NewDocumentWindow`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (src/PressToShape.App/Services/AvaloniaNewDocumentDialogs.cs:29)
-- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:22)
+- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:21)
+- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:37)
 - `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:38)
-- `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/NewDocumentWindowTests.cs:39)
 - `T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel` (verified): x:DataType (src/PressToShape.App/Views/Desktop/NewDocumentWindow.axaml:1)
 
 ## Resource references

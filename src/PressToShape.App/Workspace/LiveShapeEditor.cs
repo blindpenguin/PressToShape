@@ -26,7 +26,7 @@ internal sealed class LiveShapeEditor
     /// <param name="messages">Shows the message when a command did nothing.</param>
     /// <param name="localizer">Translates the messages.</param>
     /// <param name="idSource">Creates the id of a new live shape. Defaults to new GUIDs, tests pass their own.</param>
-    /// <param name="background">Runs the work of Expand for a large live shape off the UI thread. Defaults to <see cref="Task.Run(Func{PathOperationResult})"/>.</param>
+    /// <param name="background">Runs the work of Expand for a large live shape off the UI thread. Defaults to <c>Task.Run</c>.</param>
     public LiveShapeEditor(
         EditorState state,
         IMessageDialogs messages,
@@ -184,9 +184,6 @@ internal sealed class LiveShapeEditor
 
     private bool Usable(GroupShape live) =>
         _state.Document.FindShape(live.Id) is { IsEffectivelyVisible: true, IsEffectivelyLocked: false };
-
-    private List<Shape> SelectedShapes() =>
-        _state.SelectedShapeIds.Select(id => _state.Document.FindShape(id)?.Shape).OfType<Shape>().ToList();
 
     private List<Shape> SelectedChildren() =>
         _state.SelectedShapeIds

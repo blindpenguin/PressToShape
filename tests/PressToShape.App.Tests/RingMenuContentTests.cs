@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
@@ -18,7 +17,7 @@ public class RingMenuContentTests
     private readonly EditMenuCommands _edit = new(
         Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command(), Command());
 
-    private static ICommand Command() => new RelayCommand(() => { });
+    private static RelayCommand Command() => new RelayCommand(() => { });
 
     private Func<RingMenuMode, IReadOnlyList<RingSlotDefinition>> Create() => RingMenuContent.Create(_objects, _edit);
 

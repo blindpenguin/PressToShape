@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class EmbeddedCatalogSource : ICatalogSource`
 
-Source: `src/PressToShape.App/Localization/EmbeddedCatalogSource.cs:13-53`
+Source: `src/PressToShape.App/Localization/EmbeddedCatalogSource.cs:12-52`
 
 Loads the compiled catalog of a language from the embedded resource PressToShape.App.Translations.CODE.mo. Never throws: a missing or unreadable catalog means English.
 

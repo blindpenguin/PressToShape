@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,6 +11,7 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.ViewModels.Editor;
 
 /// <summary>Autosave and recovery of the shell.</summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The autosave controller is disposed by the shell when it releases autosave.")]
 internal abstract partial class EditorShellViewModel
 {
     private readonly IRecoveryStore? _recovery;

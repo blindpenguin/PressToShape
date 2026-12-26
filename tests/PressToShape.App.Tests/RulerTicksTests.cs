@@ -6,6 +6,8 @@ namespace PressToShape.App.Tests;
 
 public class RulerTicksTests
 {
+    private static readonly string[] Items0100200300Items = ["0", "100", "200", "300", "400", "500"];
+
     [Fact]
     public void At100Percent_MajorTicksEvery100_MinorEvery10()
     {
@@ -13,7 +15,7 @@ public class RulerTicksTests
 
         var majors = ticks.Where(t => t.Type == TickType.Major).ToList();
         Assert.Equal(new[] { 0.0, 100, 200, 300, 400, 500 }, majors.Select(t => t.ScreenPosition));
-        Assert.Equal(new[] { "0", "100", "200", "300", "400", "500" }, majors.Select(t => t.Label));
+        Assert.Equal(Items0100200300Items, majors.Select(t => t.Label));
         Assert.Equal(51, ticks.Count); // 0, 10, ..., 500
         Assert.Contains(ticks, t => t.Type == TickType.Medium && t.ScreenPosition == 50);
     }

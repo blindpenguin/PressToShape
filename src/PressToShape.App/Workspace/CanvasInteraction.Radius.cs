@@ -7,7 +7,6 @@ namespace PressToShape.App.Workspace;
 // the rectangle at the press, and the release records one history step.
 internal sealed partial class CanvasInteraction
 {
-    private Guid _radiusShapeId;
     private Corner _radiusCorner;
     private double _radiusGrabOffset;
     private bool _radiusByTouch;
@@ -34,7 +33,6 @@ internal sealed partial class CanvasInteraction
 
         _startDocument = _state.Document;
         _startShapes = [rectangle];
-        _radiusShapeId = rectangle.Id;
         _radiusCorner = corner;
         _radiusByTouch = byTouch;
 

@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
@@ -18,6 +17,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesViewTransformTests
 {
+    private static readonly string[] DistributeVerticallyDistributeHorizontalItems = ["Distribute vertically", "Distribute horizontally", "Flip Vertical"];
+
     private static readonly string[] CommandNames =
     [
         "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom",
@@ -86,7 +87,7 @@ public class PropertiesViewTransformTests
     {
         var (_, view, window, _) = Show(touch: true);
 
-        foreach (var name in new[] { "Distribute vertically", "Distribute horizontally", "Flip Vertical" })
+        foreach (var name in DistributeVerticallyDistributeHorizontalItems)
         {
             var button = ButtonNamed(view, name)!;
             var right = button.TranslatePoint(new Point(button.Bounds.Width, 0), view)!.Value.X;

@@ -9,7 +9,6 @@ namespace PressToShape.Core.Tests.Documents;
 
 public class LayerReorderTests
 {
-    private static Layer[] Layers(params string[] names) => names.Select(n => new Layer { Name = n }).ToArray();
 
     // A document with the layers A (bottom), B, C (top). The first layer of Create is A.
     private static (Document Document, Layer A, Layer B, Layer C) Build()

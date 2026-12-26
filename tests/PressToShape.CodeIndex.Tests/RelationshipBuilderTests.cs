@@ -10,13 +10,13 @@ namespace PressToShape.CodeIndex.Tests;
 
 public class RelationshipBuilderTests
 {
-    private static IReadOnlyList<RelationshipRecord> Build(params string[] sources)
+    private static List<RelationshipRecord> Build(params string[] sources)
     {
         var project = TestCompilation.Project(sources);
         return BuildFor(project, project);
     }
 
-    private static IReadOnlyList<RelationshipRecord> BuildFor(ProjectCompilation target, params ProjectCompilation[] solution)
+    private static List<RelationshipRecord> BuildFor(ProjectCompilation target, params ProjectCompilation[] solution)
     {
         var extractor = new SymbolExtractor(TestCompilation.RepoRoot);
         var known = solution.SelectMany(p => extractor.Extract(p)).Select(s => s.Id).ToHashSet();

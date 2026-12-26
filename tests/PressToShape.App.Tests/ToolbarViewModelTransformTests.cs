@@ -8,6 +8,8 @@ namespace PressToShape.App.Tests;
 
 public class ToolbarViewModelTransformTests
 {
+    private static readonly string[] UnionDifferenceIntersectionExclusionItems = ["Union", "Difference", "Intersection", "Exclusion", "Combine", "Group", "Ungroup"];
+
     private static readonly string[] Names =
     [
         "rotate cw", "rotate ccw", "flip h", "flip v", "align left", "align center", "align right", "align top", "align middle", "align bottom",
@@ -75,7 +77,7 @@ public class ToolbarViewModelTransformTests
     [InlineData("Ungroup")]
     public void PathAndGroupButtons_RunTheirCommandAndAreEnabledLikeIt(string name)
     {
-        var all = new[] { "Union", "Difference", "Intersection", "Exclusion", "Combine", "Group", "Ungroup" }.ToDictionary(n => n, _ => new SwitchableCommand(false));
+        var all = UnionDifferenceIntersectionExclusionItems.ToDictionary(n => n, _ => new SwitchableCommand(false));
         var none = new SwitchableCommand(false);
         var objects = new ObjectMenuCommands(
             all["Group"], all["Ungroup"], none, none, none, none, none, none, none, none,

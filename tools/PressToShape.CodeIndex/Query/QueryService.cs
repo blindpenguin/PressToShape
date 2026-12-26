@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -126,6 +127,7 @@ internal sealed class QueryService
         };
     }
 
+    [SuppressMessage("Performance", "CA1859:Use concrete types when possible for improved performance", Justification = "The result is handed out as a read-only list in the query results.")]
     private static IReadOnlyList<QueryHit> Sort(IEnumerable<QueryHit> hits) => hits
         .DistinctBy(h => (h.Id, h.Location, h.RelationType, h.Confidence))
         .OrderBy(h => h.Confidence)
@@ -136,7 +138,7 @@ internal sealed class QueryService
     private QueryHit ToHit(RelationshipRecord edge, string otherId) =>
         new(otherId, NameOf(otherId), edge.File is null ? string.Empty : edge.Line is { } line ? $"{edge.File}:{line}" : edge.File, edge.Type.ToString(), edge.Confidence, edge.Reason);
 
-    private QueryHit SymbolHit(SymbolRecord symbol, string relationType, string reason) =>
+    private static QueryHit SymbolHit(SymbolRecord symbol, string relationType, string reason) =>
         new(symbol.Id, symbol.Name, $"{symbol.File}:{symbol.StartLine}", relationType, Confidence.Inferred, reason);
 
     private string NameOf(string id) => _xaml.NameOf(id);

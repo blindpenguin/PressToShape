@@ -9,7 +9,7 @@ internal sealed partial class DocumentCanvasControl
 {
     private static readonly DashStyle OutlineDash = new([4, 3], 0);
 
-    private void DrawGeneratorHandles(DrawingContext context, SelectionOverlay overlay, IPen pen, double size)
+    private void DrawGeneratorHandles(DrawingContext context, SelectionOverlay overlay, Pen pen, double size)
     {
         if (overlay.GeneratorOutline.Count > 1)
         {
@@ -52,7 +52,7 @@ internal sealed partial class DocumentCanvasControl
 
     // The markers look like the knobs of an arc: the first is filled, the last open. The open copy has an outline, squares to resize,
     // a circle to turn and a slider for the opacity.
-    private void DrawCopyMarkersAndHandles(DrawingContext context, SelectionOverlay overlay, IPen pen, double size)
+    private void DrawCopyMarkersAndHandles(DrawingContext context, SelectionOverlay overlay, Pen pen, double size)
     {
         foreach (var marker in overlay.CopyMarkers)
         {
@@ -96,7 +96,7 @@ internal sealed partial class DocumentCanvasControl
         }
     }
 
-    private void DrawGeneratorHandle(DrawingContext context, GeneratorHandleType type, IPen pen, double size)
+    private void DrawGeneratorHandle(DrawingContext context, GeneratorHandleType type, Pen pen, double size)
     {
         switch (type)
         {
@@ -132,7 +132,7 @@ internal sealed partial class DocumentCanvasControl
     }
 
     // Two turns from the center outward.
-    private static void DrawSpiral(DrawingContext context, IPen pen, double radius)
+    private static void DrawSpiral(DrawingContext context, Pen pen, double radius)
     {
         const int Steps = 32;
         var from = new Point(0, 0);
@@ -145,7 +145,7 @@ internal sealed partial class DocumentCanvasControl
         }
     }
 
-    private static void DrawPolygon(DrawingContext context, IBrush? fill, IPen pen, params Point[] points)
+    private static void DrawPolygon(DrawingContext context, IBrush? fill, Pen pen, params Point[] points)
     {
         var geometry = new StreamGeometry();
         using (var path = geometry.Open())

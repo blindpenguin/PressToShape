@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using PressToShape.Core.Documents;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Shapes;
 using Xunit;

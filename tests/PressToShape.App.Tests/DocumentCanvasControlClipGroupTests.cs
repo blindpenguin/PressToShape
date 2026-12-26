@@ -30,8 +30,6 @@ public class DocumentCanvasControlClipGroupTests
     private static readonly Color White = Color.FromRgb(255, 255, 255);
     private static readonly Color Black = Color.FromRgb(0, 0, 0);
 
-    private static readonly Color Blue = Color.FromRgb(0, 0, 255);
-
     private static GroupShape Clip(Shape bottom, params Shape[] content) =>
         new() { Children = [bottom, .. content], Mask = new MaskSettings { Type = MaskType.Base } };
 

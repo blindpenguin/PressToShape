@@ -12,6 +12,11 @@ namespace PressToShape.App.Tests;
 
 public class DesktopShellViewModelTests
 {
+    private static readonly string[] Layer1Items = ["Layer 1"];
+    private static readonly string[] StartDrawRectangleDrawItems = ["Start", "Draw rectangle", "Draw rectangle"];
+    private static readonly string[] StartDrawRectangleMoveItems = ["Start", "Draw rectangle", "Move shape"];
+    private static readonly string[] StartItems = ["Start"];
+
     private static MenuItemViewModel FindItem(DesktopShellViewModel shell, string header)
     {
         static System.Collections.Generic.IEnumerable<MenuItemViewModel> Flatten(System.Collections.Generic.IEnumerable<MenuItemViewModel> items) =>
@@ -219,7 +224,7 @@ public class DesktopShellViewModelTests
         var shell = new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
 
         Assert.Same(shell.State.Document, shell.Canvas.Document);
-        Assert.Equal(new[] { "Layer 1" }, shell.Inspector.Layers.Rows.Where(r => r.IsLayer).Select(r => r.Name));
+        Assert.Equal(Layer1Items, shell.Inspector.Layers.Rows.Where(r => r.IsLayer).Select(r => r.Name));
         Assert.Equal(shell.State.ActiveLayerId, shell.Inspector.Layers.Rows.Single(r => r.IsActiveLayer).Id);
     }
 
@@ -533,7 +538,7 @@ public class DesktopShellViewModelTests
         DrawRectangle(shell, 400, 100, 600, 200);
         var twoShapes = shell.State.Document;
         Assert.Equal("* Untitled — PressToShape", shell.WindowTitle);
-        Assert.Equal(new[] { "Start", "Draw rectangle", "Draw rectangle" }, shell.Inspector.History.Items.Select(i => i.Name));
+        Assert.Equal(StartDrawRectangleDrawItems, shell.Inspector.History.Items.Select(i => i.Name));
 
         shell.UndoCommand.Execute(null);
         shell.UndoCommand.Execute(null);
@@ -572,7 +577,7 @@ public class DesktopShellViewModelTests
         }
 
         shell.Canvas.PointerReleased(24 + 180, 24 + 150);
-        Assert.Equal(new[] { "Start", "Draw rectangle", "Move shape" }, shell.Inspector.History.Items.Select(i => i.Name));
+        Assert.Equal(StartDrawRectangleMoveItems, shell.Inspector.History.Items.Select(i => i.Name));
 
         shell.UndoCommand.Execute(null);
 
@@ -618,7 +623,7 @@ public class DesktopShellViewModelTests
 
         Assert.False(shell.UndoCommand.CanExecute(null));
         Assert.False(shell.RedoCommand.CanExecute(null));
-        Assert.Equal(new[] { "Start" }, shell.Inspector.History.Items.Select(i => i.Name));
+        Assert.Equal(StartItems, shell.Inspector.History.Items.Select(i => i.Name));
     }
 
     [Fact]

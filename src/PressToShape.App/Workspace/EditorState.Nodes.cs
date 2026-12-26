@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.Core.Documents;
-using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
 
@@ -28,8 +27,12 @@ internal sealed partial class EditorState
     }
 
     /// <summary>Adds the node to the selected nodes, or removes it if it is selected.</summary>
-    public void ToggleNode(NodeRef node) =>
-        SetNodes(SelectedNodes.Contains(node) ? SelectedNodes.Remove(node) : SelectedNodes.Add(node));
+    public void ToggleNode(NodeRef node)
+    {
+        // Remove gives back the same set when the node is not in it.
+        var without = SelectedNodes.Remove(node);
+        SetNodes(ReferenceEquals(without, SelectedNodes) ? SelectedNodes.Add(node) : without);
+    }
 
     /// <summary>Clears the selected nodes.</summary>
     public void ClearNodeSelection() => SetNodes(ImmutableHashSet<NodeRef>.Empty);

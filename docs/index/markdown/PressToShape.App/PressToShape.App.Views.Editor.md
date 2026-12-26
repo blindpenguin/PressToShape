@@ -69,7 +69,7 @@ _(no documentation)_
 
 `public partial class ColorEditorView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/ColorEditorView.axaml.cs:18-109`
+Source: `src/PressToShape.App/Views/Editor/ColorEditorView.axaml.cs:17-108`
 
 The color area with its tabs and the hex field: the part that every place that edits a color shares. The swatch tab shows PressToShape.App.Views.Editor.ColorEditorView.Swatches. Without swatches to show (null) there is no such tab.
 
@@ -116,7 +116,7 @@ The content of a fill or stroke picker flyout. The host calls PressToShape.App.V
 
 `internal sealed class CoreColorBrushConverter : IValueConverter`
 
-Source: `src/PressToShape.App/Views/Editor/CoreColorConverter.cs:28-37`
+Source: `src/PressToShape.App/Views/Editor/CoreColorConverter.cs:27-36`
 
 Turns the Core color of a shape into a brush, for swatches. It does not convert back.
 
@@ -130,7 +130,7 @@ Turns the Core color of a shape into a brush, for swatches. It does not convert 
 
 `internal sealed class CoreColorConverter : IValueConverter`
 
-Source: `src/PressToShape.App/Views/Editor/CoreColorConverter.cs:12-25`
+Source: `src/PressToShape.App/Views/Editor/CoreColorConverter.cs:11-24`
 
 Turns the Core color of a shape into an Avalonia color and back. Alpha is kept.
 
@@ -222,7 +222,7 @@ _(no documentation)_
 
 `public partial class GeneratorBarView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/GeneratorBarView.axaml.cs:9-30`
+Source: `src/PressToShape.App/Views/Editor/GeneratorBarView.axaml.cs:8-29`
 
 The floating bar of a generator. It reports its size and keeps its pointer input from the canvas under it.
 

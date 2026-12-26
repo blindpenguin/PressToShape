@@ -9,6 +9,10 @@ namespace PressToShape.App.Tests;
 
 public class CanvasSceneTests
 {
+    private static readonly double[] Values1030 = [1.0, 3.0, 2.0];
+    private static readonly double[] Values20 = [2.0];
+    private static readonly double[] Values1020 = [1.0, 2.0];
+
     private static readonly Guid LayerA = new("aaaaaaaa-0000-0000-0000-000000000001");
     private static readonly Guid LayerB = new("aaaaaaaa-0000-0000-0000-000000000002");
     private static readonly Guid Shape1 = new("bbbbbbbb-0000-0000-0000-000000000001");
@@ -45,7 +49,7 @@ public class CanvasSceneTests
 
         var scene = CanvasScene.Build(document, 100, 0, 0);
 
-        Assert.Equal(new[] { 1.0, 3.0, 2.0 }, scene.Select(s => s.X));
+        Assert.Equal(Values1030, scene.Select(s => s.X));
     }
 
     [Fact]
@@ -58,8 +62,8 @@ public class CanvasSceneTests
         var hidden = document.UpdateLayer(LayerA, l => l with { IsVisible = false });
         var shown = hidden.UpdateLayer(LayerA, l => l with { IsVisible = true });
 
-        Assert.Equal(new[] { 2.0 }, CanvasScene.Build(hidden, 100, 0, 0).Select(s => s.X));
-        Assert.Equal(new[] { 1.0, 2.0 }, CanvasScene.Build(shown, 100, 0, 0).Select(s => s.X));
+        Assert.Equal(Values20, CanvasScene.Build(hidden, 100, 0, 0).Select(s => s.X));
+        Assert.Equal(Values1020, CanvasScene.Build(shown, 100, 0, 0).Select(s => s.X));
     }
 
     [Fact]

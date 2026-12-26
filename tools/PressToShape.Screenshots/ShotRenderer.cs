@@ -4,10 +4,8 @@ using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media.Imaging;
-using PressToShape.App.ViewModels.Desktop;
 using PressToShape.Core.Documents;
 using PressToShape.Core.IO;
-using PressToShape.Core.Shapes;
 
 namespace PressToShape.Screenshots;
 

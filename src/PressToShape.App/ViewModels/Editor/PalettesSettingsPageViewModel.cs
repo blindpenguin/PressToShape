@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
-using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
@@ -199,7 +198,7 @@ internal sealed partial class PalettesSettingsPageViewModel : LocalizedViewModel
         if (await StoredPaletteActions.AddAskingAsync(_library, _services.Messages, name, result.Colors))
         {
             // After Keep both the new palette is the last one, after Replace it has the name.
-            Show(_library.All.Last().Colors.SequenceEqual(result.Colors) ? _library.All.Last().Name : name);
+            Show(_library.All[^1].Colors.SequenceEqual(result.Colors) ? _library.All[^1].Name : name);
         }
     }
 

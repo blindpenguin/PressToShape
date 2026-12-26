@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
@@ -22,6 +20,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class LayersViewLayerTests
 {
+    private static readonly string[] AddLayerDuplicateLayerItems = ["Add layer", "Duplicate layer", "Delete layer", "Move layer up", "Move layer down", "Merge layer down"];
+
     private static RectangleShape Rect(string name, double x = 0) => new() { Name = name, X = x, Width = 10, Height = 10 };
 
     // Layers "Bottom" (with a) and "Top" (empty, active).
@@ -53,7 +53,7 @@ public class LayersViewLayerTests
     {
         var (view, window, _, _, _) = Show();
 
-        foreach (var name in new[] { "Add layer", "Duplicate layer", "Delete layer", "Move layer up", "Move layer down", "Merge layer down" })
+        foreach (var name in AddLayerDuplicateLayerItems)
         {
             Assert.NotNull(LayerButton(view, name));
         }

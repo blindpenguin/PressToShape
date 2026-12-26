@@ -1,14 +1,13 @@
+using PressToShape.CodeIndex.Tests.Avalonia;
 using System;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using PressToShape.CodeIndex.Cli;
-using PressToShape.CodeIndex.Extraction;
-using PressToShape.CodeIndex.Loading;
 using Xunit;
 
-namespace PressToShape.CodeIndex.Tests;
+namespace PressToShape.CodeIndex.Tests.Chain;
 
 public class CliChainTests
 {

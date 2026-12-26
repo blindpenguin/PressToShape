@@ -16,6 +16,8 @@ namespace PressToShape.App.Tests;
 [Collection(HeadlessUi.CollectionName)]
 public class PropertiesViewPathTests
 {
+    private static readonly string[] OpenPathClosedPathItems = ["Open path", "Closed path", "Non-zero", "Even-odd"];
+
     private static (EditorState State, PropertiesViewModel Properties, PropertiesView View, Window Window) Show(Tool tool, bool touch = false, Localizer? localizer = null)
     {
         var state = new EditorState { ActiveTool = tool };
@@ -107,7 +109,7 @@ public class PropertiesViewPathTests
         properties.IsPathExpanded = true;
         SelectPath(state);
 
-        foreach (var name in new[] { "Open path", "Closed path", "Non-zero", "Even-odd" })
+        foreach (var name in OpenPathClosedPathItems)
         {
             var button = Choice(view, name)!;
             Assert.True(button.Bounds.Height >= 48, $"{name} is {button.Bounds.Height} high");
