@@ -29,6 +29,8 @@ The sample drawing was built with the PressToShape document model and opened in 
 
 ## Structure
 
+How the parts fit together, and how to add a tool or a shape type: [docs/architecture.md](docs/architecture.md).
+
 | Project | Role |
 |---|---|
 | `src/PressToShape.Core` | UI-independent document model and logic |
