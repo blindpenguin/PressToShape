@@ -33,6 +33,9 @@ public partial class ColorPickerView : UserControl
     /// <summary>Whether the picker edits the stroke. Otherwise it edits the fill.</summary>
     public bool IsStroke { get; set; }
 
+    /// <summary>Whether the picker edits the color of the Brush, which the floating bar offers.</summary>
+    public bool IsBrush { get; set; }
+
     /// <summary>The accessible name of the color view.</summary>
     public string Label
     {
@@ -40,7 +43,7 @@ public partial class ColorPickerView : UserControl
         set => SetValue(LabelProperty, value);
     }
 
-    private ColorFieldViewModel? Field => IsStroke ? _properties?.Stroke : _properties?.Fill;
+    private ColorFieldViewModel? Field => IsBrush ? _properties?.BrushColor : IsStroke ? _properties?.Stroke : _properties?.Fill;
 
     /// <summary>The flyout opened: shows the color of the field and begins the edit.</summary>
     public void Open()
@@ -74,7 +77,14 @@ public partial class ColorPickerView : UserControl
     {
         var properties = _properties;
         CloseRequested?.Invoke(this, EventArgs.Empty);
-        properties?.StartPick(IsStroke ? ColorPickTarget.Stroke : ColorPickTarget.Fill);
+        if (IsBrush)
+        {
+            properties?.StartBrushPick();
+        }
+        else
+        {
+            properties?.StartPick(IsStroke ? ColorPickTarget.Stroke : ColorPickTarget.Fill);
+        }
     }
 
     // A recent color is chosen in the open picker, so it is previewed and recorded like any other pick of the picker.

@@ -29,11 +29,15 @@ internal static class TextEditResult
         {
             TextEditOutcome.Create when document.Layers.FirstOrDefault(l => l.Id == activeLayerId) is { IsVisible: true, IsLocked: false } =>
                 WithMeasuredBox(TextOperations.Create(document, activeLayerId, text)),
-            TextEditOutcome.Update => WithMeasuredBox(TextOperations.SetText(document, text.Id, text.Text)),
+            TextEditOutcome.Update => WithMeasuredBox(Restyled(TextOperations.SetText(document, text.Id, text.Text), session)),
             TextEditOutcome.Delete => document.RemoveShapes(new HashSet<Guid> { text.Id }),
             _ => document,
         };
     }
+
+    // Only a format or color that was changed while editing is taken over, so a content edit leaves the rest of the text alone.
+    private static Document Restyled(Document document, TextEditSession session) =>
+        session.IsRestyled ? document.UpdateShape(session.TextId, shape => session.WithStyleOf((TextShape)shape)) : document;
 
     /// <summary>
     /// The drawing as it would be kept now: the last recorded step, so a drag or preview that is still going on is left out, with a running

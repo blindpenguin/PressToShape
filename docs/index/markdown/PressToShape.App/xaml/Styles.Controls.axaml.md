@@ -91,32 +91,33 @@ No `x:Class`.
 - line 315: Setter.CornerRadius = StaticResource `ControlCornerRadius` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ControlCornerRadius` (verified)
 - line 319: Setter.MinWidth = DynamicResource `ToolbarButtonSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolbarButtonSize` (verified)
 - line 320: Setter.MinHeight = DynamicResource `ToolbarButtonSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolbarButtonSize` (verified)
-- line 325: Setter.Background = DynamicResource `BorderStrongBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Light` (verified)
-- line 329: Setter.Background = DynamicResource `PanelBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Light` (verified)
-- line 330: Setter.BorderBrush = DynamicResource `BorderStrongBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Light` (verified)
-- line 332: Setter.CornerRadius = StaticResource `ControlCornerRadius` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ControlCornerRadius` (verified)
-- line 338: Setter.MinWidth = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
-- line 339: Setter.MinHeight = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
-- line 340: Setter.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
-- line 346: Setter.Foreground = DynamicResource `TextDisabledBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextDisabledBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextDisabledBrush@Light` (verified)
-- line 349: Setter.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
-- line 350: Setter.MinWidth = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
-- line 389: Setter.MinHeight = DynamicResource `TouchTargetSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TouchTargetSize` (verified)
-- line 396: Setter.MinWidth = DynamicResource `TouchTargetSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TouchTargetSize` (verified)
-- line 407: Setter.Fill = DynamicResource `RingWedgeBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Light` (verified)
-- line 408: Setter.Stroke = DynamicResource `RingWedgeOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Light` (verified)
-- line 412: Setter.Fill = DynamicResource `RingWedgeHoverBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeHoverBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeHoverBrush@Light` (verified)
-- line 415: Setter.Fill = DynamicResource `RingWedgeFocusBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeFocusBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeFocusBrush@Light` (verified)
-- line 416: Setter.Stroke = DynamicResource `SelectionOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SelectionOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SelectionOutlineBrush@Light` (verified)
-- line 420: Setter.Fill = DynamicResource `RingWedgeBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Light` (verified)
-- line 423: Setter.Foreground = DynamicResource `RingIconBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Light` (verified)
-- line 424: Setter.Width = DynamicResource `RingIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconSize` (verified)
-- line 425: Setter.Height = DynamicResource `RingIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconSize` (verified)
-- line 428: Setter.Foreground = DynamicResource `RingIconUnavailableBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconUnavailableBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconUnavailableBrush@Light` (verified)
-- line 431: Setter.Fill = DynamicResource `RingCenterBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingCenterBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingCenterBrush@Light` (verified)
-- line 432: Setter.Stroke = DynamicResource `RingWedgeOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Light` (verified)
-- line 436: Setter.Foreground = DynamicResource `RingIconBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Light` (verified)
-- line 437: Setter.FontSize = DynamicResource `UiFontSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/UiFontSize` (verified)
+- line 323: Setter.MinHeight = DynamicResource `ToolbarButtonSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolbarButtonSize` (verified)
+- line 330: Setter.Background = DynamicResource `BorderStrongBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Light` (verified)
+- line 334: Setter.Background = DynamicResource `PanelBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Light` (verified)
+- line 335: Setter.BorderBrush = DynamicResource `BorderStrongBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Light` (verified)
+- line 337: Setter.CornerRadius = StaticResource `ControlCornerRadius` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ControlCornerRadius` (verified)
+- line 343: Setter.MinWidth = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
+- line 344: Setter.MinHeight = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
+- line 345: Setter.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
+- line 351: Setter.Foreground = DynamicResource `TextDisabledBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextDisabledBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextDisabledBrush@Light` (verified)
+- line 354: Setter.Foreground = DynamicResource `TextPrimaryBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TextPrimaryBrush@Light` (verified)
+- line 355: Setter.MinWidth = DynamicResource `CountStepSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CountStepSize` (verified)
+- line 394: Setter.MinHeight = DynamicResource `TouchTargetSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TouchTargetSize` (verified)
+- line 401: Setter.MinWidth = DynamicResource `TouchTargetSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/TouchTargetSize` (verified)
+- line 412: Setter.Fill = DynamicResource `RingWedgeBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Light` (verified)
+- line 413: Setter.Stroke = DynamicResource `RingWedgeOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Light` (verified)
+- line 417: Setter.Fill = DynamicResource `RingWedgeHoverBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeHoverBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeHoverBrush@Light` (verified)
+- line 420: Setter.Fill = DynamicResource `RingWedgeFocusBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeFocusBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeFocusBrush@Light` (verified)
+- line 421: Setter.Stroke = DynamicResource `SelectionOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SelectionOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SelectionOutlineBrush@Light` (verified)
+- line 425: Setter.Fill = DynamicResource `RingWedgeBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeBrush@Light` (verified)
+- line 428: Setter.Foreground = DynamicResource `RingIconBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Light` (verified)
+- line 429: Setter.Width = DynamicResource `RingIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconSize` (verified)
+- line 430: Setter.Height = DynamicResource `RingIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconSize` (verified)
+- line 433: Setter.Foreground = DynamicResource `RingIconUnavailableBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconUnavailableBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconUnavailableBrush@Light` (verified)
+- line 436: Setter.Fill = DynamicResource `RingCenterBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingCenterBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingCenterBrush@Light` (verified)
+- line 437: Setter.Stroke = DynamicResource `RingWedgeOutlineBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingWedgeOutlineBrush@Light` (verified)
+- line 441: Setter.Foreground = DynamicResource `RingIconBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/RingIconBrush@Light` (verified)
+- line 442: Setter.FontSize = DynamicResource `UiFontSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/UiFontSize` (verified)
 
 ## Resources defined
 
@@ -176,32 +177,33 @@ No `x:Class`.
 - line 304: `Border.textEditorFrame`, sets BorderBrush, BorderThickness, uses SelectionOutlineBrush
 - line 311: `Border.floatingBar`, sets Background, BorderBrush, BorderThickness, CornerRadius, Padding, uses BorderStrongBrush, ControlCornerRadius, PanelBackgroundBrush
 - line 318: `Border.floatingBar ToggleButton.tool`, sets MinHeight, MinWidth, uses ToolbarButtonSize
-- line 322: `Border.barSeparator`, sets Background, Margin, Width, uses BorderStrongBrush
-- line 328: `Border.countStepper`, sets Background, BorderBrush, BorderThickness, CornerRadius, uses BorderStrongBrush, ControlCornerRadius, PanelBackgroundBrush
-- line 334: `RepeatButton.countStep`, sets Background, BorderThickness, Foreground, HorizontalContentAlignment, MinHeight, MinWidth, Padding, VerticalContentAlignment, uses CountStepSize, TextPrimaryBrush
-- line 344: `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter`, sets Background, Foreground, uses TextDisabledBrush
-- line 348: `TextBlock.countNumber`, sets Foreground, MinWidth, TextAlignment, VerticalAlignment, uses CountStepSize, TextPrimaryBrush
-- line 354: `Border.countStepper RepeatButton.decrease`, sets DockPanel.Dock
-- line 357: `Border.countStepper RepeatButton.increase`, sets DockPanel.Dock
-- line 360: `Border.countStepper.vertical RepeatButton.decrease`, sets DockPanel.Dock
-- line 363: `Border.countStepper.vertical RepeatButton.increase`, sets DockPanel.Dock
-- line 366: `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon`, sets Kind
-- line 369: `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon`, sets Kind
-- line 372: `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon`, sets Kind
-- line 375: `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon`, sets Kind
-- line 380: `RadioButton.anchor`, sets MinWidth
-- line 388: `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton`, sets MinHeight, uses TouchTargetSize
-- line 392: `.touch Button, .touch ToggleButton, .touch DropDownButton`, sets VerticalContentAlignment
-- line 395: `.touch RadioButton`, sets MinWidth, uses TouchTargetSize
-- line 398: `.touch TextBox.textEditor`, sets MinHeight
-- line 406: `Path.ringWedge`, sets Fill, Stroke, StrokeThickness, uses RingWedgeBrush, RingWedgeOutlineBrush
-- line 411: `Path.ringWedge.hovered`, sets Fill, uses RingWedgeHoverBrush
-- line 414: `Path.ringWedge.focused`, sets Fill, Stroke, StrokeThickness, uses RingWedgeFocusBrush, SelectionOutlineBrush
-- line 419: `Path.ringWedge.unavailable.hovered`, sets Fill, uses RingWedgeBrush
-- line 422: `materialIcons|MaterialIcon.ringIcon`, sets Foreground, Height, Width, uses RingIconBrush, RingIconSize
-- line 427: `materialIcons|MaterialIcon.ringIcon.unavailable`, sets Foreground, uses RingIconUnavailableBrush
-- line 430: `Ellipse.ringCenter`, sets Fill, Stroke, StrokeThickness, uses RingCenterBrush, RingWedgeOutlineBrush
-- line 435: `TextBlock.ringCenterText`, sets FontSize, Foreground, TextAlignment, TextWrapping, uses RingIconBrush, UiFontSize
+- line 322: `Border.floatingBar Button.choice, Border.floatingBar Button.barValue`, sets MinHeight, VerticalAlignment, VerticalContentAlignment, uses ToolbarButtonSize
+- line 327: `Border.barSeparator`, sets Background, Margin, Width, uses BorderStrongBrush
+- line 333: `Border.countStepper`, sets Background, BorderBrush, BorderThickness, CornerRadius, uses BorderStrongBrush, ControlCornerRadius, PanelBackgroundBrush
+- line 339: `RepeatButton.countStep`, sets Background, BorderThickness, Foreground, HorizontalContentAlignment, MinHeight, MinWidth, Padding, VerticalContentAlignment, uses CountStepSize, TextPrimaryBrush
+- line 349: `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter`, sets Background, Foreground, uses TextDisabledBrush
+- line 353: `TextBlock.countNumber`, sets Foreground, MinWidth, TextAlignment, VerticalAlignment, uses CountStepSize, TextPrimaryBrush
+- line 359: `Border.countStepper RepeatButton.decrease`, sets DockPanel.Dock
+- line 362: `Border.countStepper RepeatButton.increase`, sets DockPanel.Dock
+- line 365: `Border.countStepper.vertical RepeatButton.decrease`, sets DockPanel.Dock
+- line 368: `Border.countStepper.vertical RepeatButton.increase`, sets DockPanel.Dock
+- line 371: `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon`, sets Kind
+- line 374: `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon`, sets Kind
+- line 377: `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon`, sets Kind
+- line 380: `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon`, sets Kind
+- line 385: `RadioButton.anchor`, sets MinWidth
+- line 393: `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton`, sets MinHeight, uses TouchTargetSize
+- line 397: `.touch Button, .touch ToggleButton, .touch DropDownButton`, sets VerticalContentAlignment
+- line 400: `.touch RadioButton`, sets MinWidth, uses TouchTargetSize
+- line 403: `.touch TextBox.textEditor`, sets MinHeight
+- line 411: `Path.ringWedge`, sets Fill, Stroke, StrokeThickness, uses RingWedgeBrush, RingWedgeOutlineBrush
+- line 416: `Path.ringWedge.hovered`, sets Fill, uses RingWedgeHoverBrush
+- line 419: `Path.ringWedge.focused`, sets Fill, Stroke, StrokeThickness, uses RingWedgeFocusBrush, SelectionOutlineBrush
+- line 424: `Path.ringWedge.unavailable.hovered`, sets Fill, uses RingWedgeBrush
+- line 427: `materialIcons|MaterialIcon.ringIcon`, sets Foreground, Height, Width, uses RingIconBrush, RingIconSize
+- line 432: `materialIcons|MaterialIcon.ringIcon.unavailable`, sets Foreground, uses RingIconUnavailableBrush
+- line 435: `Ellipse.ringCenter`, sets Fill, Stroke, StrokeThickness, uses RingCenterBrush, RingWedgeOutlineBrush
+- line 440: `TextBlock.ringCenterText`, sets FontSize, Foreground, TextAlignment, TextWrapping, uses RingIconBrush, UiFontSize
 
 ## Templates
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Immutable;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -109,14 +110,34 @@ internal sealed partial class PropertiesViewModel
     [RelayCommand]
     private void SetTextAlignment(TextAlignType alignment) => ApplyTextFormat(new TextFormatChange(Alignment: alignment));
 
-    private IReadOnlyList<TextShape> SelectedTexts() =>
-        [.. SelectionQueries.SelectedLeaves(_state.Document, _state.SelectedShapeIds).OfType<TextShape>()];
+    // While a text is edited, its draft is what the controls show and change.
+    private IReadOnlyList<TextShape> SelectedTexts() => _state.TextEdit is { } edit
+        ? [edit.Text]
+        : [.. SelectionQueries.SelectedLeaves(_state.Document, _state.SelectedShapeIds).OfType<TextShape>()];
 
-    // The format is remembered for the next text. With texts selected it applies to them as one step, and a point text takes the size of
+    private void FormatDraft(TextEditSession edit, TextFormatChange change)
+    {
+        edit.SetFormat(change);
+        if (_textMeasurer is { } measurer)
+        {
+            var fitted = TextOperations.Fit(edit.Text, measurer.Layout(edit.Text));
+            edit.SetBox(fitted.X, fitted.Y, fitted.Width, fitted.Height);
+        }
+
+        _state.NotifyTextRestyled();
+    }
+
+    // The format is remembered for the next text. An edited text takes it into its draft. With texts selected it applies to them as one step, and a point text takes the size of
     // its new layout. Without one the change is only remembered, and the controls show it.
     private void ApplyTextFormat(TextFormatChange change)
     {
         _state.RememberTextFormat(change);
+        if (_state.TextEdit is { } edit)
+        {
+            FormatDraft(edit, change);
+            return;
+        }
+
         var texts = SelectedTexts();
         if (texts.Count == 0)
         {
@@ -124,24 +145,27 @@ internal sealed partial class PropertiesViewModel
         }
 
         var ids = _state.SelectedShapeIds;
-        _state.Edit(HistoryStepType.FormatText, document =>
+        _state.Edit(HistoryStepType.FormatText, document => Formatted(document, ids, texts, change));
+    }
+
+    // The document with the texts in the format; a point text takes the size of its new layout.
+    private Document Formatted(Document document, ImmutableArray<Guid> ids, IReadOnlyList<TextShape> texts, TextFormatChange change)
+    {
+        var changed = TextOperations.SetFormat(document, ids, change);
+        if (_textMeasurer is null || ReferenceEquals(changed, document))
         {
-            var changed = TextOperations.SetFormat(document, ids, change);
-            if (_textMeasurer is null || ReferenceEquals(changed, document))
-            {
-                return changed;
-            }
-
-            foreach (var id in texts.Where(text => !text.IsArea).Select(text => text.Id))
-            {
-                if (changed.FindShape(id)?.Shape is TextShape current)
-                {
-                    changed = TextOperations.ApplyLayout(changed, id, _textMeasurer.Layout(current));
-                }
-            }
-
             return changed;
-        });
+        }
+
+        foreach (var id in texts.Where(text => !text.IsArea).Select(text => text.Id))
+        {
+            if (changed.FindShape(id)?.Shape is TextShape current)
+            {
+                changed = TextOperations.ApplyLayout(changed, id, _textMeasurer.Layout(current));
+            }
+        }
+
+        return changed;
     }
 
     private void RefreshTextValues()

@@ -95,7 +95,7 @@ The color area with its tabs and the hex field: the part that every place that e
 
 `public partial class ColorPickerView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:15-89`
+Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:15-99`
 
 The content of a fill or stroke picker flyout. The host calls PressToShape.App.Views.Editor.ColorPickerView.Open and PressToShape.App.Views.Editor.ColorPickerView.Close with the flyout and hides it on PressToShape.App.Views.Editor.ColorPickerView.CloseRequested. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel and its color fields.
 
@@ -108,6 +108,7 @@ The content of a fill or stroke picker flyout. The host calls PressToShape.App.V
 - `public ColorPickerView()` - _(no documentation)_
 - `public EventHandler? CloseRequested` - Raised when the flyout must be hidden before the next action.
 - `public bool IsStroke { get; set; }` - Whether the picker edits the stroke. Otherwise it edits the fill.
+- `public bool IsBrush { get; set; }` - Whether the picker edits the color of the Brush, which the floating bar offers.
 - `public string Label { get; set; }` - The accessible name of the color view.
 - `public void Open()` - The flyout opened: shows the color of the field and begins the edit.
 - `public void Close()` - The flyout closed: takes a typed color and ends the edit.
@@ -420,22 +421,27 @@ The Palettes page of the settings. The code-behind only hands colors between the
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-117`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:17-174`
 
 The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close (see PressToShape.App.Views.Editor.ColorPickerView), the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 
 **Members**
 
+- `internal CollapsibleSection TextSection` _(generated)_ - _(no documentation)_
+- `internal CollapsibleSection BrushSection` _(generated)_ - _(no documentation)_
+- `internal CollapsibleSection AppearanceSection` _(generated)_ - _(no documentation)_
 - `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
-- `internal Button PaletteMenuButton` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
+- `internal Button PaletteMenuButton` _(generated)_ - _(no documentation)_
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
+- `internal CollapsibleSection NodeSection` _(generated)_ - _(no documentation)_
 - `internal Button MaskButton` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 
 ## RecoveryView (class)
 

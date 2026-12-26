@@ -3776,6 +3776,39 @@ Records the addresses instead of opening a browser.
 
 - Implements `PressToShape.App.Services.IUriLauncher`
 
+## FloatingBarViewModelTests (class)
+
+`public sealed class FloatingBarViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/FloatingBarViewModelTests.cs:10-120`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)` - _(no documentation)_
+- `public void Content_WithASelection_IsItsSettings()` - _(no documentation)_
+- `public void Content_WithPickedNodes_OffersTheNodeButtons(string tool)` - _(no documentation)_
+- `public void IsVisible_WhileBusyOrThePropertiesPanelIsOpen_IsFalse()` - _(no documentation)_
+- `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
+- `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
+
+## FloatingBarViewTests (class)
+
+`public sealed class FloatingBarViewTests`
+
+Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:17-155`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
+- `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
+- `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
+- `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
+- `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
+
 ## GalleryImageImportTests (class)
 
 `public class GalleryImageImportTests`
@@ -6670,6 +6703,22 @@ _(no documentation)_
 - `public void CommitPendingEdits_TypedRadius_IsApplied()` - _(no documentation)_
 - `public void ChangingTheRadius_DoesNotChangeThePositionOrSizeOrSelection()` - _(no documentation)_
 
+## PropertiesViewModelDragTests (class)
+
+`public sealed class PropertiesViewModelDragTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewModelDragTests.cs:10-101`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SliderDrag_StrokeWidthWithASelection_IsOneStep()` - _(no documentation)_
+- `public void SliderDrag_StrokeWidthWithoutASelection_SetsTheDefault()` - _(no documentation)_
+- `public void SliderDrag_BrushWidthWithASelectedLine_ChangesBothAsOneStep()` - _(no documentation)_
+- `public void SliderDrag_BrushSettingsWithoutALine_ChangeOnlyTheBrush()` - _(no documentation)_
+- `public void BrushColor_WithASelectedLine_ColorsTheLineAndTheNextStroke()` - _(no documentation)_
+
 ## PropertiesViewModelLiveShapeTests (class)
 
 `public class PropertiesViewModelLiveShapeTests`
@@ -8605,6 +8654,22 @@ _(no documentation)_
 - `public void RememberTextFormat_ChangesNotifyTheProperty()` - _(no documentation)_
 - `public void RememberTextFormat_NewDocument_KeepsTheFormat()` - _(no documentation)_
 - `public void NewText_UsesTheFormatAndTheGivenValues()` - _(no documentation)_
+
+## TextEditFormatTests (class)
+
+`public sealed class TextEditFormatTests`
+
+Source: `tests/PressToShape.App.Tests/TextEditFormatTests.cs:8-125`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Settings_WhileATextIsEdited_ChangeTheDraftAndShowIt(bool isNew)` - _(no documentation)_
+- `public void CommitTextEdit_AfterRestyling_RecordsOneStepWithTheSettings(bool isNew)` - _(no documentation)_
+- `public void Outcome_WithTheFormatChangedAndChangedBack_IsNone()` - _(no documentation)_
+- `public void FontSize_OnAPointText_MeasuresTheDraftAgain()` - _(no documentation)_
+- `public void Snapshot_DuringARestyledEdit_HasTheSettings()` - _(no documentation)_
 
 ## TextEditResultTests (class)
 

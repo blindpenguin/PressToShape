@@ -35,6 +35,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private Document? _previewBase;
     private bool _opacityDragging;
 
+    // Whether the running pick from the canvas is for the color of the Brush.
+    private bool _pickForBrush;
+
     /// <param name="objects">The editor behind the Group and Ungroup buttons. Without one the view model makes its own.</param>
     /// <param name="paths">The commands behind the buttons of the Path Operations section. The shell passes the ones it shares with the menus. Without them the buttons cannot run.</param>
     /// <param name="textMeasurer">Measures texts, so a point text follows a change of its font. Without one its box stays as it is.</param>
@@ -92,11 +95,11 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
         Fill = new ColorFieldViewModel(
             color => PreviewColor(appearance => appearance with { Fill = color }),
-            () => CommitColor(HistoryStepType.ChangeFill, ColorPickTarget.Fill),
+            () => CommitColor(HistoryStepType.ChangeFill, Fill!),
             color => SetColorNow(HistoryStepType.ChangeFill, color, appearance => appearance with { Fill = color }));
         Stroke = new ColorFieldViewModel(
             color => PreviewColor(appearance => appearance with { Stroke = color }),
-            () => CommitColor(HistoryStepType.ChangeStroke, ColorPickTarget.Stroke),
+            () => CommitColor(HistoryStepType.ChangeStroke, Stroke!),
             color => SetColorNow(HistoryStepType.ChangeStroke, color, appearance => appearance with { Stroke = color }));
 
         Palette = new PaletteViewModel(_state, Fill, Stroke, paletteCommands);
@@ -111,6 +114,12 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         BrushSmoothing = new NumberFieldViewModel(localizer, 0, BrushPreferences.MaxSmoothing, value => _state.Brush.Smoothing = value);
         PointWidth = new NumberFieldViewModel(localizer, 0, WidthPoint.MaxFactor * 100, SetPointWidth);
         NibAngle = new NumberFieldViewModel(localizer, -360, 360, SetNibAngle);
+        BarBrushWidth = new NumberFieldViewModel(localizer, BrushPreferences.MinWidth, BrushPreferences.MaxWidth, SetBarBrushWidth);
+        BrushColor = new ColorFieldViewModel(
+            color => PreviewBrushColor(color),
+            () => CommitColor(HistoryStepType.ChangeStroke, BrushColor!),
+            SetBrushColorNow);
+        BrushColor.SetEnabled(true);
         _state.Brush.Changed += (_, _) => RefreshBrushValues();
 
         _state.PropertyChanged += OnStateChanged;
@@ -120,6 +129,19 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         RefreshValues();
         RefreshBrushValues();
         RefreshWidthValues();
+    }
+
+    /// <summary>The section the view should bring into sight, or <c>null</c>. The view resets it when it has done so.</summary>
+    [ObservableProperty] public partial PropertiesSection? SectionToReveal { get; set; }
+
+    /// <summary>Expands the section and asks the view to bring it into sight.</summary>
+    public void Reveal(PropertiesSection section)
+    {
+        IsNodeExpanded |= section == PropertiesSection.Node;
+        IsBrushExpanded |= section == PropertiesSection.Brush;
+        IsTextExpanded |= section == PropertiesSection.Text;
+        IsAppearanceExpanded |= section == PropertiesSection.Appearance;
+        SectionToReveal = section;
     }
 
     public NumberFieldViewModel X { get; }
@@ -296,7 +318,18 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private void ResetTransform() => _editor.ApplyTransform(HistoryStepType.ResetTransform, SelectionTransforms.ResetRotation);
 
     /// <summary>Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.</summary>
-    public void StartPick(ColorPickTarget target) => _state.BeginColorPick(target);
+    public void StartPick(ColorPickTarget target)
+    {
+        _pickForBrush = false;
+        _state.BeginColorPick(target);
+    }
+
+    /// <summary>Starts a pick from the canvas for the color of the Brush.</summary>
+    public void StartBrushPick()
+    {
+        StartPick(ColorPickTarget.Stroke);
+        _pickForBrush = true;
+    }
 
     /// <summary>The user started to move the opacity slider. The changes until <see cref="EndOpacityDrag"/> are one step.</summary>
     public void BeginOpacityDrag()
@@ -340,7 +373,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             return;
         }
 
-        var field = target == ColorPickTarget.Stroke ? Stroke : Fill;
+        var field = target != ColorPickTarget.Stroke ? Fill : _pickForBrush ? BrushColor : Stroke;
         // A gradient is replaced even by the color of its first stop, which the picker path would take for no change.
         if (field.Paint is GradientPaint)
         {
@@ -375,6 +408,11 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     // With nothing selected, the color is the default for the next shapes: it changes no document and makes no history step.
     private void PreviewColor(Func<Appearance, Appearance> change)
     {
+        if (RestyleDraft(change))
+        {
+            return;
+        }
+
         if (_state.HasSelection)
         {
             Preview(shape => shape with { Appearance = change(shape.Appearance) });
@@ -386,14 +424,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     }
 
     // A preview of shapes (it has a base document) becomes one step. A preview of the defaults is already in effect.
-    private void CommitColor(HistoryStepType type, ColorPickTarget target)
+    private void CommitColor(HistoryStepType type, ColorFieldViewModel field)
     {
         if (_previewBase is not null)
         {
             CommitPreview(type);
         }
 
-        AddRecent((target == ColorPickTarget.Stroke ? Stroke : Fill).Color);
+        AddRecent(field.Color);
     }
 
     /// <summary>Exchanges fill and stroke of each selected object, or of the preset when nothing is selected.</summary>
@@ -419,18 +457,49 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
 
     private void SetColorNow(HistoryStepType type, Color? color, Func<Appearance, Appearance> change)
     {
-        if (_state.HasSelection)
+        if (!RestyleDraft(change))
         {
-            _editor.Apply(type, shape => shape with { Appearance = change(shape.Appearance) });
-        }
-        else
-        {
-            _state.DefaultAppearance = change(_state.DefaultAppearance);
+            if (_state.HasSelection)
+            {
+                _editor.Apply(type, shape => shape with { Appearance = change(shape.Appearance) });
+            }
+            else
+            {
+                _state.DefaultAppearance = change(_state.DefaultAppearance);
+            }
         }
 
         if (color is { } value)
         {
             AddRecent(value);
+        }
+    }
+
+    // While a text is edited, a color goes to its draft. A new text has nothing selected, so the color is also the default, as without
+    // an edit.
+    private bool RestyleDraft(Func<Appearance, Appearance> change)
+    {
+        if (_state.TextEdit is not { } edit)
+        {
+            return false;
+        }
+
+        edit.SetAppearance(change);
+        if (!_state.HasSelection)
+        {
+            _state.DefaultAppearance = change(_state.DefaultAppearance);
+        }
+
+        _state.NotifyTextRestyled();
+        return true;
+    }
+
+    private void ShowDraftColors()
+    {
+        if (_state.TextEdit is { } edit)
+        {
+            Fill.SetValue(edit.Text.Appearance.Fill, false);
+            Stroke.SetValue(edit.Text.Appearance.Stroke, false);
         }
     }
 
@@ -495,6 +564,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             Stroke.SetValue(defaults.Stroke, false);
             ShowStrokeStyle(defaults.StrokeCap, defaults.StrokeJoin, defaults.Dash.Type, defaults.Dash.Dash, false, defaults.Dash.Gap, false);
             ResetTransformCommand.NotifyCanExecuteChanged();
+            ShowDraftColors();
             return;
         }
 
@@ -522,6 +592,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             values.GapLength.Value,
             values.GapLength.IsMixed);
         ResetTransformCommand.NotifyCanExecuteChanged();
+        ShowDraftColors();
     }
 
     private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
@@ -536,11 +607,14 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         {
             case nameof(EditorState.Document):
                 RefreshValues();
+                RefreshBarBrushValues();
                 RefreshWidthValues();
                 break;
             case nameof(EditorState.SelectedShapeIds):
                 _previewBase = null;
+                _sliderDrag = null;
                 RefreshValues();
+                RefreshBarBrushValues();
                 RefreshWidthValues();
                 break;
             case nameof(EditorState.SelectedWidthPoint):
@@ -596,6 +670,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 break;
             case nameof(EditorState.TextDefaults):
                 RefreshTextValues();
+                break;
+            case nameof(EditorState.TextEdit):
+                RefreshValues();
                 break;
         }
     }

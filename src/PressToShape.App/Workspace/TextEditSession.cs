@@ -12,7 +12,7 @@ internal enum TextEditOutcome
     /// <summary>A new text with content is added. The text was not in the document while it was edited.</summary>
     Create,
 
-    /// <summary>The content of an existing text changed.</summary>
+    /// <summary>The content, the format or the color of an existing text changed.</summary>
     Update,
 
     /// <summary>An existing text became empty, so it is removed.</summary>
@@ -25,7 +25,7 @@ internal enum TextEditOutcome
 /// </summary>
 internal sealed class TextEditSession
 {
-    private readonly string _original;
+    private readonly TextShape _original;
 
     /// <summary>Starts editing.</summary>
     /// <param name="text">The text. For a new text it is not in the document yet.</param>
@@ -36,7 +36,7 @@ internal sealed class TextEditSession
 
         Text = text;
         IsNew = isNew;
-        _original = text.Text;
+        _original = text;
     }
 
     /// <summary>The text with its draft content.</summary>
@@ -56,6 +56,43 @@ internal sealed class TextEditSession
         Text = Text with { Text = content };
     }
 
+    /// <summary>Whether the format or the color of the draft differs from the text the editing started with.</summary>
+    public bool IsRestyled => WithStyleOf(_original) != _original;
+
+    /// <summary>Gives the draft the format. The content is kept; the box is not measured again here.</summary>
+    public void SetFormat(TextFormatChange change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+
+        Text = change.ApplyTo(Text);
+    }
+
+    /// <summary>Changes fill, stroke or another part of the look of the draft.</summary>
+    public void SetAppearance(Func<Appearance, Appearance> change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+
+        Text = Text with { Appearance = change(Text.Appearance) };
+    }
+
+    /// <summary>The given text with the format and the look of the draft, its content and box kept.</summary>
+    public TextShape WithStyleOf(TextShape text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+
+        return text with
+        {
+            Appearance = Text.Appearance,
+            FontFamily = Text.FontFamily,
+            FontSize = Text.FontSize,
+            IsBold = Text.IsBold,
+            IsItalic = Text.IsItalic,
+            Alignment = Text.Alignment,
+            LineSpacing = Text.LineSpacing,
+            LetterSpacing = Text.LetterSpacing,
+        };
+    }
+
     /// <summary>Replaces the draft with a text of another size or box, for example after it was measured. The content is kept.</summary>
     public void SetBox(double x, double y, double width, double height) =>
         Text = Text with { X = x, Y = y, Width = width, Height = height };
@@ -70,7 +107,7 @@ internal sealed class TextEditSession
                 return IsNew ? TextEditOutcome.None : TextEditOutcome.Delete;
             }
 
-            return IsNew ? TextEditOutcome.Create : Text.Text == _original ? TextEditOutcome.None : TextEditOutcome.Update;
+            return IsNew ? TextEditOutcome.Create : Text.Text == _original.Text && !IsRestyled ? TextEditOutcome.None : TextEditOutcome.Update;
         }
     }
 }

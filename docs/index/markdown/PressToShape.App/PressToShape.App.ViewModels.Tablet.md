@@ -125,6 +125,49 @@ One tab of the actions panel: its title and its headings with their buttons.
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
 
+## BarContentType (enum)
+
+`internal enum BarContentType`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:13-21`
+
+What the floating bar is about.
+
+**Members**
+
+- `public None` - _(no documentation)_
+- `public Node` - _(no documentation)_
+- `public Brush` - _(no documentation)_
+- `public Text` - _(no documentation)_
+- `public Object` - _(no documentation)_
+- `public NextShape` - _(no documentation)_
+
+## BarNumberViewModel (class)
+
+`internal sealed class BarNumberViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/BarNumberViewModel.cs:11-67`
+
+A number of the floating bar: a button with the value, which opens a popup with a slider and the field to type it. The slider covers the practical range; a typed value has the range of the field.
+
+**Members**
+
+- `public BarNumberViewModel(PropertiesViewModel properties, NumberFieldViewModel field, SliderTargetType target, double minimum, double maximum, string unit)` - _(no documentation)_
+- `public NumberFieldViewModel Field { get; }` - _(no documentation)_
+- `public double Minimum { get; }` - _(no documentation)_
+- `public double Maximum { get; }` - _(no documentation)_
+- `public double SliderValue { get; }` - _(no documentation)_
+- `public string Display { get; }` - What the button shows: the value with its unit, or a dash for different values.
+- `public void BeginDrag()` - _(no documentation)_
+- `public void Preview(double value)` - _(no documentation)_
+- `public void EndDrag()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
 ## CrashReportDialogHost (class)
 
 `internal sealed class CrashReportDialogHost : OverlayDialogHost<CrashReportViewModel>`
@@ -191,6 +234,52 @@ Shows the export dialog inside the layout. It is closed by Export, Cancel or the
 - Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Injected into `PressToShape.App.Services.OverlayExportDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
+## FloatingBarViewModel (class)
+
+`internal partial sealed class FloatingBarViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:27-219`
+
+The floating bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
+
+**Members**
+
+- `public IRelayCommand CurveCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Curve`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Curve.
+- `public IRelayCommand DeleteNodesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.DeleteNodes`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.DeleteNodes.
+- `public IRelayCommand MakeCornerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeCorner`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeCorner.
+- `public IRelayCommand MakeSmoothCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSmooth`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSmooth.
+- `public IRelayCommand MakeSymmetricCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSymmetric`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSymmetric.
+- `public IRelayCommand MoreCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.More`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.More.
+- `public IRelayCommand StraightenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Straighten`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Straighten.
+- `public FloatingBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)` - _(no documentation)_
+- `public EventHandler? ContextChanged` - Raised when the bar is about something else, so an open popup no longer fits.
+- `public PropertiesViewModel Properties { get; }` - _(no documentation)_
+- `public BarNumberViewModel StrokeWidth { get; }` - _(no documentation)_
+- `public BarNumberViewModel Opacity { get; }` - _(no documentation)_
+- `public BarNumberViewModel FontSize { get; }` - _(no documentation)_
+- `public BarNumberViewModel BrushWidth { get; }` - _(no documentation)_
+- `public BarNumberViewModel Smoothing { get; }` - _(no documentation)_
+- `public BarContentType Content { get; private set; }` - _(no documentation)_
+- `public bool IsVisible { get; private set; }` - _(no documentation)_
+- `public bool ShowNode { get; }` - _(no documentation)_
+- `public bool ShowBrush { get; }` - _(no documentation)_
+- `public bool ShowText { get; }` - _(no documentation)_
+- `public bool ShowFill { get; }` - _(no documentation)_
+- `public bool ShowStroke { get; }` - _(no documentation)_
+- `public bool ShowOpacity { get; }` - _(no documentation)_
+- `public bool IsCorner { get; }` - _(no documentation)_
+- `public bool IsSmooth { get; }` - _(no documentation)_
+- `public bool IsSymmetric { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+- Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
 
 ## GalleryItemViewModel (class)
 
@@ -471,6 +560,8 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Implements `PressToShape.App.ViewModels.Editor.ICanvasPressGuard`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
+- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
@@ -491,6 +582,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
+- `public FloatingBarViewModel FloatingBar { get; }` - The bar at the top of the canvas with the settings that fit what is selected or the active tool.
 - `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 - `public TabletToolColumnViewModel Column { get; }` - The tool column with its tool groups and the swatches.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.

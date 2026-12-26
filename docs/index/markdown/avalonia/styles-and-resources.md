@@ -12,14 +12,15 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/ColorPicker.axaml
 
-- 0 resources, 3 styles
+- 0 resources, 4 styles
 - style `TextBlock.label` at line 3, 3 setters
 - style `Button.swatchButton` at line 8, 4 setters
-- style `Border.smallSwatch` at line 14, 5 setters
+- style `Border.swatch` at line 14, 5 setters
+- style `Border.smallSwatch` at line 21, 5 setters
 
 ### src/PressToShape.App/Styles/Controls.axaml
 
-- 2 resources, 77 styles
+- 2 resources, 78 styles
 - style `^:pointerover /template/ Border#PART_LayoutRoot` at line 37, 1 setters
 - style `^:pointerover` at line 40, 1 setters
 - style `^:selected` at line 43, 1 setters
@@ -71,36 +72,37 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Border.textEditorFrame` at line 304, 2 setters
 - style `Border.floatingBar` at line 311, 5 setters
 - style `Border.floatingBar ToggleButton.tool` at line 318, 2 setters
-- style `Border.barSeparator` at line 322, 3 setters
-- style `Border.countStepper` at line 328, 4 setters
-- style `RepeatButton.countStep` at line 334, 8 setters
-- style `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 344, 2 setters
-- style `TextBlock.countNumber` at line 348, 4 setters
-- style `Border.countStepper RepeatButton.decrease` at line 354, 1 setters
-- style `Border.countStepper RepeatButton.increase` at line 357, 1 setters
-- style `Border.countStepper.vertical RepeatButton.decrease` at line 360, 1 setters
-- style `Border.countStepper.vertical RepeatButton.increase` at line 363, 1 setters
-- style `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon` at line 366, 1 setters
-- style `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon` at line 369, 1 setters
-- style `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon` at line 372, 1 setters
-- style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 375, 1 setters
-- style `RadioButton.anchor` at line 380, 1 setters
-- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 388, 1 setters
-- style `.touch Button, .touch ToggleButton, .touch DropDownButton` at line 392, 1 setters
-- style `.touch RadioButton` at line 395, 1 setters
-- style `.touch TextBox.textEditor` at line 398, 1 setters
-- style `Path.ringWedge` at line 406, 3 setters
-- style `Path.ringWedge.hovered` at line 411, 1 setters
-- style `Path.ringWedge.focused` at line 414, 3 setters
-- style `Path.ringWedge.unavailable.hovered` at line 419, 1 setters
-- style `materialIcons|MaterialIcon.ringIcon` at line 422, 3 setters
-- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 427, 1 setters
-- style `Ellipse.ringCenter` at line 430, 3 setters
-- style `TextBlock.ringCenterText` at line 435, 4 setters
+- style `Border.floatingBar Button.choice, Border.floatingBar Button.barValue` at line 322, 3 setters
+- style `Border.barSeparator` at line 327, 3 setters
+- style `Border.countStepper` at line 333, 4 setters
+- style `RepeatButton.countStep` at line 339, 8 setters
+- style `RepeatButton.countStep:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 349, 2 setters
+- style `TextBlock.countNumber` at line 353, 4 setters
+- style `Border.countStepper RepeatButton.decrease` at line 359, 1 setters
+- style `Border.countStepper RepeatButton.increase` at line 362, 1 setters
+- style `Border.countStepper.vertical RepeatButton.decrease` at line 365, 1 setters
+- style `Border.countStepper.vertical RepeatButton.increase` at line 368, 1 setters
+- style `Border.countStepper RepeatButton.decrease materialIcons|MaterialIcon` at line 371, 1 setters
+- style `Border.countStepper RepeatButton.increase materialIcons|MaterialIcon` at line 374, 1 setters
+- style `Border.countStepper.vertical RepeatButton.decrease materialIcons|MaterialIcon` at line 377, 1 setters
+- style `Border.countStepper.vertical RepeatButton.increase materialIcons|MaterialIcon` at line 380, 1 setters
+- style `RadioButton.anchor` at line 385, 1 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton, .touch CheckBox, .touch TextBox, .touch ComboBox, .touch MenuItem, .touch ListBoxItem, .touch TabItem, .touch Slider, .touch RadioButton` at line 393, 1 setters
+- style `.touch Button, .touch ToggleButton, .touch DropDownButton` at line 397, 1 setters
+- style `.touch RadioButton` at line 400, 1 setters
+- style `.touch TextBox.textEditor` at line 403, 1 setters
+- style `Path.ringWedge` at line 411, 3 setters
+- style `Path.ringWedge.hovered` at line 416, 1 setters
+- style `Path.ringWedge.focused` at line 419, 3 setters
+- style `Path.ringWedge.unavailable.hovered` at line 424, 1 setters
+- style `materialIcons|MaterialIcon.ringIcon` at line 427, 3 setters
+- style `materialIcons|MaterialIcon.ringIcon.unavailable` at line 432, 1 setters
+- style `Ellipse.ringCenter` at line 435, 3 setters
+- style `TextBlock.ringCenterText` at line 440, 4 setters
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 182 resources, 0 styles, variants Dark, Light
+- 184 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -164,9 +166,8 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Views/Editor/PropertiesView.axaml
 
-- 0 resources, 1 styles
+- 0 resources, 0 styles
 - includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
-- style `Border.swatch` at line 17, 5 setters
 
 ### src/PressToShape.App/Views/Editor/SwatchesView.axaml
 
@@ -189,6 +190,12 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Button.action, ToggleButton.action` at line 40, 9 setters
 - style `ToggleButton.action:checked /template/ ContentPresenter#PART_ContentPresenter` at line 51, 2 setters
 - style `Button.action:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.action:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 55, 2 setters
+
+### src/PressToShape.App/Views/Tablet/FloatingBarView.axaml
+
+- 0 resources, 1 styles
+- includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
+- style `Border.swatch` at line 19, 2 setters
 
 ### src/PressToShape.App/Views/Tablet/GalleryView.axaml
 
@@ -244,9 +251,9 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:105
 - `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:140
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:141
-- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:245
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:253
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:292
+- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:247
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:255
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:294
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

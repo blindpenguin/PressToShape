@@ -201,16 +201,17 @@ none found
 
 ## TextEditorControl
 
-`T:PressToShape.App.Controls.TextEditorControl` at src/PressToShape.App/Controls/TextEditorControl.cs:21, base `Canvas`.
+`T:PressToShape.App.Controls.TextEditorControl` at src/PressToShape.App/Controls/TextEditorControl.cs:23, base `Canvas`.
 The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at the place of the text, with its font and its rotation, so the user types where the text is. It brings the caret, the selection, the clipboard, the input method and the on-screen keyboard. The control only shows what the view model gives it and reports the content and the end of the editing: it decides nothing about the document.
 
 **Properties**
 
-- `CommitCommand` (Styled, `ICommand?`, default not set) at line 36
-- `EditedText` (Styled, `string`, default string.Empty) at line 28
-- `FallbackForeground` (Styled, `IBrush?`, default not set) at line 40
-- `LineHeight` (Styled, `double`, default double.NaN) at line 32
-- `Shape` (Styled, `ScreenShape?`, default not set) at line 24
+- `CommitCommand` (Styled, `ICommand?`, default not set) at line 38
+- `EditedText` (Styled, `string`, default string.Empty) at line 30
+- `FallbackForeground` (Styled, `IBrush?`, default not set) at line 46
+- `KeepsEditing` (Attached, `bool`, default not set) at line 42
+- `LineHeight` (Styled, `double`, default double.NaN) at line 34
+- `Shape` (Styled, `ScreenShape?`, default not set) at line 26
 
 **Events**
 

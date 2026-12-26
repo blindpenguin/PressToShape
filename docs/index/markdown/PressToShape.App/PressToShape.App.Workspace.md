@@ -821,6 +821,7 @@ Which line the next brush stroke can carry on.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
+- `public void NotifyTextRestyled()` - Reports that the draft of the edited text got another format or color. Typing is not reported this way.
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
@@ -919,6 +920,7 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapMoveTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionSnapResizeTests.Scene`
 - Injected into `PressToShape.App.Tests.CanvasInteractionTextTests.Scene`
+- Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.Tests.GeneratorColorsViewModelTests.Fixture`
 - Injected into `PressToShape.App.Tests.GeneratorDragTests.Fixture`
 - Injected into `PressToShape.App.Tests.GeneratorPanelViewModelTests.Fixture`
@@ -945,6 +947,7 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
 - Injected into `PressToShape.App.Workspace.AppearanceEditor`
@@ -3925,14 +3928,14 @@ What leaving the editing of a text does to the document.
 
 - `public None` - Nothing: an existing text is as it was, or a new text stayed empty.
 - `public Create` - A new text with content is added. The text was not in the document while it was edited.
-- `public Update` - The content of an existing text changed.
+- `public Update` - The content, the format or the color of an existing text changed.
 - `public Delete` - An existing text became empty, so it is removed.
 
 ## TextEditResult (class)
 
 `internal static class TextEditResult`
 
-Source: `src/PressToShape.App/Workspace/TextEditResult.cs:13-49`
+Source: `src/PressToShape.App/Workspace/TextEditResult.cs:13-53`
 
 What ending a text edit does to a document. The commit of the edit and the recovery copy of a running edit both use it, so they cannot differ.
 
@@ -3945,7 +3948,7 @@ What ending a text edit does to a document. The commit of the edit and the recov
 
 `internal sealed class TextEditSession`
 
-Source: `src/PressToShape.App/Workspace/TextEditSession.cs:26-76`
+Source: `src/PressToShape.App/Workspace/TextEditSession.cs:26-113`
 
 The editing of one text. It keeps the text that is edited with its draft content, and decides at the end what happens to the document, so the whole editing is one history step. The document is not touched while typing.
 
@@ -3956,6 +3959,10 @@ The editing of one text. It keeps the text that is edited with its draft content
 - `public bool IsNew { get; }` - Whether the text was created by this session and is not in the document yet.
 - `public Guid TextId { get; }` - The id of the text.
 - `public void SetContent(string content)` - Replaces the draft content.
+- `public bool IsRestyled { get; }` - Whether the format or the color of the draft differs from the text the editing started with.
+- `public void SetFormat(TextFormatChange change)` - Gives the draft the format. The content is kept; the box is not measured again here.
+- `public void SetAppearance(Func<Appearance, Appearance> change)` - Changes fill, stroke or another part of the look of the draft.
+- `public TextShape WithStyleOf(TextShape text)` - The given text with the format and the look of the draft, its content and box kept.
 - `public void SetBox(double x, double y, double width, double height)` - Replaces the draft with a text of another size or box, for example after it was measured. The content is kept.
 - `public TextEditOutcome Outcome { get; }` - What ending the editing now does to the document.
 

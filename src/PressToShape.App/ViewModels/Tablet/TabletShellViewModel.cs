@@ -92,6 +92,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         Canvas.PropertyChanged += OnCanvasSized;
         Canvas.PressGuard = Panel;
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing, Images);
+        FloatingBar = new FloatingBarViewModel(State, Inspector.Properties, Panel, Canvas);
         AttachIncoming(incoming, services.PictureImporter);
     }
 
@@ -101,6 +102,9 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     public StatusBarViewModel StatusBar { get; }
 
     public TabletPanelViewModel Panel { get; }
+
+    /// <summary>The bar at the top of the canvas with the settings that fit what is selected or the active tool.</summary>
+    public FloatingBarViewModel FloatingBar { get; }
 
     /// <summary>The actions panel that the "..." button opens.</summary>
     public ActionsPanelViewModel Actions { get; }

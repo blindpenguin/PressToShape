@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:editorVm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:editor="using:PressToShape.App.Views.Editor"
+             xmlns:tablet="using:PressToShape.App.Views.Tablet"
+             xmlns:coreShapes="using:PressToShape.Core.Shapes"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             xmlns:controls="using:PressToShape.App.Controls"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.FloatingBarView"
+             x:DataType="vm:FloatingBarViewModel"
+             IsVisible="{Binding IsVisible, FallbackValue=False}">
+
+    <UserControl.Styles>
+        <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
+        <!-- Small enough that a color button is as tall as the others. -->
+        <Style Selector="Border.swatch">
+            <Setter Property="Width" Value="{DynamicResource BarSwatchSize}" />
+            <Setter Property="Height" Value="{DynamicResource BarSwatchSize}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Classes="floatingBar">
+        <StackPanel x:Name="Items" Orientation="Horizontal" Spacing="6">
+            <!-- Node -->
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowNode}">
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsCorner}" Command="{Binding MakeCornerCommand}" Content="{loc:T 'Corner'}" AutomationProperties.Name="{loc:T 'Corner'}" />
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSmooth}" Command="{Binding MakeSmoothCommand}" Content="{loc:T 'Smooth'}" AutomationProperties.Name="{loc:T 'Smooth'}" />
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSymmetric}" Command="{Binding MakeSymmetricCommand}" Content="{loc:T 'Symmetric'}" AutomationProperties.Name="{loc:T 'Symmetric'}" />
+                <Border Classes="barSeparator" />
+                <Button Classes="choice" Focusable="False" Command="{Binding StraightenCommand}" Content="{loc:T 'Straight segment'}" AutomationProperties.Name="{loc:T 'Straight segment'}" />
+                <Button Classes="choice" Focusable="False" Command="{Binding CurveCommand}" Content="{loc:T 'Curved segment'}" AutomationProperties.Name="{loc:T 'Curved segment'}" />
+                <Button Classes="choice" Focusable="False" Command="{Binding DeleteNodesCommand}" ToolTip.Tip="{loc:T 'Delete'}" AutomationProperties.Name="{loc:T 'Delete'}">
+                    <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </Button>
+            </StackPanel>
+
+            <!-- Brush -->
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowBrush}">
+            <tablet:BarNumberView DataContext="{Binding BrushWidth}" Tag="{loc:T 'Width'}" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowBrush}" />
+            <tablet:BarNumberView DataContext="{Binding Smoothing}" Tag="{loc:T 'Smoothing'}" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowBrush}" />
+            </StackPanel>
+
+            <!-- Text -->
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowText}">
+            <tablet:BarNumberView DataContext="{Binding FontSize}" Tag="{loc:T 'Font size'}" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowText}" />
+                <StackPanel Orientation="Horizontal" Spacing="4" DataContext="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsBold}"
+                              ToolTip.Tip="{loc:T 'Bold'}" AutomationProperties.Name="{loc:T 'Bold'}">
+                    <materialIcons:MaterialIcon Kind="FormatBold" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </ToggleButton>
+                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsItalic}"
+                              ToolTip.Tip="{loc:T 'Italic'}" AutomationProperties.Name="{loc:T 'Italic'}">
+                    <materialIcons:MaterialIcon Kind="FormatItalic" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </ToggleButton>
+                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedLeft, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Left}"
+                              ToolTip.Tip="{loc:T 'Align Left'}" AutomationProperties.Name="{loc:T 'Align Left'}">
+                    <materialIcons:MaterialIcon Kind="FormatAlignLeft" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </ToggleButton>
+                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedCenter, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Center}"
+                              ToolTip.Tip="{loc:T 'Align Center'}" AutomationProperties.Name="{loc:T 'Align Center'}">
+                    <materialIcons:MaterialIcon Kind="FormatAlignCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </ToggleButton>
+                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedRight, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Right}"
+                              ToolTip.Tip="{loc:T 'Align Right'}" AutomationProperties.Name="{loc:T 'Align Right'}">
+                    <materialIcons:MaterialIcon Kind="FormatAlignRight" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </ToggleButton>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Colors. The pickers need the view model of the panel. -->
+            <StackPanel Orientation="Horizontal" Spacing="4" DataContext="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+            <Button x:Name="FillButton" Classes="barValue" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowFill}"
+                    IsEnabled="{Binding Fill.IsEnabled}" ToolTip.Tip="{loc:T 'Fill color'}" AutomationProperties.Name="{loc:T 'Fill color'}">
+                <Button.Flyout>
+                    <Flyout Placement="Bottom" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                        <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="FillPicker" Label="{loc:T 'Fill color'}" CloseRequested="OnColorCloseRequested" />
+                    </Flyout>
+                </Button.Flyout>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Classes="label" Text="{loc:T 'Fill'}" />
+                    <Panel>
+                        <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Fill.HasColor}">
+                            <Border CornerRadius="2" Background="{Binding Fill.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                        </Border>
+                        <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Fill.HasColor}">
+                            <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Fill.IsMixed}" />
+                        </Border>
+                    </Panel>
+                </StackPanel>
+            </Button>
+            <Button x:Name="StrokeButton" Classes="barValue" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowStroke}"
+                    IsEnabled="{Binding Stroke.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
+                <Button.Flyout>
+                    <Flyout Placement="Bottom" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                        <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="StrokePicker" IsStroke="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
+                    </Flyout>
+                </Button.Flyout>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Classes="label" Text="{loc:T 'Stroke'}" />
+                    <Panel>
+                        <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Stroke.HasColor}">
+                            <Border CornerRadius="2" Background="{Binding Stroke.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                        </Border>
+                        <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !Stroke.HasColor}">
+                            <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Stroke.IsMixed}" />
+                        </Border>
+                    </Panel>
+                </StackPanel>
+            </Button>
+            <Button x:Name="BrushButton" Classes="barValue" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowBrush}"
+                    IsEnabled="{Binding BrushColor.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
+                <Button.Flyout>
+                    <Flyout Placement="Bottom" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                        <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="BrushPicker" IsStroke="True" IsBrush="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
+                    </Flyout>
+                </Button.Flyout>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Classes="label" Text="{loc:T 'Stroke'}" />
+                    <Panel>
+                        <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding BrushColor.HasColor}">
+                            <Border CornerRadius="2" Background="{Binding BrushColor.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                        </Border>
+                        <Border Classes="swatch" Background="{DynamicResource ControlBackgroundBrush}" IsVisible="{Binding !BrushColor.HasColor}">
+                            <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding BrushColor.IsMixed}" />
+                        </Border>
+                    </Panel>
+                </StackPanel>
+            </Button>
+            </StackPanel>
+
+            <tablet:BarNumberView DataContext="{Binding StrokeWidth}" Tag="{loc:T 'Stroke width'}" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowStroke}" />
+            <tablet:BarNumberView DataContext="{Binding Opacity}" Tag="{loc:T 'Opacity'}" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowOpacity}" />
+
+            <Button Classes="choice" Focusable="False" Command="{Binding MoreCommand}" Content="{loc:T 'More'}" AutomationProperties.Name="{loc:T 'More'}" />
+        </StackPanel>
+    </Border>
+
+</UserControl>

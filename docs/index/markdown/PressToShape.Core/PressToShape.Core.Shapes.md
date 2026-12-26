@@ -661,6 +661,7 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 
 - Inherits `PressToShape.Core.Shapes.Shape`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
+- Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.Workspace.NodeTarget`
 - Injected into `PressToShape.Core.Shapes.LiveResult`
 - Injected into `PressToShape.Core.Shapes.PathBuffer`
@@ -804,6 +805,7 @@ A drawable shape with a position, a size and an appearance. Immutable: change it
 - Inherited by `PressToShape.Core.Shapes.PathShape`
 - Inherited by `PressToShape.Core.Shapes.RectangleShape`
 - Inherited by `PressToShape.Core.Shapes.TextShape`
+- Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.Workspace.SelectionQueries.Node`
 - Injected into `PressToShape.Core.Documents.ShapeLocation`
 - Injected into `PressToShape.Core.Documents.ShapeTree.Found`

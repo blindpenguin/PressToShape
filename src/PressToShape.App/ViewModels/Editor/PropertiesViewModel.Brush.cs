@@ -40,5 +40,6 @@ internal partial class PropertiesViewModel
         OnPropertyChanged(nameof(TaperEnds));
         OnPropertyChanged(nameof(UsePressure));
         OnPropertyChanged(nameof(ExtendStrokes));
+        RefreshBarBrushValues();
     }
 }

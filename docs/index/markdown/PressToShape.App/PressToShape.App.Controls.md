@@ -376,7 +376,7 @@ Pictures a stroke cap as the end of a thick line, a stroke join as its corner, o
 
 `internal sealed class TextEditorControl : Canvas`
 
-Source: `src/PressToShape.App/Controls/TextEditorControl.cs:21-257`
+Source: `src/PressToShape.App/Controls/TextEditorControl.cs:23-323`
 
 The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at the place of the text, with its font and its rotation, so the user types where the text is. It brings the caret, the selection, the clipboard, the input method and the on-screen keyboard. The control only shows what the view model gives it and reports the content and the end of the editing: it decides nothing about the document.
 
@@ -386,11 +386,14 @@ The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at th
 - `public StyledProperty<string> EditedTextProperty` - The content of the text. The user's typing is written back to it.
 - `public StyledProperty<double> LineHeightProperty` - The height of a line in screen pixels. NaN leaves it to the font.
 - `public StyledProperty<ICommand?> CommitCommandProperty` - Ends the editing. Run on Escape and when the editor loses the focus to another control.
+- `public AttachedProperty<bool> KeepsEditingProperty` - Set on controls that format the edited text, such as the floating bar and its popups: focus there does not end the editing.
 - `public StyledProperty<IBrush?> FallbackForegroundProperty` - The brush of the text when the text has no fill. It comes from the theme.
 - `public TextEditorControl()` - _(no documentation)_
 - `public ScreenShape? Shape { get; set; }` - _(no documentation)_
 - `public string EditedText { get; set; }` - _(no documentation)_
 - `public double LineHeight { get; set; }` - _(no documentation)_
+- `public void SetKeepsEditing(Control control, bool value)` - _(no documentation)_
+- `public bool GetKeepsEditing(Control control)` - _(no documentation)_
 - `public ICommand? CommitCommand { get; set; }` - _(no documentation)_
 - `public IBrush? FallbackForeground { get; set; }` - _(no documentation)_
 - `internal TextBox Box { get; }` - The box that is typed in. For tests.

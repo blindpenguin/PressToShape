@@ -38,6 +38,9 @@ internal sealed partial class NumberFieldViewModel : LocalizedViewModel
     /// <summary>Largest accepted value.</summary>
     public double Maximum { get; }
 
+    /// <summary>The number that is shown, or <c>null</c> while the box is disabled. A slider starts from it.</summary>
+    public double? Value => _value;
+
     /// <summary>The text in the box. The user changes it, <see cref="SetValue"/> sets it.</summary>
     [ObservableProperty] public partial string Text { get; set; } = string.Empty;
 

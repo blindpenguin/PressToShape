@@ -2,8 +2,10 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using PressToShape.App.Controls;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.Workspace;
 using CoreColor = PressToShape.Core.Shapes.Color;
 
 namespace PressToShape.App.Views.Editor;
@@ -16,6 +18,8 @@ public partial class PropertiesView : UserControl
 {
     // Button.Click has no key state: the strip remembers whether Shift was down when the pointer went down on a swatch.
     private bool _shiftOnSwatch;
+
+    private PropertiesViewModel? _watched;
 
     public PropertiesView()
     {
@@ -35,6 +39,59 @@ public partial class PropertiesView : UserControl
     }
 
     private PropertiesViewModel? Properties => DataContext as PropertiesViewModel;
+
+    protected override void OnDataContextChanged(System.EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_watched is not null)
+        {
+            _watched.PropertyChanged -= OnPropertiesChanged;
+        }
+
+        _watched = Properties;
+        if (_watched is not null)
+        {
+            _watched.PropertyChanged += OnPropertiesChanged;
+        }
+
+        RevealLater();
+    }
+
+    private void OnPropertiesChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PropertiesViewModel.SectionToReveal))
+        {
+            RevealLater();
+        }
+    }
+
+    // A panel that has just opened is not laid out yet, so the section is brought into sight after the layout.
+    private void RevealLater()
+    {
+        if (Properties?.SectionToReveal is null)
+        {
+            return;
+        }
+
+        Dispatcher.UIThread.Post(
+            () =>
+            {
+                Control? section = Properties?.SectionToReveal switch
+                {
+                    PropertiesSection.Brush => BrushSection,
+                    PropertiesSection.Text => TextSection,
+                    PropertiesSection.Appearance => AppearanceSection,
+                    PropertiesSection.Node => NodeSection,
+                    _ => null,
+                };
+                if (section is not null)
+                {
+                    section.BringIntoView();
+                    Properties!.SectionToReveal = null;
+                }
+            },
+            DispatcherPriority.Background);
+    }
 
     private void OnFillFlyoutOpened(object? sender, System.EventArgs e) => FillPicker.Open();
 

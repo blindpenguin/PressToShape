@@ -2,7 +2,7 @@
 
 Status: **collected** (2026-12-26). Observations of the owner on the tablet, with ideas. Nothing here is decided or built.
 Each item that is picked up goes through a spec.
-Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`), item 3 (spec `pen-only-drawing`), item 5 (spec `brush-performance`) and item 6 (spec `brush-extend-path`).
+Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`), item 3 (spec `pen-only-drawing`), item 4 (spec `tablet-floating-bar`), item 5 (spec `brush-performance`) and item 6 (spec `brush-extend-path`).
 
 ## 1. The Properties panel opens and closes slowly
 
@@ -72,6 +72,9 @@ no palm signal in the tests, and the size of a palm contact was not measured.
 - Later: let the user choose what is on the bar or the ring (see "Customizable ring slots" in the
   [feature gap](feature-gap.md)).
 
+**Done** (spec `tablet-floating-bar`, 2026-12-26): a bar at the top of the canvas with the settings of the brush, the text,
+the selected object or node, or the next shape. More opens the panel at the matching section. The ring menu is unchanged.
+
 ## 5. The Brush lags on long strokes
 
 **Problem:** a clear delay on the tablet with long lines, mostly with curves. Still clearly laggy on a Release build (the owner, 2026-12-26).
@@ -93,11 +96,3 @@ Desktop not tried.
 
 **Done** (spec `brush-extend-path`, 2026-12-26): a Brush stroke from an end of a line carries it on, redraws its tail, closes it
 or joins another line.
-
-## Suggested order
-
-1. Item 4, the floating bar: the largest, needs a design of what is shown when.
-
-## Open questions
-
-- Item 4: should the bar stay at an edge, or follow the selection?

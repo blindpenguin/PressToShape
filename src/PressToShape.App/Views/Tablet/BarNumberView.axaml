@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:controls="using:PressToShape.App.Controls"
+             x:Class="PressToShape.App.Views.Tablet.BarNumberView"
+             x:Name="Root"
+             x:DataType="vm:BarNumberViewModel">
+
+    <Button x:Name="ValueButton" Classes="barValue" Focusable="False" AutomationProperties.Name="{Binding #Root.Tag}">
+        <Button.Flyout>
+            <Flyout Placement="Bottom">
+                <StackPanel x:Name="Popup" Spacing="8" controls:TextEditorControl.KeepsEditing="True">
+                    <TextBlock Classes="label" Text="{Binding #Root.Tag}" />
+                    <Slider x:Name="ValueSlider" Width="{DynamicResource BarSliderWidth}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                            SmallChange="1" LargeChange="10" Value="{Binding SliderValue, Mode=OneWay}"
+                            AutomationProperties.Name="{Binding #Root.Tag}" />
+                    <TextBox Classes="field" Text="{Binding Field.Text}" IsEnabled="{Binding Field.IsEnabled}" Tag="{Binding Field}"
+                             AutomationProperties.Name="{Binding #Root.Tag}" />
+                </StackPanel>
+            </Flyout>
+        </Button.Flyout>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="label" Text="{Binding #Root.Tag}" />
+            <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Button>
+
+</UserControl>

@@ -17,6 +17,45 @@ The actions panel. The only thing it does itself is to scroll back to the top wh
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## BarNumberView (class)
+
+`public partial class BarNumberView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/BarNumberView.axaml.cs:15-67`
+
+A number of the floating bar. Avalonia.Controls.Control.Tag is its translated name. The code-behind only forwards the drag of the slider and attaches the behavior of the number fields to the popup.
+
+**Members**
+
+- `internal UserControl Root` _(generated)_ - _(no documentation)_
+- `internal Button ValueButton` _(generated)_ - _(no documentation)_
+- `internal StackPanel Popup` _(generated)_ - _(no documentation)_
+- `internal Slider ValueSlider` _(generated)_ - _(no documentation)_
+- `public BarNumberView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `public void CloseFlyout()` - Closes the popup. A running drag ends.
+
+## FloatingBarView (class)
+
+`public partial class FloatingBarView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:14-67`
+
+The floating bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.
+
+**Members**
+
+- `internal StackPanel Items` _(generated)_ - _(no documentation)_
+- `internal Button FillButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
+- `internal Button StrokeButton` _(generated)_ - _(no documentation)_
+- `public FloatingBarView()` - _(no documentation)_
+- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
+- `internal Button BrushButton` _(generated)_ - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## GalleryView (class)
 
 `public partial class GalleryView : UserControl`

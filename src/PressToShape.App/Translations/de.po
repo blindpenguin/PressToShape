@@ -2259,3 +2259,6 @@ msgstr "Ja"
 
 msgid "No"
 msgstr "Nein"
+
+msgid "More"
+msgstr "Mehr"

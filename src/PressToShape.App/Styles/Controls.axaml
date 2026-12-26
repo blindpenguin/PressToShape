@@ -319,6 +319,11 @@
         <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonSize}" />
         <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
     </Style>
+    <Style Selector="Border.floatingBar Button.choice, Border.floatingBar Button.barValue">
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
     <Style Selector="Border.barSeparator">
         <Setter Property="Width" Value="1" />
         <Setter Property="Margin" Value="4,2" />

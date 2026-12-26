@@ -24,4 +24,7 @@ internal sealed partial class EditorState
 
         TextDefaults = TextDefaults.With(change);
     }
+
+    /// <summary>Reports that the draft of the edited text got another format or color. Typing is not reported this way.</summary>
+    public void NotifyTextRestyled() => OnPropertyChanged(nameof(TextEdit));
 }

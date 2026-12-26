@@ -1,3 +1,5 @@
+using Avalonia.VisualTree;
+using System.Linq;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation;
@@ -35,6 +37,10 @@ internal sealed class TextEditorControl : Canvas
     /// <summary>Ends the editing. Run on Escape and when the editor loses the focus to another control.</summary>
     public static readonly StyledProperty<ICommand?> CommitCommandProperty =
         AvaloniaProperty.Register<TextEditorControl, ICommand?>(nameof(CommitCommand));
+
+    /// <summary>Set on controls that format the edited text, such as the floating bar and its popups: focus there does not end the editing.</summary>
+    public static readonly AttachedProperty<bool> KeepsEditingProperty =
+        AvaloniaProperty.RegisterAttached<TextEditorControl, Control, bool>("KeepsEditing");
 
     /// <summary>The brush of the text when the text has no fill. It comes from the theme.</summary>
     public static readonly StyledProperty<IBrush?> FallbackForegroundProperty =
@@ -81,6 +87,15 @@ internal sealed class TextEditorControl : Canvas
         get => GetValue(LineHeightProperty);
         set => SetValue(LineHeightProperty, value);
     }
+
+    // Set while a press or release on a keeping control is being handled.
+    private static bool _keptPress;
+
+    static TextEditorControl() => KeepsEditingProperty.Changed.AddClassHandler<Control>(OnKeepsEditingChanged);
+
+    public static void SetKeepsEditing(Control control, bool value) => control.SetValue(KeepsEditingProperty, value);
+
+    public static bool GetKeepsEditing(Control control) => control.GetValue(KeepsEditingProperty);
 
     public ICommand? CommitCommand
     {
@@ -233,17 +248,68 @@ internal sealed class TextEditorControl : Canvas
 
     // Moving the focus to another control of the window ends the editing. A window that is switched away from leaves the focus on nothing,
     // and the editing goes on.
-    private void OnBoxLostFocus(object? sender, RoutedEventArgs e)
+    private static void OnKeepsEditingChanged(Control control, AvaloniaPropertyChangedEventArgs e)
     {
-        Dispatcher.UIThread.Post(
-            () =>
+        control.RemoveHandler(PointerPressedEvent, OnKeptPointer);
+        control.RemoveHandler(PointerReleasedEvent, OnKeptPointer);
+        if (e.NewValue is true)
+        {
+            control.AddHandler(PointerPressedEvent, OnKeptPointer, RoutingStrategies.Bubble, handledEventsToo: true);
+            control.AddHandler(PointerReleasedEvent, OnKeptPointer, RoutingStrategies.Bubble, handledEventsToo: true);
+        }
+    }
+
+    // A press on a button that takes no focus moves it to the next focusable control behind it. The editor takes it back.
+    private static void OnKeptPointer(object? sender, RoutedEventArgs e)
+    {
+        _keptPress = true;
+        Dispatcher.UIThread.Post(() => _keptPress = false, DispatcherPriority.Background);
+    }
+
+    private void OnBoxLostFocus(object? sender, RoutedEventArgs e) => Dispatcher.UIThread.Post(FollowFocus, DispatcherPriority.Input);
+
+    private void FollowFocus()
+    {
+        if (Shape is null || _box.IsKeyboardFocusWithin || TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not { } focused)
+        {
+            return;
+        }
+
+        if (focused is Control control && control.GetSelfAndVisualAncestors().OfType<Control>().Any(GetKeepsEditing))
+        {
+            // The box has no focus to lose any more, so the control that keeps the editing is followed until it loses it.
+            void OnLeft(object? sender, RoutedEventArgs e)
             {
-                if (Shape is not null && !_box.IsKeyboardFocusWithin && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not null)
-                {
-                    CommitCommand?.Execute(null);
-                }
-            },
-            DispatcherPriority.Input);
+                control.LostFocus -= OnLeft;
+                Dispatcher.UIThread.Post(Return, DispatcherPriority.Input);
+            }
+
+            control.LostFocus += OnLeft;
+            return;
+        }
+
+        if (_keptPress)
+        {
+            _box.Focus();
+            return;
+        }
+
+        CommitCommand?.Execute(null);
+    }
+
+    // Back from a keeping control. A closed popup leaves the focus on nothing or on a view behind the editor, and then the typing goes on
+    // in the box.
+    private void Return()
+    {
+        var focused = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+        if (Shape is not null && (focused is null || (focused is Visual view && view.IsVisualAncestorOf(this))))
+        {
+            _box.Focus();
+        }
+        else
+        {
+            FollowFocus();
+        }
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

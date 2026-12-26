@@ -14,13 +14,6 @@
 
     <UserControl.Styles>
         <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
-        <Style Selector="Border.swatch">
-            <Setter Property="Width" Value="{DynamicResource PropertySwatchWidth}" />
-            <Setter Property="Height" Value="{DynamicResource PropertySwatchHeight}" />
-            <Setter Property="CornerRadius" Value="3" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-        </Style>
     </UserControl.Styles>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -110,7 +103,7 @@
                     </Grid>
                 </controls:CollapsibleSection>
 
-                <controls:CollapsibleSection Header="{loc:T 'Text'}" IsExpanded="{Binding IsTextExpanded}" IsVisible="{Binding ShowText}">
+                <controls:CollapsibleSection x:Name="TextSection" Header="{loc:T 'Text'}" IsExpanded="{Binding IsTextExpanded}" IsVisible="{Binding ShowText}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
                         <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{loc:T 'Font'}" />
                         <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
@@ -182,7 +175,7 @@
                     </StackPanel>
                 </controls:CollapsibleSection>
 
-                <controls:CollapsibleSection Header="{loc:T 'Brush'}" IsExpanded="{Binding IsBrushExpanded}" IsVisible="{Binding ShowBrush}">
+                <controls:CollapsibleSection x:Name="BrushSection" Header="{loc:T 'Brush'}" IsExpanded="{Binding IsBrushExpanded}" IsVisible="{Binding ShowBrush}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">
                         <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
                             <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" />
@@ -206,7 +199,7 @@
                     </StackPanel>
                 </controls:CollapsibleSection>
 
-                <controls:CollapsibleSection Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
+                <controls:CollapsibleSection x:Name="AppearanceSection" Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                         <!-- A grid of their own, so that no space is left when a generator hides them. -->
                         <Grid Grid.Row="0" Grid.ColumnSpan="3" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8"
@@ -438,7 +431,7 @@
                     </StackPanel>
                 </controls:CollapsibleSection>
 
-                <controls:CollapsibleSection Header="{loc:T 'Node'}" IsExpanded="{Binding IsNodeExpanded}" IsVisible="{Binding ShowNode}">
+                <controls:CollapsibleSection x:Name="NodeSection" Header="{loc:T 'Node'}" IsExpanded="{Binding IsNodeExpanded}" IsVisible="{Binding ShowNode}">
                     <StackPanel Margin="12,4,12,12" Spacing="8">
                         <Grid ColumnDefinitions="Auto,*,Auto,*">
                             <TextBlock Grid.Column="0" Classes="label" Text="X" Margin="0,0,6,0" />

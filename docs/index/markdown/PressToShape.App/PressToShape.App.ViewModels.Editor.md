@@ -154,6 +154,7 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
 
 ## CanvasSettingsPageViewModel (class)
 
@@ -657,7 +658,7 @@ What the File menu items do. OpenRecent creates the command for one entry of the
 
 `internal sealed record FontFamilyItem : IEquatable<FontFamilyItem>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Text.cs:19-19`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Text.cs:20-20`
 
 A font family in the list of the Properties tab.
 
@@ -1414,7 +1415,7 @@ The content of the new document dialog: the presets, the custom size with its un
 
 `internal partial sealed class NumberFieldViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/NumberFieldViewModel.cs:12-108`
+Source: `src/PressToShape.App/ViewModels/Editor/NumberFieldViewModel.cs:12-111`
 
 A number text box of the Properties tab. The text is typed by the user and applied with PressToShape.App.ViewModels.Editor.NumberFieldViewModel.Commit (Enter or leaving the box). Invalid text is never applied: the previous value comes back. Numbers are shown and parsed with the language's culture; a dot is accepted as the decimal separator in every language.
 
@@ -1423,6 +1424,7 @@ A number text box of the Properties tab. The text is typed by the user and appli
 - `public NumberFieldViewModel(ILocalizer localizer, double minimum, double maximum, Action<double> apply)` - _(no documentation)_
 - `public double Minimum { get; }` - Smallest accepted value.
 - `public double Maximum { get; }` - Largest accepted value.
+- `public double? Value { get; }` - The number that is shown, or null while the box is disabled. A slider starts from it.
 - `public string Text { get; set; }` - _(no documentation)_
 - `public bool IsEnabled { get; private set; }` - _(no documentation)_
 - `public bool IsMixed { get; private set; }` - _(no documentation)_
@@ -1438,6 +1440,7 @@ A number text box of the Properties tab. The text is typed by the user and appli
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorVariationViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.BarNumberViewModel`
 
 ## NumberParsing (class)
 
@@ -1791,7 +1794,7 @@ Where the preview of an export stands.
 
 `internal partial sealed class PropertiesViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Brush.cs:7-44`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Brush.cs:7-45`
 
 The Brush section: the settings of the tool, which never change the document.
 
@@ -1847,12 +1850,14 @@ The Brush section: the settings of the tool, which never change the document.
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
+- `public NumberFieldViewModel BarBrushWidth { get; }` - The width of the next stroke, or of the selected line. Changing it sets both.
 - `public NumberFieldViewModel GapLength { get; }` - The gap of a custom style.
 - `public NumberFieldViewModel NibAngle { get; }` - The angle of the Nib preset in degrees. A setting of the panel, which changes nothing by itself.
 - `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
+- `public ColorFieldViewModel BrushColor { get; }` - The color of the next stroke, or of the selected line. Changing it sets both.
 - `public bool ExtendStrokes { get; set; }` - _(no documentation)_
 - `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
@@ -1861,42 +1866,47 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
+- `public void BeginSliderDrag(SliderTargetType target)` - A slider started to move. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndSliderDrag are one step.
 - `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
-- `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
 - `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
+- `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
 - `public bool IsNodeSymmetric { get; }` - Whether every selected node is symmetric.
 - `public bool IsLiveModeIntersect { get; }` - Whether the selected child intersects.
 - `public bool IsSolidDash { get; }` - _(no documentation)_
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
-- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null, PaletteMenuCommands? paletteCommands = null)` - _(no documentation)_
 - `public bool IsDashedDash { get; }` - _(no documentation)_
 - `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
-- `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
 - `public bool IsDottedDash { get; }` - _(no documentation)_
-- `public bool IsTextExpanded { get; set; }` - _(no documentation)_
+- `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
+- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null, PaletteMenuCommands? paletteCommands = null)` - _(no documentation)_
+- `public void PreviewSlider(double value)` - Shows the slider's value. Ignored unless a drag began.
 - `public bool IsDashDotDash { get; }` - _(no documentation)_
+- `public bool IsTextExpanded { get; set; }` - _(no documentation)_
 - `public bool IsCustomDash { get; }` - _(no documentation)_
 - `public string StrokeCapText { get; }` - _(no documentation)_
 - `public ObservableCollection<FontFamilyItem> FontFamilies { get; }` - The fonts to choose from. A font of the selected texts that is not installed is added to the end of the list. Made when it is first asked for, because asking the system for its fonts needs the running application. It is always the same collection, changed in place: the box that shows it fails if the list is swapped while the user chooses an entry.
 - `public bool HasTextSelected { get; }` - Whether at least one text is selected.
-- `public bool ShowText { get; }` - Whether the Text section is shown: the Text tool, or a tool with the section while a text is selected.
 - `public string StrokeJoinText { get; }` - _(no documentation)_
-- `public FontFamilyItem? SelectedFont { get; set; }` - The chosen font, or null when the selected texts differ. Choosing one applies it.
+- `public bool ShowText { get; }` - Whether the Text section is shown: the Text tool, or a tool with the section while a text is selected.
 - `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
+- `public FontFamilyItem? SelectedFont { get; set; }` - The chosen font, or null when the selected texts differ. Choosing one applies it.
 - `public bool IsFlatCap { get; }` - _(no documentation)_
 - `public bool IsRoundCap { get; }` - _(no documentation)_
 - `public bool IsSquareCap { get; }` - _(no documentation)_
+- `public void EndSliderDrag()` - The slider was let go. Records what was shown.
 - `public bool IsSharpJoin { get; }` - _(no documentation)_
 - `public bool IsRoundJoin { get; }` - _(no documentation)_
-- `public bool IsBold { get; set; }` - Whether the text is bold (all of them, for several). Setting it applies it.
 - `public bool IsBevelJoin { get; }` - _(no documentation)_
+- `public bool IsBold { get; set; }` - Whether the text is bold (all of them, for several). Setting it applies it.
 - `public bool IsItalic { get; set; }` - Whether the text is italic (all of them, for several). Setting it applies it.
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_
 - `public bool IsAlignedRight { get; }` - _(no documentation)_
+- `public PropertiesSection? SectionToReveal { get; set; }` - _(no documentation)_
+- `public void Reveal(PropertiesSection section)` - Expands the section and asks the view to bring it into sight.
 - `public NumberFieldViewModel X { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Y { get; }` - _(no documentation)_
 - `public NumberFieldViewModel Width { get; }` - _(no documentation)_
@@ -1945,6 +1955,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsQuickActionsExpanded { get; set; }` - _(no documentation)_
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
 - `public void StartPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.
+- `public void StartBrushPick()` - Starts a pick from the canvas for the color of the Brush.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown as one step, if the opacity changed.
@@ -1969,6 +1980,8 @@ The Brush section: the settings of the tool, which never change the document.
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.BarNumberViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 
 ## RecoveryCandidate (record)
@@ -2221,6 +2234,22 @@ The bar over the canvas while Simplify is open: the strength, the node count, Ap
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Workspace.SimplifySession`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
+## SliderTargetType (enum)
+
+`internal enum SliderTargetType`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-15`
+
+The values the floating bar of the tablet changes with a slider.
+
+**Members**
+
+- `public StrokeWidth` - _(no documentation)_
+- `public Opacity` - _(no documentation)_
+- `public FontSize` - _(no documentation)_
+- `public BrushWidth` - _(no documentation)_
+- `public BrushSmoothing` - _(no documentation)_
 
 ## SnappingSettingsPageViewModel (class)
 
