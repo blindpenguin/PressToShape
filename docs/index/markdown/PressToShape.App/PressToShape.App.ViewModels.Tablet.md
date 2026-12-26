@@ -438,9 +438,9 @@ The small color swatch at the bottom of the tablet tool column: the fill in the 
 
 ## TabletPanelViewModel (class)
 
-`internal partial sealed class TabletPanelViewModel : LocalizedViewModel`
+`internal partial sealed class TabletPanelViewModel : LocalizedViewModel, ICanvasPressGuard`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-81`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-133`
 
 The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop.
 
@@ -449,17 +449,27 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 - `public TabletPanelViewModel(InspectorViewModel inspector, ILocalizer localizer)` - _(no documentation)_
 - `public InspectorViewModel Inspector { get; }` - _(no documentation)_
 - `public InspectorTab? OpenTab { get; private set; }` - _(no documentation)_
+- `public bool IsPrepareRequested { get; private set; }` - _(no documentation)_
+- `public bool IsPreparing { get; private set; }` - _(no documentation)_
 - `public bool IsOpen { get; }` - _(no documentation)_
-- `public object? Content { get; }` - The view model of the open tab. The view shows it through the view locator.
+- `public bool IsShown { get; }` - Whether the view is laid out: while open and while it is built ahead.
+- `public bool ShowsProperties { get; }` - _(no documentation)_
+- `public bool ShowsLayers { get; }` - _(no documentation)_
+- `public bool ShowsHistory { get; }` - _(no documentation)_
 - `public string Title { get; }` - The translated name of the open tab.
+- `public bool Claims(Tool tool)` - _(no documentation)_
 - `public void Toggle(InspectorTab tab)` - The icon of a tab was tapped. The panel opens with that tab, shows it if another one was open, or closes if it was the open one.
 - `public void Open(InspectorTab tab)` - Opens the panel with a tab, or shows that tab if another one is open. Unlike PressToShape.App.ViewModels.Tablet.TabletPanelViewModel.Toggle it never closes.
+- `public void RequestPrepare()` - Asks for the Properties view to be built before it is first opened. It is built once while the app runs.
+- `public void BeginPrepare()` - Starts building ahead, if it was asked for. Nothing happens while the panel is open.
+- `public void EndPrepare()` - The view was laid out.
 - `public void Close()` - Closes the panel. A number field that is still being typed in is applied first.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Implements `PressToShape.App.ViewModels.Editor.ICanvasPressGuard`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`

@@ -285,8 +285,68 @@ public class TabletViewsTests
         var shell = CreateShell();
         var (view, window) = ShowPanel(shell, touch: false);
 
+        Dispatcher.UIThread.RunJobs();
+
         Assert.False(view.IsVisible);
-        Assert.Empty(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.PropertiesView>());
+        Assert.DoesNotContain(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.PropertiesView>(), p => p.IsEffectivelyVisible);
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Panel_ClosedAndOpenedAgain_KeepsTheViewAndItsScrollPosition() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Select;
+        var (view, window) = Show(new TabletPanelView { DataContext = shell.Panel }, touch: true, width: 360, height: 200);
+        shell.Panel.Open(PressToShape.App.Workspace.InspectorTab.Properties);
+        Dispatcher.UIThread.RunJobs();
+        var properties = Only<PressToShape.App.Views.Editor.PropertiesView>(view);
+        var scroll = properties.GetVisualDescendants().OfType<ScrollViewer>().First();
+        scroll.Offset = new Vector(0, 40);
+        Dispatcher.UIThread.RunJobs();
+
+        shell.Panel.Close();
+        Dispatcher.UIThread.RunJobs();
+        shell.Panel.Open(PressToShape.App.Workspace.InspectorTab.Properties);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Same(properties, Only<PressToShape.App.Views.Editor.PropertiesView>(view));
+        Assert.Equal(40, scroll.Offset.Y);
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Panel_AfterADrawingOpened_HasThePropertiesViewBuiltButNotShown() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = ShowPanel(shell, touch: true);
+
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(view.IsVisible);
+        Assert.False(shell.Panel.IsPreparing);
+        Assert.False(shell.Panel.IsPrepareRequested);
+        Assert.NotEmpty(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.PropertiesView>().Single().GetVisualDescendants());
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Panel_ClosedWithAFocusedField_DropsTheFocus() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = ShowPanel(shell, touch: true);
+        shell.Panel.Open(PressToShape.App.Workspace.InspectorTab.Properties);
+        Dispatcher.UIThread.RunJobs();
+        var field = view.GetVisualDescendants().OfType<TextBox>().First(box => box.IsEffectivelyVisible && box.IsEffectivelyEnabled);
+        Assert.True(field.Focus());
+
+        shell.Panel.Close();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Null(window.FocusManager!.GetFocusedElement());
 
         window.Close();
     });
@@ -319,8 +379,8 @@ public class TabletViewsTests
 
         shell.Panel.Toggle(PressToShape.App.Workspace.InspectorTab.History);
         Dispatcher.UIThread.RunJobs();
-        Assert.Empty(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.PropertiesView>());
-        Assert.Single(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.HistoryView>());
+        Assert.False(Only<PressToShape.App.Views.Editor.PropertiesView>(view).IsEffectivelyVisible);
+        Assert.True(Only<PressToShape.App.Views.Editor.HistoryView>(view).IsEffectivelyVisible);
 
         shell.Panel.Close();
         Dispatcher.UIThread.RunJobs();
@@ -503,8 +563,20 @@ public class TabletViewsTests
 
     private static Point CanvasPoint(Visual canvas, Visual window, double x, double y) => canvas.TranslatePoint(new Point(x, y), window)!.Value;
 
+    // Presses and drags across the middle of the artboard, which is centered in the viewport.
+    private static void DragOnCanvas(Window window, Visual canvas)
+    {
+        var cx = canvas.Bounds.Width / 2;
+        var cy = canvas.Bounds.Height / 2;
+        window.MouseDown(CanvasPoint(canvas, window, cx - 60, cy - 40), Avalonia.Input.MouseButton.Left);
+        window.MouseMove(CanvasPoint(canvas, window, cx, cy));
+        window.MouseMove(CanvasPoint(canvas, window, cx + 60, cy + 40));
+        window.MouseUp(CanvasPoint(canvas, window, cx + 60, cy + 40), Avalonia.Input.MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+    }
+
     [Fact]
-    public void Shell_APressOnTheCanvas_ClosesThePanel_AndStillDrawsWithTheTool() => HeadlessUi.Run(() =>
+    public void Shell_APressOnTheCanvas_WithADrawingTool_OnlyClosesThePanel_AndTheNextOneDraws() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = ShowShell(shell, 1280, 720);
@@ -513,17 +585,31 @@ public class TabletViewsTests
         shell.Panel.Toggle(PressToShape.App.Workspace.InspectorTab.Layers);
         Dispatcher.UIThread.RunJobs();
 
-        // Inside the artboard, which is centered in the viewport.
-        var cx = canvas.Bounds.Width / 2;
-        var cy = canvas.Bounds.Height / 2;
-        window.MouseDown(CanvasPoint(canvas, window, cx - 60, cy - 40), Avalonia.Input.MouseButton.Left);
-        Assert.False(shell.Panel.IsOpen);
-        window.MouseMove(CanvasPoint(canvas, window, cx, cy));
-        window.MouseMove(CanvasPoint(canvas, window, cx + 60, cy + 40));
-        window.MouseUp(CanvasPoint(canvas, window, cx + 60, cy + 40), Avalonia.Input.MouseButton.Left);
+        DragOnCanvas(window, canvas);
+        var openAfterFirst = shell.Panel.IsOpen;
+        var shapesAfterFirst = shell.State.Document.Layers.SelectMany(l => l.Shapes).Count();
+        DragOnCanvas(window, canvas);
+
+        Assert.False(openAfterFirst);
+        Assert.Equal(0, shapesAfterFirst);
+        Assert.Single(shell.State.Document.Layers.SelectMany(l => l.Shapes));
+
+        window.Close();
+    });
+
+    [Fact]
+    public void Shell_APressOnTheCanvas_WithTheSelectTool_KeepsThePanelOpen() => HeadlessUi.Run(() =>
+    {
+        var shell = CreateShell();
+        var (view, window) = ShowShell(shell, 1280, 720);
+        var canvas = Only<PressToShape.App.Views.Editor.CanvasAreaView>(view);
+        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Select;
+        shell.Panel.Toggle(PressToShape.App.Workspace.InspectorTab.Layers);
         Dispatcher.UIThread.RunJobs();
 
-        Assert.Single(shell.State.Document.Layers.SelectMany(l => l.Shapes));
+        DragOnCanvas(window, canvas);
+
+        Assert.True(shell.Panel.IsOpen);
 
         window.Close();
     });

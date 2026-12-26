@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using Xunit;
@@ -15,13 +16,13 @@ public class TabletPanelViewModelTests
     }
 
     [Fact]
-    public void New_IsClosedAndHasNoContent()
+    public void New_IsClosedAndShowsNoTab()
     {
         var panel = Make(out _);
 
         Assert.False(panel.IsOpen);
         Assert.Null(panel.OpenTab);
-        Assert.Null(panel.Content);
+        Assert.False(panel.IsShown);
     }
 
     [Fact]
@@ -33,7 +34,7 @@ public class TabletPanelViewModelTests
 
         Assert.True(panel.IsOpen);
         Assert.Equal(InspectorTab.Layers, panel.OpenTab);
-        Assert.Same(shell.Inspector.Layers, panel.Content);
+        Assert.Equal(InspectorTab.Layers, panel.OpenTab);
         Assert.Equal(InspectorTab.Layers, shell.Inspector.SelectedTab);
     }
 
@@ -46,7 +47,7 @@ public class TabletPanelViewModelTests
         panel.Toggle(InspectorTab.Properties);
 
         Assert.False(panel.IsOpen);
-        Assert.Null(panel.Content);
+        Assert.False(panel.IsShown);
     }
 
     [Fact]
@@ -58,7 +59,7 @@ public class TabletPanelViewModelTests
         panel.Toggle(InspectorTab.History);
 
         Assert.True(panel.IsOpen);
-        Assert.Same(shell.Inspector.History, panel.Content);
+        Assert.Equal(InspectorTab.History, panel.OpenTab);
     }
 
     [Fact]
@@ -69,7 +70,7 @@ public class TabletPanelViewModelTests
         panel.Open(InspectorTab.Properties);
 
         Assert.True(panel.IsOpen);
-        Assert.Same(shell.Inspector.Properties, panel.Content);
+        Assert.Equal(InspectorTab.Properties, panel.OpenTab);
         Assert.Equal(InspectorTab.Properties, shell.Inspector.SelectedTab);
     }
 
@@ -81,7 +82,7 @@ public class TabletPanelViewModelTests
 
         panel.Open(InspectorTab.Properties);
 
-        Assert.Same(shell.Inspector.Properties, panel.Content);
+        Assert.Equal(InspectorTab.Properties, panel.OpenTab);
     }
 
     [Fact]
@@ -119,7 +120,7 @@ public class TabletPanelViewModelTests
         panel.Toggle(InspectorTab.History);
 
         Assert.Contains(nameof(TabletPanelViewModel.IsOpen), changed);
-        Assert.Contains(nameof(TabletPanelViewModel.Content), changed);
+        Assert.Contains(nameof(TabletPanelViewModel.ShowsProperties), changed);
         Assert.Contains(nameof(TabletPanelViewModel.Title), changed);
     }
 
@@ -160,5 +161,77 @@ public class TabletPanelViewModelTests
 
         Assert.Throws<ArgumentNullException>(() => new TabletPanelViewModel(null!, shell.LocalizerForTests));
         Assert.Throws<ArgumentNullException>(() => new TabletPanelViewModel(shell.Inspector, null!));
+    }
+
+    [Theory]
+    [InlineData(nameof(Tool.Pen), true)]
+    [InlineData(nameof(Tool.Brush), true)]
+    [InlineData(nameof(Tool.Rectangle), true)]
+    [InlineData(nameof(Tool.Ellipse), true)]
+    [InlineData(nameof(Tool.Text), true)]
+    [InlineData(nameof(Tool.Select), false)]
+    [InlineData(nameof(Tool.DirectSelect), false)]
+    [InlineData(nameof(Tool.Node), false)]
+    [InlineData(nameof(Tool.Width), false)]
+    [InlineData(nameof(Tool.Gradient), false)]
+    [InlineData(nameof(Tool.Eyedropper), false)]
+    [InlineData(nameof(Tool.Hand), false)]
+    [InlineData(nameof(Tool.Zoom), false)]
+    public void Claims_WhileOpen_OnlyWithToolsThatAdd(string tool, bool claims)
+    {
+        var panel = Make(out _);
+        panel.Open(InspectorTab.Layers);
+
+        Assert.Equal(claims, panel.Claims(Enum.Parse<Tool>(tool)));
+    }
+
+    [Fact]
+    public void Claims_WhileClosed_IsFalse()
+    {
+        var panel = Make(out _);
+
+        Assert.False(panel.Claims(Tool.Rectangle));
+    }
+
+    [Fact]
+    public void Dismiss_ClosesThePanel()
+    {
+        var panel = Make(out _);
+        panel.Open(InspectorTab.Properties);
+
+        ((ICanvasPressGuard)panel).Dismiss();
+
+        Assert.False(panel.IsOpen);
+    }
+
+    [Fact]
+    public void RequestPrepare_BuildsOnlyOnce()
+    {
+        var panel = Make(out _);
+        panel.RequestPrepare();
+        panel.BeginPrepare();
+        var shownWhilePreparing = panel.ShowsProperties && panel.IsShown && !panel.IsOpen;
+        panel.EndPrepare();
+
+        panel.RequestPrepare();
+        panel.BeginPrepare();
+
+        Assert.True(shownWhilePreparing);
+        Assert.False(panel.IsPrepareRequested);
+        Assert.False(panel.IsShown);
+    }
+
+    [Fact]
+    public void Open_WhilePreparing_EndsItAndShowsOnlyThatTab()
+    {
+        var panel = Make(out _);
+        panel.RequestPrepare();
+        panel.BeginPrepare();
+
+        panel.Open(InspectorTab.Layers);
+
+        Assert.False(panel.IsPreparing);
+        Assert.False(panel.ShowsProperties);
+        Assert.True(panel.ShowsLayers);
     }
 }

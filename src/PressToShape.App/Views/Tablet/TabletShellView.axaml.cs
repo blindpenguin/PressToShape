@@ -36,9 +36,6 @@ public partial class TabletShellView : UserControl
         Loaded += OnLoaded;
         _autosaveTimer.Tick += OnAutosaveTick;
 
-        // A touch on the canvas closes the panel. The tunnel handler only watches: the event is not marked handled, so the touch also reaches the canvas.
-        CanvasArea.AddHandler(PointerPressedEvent, OnCanvasPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
-
         ActionsBackdrop.PointerPressed += OnActionsBackdropPressed;
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
@@ -193,14 +190,6 @@ public partial class TabletShellView : UserControl
             // The back request of the same press must not go on to leave the drawing.
             _backGuard.NoteClosed(Environment.TickCount64);
             e.Handled = true;
-        }
-    }
-
-    private void OnCanvasPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (DataContext is TabletShellViewModel shell)
-        {
-            shell.Panel.Close();
         }
     }
 

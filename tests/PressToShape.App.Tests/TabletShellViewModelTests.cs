@@ -128,7 +128,7 @@ public class TabletShellViewModelTests
         f.Shell.Column.ColorSwatch.OpenCommand.Execute(null);
 
         Assert.True(f.Shell.Panel.IsOpen);
-        Assert.Same(f.Shell.Inspector.Properties, f.Shell.Panel.Content);
+        Assert.Equal(InspectorTab.Properties, f.Shell.Panel.OpenTab);
     }
 
     [Fact]
@@ -557,7 +557,7 @@ public class TabletShellViewModelTests
         await f.Shell.NewCommand.ExecuteAsync(null);
 
         Assert.True(f.Shell.Panel.IsOpen);
-        Assert.Same(f.Shell.Inspector.Layers, f.Shell.Panel.Content);
+        Assert.Equal(InspectorTab.Layers, f.Shell.Panel.OpenTab);
         Assert.Empty(f.Shell.State.Document.Layers.SelectMany(l => l.Shapes));
     }
 

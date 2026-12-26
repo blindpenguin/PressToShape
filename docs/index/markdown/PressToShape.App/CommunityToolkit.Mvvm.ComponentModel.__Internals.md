@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-609` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-629` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -127,8 +127,13 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangedEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Current" generated properties.
 - `public PropertyChangedEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpenTab" generated properties.
-- `public PropertyChangedEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Content" generated properties.
+- `public PropertyChangedEventArgs IsShown` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsShown" generated properties.
+- `public PropertyChangedEventArgs ShowsProperties` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsProperties" generated properties.
+- `public PropertyChangedEventArgs ShowsLayers` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsLayers" generated properties.
+- `public PropertyChangedEventArgs ShowsHistory` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsHistory" generated properties.
 - `public PropertyChangedEventArgs Title` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Title" generated properties.
+- `public PropertyChangedEventArgs IsPrepareRequested` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPrepareRequested" generated properties.
+- `public PropertyChangedEventArgs IsPreparing` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPreparing" generated properties.
 - `public PropertyChangedEventArgs IsFlyoutOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsFlyoutOpen" generated properties.
 - `public PropertyChangedEventArgs Crop` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Crop" generated properties.
 - `public PropertyChangedEventArgs IsDragInProgress` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsDragInProgress" generated properties.
@@ -165,7 +170,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-609` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-629` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -286,8 +291,13 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangingEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Current" generated properties.
 - `public PropertyChangingEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpenTab" generated properties.
-- `public PropertyChangingEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Content" generated properties.
+- `public PropertyChangingEventArgs IsShown` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsShown" generated properties.
+- `public PropertyChangingEventArgs ShowsProperties` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsProperties" generated properties.
+- `public PropertyChangingEventArgs ShowsLayers` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsLayers" generated properties.
+- `public PropertyChangingEventArgs ShowsHistory` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsHistory" generated properties.
 - `public PropertyChangingEventArgs Title` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Title" generated properties.
+- `public PropertyChangingEventArgs IsPrepareRequested` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPrepareRequested" generated properties.
+- `public PropertyChangingEventArgs IsPreparing` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPreparing" generated properties.
 - `public PropertyChangingEventArgs IsFlyoutOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsFlyoutOpen" generated properties.
 - `public PropertyChangingEventArgs Crop` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Crop" generated properties.
 - `public PropertyChangingEventArgs IsDragInProgress` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsDragInProgress" generated properties.

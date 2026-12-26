@@ -131,7 +131,7 @@ public class TabletColorSwatchViewModelTests
         swatch.OpenCommand.Execute(null);
 
         Assert.True(panel.IsOpen);
-        Assert.Same(shell.Inspector.Properties, panel.Content);
+        Assert.Equal(InspectorTab.Properties, panel.OpenTab);
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public class TabletColorSwatchViewModelTests
 
         swatch.OpenCommand.Execute(null);
 
-        Assert.Same(shell.Inspector.Properties, panel.Content);
+        Assert.Equal(InspectorTab.Properties, panel.OpenTab);
     }
 
     [Fact]

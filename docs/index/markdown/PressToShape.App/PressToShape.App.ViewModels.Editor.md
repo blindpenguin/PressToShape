@@ -53,6 +53,7 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public bool CanDropPictures { get; }` - _(no documentation)_
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
+- `public ICanvasPressGuard? PressGuard { get; set; }` - May use up a press before the tool gets it. Without one every press reaches the tool.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
@@ -60,6 +61,7 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
+- `public bool ClaimsPress { get; }` - Whether a press now would be used up by PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PressGuard. The view asks before it takes the focus: taking it ends the typing of a text, which changes the drawing. A pick from the canvas is never claimed.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
@@ -1017,6 +1019,24 @@ State of the History tab: the start state and one row per step, oldest first. Th
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
+## ICanvasPressGuard (interface)
+
+`internal interface ICanvasPressGuard`
+
+Source: `src/PressToShape.App/ViewModels/Editor/ICanvasPressGuard.cs:9-16`
+
+Something that may use up a press on the canvas, so that the active tool does nothing with it, for example a panel that floats over the canvas and closes instead.
+
+**Members**
+
+- `public bool Claims(Tool tool)` - Whether a press with this tool is used up now.
+- `public void Dismiss()` - Acts on a press that was claimed. Called once for each.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Tests.CanvasAreaViewModelPressGuardTests.FakeGuard`
+- Implemented by `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 
 ## InspectorViewModel (class)
 

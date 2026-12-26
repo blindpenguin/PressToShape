@@ -201,6 +201,11 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - 0 resources, 1 styles
 - style `Button.colorSwatch` at line 13, 9 setters
 
+### src/PressToShape.App/Views/Tablet/TabletPanelView.axaml
+
+- 0 resources, 1 styles
+- style `UserControl.preparing` at line 14, 2 setters
+
 ### src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml
 
 - 1 resources, 1 styles

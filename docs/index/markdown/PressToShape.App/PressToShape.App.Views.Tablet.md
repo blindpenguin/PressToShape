@@ -92,7 +92,7 @@ The new document dialog for the tablet layout.
 
 `public partial class TabletPanelView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletPanelView.axaml.cs:6-12`
+Source: `src/PressToShape.App/Views/Tablet/TabletPanelView.axaml.cs:10-74`
 
 The tabbed panel of the tablet layout, with an icon for each tab. All state is in the inspector view model.
 
@@ -100,6 +100,7 @@ The tabbed panel of the tablet layout, with an icon for each tab. All state is i
 
 - `public TabletPanelView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 
 ## TabletSettingsView (class)
 
@@ -118,7 +119,7 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:22-230`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:22-219`
 
 The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the actions panel on a press outside it or on Escape, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 

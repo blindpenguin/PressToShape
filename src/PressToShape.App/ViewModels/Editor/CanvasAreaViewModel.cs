@@ -290,6 +290,13 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
     {
         IsAltHeld = alt;
+        _pressClaimed = ClaimsPress;
+        if (_pressClaimed)
+        {
+            PressGuard!.Dismiss();
+            return;
+        }
+
         WatchLongPress(screenX, screenY, inputType);
         SetBrushPointer(inputType == InputPointerType.Touch ? null : (screenX, screenY));
         if (_state.ColorPick != ColorPickTarget.None)
@@ -419,12 +426,23 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         switch (step.Type)
         {
             case TouchGestureStepType.Press:
+                if (ClaimsPress)
+                {
+                    _touchClaimed = true;
+                    _doubleTap.Reset();
+                    break;
+                }
+
                 (_touchPressX, _touchPressY, _touchMoved) = (step.X, step.Y, false);
                 PointerPressed(step.X, step.Y, inputType: InputPointerType.Touch);
                 break;
-            case TouchGestureStepType.Move:
+            case TouchGestureStepType.Move when !_touchClaimed:
                 _touchMoved |= Math.Abs(step.X - _touchPressX) > DoubleTapDetector.MaxDistance || Math.Abs(step.Y - _touchPressY) > DoubleTapDetector.MaxDistance;
                 PointerMoved(step.X, step.Y);
+                break;
+            case TouchGestureStepType.Release when _touchClaimed:
+                _touchClaimed = false;
+                PressGuard?.Dismiss();
                 break;
             case TouchGestureStepType.Release:
                 PointerReleased(step.X, step.Y);
@@ -442,6 +460,13 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             case TouchGestureStepType.CancelPress:
                 _longPress.Cancel();
                 _doubleTap.Reset();
+                if (_touchClaimed)
+                {
+                    // Nothing was started, and aborting could undo a path in progress.
+                    _touchClaimed = false;
+                    break;
+                }
+
                 AbortAction();
                 break;
             case TouchGestureStepType.Gesture:
@@ -506,6 +531,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The pointer moved. The position is in screen pixels of the canvas area.</summary>
     public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)
     {
+        if (_pressClaimed)
+        {
+            return;
+        }
+
         IsAltHeld = alt;
         _longPress.Move(screenX, screenY);
         if (_panning)
@@ -530,6 +560,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
     {
+        if (_pressClaimed)
+        {
+            _pressClaimed = false;
+            return;
+        }
+
         IsAltHeld = alt;
         _longPress.Release();
         if (_panning)
@@ -734,6 +770,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         if (_panning)
         {
             EndPan();
+            return;
+        }
+
+        if (_pressClaimed)
+        {
+            _pressClaimed = false;
             return;
         }
 

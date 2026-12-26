@@ -157,7 +157,7 @@ public class LayersViewTests
         var shell = new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary());
         shell.Panel.Toggle(InspectorTab.Layers);
 
-        Assert.Same(shell.Inspector.Layers, shell.Panel.Content);
+        Assert.Equal(InspectorTab.Layers, shell.Panel.OpenTab);
         Assert.Equal("Layers", shell.Panel.Title);
     }
 }

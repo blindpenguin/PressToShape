@@ -90,6 +90,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             }
         };
         Canvas.PropertyChanged += OnCanvasSized;
+        Canvas.PressGuard = Panel;
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing, Images);
         AttachIncoming(incoming, services.PictureImporter);
     }
@@ -435,6 +436,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     {
         _saver.Start(id, name);
         Gallery.IsOpen = false;
+        Panel.RequestPrepare();
         OnPropertyChanged(nameof(DocumentName));
         OnPropertyChanged(nameof(WindowTitle));
     }

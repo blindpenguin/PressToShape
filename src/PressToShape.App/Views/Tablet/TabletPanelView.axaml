@@ -6,18 +6,31 @@
              mc:Ignorable="d" d:DesignWidth="340" d:DesignHeight="800"
              x:Class="PressToShape.App.Views.Tablet.TabletPanelView"
              x:DataType="vm:TabletPanelViewModel"
-             IsVisible="{Binding IsOpen}"
+             IsVisible="{Binding IsShown}"
+             Classes.preparing="{Binding IsPreparing}"
              Width="{DynamicResource TabletPanelWidth}">
 
+    <UserControl.Styles>
+        <Style Selector="UserControl.preparing">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+    </UserControl.Styles>
+
     <!-- The panel that floats over the canvas. The toolbar icons open and close it. It shows the content of one inspector tab (the view locator finds its view),
-         under a title so it is clear what is open. It scrolls when the content is taller than the panel. -->
+         under a title so it is clear what is open. It scrolls when the content is taller than the panel.
+         Each tab has its own host that is only hidden, so its view is built once and keeps its scroll position. -->
     <Border Classes="panel" BorderThickness="1,0,0,0">
         <DockPanel>
             <TextBlock DockPanel.Dock="Top" Margin="16,12,16,4" FontWeight="SemiBold"
                        FontSize="{DynamicResource SectionHeaderFontSize}"
                        Foreground="{DynamicResource TextPrimaryBrush}"
                        Text="{Binding Title}" />
-            <ContentControl Content="{Binding Content}" />
+            <Panel>
+                <ContentControl Content="{Binding Inspector.Properties}" IsVisible="{Binding ShowsProperties}" />
+                <ContentControl Content="{Binding Inspector.Layers}" IsVisible="{Binding ShowsLayers}" />
+                <ContentControl Content="{Binding Inspector.History}" IsVisible="{Binding ShowsHistory}" />
+            </Panel>
         </DockPanel>
     </Border>
 

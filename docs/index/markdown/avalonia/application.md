@@ -67,6 +67,9 @@ XAML places that show a view model through a content control, so the view is cho
 
 - src/PressToShape.App/Views/Editor/InspectorView.axaml:26 shows `LayersViewModel` as `LayersView` (inferred)
 - src/PressToShape.App/Views/Editor/InspectorView.axaml:29 shows `HistoryViewModel` as `HistoryView` (inferred)
+- src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:30 shows `PropertiesViewModel` as `PropertiesView` (inferred)
+- src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:31 shows `LayersViewModel` as `LayersView` (inferred)
+- src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:32 shows `HistoryViewModel` as `HistoryView` (inferred)
 
 ## Navigation
 

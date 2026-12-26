@@ -531,6 +531,25 @@ _(no documentation)_
 - `public void PenOverlay_AndHiddenShapeId_RaisePropertyChanged()` - _(no documentation)_
 - `public void ContinuingAPath_HidesItInTheCanvas()` - _(no documentation)_
 
+## CanvasAreaViewModelPressGuardTests (class)
+
+`public class CanvasAreaViewModelPressGuardTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelPressGuardTests.cs:9-156`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PointerPressed_Claimed_DismissesAtOnceAndDrawsNothing(bool pen)` - _(no documentation)_
+- `public void PointerPressed_AfterAClaimedPress_Draws()` - _(no documentation)_
+- `public void Cancel_AClaimedPress_TheNextPressDraws()` - _(no documentation)_
+- `public void Touch_Claimed_DismissesWhenTheFingerLiftsAndDrawsNothing()` - _(no documentation)_
+- `public void Touch_ASecondFinger_DoesNotDismissAndDrawsNothing()` - _(no documentation)_
+- `public void Touch_CancelledBySystem_DoesNotDismiss_AndTheNextTouchIsClaimedAgain()` - _(no documentation)_
+- `public void PointerPressed_Claimed_LeavesAPenPathInProgress()` - _(no documentation)_
+- `public void ClaimsPress_DuringAColorPick_IsFalse()` - _(no documentation)_
+
 ## CanvasAreaViewModelRadiusTests (class)
 
 `public class CanvasAreaViewModelRadiusTests`
@@ -8213,13 +8232,13 @@ _(no documentation)_
 
 `public class TabletPanelViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletPanelViewModelTests.cs:9-164`
+Source: `tests/PressToShape.App.Tests/TabletPanelViewModelTests.cs:10-237`
 
 _(no documentation)_
 
 **Members**
 
-- `public void New_IsClosedAndHasNoContent()` - _(no documentation)_
+- `public void New_IsClosedAndShowsNoTab()` - _(no documentation)_
 - `public void Toggle_WhenClosed_OpensTheTab()` - _(no documentation)_
 - `public void Toggle_TheOpenTab_ClosesThePanel()` - _(no documentation)_
 - `public void Toggle_AnotherTab_SwitchesTheContentAndStaysOpen()` - _(no documentation)_
@@ -8231,6 +8250,11 @@ _(no documentation)_
 - `public void Close_AppliesAFieldThatIsStillBeingTypedIn()` - _(no documentation)_
 - `public void Close_WhenNothingIsBeingTypedIn_ChangesNothing()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+- `public void Claims_WhileOpen_OnlyWithToolsThatAdd(string tool, bool claims)` - _(no documentation)_
+- `public void Claims_WhileClosed_IsFalse()` - _(no documentation)_
+- `public void Dismiss_ClosesThePanel()` - _(no documentation)_
+- `public void RequestPrepare_BuildsOnlyOnce()` - _(no documentation)_
+- `public void Open_WhilePreparing_EndsItAndShowsOnlyThatTab()` - _(no documentation)_
 
 ## TabletShellViewModelTests (class)
 
@@ -8344,7 +8368,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-930`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1016`
 
 _(no documentation)_
 
@@ -8362,6 +8386,9 @@ _(no documentation)_
 - `public void Toolbar_DuplicateAndDelete_AreDisabledWithoutASelection_AndActOnIt()` - _(no documentation)_
 - `public void Toolbar_FitsInOneRow_AtTheTabletWidths(int width)` - _(no documentation)_
 - `public void Panel_WhileClosed_IsHiddenAndShowsNoContent()` - _(no documentation)_
+- `public void Panel_ClosedAndOpenedAgain_KeepsTheViewAndItsScrollPosition()` - _(no documentation)_
+- `public void Panel_AfterADrawingOpened_HasThePropertiesViewBuiltButNotShown()` - _(no documentation)_
+- `public void Panel_ClosedWithAFocusedField_DropsTheFocus()` - _(no documentation)_
 - `public void Panel_Open_ShowsTheTitleAndTheContentOfTheTab()` - _(no documentation)_
 - `public void Panel_SwitchingTheTab_ShowsTheOtherContent()` - _(no documentation)_
 - `public void Panel_ShowsTheSameInspectorAsTheShell()` - _(no documentation)_
@@ -8373,7 +8400,8 @@ _(no documentation)_
 - `public void Shell_Layout_ToolbarOnTop_ToolColumnLeft_CanvasFillsTheRest()` - _(no documentation)_
 - `public void Shell_TheCanvas_IsAsWideAsTheLayoutMinusTheNarrowColumn()` - _(no documentation)_
 - `public void Shell_OpeningAndClosingThePanel_DoesNotChangeTheCanvas()` - _(no documentation)_
-- `public void Shell_APressOnTheCanvas_ClosesThePanel_AndStillDrawsWithTheTool()` - _(no documentation)_
+- `public void Shell_APressOnTheCanvas_WithADrawingTool_OnlyClosesThePanel_AndTheNextOneDraws()` - _(no documentation)_
+- `public void Shell_APressOnTheCanvas_WithTheSelectTool_KeepsThePanelOpen()` - _(no documentation)_
 - `public void Shell_APressOnAToolOrTheToolbar_KeepsThePanelOpen()` - _(no documentation)_
 - `public void Shell_TheDialogOverlay_IsHidden_UntilADialogIsOpen_AndShowsItsTitleAndMessage()` - _(no documentation)_
 - `public void Shell_TheDialogButtons_AreTouchSized()` - _(no documentation)_
