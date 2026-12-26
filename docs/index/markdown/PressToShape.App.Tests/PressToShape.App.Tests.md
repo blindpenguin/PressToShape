@@ -1536,13 +1536,14 @@ _(no documentation)_
 
 `public class CanvasInteractionWidthTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionWidthTests.cs:10-146`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionWidthTests.cs:11-163`
 
 _(no documentation)_
 
 **Members**
 
 - `public void DragFromTheLine_AddsAPointWithTheDraggedWidthAsOneStep()` - _(no documentation)_
+- `public void DragFromTheLine_WithThePropertiesPanel_ShowsTheNewPoint(double x)` - _(no documentation)_
 - `public void ClickOnTheLine_AddsNothing()` - _(no documentation)_
 - `public void DragAHandle_ChangesTheWidthByTheMovement()` - _(no documentation)_
 - `public void DragAHandleOfAZeroWidth_GrabsItAtTheMinimumDistance()` - _(no documentation)_

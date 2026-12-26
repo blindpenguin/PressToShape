@@ -76,6 +76,7 @@ internal sealed partial class CanvasInteraction
         var line = EditablePath.AsOnScreen(path).ToDocumentSubPaths()[sub];
         var width = WidthHandles.StrokeWidthOf(path);
         var result = path;
+        int? selected = null;
         switch (_widthHit.Type)
         {
             case WidthHitType.Point:
@@ -83,7 +84,7 @@ internal sealed partial class CanvasInteraction
                 var (center, _) = WidthHandles.At(line, line.Widths[index].Position);
                 var (position, _) = WidthHandles.Nearest(line, x + center.X - _startX, y + center.Y - _startY);
                 (result, var moved) = WidthEditing.Move(path, sub, index, position);
-                _state.SelectedWidthPoint = _widthHit.Ref with { Index = moved };
+                selected = moved;
                 _widthStep = HistoryStepType.MoveWidthPoint;
                 break;
             case WidthHitType.Handle:
@@ -93,7 +94,8 @@ internal sealed partial class CanvasInteraction
                 _widthStep = HistoryStepType.ChangeWidth;
                 break;
             case WidthHitType.Line when line.Widths.Length < WidthPoint.MaxPerSubPath:
-                result = Created(path, line, x, y, width);
+                (result, var added) = Created(path, line, x, y, width);
+                selected = added;
                 _widthStep = HistoryStepType.AddWidthPoint;
                 break;
         }
@@ -103,10 +105,16 @@ internal sealed partial class CanvasInteraction
         {
             _state.Preview(document);
         }
+
+        // Only now: whoever follows the selection reads the point from the document.
+        if (selected is { } at)
+        {
+            _state.SelectedWidthPoint = _widthHit.Ref with { Index = at };
+        }
     }
 
     // A new point at the place of the press. It starts with the width the line has there; moving away from the line makes it wider.
-    private PathShape Created(PathShape path, DocumentSubPath line, double x, double y, double width)
+    private (PathShape Path, int Index) Created(PathShape path, DocumentSubPath line, double x, double y, double width)
     {
         var position = _widthHit.Position;
         var segments = PathShape.SegmentsOf(line);
@@ -119,8 +127,6 @@ internal sealed partial class CanvasInteraction
         var drag = ((x - _startX) * across.X) + ((y - _startY) * across.Y);
         var side = Math.Abs(pressed) * _state.ZoomPercent / 100 >= 1 ? Math.Sign(pressed) : Math.Sign(drag);
 
-        var (result, index) = WidthEditing.Add(path, _widthHit.Ref.SubPath, position, factor + (2 * drag * side / width));
-        _state.SelectedWidthPoint = _widthHit.Ref with { Index = index };
-        return result;
+        return WidthEditing.Add(path, _widthHit.Ref.SubPath, position, factor + (2 * drag * side / width));
     }
 }

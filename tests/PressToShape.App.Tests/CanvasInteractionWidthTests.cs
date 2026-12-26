@@ -1,4 +1,5 @@
 using System.Linq;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -54,6 +55,22 @@ public class CanvasInteractionWidthTests
         state.Undo();
         Assert.Empty(Current(state).SubPaths[0].Widths);
         Assert.False(state.History.CanUndo);
+    }
+
+    // The panel reads the width of the selected point as soon as the selection changes, so the point has to be there by then.
+    [Theory]
+    [InlineData(100)]
+    [InlineData(180)]
+    public void DragFromTheLine_WithThePropertiesPanel_ShowsTheNewPoint(double x)
+    {
+        var (state, interaction) = Create(x == 100 ? Line() : Line(new WidthPoint(0.25, 2)));
+        var properties = new PropertiesViewModel(state, new SelectionEditor(state), FakeLocalizer.Create());
+
+        Drag(interaction, x, 100, x, 120);
+
+        var point = state.SelectedWidthPoint!.Value;
+        var factor = Current(state).SubPaths[0].Widths[point.Index].Factor;
+        Assert.Equal(factor * 100, double.Parse(properties.PointWidth.Text, System.Globalization.CultureInfo.InvariantCulture), 2);
     }
 
     [Fact]
