@@ -8327,7 +8327,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-618`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-634`
 
 _(no documentation)_
 
@@ -8345,6 +8345,7 @@ _(no documentation)_
 - `public Task Start_OldCopies_BecomeDrawings()` - _(no documentation)_
 - `public Task OpenATile_ShowsTheDrawingWithAFreshHistory()` - _(no documentation)_
 - `public Task LeavingADrawing_SavesItAndShowsTheGallery(bool back)` - _(no documentation)_
+- `public Task RequestBack_WithTheRingMenuOpen_ClosesOnlyTheRing()` - _(no documentation)_
 - `public Task LeavingAnUnchangedNewDrawing_StoresNothing()` - _(no documentation)_
 - `public Task Leaving_SaveFails_Asks(string answer, bool left)` - _(no documentation)_
 - `public Task New_SavesTheOpenDrawingAndStartsTheNext()` - _(no documentation)_

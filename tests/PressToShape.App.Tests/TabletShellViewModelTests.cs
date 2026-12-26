@@ -262,6 +262,22 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
+    public async Task RequestBack_WithTheRingMenuOpen_ClosesOnlyTheRing()
+    {
+        var f = await new Fixture().WithDrawingAsync();
+        var ring = f.Shell.Canvas.Ring!;
+        ring.Open(RingMenuMode.EmptyCanvas, 100, 100);
+        var opened = ring.IsOpen;
+
+        var left = await f.Shell.RequestBackAsync();
+
+        Assert.True(opened);
+        Assert.False(left);
+        Assert.False(ring.IsOpen);
+        Assert.False(f.Shell.Gallery.IsOpen);
+    }
+
+    [Fact]
     public async Task LeavingAnUnchangedNewDrawing_StoresNothing()
     {
         var f = await new Fixture().WithDrawingAsync();

@@ -444,7 +444,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     /// <summary>
     /// The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and
     /// stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the
-    /// settings (a page goes back to the list, the list cancels), the actions panel, a tool group flyout, the panel. Only when none of them is open
+    /// settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, a tool group flyout, the panel. Only when none of them is open
     /// does it do what <see cref="RequestLeaveAsync"/> does.
     /// </summary>
     /// <returns>Whether the app was told to end.</returns>
@@ -489,6 +489,12 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         if (SettingsHost.IsOpen)
         {
             SettingsHost.Back();
+            return Task.FromResult(false);
+        }
+
+        if (Canvas.Ring is { IsOpen: true } ring)
+        {
+            ring.Close();
             return Task.FromResult(false);
         }
 
