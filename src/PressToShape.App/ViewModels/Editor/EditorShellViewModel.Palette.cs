@@ -4,7 +4,7 @@ using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-// Importing and exporting the swatches.
+// Importing, exporting, loading and saving the swatches.
 internal abstract partial class EditorShellViewModel
 {
     private readonly PaletteFileService _paletteFiles;
@@ -16,4 +16,14 @@ internal abstract partial class EditorShellViewModel
     private Task ExportPaletteAsync() => _paletteFiles.ExportAsync();
 
     private bool CanExportPalette() => !State.Document.Palette.IsEmpty;
+
+    private readonly StoredPaletteActions _storedPalettes;
+
+    [RelayCommand]
+    private Task LoadPaletteAsync(string name) => _storedPalettes.LoadAsync(name);
+
+    [RelayCommand(CanExecute = nameof(CanSavePalette))]
+    private Task SavePaletteAsync() => _storedPalettes.SaveAsync();
+
+    private bool CanSavePalette() => _storedPalettes.CanStore && !State.Document.Palette.IsEmpty;
 }

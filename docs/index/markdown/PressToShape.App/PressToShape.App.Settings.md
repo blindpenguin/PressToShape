@@ -35,6 +35,30 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? BrushPressure { get; set; }` - Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
+## IPaletteStore (interface)
+
+`internal interface IPaletteStore`
+
+Source: `src/PressToShape.App/Settings/IPaletteStore.cs:20-28`
+
+Loads and saves the stored palettes.
+
+**Members**
+
+- `public PaletteData Load()` - Returns the saved palettes, or none if nothing is saved or the file is damaged. It does not throw.
+- `public void Save(PaletteData data)` - Saves the palettes.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Settings.JsonPaletteStore`
+- Implemented by `PressToShape.App.Tests.FakePaletteStore`
+- Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
+- Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.PaletteLibrary`
+- Injected into `PressToShape.App.Workspace.StoredPaletteActions`
+
 ## ISettingsStore (interface)
 
 `internal interface ISettingsStore`
@@ -90,3 +114,54 @@ Stores settings as JSON in a file. The file content is treated as untrusted inpu
 **Relationships**
 
 - Implements `PressToShape.App.Settings.ISettingsStore`
+
+## JsonPaletteStore (class)
+
+`internal sealed class JsonPaletteStore : IPaletteStore`
+
+Source: `src/PressToShape.App/Settings/JsonPaletteStore.cs:16-130`
+
+Stores the palettes as JSON in a file. The content is untrusted input: anything out of the rules makes the whole file damaged.
+
+**Members**
+
+- `public int MaxBytes` - _(no documentation)_
+- `public int MaxNameLength` - _(no documentation)_
+- `public JsonPaletteStore(string path)` - _(no documentation)_
+- `public string DefaultPath { get; }` - The palette file next to the settings file.
+- `public PaletteData Load()` - _(no documentation)_
+- `public void Save(PaletteData data)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Settings.IPaletteStore`
+
+## PaletteData (record)
+
+`internal sealed record PaletteData : IEquatable<PaletteData>`
+
+Source: `src/PressToShape.App/Settings/IPaletteStore.cs:14-17`
+
+What the palette file holds. The built-in palette is not part of it.
+
+**Members**
+
+- `public PaletteData(IReadOnlyList<StoredPalette> Palettes, string? DefaultName = null, bool IsDamaged = false)` - What the palette file holds. The built-in palette is not part of it.
+- `public string? DefaultName { get; init; }` - The name of the palette of new drawings. null means the built-in one.
+- `public bool IsDamaged { get; init; }` - Whether there is a file that could not be read. The data is empty then.
+- `public IReadOnlyList<StoredPalette> Palettes { get; init; }` - The palettes of the user, in the order they were added.
+- `public PaletteData Empty { get; }` - _(no documentation)_
+
+## StoredPalette (record)
+
+`internal sealed record StoredPalette : IEquatable<StoredPalette>`
+
+Source: `src/PressToShape.App/Settings/IPaletteStore.cs:8-8`
+
+A palette the user keeps, under a name that no other stored palette has.
+
+**Members**
+
+- `public StoredPalette(string Name, ImmutableArray<Color> Colors)` - A palette the user keeps, under a name that no other stored palette has.
+- `public ImmutableArray<Color> Colors { get; init; }` - _(no documentation)_
+- `public string Name { get; init; }` - _(no documentation)_

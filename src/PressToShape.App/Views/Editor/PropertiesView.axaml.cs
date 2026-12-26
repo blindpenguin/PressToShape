@@ -1,3 +1,4 @@
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -41,6 +42,18 @@ public partial class PropertiesView : UserControl
     {
         FillPicker.Close();
         CanvasFocus.RestoreAfterFlyout(FillSwatchButton);
+    }
+
+    // The stored palettes can change at any time, in the settings or with Save, so the submenu is filled when the menu opens. A name is shown
+    // in a text block, because an underscore in a plain header would be taken as an access key.
+    private void OnPaletteMenuOpening(object? sender, System.EventArgs e)
+    {
+        if (sender is MenuFlyout menu && menu.Items[0] is MenuItem load && Properties?.Palette.Commands is { } commands)
+        {
+            load.ItemsSource = commands.StoredNames()
+                .Select(name => new MenuItem { Header = new TextBlock { Text = name }, Command = commands.Load, CommandParameter = name })
+                .ToList();
+        }
     }
 
     private void OnPaletteMenuClosed(object? sender, System.EventArgs e) => CanvasFocus.RestoreAfterFlyout(PaletteMenuButton);

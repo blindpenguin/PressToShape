@@ -65,22 +65,47 @@ _(no documentation)_
 - `internal TextBox GridSpacingBox` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## ColorEditorView (class)
+
+`public partial class ColorEditorView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/ColorEditorView.axaml.cs:18-109`
+
+The color area with its tabs and the hex field: the part that every place that edits a color shares. The swatch tab shows PressToShape.App.Views.Editor.ColorEditorView.Swatches. Without swatches to show (null) there is no such tab.
+
+**Members**
+
+- `internal ColorView Picker` _(generated)_ - _(no documentation)_
+- `internal TextBlock NoSwatches` _(generated)_ - _(no documentation)_
+- `internal HexColorBox HexBox` _(generated)_ - _(no documentation)_
+- `public StyledProperty<string> LabelProperty` - _(no documentation)_
+- `public StyledProperty<IReadOnlyList<Color>?> SwatchesProperty` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `public ColorEditorView()` - _(no documentation)_
+- `public EventHandler<Color>? ColorChanged` - _(no documentation)_
+- `public EventHandler<Color>? Chosen` - Raised when the user confirmed a color with Enter.
+- `public Color Color { get; set; }` - _(no documentation)_
+- `public string Label { get; set; }` - The accessible name of the color view.
+- `public IReadOnlyList<Color>? Swatches { get; set; }` - _(no documentation)_
+- `public void Commit()` - Takes a color that is typed in the hex field and not yet confirmed.
+- `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
+- `protected void OnLoaded(RoutedEventArgs e)` - _(no documentation)_
+
 ## ColorPickerView (class)
 
 `public partial class ColorPickerView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:16-101`
+Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:15-89`
 
 The content of a fill or stroke picker flyout. The host calls PressToShape.App.Views.Editor.ColorPickerView.Open and PressToShape.App.Views.Editor.ColorPickerView.Close with the flyout and hides it on PressToShape.App.Views.Editor.ColorPickerView.CloseRequested. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel and its color fields.
 
 **Members**
 
-- `internal ColorView Picker` _(generated)_ - _(no documentation)_
-- `internal HexColorBox HexBox` _(generated)_ - _(no documentation)_
+- `internal ColorEditorView Editor` _(generated)_ - _(no documentation)_
 - `internal Button NoneButton` _(generated)_ - _(no documentation)_
 - `public StyledProperty<string> LabelProperty` - _(no documentation)_
-- `public ColorPickerView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `public ColorPickerView()` - _(no documentation)_
 - `public EventHandler? CloseRequested` - Raised when the flyout must be hidden before the next action.
 - `public bool IsStroke { get; set; }` - Whether the picker edits the stroke. Otherwise it edits the fill.
 - `public string Label { get; set; }` - The accessible name of the color view.
@@ -347,11 +372,38 @@ The brush of a swatch for a color or a gradient.
 - `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 - `public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 
+## PalettesSettingsPageView (class)
+
+`public partial class PalettesSettingsPageView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml.cs:10-46`
+
+The Palettes page of the settings. The code-behind only hands colors between the color editors and the view model.
+
+**Members**
+
+- `internal Button ImportButton` _(generated)_ - _(no documentation)_
+- `public PalettesSettingsPageView()` - _(no documentation)_
+- `internal ListBox PaletteList` _(generated)_ - _(no documentation)_
+- `internal Button DefaultButton` _(generated)_ - _(no documentation)_
+- `internal Button RenameButton` _(generated)_ - _(no documentation)_
+- `internal Button DuplicateButton` _(generated)_ - _(no documentation)_
+- `internal Button DeleteButton` _(generated)_ - _(no documentation)_
+- `internal ListBox ColorList` _(generated)_ - _(no documentation)_
+- `internal Button AddColorButton` _(generated)_ - _(no documentation)_
+- `internal ColorEditorView AddEditor` _(generated)_ - _(no documentation)_
+- `internal Button AddOkButton` _(generated)_ - _(no documentation)_
+- `internal Button ChangeColorButton` _(generated)_ - _(no documentation)_
+- `internal ColorEditorView ChangeEditor` _(generated)_ - _(no documentation)_
+- `internal Button ChangeOkButton` _(generated)_ - _(no documentation)_
+- `internal Button RemoveColorButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## PropertiesView (class)
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:14-104`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:15-117`
 
 The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close (see PressToShape.App.Views.Editor.ColorPickerView), the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 
@@ -361,8 +413,8 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
-- `public PropertiesView()` - _(no documentation)_
 - `internal Button PaletteMenuButton` _(generated)_ - _(no documentation)_
+- `public PropertiesView()` - _(no documentation)_
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `internal Button MaskButton` _(generated)_ - _(no documentation)_

@@ -19,6 +19,7 @@ namespace PressToShape.App.Services;
 /// <param name="PictureImporter">Turns files into pictures. <c>null</c> uses SkiaSharp, tests pass their own.</param>
 /// <param name="SystemClipboard">The clipboard of the system, for pasting pictures. <c>null</c> keeps Paste to the copied objects.</param>
 /// <param name="Camera">The camera of the device, or <c>null</c> where photos are not taken.</param>
+/// <param name="Palettes">The stored palettes. <c>null</c> offers only the built-in one.</param>
 /// <param name="FontCatalog">The font families to choose from. <c>null</c> uses the fonts of the system, tests pass a fake.</param>
 internal sealed record FileServices(
     ISettingsStore Settings,
@@ -39,4 +40,5 @@ internal sealed record FileServices(
     IDocumentSettingsDialogs? DocumentSettingsDialogs = null,
     IPictureImporter? PictureImporter = null,
     ISystemClipboard? SystemClipboard = null,
-    ICamera? Camera = null);
+    ICamera? Camera = null,
+    IPaletteStore? Palettes = null);

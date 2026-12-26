@@ -574,13 +574,13 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-489`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:22-493`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
 **Members**
 
-- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null)` - _(no documentation)_
+- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, ITextMeasurer measurer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null, IPaletteStore? palettes = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
 - `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
 - `public Func<string?>? NameWithoutFile { get; set; }` - Gives the name of a document without a file, for the suggested file names. Without it the name is "Untitled".
@@ -607,6 +607,7 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.INewDocumentDialogs`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
 - Depends on (constructor) `PressToShape.App.Workspace.DocumentSession`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.RecentFiles`
@@ -936,6 +937,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.PathEditor`
 - Injected into `PressToShape.App.Workspace.SelectionEditor`
 - Injected into `PressToShape.App.Workspace.SimplifySession`
+- Injected into `PressToShape.App.Workspace.StoredPaletteActions`
 
 ## FlipAxis (enum)
 
@@ -1269,7 +1271,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-137`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-138`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1872,11 +1874,26 @@ The paint of a shape that the gradient controls and the Gradient tool work on.
 - `public Fill` - _(no documentation)_
 - `public Stroke` - _(no documentation)_
 
+## PaletteEntry (record)
+
+`internal sealed record PaletteEntry : IEquatable<PaletteEntry>`
+
+Source: `src/PressToShape.App/Workspace/PaletteLibrary.cs:13-13`
+
+A palette the library offers. The built-in one cannot be renamed, edited or deleted.
+
+**Members**
+
+- `public PaletteEntry(string Name, ImmutableArray<Color> Colors, bool IsBuiltIn = false)` - A palette the library offers. The built-in one cannot be renamed, edited or deleted.
+- `public ImmutableArray<Color> Colors { get; init; }` - _(no documentation)_
+- `public bool IsBuiltIn { get; init; }` - _(no documentation)_
+- `public string Name { get; init; }` - _(no documentation)_
+
 ## PaletteFileService (class)
 
 `internal sealed class PaletteFileService`
 
-Source: `src/PressToShape.App/Workspace/PaletteFileService.cs:12-171`
+Source: `src/PressToShape.App/Workspace/PaletteFileService.cs:12-172`
 
 Imports a palette file into the swatches of the drawing and exports the swatches to a file.
 
@@ -1885,6 +1902,7 @@ Imports a palette file into the swatches of the drawing and exports the swatches
 - `public PaletteFileService(EditorState state, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, Func<string> suggestedName, Action? finishEditing = null)` - _(no documentation)_
 - `public Task ImportAsync()` - Lets the user pick a palette file and puts its colors into the swatches, as one undo step.
 - `public Task ExportAsync()` - Lets the user choose a file and writes the swatches to it. The drawing does not change.
+- `public string ReasonOf(ILocalizer localizer, PaletteReadResult result)` - The translated reason why a palette file was refused.
 
 **Relationships**
 
@@ -1893,6 +1911,38 @@ Imports a palette file into the swatches of the drawing and exports the swatches
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+
+## PaletteLibrary (class)
+
+`internal sealed class PaletteLibrary`
+
+Source: `src/PressToShape.App/Workspace/PaletteLibrary.cs:19-191`
+
+The stored palettes and the rules for changing them. It is read from the store when it is made, and changes reach the store only with PressToShape.App.Workspace.PaletteLibrary.Save. So make one for each use; a copy that is dropped changes nothing. Names are compared without regard to case.
+
+**Members**
+
+- `public PaletteLibrary(IPaletteStore? store, ILocalizer localizer)` - _(no documentation)_
+- `public Document ForNewDrawing(Document document, IPaletteStore? store, ILocalizer localizer)` - A new drawing with the default palette in its swatches.
+- `public bool HasChanges { get; private set; }` - Whether something was changed since the library was read or saved.
+- `public PaletteEntry BuiltIn { get; }` - _(no documentation)_
+- `public IReadOnlyList<PaletteEntry> All { get; }` - All palettes, the built-in one first.
+- `public PaletteEntry Default { get; }` - The palette of new drawings.
+- `public PaletteEntry? Find(string name)` - _(no documentation)_
+- `public string CleanName(string? name)` - The name as it would be stored: trimmed and not too long. Empty if nothing is left.
+- `public string FreeName(string wanted)` - wanted if no palette has it, otherwise with the next free number.
+- `public bool Add(string name, IEnumerable<Color> colors)` - Adds a palette. Returns false if the name is empty or taken.
+- `public bool SetColors(string name, IEnumerable<Color> colors)` - Gives a stored palette other colors. Returns false for the built-in one and for an unknown name.
+- `public bool Rename(string name, string newName)` - Returns false if the palette cannot be renamed, the new name is empty, or another palette has it.
+- `public bool Delete(string name)` - Deletes a stored palette. If it was the default, the built-in one is the default again.
+- `public string? Duplicate(string name)` - Adds a copy of a palette and returns its name, or null for an unknown name.
+- `public bool SetDefault(string name)` - _(no documentation)_
+- `public void Save()` - Writes the changes to the store. Does nothing without changes, so a damaged file stays until the user changes something.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
 
 ## PanelPreferences (class)
 
@@ -3748,6 +3798,30 @@ Which equal spacing snaps apply on an axis: the gap before the box (left, above)
 - `public SpacingSides None { get; }` - None: the axis is skipped.
 - `public SpacingSides AfterOnly { get; }` - Only the gap after the box: for a resize that drags the right or the bottom edge.
 - `public SpacingSides BeforeOnly { get; }` - Only the gap before the box: for a resize that drags the left or the top edge.
+
+## StoredPaletteActions (class)
+
+`internal sealed class StoredPaletteActions`
+
+Source: `src/PressToShape.App/Workspace/StoredPaletteActions.cs:15-119`
+
+Loads a stored palette into the swatches of the drawing and stores the swatches as a palette.
+
+**Members**
+
+- `public StoredPaletteActions(EditorState state, IPaletteStore? store, IMessageDialogs messages, ILocalizer localizer, Func<string> suggestedName, Action? finishEditing = null)` - _(no documentation)_
+- `public bool CanStore { get; }` - Whether palettes can be stored on this device.
+- `public IReadOnlyList<string> Names { get; }` - The names of the palettes that can be loaded, the built-in one first.
+- `public Task<bool> AddAskingAsync(PaletteLibrary library, IMessageDialogs messages, string name, IReadOnlyCollection<Color> colors)` - Adds a palette to the library, and asks what to do if the name is taken. Returns false if the user cancels. The library is not saved.
+- `public Task LoadAsync(string name)` - Puts the colors of a stored palette into the swatches, as one undo step.
+- `public Task SaveAsync()` - Asks for a name and stores the swatches under it.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 
 ## TextDefaults (record)
 

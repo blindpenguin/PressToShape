@@ -35,7 +35,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-357`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-360`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -160,3 +160,4 @@ What a step of the history did. The app turns each value into a translated name.
 - `public SwapColors` - Fill and stroke of shapes were exchanged.
 - `public ResetColors` - Fill and stroke of shapes were set back to the start colors.
 - `public ImportPalette` - A palette file was imported into the swatches.
+- `public LoadPalette` - A stored palette was loaded into the swatches.

@@ -45,18 +45,21 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _settingsDialogs = services.SettingsDialogs;
         _documentSettingsDialogs = services.DocumentSettingsDialogs;
         _settings = services.Settings;
+        _paletteSettings = services.Palettes is null ? null : new PaletteSettingsServices(services.Palettes, services.Files, services.Dialogs, services.Messages);
         _messages = services.Messages;
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(Document.Create(localizer.T("Layer 1")), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings));
+        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
         _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs,
             () => Canvas!.CommitTextEditCommand.Execute(null),
-            services.ExportDialogs is null ? null : new ExportServices(services.ExportDialogs, services.DocumentExporter ?? new DocumentExporter(TextMeasurer), services.Settings));
+            services.ExportDialogs is null ? null : new ExportServices(services.ExportDialogs, services.DocumentExporter ?? new DocumentExporter(TextMeasurer), services.Settings), services.Palettes);
         _paletteFiles = new PaletteFileService(State, services.Files, services.Dialogs, services.Messages, localizer,
+            () => _files.SuggestedName(string.Empty), () => Canvas!.CommitTextEditCommand.Execute(null));
+        _storedPalettes = new StoredPaletteActions(State, services.Palettes, services.Messages, localizer,
             () => _files.SuggestedName(string.Empty), () => Canvas!.CommitTextEditCommand.Execute(null));
         Autosave = new AutosavePreferences(services.Settings);
         _recovery = services.Recovery;
@@ -135,7 +138,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ReleaseMaskCommand);
 
         Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks, MaskCommands,
-            new PaletteMenuCommands(ImportPaletteCommand, ExportPaletteCommand));
+            new PaletteMenuCommands(ImportPaletteCommand, ExportPaletteCommand, LoadPaletteCommand, SavePaletteCommand, () => _storedPalettes.Names));
         Toolbox = new ToolboxViewModel(State, localizer, new SwatchesViewModel(Inspector.Properties));
         FileCommands = new FileMenuCommands(
             NewCommand,
@@ -363,6 +366,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
                 NotifyPasteCommands();
                 SelectAllCommand.NotifyCanExecuteChanged();
                 ExportPaletteCommand.NotifyCanExecuteChanged();
+                SavePaletteCommand.NotifyCanExecuteChanged();
                 NotifyObjectCommands();
                 LayerCommands.NotifyCanExecuteChanged();
                 break;

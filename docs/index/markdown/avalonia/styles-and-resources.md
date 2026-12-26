@@ -99,7 +99,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 181 resources, 0 styles, variants Dark, Light
+- 182 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -117,6 +117,11 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `StackPanel.group` at line 27, 2 setters
 - style `StackPanel.overflowed > Border.group-separator` at line 32, 1 setters
 - style `Border.group-separator` at line 35, 3 setters
+
+### src/PressToShape.App/Views/Editor/ColorEditorView.axaml
+
+- 0 resources, 0 styles
+- includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
 
 ### src/PressToShape.App/Views/Editor/ColorPickerView.axaml
 
@@ -150,6 +155,11 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 - 0 resources, 1 styles
 - style `ListBoxItem` at line 67, 1 setters
+
+### src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml
+
+- 0 resources, 0 styles
+- includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
 
 ### src/PressToShape.App/Views/Editor/PropertiesView.axaml
 
@@ -228,9 +238,9 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:105
 - `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:140
 - `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:141
-- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:244
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:252
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:291
+- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:245
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:253
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:292
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

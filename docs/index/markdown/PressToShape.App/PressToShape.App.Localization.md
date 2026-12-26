@@ -122,6 +122,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentPresetViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NewDocumentViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.NumberFieldViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RecoveryViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.RingMenuViewModel`
@@ -158,7 +159,9 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.PaletteFileService`
+- Injected into `PressToShape.App.Workspace.PaletteLibrary`
 - Injected into `PressToShape.App.Workspace.PathEditor`
+- Injected into `PressToShape.App.Workspace.StoredPaletteActions`
 
 ## ITranslationCatalog (interface)
 

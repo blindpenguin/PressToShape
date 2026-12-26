@@ -38,12 +38,26 @@ internal sealed class OverlayMessageDialogs : IMessageDialogs
         return (OverwriteChoice)(result ?? dialog.CancelResult);
     }
 
-    public async Task<PaletteImportChoice> AskPaletteImportAsync()
+    public async Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)
     {
-        var dialog = MessageDialogViewModel.ForPaletteImport(_localizer, escapeCancels: false);
+        var dialog = MessageDialogViewModel.ForPaletteImport(_localizer, escapeCancels: false, title: title);
         var result = await _host.ShowAsync(dialog);
 
         return (PaletteImportChoice)(result ?? dialog.CancelResult);
+    }
+
+    public async Task<string?> AskPaletteNameAsync(string title, string suggested)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteName(_localizer, title, suggested, escapeCancels: false);
+        return await _host.ShowAsync(dialog) == 1 ? dialog.Text : null;
+    }
+
+    public async Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteClash(_localizer, name, canReplace, escapeCancels: false);
+        var result = await _host.ShowAsync(dialog);
+
+        return (PaletteClashChoice)(result ?? dialog.CancelResult);
     }
 
     public async Task ShowErrorAsync(string message)

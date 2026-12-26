@@ -47,6 +47,7 @@ public class GalleryImageImportTests
         var image = Assert.IsType<ImageShape>(Assert.Single(drawing.Layers[0].Shapes));
         Assert.Equal((0, 0, 640, 480), (image.X, image.Y, image.Width, image.Height));
         Assert.Contains("/in/Holiday.png", _files.Released);
+        Assert.Equal(DefaultPalette.Colors.ToArray(), drawing.Palette.ToArray());
     }
 
     [Fact]

@@ -42,6 +42,7 @@ internal static class HistoryStepNames
         HistoryStepType.AddSwatch => N("Add swatch"),
         HistoryStepType.RemoveSwatch => N("Remove swatch"),
         HistoryStepType.ImportPalette => N("Import palette"),
+        HistoryStepType.LoadPalette => N("Load palette"),
         HistoryStepType.CreateGuide => N("Create guide"),
         HistoryStepType.MoveGuide => N("Move guide"),
         HistoryStepType.DeleteGuide => N("Delete guide"),

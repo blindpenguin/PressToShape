@@ -15,8 +15,8 @@ public class PaletteCommandsTests
     public void ExportPalette_FollowsThePalette(bool tablet)
     {
         EditorShellViewModel shell = tablet
-            ? new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(), new MessageDialogHost(), new FakeDrawingLibrary())
-            : new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create());
+            ? new TabletShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(palettes: FakePaletteStore.WithEmptyDefault()), new MessageDialogHost(), new FakeDrawingLibrary())
+            : new DesktopShellViewModel(new FakeShutdown(), FakeLocalizer.Create(), TestFileServices.Create(palettes: FakePaletteStore.WithEmptyDefault()));
         var palette = shell.Inspector.Properties.Palette;
         Assert.True(palette.Commands.Import.CanExecute(null));
         Assert.False(palette.Commands.Export.CanExecute(null));

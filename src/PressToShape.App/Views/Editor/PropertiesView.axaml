@@ -326,7 +326,10 @@
                             <TextBlock Classes="label" Text="{loc:T 'Palette'}" Margin="0,2,0,0" />
                             <Button x:Name="PaletteMenuButton" Classes="icon" ToolTip.Tip="{loc:T 'Palette options'}" AutomationProperties.Name="{loc:T 'Palette options'}">
                                 <Button.Flyout>
-                                    <MenuFlyout Closed="OnPaletteMenuClosed">
+                                    <MenuFlyout Opening="OnPaletteMenuOpening" Closed="OnPaletteMenuClosed">
+                                        <MenuItem Header="{loc:T 'Load palette'}" />
+                                        <MenuItem Header="{loc:T 'Save palette…'}" Command="{Binding Palette.Commands.Save}" />
+                                        <Separator />
                                         <MenuItem Header="{loc:T 'Import palette…'}" Command="{Binding Palette.Commands.Import}" />
                                         <MenuItem Header="{loc:T 'Export palette…'}" Command="{Binding Palette.Commands.Export}" />
                                     </MenuFlyout>

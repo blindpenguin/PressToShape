@@ -33,6 +33,18 @@ _(no documentation)_
 - `public void MoveAbove_InsideGroup_Works()` - _(no documentation)_
 - `public void MoveAbove_DifferentParentsOrSameShape_Throws()` - _(no documentation)_
 
+## DefaultPaletteTests (class)
+
+`public class DefaultPaletteTests`
+
+Source: `tests/PressToShape.Core.Tests/Documents/DefaultPaletteTests.cs:7-18`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Colors_BuiltIn_Are32DistinctOpaqueColors()` - _(no documentation)_
+
 ## DocumentBatchShapeTests (class)
 
 `public class DocumentBatchShapeTests`

@@ -23,9 +23,11 @@ public partial class PressToShapeApp : Application
     public const long MaxPictureBytes = PictureImporter.MaxFileBytes;
 
     private readonly IncomingPictures _incoming = new();
+    private readonly IPaletteStore? _paletteStore;
 
     public PressToShapeApp()
     {
+        _paletteStore = new JsonPaletteStore(JsonPaletteStore.DefaultPath);
     }
 
     /// <summary>For tools that run the real application without touching the user's settings file.</summary>
@@ -71,7 +73,8 @@ public partial class PressToShapeApp : Application
             new LocalRecoveryStore(LocalRecoveryStore.DefaultFolder),
             new ResumeHooks(TakeResumeState, capture => CaptureResumeState = capture),
             _incoming,
-            new HeadCamera(() => TakePhoto));
+            new HeadCamera(() => TakePhoto),
+            _paletteStore);
 
         base.OnFrameworkInitializationCompleted();
     }

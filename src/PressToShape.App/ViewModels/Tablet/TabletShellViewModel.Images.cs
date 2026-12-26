@@ -128,7 +128,7 @@ internal sealed partial class TabletShellViewModel
                 continue;
             }
 
-            var candidate = PictureDrawing.Create(_localizer.T("Layer 1"), [.. pictures, picture]);
+            var candidate = PaletteLibrary.ForNewDrawing(PictureDrawing.Create(_localizer.T("Layer 1"), [.. pictures, picture]), _palettes, _localizer);
             if (!await Task.Run(() => ProjectFile.Fits(candidate)))
             {
                 failures.Add($"{ImageImport.NameOf(_localizer, source)}: {_localizer.T("The drawing would get too large to be saved.")}");

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
+using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.IO;
@@ -22,6 +23,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 {
     private readonly IAppShutdown _shutdown;
     private readonly ILocalizer _localizer;
+    private readonly IPaletteStore? _palettes;
     private readonly IDrawingLibrary _library;
     private readonly IRecoveryStore? _oldCopies;
     private readonly IMessageDialogs _messages;
@@ -65,6 +67,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             services.Camera is { IsAvailable: true } ? TakePhotoCommand : null);
         _camera = services.Camera;
         _localizer = localizer;
+        _palettes = services.Palettes;
         _library = library ?? throw new ArgumentNullException(nameof(library));
         _oldCopies = oldCopies;
         _takeResume = takeResume;
@@ -73,7 +76,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         _saver = new DrawingSaver(State, library, TextMeasurer, time, services.Messages, localizer);
         Gallery = new GalleryViewModel(
             localizer, library, services.Files, services.Dialogs, services.Messages, dialogs,
-            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter);
+            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter, palettes: services.Palettes);
         FileService.NameWithoutFile = () => _saver.Name;
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel, new AsyncRelayCommand(() => GuardAsync(CloseDrawingAsync)));
         // The panel and the column live as long as the shell, so this subscription is never removed.

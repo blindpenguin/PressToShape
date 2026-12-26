@@ -13,6 +13,9 @@ namespace PressToShape.App.ViewModels;
 /// </summary>
 internal sealed class MessageDialogViewModel
 {
+    private string _text = string.Empty;
+    private System.Windows.Input.ICommand? _confirm;
+
     private MessageDialogViewModel(string title, string message, Func<Action<int>, IReadOnlyList<MessageDialogButtonViewModel>> createButtons)
     {
         Title = title;
@@ -28,6 +31,20 @@ internal sealed class MessageDialogViewModel
     public string Message { get; }
 
     public IReadOnlyList<MessageDialogButtonViewModel> Buttons { get; }
+
+    /// <summary>Whether the dialog asks for a text.</summary>
+    public bool HasText { get; private init; }
+
+    /// <summary>The typed text of a dialog that asks for one.</summary>
+    public string Text
+    {
+        get => _text;
+        set
+        {
+            _text = value ?? string.Empty;
+            (_confirm as IRelayCommand)?.NotifyCanExecuteChanged();
+        }
+    }
 
     /// <summary>The result that counts when the dialog is closed without choosing a button.</summary>
     public int CancelResult { get; private init; }
@@ -85,7 +102,7 @@ internal sealed class MessageDialogViewModel
 
     /// <summary>The question how to import a palette. The results are the <see cref="PaletteImportChoice"/> values. Add is the default, because it
     /// keeps the swatches. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
-    public static MessageDialogViewModel ForPaletteImport(ILocalizer localizer, bool escapeCancels = true)
+    public static MessageDialogViewModel ForPaletteImport(ILocalizer localizer, bool escapeCancels = true, string? title = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
 
@@ -93,7 +110,7 @@ internal sealed class MessageDialogViewModel
         var replace = localizer.T("Replace");
         var cancel = localizer.T("Cancel");
         return new MessageDialogViewModel(
-            localizer.T("Import palette"),
+            title ?? localizer.T("Import palette"),
             localizer.T("The drawing already has swatches. Add the new colors to them, or replace them?"),
             choose => [
                 Button(add, (int)PaletteImportChoice.Add, isDefault: true, isCancel: false, choose),
@@ -102,6 +119,66 @@ internal sealed class MessageDialogViewModel
             ])
         {
             CancelResult = (int)PaletteImportChoice.Cancel,
+        };
+    }
+
+    /// <summary>The question for the name of a palette. The result is 1 for OK, which needs a name, and 0 for Cancel.</summary>
+    public static MessageDialogViewModel ForPaletteName(ILocalizer localizer, string title, string suggested, bool escapeCancels = true)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(title);
+
+        var ok = localizer.T("OK");
+        var cancel = localizer.T("Cancel");
+        MessageDialogViewModel? dialog = null;
+        dialog = new MessageDialogViewModel(
+            title,
+            localizer.T("Name of the palette"),
+            choose =>
+            {
+                var confirm = new RelayCommand(() => choose(1), () => !string.IsNullOrWhiteSpace(dialog!.Text));
+                return [
+                    new MessageDialogButtonViewModel(ok, 1, IsDefault: true, IsCancel: false, confirm),
+                    Button(cancel, 0, isDefault: false, isCancel: escapeCancels, choose),
+                ];
+            })
+        {
+            HasText = true,
+            CancelResult = 0,
+        };
+        dialog._confirm = dialog.Buttons[0].Command;
+        dialog.Text = suggested;
+        return dialog;
+    }
+
+    /// <summary>The question about a palette name that is taken. The results are the <see cref="PaletteClashChoice"/> values. No button replaces on Enter.</summary>
+    public static MessageDialogViewModel ForPaletteClash(ILocalizer localizer, string name, bool canReplace, bool escapeCancels = true)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(name);
+
+        var message = string.Format(localizer.Culture, localizer.T("A palette named “{0}” already exists."), name);
+        var replace = localizer.T("Replace");
+        var keepBoth = localizer.T("Keep both");
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("Name already used"),
+            message,
+            choose =>
+            {
+                List<MessageDialogButtonViewModel> buttons = [
+                    Button(keepBoth, (int)PaletteClashChoice.KeepBoth, isDefault: true, isCancel: false, choose),
+                    Button(cancel, (int)PaletteClashChoice.Cancel, isDefault: false, isCancel: escapeCancels, choose),
+                ];
+                if (canReplace)
+                {
+                    buttons.Insert(0, Button(replace, (int)PaletteClashChoice.Replace, isDefault: false, isCancel: false, choose));
+                }
+
+                return buttons;
+            })
+        {
+            CancelResult = (int)PaletteClashChoice.Cancel,
         };
     }
 

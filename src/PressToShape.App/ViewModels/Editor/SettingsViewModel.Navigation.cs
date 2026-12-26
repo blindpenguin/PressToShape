@@ -37,6 +37,11 @@ internal sealed partial class SettingsViewModel
             _canvasCategory,
             new SettingsCategoryViewModel(Localizer, SettingsCategoryType.Snapping, N("Snapping"), MaterialIconKind.Magnet, new SnappingSettingsPageViewModel(this)),
         ];
+        if (Palettes is not null)
+        {
+            Categories = [.. Categories, new SettingsCategoryViewModel(Localizer, SettingsCategoryType.Palettes, N("Palettes"), MaterialIconKind.Palette, Palettes)];
+        }
+
         SelectedCategory = Categories[0];
         _canvasCategory.HasError = !CanApply;
     }
@@ -104,6 +109,9 @@ internal sealed partial class SettingsViewModel
                 SnapToObjects = SnapPreferences.DefaultSnapToObjects;
                 SmartGuides = SnapPreferences.DefaultSmartGuides;
                 ShowGuides = SnapPreferences.DefaultShowGuides;
+                break;
+            case SettingsCategoryType.Palettes:
+                Palettes?.RestoreDefaults();
                 break;
         }
     }

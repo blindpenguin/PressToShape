@@ -41,7 +41,8 @@ public enum PaletteReadError
 /// <param name="Colors">The distinct colors in file order. Empty if the file was refused.</param>
 /// <param name="Error">Why the file was refused, or <see cref="PaletteReadError.None"/>.</param>
 /// <param name="Line">The line that is not a color, counted from 1. 0 for any other outcome.</param>
-public sealed record PaletteReadResult(ImmutableArray<Color> Colors, PaletteReadError Error, int Line = 0);
+/// <param name="Name">The name of a GPL file that has one.</param>
+public sealed record PaletteReadResult(ImmutableArray<Color> Colors, PaletteReadError Error, int Line = 0, string? Name = null);
 
 /// <summary>Reads and writes palette files. The content of a file is untrusted: <see cref="Read"/> returns an error for bad content.</summary>
 public static class PaletteFile
@@ -65,14 +66,20 @@ public static class PaletteFile
             return Failure(PaletteReadError.TooLarge);
         }
 
-        // Names in a GPL file may use another encoding. They are ignored, so bytes that are not UTF-8 do no harm.
+        // Names in a GPL file may use another encoding. Bytes that are not UTF-8 then only garble the name.
         var lines = Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF').Split('\n');
         var isGpl = lines[0].Trim() == GplHeader;
         var colors = ImmutableArray.CreateBuilder<Color>();
         var seen = new HashSet<Color>();
+        string? name = null;
         for (var i = isGpl ? 1 : 0; i < lines.Length; i++)
         {
             var line = lines[i].Trim();
+            if (isGpl && line.StartsWith("Name:", StringComparison.Ordinal) && line["Name:".Length..].Trim() is { Length: > 0 } written)
+            {
+                name ??= written;
+            }
+
             if (line.Length == 0 || (isGpl && IsGplComment(line)))
             {
                 continue;
@@ -94,7 +101,7 @@ public static class PaletteFile
             }
         }
 
-        return colors.Count == 0 ? Failure(PaletteReadError.NoColors) : new PaletteReadResult(colors.ToImmutable(), PaletteReadError.None);
+        return colors.Count == 0 ? Failure(PaletteReadError.NoColors) : new PaletteReadResult(colors.ToImmutable(), PaletteReadError.None, Name: name);
     }
 
     /// <summary>

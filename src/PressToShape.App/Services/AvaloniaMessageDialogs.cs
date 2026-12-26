@@ -36,12 +36,26 @@ internal sealed class AvaloniaMessageDialogs : IMessageDialogs
         return (OverwriteChoice)(result ?? viewModel.CancelResult);
     }
 
-    public async Task<PaletteImportChoice> AskPaletteImportAsync()
+    public async Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)
     {
-        var viewModel = MessageDialogViewModel.ForPaletteImport(_localizer);
+        var viewModel = MessageDialogViewModel.ForPaletteImport(_localizer, title: title);
         var result = await ShowAsync(viewModel);
 
         return (PaletteImportChoice)(result ?? viewModel.CancelResult);
+    }
+
+    public async Task<string?> AskPaletteNameAsync(string title, string suggested)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteName(_localizer, title, suggested);
+        return await ShowAsync(dialog) == 1 ? dialog.Text : null;
+    }
+
+    public async Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteClash(_localizer, name, canReplace);
+        var result = await ShowAsync(dialog);
+
+        return (PaletteClashChoice)(result ?? dialog.CancelResult);
     }
 
     public async Task ShowErrorAsync(string message)

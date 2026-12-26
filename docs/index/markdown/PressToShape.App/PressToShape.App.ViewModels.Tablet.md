@@ -208,7 +208,7 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:23-456`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-460`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
@@ -217,7 +217,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - `public IAsyncRelayCommand ImportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync.
 - `public int ThumbnailSide` - The longer side of a thumbnail in pixels.
-- `public GalleryViewModel(ILocalizer localizer, IDrawingLibrary library, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, MessageDialogHost questions, IDocumentExporter exporter, Func<Guid, string, Task> open, Func<Task> create, RenameDialogHost? renameHost = null, IPictureImporter? pictures = null)` - _(no documentation)_
+- `public GalleryViewModel(ILocalizer localizer, IDrawingLibrary library, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, MessageDialogHost questions, IDocumentExporter exporter, Func<Guid, string, Task> open, Func<Task> create, RenameDialogHost? renameHost = null, IPictureImporter? pictures = null, IPaletteStore? palettes = null)` - _(no documentation)_
 - `public bool IsOpen { get; set; }` - _(no documentation)_
 - `public ObservableCollection<GalleryItemViewModel> Items { get; }` - _(no documentation)_
 - `public bool IsEmpty { get; }` - _(no documentation)_
@@ -239,6 +239,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RenameDialogHost`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`

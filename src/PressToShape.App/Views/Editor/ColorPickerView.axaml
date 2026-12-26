@@ -2,7 +2,6 @@
              xmlns:loc="using:PressToShape.App.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:PressToShape.App.ViewModels.Editor"
-             xmlns:controls="using:PressToShape.App.Controls"
              xmlns:coreShapes="using:PressToShape.Core.Shapes"
              xmlns:local="using:PressToShape.App.Views.Editor"
              x:Class="PressToShape.App.Views.Editor.ColorPickerView"
@@ -13,9 +12,7 @@
     </UserControl.Styles>
 
     <StackPanel Spacing="8">
-        <ColorView x:Name="Picker" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="False"
-                   ColorChanged="OnColorChanged" AutomationProperties.Name="{Binding $parent[local:ColorPickerView].Label}" />
-        <controls:HexColorBox x:Name="HexBox" Color="{Binding #Picker.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
+        <local:ColorEditorView x:Name="Editor" Label="{Binding $parent[local:ColorPickerView].Label}" Swatches="{Binding Palette.Swatches}" />
         <StackPanel Orientation="Horizontal" Spacing="6">
             <Button x:Name="NoneButton" Content="{loc:T 'None'}" Click="OnNoneClick" />
             <Button Content="{loc:T 'Add to palette'}" Click="OnAddToPaletteClick" />

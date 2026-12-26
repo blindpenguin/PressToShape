@@ -437,6 +437,7 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand ImportImageCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync.
 - `public IAsyncRelayCommand ImportPaletteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportPaletteAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportPaletteAsync.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
+- `public IAsyncRelayCommand<string> LoadPaletteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.LoadPaletteAsync(System.String)`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.LoadPaletteAsync.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
 - `public IAsyncRelayCommand MakeCenteredMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror.
 - `public IAsyncRelayCommand MakeClipGroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeClipGroup.
@@ -468,6 +469,7 @@ Autosave and recovery of the shell.
 - `public IRelayCommand RotateCounterclockwiseCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateCounterclockwise`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.RotateCounterclockwise.
 - `public IAsyncRelayCommand SaveAsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsAsync.
 - `public IAsyncRelayCommand SaveCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SaveAsync.
+- `public IAsyncRelayCommand SavePaletteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SavePaletteAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SavePaletteAsync.
 - `public IRelayCommand SelectAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SelectAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SelectAll.
 - `public IRelayCommand SendBackwardCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendBackward`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendBackward.
 - `public IRelayCommand SendToBackCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.SendToBack.
@@ -482,8 +484,8 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
 - `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
-- `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `public Task RefreshClipboardAsync()` - Looks at the system clipboard again. The layout calls it when the app comes to the front.
+- `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `public ImageImport Images { get; }` - Puts pictures into the drawing. Paste, drop and the platform hooks use it too.
 - `public Task<bool> ImportImagesAsync(IReadOnlyList<string> paths, (double X, double Y)? center = null)` - Imports the files of these paths. Each path is released when it was read.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
@@ -1537,19 +1539,38 @@ The type of a fill or stroke, in the order of the choices in the Properties tab.
 - `public Linear` - _(no documentation)_
 - `public Radial` - _(no documentation)_
 
+## PaletteItem (record)
+
+`internal sealed record PaletteItem : IEquatable<PaletteItem>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:17-17`
+
+One palette of the list of the Palettes page.
+
+**Members**
+
+- `public PaletteItem(string Name, IReadOnlyList<Color> Colors, bool IsBuiltIn, bool IsDefault)` - One palette of the list of the Palettes page.
+- `public IReadOnlyList<Color> Colors { get; init; }` - _(no documentation)_
+- `public bool IsBuiltIn { get; init; }` - _(no documentation)_
+- `public bool IsDefault { get; init; }` - _(no documentation)_
+- `public string Name { get; init; }` - _(no documentation)_
+
 ## PaletteMenuCommands (record)
 
 `internal sealed record PaletteMenuCommands : IEquatable<PaletteMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PaletteMenuCommands.cs:7-17`
+Source: `src/PressToShape.App/ViewModels/Editor/PaletteMenuCommands.cs:11-21`
 
 What the items of the palette menu do. A command is disabled while it cannot run.
 
 **Members**
 
-- `public PaletteMenuCommands(ICommand Import, ICommand Export)` - What the items of the palette menu do. A command is disabled while it cannot run.
+- `public PaletteMenuCommands(ICommand Import, ICommand Export, ICommand Load, ICommand Save, Func<IReadOnlyList<string>> StoredNames)` - What the items of the palette menu do. A command is disabled while it cannot run.
 - `public ICommand Export { get; init; }` - _(no documentation)_
 - `public ICommand Import { get; init; }` - _(no documentation)_
+- `public ICommand Load { get; init; }` - Loads the stored palette whose name is the parameter.
+- `public ICommand Save { get; init; }` - _(no documentation)_
+- `public Func<IReadOnlyList<string>> StoredNames { get; init; }` - The names for the Load submenu, read when the menu opens.
 - `public PaletteMenuCommands Disabled { get; }` - Commands that can never run, for a menu that has no real ones.
 
 **Relationships**
@@ -1557,6 +1578,31 @@ What the items of the palette menu do. A command is disabled while it cannot run
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PaletteViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
+## PaletteSettingsServices (record)
+
+`internal sealed record PaletteSettingsServices : IEquatable<PaletteSettingsServices>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PaletteSettingsServices.cs:7-7`
+
+What the Palettes page of the settings needs from the outside.
+
+**Members**
+
+- `public PaletteSettingsServices(IPaletteStore Store, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages)` - What the Palettes page of the settings needs from the outside.
+- `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
+- `public IFileStore Files { get; init; }` - _(no documentation)_
+- `public IMessageDialogs Messages { get; init; }` - _(no documentation)_
+- `public IPaletteStore Store { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IFileStore`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
+- Injected into `PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.SettingsViewModel`
 
 ## PaletteViewModel (class)
 
@@ -1583,6 +1629,41 @@ The swatches saved with the document, shown in the Appearance section. Adding an
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
+## PalettesSettingsPageViewModel (class)
+
+`internal partial sealed class PalettesSettingsPageViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PalettesSettingsPageViewModel.cs:23-247`
+
+The Palettes page of the settings. It edits its own copy of the stored palettes, which PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.SaveAsync writes after OK. Cancel just drops the copy.
+
+**Members**
+
+- `public IRelayCommand DeleteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.Delete`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.Delete.
+- `public IRelayCommand DuplicateCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.Duplicate`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.Duplicate.
+- `public IAsyncRelayCommand ImportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.ImportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.ImportAsync.
+- `public IRelayCommand RemoveColorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.RemoveColor`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.RemoveColor.
+- `public IAsyncRelayCommand RenameCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.RenameAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.RenameAsync.
+- `public IRelayCommand SetDefaultCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.SetDefault`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PalettesSettingsPageViewModel.SetDefault.
+- `public PalettesSettingsPageViewModel(PaletteSettingsServices services, ILocalizer localizer)` - _(no documentation)_
+- `public bool HasChanges { get; }` - _(no documentation)_
+- `public IReadOnlyList<PaletteItem> Items { get; private set; }` - _(no documentation)_
+- `public PaletteItem? Selected { get; set; }` - _(no documentation)_
+- `public int SelectedColorIndex { get; set; }` - _(no documentation)_
+- `public Color? SelectedColor { get; }` - _(no documentation)_
+- `public bool CanAddColor { get; }` - _(no documentation)_
+- `public bool CanChangeColor { get; }` - _(no documentation)_
+- `public void AddColor(Color color)` - Adds the color to the selected palette and selects it. A color the palette has is only selected.
+- `public void ChangeColor(Color color)` - Gives the selected color another value. A value the palette has already is only selected, so that no swatch disappears.
+- `public void RestoreDefaults()` - Makes the built-in palette the default. No palette is deleted.
+- `public Task SaveAsync()` - Writes the changes, and says so if that fails.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 
 ## PathMenuCommands (record)
 
@@ -1953,7 +2034,7 @@ One wedge of the ring menu. Slots are made again for every level that is shown, 
 
 `internal enum SettingsCategoryType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsCategoryType.cs:4-9`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsCategoryType.cs:4-10`
 
 The categories of the settings window, in the order of the list.
 
@@ -1962,6 +2043,7 @@ The categories of the settings window, in the order of the list.
 - `public General` - _(no documentation)_
 - `public Canvas` - _(no documentation)_
 - `public Snapping` - _(no documentation)_
+- `public Palettes` - _(no documentation)_
 
 ## SettingsCategoryViewModel (class)
 
@@ -1990,7 +2072,7 @@ One row of the category list of the settings window, with the page it shows.
 
 `internal partial sealed class SettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-110`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-118`
 
 The content of the settings window: a copy of the user settings that the user edits, and the rules for applying it. Nothing reaches PressToShape.App.Workspace.SnapPreferences or the language before PressToShape.App.ViewModels.Editor.SettingsViewModel.Apply (the window has OK and Cancel). The categories, the navigation and the commands are in the other part of this class.
 
@@ -2004,8 +2086,10 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public EventHandler<bool>? CloseRequested` - Raised when the window should close. true means OK (the values are applied by the caller), false means Cancel.
 - `public IReadOnlyList<SettingsCategoryViewModel> Categories { get; private set; }` - The categories in the order of the list.
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
-- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave)` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
+- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null)` - _(no documentation)_
+- `public PalettesSettingsPageViewModel? Palettes { get; }` - The Palettes page, with its own copy of the stored palettes. null where there is none.
+- `public Task SavePalettesAsync()` - Stores the changes of the Palettes page. Called after OK, and not for Cancel.
 - `public bool OffersAutosave { get; init; }` - Whether the autosave switch is offered. A layout without recovery copies turns it off.
 - `public IReadOnlyList<LanguageInfo> Languages { get; }` - The languages the user can choose from, each with its name in its own language.
 - `public LanguageInfo SelectedLanguage { get; set; }` - _(no documentation)_
@@ -2026,6 +2110,7 @@ The content of the settings window: a copy of the user settings that the user ed
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Depends on (constructor) `PressToShape.App.Workspace.AutosavePreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`

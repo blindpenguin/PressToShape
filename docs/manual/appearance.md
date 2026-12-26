@@ -26,18 +26,36 @@ A group, mirror, generator or mask group has no single look to copy: double-clic
 
 ## Colors
 
-Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, use **Pick from canvas**, or choose **None**.
+Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, use **Pick from canvas**, or choose **None**. The middle tab of the picker shows the swatches of the drawing.
 
 On the desktop, the two squares below the tools show the same fill and stroke: the filled square is the fill, the ring is the stroke, and `?` means that the selected shapes differ. Click one to open the same color picker. **Swap fill and stroke** exchanges the two, and **Reset colors** brings back the colors the app starts with; both leave the stroke width as it is.
 
 A checkerboard behind a color means that it is partly or fully transparent.
 
-The **Palette** belongs to the document. **Add to palette** keeps the current color. Click a swatch to use it as fill, or `Shift`+click to use it as stroke.
+The **Palette** belongs to the document. A new drawing starts with a copy of your default palette; a file you open has the swatches it was saved with. **Add to palette** keeps the current color. Click a swatch to use it as fill, or `Shift`+click to use it as stroke.
 
-The **Palette options** button under the **Palette** label has two commands:
+The **Palette options** button under the **Palette** label has these commands:
 
+- **Load palette** copies a [stored palette](#stored-palettes) into the drawing. If the drawing already has swatches, choose **Add** or **Replace**.
+- **Save palette…** stores the swatches of the drawing under a name, so that you can load them in other drawings.
 - **Import palette…** reads a GIMP palette (`.gpl`) or a list of hex colors (`.hex`), for example one downloaded from [Lospec](https://lospec.com/palette-list). If the palette already has swatches, choose **Add** to keep them and add the new colors, or **Replace** to use only the colors of the file. A file with more than 256 colors, or with a line that is not a color, is not imported.
 - **Export palette…** saves the swatches as `.gpl` or `.hex`. The ending of the file name decides the format. GPL has no transparency, so transparent colors become opaque there; HEX keeps it. On a tablet the suggested name ends in `.gpl`: change it to `.hex` to get a hex list.
+
+## Stored palettes
+
+Stored palettes are kept on your device and are there in every drawing. **Default** is built in: 32 colors that you can duplicate, but not change.
+
+Manage them in **Preferences** (on the desktop **Edit > Preferences…**), in **Palettes**:
+
+- **Import file…** adds a `.gpl` or `.hex` file, named after the GIMP palette's name or else after the file. It does not change the open drawing.
+- **Set as default** chooses the palette of new drawings. A star marks it.
+- **Rename…**, **Duplicate** and **Delete** work on the selected palette. Deleting the default makes **Default** the default again.
+- **Add color**, **Change color** and **Remove color** edit its colors.
+- **Restore defaults** makes **Default** the default. It deletes nothing.
+
+Changes apply when you press **OK**; **Cancel** drops them. Changing or deleting a stored palette leaves your drawings as they are.
+
+If a name is already taken when you save or import a palette, choose **Replace** or **Keep both**.
 
 ## Eyedropper
 

@@ -66,6 +66,18 @@ What tells one type of container object apart for PressToShape.Core.Documents.Co
 - `public Func<GroupShape, bool> Matches { get; init; }` - Whether a group is a container of this type.
 - `public Func<GroupShape, string?> SourcesProblem { get; init; }` - Why the children of a group cannot be the sources of such a container, or null.
 
+## DefaultPalette (class)
+
+`public static class DefaultPalette`
+
+Source: `src/PressToShape.Core/Documents/DefaultPalette.cs:7-21`
+
+The built-in palette: greys, and a light and a dark shade of the main hues.
+
+**Members**
+
+- `public ImmutableArray<Color> Colors { get; }` - The colors, light shades before the dark ones of each group.
+
 ## Document (record)
 
 `public sealed record Document : IEquatable<Document>`

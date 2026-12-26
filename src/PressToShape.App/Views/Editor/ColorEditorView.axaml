@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:local="using:PressToShape.App.Views.Editor"
+             x:Class="PressToShape.App.Views.Editor.ColorEditorView">
+
+    <UserControl.Styles>
+        <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
+    </UserControl.Styles>
+
+    <StackPanel Spacing="8">
+        <Panel>
+            <ColorView x:Name="Picker" IsAlphaVisible="True" IsAlphaEnabled="True" IsHexInputVisible="False" PaletteColumnCount="8"
+                       AutomationProperties.Name="{Binding $parent[local:ColorEditorView].Label}" />
+            <!-- The stock swatch tab has no text of its own for an empty palette. -->
+            <TextBlock x:Name="NoSwatches" Classes="label" Text="{loc:T 'No swatches yet.'}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsHitTestVisible="False" IsVisible="False" />
+        </Panel>
+        <controls:HexColorBox x:Name="HexBox" Color="{Binding #Picker.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
+    </StackPanel>
+
+</UserControl>

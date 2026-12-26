@@ -1773,6 +1773,20 @@ _(no documentation)_
 - `public void ObjectList_ClipGroup_HasItsNameAndMarksTheBase()` - _(no documentation)_
 - `public void MaskPanel_ClipGroup_IsNotShown()` - _(no documentation)_
 
+## ColorEditorViewTests (class)
+
+`public class ColorEditorViewTests`
+
+Source: `tests/PressToShape.App.Tests/ColorEditorViewTests.cs:16-79`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SwatchTab_ShowsTheDrawingPaletteAndAppliesAClick(string opener)` - _(no documentation)_
+- `public void SwatchTab_EmptyPalette_SaysSo()` - _(no documentation)_
+- `public void Swatches_None_HidesTheTab()` - _(no documentation)_
+
 ## ColorFieldViewModelTests (class)
 
 `public class ColorFieldViewModelTests`
@@ -3341,7 +3355,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-192`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-216`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3358,7 +3372,14 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
 - `public PaletteImportChoice PaletteAnswer { get; set; }` - _(no documentation)_
 - `public int PaletteQuestionCount { get; private set; }` - _(no documentation)_
-- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
+- `public string? PaletteQuestionTitle { get; private set; }` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - _(no documentation)_
+- `public Queue<string?> NameAnswers { get; }` - The names typed into the name question, in order. None left, or null, means cancel.
+- `public List<string> SuggestedPaletteNames { get; }` - _(no documentation)_
+- `public PaletteClashChoice ClashAnswer { get; set; }` - _(no documentation)_
+- `public List<(string Name, bool CanReplace)> ClashQuestions { get; }` - _(no documentation)_
+- `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
+- `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -3388,6 +3409,27 @@ _(no documentation)_
 **Relationships**
 
 - Implements `PressToShape.App.Services.IOrphanedCopy`
+
+## FakePaletteStore (class)
+
+`internal sealed class FakePaletteStore : IPaletteStore`
+
+Source: `tests/PressToShape.App.Tests/FakePaletteStore.cs:6-29`
+
+_(no documentation)_
+
+**Members**
+
+- `public PaletteData Data { get; set; }` - _(no documentation)_
+- `public FakePaletteStore WithEmptyDefault()` - A store whose default palette is empty, so that new drawings have no swatches.
+- `public bool FailsToSave { get; set; }` - _(no documentation)_
+- `public int Saves { get; private set; }` - _(no documentation)_
+- `public PaletteData Load()` - _(no documentation)_
+- `public void Save(PaletteData data)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Settings.IPaletteStore`
 
 ## FakePickedFile (class)
 
@@ -3436,7 +3478,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:237-278`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:263-304`
 
 A settings window that stays open until the test closes it.
 
@@ -3532,7 +3574,7 @@ Records the addresses instead of opening a browser.
 
 `public class GalleryImageImportTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryImageImportTests.cs:14-66`
+Source: `tests/PressToShape.App.Tests/GalleryImageImportTests.cs:14-67`
 
 _(no documentation)_
 
@@ -4278,6 +4320,23 @@ _(no documentation)_
 - `public void Properties_CommandSections_FollowTheSwitch(bool offered)` - _(no documentation)_
 - `public void Properties_FollowSelectionState()` - _(no documentation)_
 
+## JsonPaletteStoreTests (class)
+
+`public sealed class JsonPaletteStoreTests : IDisposable`
+
+Source: `tests/PressToShape.App.Tests/JsonPaletteStoreTests.cs:10-76`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Dispose()` - _(no documentation)_
+- `public void Load_NoFile_ReturnsEmptyAndUndamaged()` - _(no documentation)_
+- `public void Save_ThenLoad_ReturnsTheSameData()` - _(no documentation)_
+- `public void Load_DamagedContent_ReportsDamageAndKeepsTheFile(string content)` - _(no documentation)_
+- `public void Load_TooLargeFile_ReportsDamage()` - _(no documentation)_
+- `public void Save_PathIsAFolder_ThrowsIOException()` - _(no documentation)_
+
 ## KeyboardInsetTests (class)
 
 `public class KeyboardInsetTests`
@@ -4930,7 +4989,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:195-209`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:219-233`
 
 Settings kept in memory.
 
@@ -5110,7 +5169,7 @@ _(no documentation)_
 
 `public class MessageDialogViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-128`
+Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-153`
 
 _(no documentation)_
 
@@ -5124,6 +5183,8 @@ _(no documentation)_
 - `public void ChoosingAButton_RaisesCloseRequestedWithItsResult(int index)` - _(no documentation)_
 - `public void ForError_HasASingleDefaultAndCancelOkButton()` - _(no documentation)_
 - `public void ForError_ChoosingOk_RaisesCloseRequested()` - _(no documentation)_
+- `public void ForPaletteName_EmptyText_CannotBeConfirmed()` - _(no documentation)_
+- `public void ForPaletteClash_OffersReplaceOnlyWhenPossible(bool canReplace, int buttons)` - _(no documentation)_
 - `public void Factories_NullArguments_Throw()` - _(no documentation)_
 
 ## MirrorCanvasRenderTests (class)
@@ -5458,6 +5519,21 @@ _(no documentation)_
 - `public void Dialogs_WithoutAnOwner_ShowNothingAndLeaveItCancelled()` - _(no documentation)_
 - `public void Dialogs_WithAnOwner_ShowTheWindowAndReturnWhenItCloses()` - _(no documentation)_
 
+## NewDrawingPaletteTests (class)
+
+`public class NewDrawingPaletteTests`
+
+Source: `tests/PressToShape.App.Tests/NewDrawingPaletteTests.cs:12-62`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Start_DefaultPalette_IsInTheDrawingAndNothingIsUnsaved()` - _(no documentation)_
+- `public void Start_NoStore_UsesTheBuiltInPalette()` - _(no documentation)_
+- `public void New_ChangedDefault_UsesThePaletteOfNow()` - _(no documentation)_
+- `public Task Open_FileWithoutSwatches_KeepsThePaletteEmpty()` - _(no documentation)_
+
 ## NodeEditorTests (class)
 
 `public class NodeEditorTests`
@@ -5781,6 +5857,27 @@ _(no documentation)_
 - `public Task ExportAsync_WriteFails_ShowsAMessage()` - _(no documentation)_
 - `public Task ExportAsync_EmptyPalette_AsksForNoFile()` - _(no documentation)_
 
+## PaletteLibraryTests (class)
+
+`public class PaletteLibraryTests`
+
+Source: `tests/PressToShape.App.Tests/PaletteLibraryTests.cs:10-133`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Default_NothingStored_IsTheBuiltIn()` - _(no documentation)_
+- `public void BuiltIn_RenameEditDelete_AreRefused()` - _(no documentation)_
+- `public void Duplicate_BuiltIn_AddsAnEditableCopyUnderAFreeName()` - _(no documentation)_
+- `public void Add_TakenName_IsRefusedWithoutRegardToCase()` - _(no documentation)_
+- `public void FreeName_LongName_StaysWithinTheLimit()` - _(no documentation)_
+- `public void Rename_DefaultPalette_StaysTheDefault()` - _(no documentation)_
+- `public void Delete_DefaultPalette_MakesTheBuiltInTheDefault()` - _(no documentation)_
+- `public void Save_AfterChanges_WritesThemForTheNextUse()` - _(no documentation)_
+- `public void Save_WithoutChanges_LeavesADamagedFileAlone()` - _(no documentation)_
+- `public void Add_WithoutSave_DoesNotReachTheStore()` - _(no documentation)_
+
 ## PaletteViewModelTests (class)
 
 `public class PaletteViewModelTests`
@@ -5805,6 +5902,38 @@ _(no documentation)_
 - `public void Apply_ToStroke_ChangesTheStrokeOfTheSelection()` - _(no documentation)_
 - `public void Apply_WithNothingSelected_ChangesTheDefaultsOnly()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## PalettesSettingsPageViewModelTests (class)
+
+`public class PalettesSettingsPageViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/PalettesSettingsPageViewModelTests.cs:13-168`
+
+_(no documentation)_
+
+**Members**
+
+- `public void BuiltIn_OnlyAllowsDuplicate()` - _(no documentation)_
+- `public Task Changes_ReachTheStoreOnlyOnSave()` - _(no documentation)_
+- `public Task Colors_CanBeAddedChangedAndRemoved()` - _(no documentation)_
+- `public Task Rename_TakenName_SaysSo()` - _(no documentation)_
+- `public void DuplicateAndDelete_ChangeTheList()` - _(no documentation)_
+- `public Task Import_StoresUnderTheGplNameElseTheFileName(string content, string name)` - _(no documentation)_
+- `public Task Import_BadFile_SaysWhyAndStoresNothing()` - _(no documentation)_
+- `public void RestoreDefaults_OnlyResetsTheDefault()` - _(no documentation)_
+- `public Task Settings_OkSavesAndCancelDrops(bool accept)` - _(no documentation)_
+
+## PalettesSettingsPageViewTests (class)
+
+`public class PalettesSettingsPageViewTests`
+
+Source: `tests/PressToShape.App.Tests/PalettesSettingsPageViewTests.cs:17-67`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Page_AddsAndChangesColorsThroughTheSharedEditor(bool touch)` - _(no documentation)_
 
 ## PanelPreferencesTests (class)
 
@@ -6506,13 +6635,13 @@ _(no documentation)_
 
 `public class PropertiesViewPaletteMenuTests`
 
-Source: `tests/PressToShape.App.Tests/PropertiesViewPaletteMenuTests.cs:13-48`
+Source: `tests/PressToShape.App.Tests/PropertiesViewPaletteMenuTests.cs:13-51`
 
 _(no documentation)_
 
 **Members**
 
-- `public void PaletteButton_OpensImportAndExport(bool touch, double size)` - _(no documentation)_
+- `public void PaletteButton_OpensTheCommandsAndStoredPalettes(bool touch, double size)` - _(no documentation)_
 
 ## PropertiesViewPathOperationsTests (class)
 
@@ -7875,6 +8004,24 @@ _(no documentation)_
 - `public Task Release_PickedFile_MakesTheReferenceUnknown()` - _(no documentation)_
 - `public Task Release_UnknownPath_DoesNothing()` - _(no documentation)_
 
+## StoredPaletteCommandTests (class)
+
+`public class StoredPaletteCommandTests`
+
+Source: `tests/PressToShape.App.Tests/StoredPaletteCommandTests.cs:12-117`
+
+_(no documentation)_
+
+**Members**
+
+- `public StoredPaletteCommandTests()` - _(no documentation)_
+- `public Task Load_EmptyDrawing_CopiesTheColorsWithoutAQuestion()` - _(no documentation)_
+- `public Task Load_DrawingWithSwatches_AsksFirst(string answer, int count)` - _(no documentation)_
+- `public Task Save_NewName_StoresTheSwatches()` - _(no documentation)_
+- `public Task Save_TakenName_AsksWhatToDo(string answer, string names, int changedOrAdded)` - _(no documentation)_
+- `public Task Save_BuiltInName_DoesNotOfferReplace()` - _(no documentation)_
+- `public Task Save_StoreFails_SaysSo()` - _(no documentation)_
+
 ## SwatchesViewModelTests (class)
 
 `public class SwatchesViewModelTests`
@@ -8132,13 +8279,13 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:212-234`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:236-260`
 
 Creates the file services of the shell from fakes.
 
 **Members**
 
-- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null, IRecoveryStore? recovery = null, IRecoveryDialogs? recoveryDialogs = null, IExportDialogs? exportDialogs = null)` - _(no documentation)_
+- `public FileServices Create(FakeFileStore? files = null, FakeFileDialogs? dialogs = null, FakeMessageDialogs? messages = null, ISettingsStore? settings = null, ISettingsDialogs? settingsDialogs = null, IRecoveryStore? recovery = null, IRecoveryDialogs? recoveryDialogs = null, IExportDialogs? exportDialogs = null, IPaletteStore? palettes = null)` - _(no documentation)_
 
 ## TestSelection (class)
 

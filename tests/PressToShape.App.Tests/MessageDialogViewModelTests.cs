@@ -116,6 +116,31 @@ public class MessageDialogViewModelTests
     }
 
     [Fact]
+    public void ForPaletteName_EmptyText_CannotBeConfirmed()
+    {
+        var dialog = MessageDialogViewModel.ForPaletteName(FakeLocalizer.Create(), "Save palette", "Autumn");
+        var ok = dialog.Buttons[0].Command;
+        Assert.True(dialog.HasText);
+        Assert.True(ok.CanExecute(null));
+
+        dialog.Text = "  ";
+
+        Assert.False(ok.CanExecute(null));
+    }
+
+    [Theory]
+    [InlineData(true, 3)]
+    [InlineData(false, 2)]
+    public void ForPaletteClash_OffersReplaceOnlyWhenPossible(bool canReplace, int buttons)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteClash(FakeLocalizer.Create(), "Autumn", canReplace);
+
+        Assert.Equal(buttons, dialog.Buttons.Count);
+        Assert.Equal(canReplace, dialog.Buttons.Any(button => button.Result == (int)PaletteClashChoice.Replace));
+        Assert.Equal((int)PaletteClashChoice.Cancel, dialog.CancelResult);
+    }
+
+    [Fact]
     public void Factories_NullArguments_Throw()
     {
         var localizer = FakeLocalizer.Create();

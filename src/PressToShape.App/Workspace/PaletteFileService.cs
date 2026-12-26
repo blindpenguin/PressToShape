@@ -70,7 +70,7 @@ internal sealed class PaletteFileService
 
         if (result.Error != PaletteReadError.None)
         {
-            await ShowImportErrorAsync(path, Reason(result));
+            await ShowImportErrorAsync(path, ReasonOf(_localizer, result));
             return;
         }
 
@@ -136,18 +136,19 @@ internal sealed class PaletteFileService
         }
     }
 
+    /// <summary>The translated reason why a palette file was refused.</summary>
+    public static string ReasonOf(ILocalizer localizer, PaletteReadResult result) => result.Error switch
+    {
+        PaletteReadError.BadLine => string.Format(localizer.Culture, localizer.T("Line {0} is not a color."), result.Line),
+        PaletteReadError.NoColors => localizer.T("The file has no colors."),
+        PaletteReadError.TooManyColors => string.Format(localizer.Culture, localizer.T("The file has more than {0} colors."), PaletteFile.MaxColors),
+        _ => localizer.T("The file is too large."),
+    };
+
     private static PaletteFormat? FormatOfName(string path) =>
         path.EndsWith(".gpl", StringComparison.OrdinalIgnoreCase) ? PaletteFormat.Gpl
         : path.EndsWith(".hex", StringComparison.OrdinalIgnoreCase) ? PaletteFormat.Hex
         : null;
-
-    private string Reason(PaletteReadResult result) => result.Error switch
-    {
-        PaletteReadError.BadLine => Format(_localizer.T("Line {0} is not a color."), result.Line),
-        PaletteReadError.NoColors => _localizer.T("The file has no colors."),
-        PaletteReadError.TooManyColors => Format(_localizer.T("The file has more than {0} colors."), PaletteFile.MaxColors),
-        _ => _localizer.T("The file is too large."),
-    };
 
     private Task ShowImportErrorAsync(string path, string reason) =>
         _messages.ShowErrorAsync(Format(_localizer.T("Could not import “{0}”. {1}"), DocumentFileService.FileName(path), reason));

@@ -180,7 +180,7 @@ _(no documentation)_
 
 `public class PaletteFileTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/PaletteFileTests.cs:9-103`
+Source: `tests/PressToShape.Core.Tests/IO/PaletteFileTests.cs:9-110`
 
 _(no documentation)_
 
@@ -196,6 +196,7 @@ _(no documentation)_
 - `public void Write_Gpl_DropsAlphaAndKeepsNameOnOneLine()` - _(no documentation)_
 - `public void Write_Hex_WritesAlphaOnlyForTransparentColors()` - _(no documentation)_
 - `public void Write_ThenRead_GivesTheSameColors(PaletteFormat format)` - _(no documentation)_
+- `public void Read_GplName_IsReturned(string content, string? name)` - _(no documentation)_
 
 ## ProjectFileContainerTests (class)
 

@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
+using PressToShape.App.Settings;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Images;
@@ -37,6 +38,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     private readonly Func<Guid, string, Task> _open;
     private readonly Func<Task> _create;
     private readonly List<UnreadableCopy> _copies = [];
+    private readonly IPaletteStore? _palettes;
     private int _listing;
 
     public GalleryViewModel(
@@ -50,7 +52,8 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         Func<Guid, string, Task> open,
         Func<Task> create,
         RenameDialogHost? renameHost = null,
-        IPictureImporter? pictures = null)
+        IPictureImporter? pictures = null,
+        IPaletteStore? palettes = null)
         : base(localizer)
     {
         _library = library ?? throw new ArgumentNullException(nameof(library));
@@ -63,6 +66,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         _create = create ?? throw new ArgumentNullException(nameof(create));
         RenameHost = renameHost ?? new RenameDialogHost();
         _pictures = pictures ?? new PictureImporter();
+        _palettes = palettes;
     }
 
     /// <summary>Whether the gallery covers the editor.</summary>
@@ -255,7 +259,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
 
     private async Task ImportPictureAsync(string fileName, PictureData picture)
     {
-        var drawing = PictureDrawing.Create(Localizer.T("Layer 1"), [picture]);
+        var drawing = PaletteLibrary.ForNewDrawing(PictureDrawing.Create(Localizer.T("Layer 1"), [picture]), _palettes, Localizer);
         var bytes = await Task.Run(() => ProjectFile.Fits(drawing) ? ProjectFile.Write(drawing) : null);
         if (bytes is null)
         {

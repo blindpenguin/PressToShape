@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace PressToShape.App.Views;
 
@@ -8,5 +9,15 @@ public partial class MessageDialogView : UserControl
     public MessageDialogView()
     {
         InitializeComponent();
+    }
+
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        if (Input.IsVisible)
+        {
+            Input.Focus();
+            Input.SelectAll();
+        }
     }
 }

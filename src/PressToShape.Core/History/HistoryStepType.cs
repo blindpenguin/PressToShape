@@ -354,4 +354,7 @@ public enum HistoryStepType
 
     /// <summary>A palette file was imported into the swatches.</summary>
     ImportPalette,
+
+    /// <summary>A stored palette was loaded into the swatches.</summary>
+    LoadPalette,
 }

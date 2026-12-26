@@ -1,7 +1,6 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
@@ -24,9 +23,8 @@ public partial class ColorPickerView : UserControl
     {
         InitializeComponent();
 
-        // Enter in the picker confirms its color. The picker raises no change when that is the color it already holds.
-        Picker.AddHandler(KeyDownEvent, OnPickerKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
-        HexBox.Chosen += (_, _) => Field?.Choose(CoreColorConverter.ToCore(HexBox.Color));
+        Editor.ColorChanged += (_, color) => Field?.Update(CoreColorConverter.ToCore(color));
+        Editor.Chosen += (_, color) => Field?.Choose(CoreColorConverter.ToCore(color));
     }
 
     /// <summary>Raised when the flyout must be hidden before the next action.</summary>
@@ -50,7 +48,7 @@ public partial class ColorPickerView : UserControl
         _properties = DataContext as PropertiesViewModel;
         if (Field is { } field)
         {
-            Picker.Color = CoreColorConverter.ToAvalonia(field.Color);
+            Editor.Color = CoreColorConverter.ToAvalonia(field.Color);
             field.BeginEdit();
         }
     }
@@ -58,21 +56,11 @@ public partial class ColorPickerView : UserControl
     /// <summary>The flyout closed: takes a typed color and ends the edit.</summary>
     public void Close()
     {
-        HexBox.Commit();
+        Editor.Commit();
         Field?.EndEdit();
     }
 
-    private void OnPickerKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter)
-        {
-            Field?.Choose(CoreColorConverter.ToCore(Picker.Color));
-        }
-    }
-
-    private void OnColorChanged(object? sender, ColorChangedEventArgs e) => Field?.Update(CoreColorConverter.ToCore(e.NewColor));
-
-    private void OnAddToPaletteClick(object? sender, RoutedEventArgs e) => _properties?.Palette.AddSwatch(CoreColorConverter.ToCore(Picker.Color));
+    private void OnAddToPaletteClick(object? sender, RoutedEventArgs e) => _properties?.Palette.AddSwatch(CoreColorConverter.ToCore(Editor.Color));
 
     // The flyout closes first, which ends the picker edit, then the field or the canvas takes over.
     private void OnNoneClick(object? sender, RoutedEventArgs e)
@@ -94,7 +82,7 @@ public partial class ColorPickerView : UserControl
     {
         if ((sender as Control)?.DataContext is CoreColor color)
         {
-            Picker.Color = CoreColorConverter.ToAvalonia(color);
+            Editor.Color = CoreColorConverter.ToAvalonia(color);
             Field?.Choose(color);
         }
     }

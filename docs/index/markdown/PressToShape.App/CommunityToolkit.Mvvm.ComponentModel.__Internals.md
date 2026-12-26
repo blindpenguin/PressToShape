@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-581` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-605` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -77,6 +77,12 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs EditText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "EditText" generated properties.
 - `public PropertyChangedEventArgs IsMask` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsMask" generated properties.
 - `public PropertyChangedEventArgs IsBase` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsBase" generated properties.
+- `public PropertyChangedEventArgs Items` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Items" generated properties.
+- `public PropertyChangedEventArgs Selected` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Selected" generated properties.
+- `public PropertyChangedEventArgs CanAddColor` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CanAddColor" generated properties.
+- `public PropertyChangedEventArgs CanChangeColor` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CanChangeColor" generated properties.
+- `public PropertyChangedEventArgs SelectedColorIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedColorIndex" generated properties.
+- `public PropertyChangedEventArgs SelectedColor` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedColor" generated properties.
 - `public PropertyChangedEventArgs IsBrushExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsBrushExpanded" generated properties.
 - `public PropertyChangedEventArgs IsCornersExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsCornersExpanded" generated properties.
 - `public PropertyChangedEventArgs OpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpacitySliderValue" generated properties.
@@ -158,7 +164,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-581` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-605` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -229,6 +235,12 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs EditText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "EditText" generated properties.
 - `public PropertyChangingEventArgs IsMask` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsMask" generated properties.
 - `public PropertyChangingEventArgs IsBase` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsBase" generated properties.
+- `public PropertyChangingEventArgs Items` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Items" generated properties.
+- `public PropertyChangingEventArgs Selected` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Selected" generated properties.
+- `public PropertyChangingEventArgs CanAddColor` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CanAddColor" generated properties.
+- `public PropertyChangingEventArgs CanChangeColor` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CanChangeColor" generated properties.
+- `public PropertyChangingEventArgs SelectedColorIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedColorIndex" generated properties.
+- `public PropertyChangingEventArgs SelectedColor` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedColor" generated properties.
 - `public PropertyChangingEventArgs IsBrushExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsBrushExpanded" generated properties.
 - `public PropertyChangingEventArgs IsCornersExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsCornersExpanded" generated properties.
 - `public PropertyChangingEventArgs OpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpacitySliderValue" generated properties.

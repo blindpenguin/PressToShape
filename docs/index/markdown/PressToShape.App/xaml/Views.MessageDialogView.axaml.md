@@ -11,11 +11,14 @@ Class: `PressToShape.App.Views.MessageDialogView`.
 ## Bindings
 
 - line 11: SelectableTextBlock.Text = Binding `Message` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Message` (verified)
-- line 15: ItemsControl.ItemsSource = Binding `Buttons` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Buttons` (verified)
-- line 23: Button.Content = Binding `Text` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Text` (verified)
-- line 24: Button.Command = Binding `Command` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Command` (verified), command
-- line 25: Button.IsDefault = Binding `IsDefault` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.IsDefault` (verified)
-- line 26: Button.IsCancel = Binding `IsCancel` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.IsCancel` (verified)
+- line 15: Input.IsVisible = Binding `HasText` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.HasText` (verified)
+- line 15: Input.Text = Binding `Text` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Text` (verified)
+- line 16: Input.AutomationProperties.Name = Binding `Message` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Message` (verified)
+- line 18: ItemsControl.ItemsSource = Binding `Buttons` -> `P:PressToShape.App.ViewModels.MessageDialogViewModel.Buttons` (verified)
+- line 26: Button.Content = Binding `Text` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Text` (verified)
+- line 27: Button.Command = Binding `Command` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.Command` (verified), command
+- line 28: Button.IsDefault = Binding `IsDefault` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.IsDefault` (verified)
+- line 29: Button.IsCancel = Binding `IsCancel` -> `P:PressToShape.App.ViewModels.MessageDialogButtonViewModel.IsCancel` (verified)
 
 ## Resource references
 
@@ -23,4 +26,4 @@ Class: `PressToShape.App.Views.MessageDialogView`.
 
 ## Templates
 
-- line 22: DataTemplate for `vm:MessageDialogButtonViewModel` (`T:PressToShape.App.ViewModels.MessageDialogButtonViewModel`)
+- line 25: DataTemplate for `vm:MessageDialogButtonViewModel` (`T:PressToShape.App.ViewModels.MessageDialogButtonViewModel`)

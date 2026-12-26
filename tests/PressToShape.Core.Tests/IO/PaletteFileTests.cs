@@ -100,4 +100,11 @@ public class PaletteFileTests
     }
 
     private static PaletteReadResult Read(string content) => PaletteFile.Read(Encoding.UTF8.GetBytes(content));
+
+    [Theory]
+    [InlineData("GIMP Palette\nName: My colors\n0 0 0\n", "My colors")]
+    [InlineData("GIMP Palette\n0 0 0\n", null)]
+    [InlineData("000000\n", null)]
+    public void Read_GplName_IsReturned(string content, string? name) =>
+        Assert.Equal(name, PaletteFile.Read(System.Text.Encoding.UTF8.GetBytes(content)).Name);
 }

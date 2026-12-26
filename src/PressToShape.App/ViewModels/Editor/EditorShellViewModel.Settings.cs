@@ -8,6 +8,7 @@ namespace PressToShape.App.ViewModels.Editor;
 internal abstract partial class EditorShellViewModel
 {
     private bool _settingsOpen;
+    private readonly PaletteSettingsServices? _paletteSettings;
 
     /// <summary>Whether the settings window can be opened: the platform has one, and none is open right now.</summary>
     private bool CanOpenSettings() => _settingsDialogs is not null && !_settingsOpen;
@@ -24,7 +25,7 @@ internal abstract partial class EditorShellViewModel
             return;
         }
 
-        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave) { OffersAutosave = OffersAutosave };
+        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings) { OffersAutosave = OffersAutosave };
         var accepted = false;
         viewModel.CloseRequested += (_, ok) => accepted = ok;
 
@@ -43,6 +44,7 @@ internal abstract partial class EditorShellViewModel
         if (accepted)
         {
             viewModel.Apply();
+            await viewModel.SavePalettesAsync();
         }
     }
 }

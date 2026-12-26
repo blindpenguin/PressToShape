@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
@@ -25,7 +26,8 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     /// <param name="systemUiCulture">The culture of the system, for the default language of Restore defaults.</param>
     /// <param name="defaultShowRulers">Whether the rulers are shown on a new installation of this layout.</param>
     /// <param name="autosave">The autosave switch.</param>
-    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave)
+    /// <param name="palettes">What the Palettes page needs, or <c>null</c> for a window without that page.</param>
+    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null)
         : base(localizer)
     {
         _snapping = snapping ?? throw new ArgumentNullException(nameof(snapping));
@@ -43,8 +45,15 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         SmartGuides = snapping.SmartGuides;
         ShowGuides = snapping.ShowGuides;
         Autosave = autosave.Enabled;
+        Palettes = palettes is null ? null : new PalettesSettingsPageViewModel(palettes, localizer);
         InitializeNavigation();
     }
+
+    /// <summary>The Palettes page, with its own copy of the stored palettes. <c>null</c> where there is none.</summary>
+    public PalettesSettingsPageViewModel? Palettes { get; }
+
+    /// <summary>Stores the changes of the Palettes page. Called after OK, and not for Cancel.</summary>
+    public Task SavePalettesAsync() => Palettes?.SaveAsync() ?? Task.CompletedTask;
 
     /// <summary>Whether the autosave switch is offered. A layout without recovery copies turns it off.</summary>
     public bool OffersAutosave { get; init; } = true;
@@ -110,6 +119,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         || SmartGuides != _snapping.SmartGuides
         || ShowGuides != _snapping.ShowGuides
         || Autosave != _autosave.Enabled
+        || Palettes?.HasChanges == true
         || (TryGetSpacing(out var spacing) && spacing != _snapping.GridSpacing);
 
     /// <summary>

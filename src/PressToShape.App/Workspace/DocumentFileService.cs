@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
+using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.Core.Documents;
 using PressToShape.Core.IO;
@@ -34,6 +35,7 @@ internal sealed class DocumentFileService
     private readonly Action? _finishEditing;
     private readonly INewDocumentDialogs? _newDocumentDialogs;
     private readonly ExportServices? _export;
+    private readonly IPaletteStore? _palettes;
     private bool _newDialogOpen;
 
     public DocumentFileService(
@@ -48,7 +50,8 @@ internal sealed class DocumentFileService
         Action fitToWindow,
         INewDocumentDialogs? newDocumentDialogs = null,
         Action? finishEditing = null,
-        ExportServices? export = null)
+        ExportServices? export = null,
+        IPaletteStore? palettes = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _session = session ?? throw new ArgumentNullException(nameof(session));
@@ -62,6 +65,7 @@ internal sealed class DocumentFileService
         _newDocumentDialogs = newDocumentDialogs;
         _finishEditing = finishEditing;
         _export = export;
+        _palettes = palettes;
     }
 
     /// <summary>
@@ -176,7 +180,7 @@ internal sealed class DocumentFileService
     /// <summary>Shows an empty document with a single layer, of the default size when no size is given.</summary>
     public void ReplaceWithNewDocument((double Width, double Height)? size)
     {
-        var document = Document.Create(_localizer.T("Layer 1"));
+        var document = PaletteLibrary.ForNewDrawing(Document.Create(_localizer.T("Layer 1")), _palettes, _localizer);
         if (size is { } chosen)
         {
             document = document.WithArtboardSize(chosen.Width, chosen.Height);

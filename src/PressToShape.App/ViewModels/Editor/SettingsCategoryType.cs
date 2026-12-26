@@ -6,4 +6,5 @@ internal enum SettingsCategoryType
     General,
     Canvas,
     Snapping,
+    Palettes,
 }

@@ -6,8 +6,8 @@
 
 `T:PressToShape.App.PressToShapeApp` in src/PressToShape.App/PressToShapeApp.axaml.cs.
 
-- `Initialize` at line 51: creates `JsonFileSettingsStore` (line 54), `Localizer` (line 55), `EmbeddedCatalogSource` (line 56)
-- `OnFrameworkInitializationCompleted` at line 64: creates `LocalRecoveryStore` (line 71), `ResumeHooks` (line 72), `HeadCamera` (line 74)
+- `Initialize` at line 53: creates `JsonFileSettingsStore` (line 56), `Localizer` (line 57), `EmbeddedCatalogSource` (line 58)
+- `OnFrameworkInitializationCompleted` at line 66: creates `LocalRecoveryStore` (line 73), `ResumeHooks` (line 74), `HeadCamera` (line 76)
 
 ### HeadlessUiApp
 
@@ -23,7 +23,7 @@
 
 - `vm:ToolbarButtonViewModel` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:15
 - `editor:AlignTargetItem` at src/PressToShape.App/Views/Desktop/ToolbarView.axaml:92
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/ColorPickerView.axaml:30
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/ColorPickerView.axaml:27
 - `vm:DocumentAnchorViewModel` at src/PressToShape.App/Views/Editor/DocumentSettingsView.axaml:50
 - `loc:LanguageInfo` at src/PressToShape.App/Views/Editor/GeneralSettingsPageView.axaml:20
 - `vm:GeneratorBarChoiceViewModel` at src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:19
@@ -42,13 +42,16 @@
 - `vm:NewDocumentRecentEntry` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:28
 - `vm:NewDocumentPresetGroupViewModel` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:56
 - `vm:NewDocumentPresetViewModel` at src/PressToShape.App/Views/Editor/NewDocumentView.axaml:72
+- `vm:PaletteItem` at src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:28
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:40
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:64
 - `vm:FontFamilyItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:120
-- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:343
-- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:510
+- `coreShapes:Color` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:346
+- `vm:AlignTargetItem` at src/PressToShape.App/Views/Editor/PropertiesView.axaml:513
 - `vm:RecoveryEntryViewModel` at src/PressToShape.App/Views/Editor/RecoveryView.axaml:23
 - `vm:SettingsCategoryViewModel` at src/PressToShape.App/Views/Editor/SettingsView.axaml:20
 - `vm:ToolItemViewModel` at src/PressToShape.App/Views/Editor/ToolboxView.axaml:15
-- `vm:MessageDialogButtonViewModel` at src/PressToShape.App/Views/MessageDialogView.axaml:22
+- `vm:MessageDialogButtonViewModel` at src/PressToShape.App/Views/MessageDialogView.axaml:25
 - `vm:ActionsTabViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:74
 - `vm:ActionsSectionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:89
 - `vm:ActionViewModel` at src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:100

@@ -624,6 +624,9 @@ msgstr "Farben zurücksetzen"
 msgid "Layer 1"
 msgstr "Ebene 1"
 
+msgid "Default"
+msgstr "Standard"
+
 msgid "Untitled"
 msgstr "Unbenannt"
 
@@ -2157,3 +2160,51 @@ msgstr "Palette importieren…"
 
 msgid "Export palette…"
 msgstr "Palette exportieren…"
+
+msgid "Name of the palette"
+msgstr "Name der Palette"
+
+msgid "A palette named “{0}” already exists."
+msgstr "Eine Palette namens „{0}“ gibt es schon."
+
+msgid "Keep both"
+msgstr "Beide behalten"
+
+msgid "Name already used"
+msgstr "Name schon vergeben"
+
+msgid "Load palette"
+msgstr "Palette laden"
+
+msgid "Save palette…"
+msgstr "Palette speichern…"
+
+msgid "Save palette"
+msgstr "Palette speichern"
+
+msgid "The palettes could not be saved."
+msgstr "Die Paletten konnten nicht gespeichert werden."
+
+msgid "Palettes"
+msgstr "Paletten"
+
+msgid "Import file…"
+msgstr "Datei importieren…"
+
+msgid "Set as default"
+msgstr "Als Standard festlegen"
+
+msgid "Change color"
+msgstr "Farbe ändern"
+
+msgid "Default palette"
+msgstr "Standardpalette"
+
+msgid "Rename palette"
+msgstr "Palette umbenennen"
+
+msgid "Stored palettes"
+msgstr "Gespeicherte Paletten"
+
+msgid "Colors of the palette"
+msgstr "Farben der Palette"

@@ -130,7 +130,7 @@ The font families of the system, with the bundled default font in front. Only th
 
 `internal sealed class AvaloniaMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-62`
+Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-76`
 
 Shows the questions and messages as modal dialogs over the main window.
 
@@ -139,7 +139,9 @@ Shows the questions and messages as modal dialogs over the main window.
 - `public AvaloniaMessageDialogs(Func<Window?> owner, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
-- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - _(no documentation)_
+- `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
+- `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -456,13 +458,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:23-42`
+Source: `src/PressToShape.App/Services/FileServices.cs:24-44`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -482,6 +484,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public IPictureImporter? PictureImporter { get; init; }` - Turns files into pictures. null uses SkiaSharp, tests pass their own.
 - `public ISystemClipboard? SystemClipboard { get; init; }` - The clipboard of the system, for pasting pictures. null keeps Paste to the copied objects.
 - `public ICamera? Camera { get; init; }` - The camera of the device, or null where photos are not taken.
+- `public IPaletteStore? Palettes { get; init; }` - The stored palettes. null offers only the built-in one.
 
 **Relationships**
 
@@ -499,6 +502,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
 - Depends on (constructor) `PressToShape.App.Services.ISettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Services.ISystemClipboard`
+- Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
 - Depends on (constructor) `PressToShape.Core.Shapes.ITextOutliner`
@@ -717,6 +721,7 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - Implemented by `PressToShape.App.Services.AvaloniaFileDialogs`
 - Implemented by `PressToShape.App.Tests.FakeFileDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.PaletteFileService`
@@ -742,6 +747,7 @@ Reads and writes whole files. Lets the file actions be tested without a real fil
 - Implemented by `PressToShape.App.Tests.FakeFileStore`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Tests.DocumentFileServiceTests.Setup`
+- Injected into `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
 - Injected into `PressToShape.App.Workspace.PaletteFileService`
@@ -790,7 +796,7 @@ Pictures that the platform hands to the app, for example ones shared by another 
 
 `internal interface IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-19`
+Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-28`
 
 The questions and messages shown to the user. The texts are translated by the caller.
 
@@ -798,7 +804,9 @@ The questions and messages shown to the user. The texts are translated by the ca
 
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - Asks whether unsaved changes of the named document should be saved. Closing the question counts as Cancel.
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - Asks what to do when the named file has changed since the restored drawing was based on it. Closing counts as Cancel.
-- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - Asks whether imported colors are added to the swatches or replace them. Closing counts as Cancel.
+- `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - Asks whether new colors are added to the swatches or replace them. Closing counts as Cancel. The title is that of an import unless another is given.
+- `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - Asks for the name of a palette. null if the user cancels.
+- `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - Asks what to do about a palette name that is taken. Closing counts as Cancel.
 - `public Task ShowErrorAsync(string message)` - Shows an error message and returns when the user has dismissed it.
 
 **Relationships**
@@ -808,6 +816,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Implemented by `PressToShape.App.Tests.FakeMessageDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Services.LinkOpener`
+- Injected into `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
@@ -820,6 +829,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.PaletteFileService`
 - Injected into `PressToShape.App.Workspace.PathEditor`
+- Injected into `PressToShape.App.Workspace.StoredPaletteActions`
 
 ## INewDocumentDialogs (interface)
 
@@ -981,6 +991,7 @@ Shows the settings window: a modal window on the desktop, an overlay inside the 
 - Implemented by `PressToShape.App.Services.AvaloniaSettingsDialogs`
 - Implemented by `PressToShape.App.Services.OverlaySettingsDialogs`
 - Implemented by `PressToShape.App.Tests.FakeSettingsDialogs`
+- Implemented by `PressToShape.App.Tests.PalettesSettingsPageViewModelTests.FakeSettingsDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 
 ## ISystemClipboard (interface)
@@ -1165,7 +1176,7 @@ Shows the export dialog for a platform without windows: inside the layout, throu
 
 `internal sealed class OverlayMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-53`
+Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-67`
 
 The questions and messages for a platform without windows: they are shown inside the layout through a PressToShape.App.ViewModels.Tablet.MessageDialogHost. The texts and the results are the same as in PressToShape.App.Services.AvaloniaMessageDialogs.
 
@@ -1174,7 +1185,9 @@ The questions and messages for a platform without windows: they are shown inside
 - `public OverlayMessageDialogs(MessageDialogHost host, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
-- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - _(no documentation)_
+- `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
+- `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -1232,6 +1245,20 @@ The user's answer to the question what to do when the file to save to has change
 - `public Overwrite` - Replace the file.
 - `public SaveAs` - Choose another file.
 - `public Cancel` - Do not save.
+
+## PaletteClashChoice (enum)
+
+`internal enum PaletteClashChoice`
+
+Source: `src/PressToShape.App/Services/PaletteClashChoice.cs:4-9`
+
+The answer to a palette name that is taken.
+
+**Members**
+
+- `public Replace` - _(no documentation)_
+- `public KeepBoth` - _(no documentation)_
+- `public Cancel` - _(no documentation)_
 
 ## PaletteImportChoice (enum)
 

@@ -174,7 +174,7 @@ _(no documentation)_
 
 `public static class PaletteFile`
 
-Source: `src/PressToShape.Core/IO/PaletteFile.cs:47-161`
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:48-168`
 
 Reads and writes palette files. The content of a file is untrusted: PressToShape.Core.IO.PaletteFile.Read returns an error for bad content.
 
@@ -218,16 +218,17 @@ Why a palette file was refused.
 
 `public sealed record PaletteReadResult : IEquatable<PaletteReadResult>`
 
-Source: `src/PressToShape.Core/IO/PaletteFile.cs:44-44`
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:45-45`
 
 The outcome of PressToShape.Core.IO.PaletteFile.Read.
 
 **Members**
 
-- `public PaletteReadResult(ImmutableArray<Color> Colors, PaletteReadError Error, int Line = 0)` - The outcome of PressToShape.Core.IO.PaletteFile.Read.
+- `public PaletteReadResult(ImmutableArray<Color> Colors, PaletteReadError Error, int Line = 0, string? Name = null)` - The outcome of PressToShape.Core.IO.PaletteFile.Read.
 - `public ImmutableArray<Color> Colors { get; init; }` - The distinct colors in file order. Empty if the file was refused.
 - `public PaletteReadError Error { get; init; }` - Why the file was refused, or PressToShape.Core.IO.PaletteReadError.None.
 - `public int Line { get; init; }` - The line that is not a color, counted from 1. 0 for any other outcome.
+- `public string? Name { get; init; }` - The name of a GPL file that has one.
 
 ## ProjectFile (class)
 

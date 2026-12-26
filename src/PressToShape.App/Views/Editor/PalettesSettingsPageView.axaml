@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:local="using:PressToShape.App.Views.Editor"
+             xmlns:coreShapes="using:PressToShape.Core.Shapes"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="440"
+             x:Class="PressToShape.App.Views.Editor.PalettesSettingsPageView"
+             x:DataType="vm:PalettesSettingsPageViewModel">
+
+    <UserControl.Styles>
+        <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
+    </UserControl.Styles>
+
+    <!-- The list of the palettes on top and the selected one below, so that the page fits the narrow tablet layout and the desktop window. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="{DynamicResource SettingsRowSpacing}">
+
+            <TextBlock Classes="section-header" Text="{loc:T 'Palettes'}" />
+
+            <Button x:Name="ImportButton" Classes="dialogButton" HorizontalAlignment="Left" Content="{loc:T 'Import file…'}" Command="{Binding ImportCommand}" />
+
+            <ListBox x:Name="PaletteList" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{loc:T 'Stored palettes'}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PaletteItem">
+                        <StackPanel Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                <materialIcons:MaterialIcon Kind="Star" IsVisible="{Binding IsDefault}" AutomationProperties.Name="{loc:T 'Default palette'}"
+                                                            Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding Colors}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="coreShapes:Color">
+                                        <Border Width="{DynamicResource PaletteStripSwatchSize}" Height="{DynamicResource PaletteStripSwatchSize}"
+                                                Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <WrapPanel ItemSpacing="{DynamicResource PanelSpacing}" LineSpacing="{DynamicResource PanelSpacing}">
+                <Button x:Name="DefaultButton" Classes="dialogButton" Content="{loc:T 'Set as default'}" Command="{Binding SetDefaultCommand}" />
+                <Button x:Name="RenameButton" Classes="dialogButton" Content="{loc:T 'Rename…'}" Command="{Binding RenameCommand}" />
+                <Button x:Name="DuplicateButton" Classes="dialogButton" Content="{loc:T 'Duplicate'}" Command="{Binding DuplicateCommand}" />
+                <Button x:Name="DeleteButton" Classes="dialogButton" Content="{loc:T 'Delete'}" Command="{Binding DeleteCommand}" />
+            </WrapPanel>
+
+            <ListBox x:Name="ColorList" ItemsSource="{Binding Selected.Colors}" SelectedIndex="{Binding SelectedColorIndex}"
+                     AutomationProperties.Name="{loc:T 'Colors of the palette'}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="coreShapes:Color">
+                        <Border Classes="smallSwatch" Background="{DynamicResource CheckerboardBrush}">
+                            <Border CornerRadius="2" Background="{Binding ., Converter={x:Static local:CoreColorBrushConverter.Instance}}" />
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <WrapPanel ItemSpacing="{DynamicResource PanelSpacing}" LineSpacing="{DynamicResource PanelSpacing}">
+                <Button x:Name="AddColorButton" Classes="dialogButton" Content="{loc:T 'Add color'}" IsEnabled="{Binding CanAddColor}">
+                    <Button.Flyout>
+                        <Flyout Opened="OnAddColorOpened">
+                            <StackPanel Spacing="8">
+                                <local:ColorEditorView x:Name="AddEditor" Label="{loc:T 'Add color'}" />
+                                <Button x:Name="AddOkButton" Classes="dialogButton" HorizontalAlignment="Right" Content="{loc:T 'OK'}" Click="OnAddColorClick" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button x:Name="ChangeColorButton" Classes="dialogButton" Content="{loc:T 'Change color'}" IsEnabled="{Binding CanChangeColor}">
+                    <Button.Flyout>
+                        <Flyout Opened="OnChangeColorOpened">
+                            <StackPanel Spacing="8">
+                                <local:ColorEditorView x:Name="ChangeEditor" Label="{loc:T 'Change color'}" />
+                                <Button x:Name="ChangeOkButton" Classes="dialogButton" HorizontalAlignment="Right" Content="{loc:T 'OK'}" Click="OnChangeColorClick" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button x:Name="RemoveColorButton" Classes="dialogButton" Content="{loc:T 'Remove color'}" Command="{Binding RemoveColorCommand}" />
+            </WrapPanel>
+
+            <Button Classes="dialogButton" HorizontalAlignment="Left" Content="{loc:T 'Restore defaults'}" Click="OnRestoreDefaultsClick" />
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -178,10 +178,34 @@ internal sealed class FakeMessageDialogs : IMessageDialogs
 
     public int PaletteQuestionCount { get; private set; }
 
-    public Task<PaletteImportChoice> AskPaletteImportAsync()
+    public string? PaletteQuestionTitle { get; private set; }
+
+    public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)
     {
         PaletteQuestionCount++;
+        PaletteQuestionTitle = title;
         return Task.FromResult(PaletteAnswer);
+    }
+
+    /// <summary>The names typed into the name question, in order. None left, or <c>null</c>, means cancel.</summary>
+    public Queue<string?> NameAnswers { get; } = new();
+
+    public List<string> SuggestedPaletteNames { get; } = [];
+
+    public PaletteClashChoice ClashAnswer { get; set; } = PaletteClashChoice.Cancel;
+
+    public List<(string Name, bool CanReplace)> ClashQuestions { get; } = [];
+
+    public Task<string?> AskPaletteNameAsync(string title, string suggested)
+    {
+        SuggestedPaletteNames.Add(suggested);
+        return Task.FromResult(NameAnswers.TryDequeue(out var name) ? name : null);
+    }
+
+    public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)
+    {
+        ClashQuestions.Add((name, canReplace));
+        return Task.FromResult(ClashAnswer);
     }
 
     public Task ShowErrorAsync(string message)
@@ -219,7 +243,8 @@ internal static class TestFileServices
         ISettingsDialogs? settingsDialogs = null,
         IRecoveryStore? recovery = null,
         IRecoveryDialogs? recoveryDialogs = null,
-        IExportDialogs? exportDialogs = null) =>
+        IExportDialogs? exportDialogs = null,
+        IPaletteStore? palettes = null) =>
         new(
             settings ?? new MemorySettingsStore(),
             files ?? new FakeFileStore(),
@@ -229,6 +254,7 @@ internal static class TestFileServices
             TextMeasurer: new FakeTextMeasurer(),
             TextOutliner: new FakeTextOutliner(),
             Recovery: recovery,
+            Palettes: palettes,
             RecoveryDialogs: recoveryDialogs,
             ExportDialogs: exportDialogs);
 }

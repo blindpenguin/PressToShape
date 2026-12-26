@@ -126,7 +126,7 @@ public class PropertiesViewColorTests
         var swatch = Named<Button>(view, "StrokeSwatchButton");
         swatch.Flyout!.ShowAt(swatch);
         Dispatcher.UIThread.RunJobs();
-        var picker = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<ColorView>("Picker")!;
+        var picker = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<ColorEditorView>("Editor")!.FindControl<ColorView>("Picker")!;
 
         picker.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
         swatch.Flyout.Hide();
@@ -150,7 +150,7 @@ public class PropertiesViewColorTests
         var swatch = Named<Button>(view, "StrokeSwatchButton");
         swatch.Flyout!.ShowAt(swatch);
         Dispatcher.UIThread.RunJobs();
-        var box = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<PressToShape.App.Controls.HexColorBox>("HexBox")!;
+        var box = ((ColorPickerView)((Flyout)swatch.Flyout).Content!).FindControl<ColorEditorView>("Editor")!.FindControl<PressToShape.App.Controls.HexColorBox>("HexBox")!;
 
         box.Text = "00ff00";
         if (enter)
