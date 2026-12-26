@@ -85,7 +85,7 @@ Shows the export dialog as a modal window over the main window.
 
 `internal sealed class AvaloniaFileDialogs : IFileDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:16-144`
+Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:17-201`
 
 The platform's file pickers, opened over the main window. A picker that is not available gives null, which the callers treat like Cancel. A picked file with a local path gives that path. A file without one (Android) gives a reference from the PressToShape.App.Services.StorageFileRegistry, or null if there is no registry.
 
@@ -95,6 +95,10 @@ The platform's file pickers, opened over the main window. A picker that is not a
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<string>> PickImagesAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<string>> PickImportAsync()` - _(no documentation)_
+- `public Task<string?> PickPaletteToOpenAsync()` - _(no documentation)_
+- `public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)` - _(no documentation)_
+- `internal FilePickerSaveOptions BuildPaletteSaveOptions(string title, string baseName, bool hasPaths, FilePickerFileType gpl, FilePickerFileType hex)` - The options of the palette save picker. There is no default extension, which would add .gpl although HEX was chosen. Where files have paths, the suggested name has no ending either, so the chosen type decides. The Android picker has no list of types, so there the name ends in .gpl and the user changes it to .hex.
+- `internal PaletteFormat? FormatOf(FilePickerFileType? type)` - The palette format of a chosen file type, or null if the platform did not tell the type.
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - _(no documentation)_
 - `internal FilePickerSaveOptions BuildSaveOptions(string title, string suggestedFileName, string extension, FilePickerFileType fileType)` - The options of the save picker. The default extension is left out when the suggested name has it already, because the Android picker adds it a second time ("plan.p2s.p2s").
@@ -126,7 +130,7 @@ The font families of the system, with the bundled default font in front. Only th
 
 `internal sealed class AvaloniaMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-54`
+Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-62`
 
 Shows the questions and messages as modal dialogs over the main window.
 
@@ -135,6 +139,7 @@ Shows the questions and messages as modal dialogs over the main window.
 - `public AvaloniaMessageDialogs(Func<Window?> owner, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -693,7 +698,7 @@ Shows the export dialog: a modal window on the desktop, an overlay inside the la
 
 `internal interface IFileDialogs`
 
-Source: `src/PressToShape.App/Services/IFileDialogs.cs:7-23`
+Source: `src/PressToShape.App/Services/IFileDialogs.cs:8-30`
 
 The file pickers. Each returns a local file path, or null if the user cancelled.
 
@@ -704,6 +709,8 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - Lets the user choose where to export the SVG. The suggested name includes the .svg ending.
 - `public Task<IReadOnlyList<string>> PickImagesAsync()` - Lets the user pick pictures to import. Empty if the user cancelled.
 - `public Task<IReadOnlyList<string>> PickImportAsync()` - Lets the user pick drawings and pictures to import into the gallery. Empty if the user cancelled.
+- `public Task<string?> PickPaletteToOpenAsync()` - Lets the user pick a palette file to import.
+- `public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)` - Lets the user choose where to export the palette. The suggested name is baseName, without a folder or ending.
 
 **Relationships**
 
@@ -712,6 +719,7 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.PaletteFileService`
 
 ## IFileStore (interface)
 
@@ -736,6 +744,7 @@ Reads and writes whole files. Lets the file actions be tested without a real fil
 - Injected into `PressToShape.App.Tests.DocumentFileServiceTests.Setup`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.PaletteFileService`
 
 ## IFontCatalog (interface)
 
@@ -781,7 +790,7 @@ Pictures that the platform hands to the app, for example ones shared by another 
 
 `internal interface IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-16`
+Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-19`
 
 The questions and messages shown to the user. The texts are translated by the caller.
 
@@ -789,6 +798,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - Asks whether unsaved changes of the named document should be saved. Closing the question counts as Cancel.
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - Asks what to do when the named file has changed since the restored drawing was based on it. Closing counts as Cancel.
+- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - Asks whether imported colors are added to the swatches or replace them. Closing counts as Cancel.
 - `public Task ShowErrorAsync(string message)` - Shows an error message and returns when the user has dismissed it.
 
 **Relationships**
@@ -808,6 +818,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
+- Injected into `PressToShape.App.Workspace.PaletteFileService`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 
 ## INewDocumentDialogs (interface)
@@ -1154,7 +1165,7 @@ Shows the export dialog for a platform without windows: inside the layout, throu
 
 `internal sealed class OverlayMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-45`
+Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-53`
 
 The questions and messages for a platform without windows: they are shown inside the layout through a PressToShape.App.ViewModels.Tablet.MessageDialogHost. The texts and the results are the same as in PressToShape.App.Services.AvaloniaMessageDialogs.
 
@@ -1163,6 +1174,7 @@ The questions and messages for a platform without windows: they are shown inside
 - `public OverlayMessageDialogs(MessageDialogHost host, ILocalizer localizer)` - _(no documentation)_
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -1220,6 +1232,34 @@ The user's answer to the question what to do when the file to save to has change
 - `public Overwrite` - Replace the file.
 - `public SaveAs` - Choose another file.
 - `public Cancel` - Do not save.
+
+## PaletteImportChoice (enum)
+
+`internal enum PaletteImportChoice`
+
+Source: `src/PressToShape.App/Services/PaletteImportChoice.cs:4-9`
+
+What to do with imported colors when the drawing has swatches already.
+
+**Members**
+
+- `public Add` - _(no documentation)_
+- `public Replace` - _(no documentation)_
+- `public Cancel` - _(no documentation)_
+
+## PickedPaletteTarget (record)
+
+`internal sealed record PickedPaletteTarget : IEquatable<PickedPaletteTarget>`
+
+Source: `src/PressToShape.App/Services/PickedPaletteTarget.cs:8-8`
+
+Where the user wants a palette to be exported.
+
+**Members**
+
+- `public PickedPaletteTarget(string Path, PaletteFormat? Format)` - Where the user wants a palette to be exported.
+- `public PaletteFormat? Format { get; init; }` - The file type chosen in the dialog, or null if the platform does not tell it.
+- `public string Path { get; init; }` - The picked path or file reference.
 
 ## PickedPictures (class)
 

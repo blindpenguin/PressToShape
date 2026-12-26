@@ -70,7 +70,7 @@ What tells one type of container object apart for PressToShape.Core.Documents.Co
 
 `public sealed record Document : IEquatable<Document>`
 
-Source: `src/PressToShape.Core/Documents/Document.cs:14-504`
+Source: `src/PressToShape.Core/Documents/Document.cs:14-524`
 
 A drawing: an artboard and a stack of layers. Immutable: every edit method returns a new document and leaves this one unchanged. Unchanged layers are shared between the two. A document always has at least one layer.
 
@@ -89,6 +89,8 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 - `public Document RemoveGuide(Guid guideId)` - Returns a document without the guide. Returns this document if there is no such guide.
 - `public Guide? FindGuide(Guid guideId)` - The guide with this id, or null.
 - `public Document AddSwatch(Color color)` - Returns a document with the colour added at the end of the palette. Returns this document if the palette has the colour.
+- `public Document AddSwatches(IEnumerable<Color> colors)` - Returns a document with the colours the palette does not have yet added at its end, in order. Returns this document if it has them all.
+- `public Document ReplacePalette(IEnumerable<Color> colors)` - Returns a document with these colours as its palette. Returns this document if the palette already is that.
 - `public Document RemoveSwatchAt(int index)` - Returns a document without the swatch at this index.
 - `public Document AddLayer(Layer layer)` - Returns a document with the layer added above all existing layers.
 - `public Document InsertLayer(int index, Layer layer)` - Returns a document with the layer inserted so that it has this index (0 is the bottom, the layer count is the top).

@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.MessageDialogWindow`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext assignment (src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:51)
+- `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext assignment (src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:59)
 - `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DialogWindowCloseTests.cs:35)
 - `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DialogWindowCloseTests.cs:36)
 - `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DialogWindowCloseTests.cs:51)

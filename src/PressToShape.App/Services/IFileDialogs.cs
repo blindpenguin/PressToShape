@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using PressToShape.Core.IO;
 
 namespace PressToShape.App.Services;
 
@@ -20,4 +21,10 @@ internal interface IFileDialogs
 
     /// <summary>Lets the user pick drawings and pictures to import into the gallery. Empty if the user cancelled.</summary>
     Task<IReadOnlyList<string>> PickImportAsync();
+
+    /// <summary>Lets the user pick a palette file to import.</summary>
+    Task<string?> PickPaletteToOpenAsync();
+
+    /// <summary>Lets the user choose where to export the palette. The suggested name is <paramref name="baseName"/>, without a folder or ending.</summary>
+    Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName);
 }

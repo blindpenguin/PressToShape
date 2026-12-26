@@ -322,7 +322,18 @@
                             <local:GradientView Grid.Row="5" Grid.ColumnSpan="3" DataContext="{Binding Gradient}" />
                         </Grid>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="{loc:T 'Palette'}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" HorizontalAlignment="Left">
+                            <TextBlock Classes="label" Text="{loc:T 'Palette'}" Margin="0,2,0,0" />
+                            <Button x:Name="PaletteMenuButton" Classes="icon" ToolTip.Tip="{loc:T 'Palette options'}" AutomationProperties.Name="{loc:T 'Palette options'}">
+                                <Button.Flyout>
+                                    <MenuFlyout Closed="OnPaletteMenuClosed">
+                                        <MenuItem Header="{loc:T 'Import palette…'}" Command="{Binding Palette.Commands.Import}" />
+                                        <MenuItem Header="{loc:T 'Export palette…'}" Command="{Binding Palette.Commands.Export}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                                <materialIcons:MaterialIcon Kind="DotsHorizontal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            </Button>
+                        </StackPanel>
                         <Panel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
                             <ItemsControl x:Name="PaletteStrip" ItemsSource="{Binding Palette.Swatches}">
                                 <ItemsControl.ItemsPanel>

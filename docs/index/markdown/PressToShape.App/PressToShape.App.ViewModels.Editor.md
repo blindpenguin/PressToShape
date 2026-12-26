@@ -428,12 +428,14 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand ExpandLiveShapeCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandLiveShape.
 - `public IAsyncRelayCommand ExpandMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExpandMirror.
 - `public IAsyncRelayCommand ExportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportAsync.
+- `public IAsyncRelayCommand ExportPaletteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportPaletteAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ExportPaletteAsync.
 - `public IRelayCommand FlipHorizontalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipHorizontal.
 - `public IRelayCommand FlipVerticalCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.FlipVertical.
 - `internal GeneratorEditor Generators { get; }` - _(no documentation)_
 - `public IRelayCommand GroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Group.
 - `public IRelayCommand HideCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Hide.
 - `public IAsyncRelayCommand ImportImageCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportImageAsync.
+- `public IAsyncRelayCommand ImportPaletteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportPaletteAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.ImportPaletteAsync.
 - `public IAsyncRelayCommand IntersectShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.IntersectShapes.
 - `public IRelayCommand LockCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Lock.
 - `public IAsyncRelayCommand MakeCenteredMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeCenteredMirror.
@@ -995,7 +997,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 
 **Members**
 
-- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)` - _(no documentation)_
+- `public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null, PaletteMenuCommands? paletteCommands = null)` - _(no documentation)_
 - `public PropertiesViewModel Properties { get; }` - _(no documentation)_
 - `public LayersViewModel Layers { get; }` - _(no documentation)_
 - `public HistoryViewModel History { get; }` - _(no documentation)_
@@ -1009,6 +1011,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`
@@ -1534,17 +1537,39 @@ The type of a fill or stroke, in the order of the choices in the Properties tab.
 - `public Linear` - _(no documentation)_
 - `public Radial` - _(no documentation)_
 
+## PaletteMenuCommands (record)
+
+`internal sealed record PaletteMenuCommands : IEquatable<PaletteMenuCommands>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PaletteMenuCommands.cs:7-17`
+
+What the items of the palette menu do. A command is disabled while it cannot run.
+
+**Members**
+
+- `public PaletteMenuCommands(ICommand Import, ICommand Export)` - What the items of the palette menu do. A command is disabled while it cannot run.
+- `public ICommand Export { get; init; }` - _(no documentation)_
+- `public ICommand Import { get; init; }` - _(no documentation)_
+- `public PaletteMenuCommands Disabled { get; }` - Commands that can never run, for a menu that has no real ones.
+
+**Relationships**
+
+- Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PaletteViewModel`
+- Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
+
 ## PaletteViewModel (class)
 
 `internal sealed class PaletteViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PaletteViewModel.cs:15-76`
+Source: `src/PressToShape.App/ViewModels/Editor/PaletteViewModel.cs:15-80`
 
 The swatches saved with the document, shown in the Appearance section. Adding and removing a swatch is one undo step. Applying a swatch sets the fill or the stroke like a color chosen in the picker.
 
 **Members**
 
-- `public PaletteViewModel(EditorState state, ColorFieldViewModel fill, ColorFieldViewModel stroke)` - _(no documentation)_
+- `public PaletteViewModel(EditorState state, ColorFieldViewModel fill, ColorFieldViewModel stroke, PaletteMenuCommands? commands = null)` - _(no documentation)_
+- `public PaletteMenuCommands Commands { get; }` - Import and export of the swatches.
 - `public IReadOnlyList<Color> Swatches { get; }` - The swatches of the current document, in order.
 - `public bool IsEmpty { get; }` - Whether the palette has no swatches, for the hint that replaces the list.
 - `public void AddSwatch(Color color)` - Adds the color at the end of the palette. Does nothing if the palette has it.
@@ -1555,6 +1580,7 @@ The swatches saved with the document, shown in the Appearance section. Adding an
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ColorFieldViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
@@ -1687,7 +1713,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsSolidDash { get; }` - _(no documentation)_
 - `public NumberFieldViewModel LineSpacing { get; }` - The line spacing as a multiplier of the line height of the font.
 - `public bool LinkCorners { get; set; }` - Whether a change of one radius changes all four. Shared with the radius handles (a drag by touch) through the editor state, so the toggle here is the toggle there.
-- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)` - _(no documentation)_
+- `public PropertiesViewModel(EditorState state, SelectionEditor editor, ILocalizer localizer, ObjectEditor? objects = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null, PaletteMenuCommands? paletteCommands = null)` - _(no documentation)_
 - `public bool IsDashedDash { get; }` - _(no documentation)_
 - `public bool IsLiveModeExclude { get; }` - Whether the selected child excludes (exclusive or).
 - `public NumberFieldViewModel LetterSpacing { get; }` - The extra space after each character.
@@ -1773,6 +1799,7 @@ The Brush section: the settings of the tool, which never change the document.
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.MaskMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ObjectMenuCommands`
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteMenuCommands`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PathMenuCommands`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.GeneratorEditor`

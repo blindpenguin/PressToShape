@@ -19,8 +19,9 @@ internal sealed class PaletteViewModel : ViewModelBase
     private readonly ColorFieldViewModel _stroke;
     private ImmutableArray<Color> _shown;
 
-    public PaletteViewModel(EditorState state, ColorFieldViewModel fill, ColorFieldViewModel stroke)
+    public PaletteViewModel(EditorState state, ColorFieldViewModel fill, ColorFieldViewModel stroke, PaletteMenuCommands? commands = null)
     {
+        Commands = commands ?? PaletteMenuCommands.Disabled;
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _fill = fill ?? throw new ArgumentNullException(nameof(fill));
         _stroke = stroke ?? throw new ArgumentNullException(nameof(stroke));
@@ -28,6 +29,9 @@ internal sealed class PaletteViewModel : ViewModelBase
         _shown = _state.Document.Palette;
         _state.PropertyChanged += OnStateChanged;
     }
+
+    /// <summary>Import and export of the swatches.</summary>
+    public PaletteMenuCommands Commands { get; }
 
     /// <summary>The swatches of the current document, in order.</summary>
     public IReadOnlyList<Color> Swatches => _state.Document.Palette;

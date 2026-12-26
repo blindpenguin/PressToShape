@@ -11,6 +11,9 @@ internal interface IMessageDialogs
     /// <summary>Asks what to do when the named file has changed since the restored drawing was based on it. Closing counts as Cancel.</summary>
     Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName);
 
+    /// <summary>Asks whether imported colors are added to the swatches or replace them. Closing counts as Cancel.</summary>
+    Task<PaletteImportChoice> AskPaletteImportAsync();
+
     /// <summary>Shows an error message and returns when the user has dismissed it.</summary>
     Task ShowErrorAsync(string message);
 }

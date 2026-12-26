@@ -10,6 +10,7 @@ public class DocumentPaletteTests
 {
     private static readonly Color Red = Color.FromRgb(255, 0, 0);
     private static readonly Color Green = Color.FromRgb(0, 255, 0);
+    private static readonly Color Blue = Color.FromRgb(0, 0, 255);
 
     [Fact]
     public void Create_NewDocument_HasEmptyPalette() => Assert.Empty(Document.Create("x").Palette);
@@ -47,6 +48,52 @@ public class DocumentPaletteTests
 
         Assert.Equal([Green], result.Palette.ToArray());
         Assert.Equal(2, document.Palette.Length);
+    }
+
+    [Fact]
+    public void AddSwatches_SomeNewColors_AppendsOnlyThoseInOrder()
+    {
+        var document = Document.Create("x").AddSwatch(Green);
+
+        var result = document.AddSwatches([Red, Green, Blue, Red]);
+
+        Assert.Equal([Green, Red, Blue], result.Palette.ToArray());
+    }
+
+    [Fact]
+    public void AddSwatches_NothingNew_ReturnsSameInstance()
+    {
+        var document = Document.Create("x").AddSwatch(Red);
+
+        Assert.Same(document, document.AddSwatches([Red]));
+    }
+
+    [Fact]
+    public void AddSwatches_ResultOver256_IsAllowed()
+    {
+        var document = Document.Create("x").AddSwatch(Red);
+
+        var result = document.AddSwatches(Enumerable.Range(0, 256).Select(i => Color.FromRgb((byte)i, 1, 1)));
+
+        Assert.Equal(257, result.Palette.Length);
+    }
+
+    [Fact]
+    public void ReplacePalette_OtherColors_ReplacesThem()
+    {
+        var document = Document.Create("x").AddSwatch(Red);
+
+        var result = document.ReplacePalette([Blue, Green, Blue]);
+
+        Assert.Equal([Blue, Green], result.Palette.ToArray());
+    }
+
+    [Fact]
+    public void ReplacePalette_SameColorsInSameOrder_ReturnsSameInstance()
+    {
+        var document = Document.Create("x").AddSwatches([Red, Green]);
+
+        Assert.Same(document, document.ReplacePalette([Red, Green]));
     }
 
     [Theory]

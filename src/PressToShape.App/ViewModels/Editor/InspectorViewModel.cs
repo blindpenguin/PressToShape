@@ -21,12 +21,12 @@ internal sealed partial class InspectorViewModel : ViewModelBase
     /// <param name="liveShapes">The editor for the mode of a child of a live shape. The shell passes the one it shares with the menus.</param>
     /// <param name="objectCommands">The commands behind the rotate, flip, align and distribute buttons of the Properties tab. The shell passes the ones it shares with the menus.</param>
     /// <param name="maskCommands">The commands behind the Mask button of the Properties tab. The shell passes the ones it shares with the menus.</param>
-    public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null)
+    public InspectorViewModel(EditorState state, ILocalizer localizer, SelectionEditor? editor = null, ObjectEditor? objects = null, LayerEditor? layers = null, PathMenuCommands? paths = null, ITextMeasurer? textMeasurer = null, IFontCatalog? fonts = null, LiveShapeEditor? liveShapes = null, ObjectMenuCommands? objectCommands = null, GeneratorEditor? generators = null, MirrorEditor? mirrors = null, MaskEditor? masks = null, MaskMenuCommands? maskCommands = null, PaletteMenuCommands? paletteCommands = null)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(localizer);
 
-        Properties = new PropertiesViewModel(state, editor ?? new SelectionEditor(state), localizer, objects, paths, textMeasurer, fonts, liveShapes, objectCommands, generators, mirrors, masks, maskCommands);
+        Properties = new PropertiesViewModel(state, editor ?? new SelectionEditor(state), localizer, objects, paths, textMeasurer, fonts, liveShapes, objectCommands, generators, mirrors, masks, maskCommands, paletteCommands);
         Layers = new LayersViewModel(state, objects ?? new ObjectEditor(state), localizer, layers);
         History = new HistoryViewModel(state, localizer);
     }

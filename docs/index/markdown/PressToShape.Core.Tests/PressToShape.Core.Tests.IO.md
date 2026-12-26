@@ -176,6 +176,27 @@ _(no documentation)_
 - `public void NestedMaskAsMask_UsesMaskAndUniqueIds()` - _(no documentation)_
 - `public void HiddenMask_ExportsPlainContent()` - _(no documentation)_
 
+## PaletteFileTests (class)
+
+`public class PaletteFileTests`
+
+Source: `tests/PressToShape.Core.Tests/IO/PaletteFileTests.cs:9-103`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Read_Gpl_SkipsHeaderLinesAndNames()` - _(no documentation)_
+- `public void Read_HexWithByteOrderMarkCrLfAndHash_ReadsColorsAndAlpha()` - _(no documentation)_
+- `public void Read_RepeatedColor_KeepsFirstOccurrence()` - _(no documentation)_
+- `public void Read_BadLine_ReturnsItsNumber(string content, int line)` - _(no documentation)_
+- `public void Read_NoColors_ReturnsError(string content)` - _(no documentation)_
+- `public void Read_DistinctColorLimit_AcceptsTheLimitAndRefusesOneMore()` - _(no documentation)_
+- `public void Read_TooManyBytes_ReturnsError()` - _(no documentation)_
+- `public void Write_Gpl_DropsAlphaAndKeepsNameOnOneLine()` - _(no documentation)_
+- `public void Write_Hex_WritesAlphaOnlyForTransparentColors()` - _(no documentation)_
+- `public void Write_ThenRead_GivesTheSameColors(PaletteFormat format)` - _(no documentation)_
+
 ## ProjectFileContainerTests (class)
 
 `public class ProjectFileContainerTests`

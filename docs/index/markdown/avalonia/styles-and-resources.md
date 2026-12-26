@@ -163,7 +163,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Button.swatchAction` at line 15, 4 setters
 - style `Button.swatchSquare` at line 21, 9 setters
 - style `Button.swatchSquare:disabled` at line 32, 1 setters
-- style `Button.swatchSquare Border` at line 35, 1 setters
+- style `Button.swatchSquare > Panel > Border` at line 36, 1 setters
 
 ### src/PressToShape.App/Views/Editor/ToolboxView.axaml
 

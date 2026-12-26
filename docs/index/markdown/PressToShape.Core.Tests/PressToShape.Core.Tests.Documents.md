@@ -186,7 +186,7 @@ _(no documentation)_
 
 `public class DocumentPaletteTests`
 
-Source: `tests/PressToShape.Core.Tests/Documents/DocumentPaletteTests.cs:9-90`
+Source: `tests/PressToShape.Core.Tests/Documents/DocumentPaletteTests.cs:9-137`
 
 _(no documentation)_
 
@@ -197,6 +197,11 @@ _(no documentation)_
 - `public void AddSwatch_ColorAlreadyInPalette_ReturnsSameInstance()` - _(no documentation)_
 - `public void AddSwatch_SameRgbWithOtherAlpha_IsAnotherSwatch()` - _(no documentation)_
 - `public void RemoveSwatchAt_ValidIndex_RemovesOnlyThatSwatch()` - _(no documentation)_
+- `public void AddSwatches_SomeNewColors_AppendsOnlyThoseInOrder()` - _(no documentation)_
+- `public void AddSwatches_NothingNew_ReturnsSameInstance()` - _(no documentation)_
+- `public void AddSwatches_ResultOver256_IsAllowed()` - _(no documentation)_
+- `public void ReplacePalette_OtherColors_ReplacesThem()` - _(no documentation)_
+- `public void ReplacePalette_SameColorsInSameOrder_ReturnsSameInstance()` - _(no documentation)_
 - `public void RemoveSwatchAt_BadIndex_Throws(int index)` - _(no documentation)_
 - `public void AddSwatch_Document_KeepsLayersAndShapes()` - _(no documentation)_
 - `public void Palette_DefaultArray_BecomesEmpty()` - _(no documentation)_

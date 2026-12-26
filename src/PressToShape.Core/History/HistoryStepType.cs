@@ -351,4 +351,7 @@ public enum HistoryStepType
 
     /// <summary>Fill and stroke of shapes were set back to the start colors.</summary>
     ResetColors,
+
+    /// <summary>A palette file was imported into the swatches.</summary>
+    ImportPalette,
 }

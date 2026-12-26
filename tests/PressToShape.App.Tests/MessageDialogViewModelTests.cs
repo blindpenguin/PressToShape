@@ -30,6 +30,22 @@ public class MessageDialogViewModelTests
         Assert.Equal((int)UnsavedChoice.Cancel, dialog.CancelResult);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ForPaletteImport_AddIsTheDefaultAndCancelClosesTheDialog(bool escapeCancels)
+    {
+        var dialog = MessageDialogViewModel.ForPaletteImport(FakeLocalizer.Create(), escapeCancels);
+
+        Assert.Equal(new[] { "Add", "Replace", "Cancel" }, dialog.Buttons.Select(b => b.Text));
+        Assert.Equal(
+            new[] { (int)PaletteImportChoice.Add, (int)PaletteImportChoice.Replace, (int)PaletteImportChoice.Cancel },
+            dialog.Buttons.Select(b => b.Result));
+        Assert.Equal(new[] { true, false, false }, dialog.Buttons.Select(b => b.IsDefault));
+        Assert.Equal(new[] { false, false, escapeCancels }, dialog.Buttons.Select(b => b.IsCancel));
+        Assert.Equal((int)PaletteImportChoice.Cancel, dialog.CancelResult);
+    }
+
     [Fact]
     public void ForUnsavedChanges_MessageNamesTheDocument()
     {

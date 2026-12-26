@@ -103,6 +103,20 @@ internal sealed class FakeFileDialogs : IFileDialogs
         return Next(ExportAnswers);
     }
 
+    public Queue<string?> PaletteOpenAnswers { get; } = new();
+
+    public Queue<PickedPaletteTarget?> PaletteSaveAnswers { get; } = new();
+
+    public List<string> SuggestedPaletteNames { get; } = [];
+
+    public Task<string?> PickPaletteToOpenAsync() => Next(PaletteOpenAnswers);
+
+    public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)
+    {
+        SuggestedPaletteNames.Add(baseName);
+        return Failure is not null ? throw Failure : Task.FromResult(PaletteSaveAnswers.Count > 0 ? PaletteSaveAnswers.Dequeue() : null);
+    }
+
     private Task<string?> Next(Queue<string?> answers) =>
         Failure is not null ? throw Failure : Task.FromResult(answers.Count > 0 ? answers.Dequeue() : null);
 }
@@ -158,6 +172,16 @@ internal sealed class FakeMessageDialogs : IMessageDialogs
     {
         OverwriteQuestions.Add(documentName);
         return Task.FromResult(OverwriteAnswer);
+    }
+
+    public PaletteImportChoice PaletteAnswer { get; set; } = PaletteImportChoice.Cancel;
+
+    public int PaletteQuestionCount { get; private set; }
+
+    public Task<PaletteImportChoice> AskPaletteImportAsync()
+    {
+        PaletteQuestionCount++;
+        return Task.FromResult(PaletteAnswer);
     }
 
     public Task ShowErrorAsync(string message)

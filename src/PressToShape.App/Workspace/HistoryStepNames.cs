@@ -41,6 +41,7 @@ internal static class HistoryStepNames
         HistoryStepType.ChangeOpacity => N("Change opacity"),
         HistoryStepType.AddSwatch => N("Add swatch"),
         HistoryStepType.RemoveSwatch => N("Remove swatch"),
+        HistoryStepType.ImportPalette => N("Import palette"),
         HistoryStepType.CreateGuide => N("Create guide"),
         HistoryStepType.MoveGuide => N("Move guide"),
         HistoryStepType.DeleteGuide => N("Delete guide"),

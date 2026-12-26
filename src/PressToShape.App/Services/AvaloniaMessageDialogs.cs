@@ -36,6 +36,14 @@ internal sealed class AvaloniaMessageDialogs : IMessageDialogs
         return (OverwriteChoice)(result ?? viewModel.CancelResult);
     }
 
+    public async Task<PaletteImportChoice> AskPaletteImportAsync()
+    {
+        var viewModel = MessageDialogViewModel.ForPaletteImport(_localizer);
+        var result = await ShowAsync(viewModel);
+
+        return (PaletteImportChoice)(result ?? viewModel.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await ShowAsync(MessageDialogViewModel.ForError(_localizer, message));

@@ -464,7 +464,8 @@ internal sealed class DocumentFileService
         }
     }
 
-    private string SuggestedName(string extension)
+    /// <summary>The name a new file of this drawing gets in a save dialog, with the given ending.</summary>
+    internal string SuggestedName(string extension)
     {
         var name = _session.Path is { } path
             ? Path.GetFileNameWithoutExtension(FileName(path))
@@ -481,8 +482,8 @@ internal sealed class DocumentFileService
         StorageFileRegistry.IsReference(path) || path.EndsWith(extension, StringComparison.OrdinalIgnoreCase) ? path : path + extension;
 
     // Both separators, so a path from another platform still gives a readable name in messages.
-    private static string FileName(string path) => path[(path.LastIndexOfAny(['/', '\\']) + 1)..];
+    internal static string FileName(string path) => path[(path.LastIndexOfAny(['/', '\\']) + 1)..];
 
-    private static bool IsFileFailure(Exception ex) =>
+    internal static bool IsFileFailure(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or SecurityException;
 }

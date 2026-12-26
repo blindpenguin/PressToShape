@@ -158,6 +158,26 @@ public sealed record Document
     public Document AddSwatch(Color color) =>
         _palette.Contains(color) ? this : this with { Palette = _palette.Add(color) };
 
+    /// <summary>
+    /// Returns a document with the colours the palette does not have yet added at its end, in order. Returns this document if it has them all.
+    /// </summary>
+    public Document AddSwatches(IEnumerable<Color> colors)
+    {
+        ArgumentNullException.ThrowIfNull(colors);
+
+        ImmutableArray<Color> added = [.. colors.Distinct().Where(color => !_palette.Contains(color))];
+        return added.IsEmpty ? this : this with { Palette = _palette.AddRange(added) };
+    }
+
+    /// <summary>Returns a document with these colours as its palette. Returns this document if the palette already is that.</summary>
+    public Document ReplacePalette(IEnumerable<Color> colors)
+    {
+        ArgumentNullException.ThrowIfNull(colors);
+
+        ImmutableArray<Color> palette = [.. colors.Distinct()];
+        return _palette.SequenceEqual(palette) ? this : this with { Palette = palette };
+    }
+
     /// <summary>Returns a document without the swatch at this index.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The index is not a swatch of the palette.</exception>
     public Document RemoveSwatchAt(int index)

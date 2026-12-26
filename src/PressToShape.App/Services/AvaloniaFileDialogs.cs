@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using PressToShape.App.Localization;
+using PressToShape.Core.IO;
 
 namespace PressToShape.App.Services;
 
@@ -81,6 +82,62 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
 
         return [.. files.Select(ResultOf).OfType<string>()];
     }
+
+    // No MIME types, as for the gallery import: Android would hide the palette files.
+    public async Task<string?> PickPaletteToOpenAsync()
+    {
+        if (_owner()?.StorageProvider is not { CanOpen: true } storage)
+        {
+            return null;
+        }
+
+        var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = _localizer.T("Import palette"),
+            AllowMultiple = false,
+            FileTypeFilter = [new(_localizer.T("Palette files")) { Patterns = ["*.gpl", "*.hex"] }, AllFilesType()],
+        });
+
+        return files.Select(ResultOf).FirstOrDefault(p => p is not null);
+    }
+
+    public async Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)
+    {
+        if (_owner()?.StorageProvider is not { CanSave: true } storage)
+        {
+            return null;
+        }
+
+        var result = await storage.SaveFilePickerWithResultAsync(BuildPaletteSaveOptions(
+            _localizer.T("Export palette"),
+            baseName,
+            hasPaths: _registry is null,
+            new(_localizer.T("GIMP palette")) { Patterns = ["*.gpl"] },
+            new(_localizer.T("HEX color list")) { Patterns = ["*.hex"] }));
+
+        return result.File is { } file && ResultOf(file) is { } path ? new(path, FormatOf(result.SelectedFileType)) : null;
+    }
+
+    /// <summary>
+    /// The options of the palette save picker. There is no default extension, which would add <c>.gpl</c> although HEX was chosen. Where files have
+    /// paths, the suggested name has no ending either, so the chosen type decides. The Android picker has no list of types, so there the name ends in
+    /// <c>.gpl</c> and the user changes it to <c>.hex</c>.
+    /// </summary>
+    internal static FilePickerSaveOptions BuildPaletteSaveOptions(string title, string baseName, bool hasPaths, FilePickerFileType gpl, FilePickerFileType hex) => new()
+    {
+        Title = title,
+        SuggestedFileName = hasPaths ? baseName : baseName + ".gpl",
+        ShowOverwritePrompt = true,
+        FileTypeChoices = [gpl, hex],
+    };
+
+    /// <summary>The palette format of a chosen file type, or <c>null</c> if the platform did not tell the type.</summary>
+    internal static PaletteFormat? FormatOf(FilePickerFileType? type) => type?.Patterns switch
+    {
+        ["*.gpl"] => PaletteFormat.Gpl,
+        ["*.hex"] => PaletteFormat.Hex,
+        _ => null,
+    };
 
     public Task<string?> PickProjectToSaveAsync(string suggestedFileName) =>
         PickToSaveAsync(_localizer.T("Save drawing"), suggestedFileName, "p2s", ProjectFileType());

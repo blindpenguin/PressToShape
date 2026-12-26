@@ -83,6 +83,28 @@ internal sealed class MessageDialogViewModel
         };
     }
 
+    /// <summary>The question how to import a palette. The results are the <see cref="PaletteImportChoice"/> values. Add is the default, because it
+    /// keeps the swatches. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
+    public static MessageDialogViewModel ForPaletteImport(ILocalizer localizer, bool escapeCancels = true)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+
+        var add = localizer.T("Add");
+        var replace = localizer.T("Replace");
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("Import palette"),
+            localizer.T("The drawing already has swatches. Add the new colors to them, or replace them?"),
+            choose => [
+                Button(add, (int)PaletteImportChoice.Add, isDefault: true, isCancel: false, choose),
+                Button(replace, (int)PaletteImportChoice.Replace, isDefault: false, isCancel: false, choose),
+                Button(cancel, (int)PaletteImportChoice.Cancel, isDefault: false, isCancel: escapeCancels, choose),
+            ])
+        {
+            CancelResult = (int)PaletteImportChoice.Cancel,
+        };
+    }
+
     /// <summary>An error message with a single OK button. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
     public static MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)
     {

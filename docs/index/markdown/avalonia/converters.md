@@ -24,7 +24,7 @@ Turns the Core color of a shape into a brush, for swatches. It does not convert 
 - used at src/PressToShape.App/Views/Editor/ColorPickerView.axaml:33
 - used at src/PressToShape.App/Views/Editor/GeneratorPanelView.axaml:127
 - used at src/PressToShape.App/Views/Editor/GradientView.axaml:54
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:340
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:351
 
 ## CoreColorConverter
 
@@ -47,8 +47,8 @@ The brush of a swatch for a color or a gradient.
 
 - used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:223
 - used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:244
-- used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:53
-- used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:72
+- used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:54
+- used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:73
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36
 

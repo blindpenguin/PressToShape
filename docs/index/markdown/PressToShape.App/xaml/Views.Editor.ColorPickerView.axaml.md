@@ -5,15 +5,14 @@ Class: `PressToShape.App.Views.Editor.ColorPickerView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/SwatchesView.axaml:47 (src/PressToShape.App/Views/Editor/SwatchesView.axaml:47)
-- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/SwatchesView.axaml:66 (src/PressToShape.App/Views/Editor/SwatchesView.axaml:66)
+- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/SwatchesView.axaml:48 (src/PressToShape.App/Views/Editor/SwatchesView.axaml:48)
+- `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/SwatchesView.axaml:67 (src/PressToShape.App/Views/Editor/SwatchesView.axaml:67)
 - `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/ColorPickerView.axaml:1)
 
 ## Bindings
 
 - line 17: Picker.AutomationProperties.Name = Binding `$parent[local:ColorPickerView].Label` -> `P:PressToShape.App.Views.Editor.ColorPickerView.Label` (verified), source $parent[local:ColorPickerView]
 - line 18: HexBox.Color = Binding `#Picker.Color` -> `P:Avalonia.Controls.ColorView.Color` (verified), source ElementName=Picker
-- line 20: NoneButton.IsVisible = Binding `$parent[local:ColorPickerView].ShowNone` -> `P:PressToShape.App.Views.Editor.ColorPickerView.ShowNone` (verified), source $parent[local:ColorPickerView]
 - line 25: ItemsControl.ItemsSource = Binding `RecentColors` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.RecentColors` (verified)
 - line 33: Border.Background = Binding `.` -> unresolved: x:DataType coreShapes:Color, converter x:Static local:CoreColorBrushConverter.Instance
 

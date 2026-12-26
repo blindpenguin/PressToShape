@@ -1,12 +1,35 @@
 using System;
 using Avalonia.Platform.Storage;
 using PressToShape.App.Services;
+using PressToShape.Core.IO;
 using Xunit;
 
 namespace PressToShape.App.Tests;
 
 public class AvaloniaFileDialogsTests
 {
+    [Theory]
+    [InlineData(true, "plan")]
+    [InlineData(false, "plan.gpl")]
+    public void BuildPaletteSaveOptions_SuggestsAnEndingOnlyWithoutPaths(bool hasPaths, string expected)
+    {
+        var gpl = new FilePickerFileType("GPL") { Patterns = ["*.gpl"] };
+        var hex = new FilePickerFileType("HEX") { Patterns = ["*.hex"] };
+
+        var options = AvaloniaFileDialogs.BuildPaletteSaveOptions("Export", "plan", hasPaths, gpl, hex);
+
+        Assert.Equal(expected, options.SuggestedFileName);
+        Assert.Null(options.DefaultExtension);
+        Assert.Equal([gpl, hex], options.FileTypeChoices!);
+    }
+
+    [Theory]
+    [InlineData("*.gpl", PaletteFormat.Gpl)]
+    [InlineData("*.hex", PaletteFormat.Hex)]
+    [InlineData("*", null)]
+    public void FormatOf_FileType_GivesItsFormat(string pattern, PaletteFormat? expected) =>
+        Assert.Equal(expected, AvaloniaFileDialogs.FormatOf(new FilePickerFileType("Type") { Patterns = [pattern] }));
+
     [Fact]
     public void ChooseReference_WithALocalPath_ReturnsThePathAndDoesNotRegister()
     {

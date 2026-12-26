@@ -43,6 +43,8 @@ public partial class PropertiesView : UserControl
         CanvasFocus.RestoreAfterFlyout(FillSwatchButton);
     }
 
+    private void OnPaletteMenuClosed(object? sender, System.EventArgs e) => CanvasFocus.RestoreAfterFlyout(PaletteMenuButton);
+
     private void OnFillCloseRequested(object? sender, System.EventArgs e) => FillSwatchButton.Flyout?.Hide();
 
     private void OnFillNoneClick(object? sender, RoutedEventArgs e) => Properties?.Fill.ToggleNone();

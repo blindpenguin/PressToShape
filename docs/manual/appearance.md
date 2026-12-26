@@ -34,6 +34,11 @@ A checkerboard behind a color means that it is partly or fully transparent.
 
 The **Palette** belongs to the document. **Add to palette** keeps the current color. Click a swatch to use it as fill, or `Shift`+click to use it as stroke.
 
+The **Palette options** button under the **Palette** label has two commands:
+
+- **Import palette…** reads a GIMP palette (`.gpl`) or a list of hex colors (`.hex`), for example one downloaded from [Lospec](https://lospec.com/palette-list). If the palette already has swatches, choose **Add** to keep them and add the new colors, or **Replace** to use only the colors of the file. A file with more than 256 colors, or with a line that is not a color, is not imported.
+- **Export palette…** saves the swatches as `.gpl` or `.hex`. The ending of the file name decides the format. GPL has no transparency, so transparent colors become opaque there; HEX keeps it. On a tablet the suggested name ends in `.gpl`: change it to `.hex` to get a hex list.
+
 ## Eyedropper
 
 Choose the Eyedropper (`I`) and click a shape to give the selection its fill color. `Shift`+click sets the stroke instead. `Ctrl`+click takes the whole gradient of a shape.

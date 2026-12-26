@@ -56,6 +56,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _files = new DocumentFileService(State, _session, Recent, services.Files, services.Dialogs, services.Messages, localizer, TextMeasurer, FitToWindow, services.NewDocumentDialogs,
             () => Canvas!.CommitTextEditCommand.Execute(null),
             services.ExportDialogs is null ? null : new ExportServices(services.ExportDialogs, services.DocumentExporter ?? new DocumentExporter(TextMeasurer), services.Settings));
+        _paletteFiles = new PaletteFileService(State, services.Files, services.Dialogs, services.Messages, localizer,
+            () => _files.SuggestedName(string.Empty), () => Canvas!.CommitTextEditCommand.Execute(null));
         Autosave = new AutosavePreferences(services.Settings);
         _recovery = services.Recovery;
         _recoveryDialogs = services.RecoveryDialogs;
@@ -132,7 +134,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             RemoveFromMaskCommand,
             ReleaseMaskCommand);
 
-        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks, MaskCommands);
+        Inspector = new InspectorViewModel(State, localizer, Editor, Objects, LayerEditing, PathCommands, TextMeasurer, services.FontCatalog ?? new AvaloniaFontCatalog(), LiveShapes, ObjectCommands, Generators, Mirrors, Masks, MaskCommands,
+            new PaletteMenuCommands(ImportPaletteCommand, ExportPaletteCommand));
         Toolbox = new ToolboxViewModel(State, localizer, new SwatchesViewModel(Inspector.Properties));
         FileCommands = new FileMenuCommands(
             NewCommand,
@@ -359,6 +362,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
                 // A layer may have been locked or hidden, and shapes may have come or gone.
                 NotifyPasteCommands();
                 SelectAllCommand.NotifyCanExecuteChanged();
+                ExportPaletteCommand.NotifyCanExecuteChanged();
                 NotifyObjectCommands();
                 LayerCommands.NotifyCanExecuteChanged();
                 break;

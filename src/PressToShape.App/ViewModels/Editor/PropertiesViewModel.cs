@@ -54,7 +54,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         GeneratorEditor? generators = null,
         MirrorEditor? mirrors = null,
         MaskEditor? masks = null,
-        MaskMenuCommands? maskCommands = null)
+        MaskMenuCommands? maskCommands = null,
+        PaletteMenuCommands? paletteCommands = null)
         : base(localizer)
     {
         _liveShapes = liveShapes;
@@ -98,7 +99,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             () => CommitColor(HistoryStepType.ChangeStroke, ColorPickTarget.Stroke),
             color => SetColorNow(HistoryStepType.ChangeStroke, color, appearance => appearance with { Stroke = color }));
 
-        Palette = new PaletteViewModel(_state, Fill, Stroke);
+        Palette = new PaletteViewModel(_state, Fill, Stroke, paletteCommands);
         Gradient = new GradientViewModel(_state, localizer);
 
         Generator = generators is null ? null : new GeneratorPanelViewModel(_state, generators, localizer);

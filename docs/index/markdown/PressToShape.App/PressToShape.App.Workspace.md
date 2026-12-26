@@ -574,7 +574,7 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-488`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-489`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
@@ -595,6 +595,9 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - `public Task<bool> SaveAsAsync()` - Asks for a file and saves to it. Returns whether the document was saved (false if cancelled or failed).
 - `public Task SaveCopyAsync()` - Asks for a file and writes the document to it. The document does not become connected to that file.
 - `public Task ExportAsync()` - Asks what to export, then for a file, and writes the artboard to it. The document's file and unsaved state do not change.
+- `internal string SuggestedName(string extension)` - The name a new file of this drawing gets in a save dialog, with the given ending.
+- `internal string FileName(string path)` - _(no documentation)_
+- `internal bool IsFileFailure(Exception ex)` - _(no documentation)_
 
 **Relationships**
 
@@ -929,6 +932,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
 - Injected into `PressToShape.App.Workspace.NodeEditor`
 - Injected into `PressToShape.App.Workspace.ObjectEditor`
+- Injected into `PressToShape.App.Workspace.PaletteFileService`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 - Injected into `PressToShape.App.Workspace.SelectionEditor`
 - Injected into `PressToShape.App.Workspace.SimplifySession`
@@ -1265,7 +1269,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-136`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-137`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1867,6 +1871,28 @@ The paint of a shape that the gradient controls and the Gradient tool work on.
 
 - `public Fill` - _(no documentation)_
 - `public Stroke` - _(no documentation)_
+
+## PaletteFileService (class)
+
+`internal sealed class PaletteFileService`
+
+Source: `src/PressToShape.App/Workspace/PaletteFileService.cs:12-171`
+
+Imports a palette file into the swatches of the drawing and exports the swatches to a file.
+
+**Members**
+
+- `public PaletteFileService(EditorState state, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, Func<string> suggestedName, Action? finishEditing = null)` - _(no documentation)_
+- `public Task ImportAsync()` - Lets the user pick a palette file and puts its colors into the swatches, as one undo step.
+- `public Task ExportAsync()` - Lets the user choose a file and writes the swatches to it. The drawing does not change.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IFileStore`
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 
 ## PanelPreferences (class)
 

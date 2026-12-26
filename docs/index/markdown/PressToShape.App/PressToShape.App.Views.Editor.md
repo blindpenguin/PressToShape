@@ -69,7 +69,7 @@ _(no documentation)_
 
 `public partial class ColorPickerView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:16-110`
+Source: `src/PressToShape.App/Views/Editor/ColorPickerView.axaml.cs:16-101`
 
 The content of a fill or stroke picker flyout. The host calls PressToShape.App.Views.Editor.ColorPickerView.Open and PressToShape.App.Views.Editor.ColorPickerView.Close with the flyout and hides it on PressToShape.App.Views.Editor.ColorPickerView.CloseRequested. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel and its color fields.
 
@@ -78,13 +78,11 @@ The content of a fill or stroke picker flyout. The host calls PressToShape.App.V
 - `internal ColorView Picker` _(generated)_ - _(no documentation)_
 - `internal HexColorBox HexBox` _(generated)_ - _(no documentation)_
 - `internal Button NoneButton` _(generated)_ - _(no documentation)_
-- `public StyledProperty<bool> ShowNoneProperty` - _(no documentation)_
 - `public StyledProperty<string> LabelProperty` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `public ColorPickerView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `public EventHandler? CloseRequested` - Raised when the flyout must be hidden before the next action.
 - `public bool IsStroke { get; set; }` - Whether the picker edits the stroke. Otherwise it edits the fill.
-- `public bool ShowNone { get; set; }` - Whether the picker offers "None". The Properties panel has a check box for it instead.
 - `public string Label { get; set; }` - The accessible name of the color view.
 - `public void Open()` - The flyout opened: shows the color of the field and begins the edit.
 - `public void Close()` - The flyout closed: takes a typed color and ends the edit.
@@ -353,7 +351,7 @@ The brush of a swatch for a color or a gradient.
 
 `public partial class PropertiesView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:14-102`
+Source: `src/PressToShape.App/Views/Editor/PropertiesView.axaml.cs:14-104`
 
 The Properties tab. The code-behind only forwards: the number fields (shared with the contextual bar of the tablet layout), the pickers' open and close (see PressToShape.App.Views.Editor.ColorPickerView), the palette swatches (with the Shift state), and the opacity slider's drag. Every decision is in PressToShape.App.ViewModels.Editor.PropertiesViewModel.
 
@@ -364,6 +362,7 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
+- `internal Button PaletteMenuButton` _(generated)_ - _(no documentation)_
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `internal Button MaskButton` _(generated)_ - _(no documentation)_

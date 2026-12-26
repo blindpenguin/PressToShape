@@ -170,6 +170,65 @@ _(no documentation)_
 - `public double? OutY { get; set; }` - _(no documentation)_
 - `public string? Type { get; set; }` - _(no documentation)_
 
+## PaletteFile (class)
+
+`public static class PaletteFile`
+
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:47-161`
+
+Reads and writes palette files. The content of a file is untrusted: PressToShape.Core.IO.PaletteFile.Read returns an error for bad content.
+
+**Members**
+
+- `public int MaxBytes` - The largest content PressToShape.Core.IO.PaletteFile.Read accepts, in bytes.
+- `public int MaxColors` - The most distinct colors a file may have.
+- `public PaletteReadResult Read(ReadOnlySpan<byte> bytes)` - Reads a palette. The format is taken from the content: a first line GIMP Palette means GPL, anything else is HEX. A color that appears twice is kept once.
+- `public byte[] Write(IReadOnlyList<Color> colors, PaletteFormat format, string name)` - Writes a palette as UTF-8 with LF line ends. GPL drops alpha; HEX writes it for colors that are not opaque.
+
+## PaletteFormat (enum)
+
+`public enum PaletteFormat`
+
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:12-19`
+
+The formats of a palette file.
+
+**Members**
+
+- `public Gpl` - The GIMP palette text format (.gpl). It has no alpha.
+- `public Hex` - One color per line as rrggbb or rrggbbaa (.hex).
+
+## PaletteReadError (enum)
+
+`public enum PaletteReadError`
+
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:22-38`
+
+Why a palette file was refused.
+
+**Members**
+
+- `public None` - The file was read.
+- `public TooLarge` - The content is larger than PressToShape.Core.IO.PaletteFile.MaxBytes.
+- `public BadLine` - A line is not a color.
+- `public NoColors` - The file has no colors.
+- `public TooManyColors` - The file has more than PressToShape.Core.IO.PaletteFile.MaxColors distinct colors.
+
+## PaletteReadResult (record)
+
+`public sealed record PaletteReadResult : IEquatable<PaletteReadResult>`
+
+Source: `src/PressToShape.Core/IO/PaletteFile.cs:44-44`
+
+The outcome of PressToShape.Core.IO.PaletteFile.Read.
+
+**Members**
+
+- `public PaletteReadResult(ImmutableArray<Color> Colors, PaletteReadError Error, int Line = 0)` - The outcome of PressToShape.Core.IO.PaletteFile.Read.
+- `public ImmutableArray<Color> Colors { get; init; }` - The distinct colors in file order. Empty if the file was refused.
+- `public PaletteReadError Error { get; init; }` - Why the file was refused, or PressToShape.Core.IO.PaletteReadError.None.
+- `public int Line { get; init; }` - The line that is not a color, counted from 1. 0 for any other outcome.
+
 ## ProjectFile (class)
 
 `public partial static class ProjectFile`

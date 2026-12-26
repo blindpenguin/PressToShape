@@ -237,12 +237,14 @@ _(no documentation)_
 
 `public class AvaloniaFileDialogsTests`
 
-Source: `tests/PressToShape.App.Tests/AvaloniaFileDialogsTests.cs:8-80`
+Source: `tests/PressToShape.App.Tests/AvaloniaFileDialogsTests.cs:9-103`
 
 _(no documentation)_
 
 **Members**
 
+- `public void BuildPaletteSaveOptions_SuggestsAnEndingOnlyWithoutPaths(bool hasPaths, string expected)` - _(no documentation)_
+- `public void FormatOf_FileType_GivesItsFormat(string pattern, PaletteFormat? expected)` - _(no documentation)_
 - `public void ChooseReference_WithALocalPath_ReturnsThePathAndDoesNotRegister()` - _(no documentation)_
 - `public void ChooseReference_WithoutAPath_RegistersAndReturnsTheReference()` - _(no documentation)_
 - `public void ChooseReference_WithoutAPathAndWithoutRegistry_ReturnsNull()` - _(no documentation)_
@@ -1815,6 +1817,18 @@ _(no documentation)_
 - `public void ConvertBack_SixDigits_IsOpaque()` - _(no documentation)_
 - `public void ConvertBack_InvalidText_IsNotAColor(string text)` - _(no documentation)_
 
+## ColorPickerPopupTests (class)
+
+`public class ColorPickerPopupTests`
+
+Source: `tests/PressToShape.App.Tests/ColorPickerPopupTests.cs:14-52`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Popup_FromTheToolColumnAndFromProperties_IsTheSame(string square, string row)` - _(no documentation)_
+
 ## CommandRunnerTests (class)
 
 `public sealed class CommandRunnerTests`
@@ -3235,7 +3249,7 @@ _(no documentation)_
 
 `internal sealed class FakeExportDialogs : IExportDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:111-130`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:125-144`
 
 Chooses a format in the export dialog and confirms it, or cancels.
 
@@ -3255,7 +3269,7 @@ Chooses a format in the export dialog and confirms it, or cancels.
 
 `internal sealed class FakeFileDialogs : IFileDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-108`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-122`
 
 Returns queued answers instead of showing pickers, and records what it was asked.
 
@@ -3276,6 +3290,11 @@ Returns queued answers instead of showing pickers, and records what it was asked
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - _(no documentation)_
 - `public List<ExportFormat> AskedFormats { get; }` - _(no documentation)_
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - _(no documentation)_
+- `public Queue<string?> PaletteOpenAnswers { get; }` - _(no documentation)_
+- `public Queue<PickedPaletteTarget?> PaletteSaveAnswers { get; }` - _(no documentation)_
+- `public List<string> SuggestedPaletteNames { get; }` - _(no documentation)_
+- `public Task<string?> PickPaletteToOpenAsync()` - _(no documentation)_
+- `public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)` - _(no documentation)_
 
 **Relationships**
 
@@ -3322,7 +3341,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:133-168`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-192`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3337,6 +3356,9 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - `public OverwriteChoice OverwriteAnswer { get; set; }` - _(no documentation)_
 - `public List<string> OverwriteQuestions { get; }` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
+- `public PaletteImportChoice PaletteAnswer { get; set; }` - _(no documentation)_
+- `public int PaletteQuestionCount { get; private set; }` - _(no documentation)_
+- `public Task<PaletteImportChoice> AskPaletteImportAsync()` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -3414,7 +3436,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:213-254`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:237-278`
 
 A settings window that stays open until the test closes it.
 
@@ -4908,7 +4930,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:171-185`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:195-209`
 
 Settings kept in memory.
 
@@ -5088,7 +5110,7 @@ _(no documentation)_
 
 `public class MessageDialogViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-112`
+Source: `tests/PressToShape.App.Tests/MessageDialogViewModelTests.cs:10-128`
 
 _(no documentation)_
 
@@ -5096,6 +5118,7 @@ _(no documentation)_
 
 - `public void ForUnsavedChanges_HasSaveDontSaveAndCancelInThatOrder()` - _(no documentation)_
 - `public void ForUnsavedChanges_SaveIsTheDefaultAndCancelIsTheEscapeButton()` - _(no documentation)_
+- `public void ForPaletteImport_AddIsTheDefaultAndCancelClosesTheDialog(bool escapeCancels)` - _(no documentation)_
 - `public void ForUnsavedChanges_MessageNamesTheDocument()` - _(no documentation)_
 - `public void ForUnsavedChanges_UsesTheCurrentLanguage()` - _(no documentation)_
 - `public void ChoosingAButton_RaisesCloseRequestedWithItsResult(int index)` - _(no documentation)_
@@ -5719,6 +5742,44 @@ _(no documentation)_
 - `public Task ShowError_ShowsTheMessage_AndCompletesWhenOkIsChosen()` - _(no documentation)_
 - `public Task AQuestionAfterAnError_WaitsForTheError()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## PaletteCommandsTests (class)
+
+`public class PaletteCommandsTests`
+
+Source: `tests/PressToShape.App.Tests/PaletteCommandsTests.cs:10-35`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ExportPalette_FollowsThePalette(bool tablet)` - _(no documentation)_
+
+## PaletteFileServiceTests (class)
+
+`public class PaletteFileServiceTests`
+
+Source: `tests/PressToShape.App.Tests/PaletteFileServiceTests.cs:16-255`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task ImportAsync_EmptyPalette_SetsColorsWithoutAsking()` - _(no documentation)_
+- `public Task ImportAsync_PaletteNotEmpty_FollowsTheAnswer(int choice, string expected)` - _(no documentation)_
+- `public Task ImportAsync_Replace_IsOneUndoStep()` - _(no documentation)_
+- `public Task ImportAsync_NothingNew_RecordsNoStep()` - _(no documentation)_
+- `public Task ImportAsync_BadFile_ShowsWhyAndChangesNothing(string content, string message)` - _(no documentation)_
+- `public Task ImportAsync_TooManyColors_ShowsTheLimit()` - _(no documentation)_
+- `public Task ImportAsync_TooLargeFile_ShowsWhy()` - _(no documentation)_
+- `public Task ImportAsync_ReadFails_ShowsWhyAndReleases()` - _(no documentation)_
+- `public Task ImportAsync_Cancelled_DoesNothing()` - _(no documentation)_
+- `public Task ImportAsync_PickerThrows_ShowsAMessage()` - _(no documentation)_
+- `public Task ExportAsync_Target_WritesTheMatchingFormat(string picked, PaletteFormat? chosen, string written, bool gpl)` - _(no documentation)_
+- `public Task ExportAsync_Gpl_IsNamedAfterTheFile()` - _(no documentation)_
+- `public Task ExportAsync_DoesNotChangeTheDrawing()` - _(no documentation)_
+- `public Task ExportAsync_WriteFails_ShowsAMessage()` - _(no documentation)_
+- `public Task ExportAsync_EmptyPalette_AsksForNoFile()` - _(no documentation)_
 
 ## PaletteViewModelTests (class)
 
@@ -6440,6 +6501,18 @@ _(no documentation)_
 - `public void NodeSection_InTheTouchLayout_HasButtonsOfAtLeast48()` - _(no documentation)_
 - `public void NodeSection_CanBeCollapsed()` - _(no documentation)_
 - `public void NodeSection_InANarrowPanel_WrapsTheButtonsInsteadOfOverflowing()` - _(no documentation)_
+
+## PropertiesViewPaletteMenuTests (class)
+
+`public class PropertiesViewPaletteMenuTests`
+
+Source: `tests/PressToShape.App.Tests/PropertiesViewPaletteMenuTests.cs:13-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PaletteButton_OpensImportAndExport(bool touch, double size)` - _(no documentation)_
 
 ## PropertiesViewPathOperationsTests (class)
 
@@ -8059,7 +8132,7 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:188-210`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:212-234`
 
 Creates the file services of the shell from fakes.
 

@@ -38,6 +38,14 @@ internal sealed class OverlayMessageDialogs : IMessageDialogs
         return (OverwriteChoice)(result ?? dialog.CancelResult);
     }
 
+    public async Task<PaletteImportChoice> AskPaletteImportAsync()
+    {
+        var dialog = MessageDialogViewModel.ForPaletteImport(_localizer, escapeCancels: false);
+        var result = await _host.ShowAsync(dialog);
+
+        return (PaletteImportChoice)(result ?? dialog.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await _host.ShowAsync(MessageDialogViewModel.ForError(_localizer, message, escapeCancels: false));

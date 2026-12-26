@@ -2115,3 +2115,45 @@ msgstr "Breitfeder"
 
 msgid "Nib angle"
 msgstr "Federwinkel"
+
+msgid "Import palette"
+msgstr "Palette importieren"
+
+msgid "Export palette"
+msgstr "Palette exportieren"
+
+msgid "Palette files"
+msgstr "Palettendateien"
+
+msgid "GIMP palette"
+msgstr "GIMP-Palette"
+
+msgid "HEX color list"
+msgstr "HEX-Farbliste"
+
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgid "The drawing already has swatches. Add the new colors to them, or replace them?"
+msgstr "Die Zeichnung hat schon Farbfelder. Die neuen Farben hinzufügen oder die Farbfelder ersetzen?"
+
+msgid "Line {0} is not a color."
+msgstr "Zeile {0} ist keine Farbe."
+
+msgid "The file has no colors."
+msgstr "Die Datei enthält keine Farben."
+
+msgid "The file has more than {0} colors."
+msgstr "Die Datei enthält mehr als {0} Farben."
+
+msgid "Could not import “{0}”. {1}"
+msgstr "„{0}“ konnte nicht importiert werden. {1}"
+
+msgid "Palette options"
+msgstr "Palettenoptionen"
+
+msgid "Import palette…"
+msgstr "Palette importieren…"
+
+msgid "Export palette…"
+msgstr "Palette exportieren…"
