@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
@@ -14,7 +14,7 @@ namespace PressToShape.Android;
 [Activity(
     Label = "PressToShape",
     Theme = "@style/MyTheme.NoActionBar",
-    Icon = "@drawable/icon",
+    Icon = "@mipmap/ic_launcher",
     MainLauncher = true,
     Exported = true,
     // One activity: a share goes to the drawing that is open, not to a second copy of the app.
