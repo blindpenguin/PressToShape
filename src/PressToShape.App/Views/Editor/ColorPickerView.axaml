@@ -17,7 +17,7 @@
                    ColorChanged="OnColorChanged" AutomationProperties.Name="{Binding $parent[local:ColorPickerView].Label}" />
         <controls:HexColorBox x:Name="HexBox" Color="{Binding #Picker.Color, Mode=TwoWay}" AutomationProperties.Name="{loc:T 'Hex color'}" />
         <StackPanel Orientation="Horizontal" Spacing="6">
-            <Button x:Name="NoneButton" Content="{loc:T 'None'}" Click="OnNoneClick" IsVisible="{Binding $parent[local:ColorPickerView].ShowNone}" />
+            <Button x:Name="NoneButton" Content="{loc:T 'None'}" Click="OnNoneClick" />
             <Button Content="{loc:T 'Add to palette'}" Click="OnAddToPaletteClick" />
             <Button Content="{loc:T 'Pick from canvas'}" Click="OnPickClick" />
         </StackPanel>

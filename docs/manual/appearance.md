@@ -26,9 +26,9 @@ A group, mirror, generator or mask group has no single look to copy: double-clic
 
 ## Colors
 
-Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, or use **Pick from canvas**.
+Click the **Fill** or **Stroke** swatch to open the color picker. You can type a hex value (`#RRGGBB`, or `#RRGGBBAA` with transparency) in the field below the picker, reuse one of the **Recent colors**, use **Pick from canvas**, or choose **None**.
 
-On the desktop, the two squares below the tools show the same fill and stroke: the filled square is the fill, the ring is the stroke, and `?` means that the selected shapes differ. Click one to open the same color picker, which there also has a **None** button. **Swap fill and stroke** exchanges the two, and **Reset colors** brings back the colors the app starts with; both leave the stroke width as it is.
+On the desktop, the two squares below the tools show the same fill and stroke: the filled square is the fill, the ring is the stroke, and `?` means that the selected shapes differ. Click one to open the same color picker. **Swap fill and stroke** exchanges the two, and **Reset colors** brings back the colors the app starts with; both leave the stroke width as it is.
 
 A checkerboard behind a color means that it is partly or fully transparent.
 

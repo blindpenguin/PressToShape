@@ -15,8 +15,6 @@ namespace PressToShape.App.Views.Editor;
 /// </summary>
 public partial class ColorPickerView : UserControl
 {
-    public static readonly StyledProperty<bool> ShowNoneProperty = AvaloniaProperty.Register<ColorPickerView, bool>(nameof(ShowNone));
-
     public static readonly StyledProperty<string> LabelProperty = AvaloniaProperty.Register<ColorPickerView, string>(nameof(Label), string.Empty);
 
     // Kept from Open: a closed flyout takes its content out of the tree, and with it the data context, before the host is told.
@@ -36,13 +34,6 @@ public partial class ColorPickerView : UserControl
 
     /// <summary>Whether the picker edits the stroke. Otherwise it edits the fill.</summary>
     public bool IsStroke { get; set; }
-
-    /// <summary>Whether the picker offers "None". The Properties panel has a check box for it instead.</summary>
-    public bool ShowNone
-    {
-        get => GetValue(ShowNoneProperty);
-        set => SetValue(ShowNoneProperty, value);
-    }
 
     /// <summary>The accessible name of the color view.</summary>
     public string Label

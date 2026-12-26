@@ -32,7 +32,8 @@
         <Style Selector="Button.swatchSquare:disabled">
             <Setter Property="Opacity" Value="0.4" />
         </Style>
-        <Style Selector="Button.swatchSquare Border">
+        <!-- Direct children only: a wider selector also reaches the borders of the color picker that the square opens. -->
+        <Style Selector="Button.swatchSquare > Panel > Border">
             <Setter Property="CornerRadius" Value="3" />
         </Style>
     </UserControl.Styles>
@@ -44,7 +45,7 @@
                 ToolTip.Tip="{loc:T 'Stroke color'}" AutomationProperties.Name="{loc:T 'Stroke color'}">
             <Button.Flyout>
                 <Flyout Placement="RightEdgeAlignedBottom" Opened="OnStrokeFlyoutOpened" Closed="OnStrokeFlyoutClosed">
-                    <editor:ColorPickerView x:Name="StrokePicker" IsStroke="True" ShowNone="True" Label="{loc:T 'Stroke color'}"
+                    <editor:ColorPickerView x:Name="StrokePicker" IsStroke="True" Label="{loc:T 'Stroke color'}"
                                             DataContext="{Binding Properties}" CloseRequested="OnStrokeCloseRequested" />
                 </Flyout>
             </Button.Flyout>
@@ -63,7 +64,7 @@
                 ToolTip.Tip="{loc:T 'Fill color'}" AutomationProperties.Name="{loc:T 'Fill color'}">
             <Button.Flyout>
                 <Flyout Placement="RightEdgeAlignedBottom" Opened="OnFillFlyoutOpened" Closed="OnFillFlyoutClosed">
-                    <editor:ColorPickerView x:Name="FillPicker" ShowNone="True" Label="{loc:T 'Fill color'}"
+                    <editor:ColorPickerView x:Name="FillPicker" Label="{loc:T 'Fill color'}"
                                             DataContext="{Binding Properties}" CloseRequested="OnFillCloseRequested" />
                 </Flyout>
             </Button.Flyout>
