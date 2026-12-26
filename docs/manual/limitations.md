@@ -1,10 +1,10 @@
 # Current limitations
 
-PressToShape is in development. These are things you might expect that are not there yet. Some appear in the menus but are greyed out.
+PressToShape is in development. These are things you might expect that are not there yet.
 
 ## Drawing and editing
 
-- No freehand pencil or brush, and no pen pressure.
+- Pen pressure works only in the filled outline of the [Brush](drawing.md). The Brush does not snap.
 - No star, polygon, arc or spiral tools.
 - No eraser, knife or scissors.
 - No skew, and no rotating or scaling around a point you choose.
@@ -18,7 +18,6 @@ PressToShape is in development. These are things you might expect that are not t
 
 ## Paths
 
-- A stroke cannot be turned into a path, and a path cannot be simplified.
 - No offset path and no tracing of pictures.
 
 ## Text

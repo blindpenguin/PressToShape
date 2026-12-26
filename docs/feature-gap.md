@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Status: **first draft** (2026-11-15), updated 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, Document Settings, dashed strokes, Stroke to Path and Simplify, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
+Status: **first draft** (2026-11-15), updated 2026-12-26 for image import, the ZIP project file, the tablet gallery and the tablet actions panel, 2026-12-25 for the freehand brush, the Export dialog, copy and paste of appearance, stroke caps and joins and the removal of the controls that did nothing, Document Settings, dashed strokes, Stroke to Path and Simplify, 2026-12-24 for mirrors and masks, 2026-12-19 for autosave and crash recovery, 2026-12-02 for Rotate 90°, flip, align and distribute, 2026-11-18 for text (point and area text, formatting, SVG export, Convert to Outlines), for ruler guides and smart guides, and for the grid, snapping to the grid and to objects and the Show Rulers switch, and 2026-11-17 for groups, arrange, lock and hide, the object list, the ring context menu, the path model with the Pen tool, the Node and Direct Select tools, rounded corners on rectangles, layer management, compound paths with the boolean operations, and Convert Object to Path and Reverse Direction. Based on the code and the steering docs, not on a user survey. It is a planning aid, not a commitment. Scope decisions are in `.spec-workflow/steering/product.md`.
 
 Columns:
 - **Done**: works in the app now.
@@ -10,7 +10,7 @@ Columns:
 
 ## Summary
 
-The shell, the canvas, rectangles, ellipses and paths drawn with the Pen, selection and transform, node editing, appearance, undo and redo, groups and arrange, lock and hide, the object list, layer management, boolean operations, combine and break apart, convert to path and reverse direction, the grid and snapping, ruler guides and smart guides, the freehand brush, and file save, load and export (PNG, JPEG, WebP, SVG, PDF) work. All MVP features are built; the tablet still has open device checks. Of the larger items planned after the MVP, effects, the assets panel and SVG import are missing.
+The shell, the canvas, rectangles, ellipses and paths drawn with the Pen, selection and transform, node editing, appearance, undo and redo, groups and arrange, lock and hide, the object list, layer management, boolean operations, combine and break apart, convert to path and reverse direction, the grid and snapping, ruler guides and smart guides, the freehand brush, image import, the tablet gallery, and file save, load and export (PNG, JPEG, WebP, SVG, PDF) work. All MVP features are built; the tablet still has open device checks. Of the larger items planned after the MVP, effects, the assets panel and SVG import are missing.
 
 The structural base is in place: **`PathShape`** (line and cubic bezier segments, open or closed, non-zero or even-odd fill) keeps the box and rotation of every other shape and stores its nodes as fractions of the box, so move, resize, rotate, groups and arrange work on it unchanged. A path can have several sub-paths (compound paths), which is what the boolean operations, Combine and Break Apart produce. Text, masks and SVG import build on it.
 
@@ -41,7 +41,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Cut, copy, paste, paste in place, duplicate, delete | Done | MVP |
 | Rotate 90° and flip | Done: Object menu, toolbar and the Transform section of the Properties tab (also on the tablet); a selection turns or mirrors as one unit; `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+H` on the desktop; text is not mirrored | MVP |
 | Edit path nodes, handles, add and delete nodes | Done: Pen adds and continues, the node tools move, convert (corner, smooth, symmetric) and delete nodes, rectangles and ellipses become paths on the first edit | MVP |
-| Mirror (live symmetry) | Done: a mirror keeps its source shapes and reflects them across one or two draggable axes at any angle; halves join on the axis or are copied; draw and edit inside it, Expand or Release it; Mirror at Center for symmetric pairs, Mirror menu, toolbar button, Properties tab, tablet overflow menu | Unplanned |
+| Mirror (live symmetry) | Done: a mirror keeps its source shapes and reflects them across one or two draggable axes at any angle; halves join on the axis or are copied; draw and edit inside it, Expand or Release it; Mirror at Center for symmetric pairs, Mirror menu, toolbar button, Properties tab, tablet actions panel | Unplanned |
 | Skew / shear | Missing | Unplanned |
 | Scale and rotate around a chosen origin | Missing | Unplanned |
 | Select same fill or stroke, select by type | Missing | Unplanned |
@@ -64,7 +64,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Effects: blur, drop shadow, filters | Missing | After MVP |
 | Multiple fills and strokes per object | Missing | Unplanned |
 | Markers (arrowheads) | Missing | Unplanned |
-| Copy and paste appearance | Done (desktop, Edit menu) | Unplanned |
+| Copy and paste appearance | Done (desktop Edit menu, tablet actions panel) | Unplanned |
 | Style presets | Missing | Unplanned |
 
 ## 4. Layers and organization
@@ -78,7 +78,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Lock and hide single objects, Show All and Unlock All | Done | MVP |
 | Object names, an object list / outline (rename, expand, drag to reorder within a group) | Done | Unplanned |
 | Move objects between layers (drag onto a layer row, or Layer menu: Move Selection to the layer above or below) | Done | Unplanned |
-| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit. Also clip groups (Clip to Bottom Shape): the bottom object is drawn and clips the ones above it, its outline on top, for shadows and highlights that follow a shape. Object > Mask menu, Properties tab, tablet overflow menu; saved and exported to SVG. A gradient as opacity mask gives a soft fade; no layer masks | After MVP |
+| Clipping masks, opacity masks | Done: a mask group whose topmost object clips the others or fades them by its brightness; invert, move the content without the mask, add and remove content, release; enter it to edit. Also clip groups (Clip to Bottom Shape): the bottom object is drawn and clips the ones above it, its outline on top, for shadows and highlights that follow a shape. Object > Mask menu, Properties tab, tablet actions panel; saved and exported to SVG. A gradient as opacity mask gives a soft fade; no layer masks | After MVP |
 | Symbols and reusable assets | Missing | After MVP |
 
 ## 5. Canvas and precision
@@ -132,14 +132,15 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | Undo, redo, named history panel | Done | MVP |
 | New, open, save, save as, recent files | Done | MVP |
 | New document dialog (start screen) | Done: shown at start and for New; presets (paper, screen, square, device), custom size in px, mm or in, portrait or landscape, Open file… and the recent files | Unplanned |
-| Recent files that survive a restart on Android | Missing: the list lives in memory while the app runs, because picker file references do not survive a restart (would need persistable URI permissions) | Unplanned |
+| Drawing gallery (tablet) | Done: the start screen; drawings are kept in the app's data folder and save themselves; New, Import, Rename, Duplicate, Save a Copy and Delete. Takes the place of recent files on the tablet | Unplanned |
 | Unsaved-changes prompt | Done | MVP |
 | Export | Done: one Export dialog with preview for PNG, JPEG, WebP, SVG and PDF of the artboard | MVP |
-| Autosave and crash recovery | Done: a private recovery copy of unsaved work, offered at the next start, with a switch in General settings. Not yet checked on the tablet | Unplanned (principle 5: "no lost work") |
+| Autosave and crash recovery | Done: on desktop a private recovery copy of unsaved work, offered at the next start, with a switch in General settings; on the tablet drawings save themselves into the gallery (autosave checked on the device) | Unplanned (principle 5: "no lost work") |
 | SVG import | Missing | After MVP |
 | Export of a selection or area | Missing | Unplanned |
-| Import of raster images (placed or linked) | Missing | Out of scope (raster editing) |
-| Preferences (settings dialog) | Done: Edit > Preferences… (desktop window) and the overflow menu (tablet, list first and then the page); categories General (language), Canvas (rulers, grid, grid spacing) and Snapping (snap and guide switches); OK, Cancel and Restore defaults per page | Unplanned |
+| Import of raster images | Done: PNG, JPEG and WebP by file picker, paste and drag and drop, on the tablet also from the gallery, a share or the camera; crop, mask and pick colors; stored inside the drawing. Not every tablet route is checked on a device yet. No linked pictures, HEIC, GIF or BMP, and no pixel editing | After MVP |
+| Project file | Done: `.p2s` is a ZIP container with the drawing and each picture as a file of its own | MVP |
+| Preferences (settings dialog) | Done: Edit > Preferences… (desktop window) and the actions panel (tablet, list first and then the page); categories General (language), Canvas (rulers, grid, grid spacing) and Snapping (snap and guide switches); OK, Cancel and Restore defaults per page | Unplanned |
 | User manual, keyboard shortcut list, about box | Done (desktop) | Unplanned |
 | Translations (English, German) | Done | Beyond the steering docs |
 
