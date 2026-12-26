@@ -30,6 +30,11 @@ internal sealed partial class CanvasAreaViewModel
         _doubleTap.Reset();
 
         // With the eyedropper a long press takes the whole paint and opens no menu.
+        if (PickHeldPaint())
+        {
+            return;
+        }
+
         if (_interaction.HasPendingPick)
         {
             _interaction.PickPendingPaint();

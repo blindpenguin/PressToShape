@@ -290,6 +290,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
     {
         IsAltHeld = alt;
+        if (inputType == InputPointerType.Pen && PenQuestion?.TakesPenPress() == true)
+        {
+            _pressClaimed = true;
+            return;
+        }
+
         _pressClaimed = ClaimsPress;
         if (_pressClaimed)
         {
@@ -426,6 +432,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         switch (step.Type)
         {
             case TouchGestureStepType.Press:
+                if (HoldsFingers)
+                {
+                    HoldFinger(step.X, step.Y);
+                    break;
+                }
+
                 if (ClaimsPress)
                 {
                     _touchClaimed = true;
@@ -436,9 +448,15 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 (_touchPressX, _touchPressY, _touchMoved) = (step.X, step.Y, false);
                 PointerPressed(step.X, step.Y, inputType: InputPointerType.Touch);
                 break;
+            case TouchGestureStepType.Move when _fingerHeld:
+                MoveFinger(step.X, step.Y);
+                break;
             case TouchGestureStepType.Move when !_touchClaimed:
                 _touchMoved |= Math.Abs(step.X - _touchPressX) > DoubleTapDetector.MaxDistance || Math.Abs(step.Y - _touchPressY) > DoubleTapDetector.MaxDistance;
                 PointerMoved(step.X, step.Y);
+                break;
+            case TouchGestureStepType.Release when _fingerHeld:
+                ReleaseFinger();
                 break;
             case TouchGestureStepType.Release when _touchClaimed:
                 _touchClaimed = false;
@@ -460,6 +478,13 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             case TouchGestureStepType.CancelPress:
                 _longPress.Cancel();
                 _doubleTap.Reset();
+                if (_fingerHeld)
+                {
+                    // Nothing was started, so there is nothing to undo.
+                    ForgetFinger();
+                    break;
+                }
+
                 if (_touchClaimed)
                 {
                     // Nothing was started, and aborting could undo a path in progress.
@@ -495,7 +520,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     // dragged something is no tap.
     private void CountTap(double screenX, double screenY)
     {
-        if (_touchMoved || _state.ActiveTool is not (Tool.Select or Tool.Node) || _state.ColorPick != ColorPickTarget.None)
+        // A double-tap with the Node tool changes a node, which only the pen does while it alone draws.
+        if (_touchMoved || _state.ActiveTool is not (Tool.Select or Tool.Node) || _state.ColorPick != ColorPickTarget.None
+            || (PenOnly && _state.ActiveTool == Tool.Node))
         {
             _doubleTap.Reset();
             return;

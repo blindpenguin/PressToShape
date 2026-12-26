@@ -12,7 +12,7 @@ namespace PressToShape.App.Tests;
 public class MenuBarViewModelTests
 {
     private static readonly string[] FileEditObjectLayerItems = ["File", "Edit", "Object", "Layer", "Path", "Generator", "Mirror", "Text", "View", "Window", "Help"];
-    private static readonly string[] NewOpenSaveSaveItems = ["New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…", "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)", "Properties", "Layers", "History", "English", "Deutsch", "Add Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel", "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides"];
+    private static readonly string[] NewOpenSaveSaveItems = ["New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…", "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)", "Properties", "Layers", "History", "English", "Deutsch", "Add Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel", "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Draw with the Pen Only"];
     private static readonly string[] AddLayerDuplicateLayerItems = ["Add Layer", "Duplicate Layer", "Delete Layer", "-", "Merge Down", "-", "Move Up", "Move Down", "-", "Move Selection"];
     private static readonly string[] EnglishDeutschItems = ["English", "Deutsch"];
     private static readonly string[] TwoP2sOneP2sItems = ["two.p2s", "one.p2s"];
@@ -540,8 +540,8 @@ public class MenuBarViewModelTests
     {
         var f = new Fixture();
 
-        // The language items, the six switches of the View menu and Window > Properties show a check state.
-        var switches = new[] { "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Properties" };
+        // The language items, the seven switches of the View menu and Window > Properties show a check state.
+        var switches = new[] { "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Draw with the Pen Only", "Properties" };
         Assert.All(
             Flatten(f.Menu.Menus).Where(i => !LanguageMenu(f).Children.Contains(i) && !switches.Contains(Clean(i.Header))),
             i => Assert.False(i.IsCheckable, i.Header));

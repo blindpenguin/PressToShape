@@ -15,6 +15,7 @@
 
             <CheckBox Classes="setting" Content="{loc:T 'Show rulers'}" IsChecked="{Binding Settings.ShowRulers}" />
             <CheckBox Classes="setting" Content="{loc:T 'Show grid'}" IsChecked="{Binding Settings.ShowGrid}" />
+            <CheckBox Classes="setting" Content="{loc:T 'Draw with the pen only'}" IsChecked="{Binding Settings.PenOnly}" />
 
             <StackPanel Spacing="4">
                 <TextBlock Classes="secondary" Text="{loc:T 'Grid spacing'}" />

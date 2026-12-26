@@ -32,6 +32,7 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
         GridSpacingField = new NumberFieldViewModel(localizer, SnapPreferences.MinSpacing, SnapPreferences.MaxSpacing, spacing => _state.Snapping.GridSpacing = spacing);
         GridSpacingField.SetValue(_state.Snapping.GridSpacing);
         _state.Snapping.Changed += OnSnappingChanged;
+        _state.Pen.Changed += (_, _) => OnPropertyChanged(nameof(PenOnly));
         _pathEditing = pathEditing;
         _images = images;
         if (images is not null)
@@ -63,6 +64,13 @@ internal sealed partial class StatusBarViewModel : LocalizedViewModel
 
     /// <summary>The translated text shown while <see cref="IsBusy"/>.</summary>
     public string BusyText => Localizer.T("Working…");
+
+    /// <summary>Whether only the pen draws.</summary>
+    public bool PenOnly
+    {
+        get => _state.Pen.PenOnly;
+        set => _state.Pen.PenOnly = value;
+    }
 
     /// <summary>Whether the grid is shown. Setting it changes the user setting, so the menu and the other status bar follow.</summary>
     public bool ShowGrid

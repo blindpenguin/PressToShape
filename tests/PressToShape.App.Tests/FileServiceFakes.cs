@@ -164,6 +164,16 @@ internal sealed class FakeMessageDialogs : IMessageDialogs
         return AskFailure is null ? Task.FromResult(Answer) : Task.FromException<UnsavedChoice>(AskFailure);
     }
 
+    public PenOnlyChoice PenOnlyAnswer { get; set; } = PenOnlyChoice.Dismissed;
+
+    public int PenOnlyQuestions { get; private set; }
+
+    public Task<PenOnlyChoice> AskPenOnlyAsync()
+    {
+        PenOnlyQuestions++;
+        return Task.FromResult(PenOnlyAnswer);
+    }
+
     public OverwriteChoice OverwriteAnswer { get; set; } = OverwriteChoice.Cancel;
 
     public List<string> OverwriteQuestions { get; } = [];

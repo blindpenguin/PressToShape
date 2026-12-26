@@ -150,7 +150,7 @@ The font families of the system, with the bundled default font in front. Only th
 
 `internal sealed class AvaloniaMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-76`
+Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-84`
 
 Shows the questions and messages as modal dialogs over the main window.
 
@@ -162,6 +162,7 @@ Shows the questions and messages as modal dialogs over the main window.
 - `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - _(no documentation)_
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
+- `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -970,7 +971,7 @@ Pictures that the platform hands to the app, for example ones shared by another 
 
 `internal interface IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-28`
+Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-31`
 
 The questions and messages shown to the user. The texts are translated by the caller.
 
@@ -981,6 +982,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - Asks whether new colors are added to the swatches or replace them. Closing counts as Cancel. The title is that of an import unless another is given.
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - Asks for the name of a palette. null if the user cancels.
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - Asks what to do about a palette name that is taken. Closing counts as Cancel.
+- `public Task<PenOnlyChoice> AskPenOnlyAsync()` - Asks whether only the pen shall draw. Closing the question counts as no answer.
 - `public Task ShowErrorAsync(string message)` - Shows an error message and returns when the user has dismissed it.
 
 **Relationships**
@@ -991,6 +993,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Services.LinkOpener`
 - Injected into `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
+- Injected into `PressToShape.App.ViewModels.Editor.PenQuestion`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CommandRunner`
@@ -1375,7 +1378,7 @@ Shows the export dialog for a platform without windows: inside the layout, throu
 
 `internal sealed class OverlayMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-67`
+Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-75`
 
 The questions and messages for a platform without windows: they are shown inside the layout through a PressToShape.App.ViewModels.Tablet.MessageDialogHost. The texts and the results are the same as in PressToShape.App.Services.AvaloniaMessageDialogs.
 
@@ -1387,6 +1390,7 @@ The questions and messages for a platform without windows: they are shown inside
 - `public Task<PaletteImportChoice> AskPaletteImportAsync(string? title = null)` - _(no documentation)_
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
+- `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -1472,6 +1476,20 @@ What to do with imported colors when the drawing has swatches already.
 - `public Add` - _(no documentation)_
 - `public Replace` - _(no documentation)_
 - `public Cancel` - _(no documentation)_
+
+## PenOnlyChoice (enum)
+
+`internal enum PenOnlyChoice`
+
+Source: `src/PressToShape.App/Services/PenOnlyChoice.cs:4-14`
+
+The user's answer to the question whether only the pen shall draw.
+
+**Members**
+
+- `public Dismissed` - The question was closed without an answer.
+- `public Yes` - Only the pen draws.
+- `public No` - Fingers draw too.
 
 ## PickedPaletteTarget (record)
 

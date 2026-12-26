@@ -772,60 +772,61 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public GroupShape? EnteredMirror { get; }` - The mirror that is entered, or that holds the entered group, or null.
 - `public Guid? PenContinuedId { get; set; }` - _(no documentation)_
 - `public TextDefaults TextDefaults { get; set; }` - _(no documentation)_
-- `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
+- `public PenPreferences Pen { get; }` - The switch that keeps fingers from drawing.
 - `public CropSession? Crop { get; private set; }` - _(no documentation)_
 - `public ImmutableHashSet<NodeRef> SelectedNodes { get; private set; }` - _(no documentation)_
-- `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
+- `public ImmutableArray<SnapGuide> SnapGuides { get; set; }` - _(no documentation)_
 - `public Guid? EnteredGroupId { get; private set; }` - _(no documentation)_
 - `public PaintSlot GradientSlot { get; set; }` - _(no documentation)_
 - `public WidthPointRef? SelectedWidthPoint { get; set; }` - _(no documentation)_
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
-- `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
 - `public bool CanCrop { get; }` - Whether exactly one image is selected, shown and not locked, and nothing else is going on.
 - `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
+- `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
 - `public int SelectedStop { get; set; }` - _(no documentation)_
 - `public void RememberTextFormat(TextFormatChange change)` - Remembers the values of a format change for the next text. Call it when the user changes the formatting.
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
+- `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
 - `public ImageShape? CroppedImage { get; }` - The image that is being cropped, as the document has it.
-- `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public PathShape WithStroke(PathShape path)` - The path as it takes width points: a path without a stroke gets one in the current stroke color (black if there is none), with the stroke width it has stored, or 1.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void BeginCrop()` - Starts crop mode for the selected image. Does nothing when PressToShape.App.Workspace.EditorState.CanCrop is false.
-- `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
+- `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
-- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
+- `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
+- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public IReadOnlyList<Shape> WidthTargets()` - The selected paths, rectangles and ellipses (those below selected groups too) that are visible and not locked.
-- `public void ClearGuideSelection()` - Clears the guide selection.
 - `public void SetCropFrame(ImageCrop frame)` - Shows another part while cropping.
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
+- `public void ClearGuideSelection()` - Clears the guide selection.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
-- `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
 - `public void ApplyWidthPreset(WidthPresetType preset, double nibAngle)` - Gives every target the line shape, as one step. A rectangle or an ellipse becomes a path and a shape without a stroke gets one. The even preset only takes points away, so it leaves shapes without points alone.
+- `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
-- `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public void ConfirmCrop()` - Applies the crop as one step and ends crop mode. No step if the frame is the one the image has.
+- `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
-- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
+- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public void CancelCrop()` - Ends crop mode without a change.
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
-- `public Document Document { get; set; }` - _(no documentation)_
 - `public double? SelectedWidthFactor { get; }` - The factor at the selected width point, or null without one.
-- `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
+- `public Document Document { get; set; }` - _(no documentation)_
 - `public void SetSelectedWidthFactor(double factor)` - Gives the selected width point another factor, as one step.
+- `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
 - `public Guid? SelectedShapeId { get; }` - The id of the selected shape if exactly one shape is selected, otherwise null.
 - `public int SelectedCount { get; }` - How many shapes are selected.
-- `public bool HasSelection { get; }` - Whether at least one shape is selected.
 - `public void DeleteSelectedWidthPoint()` - Deletes the selected width point as one step.
+- `public bool HasSelection { get; }` - Whether at least one shape is selected.
 - `public Shape? Draft { get; set; }` - _(no documentation)_
 - `public Tool ActiveTool { get; set; }` - _(no documentation)_
 - `public ColorPickTarget ColorPick { get; private set; }` - _(no documentation)_
@@ -875,6 +876,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 
 - Depends on (constructor) `PressToShape.App.Workspace.AlignPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.BrushPreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Depends on (constructor) `PressToShape.Core.Documents.Document`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
@@ -2145,6 +2147,30 @@ What the canvas shows on top of an unfinished path: its nodes with their handles
 - `public PenOverlay(IReadOnlyList<DocumentNode> Nodes, bool HighlightFirst)` - What the canvas shows on top of an unfinished path: its nodes with their handles, in document coordinates.
 - `public bool HighlightFirst { get; init; }` - Whether the first node is highlighted because a click would close the path.
 - `public IReadOnlyList<DocumentNode> Nodes { get; init; }` - The nodes drawn so far, in order.
+
+## PenPreferences (class)
+
+`internal sealed class PenPreferences`
+
+Source: `src/PressToShape.App/Workspace/PenPreferences.cs:11-71`
+
+The switch "Draw with the pen only", kept in the settings file. A missing or damaged value means it was never decided: it is off, and the app asks at the first pen touch.
+
+**Members**
+
+- `public PenPreferences(ISettingsStore store)` - _(no documentation)_
+- `public PenPreferences InMemory()` - Preferences that are kept only in memory, for a state that has no settings file.
+- `public EventHandler? Changed` - Raised after the switch changed.
+- `public bool PenOnly { get; set; }` - Whether fingers leave the drawing alone. Setting the value that already shows decides nothing.
+- `public bool IsDecided { get; }` - Whether the user ever chose, by the question or by a switch.
+- `public void Decide(bool penOnly)` - Stores a choice, also when it is the value that already shows, as the answer "No" is.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Editor.PenQuestion`
+- Injected into `PressToShape.App.ViewModels.Editor.SettingsViewModel`
+- Injected into `PressToShape.App.Workspace.EditorState`
 
 ## PenPressResult (enum)
 

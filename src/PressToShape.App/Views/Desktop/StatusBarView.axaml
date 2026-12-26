@@ -36,6 +36,11 @@
                        Text="{Binding BusyText}" IsVisible="{Binding IsBusy}" />
 
             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <ToggleButton Classes="snap" IsChecked="{Binding PenOnly, Mode=TwoWay}"
+                              MinWidth="24" MinHeight="24"
+                              ToolTip.Tip="{loc:T 'Draw with the pen only'}" AutomationProperties.Name="{loc:T 'Draw with the pen only'}">
+                    <materialIcons:MaterialIcon Kind="FountainPenTip" Width="16" Height="16" />
+                </ToggleButton>
                 <ToggleButton Classes="snap" IsChecked="{Binding ShowGrid, Mode=TwoWay}"
                               MinWidth="24" MinHeight="24"
                               ToolTip.Tip="{loc:T 'Show Grid'}" AutomationProperties.Name="{loc:T 'Show Grid'}">

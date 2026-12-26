@@ -2238,3 +2238,21 @@ msgstr "Berichtsordner öffnen"
 
 msgid "Share"
 msgstr "Teilen"
+
+msgid "Draw with the pen only"
+msgstr "Nur mit dem Stift zeichnen"
+
+msgid "Draw with the _Pen Only"
+msgstr "Nur mit dem S_tift zeichnen"
+
+msgid "Draw with the pen only?"
+msgstr "Nur mit dem Stift zeichnen?"
+
+msgid "Fingers then move the view and pick things, and only the pen draws. You can change this in the Canvas settings or with the button in the status bar."
+msgstr "Die Finger bewegen dann die Ansicht und wählen aus, und nur der Stift zeichnet. Sie können das in den Einstellungen unter Zeichenfläche oder mit der Schaltfläche in der Statusleiste ändern."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"

@@ -52,11 +52,13 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public bool ShowGrid { get; }` - Whether the grid is drawn.
 - `public bool CanDropPictures { get; }` - _(no documentation)_
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
+- `public PenQuestion? PenQuestion { get; set; }` - Asks at the first pen touch. Without one the question is never asked.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public ICanvasPressGuard? PressGuard { get; set; }` - May use up a press before the tool gets it. Without one every press reaches the tool.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
+- `public bool PenOnly { get; }` - Whether fingers leave the drawing alone.
 - `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
@@ -64,6 +66,7 @@ What the canvas shows for the Brush: the ring at the pointer.
 - `public bool ClaimsPress { get; }` - Whether a press now would be used up by PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PressGuard. The view asks before it takes the focus: taking it ends the typing of a text, which changes the drawing. A pick from the canvas is never claimed.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
+- `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
 - `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
@@ -1035,6 +1038,7 @@ Something that may use up a press on the canvas, so that the active tool does no
 
 **Relationships**
 
+- Implemented by `PressToShape.App.Tests.CanvasAreaViewModelPenOnlyTests.FakeGuard`
 - Implemented by `PressToShape.App.Tests.CanvasAreaViewModelPressGuardTests.FakeGuard`
 - Implemented by `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 
@@ -1746,6 +1750,26 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 
+## PenQuestion (class)
+
+`internal sealed class PenQuestion`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PenQuestion.cs:9-51`
+
+Asks at the first pen touch whether only the pen shall draw, at most once per run and only while nothing was chosen.
+
+**Members**
+
+- `public PenQuestion(PenPreferences pen, IMessageDialogs messages)` - _(no documentation)_
+- `public bool WouldAsk { get; }` - Whether the next pen press raises the question.
+- `public Task Asking { get; private set; }` - The question that is open or was last asked, for tests to wait on.
+- `public bool TakesPenPress()` - A pen touched the canvas.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
+- Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
+
 ## PreviewState (enum)
 
 `internal enum PreviewState`
@@ -2121,7 +2145,7 @@ One row of the category list of the settings window, with the page it shows.
 
 `internal partial sealed class SettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-118`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-119`
 
 The content of the settings window: a copy of the user settings that the user edits, and the rules for applying it. Nothing reaches PressToShape.App.Workspace.SnapPreferences or the language before PressToShape.App.ViewModels.Editor.SettingsViewModel.Apply (the window has OK and Cancel). The categories, the navigation and the commands are in the other part of this class.
 
@@ -2136,7 +2160,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public IReadOnlyList<SettingsCategoryViewModel> Categories { get; private set; }` - The categories in the order of the list.
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
-- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null)` - _(no documentation)_
+- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null)` - _(no documentation)_
 - `public PalettesSettingsPageViewModel? Palettes { get; }` - The Palettes page, with its own copy of the stored palettes. null where there is none.
 - `public Task SavePalettesAsync()` - Stores the changes of the Palettes page. Called after OK, and not for Cancel.
 - `public bool OffersAutosave { get; init; }` - Whether the autosave switch is offered. A layout without recovery copies turns it off.
@@ -2149,6 +2173,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public bool SnapToObjects { get; set; }` - _(no documentation)_
 - `public bool SmartGuides { get; set; }` - _(no documentation)_
 - `public bool ShowGuides { get; set; }` - _(no documentation)_
+- `public bool PenOnly { get; set; }` - _(no documentation)_
 - `public bool Autosave { get; set; }` - _(no documentation)_
 - `public string? GridSpacingError { get; }` - The message for an invalid grid spacing, or null when the text is valid.
 - `public bool HasGridSpacingError { get; }` - Whether PressToShape.App.ViewModels.Editor.SettingsViewModel.GridSpacingError has a message. The page shows the message only then.
@@ -2161,6 +2186,7 @@ The content of the settings window: a copy of the user settings that the user ed
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Depends on (constructor) `PressToShape.App.Workspace.AutosavePreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.Tests.SettingsViewModelTests.Fixture`
@@ -2214,7 +2240,7 @@ The page of the settings window for the Snapping category. It only gives its vie
 
 `internal partial sealed class StatusBarViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:13-164`
+Source: `src/PressToShape.App/ViewModels/Editor/StatusBarViewModel.cs:13-172`
 
 Status bar of both layouts: selection summary and the busy text on the left, zoom controls on the right.
 
@@ -2224,6 +2250,7 @@ Status bar of both layouts: selection summary and the busy text on the left, zoo
 - `public StatusBarViewModel(EditorState state, ILocalizer localizer, Action fitToWindow, PathEditor? pathEditing = null, ImageImport? images = null)` - _(no documentation)_
 - `public bool IsBusy { get; }` - Whether pictures, a path operation or the result of a live shape are being worked on in the background.
 - `public string BusyText { get; }` - The translated text shown while PressToShape.App.ViewModels.Editor.StatusBarViewModel.IsBusy.
+- `public bool PenOnly { get; set; }` - Whether only the pen draws.
 - `public bool ShowGrid { get; set; }` - Whether the grid is shown. Setting it changes the user setting, so the menu and the other status bar follow.
 - `public bool SnapToGrid { get; set; }` - Whether points snap to the grid lines.
 - `public bool SnapToObjects { get; set; }` - Whether points snap to the edges, centers and nodes of other objects.

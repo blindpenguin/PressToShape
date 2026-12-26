@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-79`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-82`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -18,6 +18,7 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? SnapToGrid { get; set; }` - Whether moves and drawing snap to the grid (raw JSON value).
 - `public JsonElement? SnapToObjects { get; set; }` - Whether moves and drawing snap to other objects (raw JSON value).
 - `public JsonElement? GridSpacing { get; set; }` - The grid spacing in document units (raw JSON value).
+- `public JsonElement? PenOnly { get; set; }` - Whether only the pen draws (raw JSON value). Missing means never decided.
 - `public JsonElement? ShowRulers { get; set; }` - Whether the rulers are shown (raw JSON value). Missing means the default of the layout.
 - `public JsonElement? SmartGuides { get; set; }` - Whether the smart guides (distance labels, equal spacing, equal size, path points) are on (raw JSON value).
 - `public JsonElement? ShowGuides { get; set; }` - Whether the ruler guides are shown and snapped to (raw JSON value). Missing means on.
@@ -93,6 +94,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Injected into `PressToShape.App.Workspace.BrushPreferences`
 - Injected into `PressToShape.App.Workspace.GeneratorBarPreferences`
 - Injected into `PressToShape.App.Workspace.PanelPreferences`
+- Injected into `PressToShape.App.Workspace.PenPreferences`
 - Injected into `PressToShape.App.Workspace.RecentFiles`
 - Injected into `PressToShape.App.Workspace.SnapPreferences`
 

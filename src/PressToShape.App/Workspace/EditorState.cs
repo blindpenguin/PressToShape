@@ -27,10 +27,12 @@ internal sealed partial class EditorState : ObservableObject
     /// <param name="document">The start document.</param>
     /// <param name="snapping">The grid and snap settings. Without them the state keeps its own, in memory only.</param>
     /// <param name="align">The align target setting. Without it the state keeps its own, in memory only.</param>
-    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null)
+    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null)
     {
         Brush = brush ?? BrushPreferences.InMemory();
         Snapping = snapping ?? SnapPreferences.InMemory();
+        Pen = pen ?? PenPreferences.InMemory();
+        Pen = pen ?? PenPreferences.InMemory();
         Align = align ?? AlignPreferences.InMemory();
         Document = ObjectNumbering.Apply(null, document ?? Document.Create(string.Empty));
         ActiveLayerId = Document.Layers[^1].Id;

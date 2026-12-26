@@ -2,7 +2,7 @@
 
 Status: **collected** (2026-12-26). Observations of the owner on the tablet, with ideas. Nothing here is decided or built.
 Each item that is picked up goes through a spec.
-Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`).
+Items 1 and 2 were built on 2026-12-26 (spec `tablet-panel`), and item 3 (spec `pen-only-drawing`).
 
 ## 1. The Properties panel opens and closes slowly
 
@@ -29,6 +29,9 @@ now stays open. There is no pin (decided).
 ## 3. The palm draws
 
 **Problem:** a hand resting on the screen makes the drawing tool react.
+
+**Done:** the switch "Draw with the pen only", off by default, asked at the first pen touch. Fingers then move the view and tap to
+select, and never draw or move anything. A palm is not recognized as such.
 
 **What is known** (see [palm-detection.md](palm-detection.md)): while the pen is near, this tablet rejects touches by itself. A
 palm **without** the pen near was never tested. A reliable detection of a palm is not something we can promise: Android sent
@@ -71,10 +74,8 @@ no palm signal in the tests, and the size of a palm contact was not measured.
 
 ## Suggested order
 
-1. Item 3, pen draws and fingers navigate: a setting and input handling.
-2. Item 4, the floating bar: the largest, needs a design of what is shown when.
+1. Item 4, the floating bar: the largest, needs a design of what is shown when.
 
 ## Open questions
 
-- Item 3: should a finger still be able to move objects when "pen draws" is on?
 - Item 4: should the bar stay at an edge, or follow the selection?

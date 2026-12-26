@@ -25,7 +25,7 @@ internal abstract partial class EditorShellViewModel
             return;
         }
 
-        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings) { OffersAutosave = OffersAutosave };
+        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings, State.Pen) { OffersAutosave = OffersAutosave };
         var accepted = false;
         viewModel.CloseRequested += (_, ok) => accepted = ok;
 

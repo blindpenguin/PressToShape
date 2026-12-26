@@ -35,6 +35,17 @@ With the Select tool, a right-click opens a ring menu with **Group**, **Ungroup*
 
 A selected rectangle has a handle near each corner. Drag one to round all corners; hold `Shift` to round only that corner. The Properties panel has the same values as numbers, with **Link corners**.
 
+## Draw with the pen only
+
+On a screen that you draw on with a pen, a resting hand can leave marks. **Draw with the pen only** prevents that. Switch it in the **View** menu, with its button in the status bar or under **Canvas** in the preferences. As long as you have not chosen, the app also asks the first time a pen touches the canvas.
+
+While it is on:
+
+- The pen and the mouse work as usual.
+- Two fingers move and zoom the view. Dragging one finger does nothing, except with the Hand tool.
+- A tap with a finger selects (Select, Direct Select and Node), zooms (Zoom) or picks a color (Eyedropper and **Pick from canvas**). With the Select tool, holding a finger opens the ring menu.
+- Fingers never draw, move or reshape anything.
+
 ## Draw a path with the Pen
 
 - Click to add a corner point. Drag to add a smooth point with curve handles.

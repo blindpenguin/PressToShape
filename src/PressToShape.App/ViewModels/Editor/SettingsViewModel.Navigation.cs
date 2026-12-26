@@ -100,6 +100,7 @@ internal sealed partial class SettingsViewModel
                 Autosave = AutosavePreferences.DefaultEnabled;
                 break;
             case SettingsCategoryType.Canvas:
+                PenOnly = false;
                 ShowRulers = _defaultShowRulers;
                 ShowGrid = SnapPreferences.DefaultShowGrid;
                 GridSpacingText = FormatSpacing(SnapPreferences.DefaultSpacing);

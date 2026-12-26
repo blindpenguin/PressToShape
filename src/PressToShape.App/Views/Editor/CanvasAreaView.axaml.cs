@@ -95,7 +95,7 @@ public partial class CanvasAreaView : UserControl
         if (DataContext is CanvasAreaViewModel touchViewModel && e.Pointer.Type == PointerType.Touch)
         {
             // Focus makes the Delete key reach this panel. The view model decides what one or two fingers do.
-            if (!touchViewModel.ClaimsPress)
+            if (touchViewModel.TakesFocus(InputPointerType.Touch))
             {
                 Viewport.Focus();
             }
@@ -133,7 +133,7 @@ public partial class CanvasAreaView : UserControl
         }
 
         // Focus makes the Delete key reach this panel.
-        if (properties.IsMiddleButtonPressed || !viewModel.ClaimsPress)
+        if (properties.IsMiddleButtonPressed || viewModel.TakesFocus(InputTypeOf(e.Pointer.Type)))
         {
             Viewport.Focus();
         }
@@ -322,6 +322,7 @@ public partial class CanvasAreaView : UserControl
     {
         if (DataContext is not CanvasAreaViewModel viewModel
             || _rulerPointer is not null
+            || (e.Pointer.Type == PointerType.Touch && viewModel.PenOnly)
             || !e.GetCurrentPoint(ruler).Properties.IsLeftButtonPressed)
         {
             return;

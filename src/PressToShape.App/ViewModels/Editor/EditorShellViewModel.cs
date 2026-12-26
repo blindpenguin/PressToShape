@@ -50,7 +50,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings));
+        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings), new PenPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
@@ -93,6 +93,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         BarPreferences = new GeneratorBarPreferences(services.Settings);
         Simplification = new SimplifySession(State);
         Canvas = new CanvasAreaViewModel(State, Editor, ring: ring, localizer: localizer, textMeasurer: TextMeasurer, generators: Generators, bar: BarPreferences, simplify: Simplification, handleLayout: handleLayout) { Images = Images };
+        Canvas.PenQuestion = new PenQuestion(State.Pen, services.Messages);
         PathCommands = new PathMenuCommands(
             UnionShapesCommand,
             DifferenceShapesCommand,

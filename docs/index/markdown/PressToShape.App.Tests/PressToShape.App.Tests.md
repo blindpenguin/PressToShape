@@ -503,6 +503,27 @@ _(no documentation)_
 - `public void Cursor_ForOtherTools_IsUnchanged()` - _(no documentation)_
 - `public void Cursor_WhenThePointerLeaves_IsTheArrowAgain()` - _(no documentation)_
 
+## CanvasAreaViewModelPenOnlyTests (class)
+
+`public class CanvasAreaViewModelPenOnlyTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelPenOnlyTests.cs:11-206`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Drag_WithOneFinger_ChangesNothing(string tool)` - _(no documentation)_
+- `public void Tap_WithASelectionTool_SelectsWithoutMoving(string tool)` - _(no documentation)_
+- `public void Tap_Twice_WithTheNodeTool_DoesNotChangeTheShape()` - _(no documentation)_
+- `public void Drag_WithTheHandTool_MovesTheView()` - _(no documentation)_
+- `public void Tap_WithTheZoomTool_Zooms()` - _(no documentation)_
+- `public void TwoFingers_MoveTheViewAndChangeNothing()` - _(no documentation)_
+- `public void Tap_WithAClaimingPanel_DismissesIt_ADragDoesNot()` - _(no documentation)_
+- `public void Pen_WithTheSwitchOn_Draws()` - _(no documentation)_
+- `public void Finger_WithTheSwitchOff_DrawsAsBefore()` - _(no documentation)_
+- `public void PointerPressed_FirstPen_AsksAndDrawsNothing()` - _(no documentation)_
+
 ## CanvasAreaViewModelPenTests (class)
 
 `public class CanvasAreaViewModelPenTests`
@@ -3494,7 +3515,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-216`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-226`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3506,6 +3527,9 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - `public Exception? AskFailure { get; set; }` - Thrown by the unsaved-changes question, to test the flows that ask it.
 - `public Exception? ErrorFailure { get; set; }` - Thrown by the error message, to test a dialog that cannot be shown.
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
+- `public PenOnlyChoice PenOnlyAnswer { get; set; }` - _(no documentation)_
+- `public int PenOnlyQuestions { get; private set; }` - _(no documentation)_
+- `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
 - `public OverwriteChoice OverwriteAnswer { get; set; }` - _(no documentation)_
 - `public List<string> OverwriteQuestions { get; }` - _(no documentation)_
 - `public Task<OverwriteChoice> AskOverwriteChangedAsync(string documentName)` - _(no documentation)_
@@ -3617,7 +3641,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:263-304`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:273-314`
 
 A settings window that stays open until the test closes it.
 
@@ -5129,7 +5153,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:219-233`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:229-243`
 
 Settings kept in memory.
 
@@ -6330,6 +6354,49 @@ _(no documentation)_
 - `public void Drag_BackUnderTheThreshold_IsACornerAgain()` - _(no documentation)_
 - `public void Finish_KeepsTheTypesOfTheNodes()` - _(no documentation)_
 - `public void Begin_WithTypedNodes_KeepsTheirTypesThroughFinish()` - _(no documentation)_
+
+## PenOnlySwitchTests (class)
+
+`public class PenOnlySwitchTests`
+
+Source: `tests/PressToShape.App.Tests/PenOnlySwitchTests.cs:9-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_WithoutTouchingTheSwitch_DecidesNothing()` - _(no documentation)_
+- `public void Apply_WithTheSwitchOn_StoresIt()` - _(no documentation)_
+- `public void StatusBar_AndPreferences_ShowTheSameState()` - _(no documentation)_
+
+## PenPreferencesTests (class)
+
+`public class PenPreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/PenPreferencesTests.cs:8-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void New_WithoutAStoredValue_IsOffAndUndecided()` - _(no documentation)_
+- `public void New_WithADamagedValue_IsUndecided()` - _(no documentation)_
+- `public void Decide_No_IsStoredThoughNothingVisiblyChanges()` - _(no documentation)_
+- `public void PenOnly_SetToTheValueThatShows_DecidesNothing()` - _(no documentation)_
+
+## PenQuestionTests (class)
+
+`public class PenQuestionTests`
+
+Source: `tests/PressToShape.App.Tests/PenQuestionTests.cs:9-53`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task TakesPenPress_Answered_StoresTheChoiceAndAsksNoMore(bool yes)` - _(no documentation)_
+- `public Task TakesPenPress_Dismissed_AsksAgainOnlyInTheNextRun()` - _(no documentation)_
+- `public void TakesPenPress_AfterTheSwitchWasUsed_DoesNotAsk()` - _(no documentation)_
 
 ## PictureImporterTests (class)
 
@@ -8429,7 +8496,7 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:236-260`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:246-270`
 
 Creates the file services of the shell from fakes.
 

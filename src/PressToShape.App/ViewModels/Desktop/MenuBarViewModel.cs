@@ -80,6 +80,8 @@ internal sealed class MenuBarViewModel : ViewModelBase
         var snapToObjectsItem = Toggle(N("Snap to Ob_jects"), null, () => snapping.SnapToObjects = !snapping.SnapToObjects, () => snapping.SnapToObjects);
         var smartGuidesItem = Toggle(N("S_mart Guides"), null, () => snapping.SmartGuides = !snapping.SmartGuides, () => snapping.SmartGuides);
         var showGuidesItem = Toggle(N("Show G_uides"), null, () => snapping.ShowGuides = !snapping.ShowGuides, () => snapping.ShowGuides);
+        var penOnlyItem = Toggle(N("Draw with the _Pen Only"), null, () => state.Pen.PenOnly = !state.Pen.PenOnly, () => state.Pen.PenOnly);
+        state.Pen.Changed += (_, _) => penOnlyItem.RefreshChecked();
         MenuItemViewModel[] switches = [showRulersItem, showGridItem, snapToGridItem, snapToObjectsItem, smartGuidesItem, showGuidesItem];
         snapping.Changed += (_, _) =>
         {
@@ -268,6 +270,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 snapToObjectsItem,
                 smartGuidesItem,
                 showGuidesItem,
+                penOnlyItem,
                 Separator(),
                 Submenu(N("_Language"), MenuItemViewModel.LanguageItems(localizer))),
             Submenu(N("_Window"),

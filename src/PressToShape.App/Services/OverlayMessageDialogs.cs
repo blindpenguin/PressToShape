@@ -60,6 +60,14 @@ internal sealed class OverlayMessageDialogs : IMessageDialogs
         return (PaletteClashChoice)(result ?? dialog.CancelResult);
     }
 
+    public async Task<PenOnlyChoice> AskPenOnlyAsync()
+    {
+        var dialog = MessageDialogViewModel.ForPenOnly(_localizer);
+        var result = await _host.ShowAsync(dialog);
+
+        return (PenOnlyChoice)(result ?? dialog.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await _host.ShowAsync(MessageDialogViewModel.ForError(_localizer, message, escapeCancels: false));

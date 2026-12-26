@@ -182,6 +182,25 @@ internal sealed class MessageDialogViewModel
         };
     }
 
+    /// <summary>The question at the first pen touch. The results are the <see cref="PenOnlyChoice"/> values.</summary>
+    public static MessageDialogViewModel ForPenOnly(ILocalizer localizer)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+
+        var yes = localizer.T("Yes");
+        var no = localizer.T("No");
+        return new MessageDialogViewModel(
+            localizer.T("Draw with the pen only?"),
+            localizer.T("Fingers then move the view and pick things, and only the pen draws. You can change this in the Canvas settings or with the button in the status bar."),
+            choose => [
+                Button(yes, (int)PenOnlyChoice.Yes, isDefault: true, isCancel: false, choose),
+                Button(no, (int)PenOnlyChoice.No, isDefault: false, isCancel: false, choose),
+            ])
+        {
+            CancelResult = (int)PenOnlyChoice.Dismissed,
+        };
+    }
+
     /// <summary>An error message with a single OK button. <paramref name="escapeCancels"/> is as for <see cref="ForUnsavedChanges"/>.</summary>
     public static MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)
     {

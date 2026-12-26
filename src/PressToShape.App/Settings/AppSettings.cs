@@ -28,6 +28,9 @@ internal sealed class AppSettings
     /// <summary>The grid spacing in document units (raw JSON value).</summary>
     public JsonElement? GridSpacing { get; set; }
 
+    /// <summary>Whether only the pen draws (raw JSON value). Missing means never decided.</summary>
+    public JsonElement? PenOnly { get; set; }
+
     /// <summary>Whether the rulers are shown (raw JSON value). Missing means the default of the layout.</summary>
     public JsonElement? ShowRulers { get; set; }
 

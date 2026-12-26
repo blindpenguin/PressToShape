@@ -23,6 +23,9 @@ internal interface IMessageDialogs
     /// <summary>Asks what to do about a palette name that is taken. Closing counts as Cancel.</summary>
     Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace);
 
+    /// <summary>Asks whether only the pen shall draw. Closing the question counts as no answer.</summary>
+    Task<PenOnlyChoice> AskPenOnlyAsync();
+
     /// <summary>Shows an error message and returns when the user has dismissed it.</summary>
     Task ShowErrorAsync(string message);
 }

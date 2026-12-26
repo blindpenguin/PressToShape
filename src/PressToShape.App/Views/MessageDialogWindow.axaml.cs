@@ -1,5 +1,6 @@
 using System;
 using Avalonia.Controls;
+using Avalonia.Input;
 using PressToShape.App.ViewModels;
 
 namespace PressToShape.App.Views;
@@ -12,6 +13,17 @@ public partial class MessageDialogWindow : Window
     }
 
     private MessageDialogViewModel? _viewModel;
+
+    // A dialog without a Cancel button closes with its cancel result too.
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!e.Handled && e.Key == Key.Escape && _viewModel is { } viewModel)
+        {
+            Close(viewModel.CancelResult);
+            e.Handled = true;
+        }
+    }
 
     protected override void OnDataContextChanged(EventArgs e)
     {

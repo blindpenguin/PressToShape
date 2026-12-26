@@ -20,6 +20,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     private readonly CultureInfo _systemUiCulture;
     private readonly bool _defaultShowRulers;
     private readonly AutosavePreferences _autosave;
+    private readonly PenPreferences _pen;
 
     /// <param name="snapping">The settings that the window edits and applies to.</param>
     /// <param name="localizer">Translates the texts, gives the languages and the culture for the spacing text.</param>
@@ -27,7 +28,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     /// <param name="defaultShowRulers">Whether the rulers are shown on a new installation of this layout.</param>
     /// <param name="autosave">The autosave switch.</param>
     /// <param name="palettes">What the Palettes page needs, or <c>null</c> for a window without that page.</param>
-    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null)
+    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null)
         : base(localizer)
     {
         _snapping = snapping ?? throw new ArgumentNullException(nameof(snapping));
@@ -45,6 +46,8 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         SmartGuides = snapping.SmartGuides;
         ShowGuides = snapping.ShowGuides;
         Autosave = autosave.Enabled;
+        _pen = pen ?? PenPreferences.InMemory();
+        PenOnly = _pen.PenOnly;
         Palettes = palettes is null ? null : new PalettesSettingsPageViewModel(palettes, localizer);
         InitializeNavigation();
     }
@@ -96,6 +99,10 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasChanges))]
+    public partial bool PenOnly { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasChanges))]
     public partial bool Autosave { get; set; }
 
     /// <summary>The message for an invalid grid spacing, or <c>null</c> when the text is valid.</summary>
@@ -119,6 +126,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         || SmartGuides != _snapping.SmartGuides
         || ShowGuides != _snapping.ShowGuides
         || Autosave != _autosave.Enabled
+        || PenOnly != _pen.PenOnly
         || Palettes?.HasChanges == true
         || (TryGetSpacing(out var spacing) && spacing != _snapping.GridSpacing);
 
@@ -128,6 +136,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     /// </summary>
     public void Apply()
     {
+        _pen.PenOnly = PenOnly;
         _snapping.ShowRulers = ShowRulers;
         _snapping.ShowGrid = ShowGrid;
         if (TryGetSpacing(out var spacing))

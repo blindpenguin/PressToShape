@@ -58,6 +58,14 @@ internal sealed class AvaloniaMessageDialogs : IMessageDialogs
         return (PaletteClashChoice)(result ?? dialog.CancelResult);
     }
 
+    public async Task<PenOnlyChoice> AskPenOnlyAsync()
+    {
+        var dialog = MessageDialogViewModel.ForPenOnly(_localizer);
+        var result = await ShowAsync(dialog);
+
+        return (PenOnlyChoice)(result ?? dialog.CancelResult);
+    }
+
     public async Task ShowErrorAsync(string message)
     {
         await ShowAsync(MessageDialogViewModel.ForError(_localizer, message));
