@@ -13,22 +13,22 @@ namespace PressToShape.Core.Brush;
 public static partial class BrushStrokes
 {
     /// <summary>The smoothing window at 100 % smoothing, in screen pixels.</summary>
-    private const double SmoothingWindow = 24;
+    internal const double SmoothingWindow = 24;
 
     /// <summary>The distance between the points that are fitted, in screen pixels.</summary>
-    private const double Spacing = 1.5;
+    internal const double Spacing = 1.5;
 
     /// <summary>Positions closer than this to the one before do not count, in screen pixels.</summary>
-    private const double MinimumStep = 0.25;
+    internal const double MinimumStep = 0.25;
 
     /// <summary>A sharp turn is judged at least over this distance to each side, in screen pixels.</summary>
-    private const double CornerReach = 6;
+    internal const double CornerReach = 6;
 
     /// <summary>The share of the width that is left at no pressure.</summary>
     private const double LightTouch = 0.1;
 
     /// <summary>Each tapered end is this many brush widths long, but at most half the stroke.</summary>
-    private const double TaperWidths = 4;
+    internal const double TaperWidths = 4;
 
     // The handle length of a quarter circle, as a share of the radius.
     private const double QuarterCircle = 0.5522847498;
@@ -122,11 +122,7 @@ public static partial class BrushStrokes
                 travelled += StrokeSmoothing.Distance(points[i - 1], points[i]);
             }
 
-            double factor = 1;
-            if (options.UsePressure && points[i].Pressure is { } pressure && double.IsFinite(pressure))
-            {
-                factor = LightTouch + ((1 - LightTouch) * Math.Clamp(pressure, 0, 1));
-            }
+            var factor = PressureFactor(points[i], options);
 
             if (options.TaperEnds && taper > 0)
             {
@@ -138,6 +134,11 @@ public static partial class BrushStrokes
 
         return (result, total);
     }
+
+    internal static double PressureFactor(BrushSample sample, BrushOptions options) =>
+        options.UsePressure && sample.Pressure is { } pressure && double.IsFinite(pressure)
+            ? LightTouch + ((1 - LightTouch) * Math.Clamp(pressure, 0, 1))
+            : 1;
 
     private static bool IsEven(List<(double Length, double Factor)> factors) =>
         factors.All(sample => Math.Abs(sample.Factor - 1) <= WidthReduction.Tolerance);

@@ -3,6 +3,7 @@ using System.Linq;
 using PressToShape.Core.Brush;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
+using PressToShape.Core.Mirroring;
 using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.Workspace;
@@ -17,6 +18,11 @@ internal sealed partial class CanvasInteraction
     private const double CloseDistancePixels = 8;
 
     private readonly List<BrushSample> _brushSamples = [];
+
+    private BrushPreview? _brushPreview;
+
+    // Whether the pointer left the press point, so it is a stroke and not a click.
+    private bool _brushMoved;
 
     /// <summary>Whether a brush stroke is being drawn.</summary>
     public bool IsBrushDragging => _drag == DragType.Brushing;
@@ -37,15 +43,46 @@ internal sealed partial class CanvasInteraction
         }
 
         _state.ClearSelection();
-        _brushSamples.Add(new BrushSample(x, y, pressure));
+        _brushMoved = false;
+        _brushPreview = new BrushPreview(BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize);
         BeginDrag(DragType.Brushing, x, y);
-        ShowBrush();
+        var sample = new BrushSample(x, y, pressure);
+        _brushSamples.Add(sample);
+        _brushPreview.Add([sample]);
+        _state.Draft = BrushDot() is { } dot ? WithReflections(dot) : null;
     }
 
-    private void MoveBrush(double x, double y, double? pressure)
+    /// <summary>The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.</summary>
+    public void BrushMoved(IReadOnlyList<BrushSample> samples)
     {
-        _brushSamples.Add(new BrushSample(x, y, pressure));
-        ShowBrush();
+        if (!IsBrushDragging || samples.Count == 0 || !ContinueDrag())
+        {
+            return;
+        }
+
+        var reach = MinimumDragPixels * PixelSize;
+        var first = _brushSamples[0];
+        var taken = new List<BrushSample>(samples.Count);
+        foreach (var sample in samples)
+        {
+            // As for single moves, nothing counts until the pointer has left the press point.
+            if (IsStillHeld(sample.X, sample.Y))
+            {
+                continue;
+            }
+
+            _isDragHeld = false;
+            taken.Add(sample);
+            _brushSamples.Add(sample);
+            _brushMoved |= PointMath.Distance(first.X, first.Y, sample.X, sample.Y) >= reach;
+        }
+
+        _brushPreview!.Add(taken);
+        if (_brushMoved)
+        {
+            _state.Draft = null;
+            ShowBrush();
+        }
     }
 
     private void ReleaseBrush(double x, double y)
@@ -66,16 +103,9 @@ internal sealed partial class CanvasInteraction
     }
 
     // The path of the recorded stroke, or null if it makes none.
-    private PathShape? BrushShape() => IsBrushClick()
+    private PathShape? BrushShape() => !_brushMoved
         ? BrushDot()
         : LineShape(BrushStrokes.Line(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize));
-
-    private bool IsBrushClick()
-    {
-        var first = _brushSamples[0];
-        var reach = MinimumDragPixels * PixelSize;
-        return _brushSamples.All(sample => PointMath.Distance(first.X, first.Y, sample.X, sample.Y) < reach);
-    }
 
     // A click beside the artboard would leave a dot that is easy to miss, so it makes none.
     private bool IsOffArtboard(BrushSample sample) =>
@@ -104,9 +134,15 @@ internal sealed partial class CanvasInteraction
 
     private void ShowBrush()
     {
-        var preview = IsBrushClick()
-            ? BrushDot()
-            : LineShape(BrushStrokes.LinePreview(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize));
-        _state.Draft = preview is null ? null : WithReflections(preview);
+        var preview = _brushPreview!;
+        _state.BrushStroke = new BrushStrokeState(
+            preview.Frozen,
+            preview.End,
+            _state.DefaultAppearance with { Fill = null, Stroke = BrushPaint, StrokeWidth = _state.Brush.Width },
+            MirrorAxes());
     }
+
+    private IReadOnlyList<MirrorAxis> MirrorAxes() => _state.EnteredMirror?.Mirror is { } settings
+        ? [.. Enumerable.Range(0, settings.SecondAxis ? 2 : 1).Select(axis => MirrorAxis.Of(settings, axis))]
+        : [];
 }

@@ -22,25 +22,26 @@ public sealed class CanvasAreaViewBrushTests
     public void Drag_PreviewAndRingReachTheControlAndRender() => HeadlessUi.Run(() =>
     {
         var (state, window, viewport, control) = Show();
+        var stroke = control.GetVisualParent()!.GetVisualDescendants().OfType<BrushStrokeControl>().Single();
         state.Brush.Width = 30;
 
         window.MouseDown(InWindow(viewport, window, 100, 100), MouseButton.Left);
         window.MouseMove(InWindow(viewport, window, 200, 120));
         Dispatcher.UIThread.RunJobs();
 
-        Assert.NotNull(control.Draft);
-        Assert.NotNull(control.BrushRing);
-        Assert.NotNull(control.BrushCursorBrush);
-        Assert.NotNull(control.BrushCursorHaloBrush);
+        Assert.NotNull(stroke.Stroke);
+        Assert.NotNull(stroke.Ring);
+        Assert.NotNull(stroke.RingBrush);
+        Assert.NotNull(stroke.RingHaloBrush);
         using (var bitmap = new RenderTargetBitmap(new PixelSize(800, 600)))
         {
-            bitmap.Render(control);
+            bitmap.Render(stroke);
         }
 
         window.MouseUp(InWindow(viewport, window, 200, 120), MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
-        Assert.Null(control.Draft);
+        Assert.Null(stroke.Stroke);
         Assert.Single(state.Document.Layers[0].Shapes);
         window.Close();
     });
@@ -57,6 +58,31 @@ public sealed class CanvasAreaViewBrushTests
         }
 
         Assert.Equal(2, state.Document.Layers[0].Shapes.Length);
+        window.Close();
+    });
+
+    [Fact]
+    public void Render_LongStroke_KeepsTheGeometryOfFinishedPieces() => HeadlessUi.Run(() =>
+    {
+        var (_, window, viewport, control) = Show();
+        var stroke = control.GetVisualParent()!.GetVisualDescendants().OfType<BrushStrokeControl>().Single();
+        window.MouseDown(InWindow(viewport, window, 20, 100), MouseButton.Left);
+        for (var x = 30; x <= 700; x += 10)
+        {
+            window.MouseMove(InWindow(viewport, window, x, 100 + (x % 40)));
+        }
+
+        Dispatcher.UIThread.RunJobs();
+        using (var bitmap = new RenderTargetBitmap(new PixelSize(800, 600)))
+        {
+            bitmap.Render(stroke);
+        }
+
+        Assert.True(stroke.CachedPieces > 0);
+        Assert.Equal(stroke.Stroke!.Frozen.Count, stroke.CachedPieces);
+        window.MouseUp(InWindow(viewport, window, 700, 100), MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(0, stroke.CachedPieces);
         window.Close();
     });
 

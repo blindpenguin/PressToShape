@@ -54,9 +54,6 @@
                                             OriginX="{Binding OriginX}"
                                             OriginY="{Binding OriginY}"
                                             Draft="{Binding Draft}"
-                                            BrushRing="{Binding BrushRing}"
-                                            BrushCursorBrush="{DynamicResource BrushCursorBrush}"
-                                            BrushCursorHaloBrush="{DynamicResource BrushCursorHaloBrush}"
                                             Overlay="{Binding Overlay}"
                                             CropOverlay="{Binding CropOverlay}"
                                             PenOverlay="{Binding PenOverlay}"
@@ -90,6 +87,13 @@
                                             ImagePlaceholderBrush="{DynamicResource ImagePlaceholderBrush}"
                                             SelectionBrush="{DynamicResource SelectionOutlineBrush}"
                                             SelectionHandleFillBrush="{DynamicResource SelectionHandleFillBrush}" />
+            <controls:BrushStrokeControl Stroke="{Binding BrushStroke}"
+                                         ZoomPercent="{Binding ZoomPercent}"
+                                         OriginX="{Binding OriginX}"
+                                         OriginY="{Binding OriginY}"
+                                         Ring="{Binding BrushRing}"
+                                         RingBrush="{DynamicResource BrushCursorBrush}"
+                                         RingHaloBrush="{DynamicResource BrushCursorHaloBrush}" />
             <!-- The editor of the text that is typed on the canvas. It sits over the canvas and is empty when no text is edited. -->
             <controls:TextEditorControl x:Name="TextEditor"
                                         Shape="{Binding EditedTextShape}"

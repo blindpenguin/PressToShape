@@ -22,6 +22,10 @@ How a shape looks: fill, stroke (flat color or gradient) and opacity. Values are
 - `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes. Solid by default.
 - `public double Opacity { get; init; }` - Opacity from 0 (invisible) to 1 (opaque).
 
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.BrushStrokeState`
+
 ## BoxPoint (record)
 
 `public readonly record BoxPoint : IEquatable<BoxPoint>`

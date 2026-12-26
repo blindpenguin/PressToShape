@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
@@ -233,10 +234,8 @@ public partial class CanvasAreaView : UserControl
         if (e.Pointer.Captured == Viewport && viewModel.IsBrushing)
         {
             // Every recorded position counts for a stroke, also those between two move events.
-            foreach (var point in e.GetIntermediatePoints(Viewport))
-            {
-                viewModel.PointerMoved(point.Position.X, point.Position.Y, pressure: PressureOf(e.Pointer, point.Properties));
-            }
+            viewModel.BrushMoved([.. e.GetIntermediatePoints(Viewport)
+                .Select(point => (point.Position.X, point.Position.Y, PressureOf(e.Pointer, point.Properties)))]);
         }
         else if (e.Pointer.Captured == Viewport)
         {

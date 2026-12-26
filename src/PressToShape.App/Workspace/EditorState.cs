@@ -90,6 +90,9 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>The shape that is being drawn right now. It is not part of the document until the drawing ends.</summary>
     [ObservableProperty] public partial Shape? Draft { get; set; }
 
+    /// <summary>The line of the brush stroke being drawn. Kept apart from <see cref="Draft"/>, so a pen movement redraws only the stroke.</summary>
+    [ObservableProperty] public partial BrushStrokeState? BrushStroke { get; set; }
+
     [ObservableProperty] public partial Tool ActiveTool { get; set; } = Tool.Select;
 
     /// <summary>Whether the next click on the canvas takes a color from a shape (the eyedropper), and for which color. Not part of the document.</summary>

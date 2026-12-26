@@ -24,6 +24,40 @@ _(no documentation)_
 - `internal List<BrushSample> Segment(double x1, double y1, double x2, double y2)` - _(no documentation)_
 - `internal double DistanceTo(DocumentSubPath path, double x, double y)` - _(no documentation)_
 
+## BrushPreviewTests (class)
+
+`public class BrushPreviewTests`
+
+Source: `tests/PressToShape.Core.Tests/Brush/BrushPreviewTests.cs:10-143`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Add_LongStroke_WorksOnABoundedNumberOfPoints(bool taper, bool pressure)` - _(no documentation)_
+- `public void Add_More_NeverChangesAFrozenPiece(bool taper)` - _(no documentation)_
+- `public void Add_PiecesJoinAndReachThePen()` - _(no documentation)_
+- `public void Add_InAnyBatches_GivesTheSameLine(int size)` - _(no documentation)_
+- `public void Add_WithoutMovement_HasNoLine()` - _(no documentation)_
+- `public void Add_PenBackAtTheStart_ClosesTheLine()` - _(no documentation)_
+- `public void Add_WithTaper_NarrowsBothEnds()` - _(no documentation)_
+- `public void Line_StrokeOfThirtySeconds_IsBuiltQuickly()` - _(no documentation)_
+
+## BrushRibbonTests (class)
+
+`public class BrushRibbonTests`
+
+Source: `tests/PressToShape.Core.Tests/Brush/BrushRibbonTests.cs:7-73`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Outline_StraightLine_CoversTheWidthAndRoundEnds()` - _(no documentation)_
+- `public void Outline_Factors_NarrowTheLine()` - _(no documentation)_
+- `public void Outline_RightAngle_CoversBothArms()` - _(no documentation)_
+- `public void Outline_OddInput_IsFinite(double width)` - _(no documentation)_
+
 ## BrushTestGeometry (class)
 
 `internal static class BrushTestGeometry`

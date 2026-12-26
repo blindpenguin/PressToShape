@@ -2,6 +2,35 @@
 
 Project: PressToShape.App
 
+## BrushStrokeControl (class)
+
+`internal sealed class BrushStrokeControl : Control`
+
+Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-221`
+
+The brush stroke being drawn and the ring at the pointer of the Brush, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
+
+**Members**
+
+- `public StyledProperty<BrushStrokeState?> StrokeProperty` - _(no documentation)_
+- `public StyledProperty<double> ZoomPercentProperty` - _(no documentation)_
+- `public StyledProperty<double> OriginXProperty` - _(no documentation)_
+- `public StyledProperty<double> OriginYProperty` - _(no documentation)_
+- `public StyledProperty<ScreenBrushRing?> RingProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> RingBrushProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> RingHaloBrushProperty` - _(no documentation)_
+- `public BrushStrokeControl()` - _(no documentation)_
+- `public BrushStrokeState? Stroke { get; set; }` - _(no documentation)_
+- `public double ZoomPercent { get; set; }` - _(no documentation)_
+- `public double OriginX { get; set; }` - _(no documentation)_
+- `public double OriginY { get; set; }` - _(no documentation)_
+- `public ScreenBrushRing? Ring { get; set; }` - _(no documentation)_
+- `public IBrush? RingBrush { get; set; }` - _(no documentation)_
+- `public IBrush? RingHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
+- `internal int CachedPieces { get; }` - How many finished pieces have their geometry.
+- `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
+- `public void Render(DrawingContext context)` - _(no documentation)_
+
 ## CollapsibleSection (class)
 
 `internal sealed class CollapsibleSection : HeaderedContentControl`
@@ -19,29 +48,23 @@ A titled section whose whole header row toggles the content. Used by the inspect
 
 `internal partial sealed class DocumentCanvasControl : Control`
 
-Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:10-74`
+Source: `src/PressToShape.App/Controls/DocumentCanvasControl.Brush.cs:9-32`
 
-The ring at the pointer of the Brush.
+The outline pieces of a path with a changing width.
 
 **Members**
 
 - `public StyledProperty<CropOverlay?> CropOverlayProperty` - _(no documentation)_
-- `public StyledProperty<ScreenBrushRing?> BrushRingProperty` - _(no documentation)_
 - `public StyledProperty<IReadOnlyList<ScreenWidthPoint>?> WidthPointsProperty` - The width points of the Width tool.
 - `public CropOverlay? CropOverlay { get; set; }` - _(no documentation)_
-- `public StyledProperty<IBrush?> BrushCursorBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> ImagePlaceholderBrushProperty` - _(no documentation)_
 - `public IReadOnlyList<ScreenWidthPoint>? WidthPoints { get; set; }` - _(no documentation)_
-- `public StyledProperty<IBrush?> BrushCursorHaloBrushProperty` - _(no documentation)_
 - `public IBrush? ImagePlaceholderBrush { get; set; }` - _(no documentation)_
-- `public ScreenBrushRing? BrushRing { get; set; }` - _(no documentation)_
 - `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
 - `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
-- `public IBrush? BrushCursorBrush { get; set; }` - _(no documentation)_
 - `public void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1)` - Draws the shapes of a scene, and nothing of the editor, into a context whose pixels are the screen pixels of the scene. Unlike the canvas it throws if something cannot be drawn.
 - `public StyledProperty<double> OriginXProperty` - Position of the artboard's left edge in this control, in screen pixels.
 - `public StyledProperty<double> OriginYProperty` - Position of the artboard's top edge in this control, in screen pixels.
-- `public IBrush? BrushCursorHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
 - `public StyledProperty<ScreenShape?> DraftProperty` - The shape that is being drawn, in screen space. It is not part of the document.
 - `public StyledProperty<SelectionOverlay?> OverlayProperty` - What is drawn for the selection, in screen space: outlines, frame, handles and the box being dragged.
 - `public StyledProperty<ScreenPenOverlay?> PenOverlayProperty` - The nodes and handles of the path that the Pen is drawing, in screen space. They are drawn over the shapes.
@@ -111,6 +134,7 @@ The ring at the pointer of the Brush.
 - `public IBrush? SmartGuideLabelBackgroundBrush { get; set; }` - _(no documentation)_
 - `public IBrush? GuideBrush { get; set; }` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
+- `internal ImmutablePen DocumentPen(IImmutableBrush? brush, double width, StrokeDash dash, StrokeCapType cap, StrokeJoinType join)` - _(no documentation)_
 - `internal Color ToAvalonia(Color color)` - _(no documentation)_
 
 ## GlyphRunAdvance (class)

@@ -6,6 +6,7 @@ using Avalonia.Media.Immutable;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using Appearance = PressToShape.Core.Shapes.Appearance;
+using StrokeDash = PressToShape.Core.Shapes.StrokeDash;
 using StrokeCapType = PressToShape.Core.Shapes.StrokeCapType;
 using StrokeJoinType = PressToShape.Core.Shapes.StrokeJoinType;
 using CoreColor = PressToShape.Core.Shapes.Color;
@@ -182,9 +183,6 @@ internal sealed partial class DocumentCanvasControl : Control
             OriginXProperty,
             OriginYProperty,
             DraftProperty,
-            BrushRingProperty,
-            BrushCursorBrushProperty,
-            BrushCursorHaloBrushProperty,
             OverlayProperty,
             MirrorAxisBrushProperty,
             PenOverlayProperty,
@@ -506,7 +504,6 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawRulerGuides(context);
         DrawGuides(context);
         DrawSmartMarkers(context);
-        DrawBrushRing(context);
     }
 
     // Shapes in their order, with the layers of the faded generators and the dimming outside the entered group. The visible rectangle
@@ -1021,18 +1018,21 @@ internal sealed partial class DocumentCanvasControl : Control
     }
 
     // The pen of a stroke of the drawing, not of the editor's outlines and handles. The miter limit is the same as in the SVG export.
-    private static ImmutablePen DocumentPen(IImmutableBrush? brush, ScreenShape shape) => new(
+    private static ImmutablePen DocumentPen(IImmutableBrush? brush, ScreenShape shape) =>
+        DocumentPen(brush, shape.StrokeWidth, shape.Dash, shape.StrokeCap, shape.StrokeJoin);
+
+    internal static ImmutablePen DocumentPen(IImmutableBrush? brush, double width, StrokeDash dash, StrokeCapType cap, StrokeJoinType join) => new(
         brush,
-        shape.StrokeWidth,
+        width,
         // Avalonia's dash lengths are multiples of the pen width, as the lengths of a StrokeDash are.
-        dashStyle: shape.Dash.Pattern(shape.StrokeCap) is { Count: > 0 } pattern ? new ImmutableDashStyle(pattern, 0) : null,
-        lineCap: shape.Dash.CapFor(shape.StrokeCap) switch
+        dashStyle: dash.Pattern(cap) is { Count: > 0 } pattern ? new ImmutableDashStyle(pattern, 0) : null,
+        lineCap: dash.CapFor(cap) switch
         {
             StrokeCapType.Round => PenLineCap.Round,
             StrokeCapType.Square => PenLineCap.Square,
             _ => PenLineCap.Flat,
         },
-        lineJoin: shape.StrokeJoin switch
+        lineJoin: join switch
         {
             StrokeJoinType.Round => PenLineJoin.Round,
             StrokeJoinType.Bevel => PenLineJoin.Bevel,

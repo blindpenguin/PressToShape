@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PressToShape.Core.Brush;
 using PressToShape.Core.Documents;
 using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
@@ -221,7 +222,7 @@ internal sealed partial class CanvasInteraction
         switch (_drag)
         {
             case DragType.Brushing:
-                MoveBrush(x, y, pressure);
+                BrushMoved([new BrushSample(x, y, pressure)]);
                 break;
             case DragType.Cropping:
                 ShowCropDrag(x, y);
@@ -722,6 +723,8 @@ internal sealed partial class CanvasInteraction
         _pressedUnselected = null;
         _state.Draft = null;
         _brushSamples.Clear();
+        _brushPreview = null;
+        _state.BrushStroke = null;
         _state.SelectionBox = null;
         _startShapes = [];
         _startDocument = null;

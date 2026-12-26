@@ -16,7 +16,7 @@ The stops of a gradient on a bar. A press on a stop selects it and drags it, a p
 `T:PressToShape.App.Controls.RingMenuControl` at src/PressToShape.App/Controls/RingMenuControl.cs:23. No XAML file.
 The ring context menu. It fills the canvas area (so a press beside the ring is caught here and closes it), and draws the wedges, their icons and the center around the point where the ring was opened. It draws what PressToShape.App.ViewModels.Editor.RingMenuViewModel holds and forwards pointer and key input to it; PressToShape.App.Workspace.RingGeometry does the math. The colors and sizes come from the theme (see the styles of the classes ringWedge, ringIcon, ringCenter and ringCenterText).
 
-- view model `RingMenuViewModel` (`T:PressToShape.App.ViewModels.Editor.RingMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:110 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:110); 0 commands, 6 test classes
+- view model `RingMenuViewModel` (`T:PressToShape.App.ViewModels.Editor.RingMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:114 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:114); 0 commands, 6 test classes
 
 ### AboutWindow
 
@@ -129,13 +129,13 @@ _(no documentation)_
 
 ### CanvasAreaView
 
-`T:PressToShape.App.Views.Editor.CanvasAreaView` at src/PressToShape.App/Views/Editor/CanvasAreaView.Drop.cs:10. XAML: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml`, 54 bindings.
+`T:PressToShape.App.Views.Editor.CanvasAreaView` at src/PressToShape.App/Views/Editor/CanvasAreaView.Drop.cs:10. XAML: `src/PressToShape.App/Views/Editor/CanvasAreaView.axaml`, 58 bindings.
 _(no documentation)_
 
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53); 1 commands, 45 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:1); 1 commands, 45 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28); 1 commands, 45 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:66); 1 commands, 45 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:92); 1 commands, 45 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewGuideTests.cs:24); 1 commands, 45 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:23); 1 commands, 45 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:85); 1 commands, 45 test classes
@@ -174,8 +174,8 @@ The content of a fill or stroke picker flyout. The host calls PressToShape.App.V
 `T:PressToShape.App.Views.Editor.CountStepperView` at src/PressToShape.App/Views/Editor/CountStepperView.axaml.cs:12. XAML: `src/PressToShape.App/Views/Editor/CountStepperView.axaml`, 11 bindings.
 A number with an arrow button on each side, centered on the point it is placed at.
 
-- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:103 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:103); 0 commands, 2 test classes
-- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:104 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:104); 0 commands, 2 test classes
+- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107); 0 commands, 2 test classes
+- view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108); 0 commands, 2 test classes
 - view model `CountStepperViewModel` (`T:PressToShape.App.ViewModels.Editor.CountStepperViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CountStepperView.axaml:1); 0 commands, 2 test classes
 
 ### CrashReportView
@@ -191,7 +191,7 @@ _(no documentation)_
 `T:PressToShape.App.Views.Editor.CropBarView` at src/PressToShape.App/Views/Editor/CropBarView.axaml.cs:7. XAML: `src/PressToShape.App/Views/Editor/CropBarView.axaml`, 3 bindings.
 _(no documentation)_
 
-- view model `CropBarViewModel` (`T:PressToShape.App.ViewModels.Editor.CropBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108); 2 commands, 2 test classes
+- view model `CropBarViewModel` (`T:PressToShape.App.ViewModels.Editor.CropBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:112 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:112); 2 commands, 2 test classes
 - view model `CropBarViewModel` (`T:PressToShape.App.ViewModels.Editor.CropBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CropBarView.axaml:1); 2 commands, 2 test classes
 - view model `CropBarViewModel` (`T:PressToShape.App.ViewModels.Editor.CropBarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CropControlTests.cs:25); 2 commands, 2 test classes
 
@@ -224,7 +224,7 @@ _(no documentation)_
 `T:PressToShape.App.Views.Editor.GeneratorBarView` at src/PressToShape.App/Views/Editor/GeneratorBarView.axaml.cs:8. XAML: `src/PressToShape.App/Views/Editor/GeneratorBarView.axaml`, 17 bindings.
 The floating bar of a generator. It reports its size and keeps its pointer input from the canvas under it.
 
-- view model `GeneratorBarViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:105 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:105); 0 commands, 2 test classes
+- view model `GeneratorBarViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:109 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:109); 0 commands, 2 test classes
 - view model `GeneratorBarViewModel` (`T:PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/GeneratorBarView.axaml:1); 0 commands, 2 test classes
 
 ### GeneratorPanelView
@@ -350,7 +350,7 @@ The settings with the category list at the side. Used in the desktop window.
 `T:PressToShape.App.Views.Editor.SimplifyBarView` at src/PressToShape.App/Views/Editor/SimplifyBarView.axaml.cs:7. XAML: `src/PressToShape.App/Views/Editor/SimplifyBarView.axaml`, 5 bindings.
 _(no documentation)_
 
-- view model `SimplifyBarViewModel` (`T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:107); 2 commands, 1 test classes
+- view model `SimplifyBarViewModel` (`T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:111 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:111); 2 commands, 1 test classes
 - view model `SimplifyBarViewModel` (`T:PressToShape.App.ViewModels.Editor.SimplifyBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/SimplifyBarView.axaml:1); 2 commands, 1 test classes
 
 ### SnappingSettingsPageView

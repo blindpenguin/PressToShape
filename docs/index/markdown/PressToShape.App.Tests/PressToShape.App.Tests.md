@@ -332,7 +332,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:18-76`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:18-102`
 
 _(no documentation)_
 
@@ -340,6 +340,7 @@ _(no documentation)_
 
 - `public void Drag_PreviewAndRingReachTheControlAndRender()` - _(no documentation)_
 - `public void Drag_TwoQuickDabs_AreTwoStrokes()` - _(no documentation)_
+- `public void Render_LongStroke_KeepsTheGeometryOfFinishedPieces()` - _(no documentation)_
 
 ## CanvasAreaViewGuideTests (class)
 
@@ -364,7 +365,7 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewModelBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelBrushTests.cs:8-63`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelBrushTests.cs:9-78`
 
 _(no documentation)_
 
@@ -374,6 +375,7 @@ _(no documentation)_
 - `public void PointerHover_ThinLine_ShowsTheCrosshair()` - _(no documentation)_
 - `public void PointerLeft_HidesTheRing()` - _(no documentation)_
 - `public void TouchDrag_ShowsTheStrokeButNoRing()` - _(no documentation)_
+- `public void BrushMoved_WhileDrawing_RaisesOnlyTheStrokeAndTheRing()` - _(no documentation)_
 
 ## CanvasAreaViewModelDoubleTapTests (class)
 
@@ -792,7 +794,7 @@ _(no documentation)_
 
 `public sealed class CanvasInteractionBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:9-228`
+Source: `tests/PressToShape.App.Tests/CanvasInteractionBrushTests.cs:11-261`
 
 _(no documentation)_
 
@@ -811,6 +813,7 @@ _(no documentation)_
 - `public void Release_SnappingOn_KeepsThePositions()` - _(no documentation)_
 - `public void Press_LockedLayer_DrawsNothing()` - _(no documentation)_
 - `public void Release_InEnteredMirror_AddsASource()` - _(no documentation)_
+- `public void Release_AfterBatches_AddsTheSamePathAsSinglePositions()` - _(no documentation)_
 
 ## CanvasInteractionContextMenuTests (class)
 

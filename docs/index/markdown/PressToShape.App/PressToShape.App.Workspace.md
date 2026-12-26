@@ -184,6 +184,27 @@ The settings of the Brush tool, kept in the settings file. The stored values are
 - Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
 - Injected into `PressToShape.App.Workspace.EditorState`
 
+## BrushStrokeState (class)
+
+`internal sealed class BrushStrokeState`
+
+Source: `src/PressToShape.App/Workspace/BrushStrokeState.cs:13-22`
+
+The brush stroke being drawn, as it is shown. A new instance stands for every change.
+
+**Members**
+
+- `public BrushStrokeState(IReadOnlyList<BrushPreviewPiece> Frozen, BrushPreviewPiece End, Appearance Appearance, IReadOnlyList<MirrorAxis> Axes)` - The brush stroke being drawn, as it is shown. A new instance stands for every change.
+- `public IReadOnlyList<BrushPreviewPiece> Frozen { get; }` - _(no documentation)_
+- `public BrushPreviewPiece End { get; }` - _(no documentation)_
+- `public Appearance Appearance { get; }` - _(no documentation)_
+- `public IReadOnlyList<MirrorAxis> Axes { get; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Brush.BrushPreviewPiece`
+- Depends on (constructor) `PressToShape.Core.Shapes.Appearance`
+
 ## CanvasCursorType (enum)
 
 `internal enum CanvasCursorType`
@@ -212,7 +233,7 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:14-112`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-148`
 
 The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 
@@ -230,7 +251,6 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public bool IsWidthDragging { get; }` - Whether a width point or handle is being dragged.
 - `public GroupShape? CurrentMirror()` - The mirror whose axes are shown, or null.
 - `public GeneratorHandleType? DraggedGeneratorHandle { get; }` - The layout handle being dragged, or null.
-- `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
 - `internal NodeEditor Nodes { get; }` - The editor of the selected nodes (type, segments, delete, nudge, position). Shared with the keys of the canvas.
 - `public bool IsGradientDragging { get; }` - Whether a gradient handle or line is being dragged.
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
@@ -238,6 +258,7 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
 - `public bool IsGradientHandleDragging { get; }` - Whether a handle of one gradient is being dragged, not a new line.
+- `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
 - `public bool IsGuideDragging { get; }` - Whether a guide is being moved or made.
 - `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
 - `public bool IsOverGradientHandle(double x, double y)` - Whether a press by a mouse here would take a gradient handle.
@@ -249,14 +270,15 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public bool DiscardPen()` - Drops the unfinished path of the Pen (the Escape key). Returns whether there was one.
 - `public CopyEndType HoverMarker(double x, double y)` - The marker under the pointer while nothing is dragged.
 - `public void BeginGuideFromRuler(GuideOrientation orientation)` - Starts the making of a guide from a ruler: a new guide follows the pointer. Guides are shown from now on, because a new guide would be invisible otherwise. Moves arrive through PressToShape.App.Workspace.CanvasInteraction.PointerMoved, the end through PressToShape.App.Workspace.CanvasInteraction.EndGuideDrag.
+- `public void BrushMoved(IReadOnlyList<BrushSample> samples)` - The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.
 - `internal bool IsSnapSuspended { get; }` - Whether the last pointer event suspended snapping (the Ctrl key was held).
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
-- `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
+- `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public HandleLayout HandleLayout { get; init; }` - The layout the handles are hit in. It must be the one they are drawn with.
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
@@ -828,6 +850,7 @@ State shared by all regions of the editor shell: the document, its undo history,
 - `public void DeleteSelectedWidthPoint()` - Deletes the selected width point as one step.
 - `public bool HasSelection { get; }` - Whether at least one shape is selected.
 - `public Shape? Draft { get; set; }` - _(no documentation)_
+- `public BrushStrokeState? BrushStroke { get; set; }` - _(no documentation)_
 - `public Tool ActiveTool { get; set; }` - _(no documentation)_
 - `public ColorPickTarget ColorPick { get; private set; }` - _(no documentation)_
 - `public void BeginColorPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. A new pick replaces the one before.

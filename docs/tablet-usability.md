@@ -72,6 +72,25 @@ no palm signal in the tests, and the size of a palm contact was not measured.
 - Later: let the user choose what is on the bar or the ring (see "Customizable ring slots" in the
   [feature gap](feature-gap.md)).
 
+## 5. The Brush lags on long strokes
+
+**Problem:** a clear delay on the tablet with long lines, mostly with curves. Still clearly laggy on a Release build (the owner, 2026-12-26).
+Desktop not tried.
+
+**What is known** (from the code, and timed on the desktop PC, not on the tablet):
+
+- Every pen position reprocesses the whole stroke from its start, including each of the several positions one event carries.
+- With pen pressure the line has a changing width. Its outline is rebuilt from the whole stroke to draw it: about 5 ms at 4,000
+  positions on the desktop PC, and about 1 ms for the smoothing. Drawing that outline on screen was not timed.
+
+**Done** (spec `brush-performance`, 2026-12-26): one update per pen event, the finished part is kept, and the stroke has its own layer.
+
+## 6. A path cannot be continued
+
+**Problem:** after lifting the pen, for example to move the view, the line cannot be extended.
+
+**Ideas:** drawing from an end of a path continues it. A larger step: short strokes that build up one longer brush line.
+
 ## Suggested order
 
 1. Item 4, the floating bar: the largest, needs a design of what is shown when.

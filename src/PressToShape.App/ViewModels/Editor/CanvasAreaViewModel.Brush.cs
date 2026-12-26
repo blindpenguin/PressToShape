@@ -1,4 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
 using PressToShape.App.Workspace;
+using PressToShape.Core.Brush;
 
 namespace PressToShape.App.ViewModels.Editor;
 
@@ -33,6 +36,28 @@ internal partial class CanvasAreaViewModel
 
         _state.Brush.Width = BrushPreferences.Step(_state.Brush.Width, wider, BrushPreferences.MaxWidth);
         return true;
+    }
+
+    /// <summary>
+    /// The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is
+    /// updated once, and the ring goes to the last position.
+    /// </summary>
+    public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)
+    {
+        if (_pressClaimed || !IsBrushing || positions.Count == 0)
+        {
+            return;
+        }
+
+        var (x, y, _) = positions[^1];
+        _longPress.Move(x, y);
+        if (_brushPointer is not null)
+        {
+            SetBrushPointer((x, y));
+        }
+
+        TrackPointer(x, y);
+        _interaction.BrushMoved([.. positions.Select(p => new BrushSample(ToDocumentX(p.X), ToDocumentY(p.Y), p.Pressure))]);
     }
 
     private void SetBrushPointer((double X, double Y)? position)

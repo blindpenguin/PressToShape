@@ -6,7 +6,7 @@ Class: `PressToShape.App.Views.Editor.CropBarView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Editor.CropBarViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/CropControlTests.cs:25)
-- `T:PressToShape.App.ViewModels.Editor.CropBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:108)
+- `T:PressToShape.App.ViewModels.Editor.CropBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:112 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:112)
 - `T:PressToShape.App.ViewModels.Editor.CropBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/CropBarView.axaml:1)
 
 ## Bindings

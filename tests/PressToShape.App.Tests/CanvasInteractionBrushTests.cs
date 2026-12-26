@@ -1,3 +1,5 @@
+using System.Linq;
+using System;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -99,7 +101,7 @@ public sealed class CanvasInteractionBrushTests
 
         canvas.PointerPressed(-200, -100);
         canvas.PointerMoved(-100, -100);
-        var previewShown = state.Draft is not null;
+        var previewShown = state.BrushStroke is not null;
         canvas.PointerReleased(-50, -100);
 
         Assert.True(previewShown);
@@ -142,7 +144,8 @@ public sealed class CanvasInteractionBrushTests
         canvas.PointerPressed(100, 100);
         canvas.PointerMoved(200, 100);
 
-        Assert.NotNull(state.Draft);
+        Assert.NotNull(state.BrushStroke);
+        Assert.Null(state.Draft);
         Assert.Same(document, state.Document);
     }
 
@@ -168,6 +171,7 @@ public sealed class CanvasInteractionBrushTests
 
         Assert.Empty(state.Document.Layers[0].Shapes);
         Assert.Null(state.Draft);
+        Assert.Null(state.BrushStroke);
         Assert.False(state.History.CanUndo);
     }
 
@@ -218,11 +222,40 @@ public sealed class CanvasInteractionBrushTests
 
         fixture.Canvas.PointerPressed(40, 40);
         fixture.Canvas.PointerMoved(70, 60);
-        var previewed = Assert.IsType<PathShape>(fixture.State.Draft).SubPaths.Length;
+        var previewedAxes = fixture.State.BrushStroke!.Axes.Count;
         fixture.Canvas.PointerReleased(70, 60);
 
-        Assert.Equal(0, previewed % 2);
+        Assert.InRange(previewedAxes, 1, 2);
         Assert.Equal(2, fixture.Mirror.Children.Length);
         Assert.Single(fixture.Shapes);
+    }
+
+    [Fact]
+    public void Release_AfterBatches_AddsTheSamePathAsSinglePositions()
+    {
+        var (single, one) = Create();
+        var (batched, many) = Create();
+        var samples = Enumerable.Range(1, 60).Select(i => new PressToShape.Core.Brush.BrushSample(100 + (i * 4), 100 + (30 * Math.Sin(i / 8.0)), 0.5)).ToList();
+
+        one.PointerPressed(100, 100, pressure: 0.5);
+        many.PointerPressed(100, 100, pressure: 0.5);
+        foreach (var sample in samples)
+        {
+            one.PointerMoved(sample.X, sample.Y, pressure: sample.Pressure);
+        }
+
+        foreach (var batch in samples.Chunk(7))
+        {
+            many.BrushMoved(batch);
+        }
+
+        one.PointerReleased(samples[^1].X, samples[^1].Y);
+        many.PointerReleased(samples[^1].X, samples[^1].Y);
+
+        var expected = Assert.Single(Single(single).ToDocumentSubPaths());
+        var actual = Assert.Single(Single(batched).ToDocumentSubPaths());
+        Assert.Equal(expected.Nodes, actual.Nodes);
+        Assert.Equal(expected.Widths.Length, actual.Widths.Length);
+        Assert.All(expected.Widths.Zip(actual.Widths), pair => Assert.Equal(pair.First, pair.Second));
     }
 }

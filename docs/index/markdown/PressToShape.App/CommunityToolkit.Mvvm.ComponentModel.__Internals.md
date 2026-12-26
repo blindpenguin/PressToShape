@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-633` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-637` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -142,6 +142,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs ActiveLayerId` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ActiveLayerId" generated properties.
 - `public PropertyChangedEventArgs SelectedShapeIds` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedShapeIds" generated properties.
 - `public PropertyChangedEventArgs Draft` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Draft" generated properties.
+- `public PropertyChangedEventArgs BrushStroke` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "BrushStroke" generated properties.
 - `public PropertyChangedEventArgs ActiveTool` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ActiveTool" generated properties.
 - `public PropertyChangedEventArgs ColorPick` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ColorPick" generated properties.
 - `public PropertyChangedEventArgs DefaultAppearance` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "DefaultAppearance" generated properties.
@@ -171,7 +172,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-633` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-637` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -307,6 +308,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs ActiveLayerId` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ActiveLayerId" generated properties.
 - `public PropertyChangingEventArgs SelectedShapeIds` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedShapeIds" generated properties.
 - `public PropertyChangingEventArgs Draft` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Draft" generated properties.
+- `public PropertyChangingEventArgs BrushStroke` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "BrushStroke" generated properties.
 - `public PropertyChangingEventArgs ActiveTool` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ActiveTool" generated properties.
 - `public PropertyChangingEventArgs ColorPick` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ColorPick" generated properties.
 - `public PropertyChangingEventArgs DefaultAppearance` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "DefaultAppearance" generated properties.

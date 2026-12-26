@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
@@ -57,7 +58,21 @@ public sealed class CanvasAreaViewModelBrushTests
         canvas.TouchPressed(1, 100, 100);
         canvas.TouchMoved(1, 200, 100);
 
-        Assert.NotNull(canvas.Draft);
+        Assert.NotNull(canvas.BrushStroke);
         Assert.Null(canvas.BrushRing);
+    }
+
+    [Fact]
+    public void BrushMoved_WhileDrawing_RaisesOnlyTheStrokeAndTheRing()
+    {
+        var (_, canvas) = Create();
+        canvas.PointerPressed(100, 100);
+        canvas.BrushMoved([(150, 100, null)]);
+        var raised = new List<string?>();
+        canvas.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        canvas.BrushMoved([(160, 100, null), (180, 110, null), (200, 120, null)]);
+
+        Assert.Equal([nameof(canvas.BrushRing), nameof(canvas.BrushStroke)], raised);
     }
 }

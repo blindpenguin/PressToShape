@@ -108,6 +108,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The shape that is being drawn, in screen space, or <c>null</c>.</summary>
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
 
+    /// <summary>The brush stroke being drawn.</summary>
+    public BrushStrokeState? BrushStroke => _state.BrushStroke;
+
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
     public SelectionOverlay Overlay => _state.Crop is not null ? SelectionOverlay.Empty : WithMirrorHint(WithGeneratorHint(
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
@@ -974,6 +977,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 Ring?.Close();
                 OnPropertyChanged(nameof(Document));
                 NotifyOverlayChanged();
+                break;
+            case nameof(EditorState.BrushStroke):
+                // Only the stroke: a pen movement must not rebuild anything else.
+                OnPropertyChanged(nameof(BrushStroke));
                 break;
             case nameof(EditorState.Draft):
             case nameof(EditorState.SelectedShapeIds):
