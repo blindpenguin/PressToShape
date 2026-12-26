@@ -18,11 +18,16 @@ Not checked on the device: Replace and Cancel (unit tests cover them), touch fee
 Observed: Back with the palette menu open closes the menu and the Properties panel together. The Fill color flyout does
 the same, so this is existing behavior and was not changed.
 
-## Linux
+## Linux (KDE file dialog), 2026-12-26
 
-Not checked yet. The KDE file dialog cannot be driven by automation. Open points:
+Run on a private virtual display (Xvfb) with its own session bus, settings folder and KDE portal.
 
-1. Import: the dialog lists `.gpl` and `.hex` files.
-2. Export: the type list offers GIMP palette and HEX color list.
-3. Export with HEX chosen in the list, name untouched: the written file is HEX and ends in `.hex`.
-4. Export with a typed `.hex` name while GIMP palette is chosen: the file is HEX.
+| Check | Result |
+|---|---|
+| Import dialog opens with the filter "Palette files", a GPL file is imported | OK |
+| Export offers "GIMP palette" (preselected) and "HEX color list" | OK |
+| HEX chosen in the list, name untouched: `Untitled.hex` with hex lines | OK |
+| `.hex` name typed while GIMP palette is selected: the dialog switches to HEX, the file is HEX | OK |
+| Default export: `Untitled.gpl` in GPL format | OK |
+
+Not checked: Windows.

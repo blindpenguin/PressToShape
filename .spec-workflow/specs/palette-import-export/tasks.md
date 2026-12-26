@@ -56,7 +56,7 @@ Every code task ends with `dotnet build` and `dotnet test` without new warnings.
   - _Requirements: Usability_
   - _Prompt: Implement the task for spec palette-import-export, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Technical writer | Task: Describe import and export in the Palette paragraph, render screenshots, regenerate the code index | Restrictions: Describe only what works | _Requirements: Usability | Success: Manual, screenshot and index checks pass. Set [-] first, log with log-implementation, then set [x]_
 
-- [-] 9. Check on the real desktop and tablet
+- [x] 9. Check on the real desktop and tablet
   - Files: `.spec-workflow/specs/palette-import-export/device-report.md`
   - Linux dialogs (including switching the file type), tablet dialogs over `adb`, menu in the floating panel, Back key
   - _Leverage: .spec-workflow/specs/tablet-gui-shell/device-report.md_
