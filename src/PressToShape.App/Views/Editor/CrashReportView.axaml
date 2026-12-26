@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="220"
+             x:Class="PressToShape.App.Views.Editor.CrashReportView"
+             x:DataType="vm:CrashReportViewModel">
+
+    <StackPanel Margin="{DynamicResource SettingsPagePadding}" Spacing="8">
+        <TextBlock Classes="section-header" TextWrapping="Wrap" Text="{loc:T 'PressToShape ended unexpectedly'}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap"
+                   Text="{loc:T 'A report of the crash was saved on this device. It is not sent anywhere. You can copy it into a bug report.'}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding Status}"
+                   IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <WrapPanel HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8" Margin="0,8,0,0">
+            <Button Name="CopyButton" Classes="dialogButton" IsVisible="{Binding CanCopy}" Content="{loc:T 'Copy report'}" Command="{Binding CopyCommand}" />
+            <Button Name="OpenFolderButton" Classes="dialogButton" IsVisible="{Binding CanOpenFolder}" Content="{loc:T 'Open log folder'}" Command="{Binding OpenFolderCommand}" />
+            <Button Name="ShareButton" Classes="dialogButton" IsVisible="{Binding CanShare}" Content="{loc:T 'Share'}" Command="{Binding ShareCommand}" />
+            <Button Name="CloseButton" Classes="dialogButton" Content="{loc:T 'Close'}" Command="{Binding CloseCommand}" />
+        </WrapPanel>
+    </StackPanel>
+
+</UserControl>

@@ -44,3 +44,15 @@ While you work, PressToShape keeps a private **recovery copy** of unsaved change
 If the app or the computer stops unexpectedly, the next start offers **Recover unsaved work**. **Restore** opens a drawing, still marked as unsaved. **Discard** deletes that copy.
 
 You can switch this off with **Keep a recovery copy of unsaved work** under **Edit > Preferences…**, in **General**.
+
+## Crash reports
+
+If PressToShape ends unexpectedly, it saves a report on your device. At the next start, after the recovery of unsaved work, a message tells you so. Nothing is sent anywhere.
+
+- **Copy report** puts the text on the clipboard, to paste into a bug report.
+- **Open log folder** (Linux and Windows) shows the report files.
+- **Share** (tablet) hands the text to another app.
+
+A report holds the version of PressToShape, the operating system, the time and the technical details of the error. It holds no drawing content. Your home folder and file names are taken out; this works by pattern, so read a report before you publish it.
+
+The five newest reports are kept, in `~/.local/share/PressToShape/crashes` on Linux and `%LOCALAPPDATA%\PressToShape\crashes` on Windows. On the tablet they are in the app's private storage.

@@ -270,6 +270,34 @@ The count steppers of the one selected generator (Select tool). A click is one h
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Injected into `PressToShape.App.ViewModels.Editor.CountStepperViewModel`
 
+## CrashReportViewModel (class)
+
+`internal partial sealed class CrashReportViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Editor/CrashReportViewModel.cs:11-61`
+
+What the message about a crash offers. A failed action is told in PressToShape.App.ViewModels.Editor.CrashReportViewModel.Status and the message stays.
+
+**Members**
+
+- `public IRelayCommand CloseCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CrashReportViewModel.Close`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CrashReportViewModel.Close.
+- `public IAsyncRelayCommand CopyCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CrashReportViewModel.CopyAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CrashReportViewModel.CopyAsync.
+- `public IAsyncRelayCommand OpenFolderCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CrashReportViewModel.OpenFolderAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CrashReportViewModel.OpenFolderAsync.
+- `public IRelayCommand ShareCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CrashReportViewModel.Share`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CrashReportViewModel.Share.
+- `public CrashReportViewModel(ILocalizer localizer, string report, string folder, ISystemClipboard? clipboard, IUriLauncher? launcher, Func<string, bool>? share)` - _(no documentation)_
+- `public EventHandler? CloseRequested` - Raised when the message should close.
+- `public bool CanCopy { get; }` - _(no documentation)_
+- `public bool CanOpenFolder { get; }` - _(no documentation)_
+- `public bool CanShare { get; }` - _(no documentation)_
+- `public string? Status { get; private set; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.ISystemClipboard`
+- Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
 ## CropBarViewModel (class)
 
 `internal partial sealed class CropBarViewModel : LocalizedViewModel`
@@ -382,7 +410,7 @@ What the clipboard, delete and selection items of the Edit menu do. Undo and Red
 
 `internal abstract partial class EditorShellViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Autosave.cs:14-145`
+Source: `src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.Autosave.cs:14-153`
 
 Autosave and recovery of the shell.
 
@@ -393,6 +421,7 @@ Autosave and recovery of the shell.
 - `public GeneratorMenuCommands GeneratorCommands { get; }` - _(no documentation)_
 - `internal MirrorEditor Mirrors { get; }` - _(no documentation)_
 - `internal MaskEditor Masks { get; }` - _(no documentation)_
+- `protected Task AnnounceCrashAsync()` - Tells of a crash that has not been told of yet. A failure never blocks the start.
 - `public IAsyncRelayCommand AddLiveDifferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveDifference.
 - `public IAsyncRelayCommand AddLiveExclusionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveExclusion.
 - `public IAsyncRelayCommand AddLiveIntersectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.AddLiveIntersection.
@@ -491,10 +520,10 @@ Autosave and recovery of the shell.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
-- `protected Task StartAsync()` - Offers waiting recovery copies and then, unless one was restored, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
+- `protected Task StartAsync()` - Offers waiting recovery copies, then tells of a crash, and then, unless a copy was restored, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
 - `private protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true, HandleLayout handleLayout = Desktop)` - _(no documentation)_
-- `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
+- `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
 - `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
 - `protected Task ReportFailureAsync()` - _(no documentation)_

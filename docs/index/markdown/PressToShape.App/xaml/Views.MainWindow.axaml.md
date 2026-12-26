@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.MainWindow`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (src/PressToShape.App/AppLayout.cs:53)
+- `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (src/PressToShape.App/AppLayout.cs:54)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/ColorEditorViewTests.cs:27)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/ColorPickerPopupTests.cs:23)
 - `T:PressToShape.App.ViewModels.Desktop.DesktopShellViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/MainWindowCloseTests.cs:21)

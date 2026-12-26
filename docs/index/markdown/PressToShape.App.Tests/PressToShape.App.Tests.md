@@ -138,7 +138,7 @@ _(no documentation)_
 
 `public class AppVersionTests`
 
-Source: `tests/PressToShape.App.Tests/AppVersionTests.cs:6-17`
+Source: `tests/PressToShape.App.Tests/AppVersionTests.cs:6-36`
 
 _(no documentation)_
 
@@ -146,6 +146,9 @@ _(no documentation)_
 
 - `public void Text_WithANightlyTag_IsTheTag()` - _(no documentation)_
 - `public void Text_WithoutATag_IsDevelopmentBuild(string? tag)` - _(no documentation)_
+- `public void Text_LocalBuild_NamesTheCommit()` - _(no documentation)_
+- `public void CommitOf_InformationalVersion_IsTheShortCommit(string? version, string? expected)` - _(no documentation)_
+- `public void ReportText_NamesTheBuild(string? tag, string? commit, string expected)` - _(no documentation)_
 
 ## AppearanceEditorTests (class)
 
@@ -1936,6 +1939,103 @@ _(no documentation)_
 - `public void Release_AfterTheArrowReachedItsLimit_EndsTheHold()` - _(no documentation)_
 - `public void Press_OnTheNumber_DoesNotReachTheCanvas()` - _(no documentation)_
 
+## CrashAnnouncementTests (class)
+
+`public class CrashAnnouncementTests`
+
+Source: `tests/PressToShape.App.Tests/CrashAnnouncementTests.cs:14-122`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Start_AfterACrash_TellsOfItBeforeTheNewDocumentDialog()` - _(no documentation)_
+- `public Task Start_WithoutACrash_ShowsNoMessage()` - _(no documentation)_
+- `public Task Start_CopyRestored_TellsOfTheCrashAfterTheRecovery()` - _(no documentation)_
+- `public Task Start_LeftDuringRecovery_KeepsTheReportForTheNextStart()` - _(no documentation)_
+- `public Task Start_MessageFails_GoesOn()` - _(no documentation)_
+- `public Task TabletStart_AfterACrash_TellsOfItOverTheGallery()` - _(no documentation)_
+
+## CrashReportStoreTests (class)
+
+`public sealed class CrashReportStoreTests : IDisposable`
+
+Source: `tests/PressToShape.App.Tests/CrashReportStoreTests.cs:10-116`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Dispose()` - _(no documentation)_
+- `public void TakeUnannounced_NoFolder_IsNull()` - _(no documentation)_
+- `public void TakeUnannounced_Crashes_GivesTheNewestOnce()` - _(no documentation)_
+- `public void TakeUnannounced_BackgroundError_IsNotAnnounced()` - _(no documentation)_
+- `public void TakeUnannounced_NewestIsEmptyOrTooLarge_GivesAnOlderOne()` - _(no documentation)_
+- `public void TakeUnannounced_CutOffWrite_IsRemoved()` - _(no documentation)_
+- `public void Write_MoreThanFive_KeepsTheNewest()` - _(no documentation)_
+- `public Task Write_AtTheSameTime_LeavesWholeReports()` - _(no documentation)_
+- `public void Write_FolderCannotBeMade_DoesNotThrow()` - _(no documentation)_
+
+## CrashReportTextTests (class)
+
+`public sealed class CrashReportTextTests`
+
+Source: `tests/PressToShape.App.Tests/CrashReportTextTests.cs:8-97`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Scrub_Message_HidesPathsAndFileNames(string home, string message, string expected)` - _(no documentation)_
+- `public void Scrub_StackTrace_KeepsOnlyTheSourceFileName(string line, string expected)` - _(no documentation)_
+- `public void Scrub_HomeFolder_IsNotReplacedInsideALongerName()` - _(no documentation)_
+- `public void Build_HoldsVersionSystemTimeAndTheExceptionChain()` - _(no documentation)_
+- `public void Build_ThrownException_KeepsTheMethodName()` - _(no documentation)_
+- `public void Build_VeryDeepChain_IsCutOff()` - _(no documentation)_
+
+## CrashReportViewModelTests (class)
+
+`public class CrashReportViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/CrashReportViewModelTests.cs:12-105`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Copy_TellsHowItWent(bool succeeds, string status)` - _(no documentation)_
+- `public Task OpenFolder_OpensTheFolderOfTheReports(bool succeeds, string? status)` - _(no documentation)_
+- `public void Share_HandsOverTheReport(bool succeeds, string? status)` - _(no documentation)_
+- `public void Actions_WithASharer_OfferShareInsteadOfTheFolder()` - _(no documentation)_
+- `public void Close_AsksToClose()` - _(no documentation)_
+
+## CrashReportViewTests (class)
+
+`public sealed class CrashReportViewTests`
+
+Source: `tests/PressToShape.App.Tests/CrashReportViewTests.cs:12-45`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Window_Close_ClosesTheWindow()` - _(no documentation)_
+- `public Task Overlay_IsOpenUntilTheMessageAsksToClose()` - _(no documentation)_
+
+## CrashReporterTests (class)
+
+`public sealed class CrashReporterTests`
+
+Source: `tests/PressToShape.App.Tests/CrashReporterTests.cs:7-43`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Crashed_Error_IsStoredAsEndingTheApp()` - _(no documentation)_
+- `public void Background_Error_IsStoredAsNotEndingTheApp()` - _(no documentation)_
+- `public void Crashed_SameErrorTwice_IsStoredOnce()` - _(no documentation)_
+
 ## CropControlTests (class)
 
 `public class CropControlTests`
@@ -3212,6 +3312,26 @@ A catalog source for tests: one dictionary per language code. Counts the loads.
 **Relationships**
 
 - Implements `PressToShape.App.Localization.ICatalogSource`
+
+## FakeCrashReportStore (class)
+
+`internal sealed class FakeCrashReportStore : ICrashReportStore`
+
+Source: `tests/PressToShape.App.Tests/FakeCrashReportStore.cs:7-24`
+
+_(no documentation)_
+
+**Members**
+
+- `public List<(Exception Error, bool EndsApp)> Written { get; }` - _(no documentation)_
+- `public string? Unannounced { get; set; }` - The report that waits to be announced. It is given once.
+- `public string Folder { get; set; }` - _(no documentation)_
+- `public void Write(Exception error, bool endsApp)` - _(no documentation)_
+- `public string? TakeUnannounced()` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.ICrashReportStore`
 
 ## FakeDrawingLibrary (class)
 
@@ -4855,7 +4975,7 @@ _(no documentation)_
 
 `internal sealed class ManualTimeProvider : TimeProvider`
 
-Source: `tests/PressToShape.App.Tests/ManualTimeProvider.cs:6-15`
+Source: `tests/PressToShape.App.Tests/ManualTimeProvider.cs:6-17`
 
 A clock that only moves when a test says so. One timestamp tick is one millisecond.
 
@@ -4863,6 +4983,7 @@ A clock that only moves when a test says so. One timestamp tick is one milliseco
 
 - `public long TimestampFrequency { get; }` - _(no documentation)_
 - `public long GetTimestamp()` - _(no documentation)_
+- `public DateTimeOffset GetUtcNow()` - _(no documentation)_
 - `public void Advance(long milliseconds)` - _(no documentation)_
 
 **Relationships**
@@ -5967,7 +6088,7 @@ _(no documentation)_
 
 `public class PasteImageTests`
 
-Source: `tests/PressToShape.App.Tests/PasteImageTests.cs:14-105`
+Source: `tests/PressToShape.App.Tests/PasteImageTests.cs:14-107`
 
 _(no documentation)_
 

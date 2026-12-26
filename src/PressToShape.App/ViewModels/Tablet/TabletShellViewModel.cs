@@ -46,11 +46,12 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     /// <param name="oldCopies">The recovery copies of earlier versions, which become drawings at the start.</param>
     /// <param name="takeResume">Gives the <see cref="ResumeState"/> text the platform kept, or <c>null</c>.</param>
     /// <param name="incoming">The pictures the platform hands over, or <c>null</c> where there are none.</param>
-    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null)
+    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null, CrashReportDialogHost? crashHost = null)
         : base(localizer, services, showRulersByDefault: false, handleLayout: HandleLayout.Touch)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
         Dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
+        CrashHost = crashHost ?? new CrashReportDialogHost();
         SettingsHost = settingsHost ?? new SettingsDialogHost();
         NewDocumentHost = newDocumentHost ?? new NewDocumentDialogHost();
         ExportHost = exportHost ?? new ExportDialogHost();
@@ -108,6 +109,9 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
     /// <summary>The message dialog that is shown over the layout, or nothing.</summary>
     public MessageDialogHost Dialogs { get; }
+
+    /// <summary>The message about a crash that is shown over the layout, or nothing. The same host is given to <see cref="Services.OverlayCrashDialogs"/>.</summary>
+    public CrashReportDialogHost CrashHost { get; }
 
     /// <summary>The settings that are shown over the layout, or nothing. The same host is given to <see cref="Services.OverlaySettingsDialogs"/>.</summary>
     public SettingsDialogHost SettingsHost { get; }
@@ -213,6 +217,8 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         {
             await ReportFailureAsync();
         }
+
+        await AnnounceCrashAsync();
 
         // Pictures that were shared to start the app have been waiting.
         _ready = true;
@@ -435,7 +441,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
     /// <summary>
     /// The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and
-    /// stops there: a message dialog (as Cancel), the rename dialog, the export and the Document Settings dialog, the new document dialog, the
+    /// stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the
     /// settings (a page goes back to the list, the list cancels), the actions panel, a tool group flyout, the panel. Only when none of them is open
     /// does it do what <see cref="RequestLeaveAsync"/> does.
     /// </summary>
@@ -445,6 +451,12 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         if (Dialogs.IsOpen)
         {
             Dialogs.Dismiss();
+            return Task.FromResult(false);
+        }
+
+        if (CrashHost.IsOpen)
+        {
+            CrashHost.Dismiss();
             return Task.FromResult(false);
         }
 
@@ -525,6 +537,12 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         if (Dialogs.IsOpen)
         {
             Dialogs.Dismiss();
+            return false;
+        }
+
+        if (CrashHost.IsOpen)
+        {
+            CrashHost.Dismiss();
             return false;
         }
 

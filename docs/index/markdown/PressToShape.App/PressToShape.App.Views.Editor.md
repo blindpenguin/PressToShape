@@ -162,6 +162,23 @@ A number with an arrow button on each side, centered on the point it is placed a
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 
+## CrashReportView (class)
+
+`public partial class CrashReportView : UserControl`
+
+Source: `src/PressToShape.App/Views/Editor/CrashReportView.axaml.cs:5-11`
+
+_(no documentation)_
+
+**Members**
+
+- `public CrashReportView()` - _(no documentation)_
+- `internal Button CopyButton` _(generated)_ - _(no documentation)_
+- `internal Button OpenFolderButton` _(generated)_ - _(no documentation)_
+- `internal Button ShareButton` _(generated)_ - _(no documentation)_
+- `internal Button CloseButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## CropBarView (class)
 
 `public partial class CropBarView : UserControl`

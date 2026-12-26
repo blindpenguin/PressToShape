@@ -27,6 +27,8 @@ public class PasteImageTests
             return Task.CompletedTask;
         }
 
+        public Task<bool> WriteTextAsync(string text) => throw new System.NotSupportedException();
+
         public Task<bool> HasPictureAsync() => Task.FromResult(Pictures.Count > 0);
 
         public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync() => Task.FromResult<IReadOnlyList<PictureSource>>([.. Pictures]);

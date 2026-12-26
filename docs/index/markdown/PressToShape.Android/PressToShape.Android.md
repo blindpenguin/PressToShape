@@ -6,13 +6,14 @@ Project: PressToShape.Android
 
 `public class Application : AvaloniaAndroidApplication<PressToShapeApp>`
 
-Source: `src/PressToShape.Android/Application.cs:9-23`
+Source: `src/PressToShape.Android/Application.cs:10-32`
 
 _(no documentation)_
 
 **Members**
 
 - `protected Application(nint javaReference, JniHandleOwnership transfer)` - _(no documentation)_
+- `public void OnCreate()` - _(no documentation)_
 - `protected AppBuilder CustomizeAppBuilder(AppBuilder builder)` - _(no documentation)_
 
 ## Camera (class)
@@ -33,7 +34,7 @@ A photo by the camera app, which writes it into a file in the cache. The app dec
 
 `public class MainActivity : AvaloniaMainActivity`
 
-Source: `src/PressToShape.Android/MainActivity.cs:13-141`
+Source: `src/PressToShape.Android/MainActivity.cs:13-159`
 
 _(no documentation)_
 

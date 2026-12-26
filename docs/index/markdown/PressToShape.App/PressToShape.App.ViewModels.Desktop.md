@@ -15,7 +15,7 @@ The content of the About dialog. The texts are read once, because the dialog is 
 - `public IAsyncRelayCommand OpenManualCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenManualAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenManualAsync.
 - `public IAsyncRelayCommand OpenNoticesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenNoticesAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenNoticesAsync.
 - `public IAsyncRelayCommand OpenRepositoryCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenRepositoryAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Desktop.AboutViewModel.OpenRepositoryAsync.
-- `public AboutViewModel(ILocalizer localizer, LinkOpener links, string? nightlyTag)` - _(no documentation)_
+- `public AboutViewModel(ILocalizer localizer, LinkOpener links, string? nightlyTag, string? commit)` - _(no documentation)_
 - `public string Name { get; }` - The product name, which is not translated.
 - `public string Version { get; }` - _(no documentation)_
 - `public string License { get; }` - _(no documentation)_

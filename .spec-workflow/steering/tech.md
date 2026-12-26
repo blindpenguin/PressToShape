@@ -138,6 +138,8 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 
 28. **The project file as a ZIP container** (spec `zip-project-file`): every `.p2s` file is a ZIP with `drawing.json` (format version 4) and `pictures/<sha256>.<ext>`, the pictures stored without compression. It replaces base64 pictures in the JSON, which made files a third bigger. Plain JSON files of versions 1 and 2 still open and become containers when saved; version 3, the short-lived base64 form, is no longer read. A file is at most 64 MB and unpacks to at most 128 MB. A lost or damaged picture shows a placeholder. `System.IO.Compression`, no new package. Chosen by the owner.
 
+29. **A local crash report** (spec `crash-log`): an error that ends the app, or one of a background task, is written as a text file into the app's data folder, the five newest kept, with the home folder and the user's file names taken out by pattern. The next start tells of a crash once. Nothing is sent: the user copies, shares or opens the report. No logging package. Chosen by the owner.
+
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.
 - The Android app is run on a real tablet over `adb`, not on an emulator (the development machine cannot run one). `adb` can inject only one finger, so two-finger gestures, stylus use and the feel of touch sizes are checked by the owner. Portrait orientation is not a goal: the layout is made and checked for landscape.

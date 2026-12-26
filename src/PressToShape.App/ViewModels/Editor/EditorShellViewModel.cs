@@ -62,6 +62,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _storedPalettes = new StoredPaletteActions(State, services.Palettes, services.Messages, localizer,
             () => _files.SuggestedName(string.Empty), () => Canvas!.CommitTextEditCommand.Execute(null));
         Autosave = new AutosavePreferences(services.Settings);
+        _crashes = services.Crashes;
         _recovery = services.Recovery;
         _recoveryDialogs = services.RecoveryDialogs;
         if (_recovery is not null)

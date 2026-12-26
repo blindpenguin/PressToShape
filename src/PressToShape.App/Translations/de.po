@@ -1733,6 +1733,9 @@ msgstr "Die Seite konnte nicht geöffnet werden. Sie können die Adresse kopiere
 msgid "development build"
 msgstr "Entwicklungsversion"
 
+msgid "development build ({0})"
+msgstr "Entwicklungsversion ({0})"
+
 msgid "Version: {0}"
 msgstr "Version: {0}"
 
@@ -2208,3 +2211,30 @@ msgstr "Gespeicherte Paletten"
 
 msgid "Colors of the palette"
 msgstr "Farben der Palette"
+
+msgid "The report was copied."
+msgstr "Der Bericht wurde kopiert."
+
+msgid "The report could not be copied."
+msgstr "Der Bericht konnte nicht kopiert werden."
+
+msgid "The folder could not be opened."
+msgstr "Der Ordner konnte nicht geöffnet werden."
+
+msgid "The report could not be shared."
+msgstr "Der Bericht konnte nicht geteilt werden."
+
+msgid "PressToShape ended unexpectedly"
+msgstr "PressToShape wurde unerwartet beendet"
+
+msgid "A report of the crash was saved on this device. It is not sent anywhere. You can copy it into a bug report."
+msgstr "Ein Bericht über den Absturz wurde auf diesem Gerät gespeichert. Er wird nirgends hingeschickt. Sie können ihn in eine Fehlermeldung kopieren."
+
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+msgid "Open log folder"
+msgstr "Berichtsordner öffnen"
+
+msgid "Share"
+msgstr "Teilen"

@@ -10,7 +10,7 @@ public class AboutViewModelTests
     {
         var localizer = FakeLocalizer.Create();
         var launcher = new FakeUriLauncher();
-        return (new AboutViewModel(localizer, new LinkOpener(launcher, new FakeMessageDialogs(), localizer), tag), launcher);
+        return (new AboutViewModel(localizer, new LinkOpener(launcher, new FakeMessageDialogs(), localizer), tag, null), launcher);
     }
 
     [Fact]

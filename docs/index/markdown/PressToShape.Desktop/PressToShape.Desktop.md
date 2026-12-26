@@ -6,7 +6,7 @@ Project: PressToShape.Desktop
 
 `internal sealed class Program`
 
-Source: `src/PressToShape.Desktop/Program.cs:7-25`
+Source: `src/PressToShape.Desktop/Program.cs:8-30`
 
 _(no documentation)_
 

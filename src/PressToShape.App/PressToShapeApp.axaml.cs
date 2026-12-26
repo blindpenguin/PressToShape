@@ -26,9 +26,11 @@ public partial class PressToShapeApp : Application
 
     private readonly IncomingPictures _incoming = new();
     private readonly IPaletteStore? _paletteStore;
+    private readonly ICrashReportStore? _crashReports;
 
     public PressToShapeApp()
     {
+        _crashReports = CrashReporting.CreateStore();
         _paletteStore = new JsonPaletteStore(JsonPaletteStore.DefaultPath);
     }
 
@@ -76,7 +78,10 @@ public partial class PressToShapeApp : Application
             new ResumeHooks(TakeResumeState, capture => CaptureResumeState = capture),
             _incoming,
             new HeadCamera(() => TakePhoto),
-            _paletteStore);
+            _paletteStore,
+            _crashReports,
+            // Read when it is used: the Android head sets it after the app is built.
+            text => ShareText?.Invoke(text) == true);
 
         base.OnFrameworkInitializationCompleted();
     }
@@ -86,6 +91,11 @@ public partial class PressToShapeApp : Application
     /// user cancelled.
     /// </summary>
     public Func<Task<SharedPicture?>>? TakePhoto { get; set; }
+
+    /// <summary>
+    /// Offers a text to other apps. The Android head sets it. The result is <c>false</c> if nothing could take it.
+    /// </summary>
+    public Func<string, bool>? ShareText { get; set; }
 
     /// <summary>
     /// The Android head hands over pictures that another app shared. They wait until the layout can take them. Called on the UI thread.

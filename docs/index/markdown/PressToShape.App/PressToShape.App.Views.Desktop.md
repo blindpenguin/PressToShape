@@ -29,6 +29,21 @@ Maps the view model flag IsCheckable to a radio toggle for menu items. Other ite
 - `public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 - `public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)` - _(no documentation)_
 
+## CrashReportWindow (class)
+
+`public partial class CrashReportWindow : Window`
+
+Source: `src/PressToShape.App/Views/Desktop/CrashReportWindow.axaml.cs:7-44`
+
+_(no documentation)_
+
+**Members**
+
+- `public CrashReportWindow()` - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnClosed(EventArgs e)` - _(no documentation)_
+
 ## DesktopShellView (class)
 
 `public partial class DesktopShellView : UserControl`

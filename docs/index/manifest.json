@@ -5,22 +5,22 @@
     {
       "Name": "PressToShape.Android",
       "Path": "src/PressToShape.Android/PressToShape.Android.csproj",
-      "SymbolCount": 28,
-      "RelationshipCount": 57,
+      "SymbolCount": 30,
+      "RelationshipCount": 61,
       "XamlFileCount": 0
     },
     {
       "Name": "PressToShape.App",
       "Path": "src/PressToShape.App/PressToShape.App.csproj",
-      "SymbolCount": 7278,
-      "RelationshipCount": 28908,
-      "XamlFileCount": 54
+      "SymbolCount": 7475,
+      "RelationshipCount": 29291,
+      "XamlFileCount": 56
     },
     {
       "Name": "PressToShape.App.Tests",
       "Path": "tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj",
-      "SymbolCount": 6269,
-      "RelationshipCount": 56552,
+      "SymbolCount": 6347,
+      "RelationshipCount": 56828,
       "XamlFileCount": 0
     },
     {
@@ -62,7 +62,7 @@
       "Name": "PressToShape.Desktop",
       "Path": "src/PressToShape.Desktop/PressToShape.Desktop.csproj",
       "SymbolCount": 5,
-      "RelationshipCount": 1,
+      "RelationshipCount": 2,
       "XamlFileCount": 0
     },
     {
@@ -73,7 +73,7 @@
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 18702,
-  "RelationshipCount": 113959,
+  "SymbolCount": 18979,
+  "RelationshipCount": 114623,
   "Warnings": []
 }

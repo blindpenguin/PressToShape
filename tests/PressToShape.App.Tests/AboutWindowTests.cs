@@ -19,7 +19,7 @@ public class AboutWindowTests
         var localizer = FakeLocalizer.Create();
         var window = new AboutWindow
         {
-            DataContext = new AboutViewModel(localizer, new LinkOpener(new FakeUriLauncher(), new FakeMessageDialogs(), localizer), null),
+            DataContext = new AboutViewModel(localizer, new LinkOpener(new FakeUriLauncher(), new FakeMessageDialogs(), localizer), null, null),
         };
         window.Show();
         Dispatcher.UIThread.RunJobs();

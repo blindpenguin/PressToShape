@@ -1,3 +1,4 @@
 {"SchemaVersion":3,"Project":"PressToShape.Desktop","Relationships":[
-{"Type":"Calls","FromId":"M:PressToShape.Desktop.Program.Main(System.String[])","ToId":"M:PressToShape.Desktop.Program.BuildAvaloniaApp","File":"src/PressToShape.Desktop/Program.cs","Line":13,"Confidence":"Verified"}
+{"Type":"Calls","FromId":"M:PressToShape.Desktop.Program.Main(System.String[])","ToId":"M:PressToShape.App.Services.CrashReporting.Install","File":"src/PressToShape.Desktop/Program.cs","Line":17,"Confidence":"Verified"},
+{"Type":"Calls","FromId":"M:PressToShape.Desktop.Program.Main(System.String[])","ToId":"M:PressToShape.Desktop.Program.BuildAvaloniaApp","File":"src/PressToShape.Desktop/Program.cs","Line":18,"Confidence":"Verified"}
 ]}

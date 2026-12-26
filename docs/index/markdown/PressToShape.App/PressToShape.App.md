@@ -6,21 +6,21 @@ Project: PressToShape.App
 
 `internal static class AppLayout`
 
-Source: `src/PressToShape.App/AppLayout.cs:23-122`
+Source: `src/PressToShape.App/AppLayout.cs:23-125`
 
 Chooses the layout, in this one place, by the kind of application: an application with a window (Linux, Windows) shows the desktop layout, an Android activity shows the tablet layout. The two layouts share the document, the tools and the file logic, and differ in the shell around them. The choice takes what it needs as arguments, so it can be tested without the real settings file.
 
 **Members**
 
-- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)` - _(no documentation)_
-- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
-- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)` - _(no documentation)_
+- `public void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)` - _(no documentation)_
+- `internal Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)` - The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.
+- `internal TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)` - _(no documentation)_
 
 ## PressToShapeApp (class)
 
 `public partial class PressToShapeApp : Application`
 
-Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:17-123`
+Source: `src/PressToShape.App/PressToShapeApp.axaml.cs:17-133`
 
 _(no documentation)_
 
@@ -35,6 +35,7 @@ _(no documentation)_
 - `public void Initialize()` - _(no documentation)_
 - `public void OnFrameworkInitializationCompleted()` - _(no documentation)_
 - `public Func<Task<SharedPicture?>>? TakePhoto { get; set; }` - Takes a photo. The Android head sets it before the layout is created, if there is a camera app. The result is null if the user cancelled.
+- `public Func<string, bool>? ShareText { get; set; }` - Offers a text to other apps. The Android head sets it. The result is false if nothing could take it.
 - `public void ReceivePictures(IReadOnlyList<SharedPicture> pictures)` - The Android head hands over pictures that another app shared. They wait until the layout can take them. Called on the UI thread.
 
 **Relationships**

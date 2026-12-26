@@ -27,7 +27,7 @@ internal static class AppLayout
     /// <param name="localizer">The translator.</param>
     /// <param name="exitRequested">Gives the call that ends the app (Android). It is read when the user leaves, so the head can set it late.</param>
     /// <param name="recovery">Keeps the recovery copies. <c>null</c> turns autosave and recovery off on the desktop. The tablet makes drawings of the copies it finds.</param>
-    public static void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)
+    public static void Choose(IApplicationLifetime? lifetime, ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(localizer);
@@ -47,7 +47,8 @@ internal static class AppLayout
                 RecoveryDialogs: new AvaloniaRecoveryDialogs(() => desktop.MainWindow),
                 DocumentSettingsDialogs: new AvaloniaDocumentSettingsDialogs(() => desktop.MainWindow),
                 SystemClipboard: new AvaloniaSystemClipboard(() => desktop.MainWindow, localizer),
-                Palettes: palettes);
+                Palettes: palettes,
+                Crashes: crashes is null ? null : new CrashServices(crashes, new AvaloniaCrashDialogs(() => desktop.MainWindow), Launcher: new AvaloniaUriLauncher(() => desktop.MainWindow)));
             var window = new MainWindow
             {
                 DataContext = new DesktopShellViewModel(
@@ -64,7 +65,7 @@ internal static class AppLayout
         }
         else if (lifetime is IActivityApplicationLifetime activity)
         {
-            activity.MainViewFactory = TabletFactory(settings, localizer, exitRequested, recovery, resume: resume, incoming: incoming, camera: camera, palettes: palettes);
+            activity.MainViewFactory = TabletFactory(settings, localizer, exitRequested, recovery, resume: resume, incoming: incoming, camera: camera, palettes: palettes, crashes: crashes, share: share);
         }
     }
 
@@ -73,7 +74,7 @@ internal static class AppLayout
         desktop.MainWindow?.OwnedWindows.LastOrDefault(window => window is SettingsWindow) ?? desktop.MainWindow;
 
     /// <summary>The call that builds the tablet layout when the activity asks for its view. Nothing is built before that.</summary>
-    internal static Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)
+    internal static Func<Control> TabletFactory(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(localizer);
@@ -84,7 +85,7 @@ internal static class AppLayout
         return () =>
         {
             previous?.ReleaseAutosave();
-            var view = CreateTabletShell(settings, localizer, exitRequested, recovery, drawings, resume, incoming, camera, palettes);
+            var view = CreateTabletShell(settings, localizer, exitRequested, recovery, drawings, resume, incoming, camera, palettes, crashes, share);
             previous = view.DataContext as TabletShellViewModel;
             return view;
         };
@@ -92,7 +93,7 @@ internal static class AppLayout
 
     // The files of Android come from the system picker and have no path, so they are kept in a registry and read through it. Their references
     // do not survive a restart, so the recent files live in memory only while the app runs. The dialogs are shown inside the layout, because there are no windows.
-    internal static TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null)
+    internal static TabletShellView CreateTabletShell(ISettingsStore settings, ILocalizer localizer, Func<Action?> exitRequested, IRecoveryStore? recovery = null, IDrawingLibrary? drawings = null, ResumeHooks? resume = null, IIncomingPictures? incoming = null, ICamera? camera = null, IPaletteStore? palettes = null, ICrashReportStore? crashes = null, Func<string, bool>? share = null)
     {
         var registry = new StorageFileRegistry();
         var dialogs = new MessageDialogHost();
@@ -100,6 +101,7 @@ internal static class AppLayout
         var newDocumentHost = new NewDocumentDialogHost();
         var exportHost = new ExportDialogHost();
         var documentSettingsHost = new DocumentSettingsDialogHost();
+        var crashHost = new CrashReportDialogHost();
         var view = new TabletShellView();
         var services = new FileServices(
             settings,
@@ -113,8 +115,9 @@ internal static class AppLayout
             DocumentSettingsDialogs: new OverlayDocumentSettingsDialogs(documentSettingsHost),
             SystemClipboard: new AvaloniaSystemClipboard(() => TopLevel.GetTopLevel(view), localizer),
             Camera: camera,
-            Palettes: palettes);
-        var shell = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, drawings ?? new LocalDrawingLibrary(LocalDrawingLibrary.DefaultFolder), settingsHost, newDocumentHost, exportHost, documentSettingsHost, recovery, resume?.Take, incoming);
+            Palettes: palettes,
+            Crashes: crashes is null ? null : new CrashServices(crashes, new OverlayCrashDialogs(crashHost), Share: share));
+        var shell = new TabletShellViewModel(new DelegateAppShutdown(() => exitRequested()?.Invoke()), localizer, services, dialogs, drawings ?? new LocalDrawingLibrary(LocalDrawingLibrary.DefaultFolder), settingsHost, newDocumentHost, exportHost, documentSettingsHost, recovery, resume?.Take, incoming, crashHost);
         resume?.OnCapture(shell.CaptureResumeState);
         view.DataContext = shell;
         return view;

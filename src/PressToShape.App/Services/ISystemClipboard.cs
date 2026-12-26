@@ -13,6 +13,9 @@ internal interface ISystemClipboard
     /// <summary>Replaces the content by the marker of a copy of objects. A clipboard that cannot be written stays as it is.</summary>
     Task WriteMarkerAsync(string id);
 
+    /// <summary>Replaces the content by a text. Returns <c>false</c> if the clipboard cannot be written.</summary>
+    Task<bool> WriteTextAsync(string text);
+
     /// <summary>Whether a picture or picture files are on the clipboard. False if it cannot be read.</summary>
     Task<bool> HasPictureAsync();
 

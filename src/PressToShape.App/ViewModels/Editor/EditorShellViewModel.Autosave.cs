@@ -81,12 +81,20 @@ internal abstract partial class EditorShellViewModel
         _restoredCopy = null;
     }
 
-    // Returns whether the start is done: a drawing was restored, or the app was left. A failure never blocks the start.
-    private async Task<bool> TryRecoverAsync()
+    // How the offer of the waiting copies ended.
+    private enum RecoveryOutcome
+    {
+        NothingRestored,
+        Restored,
+        AppLeft,
+    }
+
+    // A failure never blocks the start.
+    private async Task<RecoveryOutcome> TryRecoverAsync()
     {
         if (_recovery is null || _recoveryDialogs is null)
         {
-            return false;
+            return RecoveryOutcome.NothingRestored;
         }
 
         var candidates = new List<RecoveryCandidate>();
@@ -95,14 +103,14 @@ internal abstract partial class EditorShellViewModel
             candidates = await Task.Run(() => _recovery.ClaimOrphans().Select(Load).ToList());
             if (candidates.Count == 0)
             {
-                return false;
+                return RecoveryOutcome.NothingRestored;
             }
 
             var viewModel = new RecoveryViewModel(_localizer, candidates);
             await _recoveryDialogs.ShowAsync(viewModel);
             if (viewModel.Chosen is not { Content.Document: { } document } chosen)
             {
-                return viewModel.IsAbandoned;
+                return viewModel.IsAbandoned ? RecoveryOutcome.AppLeft : RecoveryOutcome.NothingRestored;
             }
 
             var header = chosen.Content.Header;
@@ -115,12 +123,12 @@ internal abstract partial class EditorShellViewModel
                 DeleteRestoredCopy();
             }
 
-            return true;
+            return RecoveryOutcome.Restored;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             await ReportFailureAsync();
-            return false;
+            return RecoveryOutcome.NothingRestored;
         }
         finally
         {

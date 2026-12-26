@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-605` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-609` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -23,6 +23,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs Paint` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Paint" generated properties.
 - `public PropertyChangedEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangedEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangedEventArgs Status` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Status" generated properties.
 - `public PropertyChangedEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangedEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthText" generated properties.
 - `public PropertyChangedEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "WidthError" generated properties.
@@ -164,7 +165,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-605` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-609` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -181,6 +182,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs Paint` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Paint" generated properties.
 - `public PropertyChangingEventArgs IsEnabled` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEnabled" generated properties.
 - `public PropertyChangingEventArgs IsEditing` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEditing" generated properties.
+- `public PropertyChangingEventArgs Status` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Status" generated properties.
 - `public PropertyChangingEventArgs IsSelected` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSelected" generated properties.
 - `public PropertyChangingEventArgs WidthText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthText" generated properties.
 - `public PropertyChangingEventArgs WidthError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "WidthError" generated properties.

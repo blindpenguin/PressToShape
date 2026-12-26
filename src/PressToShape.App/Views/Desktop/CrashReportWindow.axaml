@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:loc="using:PressToShape.App.Localization"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+        xmlns:editor="using:PressToShape.App.Views.Editor"
+        x:Class="PressToShape.App.Views.Desktop.CrashReportWindow"
+        x:DataType="vm:CrashReportViewModel"
+        Title="{loc:T 'PressToShape ended unexpectedly'}"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Width="480" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding CloseCommand}" />
+    </Window.KeyBindings>
+
+    <editor:CrashReportView />
+
+</Window>

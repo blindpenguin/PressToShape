@@ -13,12 +13,12 @@ internal sealed partial class AboutViewModel : ViewModelBase
 {
     private readonly LinkOpener _links;
 
-    public AboutViewModel(ILocalizer localizer, LinkOpener links, string? nightlyTag)
+    public AboutViewModel(ILocalizer localizer, LinkOpener links, string? nightlyTag, string? commit)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         _links = links ?? throw new ArgumentNullException(nameof(links));
 
-        Version = string.Format(localizer.Culture, localizer.T("Version: {0}"), AppVersion.Text(nightlyTag, localizer));
+        Version = string.Format(localizer.Culture, localizer.T("Version: {0}"), AppVersion.Text(nightlyTag, commit, localizer));
         License = localizer.T("Free software under the GNU General Public License v3.0. It comes without any warranty.");
     }
 

@@ -130,6 +130,7 @@ The root of the tablet layout. The code-behind has view-only jobs that need the 
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
 - `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_
 - `internal Panel GalleryPanel` _(generated)_ - _(no documentation)_
+- `internal Panel CrashPanel` _(generated)_ - _(no documentation)_
 - `internal Border DialogScrim` _(generated)_ - _(no documentation)_
 - `public TabletShellView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

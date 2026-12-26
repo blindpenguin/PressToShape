@@ -36,6 +36,7 @@ public class MainActivity : AvaloniaMainActivity
             starting.ResumeState = savedInstanceState?.GetString(ResumeKey);
             // The layout also reads whether there is a camera.
             starting.TakePhoto = Camera.IsAvailable(this) ? TakePhotoAsync : null;
+            starting.ShareText = Share;
         }
 
         base.OnCreate(savedInstanceState);
@@ -59,6 +60,23 @@ public class MainActivity : AvaloniaMainActivity
         if (intent is not null)
         {
             Receive(intent);
+        }
+    }
+
+    // The share sheet of Android, with the text as it is.
+    private bool Share(string text)
+    {
+        var send = new Intent(Intent.ActionSend);
+        send.SetType("text/plain");
+        send.PutExtra(Intent.ExtraText, text);
+        try
+        {
+            StartActivity(Intent.CreateChooser(send, (string?)null));
+            return true;
+        }
+        catch (ActivityNotFoundException)
+        {
+            return false;
         }
     }
 

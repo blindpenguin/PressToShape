@@ -69,7 +69,7 @@ internal sealed partial class DesktopShellViewModel : EditorShellViewModel
         return new HelpMenuCommands(
             UserManualCommand,
             new AsyncRelayCommand(() => links.OpenAsync(AppLinks.Shortcuts)),
-            new AsyncRelayCommand(() => help.AboutDialogs.ShowAsync(new AboutViewModel(localizer, links, AppVersion.NightlyTag))));
+            new AsyncRelayCommand(() => help.AboutDialogs.ShowAsync(new AboutViewModel(localizer, links, AppVersion.NightlyTag, AppVersion.Commit))));
     }
 
     [RelayCommand]

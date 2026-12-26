@@ -11,5 +11,7 @@ internal sealed class ManualTimeProvider : TimeProvider
 
     public override long GetTimestamp() => _milliseconds;
 
+    public override DateTimeOffset GetUtcNow() => DateTimeOffset.UnixEpoch.AddMilliseconds(_milliseconds);
+
     public void Advance(long milliseconds) => _milliseconds += milliseconds;
 }

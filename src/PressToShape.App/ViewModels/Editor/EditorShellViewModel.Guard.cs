@@ -29,12 +29,20 @@ internal abstract partial class EditorShellViewModel
     }
 
     /// <summary>
-    /// Offers waiting recovery copies and then, unless one was restored, shows the new document dialog. A dialog that is closed without a
-    /// choice leaves the blank start document.
+    /// Offers waiting recovery copies, then tells of a crash, and then, unless a copy was restored, shows the new document dialog. A dialog
+    /// that is closed without a choice leaves the blank start document.
     /// </summary>
     protected virtual async Task StartAsync()
     {
-        if (!await TryRecoverAsync())
+        var outcome = await TryRecoverAsync();
+        if (outcome == RecoveryOutcome.AppLeft)
+        {
+            // The crash is told of at the next start.
+            return;
+        }
+
+        await AnnounceCrashAsync();
+        if (outcome == RecoveryOutcome.NothingRestored)
         {
             await _files.ShowNewDocumentDialogAsync();
         }

@@ -125,6 +125,24 @@ One tab of the actions panel: its title and its headings with their buttons.
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ActionsSectionViewModel`
 
+## CrashReportDialogHost (class)
+
+`internal sealed class CrashReportDialogHost : OverlayDialogHost<CrashReportViewModel>`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/CrashReportDialogHost.cs:7-15`
+
+Shows the crash message inside the layout. It is closed by Close or the Back button (dismiss).
+
+**Members**
+
+- `protected IDisposable Subscribe(CrashReportViewModel viewModel, Action close)` - _(no documentation)_
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
+- Injected into `PressToShape.App.Services.OverlayCrashDialogs`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
 ## DocumentSettingsDialogHost (class)
 
 `internal sealed class DocumentSettingsDialogHost : OverlayDialogHost<DocumentSettingsViewModel>`
@@ -302,6 +320,7 @@ Shows a dialog inside the layout, for a platform without windows. The layout sho
 
 **Relationships**
 
+- Inherited by `PressToShape.App.ViewModels.Tablet.CrashReportDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ExportDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.NewDocumentDialogHost`
@@ -458,13 +477,14 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 
 - `public IAsyncRelayCommand TakePhotoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync.
 - `public Task Receiving { get; private set; }` - Done when the pictures that arrived last were dealt with, or are left waiting.
-- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null)` - _(no documentation)_
+- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null, CrashReportDialogHost? crashHost = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
 - `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 - `public TabletToolColumnViewModel Column { get; }` - The tool column with its tool groups and the swatches.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
+- `public CrashReportDialogHost CrashHost { get; }` - The message about a crash that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayCrashDialogs.
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.
 - `public NewDocumentDialogHost NewDocumentHost { get; }` - The new document dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayNewDocumentDialogs.
 - `public ExportDialogHost ExportHost { get; }` - The export dialog that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayExportDialogs.
@@ -480,7 +500,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `internal void StartNewDrawing((double Width, double Height)? size)` - Shows an empty drawing with the next free name. It gets its place in the library with its first change.
 - `protected Task StartAsync()` - The start: the copies of earlier versions become drawings, and the gallery is shown.
 - `protected Task CreateDocumentAsync()` - New: asks for the size, closes the open drawing and shows an empty one.
-- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), the actions panel, a tool group flyout, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
+- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), the actions panel, a tool group flyout, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
 - `public Task<bool> RequestLeaveAsync()` - Leaving was asked for. While a dialog is open, it is closed and the app stays. With a drawing open, the drawing is saved and the gallery is shown. In the gallery the app is left, without a question, because nothing is unsaved there.
 
@@ -492,6 +512,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - Depends on (constructor) `PressToShape.App.Services.IDrawingLibrary`
 - Depends on (constructor) `PressToShape.App.Services.IIncomingPictures`
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.CrashReportDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.ExportDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.MessageDialogHost`

@@ -21,14 +21,17 @@ The only web addresses the app opens. None is ever taken from a document or a se
 
 `internal static class AppVersion`
 
-Source: `src/PressToShape.App/Services/AppVersion.cs:9-21`
+Source: `src/PressToShape.App/Services/AppVersion.cs:12-55`
 
-The version shown to the user. Only the nightly workflow stamps one into the build (MSBuild property NightlyTag).
+The version shown to the user. The nightly workflow stamps a tag into the build (MSBuild property NightlyTag). A local build is told apart by its git commit, which the .NET SDK puts into the informational version.
 
 **Members**
 
 - `public string? NightlyTag { get; }` - The tag stamped into this build, or null.
-- `public string Text(string? nightlyTag, ILocalizer localizer)` - _(no documentation)_
+- `public string? Commit { get; }` - The short git commit this build was made from, or null.
+- `public string Text(string? nightlyTag, string? commit, ILocalizer localizer)` - _(no documentation)_
+- `public string ReportText(string? nightlyTag, string? commit)` - The version as a report names it, always in English.
+- `internal string? CommitOf(string? informationalVersion)` - _(no documentation)_
 
 ## AvaloniaAboutDialogs (class)
 
@@ -46,6 +49,23 @@ Shows the About dialog as a modal window over the main window.
 **Relationships**
 
 - Implements `PressToShape.App.Services.IAboutDialogs`
+
+## AvaloniaCrashDialogs (class)
+
+`internal sealed class AvaloniaCrashDialogs : ICrashDialogs`
+
+Source: `src/PressToShape.App/Services/AvaloniaCrashDialogs.cs:10-31`
+
+Shows the crash message as a modal window over the main window.
+
+**Members**
+
+- `public AvaloniaCrashDialogs(Func<Window?> owner)` - _(no documentation)_
+- `public Task ShowAsync(CrashReportViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.ICrashDialogs`
 
 ## AvaloniaDocumentSettingsDialogs (class)
 
@@ -204,7 +224,7 @@ Shows the settings as a modal window over the main window.
 
 `internal sealed class AvaloniaSystemClipboard : ISystemClipboard`
 
-Source: `src/PressToShape.App/Services/AvaloniaSystemClipboard.cs:18-97`
+Source: `src/PressToShape.App/Services/AvaloniaSystemClipboard.cs:18-116`
 
 The clipboard of the window or view that owner gives.
 
@@ -212,6 +232,7 @@ The clipboard of the window or view that owner gives.
 
 - `public AvaloniaSystemClipboard(Func<TopLevel?> owner, ILocalizer localizer)` - The clipboard of the window or view that owner gives.
 - `public Task WriteMarkerAsync(string id)` - _(no documentation)_
+- `public Task<bool> WriteTextAsync(string text)` - _(no documentation)_
 - `public Task<bool> HasPictureAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - _(no documentation)_
 
@@ -282,6 +303,117 @@ Opens addresses through the launcher of the main window.
 **Relationships**
 
 - Implements `PressToShape.App.Services.IUriLauncher`
+
+## CrashReportFacts (record)
+
+`internal sealed record CrashReportFacts : IEquatable<CrashReportFacts>`
+
+Source: `src/PressToShape.App/Services/CrashReportText.cs:9-9`
+
+What a report says about the app and the device. The home folder is only used to take it out of the text.
+
+**Members**
+
+- `public CrashReportFacts(string Version, string System, string Runtime, string HomeFolder)` - What a report says about the app and the device. The home folder is only used to take it out of the text.
+- `public string HomeFolder { get; init; }` - _(no documentation)_
+- `public string Runtime { get; init; }` - _(no documentation)_
+- `public string System { get; init; }` - _(no documentation)_
+- `public string Version { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Injected into `PressToShape.App.Services.CrashReportStore`
+
+## CrashReportStore (class)
+
+`internal sealed class CrashReportStore : ICrashReportStore`
+
+Source: `src/PressToShape.App/Services/CrashReportStore.cs:15-115`
+
+Reports as text files, named by their time: .new.txt waits to be announced, .log.txt is a background error and .txt has been announced. Only the newest ones are kept.
+
+**Members**
+
+- `public CrashReportStore(string folder, CrashReportFacts facts, TimeProvider time)` - _(no documentation)_
+- `public string DefaultFolder { get; }` - The folder in the user's local application data: PressToShape/crashes.
+- `public string Folder { get; }` - _(no documentation)_
+- `public void Write(Exception error, bool endsApp)` - _(no documentation)_
+- `public string? TakeUnannounced()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.CrashReportFacts`
+- Implements `PressToShape.App.Services.ICrashReportStore`
+
+## CrashReportText (class)
+
+`internal partial static class CrashReportText`
+
+Source: `src/PressToShape.App/Services/CrashReportText.cs:15-125`
+
+Builds the text of a crash report without the user's personal data. Reports are for developers, so they are in English. The removal is by pattern: when in doubt it takes too much.
+
+**Members**
+
+- `public string Build(CrashReportFacts facts, Exception error, DateTimeOffset time)` - _(no documentation)_
+- `internal string ScrubMessage(string message, string home)` - _(no documentation)_
+- `internal string ScrubStackTrace(string trace, string home)` - _(no documentation)_
+- `internal string ReplaceHome(string text, string home)` - _(no documentation)_
+
+## CrashReporter (class)
+
+`internal sealed class CrashReporter`
+
+Source: `src/PressToShape.App/Services/CrashReporter.cs:6-27`
+
+What happens with an error nothing handled. It neither handles the error nor keeps the app running.
+
+**Members**
+
+- `public CrashReporter(ICrashReportStore store)` - What happens with an error nothing handled. It neither handles the error nor keeps the app running.
+- `public void Crashed(Exception? error)` - An error that ends the app.
+- `public void Background(Exception? error)` - An error of a background task that nobody waited for. The app keeps running.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.ICrashReportStore`
+
+## CrashReporting (class)
+
+`public static class CrashReporting`
+
+Source: `src/PressToShape.App/Services/CrashReporting.cs:8-36`
+
+Writes a report for errors nothing handles. The heads call PressToShape.App.Services.CrashReporting.Install before anything else.
+
+**Members**
+
+- `public void Install()` - Hooks the handlers of the process. Later calls do nothing.
+- `public void Crashed(Exception error)` - For a head that learns of an error that ends the app in a way of its own. Does nothing before PressToShape.App.Services.CrashReporting.Install.
+- `internal ICrashReportStore CreateStore()` - _(no documentation)_
+
+## CrashServices (record)
+
+`internal sealed record CrashServices : IEquatable<CrashServices>`
+
+Source: `src/PressToShape.App/Services/CrashServices.cs:8-8`
+
+What the message about a crash needs from the outside.
+
+**Members**
+
+- `public CrashServices(ICrashReportStore Store, ICrashDialogs Dialogs, IUriLauncher? Launcher = null, Func<string, bool>? Share = null)` - What the message about a crash needs from the outside.
+- `public ICrashDialogs Dialogs { get; init; }` - _(no documentation)_
+- `public IUriLauncher? Launcher { get; init; }` - Opens the folder of the reports, or null where that is not offered.
+- `public Func<string, bool>? Share { get; init; }` - Hands a report to other apps, or null where that is not offered.
+- `public ICrashReportStore Store { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.ICrashDialogs`
+- Depends on (constructor) `PressToShape.App.Services.ICrashReportStore`
+- Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
+- Injected into `PressToShape.App.Services.FileServices`
 
 ## DelegateAppShutdown (class)
 
@@ -458,13 +590,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:24-44`
+Source: `src/PressToShape.App/Services/FileServices.cs:25-46`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null, CrashServices? Crashes = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -485,9 +617,11 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public ISystemClipboard? SystemClipboard { get; init; }` - The clipboard of the system, for pasting pictures. null keeps Paste to the copied objects.
 - `public ICamera? Camera { get; init; }` - The camera of the device, or null where photos are not taken.
 - `public IPaletteStore? Palettes { get; init; }` - The stored palettes. null offers only the built-in one.
+- `public CrashServices? Crashes { get; init; }` - Tells of a crash of an earlier run. null tells of none.
 
 **Relationships**
 
+- Depends on (constructor) `PressToShape.App.Services.CrashServices`
 - Depends on (constructor) `PressToShape.App.Services.ICamera`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentSettingsDialogs`
@@ -603,6 +737,46 @@ Takes a photo with the camera app of the device.
 - Implemented by `PressToShape.App.PressToShapeApp.HeadCamera`
 - Implemented by `PressToShape.App.Tests.CameraTests.Camera`
 - Injected into `PressToShape.App.Services.FileServices`
+
+## ICrashDialogs (interface)
+
+`internal interface ICrashDialogs`
+
+Source: `src/PressToShape.App/Services/ICrashDialogs.cs:7-11`
+
+Tells the user that the app ended unexpectedly.
+
+**Members**
+
+- `public Task ShowAsync(CrashReportViewModel viewModel)` - Shows the message and returns when it is closed.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.AvaloniaCrashDialogs`
+- Implemented by `PressToShape.App.Services.OverlayCrashDialogs`
+- Implemented by `PressToShape.App.Tests.CrashAnnouncementTests.Dialogs`
+- Injected into `PressToShape.App.Services.CrashServices`
+
+## ICrashReportStore (interface)
+
+`internal interface ICrashReportStore`
+
+Source: `src/PressToShape.App/Services/ICrashReportStore.cs:6-18`
+
+The crash reports on this device. Nothing here throws: reporting an error must not cause another.
+
+**Members**
+
+- `public string Folder { get; }` - The folder the reports are in.
+- `public void Write(Exception error, bool endsApp)` - Writes a report. Only one that ends the app is announced at the next start.
+- `public string? TakeUnannounced()` - The text of the newest report that has not been announced, or null. All waiting reports count as announced afterwards.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.CrashReportStore`
+- Implemented by `PressToShape.App.Tests.FakeCrashReportStore`
+- Injected into `PressToShape.App.Services.CrashReporter`
+- Injected into `PressToShape.App.Services.CrashServices`
 
 ## IDocumentExporter (interface)
 
@@ -847,6 +1021,7 @@ Shows the new document dialog: a modal window on the desktop, an overlay inside 
 
 - Implemented by `PressToShape.App.Services.AvaloniaNewDocumentDialogs`
 - Implemented by `PressToShape.App.Services.OverlayNewDocumentDialogs`
+- Implemented by `PressToShape.App.Tests.CrashAnnouncementTests.Dialogs`
 - Implemented by `PressToShape.App.Tests.DocumentFileServiceNewTests.FakeNewDocumentDialogs`
 - Implemented by `PressToShape.App.Tests.StartDialogTests.FakeDialogs`
 - Implemented by `PressToShape.App.Tests.TabletShellViewModelTests.SizeDialog`
@@ -932,6 +1107,7 @@ Shows the recovery dialog.
 **Relationships**
 
 - Implemented by `PressToShape.App.Services.AvaloniaRecoveryDialogs`
+- Implemented by `PressToShape.App.Tests.CrashAnnouncementTests.Dialogs`
 - Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.FakeRecoveryDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 
@@ -998,21 +1174,24 @@ Shows the settings window: a modal window on the desktop, an overlay inside the 
 
 `internal interface ISystemClipboard`
 
-Source: `src/PressToShape.App/Services/ISystemClipboard.cs:11-21`
+Source: `src/PressToShape.App/Services/ISystemClipboard.cs:11-24`
 
 The clipboard of the system, as far as images need it. Copied objects stay in the app (PressToShape.App.Workspace.ShapeClipboard). The system clipboard only gets a marker then, so that a picture copied before does not count as the newest any more.
 
 **Members**
 
 - `public Task WriteMarkerAsync(string id)` - Replaces the content by the marker of a copy of objects. A clipboard that cannot be written stays as it is.
+- `public Task<bool> WriteTextAsync(string text)` - Replaces the content by a text. Returns false if the clipboard cannot be written.
 - `public Task<bool> HasPictureAsync()` - Whether a picture or picture files are on the clipboard. False if it cannot be read.
 - `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - The picture or the picture files on the clipboard. Empty if there are none or it cannot be read.
 
 **Relationships**
 
 - Implemented by `PressToShape.App.Services.AvaloniaSystemClipboard`
+- Implemented by `PressToShape.App.Tests.CrashReportViewModelTests.TextClipboard`
 - Implemented by `PressToShape.App.Tests.PasteImageTests.FakeClipboard`
 - Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.CrashReportViewModel`
 
 ## IUriLauncher (interface)
 
@@ -1030,8 +1209,10 @@ Opens an address in the system's browser.
 
 - Implemented by `PressToShape.App.Services.AvaloniaUriLauncher`
 - Implemented by `PressToShape.App.Tests.FakeUriLauncher`
+- Injected into `PressToShape.App.Services.CrashServices`
 - Injected into `PressToShape.App.Services.HelpServices`
 - Injected into `PressToShape.App.Services.LinkOpener`
+- Injected into `PressToShape.App.ViewModels.Editor.CrashReportViewModel`
 
 ## IncomingPictures (class)
 
@@ -1135,6 +1316,24 @@ Recovery copies as files: <id>.p2r with the copy and <id>.lock, which the owner 
 **Relationships**
 
 - Implements `PressToShape.App.Services.IRecoveryStore`
+
+## OverlayCrashDialogs (class)
+
+`internal sealed class OverlayCrashDialogs : ICrashDialogs`
+
+Source: `src/PressToShape.App/Services/OverlayCrashDialogs.cs:9-19`
+
+Shows the crash message for a platform without windows: inside the layout, through a PressToShape.App.ViewModels.Tablet.CrashReportDialogHost.
+
+**Members**
+
+- `public OverlayCrashDialogs(CrashReportDialogHost host)` - _(no documentation)_
+- `public Task ShowAsync(CrashReportViewModel viewModel)` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.CrashReportDialogHost`
+- Implements `PressToShape.App.Services.ICrashDialogs`
 
 ## OverlayDocumentSettingsDialogs (class)
 

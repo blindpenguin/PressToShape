@@ -67,7 +67,15 @@
                 <editor:DocumentSettingsView DataContext="{Binding DocumentSettingsHost.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
 
-
+            <!-- The message about a crash, over the gallery. -->
+            <Panel x:Name="CrashPanel" Grid.Row="0" Grid.RowSpan="3" IsVisible="{Binding CrashHost.IsOpen}" Background="{DynamicResource ScrimBrush}">
+                <Border HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560"
+                        Background="{DynamicResource PanelBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                        CornerRadius="{StaticResource ControlCornerRadius}">
+                    <editor:CrashReportView DataContext="{Binding CrashHost.Current}" />
+                </Border>
+            </Panel>
         </Grid>
 
         <!-- A message dialog over everything else. The dimmed background takes the touches, so nothing below can be used while a dialog is open. -->
