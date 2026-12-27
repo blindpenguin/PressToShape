@@ -197,6 +197,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                 Item(N("_Delete Layer"), command: layers.Delete),
                 Separator(),
                 Item(N("_Merge Down"), command: layers.MergeDown),
+                Item(N("Merge _Visible"), command: layers.MergeVisible),
                 Separator(),
                 Item(N("Move _Up"), command: layers.MoveUp),
                 Item(N("Move Do_wn"), command: layers.MoveDown),

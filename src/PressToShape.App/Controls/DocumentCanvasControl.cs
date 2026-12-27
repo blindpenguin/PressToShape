@@ -506,14 +506,41 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawSmartMarkers(context);
     }
 
-    // Shapes in their order, with the layers of the faded generators and the dimming outside the entered group. The visible rectangle
-    // limits what a mask group composes.
+    // Shapes in their order, with the faded layers of the document and of generators, and the dimming outside the entered group. The visible
+    // rectangle limits what a mask group composes.
     private void DrawShapes(DrawingContext context, IEnumerable<ScreenShape> shapes, Rect visible, double dim)
     {
         ScreenLayer? layer = null;
         DrawingContext.PushedState pushed = default;
+        ScreenLayer? documentLayer = null;
+        DrawingContext.PushedState documentPushed = default;
+        DrawingContext.PushedState documentOptions = default;
         foreach (var shape in shapes)
         {
+            if (!ReferenceEquals(shape.DocumentLayer, documentLayer))
+            {
+                // The inner layer ends first, because it was pushed last.
+                if (layer is not null)
+                {
+                    pushed.Dispose();
+                    layer = null;
+                }
+
+                if (documentLayer is not null)
+                {
+                    documentPushed.Dispose();
+                    documentOptions.Dispose();
+                }
+
+                documentLayer = shape.DocumentLayer;
+                if (documentLayer is not null)
+                {
+                    // The layer fades as one picture, so its shapes do not show through each other.
+                    documentOptions = context.PushRenderOptions(new RenderOptions { RequiresFullOpacityHandling = true });
+                    documentPushed = context.PushOpacity(documentLayer.Opacity);
+                }
+            }
+
             if (!ReferenceEquals(shape.Layer, layer))
             {
                 if (layer is not null)
@@ -551,6 +578,12 @@ internal sealed partial class DocumentCanvasControl : Control
         if (layer is not null)
         {
             pushed.Dispose();
+        }
+
+        if (documentLayer is not null)
+        {
+            documentPushed.Dispose();
+            documentOptions.Dispose();
         }
     }
 

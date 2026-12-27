@@ -113,11 +113,11 @@ public sealed class ProjectFileGuideTests
     }
 
     [Fact]
-    public void FormatVersion_IsFour_AndANewerFileStillGivesTheError()
+    public void FormatVersion_IsFive_AndANewerFileStillGivesTheError()
     {
-        Assert.Equal(4, ProjectFile.FormatVersion);
+        Assert.Equal(5, ProjectFile.FormatVersion);
 
-        var result = ReadText(Prefix.Replace("\"version\":2", "\"version\":5") + Layers + "}");
+        var result = ReadText(Prefix.Replace("\"version\":2", "\"version\":6") + Layers + "}");
 
         Assert.Equal(ProjectFileError.NewerVersion, result.Error);
     }

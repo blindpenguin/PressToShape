@@ -37,7 +37,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:325-332`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:330-337`
 
 _(no documentation)_
 
@@ -51,7 +51,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:384-413`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:389-418`
 
 _(no documentation)_
 
@@ -70,7 +70,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:415-420`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:420-425`
 
 _(no documentation)_
 
@@ -96,7 +96,7 @@ _(no documentation)_
 
 `internal sealed class ImageDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:282-286`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:287-291`
 
 _(no documentation)_
 
@@ -108,7 +108,7 @@ _(no documentation)_
 
 `internal sealed class LayerDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:56-67`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:56-72`
 
 _(no documentation)_
 
@@ -118,13 +118,14 @@ _(no documentation)_
 - `public string? Name { get; set; }` - _(no documentation)_
 - `public bool? Visible { get; set; }` - _(no documentation)_
 - `public bool? Locked { get; set; }` - _(no documentation)_
+- `public double? Opacity { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Shapes { get; set; }` - _(no documentation)_
 
 ## MaskDto (class)
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:312-322`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:317-327`
 
 _(no documentation)_
 
@@ -138,7 +139,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:288-310`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:293-315`
 
 _(no documentation)_
 
@@ -156,7 +157,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:352-382`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:357-387`
 
 _(no documentation)_
 
@@ -241,7 +242,7 @@ PressToShape's own project format: UTF-8 JSON with a format name and a version n
 **Members**
 
 - `public int MaxPathNodes` - The most nodes one path in a file may have, over all its sub-paths together.
-- `public int FormatVersion` - The newest format version this code reads, and the one it writes: the ZIP container.
+- `public int FormatVersion` - The newest format version this code reads, and the one it writes.
 - `public long MaxBytes` - The largest content PressToShape.Core.IO.ProjectFile.Read accepts, in bytes.
 - `public long MaxUnpackedBytes` - The largest content of a container once it is unpacked, in bytes.
 - `public byte[] Write(Document document)` - Writes the document as a ZIP container: drawing.json and a file for each picture.
@@ -291,7 +292,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:69-280`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:74-285`
 
 _(no documentation)_
 
@@ -348,7 +349,7 @@ _(no documentation)_
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:335-349`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:340-354`
 
 _(no documentation)_
 

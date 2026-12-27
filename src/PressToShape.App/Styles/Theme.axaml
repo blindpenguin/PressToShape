@@ -197,6 +197,7 @@
     <x:Double x:Key="PanelSpacing">8</x:Double>
     <x:Double x:Key="SettingsCategoryListWidth">200</x:Double>
     <x:Double x:Key="SettingsFieldWidth">160</x:Double>
+    <x:Double x:Key="LayerOpacityFieldWidth">72</x:Double>
     <Thickness x:Key="SettingsPagePadding">20</Thickness>
     <x:Double x:Key="PaletteStripSwatchSize">12</x:Double>
     <x:Double x:Key="NewDocumentOpenColumnWidth">240</x:Double>

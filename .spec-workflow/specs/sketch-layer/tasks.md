@@ -2,7 +2,7 @@
 
 ## Layer features
 
-- [ ] 1. Layer opacity: model, file and SVG
+- [x] 1. Layer opacity: model, file and SVG
   - File: src/PressToShape.Core/Documents/Layer.cs, LayerOperations.cs
   - File: src/PressToShape.Core/IO/ProjectFile.cs, ProjectFileDtos.cs, SvgExport.cs
   - File: tests/PressToShape.Core.Tests/LayerOpacityTests.cs (new)
@@ -10,7 +10,7 @@
   - _Requirements: R10.1, R10.2, R8.1_
   - _Prompt: Implement the task for spec sketch-layer, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# developer (Avalonia, SkiaSharp) | Task: Add Layer.Opacity and SetOpacity, save it as format version 5 (1, 2 and 4 still open) and write it to SVG as a group. Follow requirements R10.1, R10.2, R8.1 and design.md. | Restrictions: Default 1; files without it open unchanged. | Success: Tests: round trip, old versions open, newer refused, SVG group only below 1. Build and tests pass without warnings. First set the task to [-] in tasks.md; after it, log it with log-implementation (with artifacts) and set it to [x]._
 
-- [ ] 2. Layer opacity on canvas, export and in the Layers panel
+- [x] 2. Layer opacity on canvas, export and in the Layers panel
   - File: src/PressToShape.App/Workspace/CanvasScene.cs, LayerEditor.cs
   - File: src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs, Views/Editor/LayersView.axaml
   - File: tests/PressToShape.App.Tests/LayerOpacityViewModelTests.cs (new)
@@ -18,15 +18,15 @@
   - _Requirements: R10.1, R10.2_
   - _Prompt: Implement the task for spec sketch-layer, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# developer (Avalonia, SkiaSharp) | Task: Fade a layer as one picture on canvas and picture export, and add the opacity control for the active layer. Follow requirements R10.1, R10.2 and design.md. | Restrictions: One undo step per change, also for a slider drag. Sizes and colors from Theme.axaml. Translate texts. | Success: View model tests, and a headless test where overlapping shapes of a faded layer do not show through. Build and tests pass without warnings. First set the task to [-] in tasks.md; after it, log it with log-implementation (with artifacts) and set it to [x]._
 
-- [ ] 3. Merge down keeps the look; Merge visible
+- [x] 3. Merge down keeps the look; Merge visible
   - File: src/PressToShape.Core/Documents/LayerOperations.cs
   - File: src/PressToShape.App/Workspace/LayerEditor.cs, HistoryStepNames.cs
   - File: tests/PressToShape.Core.Tests/MergeVisibleTests.cs (new)
-  - _Leverage: MergeDown, GroupShape, HistoryStepType_
+  - _Leverage: MergeDown, GroupShape (which groups have their own appearance), HistoryStepType_
   - _Requirements: R10.3, R10.4, R10.5, R10.7_
-  - _Prompt: Implement the task for spec sketch-layer, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# developer (Avalonia, SkiaSharp) | Task: Wrap the shapes of a faded layer in a group with its opacity on merge; add MergeVisible over runs of neighbors. Follow requirements R10.3, R10.4, R10.5, R10.7 and design.md. | Restrictions: Stacking order never changes; hidden and locked layers stay. | Success: Tests: faded upper, faded lower, several runs, no run, one undo step, names. Build and tests pass without warnings. First set the task to [-] in tasks.md; after it, log it with log-implementation (with artifacts) and set it to [x]._
+  - _Prompt: Implement the task for spec sketch-layer, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# developer (Avalonia, SkiaSharp) | Task: Multiply a faded layer's opacity into its objects on merge, as in the design; add MergeVisible over runs of neighbors. Follow requirements R10.3, R10.4, R10.5, R10.7 and design.md. | Restrictions: Stacking order never changes; hidden and locked layers stay. | Success: Tests: faded upper, faded lower, several runs, no run, one undo step, names. Build and tests pass without warnings. First set the task to [-] in tasks.md; after it, log it with log-implementation (with artifacts) and set it to [x]._
 
-- [ ] 4. Merge visible in the Layers panel and Layer menu; manual
+- [x] 4. Merge visible in the Layers panel and Layer menu; manual
   - File: src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs, LayerMenuCommands.cs, Views/Editor/LayersView.axaml
   - File: src/PressToShape.App/ViewModels/Desktop/MenuBarViewModel.cs, Translations/de.po
   - File: docs/manual/ (layers page), docs/feature-gap.md

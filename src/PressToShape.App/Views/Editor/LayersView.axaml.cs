@@ -1,6 +1,8 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using PressToShape.App.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -35,6 +37,23 @@ public partial class LayersView : UserControl
         RowList.AddHandler(InputElement.DoubleTappedEvent, OnRowDoubleTapped, RoutingStrategies.Bubble);
         RowList.AddHandler(InputElement.HoldingEvent, OnRowHolding, RoutingStrategies.Bubble);
         RowList.AddHandler(LostFocusEvent, OnLostFocus, RoutingStrategies.Bubble);
+
+        // A number field commits when it is left or Enter is pressed, and goes back to the shown value on Escape.
+        NumberFieldBehavior.Attach(this);
+
+        // A drag of the slider, or a held arrow key, is one step.
+        LayerOpacitySlider.AddHandler(PointerPressedEvent, (_, _) => List?.BeginOpacityDrag(), RoutingStrategies.Tunnel, handledEventsToo: true);
+        LayerOpacitySlider.AddHandler(PointerReleasedEvent, (_, _) => List?.EndOpacityDrag(), RoutingStrategies.Bubble, handledEventsToo: true);
+        LayerOpacitySlider.PointerCaptureLost += (_, _) => List?.EndOpacityDrag();
+        LayerOpacitySlider.KeyDown += (_, _) => List?.BeginOpacityDrag();
+        LayerOpacitySlider.KeyUp += (_, _) => List?.EndOpacityDrag();
+        LayerOpacitySlider.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == RangeBase.ValueProperty && e.NewValue is double value)
+            {
+                List?.PreviewOpacity(value);
+            }
+        };
     }
 
     private LayersViewModel? List => DataContext as LayersViewModel;

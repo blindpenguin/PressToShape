@@ -51,7 +51,11 @@ internal readonly record struct ScreenShape(
     StrokeJoinType StrokeJoin = StrokeJoinType.Sharp,
     StrokeDash Dash = default,
     ScreenImage? Image = null,
-    IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces = null);
+    IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces = null)
+{
+    /// <summary>The faded layer of the document the shape is on, around <see cref="Layer"/>. <c>null</c> on an opaque layer.</summary>
+    public ScreenLayer? DocumentLayer { get; init; }
+}
 
 /// <summary>The picture that fills the box of an image.</summary>
 /// <param name="Picture">The picture.</param>
@@ -85,6 +89,6 @@ internal sealed record ScreenMask(
     public IReadOnlyList<ScreenShape> Over { get; init; } = [];
 }
 
-/// <summary>Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.</summary>
+/// <summary>Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator and for a faded layer of the document.</summary>
 /// <param name="Opacity">Opacity of the whole layer, 0 to 1.</param>
 internal sealed record ScreenLayer(double Opacity);

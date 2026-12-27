@@ -4716,6 +4716,35 @@ _(no documentation)_
 - `public void MoveSelectionUpAndDown_SelectionInSeveralLayers_IsDisabled()` - _(no documentation)_
 - `public void MoveSelectionUp_NeighbourLayerLocked_IsDisabled()` - _(no documentation)_
 
+## LayerOpacityRenderTests (class)
+
+`public class LayerOpacityRenderTests`
+
+Source: `tests/PressToShape.App.Tests/LayerOpacityRenderTests.cs:15-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Render_FadedLayers_DoesNotThrow()` - _(no documentation)_
+- `public void LayersView_SliderValueChange_WithoutADrag_ChangesNothing()` - _(no documentation)_
+
+## LayerOpacityViewModelTests (class)
+
+`public class LayerOpacityViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/LayerOpacityViewModelTests.cs:11-83`
+
+_(no documentation)_
+
+**Members**
+
+- `public void TypedOpacity_FadesTheActiveLayerAsOneStep()` - _(no documentation)_
+- `public void SliderDrag_RecordsOneStepWhenLetGo()` - _(no documentation)_
+- `public void Undo_ShowsTheEarlierOpacity()` - _(no documentation)_
+- `public void PreviewOpacity_WithoutADrag_ChangesNothing()` - _(no documentation)_
+- `public void Build_FadedLayer_PutsItsShapesInOneLayer()` - _(no documentation)_
+
 ## LayersViewLayerTests (class)
 
 `public class LayersViewLayerTests`
@@ -5460,6 +5489,19 @@ _(no documentation)_
 
 - `public void PathMenu_Merge_IsEnabledByThePickAndMerges()` - _(no documentation)_
 - `public void Properties_Merge_IsEnabledByThePickAndMerges()` - _(no documentation)_
+
+## MergeVisibleEditorTests (class)
+
+`public class MergeVisibleEditorTests`
+
+Source: `tests/PressToShape.App.Tests/MergeVisibleEditorTests.cs:9-31`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MergeVisible_ActiveLayerMergedAway_ActivatesTheLayerThatTookItsPlace_AsOneStep()` - _(no documentation)_
+- `public void CanMergeVisible_OneLayer_IsFalse()` - _(no documentation)_
 
 ## MessageDialogHostTests (class)
 

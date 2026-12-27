@@ -63,6 +63,11 @@ internal sealed class LayerDto
 
     [JsonPropertyName("locked")] public bool? Locked { get; set; }
 
+    // Missing for an opaque layer, as in files older than version 5.
+    [JsonPropertyName("opacity")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Opacity { get; set; }
+
     [JsonPropertyName("shapes")] public List<ShapeDto?>? Shapes { get; set; }
 }
 

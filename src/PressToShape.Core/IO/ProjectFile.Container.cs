@@ -81,7 +81,7 @@ public static partial class ProjectFile
                 return failure!;
             }
 
-            if (file!.Version < FormatVersion)
+            if (file!.Version < FirstContainerVersion)
             {
                 return ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "The version does not fit a container.");
             }

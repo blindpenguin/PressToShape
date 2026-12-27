@@ -225,7 +225,7 @@ public class ProjectFileGroupTests
     [Fact]
     public void Read_NewerVersionThanKnown_Fails()
     {
-        var json = LayerStart.Replace("\"version\":2", "\"version\":5") + LayerEnd;
+        var json = LayerStart.Replace("\"version\":2", "\"version\":6") + LayerEnd;
 
         Assert.Equal(ProjectFileError.NewerVersion, ProjectFile.Read(Encoding.UTF8.GetBytes(json)).Error);
     }

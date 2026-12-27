@@ -39,6 +39,7 @@ internal static class HistoryStepNames
         HistoryStepType.ChangeStrokeCap => N("Change stroke cap"),
         HistoryStepType.ChangeStrokeJoin => N("Change stroke join"),
         HistoryStepType.ChangeOpacity => N("Change opacity"),
+        HistoryStepType.ChangeLayerOpacity => N("Change layer opacity"),
         HistoryStepType.AddSwatch => N("Add swatch"),
         HistoryStepType.RemoveSwatch => N("Remove swatch"),
         HistoryStepType.ImportPalette => N("Import palette"),

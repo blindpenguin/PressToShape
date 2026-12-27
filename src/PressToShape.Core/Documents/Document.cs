@@ -225,12 +225,18 @@ public sealed record Document
     public Document DuplicateLayer(Guid layerId, Guid newLayerId, string name, Func<Guid> newShapeId) =>
         LayerOperations.Duplicate(this, layerId, newLayerId, name, newShapeId);
 
+    /// <summary>Gives the layer an opacity from 0 to 1. Returns this document if it has it already.</summary>
+    public Document SetLayerOpacity(Guid layerId, double opacity) => LayerOperations.SetOpacity(this, layerId, opacity);
+
     /// <summary>
     /// Returns a document in which the layer's shapes are on top of the layer below and the layer is gone. The lower layer keeps its id, name and flags.
     /// </summary>
     /// <exception cref="KeyNotFoundException">No layer has this id.</exception>
     /// <exception cref="InvalidOperationException">The layer is the bottom layer.</exception>
     public Document MergeLayerDown(Guid layerId) => LayerOperations.MergeDown(this, layerId);
+
+    /// <summary>Merges each run of neighboring layers that are visible and not locked. Returns this document if there is none.</summary>
+    public Document MergeVisibleLayers() => LayerOperations.MergeVisible(this);
 
     /// <summary>
     /// Returns a document in which the shapes, nested ones included, are top-level shapes at the top of the layer, in their old document

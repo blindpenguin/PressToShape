@@ -2310,3 +2310,18 @@ msgstr "In der Mitte zusammenführen"
 
 msgid "Merge at the node picked last"
 msgstr "Am zuletzt gewählten Knoten zusammenführen"
+
+msgid "Change layer opacity"
+msgstr "Deckkraft der Ebene ändern"
+
+msgid "Layer opacity"
+msgstr "Deckkraft der Ebene"
+
+msgid "Layer opacity percent"
+msgstr "Deckkraft der Ebene in Prozent"
+
+msgid "Merge _Visible"
+msgstr "_Sichtbare zusammenführen"
+
+msgid "Merge visible layers"
+msgstr "Sichtbare Ebenen zusammenführen"

@@ -1093,7 +1093,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 
 `internal sealed class LayerMenuCommands`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayerMenuCommands.cs:12-72`
+Source: `src/PressToShape.App/ViewModels/Editor/LayerMenuCommands.cs:12-77`
 
 What the items of the Layer menu do. Each command runs a PressToShape.App.Workspace.LayerEditor command and is disabled while that would change nothing. Call PressToShape.App.ViewModels.Editor.LayerMenuCommands.NotifyCanExecuteChanged when the document, the active layer or the selection changed.
 
@@ -1104,6 +1104,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 - `public ICommand Duplicate { get; }` - Copies the active layer.
 - `public ICommand Delete { get; }` - Deletes the active layer. Disabled for the last layer.
 - `public ICommand MergeDown { get; }` - Merges the active layer into the one below.
+- `public ICommand MergeVisible { get; }` - Merges the neighboring visible layers.
 - `public ICommand MoveUp { get; }` - Moves the active layer up.
 - `public ICommand MoveDown { get; }` - Moves the active layer down.
 - `public ICommand MoveSelectionUp { get; }` - Moves the selected objects to the layer above.
@@ -1120,7 +1121,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:24-513`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:25-567`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
@@ -1130,10 +1131,16 @@ State of the Layers tab: the layers of the document as header rows, and below ea
 - `public IRelayCommand DeleteLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.DeleteLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.DeleteLayer.
 - `public IRelayCommand DuplicateLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.DuplicateLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.DuplicateLayer.
 - `public IRelayCommand MergeLayerDownCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDown`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDown.
+- `public IRelayCommand MergeVisibleLayersCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayers`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayers.
 - `public IRelayCommand MoveLayerDownCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerDown`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerDown.
 - `public IRelayCommand MoveLayerUpCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerUp`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerUp.
 - `public LayersViewModel(EditorState state, ObjectEditor objects, ILocalizer localizer, LayerEditor? layers = null)` - _(no documentation)_
 - `public ObservableCollection<ObjectRowViewModel> Rows { get; }` - The rows to show, topmost first: a layer, then what is in it, and so on. Rows below a closed group or layer are not in it.
+- `public NumberFieldViewModel LayerOpacity { get; }` - The opacity of the active layer in percent.
+- `public double LayerOpacitySliderValue { get; private set; }` - _(no documentation)_
+- `public void BeginOpacityDrag()` - The opacity slider started to move. The changes until PressToShape.App.ViewModels.Editor.LayersViewModel.EndOpacityDrag are one step.
+- `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
+- `public void EndOpacityDrag()` - The slider was let go. Records what was shown.
 - `public void Select(ObjectRowViewModel row, bool extend)` - A row was clicked. A layer row makes its layer the active one. A shape or group row selects the object on the canvas: the group around it is entered, so the object can be selected, and the selection becomes this row, or with extend grows by it when it has the same parent as the rest. A row that cannot be selected (locked or hidden) is only marked as the current row.
 - `public void SetExpanded(ObjectRowViewModel row, bool expanded)` - Shows or hides the rows below a layer or group.
 - `public void SetHidden(ObjectRowViewModel row, bool hidden)` - Hides or shows the object of the row, as one step.

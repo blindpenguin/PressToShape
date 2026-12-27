@@ -77,7 +77,21 @@
                         ToolTip.Tip="{loc:T 'Merge layer down'}" AutomationProperties.Name="{loc:T 'Merge layer down'}">
                     <materialIcons:MaterialIcon Kind="ArrowCollapseDown" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
+                <Button Classes="icon" Command="{Binding MergeVisibleLayersCommand}"
+                        ToolTip.Tip="{loc:T 'Merge visible layers'}" AutomationProperties.Name="{loc:T 'Merge visible layers'}">
+                    <materialIcons:MaterialIcon Kind="ArrowCollapseVertical" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </Button>
             </WrapPanel>
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4,0,0">
+                <TextBlock Classes="label" Text="{loc:T 'Opacity'}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <Slider x:Name="LayerOpacitySlider" Grid.Column="1" Minimum="0" Maximum="100"
+                        Value="{Binding LayerOpacitySliderValue, Mode=OneWay}" AutomationProperties.Name="{loc:T 'Layer opacity'}" />
+                <TextBox Grid.Column="2" Classes="field" Width="{DynamicResource LayerOpacityFieldWidth}" Margin="8,0,0,0"
+                         Text="{Binding LayerOpacity.Text}" Tag="{Binding LayerOpacity}"
+                         AutomationProperties.Name="{loc:T 'Layer opacity percent'}">
+                    <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+                </TextBox>
+            </Grid>
         </StackPanel>
 
         <!-- Layers, and below each one its shapes and groups, topmost first. A click selects the object or makes the layer active, a double-click renames it. A drag puts an object above another object of the same group or onto a layer, and a layer above another layer. -->

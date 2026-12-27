@@ -13,6 +13,7 @@ public sealed record Layer
     private Guid _id = Guid.NewGuid();
     private readonly string _name = string.Empty;
     private readonly ImmutableArray<Shape> _shapes = ImmutableArray<Shape>.Empty;
+    private readonly double _opacity = 1;
 
     /// <summary>Identifier, unique within a document.</summary>
     public Guid Id
@@ -35,6 +36,15 @@ public sealed record Layer
 
     /// <summary>Whether the layer is locked. Tools decide what a lock means, the model still reports hits.</summary>
     public bool IsLocked { get; init; }
+
+    /// <summary>
+    /// Opacity from 0 (invisible) to 1 (opaque). The layer fades as one picture, so its shapes do not show through each other.
+    /// </summary>
+    public double Opacity
+    {
+        get => _opacity;
+        init => _opacity = Guard.FiniteInRange(value, 0, 1, nameof(Opacity));
+    }
 
     /// <summary>The shapes in stacking order, bottom first. Never the uninitialized default array.</summary>
     public ImmutableArray<Shape> Shapes

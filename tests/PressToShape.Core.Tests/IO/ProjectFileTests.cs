@@ -139,7 +139,7 @@ public class ProjectFileTests
         using var json = JsonDocument.Parse(ProjectFileContent.Json(ProjectFile.Write(Sample())));
 
         Assert.Equal("PressToShape", json.RootElement.GetProperty("format").GetString());
-        Assert.Equal(4, json.RootElement.GetProperty("version").GetInt32());
+        Assert.Equal(5, json.RootElement.GetProperty("version").GetInt32());
     }
 
     [Fact]
@@ -247,7 +247,7 @@ public class ProjectFileTests
         Assert.Equal(33.25, shapes[0].GetProperty("rotation").GetDouble());
         Assert.Equal(359.999, shapes[1].GetProperty("rotation").GetDouble());
         Assert.False(shapes[2].TryGetProperty("rotation", out _));
-        Assert.Equal(4, json.RootElement.GetProperty("version").GetInt32());
+        Assert.Equal(5, json.RootElement.GetProperty("version").GetInt32());
     }
 
     [Fact]

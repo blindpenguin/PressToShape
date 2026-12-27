@@ -311,12 +311,13 @@ _(no documentation)_
 
 `public partial class LayersView : UserControl`
 
-Source: `src/PressToShape.App/Views/Editor/LayersView.axaml.cs:16-208`
+Source: `src/PressToShape.App/Views/Editor/LayersView.axaml.cs:18-227`
 
 The Layers tab. The view only turns pointer input into calls of the view model: a press selects, a double-tap renames, and a drag (after a long press for a finger) drops an object above another one of the same group or onto a layer, or a layer above another layer.
 
 **Members**
 
+- `internal Slider LayerOpacitySlider` _(generated)_ - _(no documentation)_
 - `internal ItemsControl RowList` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `public LayersView()` - _(no documentation)_

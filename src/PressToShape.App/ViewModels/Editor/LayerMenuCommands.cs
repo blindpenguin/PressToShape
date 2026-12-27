@@ -21,16 +21,18 @@ internal sealed class LayerMenuCommands
         var duplicate = new RelayCommand(layers.Duplicate, () => layers.CanDuplicate);
         var delete = new RelayCommand(layers.Delete, () => layers.CanDelete);
         var mergeDown = new RelayCommand(layers.MergeDown, () => layers.CanMerge);
+        var mergeVisible = new RelayCommand(layers.MergeVisible, () => layers.CanMergeVisible);
         var moveUp = new RelayCommand(layers.MoveUp, () => layers.CanMoveUp);
         var moveDown = new RelayCommand(layers.MoveDown, () => layers.CanMoveDown);
         var moveSelectionUp = new RelayCommand(layers.MoveSelectionUp, () => layers.CanMoveSelectionUp);
         var moveSelectionDown = new RelayCommand(layers.MoveSelectionDown, () => layers.CanMoveSelectionDown);
-        _all = [add, duplicate, delete, mergeDown, moveUp, moveDown, moveSelectionUp, moveSelectionDown];
+        _all = [add, duplicate, delete, mergeDown, mergeVisible, moveUp, moveDown, moveSelectionUp, moveSelectionDown];
 
         Add = add;
         Duplicate = duplicate;
         Delete = delete;
         MergeDown = mergeDown;
+        MergeVisible = mergeVisible;
         MoveUp = moveUp;
         MoveDown = moveDown;
         MoveSelectionUp = moveSelectionUp;
@@ -48,6 +50,9 @@ internal sealed class LayerMenuCommands
 
     /// <summary>Merges the active layer into the one below.</summary>
     public ICommand MergeDown { get; }
+
+    /// <summary>Merges the neighboring visible layers.</summary>
+    public ICommand MergeVisible { get; }
 
     /// <summary>Moves the active layer up.</summary>
     public ICommand MoveUp { get; }

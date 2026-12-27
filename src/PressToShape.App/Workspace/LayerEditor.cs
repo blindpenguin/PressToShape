@@ -8,7 +8,7 @@ using PressToShape.Core.History;
 namespace PressToShape.App.Workspace;
 
 /// <summary>
-/// Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving the selected objects to another layer. Each change
+/// Edits of the layers: add, delete, rename, reorder, fade, duplicate, merge, and moving the selected objects to another layer. Each change
 /// of the document is one history step. A command that would change nothing records no step, and its <c>Can...</c> property is false.
 /// The commands without a layer id work on the active layer.
 /// </summary>
@@ -113,6 +113,39 @@ internal sealed class LayerEditor
         _state.ActiveLayerId = lower;
     }
 
+    /// <summary>Whether two neighboring layers are visible and not locked.</summary>
+    public bool CanMergeVisible
+    {
+        get
+        {
+            var layers = _state.Document.Layers;
+            return layers.Zip(layers.Skip(1)).Any(pair => IsOpen(pair.First) && IsOpen(pair.Second));
+        }
+    }
+
+    /// <summary>
+    /// Merges each run of neighboring layers that are visible and not locked, as one step. If the active layer is merged away, the layer
+    /// that took its objects becomes active. Does nothing if <see cref="CanMergeVisible"/> is false.
+    /// </summary>
+    public void MergeVisible()
+    {
+        if (!CanMergeVisible)
+        {
+            return;
+        }
+
+        var layers = _state.Document.Layers;
+        var taker = ActiveIndex;
+        while (taker > 0 && IsOpen(layers[taker]) && IsOpen(layers[taker - 1]))
+        {
+            taker--;
+        }
+
+        var active = layers[taker].Id;
+        _state.Edit(HistoryStepType.MergeLayers, document => document.MergeVisibleLayers());
+        _state.ActiveLayerId = active;
+    }
+
     /// <summary>Moves the active layer one place up. Does nothing if it is the top layer.</summary>
     public void MoveUp() => MoveActiveTo(ActiveIndex + 1, CanMoveUp);
 
@@ -146,6 +179,22 @@ internal sealed class LayerEditor
 
         _state.UpdateLayer(layerId, l => l with { Name = trimmed }, HistoryStepType.RenameLayer);
     }
+
+    /// <summary>Gives the active layer this opacity, 0 to 1, as one step.</summary>
+    public void SetOpacity(double opacity)
+    {
+        var id = _state.ActiveLayerId;
+        _state.Edit(HistoryStepType.ChangeLayerOpacity, document => document.SetLayerOpacity(id, opacity));
+    }
+
+    /// <summary>Shows this opacity on the active layer without recording a step, while a slider moves. End it with <see cref="CommitOpacity"/>.</summary>
+    public void PreviewOpacity(double opacity) => _state.Preview(_state.Document.SetLayerOpacity(_state.ActiveLayerId, opacity));
+
+    /// <summary>Records what <see cref="PreviewOpacity"/> showed as one step, if it differs.</summary>
+    public void CommitOpacity() => _state.Commit(HistoryStepType.ChangeLayerOpacity);
+
+    /// <summary>The opacity of the active layer, 0 to 1.</summary>
+    public double ActiveOpacity => _state.Document.Layers[ActiveIndex].Opacity;
 
     /// <summary>
     /// Moves the selected objects to the top of a layer, as one step. They stay selected. Does nothing if <see cref="CanMoveSelectionTo"/> is

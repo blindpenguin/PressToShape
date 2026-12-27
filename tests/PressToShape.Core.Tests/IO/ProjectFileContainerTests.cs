@@ -25,13 +25,14 @@ public class ProjectFileContainerTests
     [Theory]
     [InlineData(3, ProjectFileError.UnsupportedFormat)]
     [InlineData(4, ProjectFileError.NotProjectFile)]
-    [InlineData(5, ProjectFileError.NewerVersion)]
+    [InlineData(5, ProjectFileError.NotProjectFile)]
+    [InlineData(6, ProjectFileError.NewerVersion)]
     public void Read_PlainFileOfALaterVersion_Fails(int version, ProjectFileError expected) => Assert.Equal(expected, Plain(version).Error);
 
     [Theory]
     [InlineData(2, ProjectFileError.NotProjectFile)]
     [InlineData(3, ProjectFileError.NotProjectFile)]
-    [InlineData(5, ProjectFileError.NewerVersion)]
+    [InlineData(6, ProjectFileError.NewerVersion)]
     public void Read_ContainerOfAnotherVersion_Fails(int version, ProjectFileError expected) =>
         Assert.Equal(expected, ProjectFile.Read(ProjectFileContent.Pack(Json(version))).Error);
 

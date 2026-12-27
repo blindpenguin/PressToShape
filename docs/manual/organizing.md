@@ -6,7 +6,9 @@ The **Layers** tab lists the layers and the objects in them, topmost first. You 
 
 An object is called by its type and a number, such as **Path 3**. A name you type replaces this; clear the name to get the number back.
 
-The buttons above the list add, duplicate, delete, move and merge layers; the **Layer** menu has the same commands. Drop selected objects on another layer to move them there.
+The buttons above the list add, duplicate, delete, move and merge layers; the **Layer** menu has the same commands. **Merge visible** joins layers that follow each other and are neither hidden nor locked; hidden and locked layers stay where they are. Drop selected objects on another layer to move them there.
+
+**Opacity** above the list fades the active layer as one picture, so its objects do not show through each other. It also applies to exported files. Merging a faded layer gives its opacity to each object instead, and overlapping objects then show through.
 
 ## Groups
 

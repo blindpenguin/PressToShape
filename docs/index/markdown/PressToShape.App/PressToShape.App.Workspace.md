@@ -1309,7 +1309,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-139`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-140`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1414,9 +1414,9 @@ How far the layout has to stop above the bottom of the screen so that the on-scr
 
 `internal sealed class LayerEditor`
 
-Source: `src/PressToShape.App/Workspace/LayerEditor.cs:15-271`
+Source: `src/PressToShape.App/Workspace/LayerEditor.cs:15-320`
 
-Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving the selected objects to another layer. Each change of the document is one history step. A command that would change nothing records no step, and its Can... property is false. The commands without a layer id work on the active layer.
+Edits of the layers: add, delete, rename, reorder, fade, duplicate, merge, and moving the selected objects to another layer. Each change of the document is one history step. A command that would change nothing records no step, and its Can... property is false. The commands without a layer id work on the active layer.
 
 **Members**
 
@@ -1434,10 +1434,16 @@ Edits of the layers: add, delete, rename, reorder, duplicate, merge, and moving 
 - `public void Delete()` - Deletes the active layer with its objects. The layer below it becomes active, or the one above if there is none.
 - `public void Duplicate()` - Inserts a copy of the active layer above it. The copy becomes the active layer, and the selection is cleared.
 - `public void MergeDown()` - Merges the active layer into the layer below it, which becomes the active layer. Does nothing if PressToShape.App.Workspace.LayerEditor.CanMerge is false.
+- `public bool CanMergeVisible { get; }` - Whether two neighboring layers are visible and not locked.
+- `public void MergeVisible()` - Merges each run of neighboring layers that are visible and not locked, as one step. If the active layer is merged away, the layer that took its objects becomes active. Does nothing if PressToShape.App.Workspace.LayerEditor.CanMergeVisible is false.
 - `public void MoveUp()` - Moves the active layer one place up. Does nothing if it is the top layer.
 - `public void MoveDown()` - Moves the active layer one place down. Does nothing if it is the bottom layer.
 - `public void MoveAbove(Guid layerId, Guid targetId)` - Puts a layer directly above another one, as one step. Does nothing for unknown or equal ids.
 - `public void Rename(Guid layerId, string name)` - Gives a layer a name, as one step. A layer always has a name, so an empty or blank name, and the name the layer has, change nothing.
+- `public void SetOpacity(double opacity)` - Gives the active layer this opacity, 0 to 1, as one step.
+- `public void PreviewOpacity(double opacity)` - Shows this opacity on the active layer without recording a step, while a slider moves. End it with PressToShape.App.Workspace.LayerEditor.CommitOpacity.
+- `public void CommitOpacity()` - Records what PressToShape.App.Workspace.LayerEditor.PreviewOpacity showed as one step, if it differs.
+- `public double ActiveOpacity { get; }` - The opacity of the active layer, 0 to 1.
 - `public void MoveSelectionToLayer(Guid layerId)` - Moves the selected objects to the top of a layer, as one step. They stay selected. Does nothing if PressToShape.App.Workspace.LayerEditor.CanMoveSelectionTo is false or the objects are on top of the layer already.
 - `public void MoveSelectionUp()` - Moves the selection to the layer above the one that holds it.
 - `public void MoveSelectionDown()` - Moves the selection to the layer below the one that holds it.
@@ -2728,7 +2734,7 @@ A handle to draw: its type, its center and its side length, all in screen pixels
 
 `internal sealed record ScreenImage : IEquatable<ScreenImage>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:60-60`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:64-64`
 
 The picture that fills the box of an image.
 
@@ -2767,13 +2773,13 @@ A short text at a place on the canvas.
 
 `internal sealed record ScreenLayer : IEquatable<ScreenLayer>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:90-90`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:94-94`
 
-Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
+Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator and for a faded layer of the document.
 
 **Members**
 
-- `public ScreenLayer(double Opacity)` - Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator.
+- `public ScreenLayer(double Opacity)` - Shapes that follow each other with the same layer are drawn together and then faded as a whole, for the copies of a generator and for a faded layer of the document.
 - `public double Opacity { get; init; }` - Opacity of the whole layer, 0 to 1.
 
 **Relationships**
@@ -2802,7 +2808,7 @@ A line in screen pixels.
 
 `internal sealed record ScreenMask : IEquatable<ScreenMask>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:71-86`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:75-90`
 
 A mask group to compose: content and mask are drawn apart and then combined.
 
@@ -3039,7 +3045,7 @@ A ruler guide in screen pixels, ready to draw across the canvas.
 
 `internal readonly record ScreenShape : IEquatable<ScreenShape>`
 
-Source: `src/PressToShape.App/Workspace/ScreenShape.cs:33-54`
+Source: `src/PressToShape.App/Workspace/ScreenShape.cs:33-58`
 
 A shape ready to draw: position, size and stroke width are already in screen pixels. PressToShape.App.Workspace.ScreenShape.Stroke is null when nothing should be stroked, which includes a stroke width of zero.
 
@@ -3067,6 +3073,7 @@ A shape ready to draw: position, size and stroke width are already in screen pix
 - `public StrokeDash Dash { get; init; }` - How the stroke is broken into dashes.
 - `public ScreenImage? Image { get; init; }` - The picture of an image. null for every type except PressToShape.App.Workspace.ScreenShapeType.Image.
 - `public IReadOnlyList<IReadOnlyList<(double X, double Y)>>? StrokePieces { get; init; }` - What the stroke of a path with width points covers, relative to the top left corner of the box; filled with the non-zero rule in place of a pen line. null for an even stroke.
+- `public ScreenLayer? DocumentLayer { get; init; }` - The faded layer of the document the shape is on, around PressToShape.App.Workspace.ScreenShape.Layer. null on an opaque layer.
 
 **Relationships**
 

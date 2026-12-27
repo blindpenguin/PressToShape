@@ -63,8 +63,9 @@ graph LR
 - `SketchComposite`: merges two rasters, applying each layer's opacity.
 
 ### Core: layers, history, files
-- `LayerOperations`: `SetOpacity`; `MergeDown` refuses mixed types, wraps the shapes of a faded layer in a group with
-  its opacity, and composites sketches; `MergeVisible` merges each run of neighbors of one type. The caller passes which
+- `LayerOperations`: `SetOpacity`; `MergeDown` refuses mixed types, multiplies the opacity of a faded layer into its
+  objects (an ordinary group has no opacity of its own, so into the objects in it; live shapes, generators, mirrors and
+  mask groups take it themselves), and composites sketches; `MergeVisible` merges each run of neighbors of one type. The caller passes which
   reference to keep.
 - `DocumentHistory`: a memory budget of 256 MB for sketch tiles, counted once per tile across all steps. Over budget,
   the oldest steps are dropped; the last step is always kept.

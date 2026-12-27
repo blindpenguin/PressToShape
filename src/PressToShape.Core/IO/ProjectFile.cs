@@ -19,14 +19,17 @@ namespace PressToShape.Core.IO;
 /// </summary>
 public static partial class ProjectFile
 {
-    /// <summary>The newest format version this code reads, and the one it writes: the ZIP container.</summary>
-    public const int FormatVersion = 4;
+    /// <summary>The newest format version this code reads, and the one it writes.</summary>
+    public const int FormatVersion = 5;
 
     /// <summary>The largest content <see cref="Read"/> accepts, in bytes.</summary>
     public const long MaxBytes = 64L * 1024 * 1024;
 
     /// <summary>The largest content of a container once it is unpacked, in bytes.</summary>
     public const long MaxUnpackedBytes = 128L * 1024 * 1024;
+
+    // The first version that is a ZIP container.
+    private const int FirstContainerVersion = 4;
 
     // The newest version that is a plain JSON file, and the one that held pictures as base64 in it, which is no longer read.
     private const int LastPlainVersion = 2;
@@ -199,6 +202,7 @@ public static partial class ProjectFile
                 Name = layerDto.Name,
                 IsVisible = layerDto.Visible.Value,
                 IsLocked = layerDto.Locked.Value,
+                Opacity = layerDto.Opacity ?? 1,
                 Shapes = shapes.ToImmutable(),
             });
         }
@@ -499,6 +503,7 @@ public static partial class ProjectFile
         Name = ReplaceLoneSurrogates(layer.Name),
         Visible = layer.IsVisible,
         Locked = layer.IsLocked,
+        Opacity = layer.Opacity < 1 ? layer.Opacity : null,
         Shapes = new List<ShapeDto?>(layer.Shapes.Select(shape => ToDto(shape, inLiveShape: false))),
     };
 

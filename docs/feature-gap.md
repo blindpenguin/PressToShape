@@ -97,7 +97,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | | Feature | Stage | Notes |
 |:---:|---|---|---|
 | ✅ | Layers: show, hide, lock | MVP |  |
-| ✅ | Add, delete, rename, reorder, duplicate layers; merge a layer down (buttons in the Layers panel, Layer menu on desktop, drag a layer row onto another) | MVP |  |
+| ✅ | Add, delete, rename, reorder, duplicate layers; layer opacity; merge a layer down or all visible neighbors (buttons in the Layers panel, Layer menu on desktop, drag a layer row onto another) | MVP |  |
 | ✅ | Groups: group, ungroup, nested groups, enter a group with a double-click or double-tap | MVP |  |
 | ✅ | Arrange: bring to front, forward, backward, send to back (within one layer or group) | MVP |  |
 | ✅ | Lock and hide single objects, Show All and Unlock All | MVP |  |

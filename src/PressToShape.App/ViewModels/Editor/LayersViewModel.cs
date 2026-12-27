@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
@@ -41,13 +42,53 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         _objects = objects ?? throw new ArgumentNullException(nameof(objects));
         _layers = layers ?? new LayerEditor(state, localizer);
 
+        LayerOpacity = new NumberFieldViewModel(localizer, 0, 100, value => _layers.SetOpacity(value / 100));
+
         _state.PropertyChanged += OnStateChanged;
         Sync();
+        ShowOpacity();
         ShowSelection(revealSelected: true);
     }
 
     /// <summary>The rows to show, topmost first: a layer, then what is in it, and so on. Rows below a closed group or layer are not in it.</summary>
     public ObservableCollection<ObjectRowViewModel> Rows { get; } = [];
+
+    /// <summary>The opacity of the active layer in percent.</summary>
+    public NumberFieldViewModel LayerOpacity { get; }
+
+    /// <summary>Where the slider of <see cref="LayerOpacity"/> stands, 0 to 100.</summary>
+    [ObservableProperty] public partial double LayerOpacitySliderValue { get; private set; } = 100;
+
+    private bool _fading;
+
+    /// <summary>The opacity slider started to move. The changes until <see cref="EndOpacityDrag"/> are one step.</summary>
+    public void BeginOpacityDrag() => _fading = true;
+
+    /// <summary>Shows the slider's opacity on the canvas. Ignored unless a drag began.</summary>
+    public void PreviewOpacity(double percent)
+    {
+        if (_fading && double.IsFinite(percent))
+        {
+            _layers.PreviewOpacity(Math.Clamp(percent, 0, 100) / 100);
+        }
+    }
+
+    /// <summary>The slider was let go. Records what was shown.</summary>
+    public void EndOpacityDrag()
+    {
+        if (_fading)
+        {
+            _fading = false;
+            _layers.CommitOpacity();
+        }
+    }
+
+    private void ShowOpacity()
+    {
+        var percent = _layers.ActiveOpacity * 100;
+        LayerOpacity.SetValue(percent);
+        LayerOpacitySliderValue = percent;
+    }
 
     /// <summary>
     /// A row was clicked. A layer row makes its layer the active one. A shape or group row selects the object on the canvas: the group
@@ -190,6 +231,12 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
 
     private bool CanMergeLayerDown() => _layers.CanMerge;
 
+    /// <summary>Merges the neighboring visible layers.</summary>
+    [RelayCommand(CanExecute = nameof(CanMergeVisibleLayers))]
+    private void MergeVisibleLayers() => _layers.MergeVisible();
+
+    private bool CanMergeVisibleLayers() => _layers.CanMergeVisible;
+
     /// <summary>
     /// Gives the object or layer of the row a name, as one step. An empty name removes the name of an object. A layer keeps its old name
     /// instead, because a layer always has a name.
@@ -266,7 +313,11 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
     private bool IsOpenLayer(Guid layerId) =>
         _state.Document.Layers.FirstOrDefault(layer => layer.Id == layerId) is { IsVisible: true, IsLocked: false };
 
-    protected override void OnLanguageRefreshed() => Sync();
+    protected override void OnLanguageRefreshed()
+    {
+        Sync();
+        ShowOpacity();
+    }
 
     private bool SelectedParentIs(Guid parent) =>
         _all.Where(r => _state.SelectedShapeIds.Contains(r.Id)).All(r => r.ParentId == parent);
@@ -278,10 +329,12 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
             case nameof(EditorState.Document):
                 Sync();
                 ShowSelection(revealSelected: false);
+                ShowOpacity();
                 NotifyLayerCommands();
                 break;
             case nameof(EditorState.ActiveLayerId):
                 ShowActiveLayer();
+                ShowOpacity();
                 NotifyLayerCommands();
                 break;
             case nameof(EditorState.SelectedShapeIds):
@@ -303,6 +356,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         MoveLayerUpCommand.NotifyCanExecuteChanged();
         MoveLayerDownCommand.NotifyCanExecuteChanged();
         MergeLayerDownCommand.NotifyCanExecuteChanged();
+        MergeVisibleLayersCommand.NotifyCanExecuteChanged();
     }
 
     private void ShowActiveLayer()

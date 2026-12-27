@@ -106,7 +106,7 @@ public class LayersViewLayerTests
         row.BeginRenameCommand.Execute(null);
         Dispatcher.UIThread.RunJobs();
 
-        var field = view.GetVisualDescendants().OfType<TextBox>().Single(t => t.IsEffectivelyVisible);
+        var field = view.GetVisualDescendants().OfType<TextBox>().Single(t => t.IsEffectivelyVisible && t.DataContext is ObjectRowViewModel);
         Assert.Equal("Top", field.Text);
 
         row.EditText = "Sky";

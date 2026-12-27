@@ -33,13 +33,29 @@ internal static partial class CanvasScene
         var shapes = new List<ScreenShape>();
         foreach (var layer in document.Layers)
         {
-            if (layer.IsVisible)
+            if (!layer.IsVisible)
             {
-                AddShapes(layer.Shapes, shapes, zoomPercent, originX, originY, dimmed: enteredGroupId is not null, enteredGroupId, hiddenShapeId, measurer, liveResults);
+                continue;
+            }
+
+            var first = shapes.Count;
+            AddShapes(layer.Shapes, shapes, zoomPercent, originX, originY, dimmed: enteredGroupId is not null, enteredGroupId, hiddenShapeId, measurer, liveResults);
+            if (layer.Opacity < 1)
+            {
+                Fade(shapes, first, new ScreenLayer(layer.Opacity));
             }
         }
 
         return shapes;
+    }
+
+    // The shapes from this index on are one faded layer of the document.
+    private static void Fade(List<ScreenShape> shapes, int first, ScreenLayer layer)
+    {
+        for (var i = first; i < shapes.Count; i++)
+        {
+            shapes[i] = shapes[i] with { DocumentLayer = layer };
+        }
     }
 
     private static void AddShapes(

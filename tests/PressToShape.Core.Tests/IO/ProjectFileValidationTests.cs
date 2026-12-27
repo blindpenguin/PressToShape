@@ -80,7 +80,7 @@ public class ProjectFileValidationTests
     }
 
     [Theory]
-    [InlineData("\"version\":1", "\"version\":5")]
+    [InlineData("\"version\":1", "\"version\":6")]
     [InlineData("\"version\":1", "\"version\":1000")]
     public void Read_NewerVersion_ReturnsNewerVersion(string from, string to)
     {

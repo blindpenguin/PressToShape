@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-657` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-661` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -64,6 +64,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangedEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedTab" generated properties.
 - `public PropertyChangedEventArgs SelectedTabIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedTabIndex" generated properties.
+- `public PropertyChangedEventArgs LayerOpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "LayerOpacitySliderValue" generated properties.
 - `public PropertyChangedEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangedEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedGroup" generated properties.
 - `public PropertyChangedEventArgs IsBusy` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsBusy" generated properties.
@@ -177,7 +178,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-657` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-661` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -235,6 +236,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsRedoable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsRedoable" generated properties.
 - `public PropertyChangingEventArgs SelectedTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedTab" generated properties.
 - `public PropertyChangingEventArgs SelectedTabIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedTabIndex" generated properties.
+- `public PropertyChangingEventArgs LayerOpacitySliderValue` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "LayerOpacitySliderValue" generated properties.
 - `public PropertyChangingEventArgs IsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsExpanded" generated properties.
 - `public PropertyChangingEventArgs SelectedGroup` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedGroup" generated properties.
 - `public PropertyChangingEventArgs IsBusy` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsBusy" generated properties.

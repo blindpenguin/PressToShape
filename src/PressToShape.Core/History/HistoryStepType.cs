@@ -78,6 +78,9 @@ public enum HistoryStepType
     /// <summary>The opacity of shapes was changed.</summary>
     ChangeOpacity,
 
+    /// <summary>The opacity of a layer was changed.</summary>
+    ChangeLayerOpacity,
+
     /// <summary>A colour was added to the palette.</summary>
     AddSwatch,
 

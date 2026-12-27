@@ -121,8 +121,8 @@ raster image editing as out of scope; it is changed together with this spec to a
    objects do not show through each other.
 2. Layer opacity SHALL show on the canvas and in the gallery preview, apply in every export and be saved. A change SHALL
    be one undo step.
-3. WHEN vector layers are merged AND one of them has less than 100 % THEN its objects SHALL become a group with that
-   opacity, so that the picture looks the same. The merged layer has full opacity.
+3. WHEN vector layers are merged THEN the opacity of each object SHALL be multiplied by the opacity of its layer, and the
+   merged layer has full opacity. Where objects of a faded layer overlap, they then show through each other.
 4. **Merge visible** SHALL merge each unbroken run of two or more neighboring layers that are visible, not locked and of
    one type into one layer, named like the lowest of the run. Stacking order SHALL NOT change, and hidden and locked
    layers SHALL stay.

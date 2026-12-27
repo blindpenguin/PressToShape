@@ -202,7 +202,7 @@ _(no documentation)_
 
 `public class ProjectFileContainerTests`
 
-Source: `tests/PressToShape.Core.Tests/IO/ProjectFileContainerTests.cs:12-95`
+Source: `tests/PressToShape.Core.Tests/IO/ProjectFileContainerTests.cs:12-96`
 
 _(no documentation)_
 
@@ -263,7 +263,7 @@ _(no documentation)_
 - `public void Read_VersionOneFile_HasNoGuides()` - _(no documentation)_
 - `public void Read_DamagedGuides_AreSkippedAndTheRestLoads()` - _(no documentation)_
 - `public void Read_GuidesEntryNull_MeansNoGuides()` - _(no documentation)_
-- `public void FormatVersion_IsFour_AndANewerFileStillGivesTheError()` - _(no documentation)_
+- `public void FormatVersion_IsFive_AndANewerFileStillGivesTheError()` - _(no documentation)_
 - `public void SvgExport_IgnoresGuides()` - _(no documentation)_
 - `public void WriteThenRead_ShapesAndPaletteAreUnaffectedByGuides()` - _(no documentation)_
 

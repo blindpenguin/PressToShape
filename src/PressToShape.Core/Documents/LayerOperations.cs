@@ -6,7 +6,7 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Documents;
 
-/// <summary>Changes to the list of layers of a document: insert and reorder. Layers are listed bottom first.</summary>
+/// <summary>Changes to the list of layers of a document: insert, reorder and fade. Layers are listed bottom first.</summary>
 internal static class LayerOperations
 {
     /// <summary>Inserts the layer so that it has this index afterwards (0 is the bottom, the layer count is the top).</summary>
@@ -60,6 +60,19 @@ internal static class LayerOperations
         return MoveToIndex(document, layerId, to);
     }
 
+    /// <summary>Gives the layer this opacity. Returns the same document if it has it already.</summary>
+    /// <exception cref="KeyNotFoundException">No layer has this id.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The opacity is not between 0 and 1.</exception>
+    public static Document SetOpacity(Document document, Guid layerId, double opacity)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        var index = IndexOf(document, layerId);
+        var layer = document.Layers[index];
+        var faded = layer with { Opacity = opacity };
+        return faded.Opacity == layer.Opacity ? document : document with { Layers = document.Layers.SetItem(index, faded) };
+    }
+
     /// <summary>
     /// Inserts a copy of the layer directly above it, with the same flags and a copy of every shape below it. The copy, and each shape and
     /// group in it, gets a new id.
@@ -86,6 +99,7 @@ internal static class LayerOperations
 
     /// <summary>
     /// Moves the shapes of the layer onto the top of the layer below and removes the layer. The lower layer keeps its id, name and flags.
+    /// The opacity of a faded layer goes into its shapes (see <see cref="Faded"/>), and the merged layer is opaque.
     /// </summary>
     /// <exception cref="KeyNotFoundException">No layer has this id.</exception>
     /// <exception cref="InvalidOperationException">The layer is the bottom layer.</exception>
@@ -99,9 +113,68 @@ internal static class LayerOperations
             throw new InvalidOperationException("The bottom layer has no layer below to merge into.");
         }
 
-        var lower = document.Layers[index - 1];
-        var merged = lower with { Shapes = lower.Shapes.AddRange(document.Layers[index].Shapes) };
-        return document with { Layers = document.Layers.RemoveAt(index).SetItem(index - 1, merged) };
+        return Merge(document, index - 1, 2);
+    }
+
+    /// <summary>
+    /// Merges every run of two or more neighboring layers that are visible and not locked into one layer, as <see cref="MergeDown"/> does.
+    /// Hidden and locked layers stay, and the stacking order does not change. Returns the same document if there is no such run.
+    /// </summary>
+    public static Document MergeVisible(Document document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        // From the top, so that the indices below a merged run stay right.
+        var end = document.Layers.Length;
+        for (var i = end - 1; i >= -1; i--)
+        {
+            if (i >= 0 && IsOpen(document.Layers[i]))
+            {
+                continue;
+            }
+
+            var count = end - i - 1;
+            if (count > 1)
+            {
+                document = Merge(document, i + 1, count);
+            }
+
+            end = i;
+        }
+
+        return document;
+    }
+
+    /// <summary>Whether a layer can take part in a merge: it is visible and not locked.</summary>
+    public static bool IsOpen(Layer layer)
+    {
+        ArgumentNullException.ThrowIfNull(layer);
+        return layer.IsVisible && !layer.IsLocked;
+    }
+
+    // The layers from the lowest one on become the lowest one.
+    private static Document Merge(Document document, int lowest, int count)
+    {
+        var layers = document.Layers;
+        var merged = layers[lowest] with
+        {
+            Shapes = [.. layers.Skip(lowest).Take(count).SelectMany(layer => layer.Shapes.Select(shape => Faded(shape, layer.Opacity)))],
+            Opacity = 1,
+        };
+        return document with { Layers = layers.RemoveRange(lowest, count).Insert(lowest, merged) };
+    }
+
+    // The shape with its layer's opacity multiplied into it. An ordinary group has no opacity of its own, so the shapes in it take it.
+    private static Shape Faded(Shape shape, double opacity)
+    {
+        if (opacity >= 1)
+        {
+            return shape;
+        }
+
+        return shape is GroupShape { IsLive: false, Generator: null, Mirror: null, Mask: null } group
+            ? group with { Children = [.. group.Children.Select(child => Faded(child, opacity))] }
+            : shape with { Appearance = shape.Appearance with { Opacity = shape.Appearance.Opacity * opacity } };
     }
 
     /// <summary>

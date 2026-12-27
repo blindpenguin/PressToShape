@@ -93,6 +93,10 @@ public static partial class SvgExport
         writer.WriteAttributeString("id", "layer-" + number.ToString(CultureInfo.InvariantCulture));
         writer.WriteAttributeString("inkscape", "groupmode", InkscapeNamespace, "layer");
         writer.WriteAttributeString("inkscape", "label", InkscapeNamespace, XmlSafe(layer.Name));
+        if (layer.Opacity < 1)
+        {
+            writer.WriteAttributeString("opacity", Number(layer.Opacity));
+        }
 
         foreach (var shape in layer.Shapes)
         {

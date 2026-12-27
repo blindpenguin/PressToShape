@@ -167,6 +167,23 @@ _(no documentation)_
 - `public void MirrorX_Text_KeepsTheGradient()` - _(no documentation)_
 - `public void Generator_Copies_KeepTheGradientUnlessTheListColorsThem(bool hasColors)` - _(no documentation)_
 
+## LayerOpacityTests (class)
+
+`public class LayerOpacityTests`
+
+Source: `tests/PressToShape.Core.Tests/LayerOpacityTests.cs:9-62`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Opacity_NewLayer_IsOne()` - _(no documentation)_
+- `public void Opacity_OutOfRange_Throws(double opacity)` - _(no documentation)_
+- `public void SetOpacity_SameValue_ReturnsTheSameDocument()` - _(no documentation)_
+- `public void WriteThenRead_KeepsTheOpacity(double opacity)` - _(no documentation)_
+- `public void Write_OpaqueLayer_HasNoOpacityEntry()` - _(no documentation)_
+- `public void SvgExport_FadedLayerOnly_GetsAGroupOpacity(double opacity, bool written)` - _(no documentation)_
+
 ## MaskCommandRulesTests (class)
 
 `public class MaskCommandRulesTests`
@@ -290,6 +307,21 @@ _(no documentation)_
 - `public void RemoveShapes_AllContent_RemovesGroupWithMask()` - _(no documentation)_
 - `public void RemoveShapes_SomeContent_KeepsMaskGroup()` - _(no documentation)_
 - `public void RemoveShapes_MaskOfAnInnerMaskThatIsTheOuterMask_KeepsOuterMask()` - _(no documentation)_
+
+## MergeVisibleTests (class)
+
+`public class MergeVisibleTests`
+
+Source: `tests/PressToShape.Core.Tests/MergeVisibleTests.cs:8-82`
+
+_(no documentation)_
+
+**Members**
+
+- `public void MergeDown_FadedUpperLayer_MultipliesIntoItsShapesOnly()` - _(no documentation)_
+- `public void MergeDown_FadedLowerLayer_FadesItsShapesAndGroupChildren()` - _(no documentation)_
+- `public void MergeVisible_Runs_BecomeOneLayerEachAndKeepTheOrder()` - _(no documentation)_
+- `public void MergeVisible_NoNeighbors_ReturnsTheSameDocument()` - _(no documentation)_
 
 ## ObjectNumberFieldTests (class)
 
