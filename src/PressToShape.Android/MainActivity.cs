@@ -21,6 +21,9 @@ namespace PressToShape.Android;
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 [IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
 [IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
+// "Open with" for drawings. Most file apps do not know the extension and call such a file an unknown one, so those are offered too.
+[IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault], DataScheme = "content", DataMimeType = "application/x-presstoshape")]
+[IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault], DataScheme = "content", DataMimeType = "application/octet-stream")]
 public class MainActivity : AvaloniaMainActivity
 {
     private const string ResumeKey = "resume";
@@ -113,7 +116,13 @@ public class MainActivity : AvaloniaMainActivity
     // The permission to read is temporary, so the content is read at once, off the UI thread.
     private void Receive(Intent intent)
     {
-        var uris = SharedPictures.UrisOf(intent);
+        if (intent.Action == Intent.ActionView)
+        {
+            ReceiveDrawing(intent);
+            return;
+        }
+
+        var uris = SharedFiles.UrisOf(intent);
         if (uris.Count == 0 || ContentResolver is not { } resolver)
         {
             return;
@@ -121,8 +130,22 @@ public class MainActivity : AvaloniaMainActivity
 
         _ = Task.Run(() =>
         {
-            var pictures = uris.Select(uri => SharedPictures.Read(resolver, uri)).ToList();
+            var pictures = uris.Select(uri => SharedFiles.ReadPicture(resolver, uri)).ToList();
             RunOnUiThread(() => (Avalonia.Application.Current as PressToShapeApp)?.ReceivePictures(pictures));
+        });
+    }
+
+    private void ReceiveDrawing(Intent intent)
+    {
+        if (intent.Data is not { } uri || ContentResolver is not { } resolver)
+        {
+            return;
+        }
+
+        _ = Task.Run(() =>
+        {
+            var drawing = SharedFiles.ReadDrawing(resolver, uri);
+            RunOnUiThread(() => (Avalonia.Application.Current as PressToShapeApp)?.ReceiveDrawings([drawing]));
         });
     }
 

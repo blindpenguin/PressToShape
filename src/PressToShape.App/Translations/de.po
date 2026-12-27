@@ -642,6 +642,9 @@ msgstr "Die Datei konnte nicht geschrieben werden. Ordner, Berechtigungen und fr
 msgid "The file dialog could not be used."
 msgstr "Der Dateidialog konnte nicht verwendet werden."
 
+msgid "Could not open “{0}”."
+msgstr "„{0}“ konnte nicht geöffnet werden."
+
 msgid "Could not open “{0}”. {1}"
 msgstr "„{0}“ konnte nicht geöffnet werden. {1}"
 
@@ -2262,3 +2265,12 @@ msgstr "Nein"
 
 msgid "More"
 msgstr "Mehr"
+
+msgid "Open .p2s files with PressToShape"
+msgstr ".p2s-Dateien mit PressToShape öffnen"
+
+msgid "PressToShape could not be set up to open .p2s files."
+msgstr "PressToShape konnte nicht zum Öffnen von .p2s-Dateien eingerichtet werden."
+
+msgid "The setup for opening .p2s files could not be removed."
+msgstr "Die Einrichtung zum Öffnen von .p2s-Dateien konnte nicht entfernt werden."

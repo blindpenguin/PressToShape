@@ -25,7 +25,7 @@ internal abstract partial class EditorShellViewModel
             return;
         }
 
-        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings, State.Pen) { OffersAutosave = OffersAutosave };
+        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings, State.Pen, _fileAssociation) { OffersAutosave = OffersAutosave };
         var accepted = false;
         viewModel.CloseRequested += (_, ok) => accepted = ok;
 
@@ -45,6 +45,28 @@ internal abstract partial class EditorShellViewModel
         {
             viewModel.Apply();
             await viewModel.SavePalettesAsync();
+            await ApplyFileAssociationAsync(viewModel.OpenDrawingFiles);
+        }
+    }
+
+    // The system is only touched when the switch differs from what is registered. A failure shows the next time the window is opened.
+    private async Task ApplyFileAssociationAsync(bool wanted)
+    {
+        if (_fileAssociation is null || _fileAssociation.IsRegistered == wanted)
+        {
+            return;
+        }
+
+        if (wanted ? await _fileAssociation.RegisterAsync() : await _fileAssociation.UnregisterAsync())
+        {
+            return;
+        }
+
+        if (_messages is not null)
+        {
+            await _messages.ShowErrorAsync(wanted
+                ? _localizer.T("PressToShape could not be set up to open .p2s files.")
+                : _localizer.T("The setup for opening .p2s files could not be removed."));
         }
     }
 }

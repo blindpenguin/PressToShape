@@ -14,7 +14,9 @@ Class: `PressToShape.App.Views.Editor.GeneralSettingsPageView`.
 - line 21: TextBlock.Text = Binding `DisplayName` -> `P:PressToShape.App.Localization.LanguageInfo.DisplayName` (verified)
 - line 26: AutosaveSwitch.IsChecked = Binding `Settings.Autosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.Autosave` (verified)
 - line 26: AutosaveSwitch.IsVisible = Binding `Settings.OffersAutosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersAutosave` (verified)
-- line 29: Button.Command = Binding `Settings.RestoreDefaultsCommand` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.RestoreDefaultsCommand` (verified), command
+- line 28: FileAssociationSwitch.IsChecked = Binding `Settings.OpenDrawingFiles` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OpenDrawingFiles` (verified)
+- line 28: FileAssociationSwitch.IsVisible = Binding `Settings.OffersFileAssociation` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersFileAssociation` (verified)
+- line 31: Button.Command = Binding `Settings.RestoreDefaultsCommand` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.RestoreDefaultsCommand` (verified), command
 
 ## Resource references
 

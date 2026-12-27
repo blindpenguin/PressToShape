@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-653` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-657` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -108,8 +108,9 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs FocusedIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "FocusedIndex" generated properties.
 - `public PropertyChangedEventArgs IsAvailable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsAvailable" generated properties.
 - `public PropertyChangedEventArgs HasError` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasError" generated properties.
-- `public PropertyChangedEventArgs SelectedLanguage` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedLanguage" generated properties.
+- `public PropertyChangedEventArgs OpenDrawingFiles` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpenDrawingFiles" generated properties.
 - `public PropertyChangedEventArgs HasChanges` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasChanges" generated properties.
+- `public PropertyChangedEventArgs SelectedLanguage` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedLanguage" generated properties.
 - `public PropertyChangedEventArgs ShowRulers` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowRulers" generated properties.
 - `public PropertyChangedEventArgs ShowGrid` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowGrid" generated properties.
 - `public PropertyChangedEventArgs GridSpacingText` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "GridSpacingText" generated properties.
@@ -176,7 +177,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-653` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-657` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -278,8 +279,9 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs FocusedIndex` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "FocusedIndex" generated properties.
 - `public PropertyChangingEventArgs IsAvailable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsAvailable" generated properties.
 - `public PropertyChangingEventArgs HasError` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasError" generated properties.
-- `public PropertyChangingEventArgs SelectedLanguage` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedLanguage" generated properties.
+- `public PropertyChangingEventArgs OpenDrawingFiles` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpenDrawingFiles" generated properties.
 - `public PropertyChangingEventArgs HasChanges` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasChanges" generated properties.
+- `public PropertyChangingEventArgs SelectedLanguage` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedLanguage" generated properties.
 - `public PropertyChangingEventArgs ShowRulers` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowRulers" generated properties.
 - `public PropertyChangingEventArgs ShowGrid` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowGrid" generated properties.
 - `public PropertyChangingEventArgs GridSpacingText` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "GridSpacingText" generated properties.

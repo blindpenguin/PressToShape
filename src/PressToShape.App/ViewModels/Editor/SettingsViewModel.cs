@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.App.Localization;
+using PressToShape.App.Services;
 using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
@@ -21,14 +22,16 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
     private readonly bool _defaultShowRulers;
     private readonly AutosavePreferences _autosave;
     private readonly PenPreferences _pen;
+    private readonly IFileAssociation? _association;
 
     /// <param name="snapping">The settings that the window edits and applies to.</param>
     /// <param name="localizer">Translates the texts, gives the languages and the culture for the spacing text.</param>
     /// <param name="systemUiCulture">The culture of the system, for the default language of Restore defaults.</param>
     /// <param name="defaultShowRulers">Whether the rulers are shown on a new installation of this layout.</param>
     /// <param name="autosave">The autosave switch.</param>
+    /// <param name="association">Opens drawings on a double-click, or <c>null</c> where that cannot be set up.</param>
     /// <param name="palettes">What the Palettes page needs, or <c>null</c> for a window without that page.</param>
-    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null)
+    public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null, IFileAssociation? association = null)
         : base(localizer)
     {
         _snapping = snapping ?? throw new ArgumentNullException(nameof(snapping));
@@ -46,6 +49,8 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         SmartGuides = snapping.SmartGuides;
         ShowGuides = snapping.ShowGuides;
         Autosave = autosave.Enabled;
+        _association = association;
+        OpenDrawingFiles = association?.IsRegistered == true;
         _pen = pen ?? PenPreferences.InMemory();
         PenOnly = _pen.PenOnly;
         Palettes = palettes is null ? null : new PalettesSettingsPageViewModel(palettes, localizer);
@@ -60,6 +65,14 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
 
     /// <summary>Whether the autosave switch is offered. A layout without recovery copies turns it off.</summary>
     public bool OffersAutosave { get; init; } = true;
+
+    /// <summary>Whether the switch for opening drawings on a double-click is offered.</summary>
+    public bool OffersFileAssociation => _association is not null;
+
+    /// <summary>Whether drawings open with the app on a double-click. The shell registers it after OK.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasChanges))]
+    public partial bool OpenDrawingFiles { get; set; }
 
     /// <summary>The languages the user can choose from, each with its name in its own language.</summary>
     public IReadOnlyList<LanguageInfo> Languages { get; }
@@ -127,6 +140,7 @@ internal sealed partial class SettingsViewModel : LocalizedViewModel
         || ShowGuides != _snapping.ShowGuides
         || Autosave != _autosave.Enabled
         || PenOnly != _pen.PenOnly
+        || OpenDrawingFiles != (_association?.IsRegistered == true)
         || Palettes?.HasChanges == true
         || (TryGetSpacing(out var spacing) && spacing != _snapping.GridSpacing);
 

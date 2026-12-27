@@ -43,4 +43,6 @@ internal sealed record FileServices(
     ISystemClipboard? SystemClipboard = null,
     ICamera? Camera = null,
     IPaletteStore? Palettes = null,
-    CrashServices? Crashes = null);
+    CrashServices? Crashes = null,
+    IAppLauncher? AppLauncher = null,
+    IFileAssociation? FileAssociation = null);

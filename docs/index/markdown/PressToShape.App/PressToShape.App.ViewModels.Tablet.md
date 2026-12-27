@@ -315,7 +315,7 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-460`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-500`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
@@ -336,6 +336,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - `public void ReleaseCopies()` - Lets go of the recovery copies and keeps them.
 - `public Task RefreshAsync()` - Lists the drawings again. Thumbnails that are missing are made afterwards, see PressToShape.App.ViewModels.Tablet.GalleryViewModel.Thumbnails.
 - `protected void OnLanguageRefreshed()` - _(no documentation)_
+- `public Task<(Guid Id, string Name)?> AddSharedDrawingAsync(SharedDrawing drawing)` - Adds a drawing that another app asked to open, as Import does. Returns what it is in the library, or null if it was not added; the user was told why.
 
 **Relationships**
 
@@ -570,7 +571,7 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 `internal partial sealed class TabletShellViewModel : EditorShellViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-176`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-239`
 
 Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
@@ -578,7 +579,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 
 - `public IAsyncRelayCommand TakePhotoCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.TabletShellViewModel.TakePhotoAsync.
 - `public Task Receiving { get; private set; }` - Done when the pictures that arrived last were dealt with, or are left waiting.
-- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null, CrashReportDialogHost? crashHost = null)` - _(no documentation)_
+- `public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingQueue<PictureSource>? incoming = null, CrashReportDialogHost? crashHost = null, IIncomingQueue<SharedDrawing>? incomingDrawings = null)` - _(no documentation)_
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
@@ -612,7 +613,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - Depends on (constructor) `PressToShape.App.Services.FileServices`
 - Depends on (constructor) `PressToShape.App.Services.IAppShutdown`
 - Depends on (constructor) `PressToShape.App.Services.IDrawingLibrary`
-- Depends on (constructor) `PressToShape.App.Services.IIncomingPictures`
+- Depends on (constructor) `PressToShape.App.Services.IIncomingQueue<T>`
 - Depends on (constructor) `PressToShape.App.Services.IRecoveryStore`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.CrashReportDialogHost`
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.DocumentSettingsDialogHost`

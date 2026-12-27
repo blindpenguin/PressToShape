@@ -591,13 +591,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:25-46`
+Source: `src/PressToShape.App/Services/FileServices.cs:25-48`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null, CrashServices? Crashes = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null, CrashServices? Crashes = null, IAppLauncher? AppLauncher = null, IFileAssociation? FileAssociation = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -619,14 +619,18 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public ICamera? Camera { get; init; }` - The camera of the device, or null where photos are not taken.
 - `public IPaletteStore? Palettes { get; init; }` - The stored palettes. null offers only the built-in one.
 - `public CrashServices? Crashes { get; init; }` - Tells of a crash of an earlier run. null tells of none.
+- `public IAppLauncher? AppLauncher { get; init; }` - _(no documentation)_
+- `public IFileAssociation? FileAssociation { get; init; }` - _(no documentation)_
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Services.CrashServices`
+- Depends on (constructor) `PressToShape.App.Services.IAppLauncher`
 - Depends on (constructor) `PressToShape.App.Services.ICamera`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentExporter`
 - Depends on (constructor) `PressToShape.App.Services.IDocumentSettingsDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IExportDialogs`
+- Depends on (constructor) `PressToShape.App.Services.IFileAssociation`
 - Depends on (constructor) `PressToShape.App.Services.IFileDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IFileStore`
 - Depends on (constructor) `PressToShape.App.Services.IFontCatalog`
@@ -698,6 +702,24 @@ Shows the About dialog.
 - Implemented by `PressToShape.App.Services.AvaloniaAboutDialogs`
 - Implemented by `PressToShape.App.Tests.DesktopShellHelpTests.FakeAboutDialogs`
 - Injected into `PressToShape.App.Services.HelpServices`
+
+## IAppLauncher (interface)
+
+`internal interface IAppLauncher`
+
+Source: `src/PressToShape.App/Services/IAppLauncher.cs:4-8`
+
+Starts the app again, for a further drawing that gets a window of its own.
+
+**Members**
+
+- `public bool OpenInNewWindow(string path)` - Opens the file in a new window. Returns whether the app could be started.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.ProcessAppLauncher`
+- Implemented by `PressToShape.App.Tests.StartWithFilesTests.FakeAppLauncher`
+- Injected into `PressToShape.App.Services.FileServices`
 
 ## IAppShutdown (interface)
 
@@ -873,6 +895,28 @@ Shows the export dialog: a modal window on the desktop, an overlay inside the la
 - Injected into `PressToShape.App.Services.ExportServices`
 - Injected into `PressToShape.App.Services.FileServices`
 
+## IFileAssociation (interface)
+
+`internal interface IFileAssociation`
+
+Source: `src/PressToShape.App/Services/IFileAssociation.cs:6-18`
+
+The registration that opens drawings with this app on a double-click, for the current user only.
+
+**Members**
+
+- `public bool IsRegistered { get; }` - _(no documentation)_
+- `public Task<bool> RegisterAsync()` - Registers this program. On failure nothing is left half done and the result is false.
+- `public Task<bool> UnregisterAsync()` - Removes what was registered. Returns whether that worked.
+- `public Task RefreshAsync()` - Registers again if the app is registered for another place or file name than the running one.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LinuxFileAssociation`
+- Implemented by `PressToShape.App.Tests.FileAssociationSettingsTests.FakeAssociation`
+- Injected into `PressToShape.App.Services.FileServices`
+- Injected into `PressToShape.App.ViewModels.Editor.SettingsViewModel`
+
 ## IFileDialogs (interface)
 
 `internal interface IFileDialogs`
@@ -948,23 +992,23 @@ The font families the user can choose for a text. A small interface of ours, so 
 - Injected into `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
 
-## IIncomingPictures (interface)
+## IIncomingQueue<T> (interface)
 
-`internal interface IIncomingPictures`
+`internal interface IIncomingQueue<T>`
 
-Source: `src/PressToShape.App/Services/IIncomingPictures.cs:8-18`
+Source: `src/PressToShape.App/Services/IIncomingQueue.cs:7-17`
 
-Pictures that the platform hands to the app, for example ones shared by another app. They wait here until the layout takes them.
+What the platform hands to the app, for example files shared by another app. It waits here until the layout takes it.
 
 **Members**
 
-- `public EventHandler? Arrived` - Raised when pictures were added.
-- `public bool HasPictures { get; }` - Whether pictures are waiting.
-- `public IReadOnlyList<PictureSource> Take()` - Removes and returns the waiting pictures, the oldest first.
+- `public EventHandler? Arrived` - Raised when something was added.
+- `public bool HasItems { get; }` - Whether something is waiting.
+- `public IReadOnlyList<T> Take()` - Removes and returns what is waiting, the oldest first.
 
 **Relationships**
 
-- Implemented by `PressToShape.App.Services.IncomingPictures`
+- Implemented by `PressToShape.App.Services.IncomingQueue<T>`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
 ## IMessageDialogs (interface)
@@ -1027,6 +1071,7 @@ Shows the new document dialog: a modal window on the desktop, an overlay inside 
 - Implemented by `PressToShape.App.Tests.CrashAnnouncementTests.Dialogs`
 - Implemented by `PressToShape.App.Tests.DocumentFileServiceNewTests.FakeNewDocumentDialogs`
 - Implemented by `PressToShape.App.Tests.StartDialogTests.FakeDialogs`
+- Implemented by `PressToShape.App.Tests.StartWithFilesTests.FakeNewDocumentDialogs`
 - Implemented by `PressToShape.App.Tests.TabletShellViewModelTests.SizeDialog`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.Workspace.DocumentFileService`
@@ -1095,6 +1140,24 @@ Turns the content of a file into a picture as a drawing stores it.
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.ImageImport`
 
+## IProcessRunner (interface)
+
+`internal interface IProcessRunner`
+
+Source: `src/PressToShape.App/Services/IProcessRunner.cs:6-10`
+
+Runs a tool of the system to its end.
+
+**Members**
+
+- `public bool Run(string program, IReadOnlyList<string> arguments)` - Returns whether the tool was found and ended with success.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.ProcessRunner`
+- Implemented by `PressToShape.App.Tests.LinuxFileAssociationTests.FakeProcesses`
+- Injected into `PressToShape.App.Services.LinuxFileAssociation`
+
 ## IRecoveryDialogs (interface)
 
 `internal interface IRecoveryDialogs`
@@ -1112,6 +1175,7 @@ Shows the recovery dialog.
 - Implemented by `PressToShape.App.Services.AvaloniaRecoveryDialogs`
 - Implemented by `PressToShape.App.Tests.CrashAnnouncementTests.Dialogs`
 - Implemented by `PressToShape.App.Tests.EditorShellAutosaveTests.FakeRecoveryDialogs`
+- Implemented by `PressToShape.App.Tests.StartWithFilesTests.FakeRecoveryDialogs`
 - Injected into `PressToShape.App.Services.FileServices`
 
 ## IRecoverySlot (interface)
@@ -1217,24 +1281,45 @@ Opens an address in the system's browser.
 - Injected into `PressToShape.App.Services.LinkOpener`
 - Injected into `PressToShape.App.ViewModels.Editor.CrashReportViewModel`
 
-## IncomingPictures (class)
+## IUserFiles (interface)
 
-`internal sealed class IncomingPictures : IIncomingPictures`
+`internal interface IUserFiles`
 
-Source: `src/PressToShape.App/Services/IncomingPictures.cs:8-34`
+Source: `src/PressToShape.App/Services/IUserFiles.cs:4-15`
 
-The queue of the incoming pictures. Used from the UI thread only.
+Plain file access in the user's folders. Failures are thrown.
+
+**Members**
+
+- `public bool Exists(string path)` - _(no documentation)_
+- `public byte[] Read(string path)` - _(no documentation)_
+- `public void Write(string path, byte[] bytes)` - Writes the file and creates its folder.
+- `public void Delete(string path)` - Deletes the file. A missing one is not a failure.
+
+**Relationships**
+
+- Implemented by `PressToShape.App.Services.LocalUserFiles`
+- Implemented by `PressToShape.App.Tests.LinuxFileAssociationTests.FakeUserFiles`
+- Injected into `PressToShape.App.Services.LinuxFileAssociation`
+
+## IncomingQueue<T> (class)
+
+`internal sealed class IncomingQueue<T> : IIncomingQueue<T>`
+
+Source: `src/PressToShape.App/Services/IncomingQueue.cs:7-33`
+
+The queue of what comes in. Used from the UI thread only.
 
 **Members**
 
 - `public EventHandler? Arrived` - _(no documentation)_
-- `public bool HasPictures { get; }` - _(no documentation)_
-- `public void Add(IReadOnlyList<PictureSource> pictures)` - _(no documentation)_
-- `public IReadOnlyList<PictureSource> Take()` - _(no documentation)_
+- `public bool HasItems { get; }` - _(no documentation)_
+- `public void Add(IReadOnlyList<T> items)` - _(no documentation)_
+- `public IReadOnlyList<T> Take()` - _(no documentation)_
 
 **Relationships**
 
-- Implements `PressToShape.App.Services.IIncomingPictures`
+- Implements `PressToShape.App.Services.IIncomingQueue<T>`
 
 ## LinkOpener (class)
 
@@ -1255,6 +1340,29 @@ Opens a web address, and shows it in a message when that fails, so it can be cop
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IUriLauncher`
 - Injected into `PressToShape.App.ViewModels.Desktop.AboutViewModel`
+
+## LinuxFileAssociation (class)
+
+`internal sealed class LinuxFileAssociation : IFileAssociation`
+
+Source: `src/PressToShape.App/Services/LinuxFileAssociation.cs:16-171`
+
+The registration on Linux, after the freedesktop.org rules: a launcher, a file type for *.p2s and two icons under the user's data folder. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough.
+
+**Members**
+
+- `public LinuxFileAssociation(IUserFiles files, IProcessRunner processes, string dataFolder, string? programPath)` - The registration on Linux, after the freedesktop.org rules: a launcher, a file type for *.p2s and two icons under the user's data folder. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough.
+- `public string DataFolder(Func<string, string?> environment, string home)` - The user's data folder by the XDG rules: XDG_DATA_HOME if it is a full path.
+- `public bool IsRegistered { get; }` - _(no documentation)_
+- `public Task<bool> RegisterAsync()` - _(no documentation)_
+- `public Task<bool> UnregisterAsync()` - _(no documentation)_
+- `public Task RefreshAsync()` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Services.IProcessRunner`
+- Depends on (constructor) `PressToShape.App.Services.IUserFiles`
+- Implements `PressToShape.App.Services.IFileAssociation`
 
 ## LocalDrawingLibrary (class)
 
@@ -1319,6 +1427,25 @@ Recovery copies as files: <id>.p2r with the copy and <id>.lock, which the owner 
 **Relationships**
 
 - Implements `PressToShape.App.Services.IRecoveryStore`
+
+## LocalUserFiles (class)
+
+`internal sealed class LocalUserFiles : IUserFiles`
+
+Source: `src/PressToShape.App/Services/LocalUserFiles.cs:6-21`
+
+The real files.
+
+**Members**
+
+- `public bool Exists(string path)` - _(no documentation)_
+- `public byte[] Read(string path)` - _(no documentation)_
+- `public void Write(string path, byte[] bytes)` - _(no documentation)_
+- `public void Delete(string path)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IUserFiles`
 
 ## OverlayCrashDialogs (class)
 
@@ -1599,6 +1726,41 @@ Reads the color of a picture as an image shows it.
 **Members**
 
 - `public Color? ColorAt(ImageShape image, double x, double y)` - The color of the image at a point of the document, with crop, flip and rotation applied. null where the picture is fully transparent, and for a picture that cannot be decoded. A point outside the box takes the nearest pixel of the edge.
+
+## ProcessAppLauncher (class)
+
+`internal sealed class ProcessAppLauncher : IAppLauncher`
+
+Source: `src/PressToShape.App/Services/ProcessAppLauncher.cs:10-46`
+
+Starts the running program again, as a process of its own.
+
+**Members**
+
+- `public ProcessAppLauncher(Action<ProcessStartInfo> start, Func<string, string?> environment, string? programPath)` - Starts the running program again, as a process of its own.
+- `public ProcessAppLauncher()` - _(no documentation)_
+- `public string? ProgramPath(Func<string, string?> environment, string? runningPath)` - The file that starts this app again. Inside an AppImage the running file is in a mounted folder that goes away with the process, so it is the image itself.
+- `public bool OpenInNewWindow(string path)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IAppLauncher`
+
+## ProcessRunner (class)
+
+`internal sealed class ProcessRunner : IProcessRunner`
+
+Source: `src/PressToShape.App/Services/ProcessRunner.cs:9-43`
+
+Runs the real tools.
+
+**Members**
+
+- `public bool Run(string program, IReadOnlyList<string> arguments)` - _(no documentation)_
+
+**Relationships**
+
+- Implements `PressToShape.App.Services.IProcessRunner`
 
 ## StorageFileRegistry (class)
 

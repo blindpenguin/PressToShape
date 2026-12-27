@@ -9,8 +9,8 @@ using AndroidUri = Android.Net.Uri;
 
 namespace PressToShape.Android;
 
-/// <summary>Reads what another app shares with <c>SEND</c> or <c>SEND_MULTIPLE</c>.</summary>
-internal static class SharedPictures
+/// <summary>Reads what another app shares with <c>SEND</c> or <c>SEND_MULTIPLE</c>, or asks to open with <c>VIEW</c>.</summary>
+internal static class SharedFiles
 {
     /// <summary>The shared files of the intent. Empty if it shares nothing.</summary>
     public static IReadOnlyList<AndroidUri> UrisOf(Intent? intent)
@@ -44,24 +44,34 @@ internal static class SharedPictures
         return uris;
     }
 
-    /// <summary>
-    /// Reads the file. Only content of another app's provider is taken: a <c>file</c> address could name a file of this app.
-    /// </summary>
-    public static SharedPicture Read(ContentResolver resolver, AndroidUri uri)
+    public static SharedPicture ReadPicture(ContentResolver resolver, AndroidUri uri)
+    {
+        var (name, content, isTooLarge) = Read(resolver, uri, PressToShapeApp.MaxPictureBytes);
+        return new SharedPicture(name, content, isTooLarge);
+    }
+
+    public static SharedDrawing ReadDrawing(ContentResolver resolver, AndroidUri uri)
+    {
+        var (name, content, isTooLarge) = Read(resolver, uri, PressToShapeApp.MaxDrawingBytes);
+        return new SharedDrawing(name, content, isTooLarge);
+    }
+
+    // Only content of another app's provider is taken: a file address could name a file of this app. No content means it could not be read.
+    private static (string Name, byte[]? Content, bool IsTooLarge) Read(ContentResolver resolver, AndroidUri uri, long limit)
     {
         var name = string.Empty;
         try
         {
             if (uri.Scheme != ContentResolver.SchemeContent)
             {
-                return new SharedPicture(name, null);
+                return (name, null, false);
             }
 
             name = NameOf(resolver, uri);
             using var stream = resolver.OpenInputStream(uri);
             if (stream is null)
             {
-                return new SharedPicture(name, null);
+                return (name, null, false);
             }
 
             using var content = new MemoryStream();
@@ -69,19 +79,19 @@ internal static class SharedPictures
             int read;
             while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
-                if (content.Length + read > PressToShapeApp.MaxPictureBytes)
+                if (content.Length + read > limit)
                 {
-                    return new SharedPicture(name, null, IsTooLarge: true);
+                    return (name, null, true);
                 }
 
                 content.Write(buffer, 0, read);
             }
 
-            return new SharedPicture(name, content.ToArray());
+            return (name, content.ToArray(), false);
         }
         catch (Exception ex) when (ex is IOException or Java.IO.IOException or Java.Lang.SecurityException or Java.Lang.IllegalArgumentException or Java.Lang.UnsupportedOperationException)
         {
-            return new SharedPicture(name, null);
+            return (name, null, false);
         }
     }
 

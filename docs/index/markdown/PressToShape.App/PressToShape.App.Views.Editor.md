@@ -234,6 +234,7 @@ _(no documentation)_
 
 - `public GeneralSettingsPageView()` - _(no documentation)_
 - `internal CheckBox AutosaveSwitch` _(generated)_ - _(no documentation)_
+- `internal CheckBox FileAssociationSwitch` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## GeneratorBarView (class)

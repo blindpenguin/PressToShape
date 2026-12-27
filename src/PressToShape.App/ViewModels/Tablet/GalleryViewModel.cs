@@ -253,9 +253,43 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             return;
         }
 
-        var wanted = fileName.EndsWith(ProjectExtension, StringComparison.OrdinalIgnoreCase) ? fileName[..^ProjectExtension.Length] : fileName;
-        await AddAsync(wanted, bytes);
+        await AddDrawingFileAsync(fileName, bytes);
     }
+
+    /// <summary>
+    /// Adds a drawing that another app asked to open, as Import does. Returns what it is in the library, or <c>null</c> if it was not
+    /// added; the user was told why.
+    /// </summary>
+    public async Task<(Guid Id, string Name)?> AddSharedDrawingAsync(SharedDrawing drawing)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+
+        var fileName = string.IsNullOrWhiteSpace(drawing.Name) ? Localizer.T("Untitled") : drawing.Name;
+        if (drawing.IsTooLarge)
+        {
+            await ShowOpenErrorAsync(fileName, Localizer.T("The file is too large."));
+            return null;
+        }
+
+        if (drawing.Content is not { } bytes)
+        {
+            await ShowOpenErrorAsync(fileName, Localizer.T("The file could not be read."));
+            return null;
+        }
+
+        var result = await Task.Run(() => ProjectFile.Read(bytes));
+        if (result.Document is null)
+        {
+            await ShowOpenErrorAsync(fileName, ProjectFileReasons.Of(Localizer, result.Error));
+            return null;
+        }
+
+        return await AddDrawingFileAsync(fileName, bytes);
+    }
+
+    // The drawing is named after the file, without its extension.
+    private Task<(Guid Id, string Name)?> AddDrawingFileAsync(string fileName, byte[] bytes) =>
+        AddAsync(fileName.EndsWith(ProjectExtension, StringComparison.OrdinalIgnoreCase) ? fileName[..^ProjectExtension.Length] : fileName, bytes);
 
     private async Task ImportPictureAsync(string fileName, PictureData picture)
     {
@@ -270,10 +304,16 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         await AddAsync(Path.GetFileNameWithoutExtension(fileName), bytes);
     }
 
-    private Task AddAsync(string wanted, byte[] bytes)
+    private async Task<(Guid Id, string Name)?> AddAsync(string wanted, byte[] bytes)
     {
         var name = string.IsNullOrWhiteSpace(wanted) ? Localizer.T("Untitled") : wanted;
-        return ChangeLibraryAsync(() => _library.Create(DrawingNames.Unique(name, Names(null)), bytes));
+        (Guid, string)? added = null;
+        await ChangeLibraryAsync(() =>
+        {
+            var unique = DrawingNames.Unique(name, Names(null));
+            added = (_library.Create(unique, bytes), unique);
+        });
+        return added;
     }
 
     private GalleryItemViewModel ItemOf(UnreadableCopy copy)

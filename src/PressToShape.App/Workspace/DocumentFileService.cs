@@ -195,6 +195,9 @@ internal sealed class DocumentFileService
     private Task<bool> OpenPathWithoutAskingAsync(string path) =>
         string.IsNullOrWhiteSpace(path) ? Task.FromResult(false) : OpenFileAsync(path);
 
+    /// <summary>Opens a file the app was started with. Nothing is asked, as there is nothing to lose yet. A failure is told.</summary>
+    public Task<bool> OpenStartFileAsync(string path) => OpenPathWithoutAskingAsync(path);
+
     /// <summary>Asks for a project file and opens it, after the unsaved-changes question.</summary>
     public async Task OpenAsync()
     {

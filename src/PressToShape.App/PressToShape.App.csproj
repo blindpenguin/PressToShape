@@ -7,6 +7,9 @@
         <AvaloniaResource Include="Assets\**"/>
         <!-- The app icon of the packaging, for the About dialog. -->
         <AvaloniaResource Include="..\..\packaging\presstoshape.png" Link="Assets\Icon.png"/>
+        <!-- What the Linux file association installs for the user. -->
+        <EmbeddedResource Include="..\..\packaging\presstoshape.png" LogicalName="presstoshape.png" WithCulture="false"/>
+        <EmbeddedResource Include="..\..\packaging\presstoshape.desktop" LogicalName="presstoshape.desktop" WithCulture="false"/>
     </ItemGroup>
 
     <ItemGroup>

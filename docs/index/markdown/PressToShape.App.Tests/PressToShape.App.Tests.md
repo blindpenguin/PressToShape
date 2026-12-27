@@ -3776,6 +3776,22 @@ Records the addresses instead of opening a browser.
 
 - Implements `PressToShape.App.Services.IUriLauncher`
 
+## FileAssociationSettingsTests (class)
+
+`public class FileAssociationSettingsTests`
+
+Source: `tests/PressToShape.App.Tests/FileAssociationSettingsTests.cs:9-109`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Settings_SwitchTurnedOn_RegistersOnlyAfterOk(bool accept, bool registered)` - _(no documentation)_
+- `public Task Settings_RestoreDefaults_Unregisters()` - _(no documentation)_
+- `public Task Settings_RegisteringFails_TellsIt()` - _(no documentation)_
+- `public Task Settings_WithoutAssociation_DoesNotOfferTheSwitch()` - _(no documentation)_
+- `public Task Start_RefreshesTheRegistration()` - _(no documentation)_
+
 ## FloatingBarViewModelTests (class)
 
 `public sealed class FloatingBarViewModelTests`
@@ -4820,6 +4836,24 @@ _(no documentation)_
 
 - `public Task OpenAsync_Succeeds_ShowsNoMessage()` - _(no documentation)_
 - `public Task OpenAsync_Fails_ShowsTheAddress()` - _(no documentation)_
+
+## LinuxFileAssociationTests (class)
+
+`public class LinuxFileAssociationTests`
+
+Source: `tests/PressToShape.App.Tests/LinuxFileAssociationTests.cs:11-148`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Register_WritesTheLauncherTheTypeAndTheIcons()` - _(no documentation)_
+- `public Task Register_PathWithSpecialCharacters_IsQuoted(string program, string expected)` - _(no documentation)_
+- `public Task Register_Fails_LeavesNothingBehind(string? failingFile, string? missingTool)` - _(no documentation)_
+- `public Task Unregister_RemovesEverything()` - _(no documentation)_
+- `public Task Refresh_AnotherProgramPath_RegistersAgain()` - _(no documentation)_
+- `public Task Refresh_SamePathOrNotRegistered_WritesNothing()` - _(no documentation)_
+- `public void DataFolder_FollowsXdgDataHome(string? value, string expected)` - _(no documentation)_
 
 ## LiveChildOutlinesTests (class)
 
@@ -8189,6 +8223,39 @@ _(no documentation)_
 - `public Task NewCommand_Executed_ShowsTheDialogEachTime()` - _(no documentation)_
 - `public void MainWindow_Opened_ShowsTheStartDialogOnce()` - _(no documentation)_
 
+## StartRequestTests (class)
+
+`public class StartRequestTests`
+
+Source: `tests/PressToShape.App.Tests/StartRequestTests.cs:7-37`
+
+_(no documentation)_
+
+**Members**
+
+- `public void FromArguments_RelativeAndFullPaths_GivesFullPathsInOrder()` - _(no documentation)_
+- `public void FromArguments_OpenedByTheApp_DoesNotOfferRecovery()` - _(no documentation)_
+- `public void FromArguments_None_OffersRecovery()` - _(no documentation)_
+
+## StartWithFilesTests (class)
+
+`public class StartWithFilesTests`
+
+Source: `tests/PressToShape.App.Tests/StartWithFilesTests.cs:15-179`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Start_WithOneFile_OpensItWithoutTheNewDocumentDialog()` - _(no documentation)_
+- `public Task Start_WithSeveralFiles_OpensTheOthersInNewWindows()` - _(no documentation)_
+- `public Task Start_FileMissing_TellsItAndShowsTheNewDocumentDialog()` - _(no documentation)_
+- `public Task Start_CopyRestored_KeepsItAndOpensEveryFileInANewWindow()` - _(no documentation)_
+- `public Task Start_OpenedByTheApp_DoesNotOfferRecovery()` - _(no documentation)_
+- `public Task Start_NewWindowCannotBeStarted_TellsItAndGoesOn()` - _(no documentation)_
+- `public void OpenInNewWindow_StartsTheProgramWithThePath(string? appImage, string running, string expected)` - _(no documentation)_
+- `public void OpenInNewWindow_StartFails_ReturnsFalse()` - _(no documentation)_
+
 ## StatusBarSnapViewTests (class)
 
 `public sealed class StatusBarSnapViewTests`
@@ -8414,6 +8481,24 @@ _(no documentation)_
 - `public void Dismiss_ClosesThePanel()` - _(no documentation)_
 - `public void RequestPrepare_BuildsOnlyOnce()` - _(no documentation)_
 - `public void Open_WhilePreparing_EndsItAndShowsOnlyThatTab()` - _(no documentation)_
+
+## TabletReceiveDrawingTests (class)
+
+`public class TabletReceiveDrawingTests`
+
+Source: `tests/PressToShape.App.Tests/TabletReceiveDrawingTests.cs:12-111`
+
+_(no documentation)_
+
+**Members**
+
+- `public TabletReceiveDrawingTests()` - _(no documentation)_
+- `public Task Arrive_AtTheGallery_CopiesAndOpensTheDrawing()` - _(no documentation)_
+- `public Task Arrive_BeforeTheStart_WaitsForIt()` - _(no documentation)_
+- `public Task Arrive_WithADrawingOpen_SavesItAndOpensTheNewOne()` - _(no documentation)_
+- `public Task Arrive_Several_CopiesAllAndOpensTheFirst()` - _(no documentation)_
+- `public Task Arrive_NotADrawing_TellsItAndAddsNothing(bool isTooLarge, bool isUnreadable)` - _(no documentation)_
+- `public Task Arrive_WhileADialogIsOpen_WaitsUntilItCloses()` - _(no documentation)_
 
 ## TabletShellViewModelTests (class)
 

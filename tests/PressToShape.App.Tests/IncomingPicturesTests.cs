@@ -20,7 +20,7 @@ public class IncomingPicturesTests
                 : PictureImportResult.Failure(PictureImportError.Unsupported));
     }
 
-    private readonly IncomingPictures _incoming = new();
+    private readonly IncomingQueue<PictureSource> _incoming = new();
     private readonly FakeDrawingLibrary _library = new();
     private readonly MessageDialogHost _dialogs = new();
     private readonly FakeMessageDialogs _messages = new();

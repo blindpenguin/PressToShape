@@ -63,6 +63,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             () => _files.SuggestedName(string.Empty), () => Canvas!.CommitTextEditCommand.Execute(null));
         Autosave = new AutosavePreferences(services.Settings);
         _crashes = services.Crashes;
+        _appLauncher = services.AppLauncher;
+        _fileAssociation = services.FileAssociation;
         _recovery = services.Recovery;
         _recoveryDialogs = services.RecoveryDialogs;
         if (_recovery is not null)

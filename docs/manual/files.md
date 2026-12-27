@@ -6,6 +6,20 @@
 - **File > Open…** (`Ctrl+O`) opens a PressToShape file.
 - **File > Open Recent** lists the files you used last.
 
+## Open a drawing from outside
+
+**From the command line** (Linux and Windows), give the path of one or more `.p2s` files, for example `PressToShape.Desktop logo.p2s`. Each file opens in a window of its own, without the new document dialog. If you restore [unsaved work](#autosave-and-recovery) at that start, the files open in further windows.
+
+**By double-click** (Linux): switch on **Open .p2s files with PressToShape** under **Edit > Preferences…**, in **General**, and press **OK**. For your user account only, this
+
+- opens `.p2s` files in PressToShape when you double-click them,
+- gives them the PressToShape icon,
+- adds PressToShape to the application menu.
+
+Switching it off removes all three. If you move the app, or start a newer AppImage with another file name, start it once by hand: it then updates the registration.
+
+On Windows there is no such switch yet. You can choose PressToShape yourself with **Open with** in the Explorer.
+
 ## Artboard size
 
 **File > Document Settings…** (on the tablet on the **File** tab of the actions panel, the **⋮** button) changes the size of the artboard of the open document.

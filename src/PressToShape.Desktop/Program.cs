@@ -15,7 +15,9 @@ sealed class Program
     {
         // First, so that a crash while starting leaves a report too.
         CrashReporting.Install();
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        BuildAvaloniaApp()
+            .AfterSetup(builder => ((PressToShapeApp)builder.Instance!).StartArguments = args)
+            .StartWithClassicDesktopLifetime(args);
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

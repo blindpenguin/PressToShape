@@ -521,20 +521,21 @@ Autosave and recovery of the shell.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
-- `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
 - `public Task RefreshClipboardAsync()` - Looks at the system clipboard again. The layout calls it when the app comes to the front.
 - `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `public ImageImport Images { get; }` - Puts pictures into the drawing. Paste, drop and the platform hooks use it too.
+- `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
 - `public Task<bool> ImportImagesAsync(IReadOnlyList<string> paths, (double X, double Y)? center = null)` - Imports the files of these paths. Each path is released when it was read.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
-- `protected Task StartAsync()` - Offers waiting recovery copies, then tells of a crash, and then, unless a copy was restored, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
+- `public StartRequest StartRequest { get; init; }` - What the app was started with. Set before the start runs.
 - `private protected EditorShellViewModel(ILocalizer localizer, FileServices services, bool showRulersByDefault = true, HandleLayout handleLayout = Desktop)` - _(no documentation)_
+- `protected Task StartAsync()` - Offers waiting recovery copies, then tells of a crash, then opens the drawings the app was started with, and, unless this window has a drawing by then, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
 - `public void FlushAutosave()` - Writes the recovery copy before returning, for when the system may end the app. No failure escapes.
+- `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
 - `public Task<bool> TryConfirmCloseAsync()` - Like PressToShape.App.ViewModels.Editor.EditorShellViewModel.ConfirmCloseAsync, but a failure does not escape: it is reported to the user and closing is not allowed. The view calls this from an async void handler, where an exception would end the app.
 - `protected Task<bool> GuardAsync(Func<Task<bool>> flow)` - Runs a flow that may close or leave the app. If it fails, the user gets an error message and the answer is "stay".
-- `public void ReleaseAutosave()` - Lets go of the recovery copy and keeps it, when this shell is replaced by another one in the same process.
 - `protected Task ReportFailureAsync()` - _(no documentation)_
 - `public EditorState State { get; }` - _(no documentation)_
 - `internal ITextMeasurer TextMeasurer { get; }` - Measures texts. The canvas and the SVG export use it, so they all lay a text out the same way.
@@ -2162,7 +2163,7 @@ One row of the category list of the settings window, with the page it shows.
 
 `internal partial sealed class SettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-119`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-120`
 
 The content of the settings window: a copy of the user settings that the user edits, and the rules for applying it. Nothing reaches PressToShape.App.Workspace.SnapPreferences or the language before PressToShape.App.ViewModels.Editor.SettingsViewModel.Apply (the window has OK and Cancel). The categories, the navigation and the commands are in the other part of this class.
 
@@ -2177,10 +2178,12 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public IReadOnlyList<SettingsCategoryViewModel> Categories { get; private set; }` - The categories in the order of the list.
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
-- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null)` - _(no documentation)_
+- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null, IFileAssociation? association = null)` - _(no documentation)_
 - `public PalettesSettingsPageViewModel? Palettes { get; }` - The Palettes page, with its own copy of the stored palettes. null where there is none.
 - `public Task SavePalettesAsync()` - Stores the changes of the Palettes page. Called after OK, and not for Cancel.
 - `public bool OffersAutosave { get; init; }` - Whether the autosave switch is offered. A layout without recovery copies turns it off.
+- `public bool OffersFileAssociation { get; }` - Whether the switch for opening drawings on a double-click is offered.
+- `public bool OpenDrawingFiles { get; set; }` - _(no documentation)_
 - `public IReadOnlyList<LanguageInfo> Languages { get; }` - The languages the user can choose from, each with its name in its own language.
 - `public LanguageInfo SelectedLanguage { get; set; }` - _(no documentation)_
 - `public bool ShowRulers { get; set; }` - _(no documentation)_
@@ -2201,6 +2204,7 @@ The content of the settings window: a copy of the user settings that the user ed
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IFileAssociation`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.PaletteSettingsServices`
 - Depends on (constructor) `PressToShape.App.Workspace.AutosavePreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
@@ -2268,6 +2272,23 @@ The page of the settings window for the Snapping category. It only gives its vie
 
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.SettingsViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
+## StartRequest (record)
+
+`internal sealed record StartRequest : IEquatable<StartRequest>`
+
+Source: `src/PressToShape.App/ViewModels/Editor/StartRequest.cs:10-26`
+
+What the desktop app was started with.
+
+**Members**
+
+- `public StartRequest(IReadOnlyList<string> Paths, bool OffersRecovery)` - What the desktop app was started with.
+- `public bool OffersRecovery { get; init; }` - Whether waiting recovery copies are offered. A window that the app opened itself does not.
+- `public IReadOnlyList<string> Paths { get; init; }` - The full paths of the drawings to open, in the given order.
+- `public string OpenedByAppArgument` - The argument with which the app starts a window of its own. It is not a path.
+- `public StartRequest None { get; }` - _(no documentation)_
+- `public StartRequest FromArguments(IReadOnlyList<string> arguments)` - Reads the command line. A relative path counts from the folder the app is started in.
 
 ## StatusBarViewModel (class)
 

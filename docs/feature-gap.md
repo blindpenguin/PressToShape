@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Last updated 2026-12-26 (first draft 2026-11-15, the changes since are in the git history). Based on the code and the steering docs, not on a user survey. A planning aid, not a commitment; scope decisions are in `.spec-workflow/steering/product.md`.
+Last updated 2026-12-27 (first draft 2026-11-15, the changes since are in the git history). Based on the code and the steering docs, not on a user survey. A planning aid, not a commitment; scope decisions are in `.spec-workflow/steering/product.md`.
 
 | Icon | Meaning |
 |:---:|---|
@@ -17,19 +17,17 @@ Last updated 2026-12-26 (first draft 2026-11-15, the changes since are in the gi
 
 All MVP features are built; the tablet still has open device checks.
 
-**Next up:** ❗ opening a drawing from outside the app (double-click in the file manager, command line, "Open with" on the tablet).
-
 | Area | ✅ | 🟡 | ❌ | Still open |
 |---|:---:|:---:|:---:|---|
 | [Drawing tools](#1-drawing-tools) | 7 |  | 2 | Arc, pie and polygon (n sides); Eraser, knife / scissors |
-| [Selection and editing](#2-selection-and-editing) | 9 |  | 5 | Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again |
+| [Selection and editing](#2-selection-and-editing) | 9 | 1 | 7 | Node types (corner, smooth, symmetric) with Direct Select; Merge nodes; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again |
 | [Appearance](#3-appearance) | 7 |  | 7 | Stroke alignment; Patterns, mesh gradients; Blend modes; Effects: blur, drop shadow, filters; Multiple fills and strokes per object; Markers (arrowheads); Style presets |
 | [Layers and organization](#4-layers-and-organization) | 8 |  | 1 | Symbols and reusable assets |
 | [Canvas and precision](#5-canvas-and-precision) | 8 | 1 | 4 | Document settings (artboard size, units, color mode); Smart guides for rows of evenly spaced objects, snap to segment middles for moves; Outline / wireframe view; Multiple artboards; Units other than px |
 | [Path operations](#6-path-operations) | 8 |  | 3 | Offset path, inset and outset; Path effects, trace bitmap; Blend and envelope distort |
 | [Text](#7-text) | 4 |  | 1 | Text on a path |
-| [History and files](#8-history-and-files) | 12 |  | 3 | ❗ Open a drawing from outside the app; SVG import; Export of a selection or area |
-| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 4 |  | 5 | Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
+| [History and files](#8-history-and-files) | 12 | 1 | 2 | Double-click registration on Windows; SVG import; Export of a selection or area |
+| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 5 | Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
 | [Standards and interoperability](#10-standards-and-interoperability) | 1 | 1 |  | Accessibility (keyboard navigation, screen reader names) |
 
 ## The base
@@ -43,7 +41,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Rectangle, ellipse | MVP |  |
 | ✅ | Pen / bezier (click, drag, preview, close, continue, add and delete points) | MVP |  |
 | ✅ | Node / curve tool, Direct Select | MVP | Select and move nodes and handles, bend segments, node types, pick shapes inside groups |
-| ✅ | Freehand pencil / brush with pen pressure | Unplanned | The Brush (B) draws a smoothed line; stylus pressure and tapered ends become width points (not checked with a pen on a device yet) |
+| ✅ | Freehand pencil / brush with pen pressure | Unplanned | The Brush (B) draws a smoothed line; stylus pressure and tapered ends become width points (not checked with a pen on a device yet). A stroke from the end of a line carries it on, redraws its tail, closes it or joins another line |
 | ✅ | Line and polyline | Unplanned | An open path of the Pen |
 | ✅ | Rounded corners on rectangles | Unplanned | Four radii per rectangle, set in the Properties panel or by radius handles, saved, exported to SVG |
 | ✅ | Text | After MVP | Point text (click) and area text (drag a box), typed on the canvas, see section 7 |
@@ -63,6 +61,9 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Cut, copy, paste, paste in place, duplicate, delete | MVP |  |
 | ✅ | Rotate 90° and flip | MVP | Object menu, toolbar and the Transform section of the Properties tab (also on the tablet); a selection turns or mirrors as one unit; `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+H` on the desktop; text is not mirrored |
 | ✅ | Edit path nodes, handles, add and delete nodes | MVP | Pen adds and continues, the node tools move, convert (corner, smooth, symmetric) and delete nodes, rectangles and ellipses become paths on the first edit |
+| 🟡 | Node types (corner, smooth, symmetric) with Direct Select | Unplanned | On the tablet the floating bar offers them. The Node section of the Properties tab offers them with the Node tool only |
+| ❌ | Merge nodes | Unplanned | Make one node out of several picked ones. Which nodes can be merged (neighbors, the ends of one or two lines) is still to be decided |
+| ❌ | Rounded corners on paths (corner radius at a node) | Unplanned | Only rectangles have a corner radius |
 | ✅ | Mirror (live symmetry) | Unplanned | A mirror keeps its source shapes and reflects them across one or two draggable axes at any angle; halves join on the axis or are copied; draw and edit inside it, Expand or Release it; Mirror at Center for symmetric pairs, Mirror menu, toolbar button, Properties tab, tablet actions panel |
 | ✅ | Array / tiled clones | Unplanned | Generators (grid, circle and scatter layouts) |
 | ❌ | Skew / shear | Unplanned |  |
@@ -135,7 +136,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Reverse direction | After MVP | Paths (also inside selected groups), every sub-path reversed in place, one undo step |
 | ✅ | Simplify | After MVP | Selected paths, strength slider with preview and node count, corners and ends stay |
 | ❌ | Offset path, inset and outset | Unplanned |  |
-| ❌ | Path effects, trace bitmap | Unplanned |  |
+| ❌ | Path effects, trace bitmap | Unplanned | Among the effects: hand-drawn line looks (wobble, rough edges, several passes) |
 | ❌ | Blend and envelope distort | Unplanned |  |
 
 ## 7. Text
@@ -164,7 +165,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Preferences (settings dialog) | Unplanned | Edit > Preferences… (desktop window) and the actions panel (tablet, list first and then the page); categories General (language), Canvas (rulers, grid, grid spacing) and Snapping (snap and guide switches); OK, Cancel and Restore defaults per page |
 | ✅ | User manual, keyboard shortcut list, about box | Unplanned | Desktop |
 | ✅ | Translations (English, German) | Beyond the steering docs |  |
-| ❌ | ❗ Open a drawing from outside the app: double-click in the file manager (`.p2s` file association) and a path on the command line | Unplanned | **Definitely needed** on every platform that allows it: Linux and Windows (double-click and console), Android ("Open with" for a `.p2s` file) |
+| 🟡 | Open a drawing from outside the app | Unplanned | A path on the command line (Linux and Windows), double-click after a switch in Preferences (Linux), "Open with" on the tablet (a copy in the gallery). Missing: double-click registration on Windows |
 | ❌ | SVG import | After MVP |  |
 | ❌ | Export of a selection or area | Unplanned |  |
 
@@ -176,6 +177,9 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Pinch zoom, two-finger pan, long press | MVP |  |
 | ✅ | Pen pressure | Unplanned | For the Brush, as width points (not checked on a device yet) |
 | ✅ | Ring context menu (right-click, long press, Menu key): group, ungroup, duplicate, delete, lock, hide, arrange; paste and select all on empty canvas | Unplanned | Fixed slots; the barrel button of a pen is not checked on a device yet |
+| ✅ | Draw with the pen only | Unplanned | Off by default, asked at the first pen touch; fingers then move the view and select |
+| ✅ | Floating bar with the settings of the brush, text, selection or next shape | Unplanned | At the top of the canvas; "More" opens the panel at the matching section |
+| 🟡 | Checkboxes on Android | Unplanned | They work, but sit slightly low |
 | ❌ | Pinch to resize the selected objects (quality of life) | Unplanned | A pinch only zooms the canvas. Wanted: with objects selected, a pinch can also resize them. How it is told apart from zooming is still to be decided |
 | ❌ | Pen tilt | Unplanned |  |
 | ❌ | Customizable ring slots | Unplanned | The settings dialog now exists, it has no ring page yet |

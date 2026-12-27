@@ -598,7 +598,7 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-489`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-492`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
@@ -612,6 +612,7 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - `public void Show(Document document)` - Shows a document that has no file, as saved and with a fresh history.
 - `public Task ShowNewDocumentDialogAsync()` - Shows the new document dialog without asking about unsaved changes (the caller did, or there is nothing to lose, as at start-up). A chosen size replaces the document, an opened file is already loaded, a closed dialog changes nothing. Does nothing without a dialog service or while the dialog is open.
 - `public void ReplaceWithNewDocument((double Width, double Height)? size)` - Shows an empty document with a single layer, of the default size when no size is given.
+- `public Task<bool> OpenStartFileAsync(string path)` - Opens a file the app was started with. Nothing is asked, as there is nothing to lose yet. A failure is told.
 - `public Task OpenAsync()` - Asks for a project file and opens it, after the unsaved-changes question.
 - `public Task OpenRecentAsync(string path)` - Opens a file from the recent list, after the unsaved-changes question.
 - `public void Restore(Document document, string? path, string? fileHash)` - Shows a recovered drawing: unsaved, with a fresh history, belonging to the given file if there is one.

@@ -17,7 +17,8 @@ namespace PressToShape.App.ViewModels.Tablet;
 // a dialog is open, a drawing is being switched or something is being dragged.
 internal sealed partial class TabletShellViewModel
 {
-    private IIncomingPictures? _incoming;
+    private IIncomingQueue<PictureSource>? _incoming;
+    private IIncomingQueue<SharedDrawing>? _incomingDrawings;
     private IPictureImporter _importer = null!;
     private readonly ICamera? _camera;
     private bool _ready;
@@ -42,17 +43,16 @@ internal sealed partial class TabletShellViewModel
             return false;
         });
 
-    private void AttachIncoming(IIncomingPictures? incoming, IPictureImporter? importer)
+    private void AttachIncoming(IIncomingQueue<PictureSource>? incoming, IPictureImporter? importer)
     {
         _incoming = incoming;
         _importer = importer ?? new PictureImporter();
-        if (incoming is null)
+        if (incoming is not null)
         {
-            return;
+            incoming.Arrived += OnIncomingArrived;
         }
 
         // The hosts and the state live as long as the shell. The queue may live longer, see ReleaseAutosave.
-        incoming.Arrived += OnPicturesArrived;
         foreach (var host in new INotifyPropertyChanged[] { Dialogs, SettingsHost, NewDocumentHost, ExportHost, DocumentSettingsHost, Gallery.RenameHost })
         {
             host.PropertyChanged += (_, _) => ReceiveWaiting();
@@ -67,16 +67,32 @@ internal sealed partial class TabletShellViewModel
         };
     }
 
+    private void AttachIncomingDrawings(IIncomingQueue<SharedDrawing>? drawings)
+    {
+        _incomingDrawings = drawings;
+        if (drawings is not null)
+        {
+            drawings.Arrived += OnIncomingArrived;
+        }
+    }
+
     private void DetachIncoming()
     {
+        if (_incomingDrawings is not null)
+        {
+            _incomingDrawings.Arrived -= OnIncomingArrived;
+            _incomingDrawings = null;
+        }
+
+
         if (_incoming is not null)
         {
-            _incoming.Arrived -= OnPicturesArrived;
+            _incoming.Arrived -= OnIncomingArrived;
             _incoming = null;
         }
     }
 
-    private void OnPicturesArrived(object? sender, EventArgs e) => ReceiveWaiting();
+    private void OnIncomingArrived(object? sender, EventArgs e) => ReceiveWaiting();
 
     private bool CanReceive =>
         _ready && !_switching && !State.IsDragInProgress
@@ -85,11 +101,58 @@ internal sealed partial class TabletShellViewModel
 
     private void ReceiveWaiting()
     {
-        if (_incoming is { HasPictures: true } incoming && CanReceive)
+        if (!CanReceive)
         {
-            Receiving = ReceiveAsync(incoming.Take());
+            return;
+        }
+
+        // Drawings first. Pictures that wait too are taken after the switch, and go into the drawing that is open then.
+        if (_incomingDrawings is { HasItems: true } drawings)
+        {
+            Receiving = ReceiveDrawingsAsync(drawings.Take());
+        }
+        else if (_incoming is { HasItems: true } pictures)
+        {
+            Receiving = ReceiveAsync(pictures.Take());
         }
     }
+
+    // Each file becomes a copy in the gallery, as with Import, and the first one is opened.
+    private Task<bool> ReceiveDrawingsAsync(IReadOnlyList<SharedDrawing> drawings) =>
+        GuardAsync(async () =>
+        {
+            await SwitchAsync(async () =>
+            {
+                Actions.Close();
+                Panel.Close();
+                State.CancelCrop();
+
+                // False if the open drawing cannot be saved and the user stays with it. The copies are made all the same.
+                var canLeave = await SaveAndStopAsync();
+                (Guid Id, string Name)? first = null;
+                foreach (var drawing in drawings)
+                {
+                    var added = await Gallery.AddSharedDrawingAsync(drawing);
+                    first ??= added;
+                }
+
+                if (!canLeave)
+                {
+                    return;
+                }
+
+                if (first is { } opened)
+                {
+                    await LoadDrawingAsync(opened.Id, opened.Name);
+                }
+                else
+                {
+                    Gallery.IsOpen = true;
+                    await Gallery.RefreshAsync();
+                }
+            });
+            return false;
+        });
 
     private Task<bool> ReceiveAsync(IReadOnlyList<PictureSource> sources) =>
         GuardAsync(async () =>

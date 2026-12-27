@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using PressToShape.App.Services;
 
@@ -8,6 +10,8 @@ internal abstract partial class EditorShellViewModel
 {
     private readonly IMessageDialogs? _messages;
     private bool _started;
+    private readonly IAppLauncher? _appLauncher;
+    private readonly IFileAssociation? _fileAssociation;
 
     /// <summary>
     /// Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls
@@ -28,13 +32,22 @@ internal abstract partial class EditorShellViewModel
         });
     }
 
+    /// <summary>What the app was started with. Set before the start runs.</summary>
+    public StartRequest StartRequest { get; init; } = StartRequest.None;
+
     /// <summary>
-    /// Offers waiting recovery copies, then tells of a crash, and then, unless a copy was restored, shows the new document dialog. A dialog
-    /// that is closed without a choice leaves the blank start document.
+    /// Offers waiting recovery copies, then tells of a crash, then opens the drawings the app was started with, and, unless this window has
+    /// a drawing by then, shows the new document dialog. A dialog that is closed without a choice leaves the blank start document.
     /// </summary>
     protected virtual async Task StartAsync()
     {
-        var outcome = await TryRecoverAsync();
+        // The app may have been moved, or be a newer copy, since it was registered for the drawings.
+        if (_fileAssociation is not null)
+        {
+            await _fileAssociation.RefreshAsync();
+        }
+
+        var outcome = StartRequest.OffersRecovery ? await TryRecoverAsync() : RecoveryOutcome.NothingRestored;
         if (outcome == RecoveryOutcome.AppLeft)
         {
             // The crash is told of at the next start.
@@ -42,9 +55,31 @@ internal abstract partial class EditorShellViewModel
         }
 
         await AnnounceCrashAsync();
-        if (outcome == RecoveryOutcome.NothingRestored)
+
+        // A restored drawing keeps this window. Otherwise the first file takes it.
+        var isFree = outcome == RecoveryOutcome.NothingRestored;
+        var further = StartRequest.Paths.Skip(isFree ? 1 : 0).ToList();
+        if (isFree && StartRequest.Paths.Count > 0)
+        {
+            isFree = !await _files.OpenStartFileAsync(StartRequest.Paths[0]);
+        }
+
+        foreach (var path in further)
+        {
+            await OpenInNewWindowAsync(path);
+        }
+
+        if (isFree)
         {
             await _files.ShowNewDocumentDialogAsync();
+        }
+    }
+
+    private async Task OpenInNewWindowAsync(string path)
+    {
+        if (_appLauncher?.OpenInNewWindow(path) != true && _messages is not null)
+        {
+            await _messages.ShowErrorAsync(string.Format(_localizer.Culture, _localizer.T("Could not open “{0}”."), Path.GetFileName(path)));
         }
     }
 

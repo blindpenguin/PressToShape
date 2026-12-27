@@ -14,23 +14,23 @@ Regenerate with `dotnet run --project tools/PressToShape.CodeIndex -- generate`.
 
 ## PressToShape.Android
 
-Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 30 symbols, 61 relationships.
+Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 33 symbols, 63 relationships.
 
 - [PressToShape.Android](PressToShape.Android/PressToShape.Android.md) (5 types)
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7839 symbols, 30924 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7931 symbols, 31147 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
-- [PressToShape.App](PressToShape.App/PressToShape.App.md) (4 types)
+- [PressToShape.App](PressToShape.App/PressToShape.App.md) (5 types)
 - [PressToShape.App.Controls](PressToShape.App/PressToShape.App.Controls.md) (20 types)
 - [PressToShape.App.Localization](PressToShape.App/PressToShape.App.Localization.md) (13 types)
-- [PressToShape.App.Services](PressToShape.App/PressToShape.App.Services.md) (86 types)
+- [PressToShape.App.Services](PressToShape.App/PressToShape.App.Services.md) (94 types)
 - [PressToShape.App.Settings](PressToShape.App/PressToShape.App.Settings.md) (7 types)
 - [PressToShape.App.ViewModels](PressToShape.App/PressToShape.App.ViewModels.md) (4 types)
 - [PressToShape.App.ViewModels.Desktop](PressToShape.App/PressToShape.App.ViewModels.Desktop.md) (6 types)
-- [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (78 types)
+- [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (79 types)
 - [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (27 types)
 - [PressToShape.App.Views](PressToShape.App/PressToShape.App.Views.md) (3 types)
 - [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (13 types)
@@ -62,7 +62,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7839 symbols, 3092
 - [CropBarView.axaml](PressToShape.App/xaml/Views.Editor.CropBarView.axaml.md) (XAML, 3 bindings)
 - [DocumentSettingsView.axaml](PressToShape.App/xaml/Views.Editor.DocumentSettingsView.axaml.md) (XAML, 18 bindings)
 - [ExportView.axaml](PressToShape.App/xaml/Views.Editor.ExportView.axaml.md) (XAML, 18 bindings)
-- [GeneralSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.GeneralSettingsPageView.axaml.md) (XAML, 6 bindings)
+- [GeneralSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.GeneralSettingsPageView.axaml.md) (XAML, 8 bindings)
 - [GeneratorBarView.axaml](PressToShape.App/xaml/Views.Editor.GeneratorBarView.axaml.md) (XAML, 17 bindings)
 - [GeneratorPanelView.axaml](PressToShape.App/xaml/Views.Editor.GeneratorPanelView.axaml.md) (XAML, 127 bindings)
 - [GradientView.axaml](PressToShape.App/xaml/Views.Editor.GradientView.axaml.md) (XAML, 18 bindings)
@@ -99,10 +99,10 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 7839 symbols, 3092
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6493 symbols, 58141 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6585 symbols, 58532 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (435 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (440 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 
 ## PressToShape.Benchmarks
@@ -166,7 +166,7 @@ Project file: `tests/PressToShape.CursorImages.Tests/PressToShape.CursorImages.T
 
 ## PressToShape.Desktop
 
-Project file: `src/PressToShape.Desktop/PressToShape.Desktop.csproj`. 5 symbols, 2 relationships.
+Project file: `src/PressToShape.Desktop/PressToShape.Desktop.csproj`. 5 symbols, 3 relationships.
 
 - [PressToShape.Desktop](PressToShape.Desktop/PressToShape.Desktop.md) (1 types)
 

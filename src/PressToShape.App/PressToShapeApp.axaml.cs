@@ -11,6 +11,7 @@ using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.Settings;
 using PressToShape.App.Workspace;
+using PressToShape.Core.IO;
 
 namespace PressToShape.App;
 
@@ -24,7 +25,8 @@ public partial class PressToShapeApp : Application
     /// <summary>The largest picture file that is taken. A head need not read more of one.</summary>
     public const long MaxPictureBytes = PictureImporter.MaxFileBytes;
 
-    private readonly IncomingPictures _incoming = new();
+    private readonly IncomingQueue<PictureSource> _incoming = new();
+    private readonly IncomingQueue<SharedDrawing> _incomingDrawings = new();
     private readonly IPaletteStore? _paletteStore;
     private readonly ICrashReportStore? _crashReports;
 
@@ -50,6 +52,9 @@ public partial class PressToShapeApp : Application
     /// The text the Android head kept when the system ended the app, or <c>null</c>. It is taken once, when the layout starts.
     /// </summary>
     public string? ResumeState { get; set; }
+
+    /// <summary>The command line of the desktop head. It is read when the layout is built.</summary>
+    public IReadOnlyList<string> StartArguments { get; set; } = [];
 
     /// <summary>Gives the text for the Android head to keep, or <c>null</c> when there is nothing to come back to.</summary>
     public Func<string?>? CaptureResumeState { get; private set; }
@@ -81,7 +86,9 @@ public partial class PressToShapeApp : Application
             _paletteStore,
             _crashReports,
             // Read when it is used: the Android head sets it after the app is built.
-            text => ShareText?.Invoke(text) == true);
+            text => ShareText?.Invoke(text) == true,
+            StartArguments,
+            _incomingDrawings);
 
         base.OnFrameworkInitializationCompleted();
     }
@@ -105,6 +112,17 @@ public partial class PressToShapeApp : Application
         ArgumentNullException.ThrowIfNull(pictures);
 
         _incoming.Add([.. pictures.Select(SourceOf)]);
+    }
+
+    /// <summary>The largest drawing that is taken. A head need not read more of one.</summary>
+    public const long MaxDrawingBytes = ProjectFile.MaxBytes;
+
+    /// <summary>The Android head hands over drawings that another app asked to open. Called on the UI thread.</summary>
+    public void ReceiveDrawings(IReadOnlyList<SharedDrawing> drawings)
+    {
+        ArgumentNullException.ThrowIfNull(drawings);
+
+        _incomingDrawings.Add(drawings);
     }
 
     private static PictureSource SourceOf(SharedPicture picture) => new(picture.Name, () => Read(picture));

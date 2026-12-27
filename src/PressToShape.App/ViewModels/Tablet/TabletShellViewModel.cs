@@ -46,7 +46,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     /// <param name="oldCopies">The recovery copies of earlier versions, which become drawings at the start.</param>
     /// <param name="takeResume">Gives the <see cref="ResumeState"/> text the platform kept, or <c>null</c>.</param>
     /// <param name="incoming">The pictures the platform hands over, or <c>null</c> where there are none.</param>
-    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingPictures? incoming = null, CrashReportDialogHost? crashHost = null)
+    public TabletShellViewModel(IAppShutdown shutdown, ILocalizer localizer, FileServices services, MessageDialogHost dialogs, IDrawingLibrary library, SettingsDialogHost? settingsHost = null, NewDocumentDialogHost? newDocumentHost = null, ExportDialogHost? exportHost = null, DocumentSettingsDialogHost? documentSettingsHost = null, IRecoveryStore? oldCopies = null, Func<string?>? takeResume = null, IIncomingQueue<PictureSource>? incoming = null, CrashReportDialogHost? crashHost = null, IIncomingQueue<SharedDrawing>? incomingDrawings = null)
         : base(localizer, services, showRulersByDefault: false, handleLayout: HandleLayout.Touch)
     {
         _shutdown = shutdown ?? throw new ArgumentNullException(nameof(shutdown));
@@ -94,6 +94,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing, Images);
         FloatingBar = new FloatingBarViewModel(State, Inspector.Properties, Panel, Canvas);
         AttachIncoming(incoming, services.PictureImporter);
+        AttachIncomingDrawings(incomingDrawings);
     }
 
     public TabletToolbarViewModel Toolbar { get; }
@@ -343,30 +344,32 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     private async Task OpenDrawingAsync(Guid id, string name) =>
         await GuardAsync(async () =>
         {
-            await SwitchAsync(async () =>
-            {
-                Core.Documents.Document? document = null;
-                try
-                {
-                    document = await Task.Run(() => ProjectFile.Read(_library.Read(id)).Document);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
-                {
-                    // Reported below.
-                }
-
-                if (document is null)
-                {
-                    await ReportFailureAsync();
-                    await Gallery.RefreshAsync();
-                    return;
-                }
-
-                FileService.Show(document);
-                ShowDrawing(id, name);
-            });
+            await SwitchAsync(() => LoadDrawingAsync(id, name));
             return false;
         });
+
+    private async Task LoadDrawingAsync(Guid id, string name)
+    {
+        Core.Documents.Document? document = null;
+        try
+        {
+            document = await Task.Run(() => ProjectFile.Read(_library.Read(id)).Document);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            // Reported below.
+        }
+
+        if (document is null)
+        {
+            await ReportFailureAsync();
+            await Gallery.RefreshAsync();
+            return;
+        }
+
+        FileService.Show(document);
+        ShowDrawing(id, name);
+    }
 
     // Back and the gallery button. The result is always "the app stays".
     private async Task<bool> CloseDrawingAsync()
