@@ -3359,7 +3359,7 @@ Everything the canvas draws for the selection, in screen pixels: an outline for 
 - `public IReadOnlyList<ScreenGradient> Gradients { get; init; }` - The gradient handles of the selected shapes (Gradient tool only).
 - `public double HandleSize` - The side of a handle in screen pixels.
 - `public SelectionOverlay Empty { get; }` - An overlay without anything to draw.
-- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None, PaintSlot slot = Fill, int selectedStop = 0, Guid? stopShapeId = null, HandleLayout handleLayout = Desktop)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
+- `public SelectionOverlay Build(Document document, IEnumerable<Guid> selectedIds, Tool tool, double zoomPercent, double originX, double originY, SelectionBox? selectionBox = null, Guid? enteredGroupId = null, CopyEndType editedCopy = None, PaintSlot slot = Fill, int selectedStop = 0, Guid? stopShapeId = null, HandleLayout handleLayout = Desktop)` - Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection. Handles, the box and the link exist only for the Select tool; outlines and the dragged box exist for every tool.
 
 **Relationships**
 

@@ -172,6 +172,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 - 0 resources, 0 styles
 - includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
+- includes `src/PressToShape.App/Styles/Icons.axaml` (ResourceInclude avares://PressToShape.App/Styles/Icons.axaml)
 
 ### src/PressToShape.App/Views/Editor/SwatchesView.axaml
 

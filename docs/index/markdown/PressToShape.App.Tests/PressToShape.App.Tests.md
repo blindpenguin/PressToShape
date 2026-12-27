@@ -7519,6 +7519,18 @@ Selection, handles, properties, clipboard and history working together through t
 - `public void ThePropertiesFieldAndTheCanvasHandle_AgreeOnTheSameShape()` - _(no documentation)_
 - `public void ThousandShapes_SelectAllAndAHandleDrag_StayResponsiveAndConsistent()` - _(no documentation)_
 
+## SelectionBoxOverlayTests (class)
+
+`public class SelectionBoxOverlayTests`
+
+Source: `tests/PressToShape.App.Tests/SelectionBoxOverlayTests.cs:8-27`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Drag_OnEmptySpace_ShowsTheBoxUntilTheRelease(object tool)` - _(no documentation)_
+
 ## SelectionEditorClipboardTests (class)
 
 `public class SelectionEditorClipboardTests`

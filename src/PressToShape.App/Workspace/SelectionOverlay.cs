@@ -99,7 +99,7 @@ internal sealed record SelectionOverlay(
 
     /// <summary>
     /// Builds the overlay. Shapes of hidden or locked layers are not part of it, even if their ids are in the selection.
-    /// Handles, the box, the link and the dragged box exist only for the Select tool; outlines exist for every tool.
+    /// Handles, the box and the link exist only for the Select tool; outlines and the dragged box exist for every tool.
     /// </summary>
     /// <param name="document">The document that holds the shapes.</param>
     /// <param name="selectedIds">The selected shape ids.</param>
@@ -213,7 +213,7 @@ internal sealed record SelectionOverlay(
     {
         var scale = zoomPercent / 100;
         var isSelect = tool == Tool.Select;
-        var box = isSelect && selectionBox is { } dragged
+        var box = selectionBox is { } dragged
             ? new ScreenRect(
                 CanvasMapping.ToScreen(dragged.X, originX, zoomPercent),
                 CanvasMapping.ToScreen(dragged.Y, originY, zoomPercent),
