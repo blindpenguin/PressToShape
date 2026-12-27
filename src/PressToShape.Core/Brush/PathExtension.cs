@@ -128,7 +128,7 @@ public static partial class PathExtension
     }
 
     // The width factor at a position: straight between the width points, and as the outer ones beyond them.
-    private static double FactorAt(DocumentSubPath line, ArcLengths lengths, double position)
+    internal static double FactorAt(DocumentSubPath line, ArcLengths lengths, double position)
     {
         var widths = line.Widths;
         if (widths.IsEmpty)
@@ -187,7 +187,7 @@ public static partial class PathExtension
         return length > 0 ? (x / length, y / length) : (0, 0);
     }
 
-    private static DocumentSubPath Reversed(DocumentSubPath line) => new(
+    internal static DocumentSubPath Reversed(DocumentSubPath line) => new(
         [.. line.Nodes.Reverse().Select(node => new DocumentNode(node.X, node.Y, node.OutX, node.OutY, node.InX, node.InY, node.Type))])
     {
         Widths = WidthRemap.Reversed(line.Widths, line.Nodes.Count - 1, isClosed: false),

@@ -32,6 +32,20 @@
                 <Border Classes="barSeparator" />
                 <Button Classes="choice" Focusable="False" Command="{Binding StraightenCommand}" Content="{loc:T 'Straight segment'}" AutomationProperties.Name="{loc:T 'Straight segment'}" />
                 <Button Classes="choice" Focusable="False" Command="{Binding CurveCommand}" Content="{loc:T 'Curved segment'}" AutomationProperties.Name="{loc:T 'Curved segment'}" />
+                <Button Classes="choice" Focusable="False" IsEnabled="{Binding CanMerge}" Content="{loc:T 'Merge'}" AutomationProperties.Name="{loc:T 'Merge'}">
+                    <Button.Flyout>
+                        <Flyout Placement="Bottom">
+                            <StackPanel Spacing="4">
+                                <Button Classes="choice" Focusable="False" HorizontalAlignment="Stretch" Command="{Binding MergeAtFirstCommand}" Click="OnMergeChosen"
+                                        Content="{loc:T 'At first'}" AutomationProperties.Name="{loc:T 'Merge at the node picked first'}" />
+                                <Button Classes="choice" Focusable="False" HorizontalAlignment="Stretch" Command="{Binding MergeInMiddleCommand}" Click="OnMergeChosen"
+                                        Content="{loc:T 'In the middle'}" AutomationProperties.Name="{loc:T 'Merge in the middle'}" />
+                                <Button Classes="choice" Focusable="False" HorizontalAlignment="Stretch" Command="{Binding MergeAtLastCommand}" Click="OnMergeChosen"
+                                        Content="{loc:T 'At last'}" AutomationProperties.Name="{loc:T 'Merge at the node picked last'}" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
                 <Button Classes="choice" Focusable="False" Command="{Binding DeleteNodesCommand}" ToolTip.Tip="{loc:T 'Delete'}" AutomationProperties.Name="{loc:T 'Delete'}">
                     <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>

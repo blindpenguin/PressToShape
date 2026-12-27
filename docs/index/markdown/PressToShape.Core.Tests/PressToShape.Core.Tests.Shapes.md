@@ -256,6 +256,42 @@ _(no documentation)_
 - `public void Continue_AtTheStart_KeepsTheTypesOfTheReversedNodes()` - _(no documentation)_
 - `public void RemoveNode_KeepsTheTypesOfTheOtherNodes()` - _(no documentation)_
 
+## PathMergeEndsTests (class)
+
+`public class PathMergeEndsTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/PathMergeEndsTests.cs:9-102`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Merge_BothEndsOfOneLine_ClosesIt(MergeTargetType target, double x)` - _(no documentation)_
+- `public void Merge_EndsOfTwoLines_JoinsThemInTheDirectionOfTheFirst(int a, int b, double[] xs, int meeting)` - _(no documentation)_
+- `public void Merge_TwoObjects_TheUpperOneStaysAndTakesTheOtherLines()` - _(no documentation)_
+- `public void Merge_Widths_StayAndFollowThePositionAtTheMeeting(MergeTargetType target, double factor)` - _(no documentation)_
+- `public void Merge_ThinnerStroke_KeepsItsThickness()` - _(no documentation)_
+- `public void Merge_EndAndInnerNode_IsUnavailable()` - _(no documentation)_
+
+## PathMergeTests (class)
+
+`public class PathMergeTests`
+
+Source: `tests/PressToShape.Core.Tests/Shapes/PathMergeTests.cs:8-110`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Merge_PickedOneByOne_UsesThePickOrder(MergeTargetType target, double x)` - _(no documentation)_
+- `public void Merge_Framed_UsesTheDirectionOfTheLine(MergeTargetType target, double x)` - _(no documentation)_
+- `public void Merge_StretchOverTheStartOfAClosedLine_StartsWhereTheStretchStarts()` - _(no documentation)_
+- `public void Merge_TwoStretches_EachBecomesOneNode()` - _(no documentation)_
+- `public void Merge_OneNodeWouldBeLeft_IsUnavailable(int[] picks, bool threeNodes)` - _(no documentation)_
+- `public void Merge_NodesThatAreNoNeighbors_IsUnavailable()` - _(no documentation)_
+- `public void Merge_Curves_KeepsTheOuterHandlesAndTellsTheType()` - _(no documentation)_
+- `public void Merge_StretchAtTheEndOfAnOpenLine_KeepsTheWidthAtTheEnd()` - _(no documentation)_
+
 ## PathNodeEditingMoveTests (class)
 
 `public class PathNodeEditingMoveTests`

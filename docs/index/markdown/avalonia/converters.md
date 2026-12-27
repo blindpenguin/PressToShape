@@ -51,9 +51,9 @@ The brush of a swatch for a color or a gradient.
 - used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:238
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:54
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:73
-- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:105
-- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:124
-- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:86
+- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:100
+- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:119
+- used at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:138
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
 - used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36
 

@@ -67,6 +67,7 @@ internal static class HistoryStepNames
         HistoryStepType.MovePathPoints => N("Move path points"),
         HistoryStepType.MovePathHandle => N("Move handle"),
         HistoryStepType.ChangeNodeType => N("Change node type"),
+        HistoryStepType.MergeNodes => N("Merge nodes"),
         HistoryStepType.BendSegment => N("Bend segment"),
         HistoryStepType.ChangeSegment => N("Change segment"),
         HistoryStepType.DeletePathPoints => N("Delete path points"),

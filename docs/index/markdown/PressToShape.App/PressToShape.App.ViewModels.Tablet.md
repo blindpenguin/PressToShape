@@ -239,7 +239,7 @@ Shows the export dialog inside the layout. It is closed by Export, Cancel or the
 
 `internal partial sealed class FloatingBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:27-219`
+Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:27-234`
 
 The floating bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
@@ -250,6 +250,9 @@ The floating bar of the tablet: the few settings that fit what is selected or wh
 - `public IRelayCommand MakeCornerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeCorner`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeCorner.
 - `public IRelayCommand MakeSmoothCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSmooth`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSmooth.
 - `public IRelayCommand MakeSymmetricCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSymmetric`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MakeSymmetric.
+- `public IRelayCommand MergeAtFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeAtFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeAtFirst.
+- `public IRelayCommand MergeAtLastCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeAtLast`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeAtLast.
+- `public IRelayCommand MergeInMiddleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeInMiddle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MergeInMiddle.
 - `public IRelayCommand MoreCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.More`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.More.
 - `public IRelayCommand StraightenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Straighten`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Straighten.
 - `public FloatingBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)` - _(no documentation)_
@@ -271,6 +274,7 @@ The floating bar of the tablet: the few settings that fit what is selected or wh
 - `public bool IsCorner { get; }` - _(no documentation)_
 - `public bool IsSmooth { get; }` - _(no documentation)_
 - `public bool IsSymmetric { get; }` - _(no documentation)_
+- `public bool CanMerge { get; }` - Whether the selected nodes can be merged, which the Merge button opens its choices for.
 
 **Relationships**
 

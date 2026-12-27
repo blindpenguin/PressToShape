@@ -459,6 +459,15 @@
                                         Content="{loc:T 'Curved segment'}" AutomationProperties.Name="{loc:T 'Curved segment'}" />
                             </WrapPanel>
                         </StackPanel>
+                        <TextBlock Classes="label" Text="{loc:T 'Merge'}" />
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
+                            <Button Classes="choice" Command="{Binding MergeNodesAtFirstCommand}"
+                                    Content="{loc:T 'At first'}" ToolTip.Tip="{loc:T 'Merge at the node picked first'}" AutomationProperties.Name="{loc:T 'Merge at the node picked first'}" />
+                            <Button Classes="choice" Command="{Binding MergeNodesInMiddleCommand}"
+                                    Content="{loc:T 'In the middle'}" ToolTip.Tip="{loc:T 'Merge in the middle'}" AutomationProperties.Name="{loc:T 'Merge in the middle'}" />
+                            <Button Classes="choice" Command="{Binding MergeNodesAtLastCommand}"
+                                    Content="{loc:T 'At last'}" ToolTip.Tip="{loc:T 'Merge at the node picked last'}" AutomationProperties.Name="{loc:T 'Merge at the node picked last'}" />
+                        </WrapPanel>
                     </StackPanel>
                 </controls:CollapsibleSection>
 

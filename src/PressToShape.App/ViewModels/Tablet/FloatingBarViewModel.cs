@@ -104,6 +104,18 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
 
     private bool CanChangeSegment => _nodes.CanChangeSegment;
 
+    /// <summary>Whether the selected nodes can be merged, which the Merge button opens its choices for.</summary>
+    public bool CanMerge => _nodes.CanMerge;
+
+    [RelayCommand(CanExecute = nameof(CanMerge))]
+    private void MergeAtFirst() => _nodes.Merge(MergeTargetType.First);
+
+    [RelayCommand(CanExecute = nameof(CanMerge))]
+    private void MergeInMiddle() => _nodes.Merge(MergeTargetType.Middle);
+
+    [RelayCommand(CanExecute = nameof(CanMerge))]
+    private void MergeAtLast() => _nodes.Merge(MergeTargetType.Last);
+
     /// <summary>Opens the panel at the section that has the rest of what the bar shows.</summary>
     [RelayCommand]
     private void More()
@@ -204,7 +216,7 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
         IsVisible = !busy && !empty;
 
         foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowText), nameof(ShowFill), nameof(ShowStroke), nameof(ShowOpacity),
-            nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric)])
+            nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])
         {
             OnPropertyChanged(name);
         }
@@ -215,5 +227,8 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
         StraightenCommand.NotifyCanExecuteChanged();
         CurveCommand.NotifyCanExecuteChanged();
         DeleteNodesCommand.NotifyCanExecuteChanged();
+        MergeAtFirstCommand.NotifyCanExecuteChanged();
+        MergeInMiddleCommand.NotifyCanExecuteChanged();
+        MergeAtLastCommand.NotifyCanExecuteChanged();
     }
 }

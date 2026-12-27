@@ -153,6 +153,9 @@ public enum HistoryStepType
     /// <summary>A segment of a path was made straight or curved.</summary>
     ChangeSegment,
 
+    /// <summary>Points of a path were merged, or the ends of lines were closed or joined.</summary>
+    MergeNodes,
+
     /// <summary>Points were deleted from a path.</summary>
     DeletePathPoints,
 

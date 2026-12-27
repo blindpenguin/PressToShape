@@ -1,8 +1,9 @@
+using System.Collections.Immutable;
 using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-// The long press of a finger or a pen opens the ring menu. The view ticks the clock while a press is watched, because nothing else
+// The long press of a finger or a pen opens the ring menu, or with the node tools picks a node one by one. The view ticks the clock while a press is watched, because nothing else
 // tells the view model that time has passed.
 internal sealed partial class CanvasAreaViewModel
 {
@@ -10,6 +11,10 @@ internal sealed partial class CanvasAreaViewModel
     private double _longPressX;
     private double _longPressY;
     private InputPointerType _longPressType;
+
+    // The held node, and the picked nodes as they were before the press replaced them.
+    private NodeRef? _longPressNode;
+    private ImmutableDictionary<NodeRef, int> _picksBeforePress = ImmutableDictionary<NodeRef, int>.Empty;
 
     /// <summary>Whether a press may still become a long press, so the view keeps calling <see cref="Tick"/>.</summary>
     public bool IsWatchingLongPress => _longPress.IsWatching;
@@ -29,6 +34,13 @@ internal sealed partial class CanvasAreaViewModel
 
         _doubleTap.Reset();
 
+        if (_longPressNode is { } node)
+        {
+            AbortAction();
+            _interaction.ToggleHeldNode(node, _picksBeforePress);
+            return;
+        }
+
         // With the eyedropper a long press takes the whole paint and opens no menu.
         if (PickHeldPaint())
         {
@@ -45,10 +57,12 @@ internal sealed partial class CanvasAreaViewModel
         OpenContextMenu(_longPressX, _longPressY, _longPressType);
     }
 
-    // Only a finger or a pen can long press, only with the Select tool, and not while the ring is open or a color is picked.
+    // Only a finger or a pen can long press, with the Select tool or on a node with a node tool, and not while the ring is open or a color
+    // is picked.
     private void WatchLongPress(double screenX, double screenY, InputPointerType inputType)
     {
         _longPress.Cancel();
+        _longPressNode = null;
 
         // In crop mode a finger may rest on a handle before it drags.
         if (_state.Crop is not null)
@@ -57,10 +71,24 @@ internal sealed partial class CanvasAreaViewModel
         }
 
         var picks = _state.ActiveTool == Tool.Eyedropper || _state.ColorPick is ColorPickTarget.Fill or ColorPickTarget.Stroke;
-        if (inputType == InputPointerType.Mouse
-            || (!picks && (Ring is not { IsOpen: false } || _state.ActiveTool != Tool.Select || _state.ColorPick != ColorPickTarget.None)))
+        if (inputType == InputPointerType.Mouse)
         {
             return;
+        }
+
+        if (!picks)
+        {
+            if (Ring is not { IsOpen: false } || _state.ColorPick != ColorPickTarget.None)
+            {
+                return;
+            }
+
+            _longPressNode = _interaction.NodeAt(ToDocumentX(screenX), ToDocumentY(screenY), inputType);
+            _picksBeforePress = _state.NodePicks;
+            if (_longPressNode is null && _state.ActiveTool != Tool.Select)
+            {
+                return;
+            }
         }
 
         (_longPressX, _longPressY, _longPressType) = (screenX, screenY, inputType);

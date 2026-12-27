@@ -3813,7 +3813,7 @@ _(no documentation)_
 
 `public sealed class FloatingBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:17-155`
+Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:18-177`
 
 _(no documentation)_
 
@@ -3824,6 +3824,7 @@ _(no documentation)_
 - `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
 - `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
 - `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
+- `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
 
 ## GalleryImageImportTests (class)
 
@@ -5419,6 +5420,19 @@ _(no documentation)_
 - `public void PlainHeader_OfASubmenu_HasNoMarker()` - _(no documentation)_
 - `public void PlainHeader_OfASeparator_IsTheSeparatorHeader()` - _(no documentation)_
 
+## MergeCommandsTests (class)
+
+`public class MergeCommandsTests`
+
+Source: `tests/PressToShape.App.Tests/MergeCommandsTests.cs:7-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PathMenu_Merge_IsEnabledByThePickAndMerges()` - _(no documentation)_
+- `public void Properties_Merge_IsEnabledByThePickAndMerges()` - _(no documentation)_
+
 ## MessageDialogHostTests (class)
 
 `public class MessageDialogHostTests`
@@ -5889,6 +5903,38 @@ _(no documentation)_
 - `public void AsOnScreen_KeepsIdAndTypes_AndReturnsTheSamePathWithoutRotation()` - _(no documentation)_
 - `public void EditablePath_For_PathRectangleEllipseAndOthers()` - _(no documentation)_
 
+## NodeLongPressTests (class)
+
+`public class NodeLongPressTests`
+
+Source: `tests/PressToShape.App.Tests/NodeLongPressTests.cs:10-109`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Hold_OtherNodes_AddsThemInOrder()` - _(no documentation)_
+- `public void Hold_WithPenOnly_AddsTheNode()` - _(no documentation)_
+- `public void Hold_PickedNode_RemovesIt()` - _(no documentation)_
+- `public void Drag_RightAway_StillMovesTheNode()` - _(no documentation)_
+- `public void Press_WithTheMouse_IsNotWatched()` - _(no documentation)_
+
+## NodeMergeTests (class)
+
+`public class NodeMergeTests`
+
+Source: `tests/PressToShape.App.Tests/NodeMergeTests.cs:10-93`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Merge_Neighbors_IsOneStepAndSelectsTheMergedNode()` - _(no documentation)_
+- `public void Merge_EndsOfTwoObjects_TheUpperOneTakesUpTheLower()` - _(no documentation)_
+- `public void CanMerge_EndsInTwoLayers_IsFalse()` - _(no documentation)_
+- `public void CanMerge_LockedObject_IsFalse()` - _(no documentation)_
+- `public void Merge_Rectangle_BecomesAPathInTheSameStep()` - _(no documentation)_
+
 ## NodeOverlayBuilderTests (class)
 
 `public class NodeOverlayBuilderTests`
@@ -5917,6 +5963,21 @@ _(no documentation)_
 - `public void NodeOverlay_NodeTool_ShowsTheNodes_AndOtherToolsNothing()` - _(no documentation)_
 - `public void NodeOverlay_RaisesPropertyChanged_OnNodeSelectionToolDocumentAndZoom()` - _(no documentation)_
 - `public void NodeOverlay_InScreenPixelsOfTheCanvas_UsesTheViewModelOrigin()` - _(no documentation)_
+
+## NodePickOrderTests (class)
+
+`public class NodePickOrderTests`
+
+Source: `tests/PressToShape.App.Tests/NodePickOrderTests.cs:9-67`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToggleNode_OneAfterTheOther_RanksRise()` - _(no documentation)_
+- `public void ToggleNode_RemovedAndAddedAgain_IsPickedLast()` - _(no documentation)_
+- `public void AddToNodeSelection_AfterAPick_SharesOneLaterRank()` - _(no documentation)_
+- `public void SetNodeSelection_TheSameNodesTogether_ForgetsTheOrder()` - _(no documentation)_
 
 ## NumberFieldViewModelTests (class)
 

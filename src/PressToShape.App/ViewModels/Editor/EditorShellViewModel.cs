@@ -107,7 +107,10 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             ReversePathDirectionCommand,
             ConvertTextToPathCommand,
             StrokeToPathCommand,
-            SimplifyCommand);
+            SimplifyCommand,
+            MergeNodesAtFirstCommand,
+            MergeNodesInMiddleCommand,
+            MergeNodesAtLastCommand);
         ObjectCommands = new ObjectMenuCommands(
             GroupCommand,
             UngroupCommand,
@@ -350,6 +353,13 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
             PasteAppearanceCommand.NotifyCanExecuteChanged();
         }
 
+        if (e.PropertyName is nameof(EditorState.SelectedNodes) or nameof(EditorState.Document))
+        {
+            MergeNodesAtFirstCommand.NotifyCanExecuteChanged();
+            MergeNodesInMiddleCommand.NotifyCanExecuteChanged();
+            MergeNodesAtLastCommand.NotifyCanExecuteChanged();
+        }
+
         switch (e.PropertyName)
         {
             case nameof(EditorState.CanUndo):
@@ -543,6 +553,21 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
 
     [RelayCommand(CanExecute = nameof(CanSimplify))]
     private Task Simplify() => Simplification.StartAsync();
+
+    private NodeEditor? _nodeMerge;
+
+    private NodeEditor NodeMerge => _nodeMerge ??= new NodeEditor(State);
+
+    private bool CanMergeNodes => NodeMerge.CanMerge;
+
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesAtFirst() => NodeMerge.Merge(MergeTargetType.First);
+
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesInMiddle() => NodeMerge.Merge(MergeTargetType.Middle);
+
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesAtLast() => NodeMerge.Merge(MergeTargetType.Last);
 
     [RelayCommand(CanExecute = nameof(CanReverse))]
     private void ReversePathDirection() => PathEditing.ReverseDirection();

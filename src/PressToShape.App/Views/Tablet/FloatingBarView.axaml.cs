@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.Threading;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views.Editor;
 
@@ -47,6 +49,9 @@ public partial class FloatingBarView : UserControl
             button.Flyout?.Hide();
         }
     }
+
+    // Posted: Click comes before the command, and a button in a closed popup has no command anymore.
+    private void OnMergeChosen(object? sender, RoutedEventArgs e) => Dispatcher.UIThread.Post(() => OnContextChanged(sender, EventArgs.Empty));
 
     private static ColorPickerView? PickerOf(object? sender) => (sender as Flyout)?.Content as ColorPickerView;
 

@@ -276,14 +276,16 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
 - `public void BrushMoved(IReadOnlyList<BrushSample> samples)` - The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
+- `public NodeRef? NodeAt(double x, double y, InputPointerType inputType)` - The node under the position that a node tool would grab, or null. Always null with the other tools.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
+- `public void ToggleHeldNode(NodeRef node, ImmutableDictionary<NodeRef, int> picksBeforePress)` - A node was held: the pick from before the press comes back, and the node is added to it or removed from it.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
-- `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public HandleLayout HandleLayout { get; init; }` - The layout the handles are hit in. It must be the one they are drawn with.
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
+- `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public GroupShape? SelectedGenerator()` - The one selected generator that can be edited, or null.
 - `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved to this document position. Does nothing without a drag.
 - `public void PointerReleased(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up at this document position. Ends the drag in every case.
@@ -808,41 +810,44 @@ Which line the next brush stroke can carry on.
 - `public TextEditSession? TextEdit { get; set; }` - _(no documentation)_
 - `public Guid? BrushContinuedId { get; set; }` - _(no documentation)_
 - `public bool CanCrop { get; }` - Whether exactly one image is selected, shown and not locked, and nothing else is going on.
-- `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
 - `public ImmutableArray<SmartMarker> SmartMarkers { get; set; }` - _(no documentation)_
 - `public int SelectedStop { get; set; }` - _(no documentation)_
 - `public void RememberTextFormat(TextFormatChange change)` - Remembers the values of a format change for the next text. Call it when the user changes the formatting.
-- `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes. Repeated nodes count once.
 - `public ImmutableArray<Guid> ActiveGuideIds { get; set; }` - _(no documentation)_
 - `public ImageShape? CroppedImage { get; }` - The image that is being cropped, as the document has it.
+- `public ImmutableDictionary<NodeRef, int> NodePicks { get; private set; }` - The selected nodes with their rank in the order of picking, as merging needs it: nodes picked one after the other have rising ranks, nodes picked together (a frame, a segment) share one.
 - `public PathShape WithStroke(PathShape path)` - The path as it takes width points: a path without a stroke gets one in the current stroke color (black if there is none), with the stroke width it has stored, or 1.
 - `public bool EnterGroup(Guid groupId)` - Enters the group. Of the selection only the direct children of the group stay selected. Does nothing if the id is not a group that can be selected.
 - `public void BeginCrop()` - Starts crop mode for the selected image. Does nothing when PressToShape.App.Workspace.EditorState.CanCrop is false.
 - `public PathShape? BrushTarget { get; }` - The line a brush stroke carries on if it starts at one of its ends: the one selected path, or with nothing selected the one of the last stroke. Only a single open line that can be seen and changed counts, and none while extending is switched off.
+- `public bool HasSelectedNodes { get; }` - Whether at least one node is selected.
 - `public Guid? SelectedGuideId { get; private set; }` - _(no documentation)_
 - `public Guid? StopShapeId { get; set; }` - _(no documentation)_
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
+- `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes, all picked together. Repeated nodes count once.
 - `public void NotifyTextRestyled()` - Reports that the draft of the edited text got another format or color. Typing is not reported this way.
 - `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
-- `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public bool CanDraw { get; }` - Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.
 - `public IReadOnlyList<Shape> WidthTargets()` - The selected paths, rectangles and ellipses (those below selected groups too) that are visible and not locked.
+- `public void AddToNodeSelection(IEnumerable<NodeRef> nodes)` - Adds the nodes that are not selected yet, all picked together after the selected ones.
 - `public void SetCropFrame(ImageCrop frame)` - Shows another part while cropping.
 - `public bool DrawsIntoEnteredGroup { get; }` - Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.
-- `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public void ClearGuideSelection()` - Clears the guide selection.
 - `public void LeaveGroup()` - Leaves the entered group by one level and selects it. If that group is inside another group, the other group is entered. Does nothing when no group is entered.
 - `public void ApplyWidthPreset(WidthPresetType preset, double nibAngle)` - Gives every target the line shape, as one step. A rectangle or an ellipse becomes a path and a shape without a stroke gets one. The even preset only takes points away, so it leaves shapes without points alone.
 - `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
+- `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
 - `public void ConfirmCrop()` - Applies the crop as one step and ends crop mode. No step if the frame is the one the image has.
 - `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
+- `public void RestoreNodePicks(ImmutableDictionary<NodeRef, int> picks)` - Selects what PressToShape.App.Workspace.EditorState.NodePicks held before, with its order.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
+- `public void ClearNodeSelection()` - Clears the selected nodes.
 - `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public void CancelCrop()` - Ends crop mode without a change.
 - `public bool CanUndo { get; }` - Whether a step can be undone right now.
@@ -1304,7 +1309,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-138`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-139`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1740,7 +1745,7 @@ A value that is the same for every selected shape, or marked as mixed when the s
 
 `internal sealed class NodeEditor`
 
-Source: `src/PressToShape.App/Workspace/NodeEditor.cs:16-223`
+Source: `src/PressToShape.App/Workspace/NodeEditor.cs:17-258`
 
 The edits of the selected nodes that need no mouse: change the type, make a segment straight or curved, delete, nudge and set the position. The properties, the keys and the Delete button of the tablet use it, and so does nothing else, so the rules exist once. A rectangle or an ellipse with selected nodes becomes a path in the same history step as the edit. Hidden and locked shapes are left alone. Every call that changes something is one history step.
 
@@ -1753,6 +1758,8 @@ The edits of the selected nodes that need no mouse: change the type, make a segm
 - `public NodeType? TypeOfSelection { get; }` - The type of the selected nodes, or null when none are selected or their types differ.
 - `public (double X, double Y)? PositionOfSingleNode { get; }` - The position of the only selected node on the screen (the rotation applied), or null without exactly one node.
 - `public void SetType(NodeType type)` - Gives the selected nodes the type, and the handles that fit it (see PressToShape.Core.Shapes.PathNodeEditing.SetNodeType).
+- `public bool CanMerge { get; }` - Whether the selected nodes can be merged (see PressToShape.Core.Shapes.PathMerge). Two objects are joined only if they share layer and group.
+- `public void Merge(MergeTargetType target)` - Merges the selected nodes and selects the merged ones. Does nothing unless PressToShape.App.Workspace.NodeEditor.CanMerge.
 - `public void StraightenSelectedSegment()` - Removes the handles of the segment between the two selected nodes. Does nothing unless PressToShape.App.Workspace.NodeEditor.CanChangeSegment.
 - `public void CurveSelectedSegment()` - Gives the straight segment between the two selected nodes handles. Does nothing unless PressToShape.App.Workspace.NodeEditor.CanChangeSegment.
 - `public void DeleteSelected()` - Removes the selected nodes, the neighbors connect. A path with fewer than two nodes left is deleted. The node selection is cleared afterwards, because the indices no longer fit.

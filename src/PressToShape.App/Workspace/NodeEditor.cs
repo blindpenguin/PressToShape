@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -52,6 +53,23 @@ internal sealed class NodeEditor
     /// <summary>Gives the selected nodes the type, and the handles that fit it (see <see cref="PathNodeEditing.SetNodeType"/>).</summary>
     public void SetType(NodeType type) =>
         Apply(HistoryStepType.ChangeNodeType, target => PathNodeEditing.SetNodeType(target.Path, target.Indices, type));
+
+    /// <summary>Whether the selected nodes can be merged (see <see cref="PathMerge"/>). Two objects are joined only if they share layer and group.</summary>
+    public bool CanMerge => PlanMerge(MergeTargetType.Middle) is not null;
+
+    /// <summary>Merges the selected nodes and selects the merged ones. Does nothing unless <see cref="CanMerge"/>.</summary>
+    public void Merge(MergeTargetType target)
+    {
+        if (PlanMerge(target) is not { } plan)
+        {
+            return;
+        }
+
+        var replacements = plan.Changed.ToDictionary(path => path.Id, path => (Shape)path);
+        var removed = plan.Removed is { } id ? new HashSet<Guid> { id } : [];
+        _state.Edit(HistoryStepType.MergeNodes, document => document.UpdateShapes(replacements).RemoveShapes(removed));
+        _state.SetNodeSelection(plan.Merged.Select(node => new NodeRef(node.ShapeId, node.Index)));
+    }
 
     /// <summary>Removes the handles of the segment between the two selected nodes. Does nothing unless <see cref="CanChangeSegment"/>.</summary>
     public void StraightenSelectedSegment()
@@ -141,6 +159,23 @@ internal sealed class NodeEditor
         var dy = (y ?? current.Y) - current.Y;
         Move(dx, dy, extendRepeated: false);
     }
+
+    private MergeResult? PlanMerge(MergeTargetType target)
+    {
+        var picks = _state.NodePicks;
+        var paths = Targets()
+            .OrderByDescending(t => StackPosition(t.Path.Id))
+            .Select(t => new MergePath(t.Path, t.Indices.ToDictionary(i => i, i => picks[new NodeRef(t.Path.Id, i)])))
+            .ToList();
+        var result = paths.Count > 0 ? PathMerge.Merge(paths, target) : null;
+        return result is { Removed: { } removed } && !Siblings(result.Changed[0].Id).Any(shape => shape.Id == removed) ? null : result;
+    }
+
+    // The shapes of the layer or group that holds the shape, bottom first.
+    private ImmutableArray<Shape> Siblings(Guid shapeId) =>
+        _state.Document.FindShape(shapeId) is { } found ? found.Parent?.Children ?? found.Layer.Shapes : [];
+
+    private int StackPosition(Guid shapeId) => Siblings(shapeId).TakeWhile(shape => shape.Id != shapeId).Count();
 
     // The edits of one kind, applied to every path that has selected nodes, as one step. A shape that does not change stays as it is
     // (a rectangle is not converted for nothing).

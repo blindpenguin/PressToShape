@@ -843,6 +843,9 @@ msgstr "Griff verschieben"
 msgid "Change node type"
 msgstr "Knotentyp ändern"
 
+msgid "Merge nodes"
+msgstr "Knoten zusammenführen"
+
 msgid "Bend segment"
 msgstr "Segment biegen"
 
@@ -2274,3 +2277,36 @@ msgstr "PressToShape konnte nicht zum Öffnen von .p2s-Dateien eingerichtet werd
 
 msgid "The setup for opening .p2s files could not be removed."
 msgstr "Die Einrichtung zum Öffnen von .p2s-Dateien konnte nicht entfernt werden."
+
+msgid "Merge _Nodes"
+msgstr "_Knoten zusammenführen"
+
+msgid "At _First"
+msgstr "Am _ersten"
+
+msgid "In the _Middle"
+msgstr "In der _Mitte"
+
+msgid "At _Last"
+msgstr "Am _letzten"
+
+msgid "Merge"
+msgstr "Zusammenführen"
+
+msgid "At first"
+msgstr "Am ersten"
+
+msgid "In the middle"
+msgstr "In der Mitte"
+
+msgid "At last"
+msgstr "Am letzten"
+
+msgid "Merge at the node picked first"
+msgstr "Am zuerst gewählten Knoten zusammenführen"
+
+msgid "Merge in the middle"
+msgstr "In der Mitte zusammenführen"
+
+msgid "Merge at the node picked last"
+msgstr "Am zuletzt gewählten Knoten zusammenführen"

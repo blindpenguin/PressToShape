@@ -154,6 +154,9 @@ Carries on an open line with a brush stroke: finds the end a stroke starts at, c
 - `public DocumentSubPath Close(DocumentSubPath line, double strokeWidth)` - The line closed: its last node, which lies at or near the first, becomes the first.
 - `public DocumentSubPath Join(DocumentSubPath line, DocumentSubPath other, bool otherAtStart, double widthScale, double strokeWidth)` - The line followed by another line, which starts or ends near the end of the line.
 - `public DocumentSubPath Trim(DocumentSubPath line, BrushExtendHit hit)` - The line turned so that the end being carried on is its last node, and cut at the hit.
+- `internal double FactorAt(DocumentSubPath line, ArcLengths lengths, double position)` - _(no documentation)_
+- `internal DocumentSubPath Limited(DocumentSubPath line, List<WidthPoint> widths)` - _(no documentation)_
+- `internal DocumentSubPath Reversed(DocumentSubPath line)` - _(no documentation)_
 
 ## StrokeSmoothing (class)
 

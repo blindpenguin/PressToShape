@@ -43,7 +43,7 @@ While it is on:
 
 - The pen and the mouse work as usual.
 - Two fingers move and zoom the view. Dragging one finger does nothing, except with the Hand tool.
-- A tap with a finger selects (Select, Direct Select and Node), zooms (Zoom) or picks a color (Eyedropper and **Pick from canvas**). With the Select tool, holding a finger opens the ring menu.
+- A tap with a finger selects (Select, Direct Select and Node), zooms (Zoom) or picks a color (Eyedropper and **Pick from canvas**). With the Select tool, holding a finger opens the ring menu, and with the node tools holding it on a node picks that node too.
 - Fingers never draw, move or reshape anything.
 
 ## Draw a path with the Pen
@@ -112,8 +112,20 @@ Choose **Node / Curve** (`N`) or **Direct Select** (`A`) and click a path. Its n
 - Drag a segment with **Node / Curve** to bend it.
 - Choose **Corner**, **Smooth** or **Symmetric** for the selected nodes. A double-click on a node switches between corner and smooth.
 - Press `Delete` to remove the selected nodes.
+- To select several nodes, drag a frame around them or `Shift`+click them one by one. By touch or pen, hold a node to add it to the selection, or to remove it.
 
 A rectangle or an ellipse turns into a path the first time you edit its nodes.
+
+### Merge nodes
+
+**Merge** makes one node out of several. It is in the **Node** section of the Properties panel, on the tablet also in the bar over the canvas, and on the desktop under **Path > Merge Nodes**.
+
+- **Neighbors:** each unbroken stretch of selected neighbors becomes one node.
+- **Two line ends:** select the two ends of one open line to close it, or one end of each of two lines to join them. Two objects must be in the same layer and group. The result looks like the upper one.
+
+Choose where the merged node sits: **At first**, **In the middle** or **At last**. "First" and "last" follow the order in which you selected the nodes. Nodes caught with one frame follow the direction of the line, and of two line ends caught together the one of the upper object is first.
+
+The thickness of brush lines stays as it was. **Merge** is greyed out when there is nothing to merge or a line would be left with a single node.
 
 ## Simplify a path
 

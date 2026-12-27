@@ -81,7 +81,7 @@ public class HistoryViewModelTests
             "Group shapes", "Ungroup shapes", "Bring to front", "Bring forward", "Send backward", "Send to back", "Reorder shape",
             "Lock shapes", "Unlock shapes", "Hide shapes", "Show shapes", "Unlock all", "Show all", "Rename shape",
             "Draw path", "Add path point", "Delete path point", "Change path",
-            "Move path points", "Move handle", "Change node type", "Bend segment", "Change segment", "Delete path points",
+            "Move path points", "Move handle", "Change node type", "Bend segment", "Change segment", "Merge nodes", "Delete path points",
             "Change corner radius", "Add layer", "Delete layer", "Rename layer", "Reorder layer", "Duplicate layer", "Merge layers", "Move to layer",
             "Union", "Difference", "Intersection", "Exclusion", "Combine", "Break apart", "Convert to path", "Reverse direction",
             "Create guide", "Move guide", "Delete guide", "Create text", "Edit text", "Format text", "Convert text to path",

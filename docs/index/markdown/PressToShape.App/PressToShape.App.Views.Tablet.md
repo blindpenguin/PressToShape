@@ -39,7 +39,7 @@ A number of the floating bar. Avalonia.Controls.Control.Tag is its translated na
 
 `public partial class FloatingBarView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:14-67`
+Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:16-72`
 
 The floating bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.
 
@@ -49,11 +49,11 @@ The floating bar of the tablet. The code-behind opens and closes the color picke
 - `internal Button FillButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeButton` _(generated)_ - _(no documentation)_
-- `public FloatingBarView()` - _(no documentation)_
 - `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
+- `public FloatingBarView()` - _(no documentation)_
 - `internal Button BrushButton` _(generated)_ - _(no documentation)_
-- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## GalleryView (class)

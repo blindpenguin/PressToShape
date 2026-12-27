@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Shapes;
 
@@ -76,6 +77,28 @@ internal sealed partial class CanvasInteraction
         _startShift = shift;
         _nodeMarquee = paths.Count > 0;
         BeginDrag(DragType.Marquee, x, y);
+    }
+
+    /// <summary>The node under the position that a node tool would grab, or <c>null</c>. Always <c>null</c> with the other tools.</summary>
+    public NodeRef? NodeAt(double x, double y, InputPointerType inputType)
+    {
+        if (!IsNodeTool)
+        {
+            return null;
+        }
+
+        var scale = _state.ZoomPercent / 100;
+        var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
+        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: false);
+        return hit.Type == NodeHitType.Node ? new NodeRef(hit.ShapeId, hit.Index) : null;
+    }
+
+    /// <summary>A node was held: the pick from before the press comes back, and the node is added to it or removed from it.</summary>
+    public void ToggleHeldNode(NodeRef node, ImmutableDictionary<NodeRef, int> picksBeforePress)
+    {
+        _pendingNodeClick = null;
+        _state.RestoreNodePicks(picksBeforePress);
+        _state.ToggleNode(node);
     }
 
     private bool IsNodeTool => _state.ActiveTool is Tool.DirectSelect or Tool.Node;
@@ -176,7 +199,14 @@ internal sealed partial class CanvasInteraction
             }
         }
 
-        _state.SetNodeSelection(_startShift ? _state.SelectedNodes.Concat(inside) : inside);
+        if (_startShift)
+        {
+            _state.AddToNodeSelection(inside);
+        }
+        else
+        {
+            _state.SetNodeSelection(inside);
+        }
     }
 
     private IReadOnlyList<PathShape> EditablePathsOnScreen() => EditablePath.OnScreenOfSelection(_state.Document, _state.SelectedShapeIds);

@@ -15,36 +15,62 @@ internal sealed partial class EditorState
     /// </summary>
     [ObservableProperty] public partial ImmutableHashSet<NodeRef> SelectedNodes { get; private set; } = ImmutableHashSet<NodeRef>.Empty;
 
+    /// <summary>
+    /// The selected nodes with their rank in the order of picking, as merging needs it: nodes picked one after the other have rising
+    /// ranks, nodes picked together (a frame, a segment) share one.
+    /// </summary>
+    public ImmutableDictionary<NodeRef, int> NodePicks { get; private set; } = ImmutableDictionary<NodeRef, int>.Empty;
+
     /// <summary>Whether at least one node is selected.</summary>
     public bool HasSelectedNodes => !SelectedNodes.IsEmpty;
 
-    /// <summary>Replaces the selected nodes. Repeated nodes count once.</summary>
+    /// <summary>Replaces the selected nodes, all picked together. Repeated nodes count once.</summary>
     public void SetNodeSelection(IEnumerable<NodeRef> nodes)
     {
         System.ArgumentNullException.ThrowIfNull(nodes);
 
-        SetNodes(nodes.ToImmutableHashSet());
+        SetNodes(nodes.Distinct().ToImmutableDictionary(node => node, _ => 0));
+    }
+
+    /// <summary>Adds the nodes that are not selected yet, all picked together after the selected ones.</summary>
+    public void AddToNodeSelection(IEnumerable<NodeRef> nodes)
+    {
+        System.ArgumentNullException.ThrowIfNull(nodes);
+
+        var rank = NextRank();
+        SetNodes(NodePicks.AddRange(nodes.Distinct().Where(node => !NodePicks.ContainsKey(node)).Select(node => KeyValuePair.Create(node, rank))));
     }
 
     /// <summary>Adds the node to the selected nodes, or removes it if it is selected.</summary>
     public void ToggleNode(NodeRef node)
     {
-        // Remove gives back the same set when the node is not in it.
-        var without = SelectedNodes.Remove(node);
-        SetNodes(ReferenceEquals(without, SelectedNodes) ? SelectedNodes.Add(node) : without);
+        // Remove gives back the same dictionary when the node is not in it.
+        var without = NodePicks.Remove(node);
+        SetNodes(ReferenceEquals(without, NodePicks) ? NodePicks.Add(node, NextRank()) : without);
+    }
+
+    /// <summary>Selects what <see cref="NodePicks"/> held before, with its order.</summary>
+    public void RestoreNodePicks(ImmutableDictionary<NodeRef, int> picks)
+    {
+        System.ArgumentNullException.ThrowIfNull(picks);
+
+        SetNodes(picks);
     }
 
     /// <summary>Clears the selected nodes.</summary>
-    public void ClearNodeSelection() => SetNodes(ImmutableHashSet<NodeRef>.Empty);
+    public void ClearNodeSelection() => SetNodes(ImmutableDictionary<NodeRef, int>.Empty);
 
-    private void SetNodes(ImmutableHashSet<NodeRef> nodes)
+    private int NextRank() => NodePicks.IsEmpty ? 0 : NodePicks.Values.Max() + 1;
+
+    private void SetNodes(ImmutableDictionary<NodeRef, int> picks)
     {
-        if (SelectedNodes.SetEquals(nodes))
+        NodePicks = picks;
+        if (SelectedNodes.SetEquals(picks.Keys))
         {
             return;
         }
 
-        SelectedNodes = nodes;
+        SelectedNodes = picks.Keys.ToImmutableHashSet();
         OnPropertyChanged(nameof(HasSelectedNodes));
     }
 
@@ -56,8 +82,7 @@ internal sealed partial class EditorState
             return;
         }
 
-        var kept = SelectedNodes.Where(node => node.Index >= 0 && node.Index < NodeCountOf(document, node.ShapeId)).ToImmutableHashSet();
-        SetNodes(kept);
+        SetNodes(NodePicks.RemoveRange(SelectedNodes.Where(node => node.Index < 0 || node.Index >= NodeCountOf(document, node.ShapeId))));
     }
 
     // A path has its nodes. A rectangle and an ellipse have the nodes of the path they would become: four, and a rectangle one more for

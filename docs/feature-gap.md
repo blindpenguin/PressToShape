@@ -20,7 +20,7 @@ All MVP features are built; the tablet still has open device checks.
 | Area | ✅ | 🟡 | ❌ | Still open |
 |---|:---:|:---:|:---:|---|
 | [Drawing tools](#1-drawing-tools) | 7 |  | 2 | Arc, pie and polygon (n sides); Eraser, knife / scissors |
-| [Selection and editing](#2-selection-and-editing) | 9 | 1 | 7 | Node types (corner, smooth, symmetric) with Direct Select; Merge nodes; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again |
+| [Selection and editing](#2-selection-and-editing) | 10 | 1 | 6 | Node types (corner, smooth, symmetric) with Direct Select; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again |
 | [Appearance](#3-appearance) | 7 |  | 7 | Stroke alignment; Patterns, mesh gradients; Blend modes; Effects: blur, drop shadow, filters; Multiple fills and strokes per object; Markers (arrowheads); Style presets |
 | [Layers and organization](#4-layers-and-organization) | 8 |  | 1 | Symbols and reusable assets |
 | [Canvas and precision](#5-canvas-and-precision) | 8 | 1 | 4 | Document settings (artboard size, units, color mode); Smart guides for rows of evenly spaced objects, snap to segment middles for moves; Outline / wireframe view; Multiple artboards; Units other than px |
@@ -62,7 +62,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Rotate 90° and flip | MVP | Object menu, toolbar and the Transform section of the Properties tab (also on the tablet); a selection turns or mirrors as one unit; `Ctrl+]`, `Ctrl+[`, `Ctrl+Shift+H` on the desktop; text is not mirrored |
 | ✅ | Edit path nodes, handles, add and delete nodes | MVP | Pen adds and continues, the node tools move, convert (corner, smooth, symmetric) and delete nodes, rectangles and ellipses become paths on the first edit |
 | 🟡 | Node types (corner, smooth, symmetric) with Direct Select | Unplanned | On the tablet the floating bar offers them. The Node section of the Properties tab offers them with the Node tool only |
-| ❌ | Merge nodes | Unplanned | Make one node out of several picked ones. Which nodes can be merged (neighbors, the ends of one or two lines) is still to be decided |
+| ✅ | Merge nodes | Unplanned | Stretches of neighbors, closing a line and joining two, at the first, middle or last picked node. By touch, holding a node picks it |
 | ❌ | Rounded corners on paths (corner radius at a node) | Unplanned | Only rectangles have a corner radius |
 | ✅ | Mirror (live symmetry) | Unplanned | A mirror keeps its source shapes and reflects them across one or two draggable axes at any angle; halves join on the axis or are copied; draw and edit inside it, Expand or Release it; Mirror at Center for symmetric pairs, Mirror menu, toolbar button, Properties tab, tablet actions panel |
 | ✅ | Array / tiled clones | Unplanned | Generators (grid, circle and scatter layouts) |

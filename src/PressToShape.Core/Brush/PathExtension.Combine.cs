@@ -129,7 +129,7 @@ public static partial class PathExtension
         lengths.PositionAt(Math.Max(lengths.Total - (JoinWidths * strokeWidth), lengths.Total / 2));
 
     // The line with its width points, fewer when there are more than a sub-path may have.
-    private static DocumentSubPath Limited(DocumentSubPath line, List<WidthPoint> widths)
+    internal static DocumentSubPath Limited(DocumentSubPath line, List<WidthPoint> widths)
     {
         if (widths.Count > WidthPoint.MaxPerSubPath)
         {

@@ -34,7 +34,7 @@ A photo by the camera app, which writes it into a file in the cache. The app dec
 
 `public class MainActivity : AvaloniaMainActivity`
 
-Source: `src/PressToShape.Android/MainActivity.cs:13-182`
+Source: `src/PressToShape.Android/MainActivity.cs:13-187`
 
 _(no documentation)_
 

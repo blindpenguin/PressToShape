@@ -459,6 +459,67 @@ Keeps the gradient of a live shape turned with it. A live shape has no rotation:
 
 - `public GroupShape Turned(GroupShape before, GroupShape after, Func<double, double, (double X, double Y)> map)` - Gives after the gradients of before, moved by the same rigid change as the children. The results of both are computed at once, however large they are.
 
+## MergePath (record)
+
+`public sealed record MergePath : IEquatable<MergePath>`
+
+Source: `src/PressToShape.Core/Shapes/PathMerge.cs:8-8`
+
+A path with picked nodes: the flat index of each (see PressToShape.Core.Shapes.PathShape.Locate) and its rank in the order of picking.
+
+**Members**
+
+- `public MergePath(PathShape Path, IReadOnlyDictionary<int, int> Picks)` - A path with picked nodes: the flat index of each (see PressToShape.Core.Shapes.PathShape.Locate) and its rank in the order of picking.
+- `public PathShape Path { get; init; }` - _(no documentation)_
+- `public IReadOnlyDictionary<int, int> Picks { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.Core.Shapes.PathShape`
+
+## MergeResult (record)
+
+`public sealed record MergeResult : IEquatable<MergeResult>`
+
+Source: `src/PressToShape.Core/Shapes/PathMerge.cs:14-14`
+
+What a merge changed. PressToShape.Core.Shapes.MergeResult.Removed is the path that was taken up by another one, if any.
+
+**Members**
+
+- `public MergeResult(IReadOnlyList<PathShape> Changed, Guid? Removed, IReadOnlyList<MergedNode> Merged)` - What a merge changed. PressToShape.Core.Shapes.MergeResult.Removed is the path that was taken up by another one, if any.
+- `public IReadOnlyList<PathShape> Changed { get; init; }` - _(no documentation)_
+- `public IReadOnlyList<MergedNode> Merged { get; init; }` - _(no documentation)_
+- `public Guid? Removed { get; init; }` - _(no documentation)_
+
+## MergeTargetType (enum)
+
+`public enum MergeTargetType`
+
+Source: `src/PressToShape.Core/Shapes/MergeTargetType.cs:4-14`
+
+Where the node that PressToShape.Core.Shapes.PathMerge makes sits.
+
+**Members**
+
+- `public First` - Where the node picked first is.
+- `public Middle` - At the average of the merged nodes.
+- `public Last` - Where the node picked last is.
+
+## MergedNode (record)
+
+`public readonly record MergedNode : IEquatable<MergedNode>`
+
+Source: `src/PressToShape.Core/Shapes/PathMerge.cs:11-11`
+
+A node that a merge made.
+
+**Members**
+
+- `public MergedNode(Guid ShapeId, int Index)` - A node that a merge made.
+- `public int Index { get; init; }` - _(no documentation)_
+- `public Guid ShapeId { get; init; }` - _(no documentation)_
+
 ## NodeHandleSide (enum)
 
 `public enum NodeHandleSide`
@@ -570,6 +631,18 @@ Operations that change the nodes of a PressToShape.Core.Shapes.PathShape: add a 
 - `public IReadOnlyList<DocumentNode> Continue(PathShape path, int endIndex)` - The nodes of the open sub-path that has the node as one of its ends, in document coordinates, ordered so that the end to continue from is the last one: as they are for the last node of the sub-path, reversed for its first node. Reversing swaps the in and out handle of every node. Write the continued nodes back with PressToShape.Core.Shapes.PathEditing.ReplaceSubPath.
 - `public PathShape ReplaceSubPath(PathShape path, int subPathIndex, IReadOnlyList<DocumentNode> nodes, bool isClosed)` - The path with one sub-path replaced by the nodes, for example the result of continuing it. The other sub-paths keep their place on the screen (see PressToShape.Core.Shapes.PathShape.Rebuilt).
 
+## PathMerge (class)
+
+`public partial static class PathMerge`
+
+Source: `src/PressToShape.Core/Shapes/PathMerge.Ends.cs:10-185`
+
+Merges picked nodes. Two ends of open lines close one line or join two. Otherwise each stretch of picked neighbors becomes one node. Of nodes with the same rank, the one that comes earlier along the line, or lies on the earlier path, counts as picked first.
+
+**Members**
+
+- `public MergeResult? Merge(IReadOnlyList<MergePath> paths, MergeTargetType target)` - The merge of the picked nodes, or null when there is nothing to merge or a line would be left with a single node.
+
 ## PathNode (record)
 
 `public readonly record PathNode : IEquatable<PathNode>`
@@ -664,6 +737,7 @@ A path of line and cubic bezier segments made of one or more sub-paths, each ope
 - Injected into `PressToShape.App.Tests.FloatingBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.Workspace.NodeTarget`
 - Injected into `PressToShape.Core.Shapes.LiveResult`
+- Injected into `PressToShape.Core.Shapes.MergePath`
 - Injected into `PressToShape.Core.Shapes.PathBuffer`
 
 ## RadialGradientEllipse (record)

@@ -52,6 +52,21 @@ internal sealed partial class PropertiesViewModel
     [RelayCommand(CanExecute = nameof(HasNodesSelected))]
     private void MakeNodeSymmetric() => Nodes.SetType(NodeType.Symmetric);
 
+    /// <summary>Whether the selected nodes can be merged.</summary>
+    public bool CanMergeNodes => Nodes.CanMerge;
+
+    /// <summary>Merges the selected nodes where the node picked first is, as one step.</summary>
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesAtFirst() => Nodes.Merge(MergeTargetType.First);
+
+    /// <summary>Merges the selected nodes in their middle, as one step.</summary>
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesInMiddle() => Nodes.Merge(MergeTargetType.Middle);
+
+    /// <summary>Merges the selected nodes where the node picked last is, as one step.</summary>
+    [RelayCommand(CanExecute = nameof(CanMergeNodes))]
+    private void MergeNodesAtLast() => Nodes.Merge(MergeTargetType.Last);
+
     /// <summary>Makes the segment between the two selected neighboring nodes straight, as one step.</summary>
     [RelayCommand(CanExecute = nameof(CanChangeSegment))]
     private void MakeSegmentStraight() => Nodes.StraightenSelectedSegment();
@@ -86,5 +101,8 @@ internal sealed partial class PropertiesViewModel
         MakeNodeSymmetricCommand.NotifyCanExecuteChanged();
         MakeSegmentStraightCommand.NotifyCanExecuteChanged();
         MakeSegmentCurvedCommand.NotifyCanExecuteChanged();
+        MergeNodesAtFirstCommand.NotifyCanExecuteChanged();
+        MergeNodesInMiddleCommand.NotifyCanExecuteChanged();
+        MergeNodesAtLastCommand.NotifyCanExecuteChanged();
     }
 }

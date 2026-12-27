@@ -10,6 +10,7 @@ using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views.Tablet;
 using PressToShape.App.Workspace;
+using PressToShape.Core.Shapes;
 using Xunit;
 
 namespace PressToShape.App.Tests;
@@ -141,6 +142,27 @@ public sealed class FloatingBarViewTests
         Assert.NotNull(withPopup);
         Assert.NotNull(shell.State.TextEdit);
         Assert.Same(focused, window.FocusManager!.GetFocusedElement());
+        window.Close();
+    });
+
+    [Fact]
+    public void Press_OnAMergeChoice_MergesAndClosesThePopup() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        var line = PathShape.Create([new DocumentNode(100, 100), new DocumentNode(200, 100), new DocumentNode(300, 100)]);
+        shell.State.ReplaceDocument(shell.State.Document.AddShape(shell.State.Document.Layers[0].Id, line));
+        shell.State.ActiveTool = Tool.Node;
+        shell.State.SelectOnly(line.Id);
+        shell.State.SetNodeSelection([new NodeRef(line.Id, 0), new NodeRef(line.Id, 1)]);
+        Dispatcher.UIThread.RunJobs();
+        var merge = Bar(view).GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "Merge"));
+        Press(window, merge.TranslatePoint(new Point(merge.Bounds.Width / 2, merge.Bounds.Height / 2), window)!.Value);
+        var atFirst = ((Control)((Flyout)merge.Flyout!).Content!).GetVisualDescendants().OfType<Button>().First();
+
+        Press(window, atFirst.TranslatePoint(new Point(atFirst.Bounds.Width / 2, atFirst.Bounds.Height / 2), window)!.Value);
+
+        Assert.Equal(2, ((PathShape)shell.State.Document.FindShape(line.Id)!.Shape).NodeCount);
+        Assert.False(merge.Flyout!.IsOpen);
         window.Close();
     });
 

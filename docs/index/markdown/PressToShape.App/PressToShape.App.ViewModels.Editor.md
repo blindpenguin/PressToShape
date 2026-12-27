@@ -55,7 +55,6 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public PenQuestion? PenQuestion { get; set; }` - Asks at the first pen touch. Without one the question is never asked.
 - `public ICanvasPressGuard? PressGuard { get; set; }` - May use up a press before the tool gets it. Without one every press reaches the tool.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
-- `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public bool PenOnly { get; }` - Whether fingers leave the drawing alone.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
@@ -64,12 +63,13 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
 - `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
 - `public bool ClaimsPress { get; }` - Whether a press now would be used up by PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PressGuard. The view asks before it takes the focus: taking it ends the typing of a text, which changes the drawing. A pick from the canvas is never claimed.
+- `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
 - `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
-- `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
 - `public ScreenBrushEnds? BrushEnds { get; }` - The marks at the ends of the line the next stroke can carry on, or null without one. Not while something is dragged.
+- `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
 - `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null, HandleLayout handleLayout = Desktop)` - _(no documentation)_
@@ -487,6 +487,9 @@ Autosave and recovery of the shell.
 - `public IAsyncRelayCommand MakeLiveUnionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeLiveUnion.
 - `public IAsyncRelayCommand MakeMirrorCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeMirror`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeMirror.
 - `public IAsyncRelayCommand MakeOpacityMaskCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeOpacityMask`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MakeOpacityMask.
+- `public IRelayCommand MergeNodesAtFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesAtFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesAtFirst.
+- `public IRelayCommand MergeNodesAtLastCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesAtLast`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesAtLast.
+- `public IRelayCommand MergeNodesInMiddleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesInMiddle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.MergeNodesInMiddle.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.NewAsync.
 - `public IAsyncRelayCommand OpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenAsync.
 - `public IAsyncRelayCommand OpenSettingsCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.OpenSettingsAsync.
@@ -1729,13 +1732,13 @@ The Palettes page of the settings. It edits its own copy of the stored palettes,
 
 `internal sealed record PathMenuCommands : IEquatable<PathMenuCommands>`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PathMenuCommands.cs:10-31`
+Source: `src/PressToShape.App/ViewModels/Editor/PathMenuCommands.cs:10-34`
 
-What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath and Simplify are optional: a caller without them gets disabled items.
+What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath, Simplify and the three merges are optional: a caller without them gets disabled items.
 
 **Members**
 
-- `public PathMenuCommands(ICommand Union, ICommand Difference, ICommand Intersection, ICommand Exclusion, ICommand Combine, ICommand BreakApart, ICommand? ConvertToPath = null, ICommand? ReverseDirection = null, ICommand? ConvertTextToPath = null, ICommand? StrokeToPath = null, ICommand? Simplify = null)` - What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath and Simplify are optional: a caller without them gets disabled items.
+- `public PathMenuCommands(ICommand Union, ICommand Difference, ICommand Intersection, ICommand Exclusion, ICommand Combine, ICommand BreakApart, ICommand? ConvertToPath = null, ICommand? ReverseDirection = null, ICommand? ConvertTextToPath = null, ICommand? StrokeToPath = null, ICommand? Simplify = null, ICommand? MergeAtFirst = null, ICommand? MergeInMiddle = null, ICommand? MergeAtLast = null)` - What the items of the Path menu do. A command is disabled while it cannot run. ConvertToPath, ReverseDirection, ConvertTextToPath, StrokeToPath, Simplify and the three merges are optional: a caller without them gets disabled items.
 - `public ICommand Union { get; init; }` - _(no documentation)_
 - `public ICommand Difference { get; init; }` - _(no documentation)_
 - `public ICommand Intersection { get; init; }` - _(no documentation)_
@@ -1747,6 +1750,9 @@ What the items of the Path menu do. A command is disabled while it cannot run. C
 - `public ICommand? ConvertTextToPath { get; init; }` - _(no documentation)_
 - `public ICommand? StrokeToPath { get; init; }` - _(no documentation)_
 - `public ICommand? Simplify { get; init; }` - _(no documentation)_
+- `public ICommand? MergeAtFirst { get; init; }` - _(no documentation)_
+- `public ICommand? MergeInMiddle { get; init; }` - _(no documentation)_
+- `public ICommand? MergeAtLast { get; init; }` - _(no documentation)_
 - `public PathMenuCommands Disabled { get; }` - Six commands that can never run, for a view that has no real ones (a test, or a caller that does not offer the path operations).
 
 **Relationships**
@@ -1812,6 +1818,9 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IRelayCommand MakeNodeSymmetricCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeNodeSymmetric`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeNodeSymmetric.
 - `public IRelayCommand MakeSegmentCurvedCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentCurved`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentCurved.
 - `public IRelayCommand MakeSegmentStraightCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentStraight`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentStraight.
+- `public IRelayCommand MergeNodesAtFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtFirst.
+- `public IRelayCommand MergeNodesAtLastCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtLast`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtLast.
+- `public IRelayCommand MergeNodesInMiddleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesInMiddle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesInMiddle.
 - `public IRelayCommand OpenPathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.OpenPath`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.OpenPath.
 - `public IRelayCommand ResetTransformCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ResetTransform`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.ResetTransform.
 - `public IAsyncRelayCommand SetLiveModeAddCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeAdd`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.SetLiveModeAdd.
@@ -1889,10 +1898,10 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsCustomDash { get; }` - _(no documentation)_
 - `public string StrokeCapText { get; }` - _(no documentation)_
 - `public ObservableCollection<FontFamilyItem> FontFamilies { get; }` - The fonts to choose from. A font of the selected texts that is not installed is added to the end of the list. Made when it is first asked for, because asking the system for its fonts needs the running application. It is always the same collection, changed in place: the box that shows it fails if the list is swapped while the user chooses an entry.
+- `public bool CanMergeNodes { get; }` - Whether the selected nodes can be merged.
 - `public bool HasTextSelected { get; }` - Whether at least one text is selected.
 - `public string StrokeJoinText { get; }` - _(no documentation)_
 - `public bool ShowText { get; }` - Whether the Text section is shown: the Text tool, or a tool with the section while a text is selected.
-- `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
 - `public FontFamilyItem? SelectedFont { get; set; }` - The chosen font, or null when the selected texts differ. Choosing one applies it.
 - `public bool IsFlatCap { get; }` - _(no documentation)_
 - `public bool IsRoundCap { get; }` - _(no documentation)_
@@ -1902,6 +1911,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsRoundJoin { get; }` - _(no documentation)_
 - `public bool IsBevelJoin { get; }` - _(no documentation)_
 - `public bool IsBold { get; set; }` - Whether the text is bold (all of them, for several). Setting it applies it.
+- `public bool CanChangeSegment { get; }` - Whether exactly two neighboring nodes of one path are selected.
 - `public bool IsItalic { get; set; }` - Whether the text is italic (all of them, for several). Setting it applies it.
 - `public bool IsAlignedLeft { get; }` - _(no documentation)_
 - `public bool IsAlignedCenter { get; }` - _(no documentation)_

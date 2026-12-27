@@ -239,37 +239,40 @@ Class: `PressToShape.App.Views.Editor.PropertiesView`.
 - line 451: Button.Command = Binding `MakeNodeSymmetricCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeNodeSymmetricCommand` (verified), command
 - line 456: Button.Command = Binding `MakeSegmentStraightCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentStraightCommand` (verified), command
 - line 458: Button.Command = Binding `MakeSegmentCurvedCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MakeSegmentCurvedCommand` (verified), command
-- line 465: controls:CollapsibleSection.IsExpanded = Binding `IsAlignExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsAlignExpanded` (verified)
-- line 465: controls:CollapsibleSection.IsVisible = Binding `ShowAlign` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowAlign` (verified)
-- line 467: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
-- line 468: Button.Command = Binding `TransformCommands.AlignLeft` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignLeft` (verified), command
-- line 472: Button.Command = Binding `TransformCommands.AlignCenter` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignCenter` (verified), command
-- line 476: Button.Command = Binding `TransformCommands.AlignRight` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignRight` (verified), command
-- line 480: Button.Command = Binding `TransformCommands.DistributeHorizontally` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.DistributeHorizontally` (verified), command
-- line 485: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
-- line 486: Button.Command = Binding `TransformCommands.AlignTop` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignTop` (verified), command
-- line 490: Button.Command = Binding `TransformCommands.AlignMiddle` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignMiddle` (verified), command
-- line 494: Button.Command = Binding `TransformCommands.AlignBottom` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignBottom` (verified), command
-- line 498: Button.Command = Binding `TransformCommands.DistributeVertically` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.DistributeVertically` (verified), command
-- line 504: ComboBox.ItemsSource = Binding `AlignTo.Targets` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Targets` (verified)
-- line 504: ComboBox.SelectedItem = Binding `AlignTo.Choice` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Choice` (verified)
-- line 508: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetItem.Display` (verified)
-- line 515: controls:CollapsibleSection.IsExpanded = Binding `IsPathOperationsExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsPathOperationsExpanded` (verified)
-- line 515: controls:CollapsibleSection.IsVisible = Binding `ShowPathOperations` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowPathOperations` (verified)
-- line 517: Button.Command = Binding `PathOperations.Union` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Union` (verified), command
-- line 521: Button.Command = Binding `PathOperations.Difference` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Difference` (verified), command
-- line 525: Button.Command = Binding `PathOperations.Intersection` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Intersection` (verified), command
-- line 529: Button.Command = Binding `PathOperations.Exclusion` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Exclusion` (verified), command
-- line 533: Button.Command = Binding `PathOperations.Combine` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Combine` (verified), command
-- line 540: controls:CollapsibleSection.IsExpanded = Binding `IsQuickActionsExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsQuickActionsExpanded` (verified)
-- line 540: controls:CollapsibleSection.IsVisible = Binding `ShowQuickActions` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowQuickActions` (verified)
-- line 541: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
-- line 542: Button.Command = Binding `GroupCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.GroupCommand` (verified), command
-- line 546: Button.Command = Binding `UngroupCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UngroupCommand` (verified), command
-- line 554: MenuItem.Command = Binding `MaskCommands.MakeClipping` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeClipping` (verified), command
-- line 555: MenuItem.Command = Binding `MaskCommands.MakeOpacity` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeOpacity` (verified), command
-- line 556: MenuItem.Command = Binding `MaskCommands.MakeClipGroup` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeClipGroup` (verified), command
-- line 557: MenuItem.Command = Binding `MaskCommands.Release` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.Release` (verified), command
+- line 464: Button.Command = Binding `MergeNodesAtFirstCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtFirstCommand` (verified), command
+- line 466: Button.Command = Binding `MergeNodesInMiddleCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesInMiddleCommand` (verified), command
+- line 468: Button.Command = Binding `MergeNodesAtLastCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.MergeNodesAtLastCommand` (verified), command
+- line 474: controls:CollapsibleSection.IsExpanded = Binding `IsAlignExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsAlignExpanded` (verified)
+- line 474: controls:CollapsibleSection.IsVisible = Binding `ShowAlign` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowAlign` (verified)
+- line 476: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
+- line 477: Button.Command = Binding `TransformCommands.AlignLeft` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignLeft` (verified), command
+- line 481: Button.Command = Binding `TransformCommands.AlignCenter` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignCenter` (verified), command
+- line 485: Button.Command = Binding `TransformCommands.AlignRight` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignRight` (verified), command
+- line 489: Button.Command = Binding `TransformCommands.DistributeHorizontally` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.DistributeHorizontally` (verified), command
+- line 494: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
+- line 495: Button.Command = Binding `TransformCommands.AlignTop` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignTop` (verified), command
+- line 499: Button.Command = Binding `TransformCommands.AlignMiddle` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignMiddle` (verified), command
+- line 503: Button.Command = Binding `TransformCommands.AlignBottom` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.AlignBottom` (verified), command
+- line 507: Button.Command = Binding `TransformCommands.DistributeVertically` -> `P:PressToShape.App.ViewModels.Editor.ObjectMenuCommands.DistributeVertically` (verified), command
+- line 513: ComboBox.ItemsSource = Binding `AlignTo.Targets` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Targets` (verified)
+- line 513: ComboBox.SelectedItem = Binding `AlignTo.Choice` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetViewModel.Choice` (verified)
+- line 517: TextBlock.Text = Binding `Display` -> `P:PressToShape.App.ViewModels.Editor.AlignTargetItem.Display` (verified)
+- line 524: controls:CollapsibleSection.IsExpanded = Binding `IsPathOperationsExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsPathOperationsExpanded` (verified)
+- line 524: controls:CollapsibleSection.IsVisible = Binding `ShowPathOperations` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowPathOperations` (verified)
+- line 526: Button.Command = Binding `PathOperations.Union` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Union` (verified), command
+- line 530: Button.Command = Binding `PathOperations.Difference` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Difference` (verified), command
+- line 534: Button.Command = Binding `PathOperations.Intersection` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Intersection` (verified), command
+- line 538: Button.Command = Binding `PathOperations.Exclusion` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Exclusion` (verified), command
+- line 542: Button.Command = Binding `PathOperations.Combine` -> `P:PressToShape.App.ViewModels.Editor.PathMenuCommands.Combine` (verified), command
+- line 549: controls:CollapsibleSection.IsExpanded = Binding `IsQuickActionsExpanded` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsQuickActionsExpanded` (verified)
+- line 549: controls:CollapsibleSection.IsVisible = Binding `ShowQuickActions` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ShowQuickActions` (verified)
+- line 550: StackPanel.IsEnabled = Binding `HasSelection` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.HasSelection` (verified)
+- line 551: Button.Command = Binding `GroupCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.GroupCommand` (verified), command
+- line 555: Button.Command = Binding `UngroupCommand` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UngroupCommand` (verified), command
+- line 563: MenuItem.Command = Binding `MaskCommands.MakeClipping` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeClipping` (verified), command
+- line 564: MenuItem.Command = Binding `MaskCommands.MakeOpacity` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeOpacity` (verified), command
+- line 565: MenuItem.Command = Binding `MaskCommands.MakeClipGroup` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.MakeClipGroup` (verified), command
+- line 566: MenuItem.Command = Binding `MaskCommands.Release` -> `P:PressToShape.App.ViewModels.Editor.MaskMenuCommands.Release` (verified), command
 
 ## Resource references
 
@@ -318,44 +321,44 @@ Class: `PressToShape.App.Views.Editor.PropertiesView`.
 - line 331: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 331: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 347: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
-- line 470: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 470: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 474: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 474: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 478: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 478: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 482: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 482: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 488: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 488: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 492: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 492: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 496: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 496: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 500: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 500: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 519: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 519: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 523: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 523: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 527: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 527: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 531: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 531: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 535: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 535: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 479: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 479: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 483: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 483: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 487: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 487: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 491: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 491: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 497: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 497: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 501: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 501: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 505: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 505: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 509: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 509: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 528: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 528: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 532: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 532: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 536: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 536: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 540: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 540: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 544: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 544: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 548: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 548: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 560: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 560: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 553: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 553: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 557: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 557: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 569: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 569: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 
 ## Templates
 
 - line 113: DataTemplate for `vm:FontFamilyItem` (`T:PressToShape.App.ViewModels.Editor.FontFamilyItem`)
 - line 340: DataTemplate for `coreShapes:Color` (`T:PressToShape.Core.Shapes.Color`)
-- line 507: DataTemplate for `vm:AlignTargetItem` (`T:PressToShape.App.ViewModels.Editor.AlignTargetItem`)
+- line 516: DataTemplate for `vm:AlignTargetItem` (`T:PressToShape.App.ViewModels.Editor.AlignTargetItem`)
 
 ## Event handlers
 
