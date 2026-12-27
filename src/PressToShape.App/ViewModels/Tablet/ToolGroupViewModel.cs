@@ -12,8 +12,8 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool, a long press opens a flyout with all
-/// the tools of the group. The active tool of <see cref="EditorState"/> stays the only truth: this view model only remembers which member
+/// One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool; a long press, or a tap while the group is
+/// active, opens a flyout with all the tools of the group. The active tool of <see cref="EditorState"/> stays the only truth: this view model only remembers which member
 /// of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
 /// </summary>
 internal sealed partial class ToolGroupViewModel : LocalizedViewModel
@@ -63,9 +63,18 @@ internal sealed partial class ToolGroupViewModel : LocalizedViewModel
 
     public MaterialIconKind Icon => Current.Icon;
 
-    /// <summary>A tap: the current tool becomes the active tool.</summary>
+    /// <summary>A tap: the current tool becomes the active tool. If it is already, the tap opens the flyout to choose another one.</summary>
     [RelayCommand]
-    private void SelectCurrent() => _toolbox.SelectToolCommand.Execute(Current.Definition.Tool);
+    private void SelectCurrent()
+    {
+        if (IsActive)
+        {
+            OpenFlyout();
+            return;
+        }
+
+        _toolbox.SelectToolCommand.Execute(Current.Definition.Tool);
+    }
 
     /// <summary>A long press: opens the flyout. A group of one tool has none.</summary>
     [RelayCommand]

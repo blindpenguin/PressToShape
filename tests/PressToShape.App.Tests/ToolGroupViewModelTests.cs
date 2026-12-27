@@ -37,6 +37,30 @@ public class ToolGroupViewModelTests
     }
 
     [Fact]
+    public void SelectCurrent_OnTheActiveGroup_OpensTheFlyout()
+    {
+        var (group, shell) = Make(Tool.Rectangle);
+        group.SelectCurrentCommand.Execute(null);
+        Assert.False(group.IsFlyoutOpen);
+
+        group.SelectCurrentCommand.Execute(null);
+
+        Assert.True(group.IsFlyoutOpen);
+        Assert.Equal(Tool.Rectangle, shell.State.ActiveTool);
+    }
+
+    [Fact]
+    public void SelectCurrent_OnAnActiveSingleTool_OpensNoFlyout()
+    {
+        var (group, _) = Make(Tool.Text);
+        group.SelectCurrentCommand.Execute(null);
+
+        group.SelectCurrentCommand.Execute(null);
+
+        Assert.False(group.IsFlyoutOpen);
+    }
+
+    [Fact]
     public void SelectCurrent_MakesTheCurrentToolActive()
     {
         var (group, shell) = Make(Tool.Rectangle);

@@ -40,7 +40,7 @@ These criteria of `tablet-gui-shell` no longer apply to the tablet layout: R2.1 
 2. WHEN a group is shown THEN it SHALL show the icon of its current tool and a small mark that tells it is a group. A tool that is not in a group SHALL show no mark.
 3. WHEN the app starts THEN the current tool of each group SHALL be the first tool of the group in this order: Select, Direct select; Pen, Node; Rectangle, Ellipse, Star, Spiral; Hand, Zoom.
 4. WHEN a group icon is tapped THEN its current tool SHALL become the active tool.
-5. WHEN a group icon is pressed and held THEN a flyout SHALL open next to it with every tool of the group, each with its icon and its name.
+5. WHEN a group icon is pressed and held, or a group whose tool is already active is tapped, THEN a flyout SHALL open next to it with every tool of the group, each with its icon and its name. (The tap was added 2026-12-27 at the owner's request.)
 6. WHEN a tool is chosen in the flyout THEN it SHALL become the current tool of the group and the active tool, and the flyout SHALL close.
 7. WHEN the flyout is open and the user touches outside it THEN it SHALL close and nothing SHALL change.
 8. WHEN the active tool belongs to a group THEN exactly that group's icon SHALL be highlighted and SHALL show that tool. WHEN a tool that is not in a group is active THEN only its icon SHALL be highlighted.
