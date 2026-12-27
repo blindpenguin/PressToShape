@@ -1,11 +1,15 @@
+using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Material.Icons;
+using Material.Icons.Avalonia;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views.Tablet;
@@ -48,6 +52,9 @@ public sealed class FloatingBarViewTests
 
         Assert.False(withSelect);
         Assert.True(Bar(view).IsEffectivelyVisible);
+        var icons = Bar(view).GetVisualDescendants().OfType<BarNumberView>().Where(number => number.IsEffectivelyVisible)
+            .Select(number => number.GetVisualDescendants().OfType<MaterialIcon>().First().Kind);
+        Assert.Equal([MaterialIconKind.FormatLineWeight, MaterialIconKind.SineWave], icons);
         window.Close();
     });
 
@@ -155,7 +162,7 @@ public sealed class FloatingBarViewTests
         shell.State.SelectOnly(line.Id);
         shell.State.SetNodeSelection([new NodeRef(line.Id, 0), new NodeRef(line.Id, 1)]);
         Dispatcher.UIThread.RunJobs();
-        var merge = Bar(view).GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "Merge"));
+        var merge = Bar(view).GetVisualDescendants().OfType<Button>().Single(button => AutomationProperties.GetName(button) == "Merge");
         Press(window, merge.TranslatePoint(new Point(merge.Bounds.Width / 2, merge.Bounds.Height / 2), window)!.Value);
         var atFirst = ((Control)((Flyout)merge.Flyout!).Content!).GetVisualDescendants().OfType<Button>().First();
 
@@ -163,6 +170,64 @@ public sealed class FloatingBarViewTests
 
         Assert.Equal(2, ((PathShape)shell.State.Document.FindShape(line.Id)!.Shape).NodeCount);
         Assert.False(merge.Flyout!.IsOpen);
+        window.Close();
+    });
+
+    [Theory]
+    [InlineData("Corner", false)]
+    [InlineData("Straight segment", true)]
+    public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut) => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        var line = PathShape.Create([new DocumentNode(100, 100), new DocumentNode(200, 100)]);
+        shell.State.ReplaceDocument(shell.State.Document.AddShape(shell.State.Document.Layers[0].Id, line));
+        shell.State.ActiveTool = Tool.Node;
+        shell.State.SelectOnly(line.Id);
+        shell.State.SetNodeSelection([new NodeRef(line.Id, 0)]);
+        Dispatcher.UIThread.RunJobs();
+        var bar = Bar(view);
+        var now = 0L;
+        bar.Names.Clock = () => now;
+        var button = bar.GetVisualDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == name);
+        var center = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value;
+        var before = shell.State.Document;
+
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        window.MouseDown(center, MouseButton.Left);
+        now = 600;
+        bar.Names.Tick();
+        Dispatcher.UIThread.RunJobs();
+        var whileHeld = ToolTip.GetIsOpen(button);
+        window.MouseUp(center, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(greyedOut, !button.IsEffectivelyEnabled);
+        Assert.True(whileHeld);
+        Assert.False(ToolTip.GetIsOpen(button));
+        Assert.Same(before, shell.State.Document);
+        window.Close();
+    });
+
+    [Fact]
+    public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        var line = PathShape.Create([new DocumentNode(100, 100), new DocumentNode(200, 150), new DocumentNode(300, 100)]);
+        shell.State.ReplaceDocument(shell.State.Document.AddShape(shell.State.Document.Layers[0].Id, line));
+        shell.State.ActiveTool = Tool.Node;
+        shell.State.SelectOnly(line.Id);
+        shell.State.SetNodeSelection([new NodeRef(line.Id, 1)]);
+        Dispatcher.UIThread.RunJobs();
+        var seen = new List<(NodeType, bool)>();
+
+        foreach (var name in (string[])["Smooth", "Corner", "Symmetric", "Corner", "Smooth"])
+        {
+            var button = Bar(view).GetVisualDescendants().OfType<Button>().Single(b => AutomationProperties.GetName(b) == name);
+            Press(window, button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value);
+            seen.Add((((PathShape)shell.State.Document.FindShape(line.Id)!.Shape).NodeAt(1).Type, button.Classes.Contains("selected")));
+        }
+
+        Assert.Equal([(NodeType.Smooth, true), (NodeType.Corner, true), (NodeType.Symmetric, true), (NodeType.Corner, true), (NodeType.Smooth, true)], seen);
         window.Close();
     });
 

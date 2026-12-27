@@ -21,4 +21,9 @@
     <ItemGroup>
         <ProjectReference Include="..\..\src\PressToShape.App\PressToShape.App.csproj"/>
     </ItemGroup>
+  <ItemGroup>
+    <!-- Read by IconGeometryTests. -->
+    <EmbeddedResource Include="..\..\src\PressToShape.App\Styles\Icons.axaml" LogicalName="Icons.axaml" />
+  </ItemGroup>
+
 </Project>

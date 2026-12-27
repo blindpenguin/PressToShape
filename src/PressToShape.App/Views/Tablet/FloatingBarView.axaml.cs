@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
+using PressToShape.App.Controls;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views.Editor;
 
@@ -20,7 +21,11 @@ public partial class FloatingBarView : UserControl
     public FloatingBarView()
     {
         InitializeComponent();
+        Names = HoldName.Attach(this);
     }
+
+    /// <summary>Holding a button of the bar shows its name.</summary>
+    internal HoldName Names { get; }
 
     protected override void OnDataContextChanged(EventArgs e)
     {

@@ -2,11 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
              xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             xmlns:tablet="using:PressToShape.App.Views.Tablet"
              x:Class="PressToShape.App.Views.Tablet.BarNumberView"
              x:Name="Root"
              x:DataType="vm:BarNumberViewModel">
 
-    <Button x:Name="ValueButton" Classes="barValue" Focusable="False" AutomationProperties.Name="{Binding #Root.Tag}">
+    <Button x:Name="ValueButton" Classes="barValue" Focusable="False" ToolTip.Tip="{Binding #Root.Tag}" ToolTip.Placement="Bottom" AutomationProperties.Name="{Binding #Root.Tag}">
         <Button.Flyout>
             <Flyout Placement="Bottom">
                 <StackPanel x:Name="Popup" Spacing="8" controls:TextEditorControl.KeepsEditing="True">
@@ -20,7 +22,7 @@
             </Flyout>
         </Button.Flyout>
         <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBlock Classes="label" Text="{Binding #Root.Tag}" />
+            <materialIcons:MaterialIcon Kind="{Binding $parent[tablet:BarNumberView].Icon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" VerticalAlignment="Center" />
             <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
         </StackPanel>
     </Button>
