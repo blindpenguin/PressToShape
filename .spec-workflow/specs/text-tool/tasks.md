@@ -174,7 +174,7 @@ Notes for every task:
 
 ## Finish
 
-- [ ] 20. Tablet layout check and device report
+- [x] 20. Tablet layout check and device report
   - Files: `.spec-workflow/specs/text-tool/device-report.md` (new), tablet view model or view fixes if the check finds problems
   - Check on the owner's tablet over `adb` (see the memory note on tablet device testing): the Text tool in the tool column, create and type with the soft keyboard, the text stays above the keyboard, leaving editing hides the keyboard, properties section by touch. Report what was checked and what could not be checked
   - _Leverage: `.spec-workflow/specs/settings-window/device-report.md` (format)_

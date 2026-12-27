@@ -168,7 +168,7 @@
   - _Requirements: all_
   - _Prompt: Implement the task for spec generators, first run spec-workflow-guide to get the workflow guide then implement the task: Role: C# and Avalonia developer | Task: Update the feature gap, add the tech decision through the steering approval, regenerate the index, run build, test and format check, check on the desktop including drag smoothness and SVG export | Restrictions: Do not commit unless asked; report what was not checked | _Leverage: .claude/rules/code-index.md | _Requirements: all | Success: Clean build, tests and format; check results reported | Instructions: set this task to [-] in tasks.md before starting, log it with log-implementation when finished, then set it to [x]_
 
-- [ ] 25. Tablet check
+- [x] 25. Tablet check
   - Files: `.spec-workflow/specs/generators/device-report.md`
   - Check over adb: menu, panel, handles by touch, performance with many copies; write the report
   - _Leverage: .spec-workflow/specs/settings-window/device-report.md_
