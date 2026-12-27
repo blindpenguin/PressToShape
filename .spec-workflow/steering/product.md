@@ -28,6 +28,7 @@ Scope is staged. The first usable version (MVP) comes first.
 ### After the MVP
 - Generators (decided 2026-12-19): an object that draws many varied copies of source shapes in a grid, circle or scatter layout, for abstract art and ornaments. It is not a parametric shape (see Out of Scope).
 - Pictures (decided 2026-12-25): raster images imported into a drawing, to look at, trace or use as part of the artwork. They can be cropped and masked; changing their pixels stays out of scope.
+- Sketch layers (decided 2026-12-27): a layer of pixels for rough drawing with a pencil, eraser and fill, to trace with shapes and paths. A reference image can lie under it. It is a working aid, left out of exports unless chosen.
 - Text, masks and clipping, boolean path operations, align and distribute, gradients, effects, an assets panel, and SVG import.
 
 ## Business Objectives
@@ -53,7 +54,7 @@ No numeric targets have been set. Proposed qualitative checks, to be refined by 
 6. **Open formats**: SVG is the interchange format. PNG, JPEG, WebP and PDF are for sharing and printing finished work.
 
 ## Out of Scope
-- Raster image editing
+- Raster image editing, except painting on sketch layers (decided 2026-12-27): no editing of imported pictures, no painting program
 - Parametric shapes such as star and spiral (decided 2026-11-16; their tools were removed)
 - Animation
 - Collaboration and multi-user editing

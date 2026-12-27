@@ -140,6 +140,8 @@ These are deliberately not decided here. Each gets evaluated in its own spec bef
 
 29. **A local crash report** (spec `crash-log`): an error that ends the app, or one of a background task, is written as a text file into the app's data folder, the five newest kept, with the home folder and the user's file names taken out by pattern. The next start tells of a crash once. Nothing is sent: the user copies, shares or opens the report. No logging package. Chosen by the owner.
 
+30. **SkiaSharp in the core** (spec `sketch-layer`): `PressToShape.Core` references SkiaSharp 3.119.4, the version Avalonia already ships, to paint the pixels of sketch layers; `PressToShape.Core.Tests` also references the Linux native assets. The rest of the core stays free of it, and Avalonia stays out of the core. Chosen by the owner.
+
 ## Known Limitations
 - `ViewLocator` uses reflection and is not trimming- or AOT-safe. This is acceptable for now. Replace it if trimming or AOT is adopted.
 - The Android app is run on a real tablet over `adb`, not on an emulator (the development machine cannot run one). `adb` can inject only one finger, so two-finger gestures, stylus use and the feel of touch sizes are checked by the owner. Portrait orientation is not a goal: the layout is made and checked for landscape.
