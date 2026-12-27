@@ -128,7 +128,7 @@ public class SelectionOverlayTests
     }
 
     [Fact]
-    public void OtherTools_GiveOutlinesOnly()
+    public void OtherTools_GiveOutlinesAndTheDraggedBoxOnly()
     {
         foreach (var tool in new[] { Tool.Rectangle, Tool.Ellipse, Tool.Pen, Tool.Zoom })
         {
@@ -138,7 +138,7 @@ public class SelectionOverlayTests
             Assert.Null(overlay.Box);
             Assert.Empty(overlay.Handles);
             Assert.Null(overlay.RotateLink);
-            Assert.Null(overlay.SelectionBox);
+            Assert.NotNull(overlay.SelectionBox);
         }
     }
 

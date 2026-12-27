@@ -7523,13 +7523,14 @@ Selection, handles, properties, clipboard and history working together through t
 
 `public class SelectionBoxOverlayTests`
 
-Source: `tests/PressToShape.App.Tests/SelectionBoxOverlayTests.cs:8-27`
+Source: `tests/PressToShape.App.Tests/SelectionBoxOverlayTests.cs:10-48`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Drag_OnEmptySpace_ShowsTheBoxUntilTheRelease(object tool)` - _(no documentation)_
+- `public void Drag_WithASelectedShape_ShowsTheBox(object tool)` - _(no documentation)_
 
 ## SelectionEditorClipboardTests (class)
 
@@ -7737,7 +7738,7 @@ _(no documentation)_
 - `public void HandleSizeStaysEightScreenPixelsAtEveryZoom()` - _(no documentation)_
 - `public void HandlesSitOnTheBoxAndTheRotateHandleIs24ScreenPixelsAboveIt()` - _(no documentation)_
 - `public void NoSelection_GivesNothing()` - _(no documentation)_
-- `public void OtherTools_GiveOutlinesOnly()` - _(no documentation)_
+- `public void OtherTools_GiveOutlinesAndTheDraggedBoxOnly()` - _(no documentation)_
 - `public void TheDraggedBox_IsMappedToScreenPixels_EvenWithoutASelection()` - _(no documentation)_
 - `public void HiddenOrLockedShapes_AndUnknownIds_GiveNothing()` - _(no documentation)_
 - `public void NullArguments_Throw()` - _(no documentation)_
@@ -8969,7 +8970,7 @@ _(no documentation)_
 
 `public class ToolGroupViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-135`
+Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-159`
 
 _(no documentation)_
 
@@ -8977,6 +8978,8 @@ _(no documentation)_
 
 - `public void New_StartsWithTheFirstToolOfTheGroup()` - _(no documentation)_
 - `public void New_WhenTheActiveToolIsAMember_ShowsItAndIsActive()` - _(no documentation)_
+- `public void SelectCurrent_OnTheActiveGroup_OpensTheFlyout()` - _(no documentation)_
+- `public void SelectCurrent_OnAnActiveSingleTool_OpensNoFlyout()` - _(no documentation)_
 - `public void SelectCurrent_MakesTheCurrentToolActive()` - _(no documentation)_
 - `public void SelectMember_SetsTheActiveToolMakesItCurrentAndClosesTheFlyout()` - _(no documentation)_
 - `public void SelectCurrent_AfterAChoiceInTheFlyout_UsesThatTool()` - _(no documentation)_

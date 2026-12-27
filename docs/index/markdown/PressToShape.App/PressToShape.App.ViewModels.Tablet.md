@@ -683,9 +683,9 @@ The compact toolbar of the tablet layout: the gallery button, the name of the dr
 
 `internal partial sealed class ToolGroupViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19-109`
+Source: `src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19-118`
 
-One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool, a long press opens a flyout with all the tools of the group. The active tool of PressToShape.App.Workspace.EditorState stays the only truth: this view model only remembers which member of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
+One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool; a long press, or a tap while the group is active, opens a flyout with all the tools of the group. The active tool of PressToShape.App.Workspace.EditorState stays the only truth: this view model only remembers which member of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
 
 **Members**
 

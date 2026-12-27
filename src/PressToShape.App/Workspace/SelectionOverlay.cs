@@ -247,7 +247,7 @@ internal sealed record SelectionOverlay(
         var radiusHandles = tool is Tool.Select or Tool.DirectSelect ? BuildRadiusHandles(shapes, zoomPercent, originX, originY, handleLayout) : [];
         if (!isSelect)
         {
-            return Empty with { Outlines = outlines, EnteredGroup = entered, RadiusHandles = radiusHandles };
+            return Empty with { Outlines = outlines, SelectionBox = box, EnteredGroup = entered, RadiusHandles = radiusHandles };
         }
 
         var frame = SelectionGeometry.FrameOf(shapes)!;
