@@ -14,6 +14,7 @@ internal sealed partial class EditorState
     // What the Pen shows only makes sense for the Pen, and the selected nodes for the node tools and an open generator copy for Select, so they go when another tool is chosen.
     partial void OnActiveToolChanged(Tool value)
     {
+        ConfirmPlacement();
         ResetPen();
         ClearNodeSelection();
         EditedCopy = CopyEndType.None;

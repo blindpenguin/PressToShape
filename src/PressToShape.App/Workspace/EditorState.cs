@@ -27,9 +27,10 @@ internal sealed partial class EditorState : ObservableObject
     /// <param name="document">The start document.</param>
     /// <param name="snapping">The grid and snap settings. Without them the state keeps its own, in memory only.</param>
     /// <param name="align">The align target setting. Without it the state keeps its own, in memory only.</param>
-    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null)
+    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null, SketchPreferences? sketch = null)
     {
         Brush = brush ?? BrushPreferences.InMemory();
+        Sketch = sketch ?? new SketchPreferences();
         Snapping = snapping ?? SnapPreferences.InMemory();
         Pen = pen ?? PenPreferences.InMemory();
         Pen = pen ?? PenPreferences.InMemory();
@@ -61,7 +62,7 @@ internal sealed partial class EditorState : ObservableObject
     [ObservableProperty] public partial bool IsDragInProgress { get; set; }
 
     /// <summary>Whether a step can be undone right now.</summary>
-    public bool CanUndo => !IsDragInProgress && History.CanUndo;
+    public bool CanUndo => !IsDragInProgress && (History.CanUndo || Placement is not null);
 
     /// <summary>Whether a step can be redone right now.</summary>
     public bool CanRedo => !IsDragInProgress && History.CanRedo;
@@ -178,6 +179,7 @@ internal sealed partial class EditorState : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(change);
 
+        ConfirmPlacement();
         var after = change(Document);
         if (ReferenceEquals(after, Document))
         {
@@ -220,6 +222,7 @@ internal sealed partial class EditorState : ObservableObject
         ArgumentNullException.ThrowIfNull(document);
 
         BrushTargetId = null;
+        DropPlacements();
         Document = document = ObjectNumbering.Apply(null, document);
 
         // A new or opened document is unrelated to the old one, so the top layer is active, as at the start.
@@ -235,6 +238,13 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Goes one step back. Does nothing if there is no step or a drag is in progress.</summary>
     public void Undo()
     {
+        // Undo of a floating picture is to drop it.
+        if (Placement is not null && !IsDragInProgress)
+        {
+            CancelPlacement();
+            return;
+        }
+
         var from = History.CurrentIndex;
         if (CanUndo && History.Undo() is { } document)
         {
@@ -245,6 +255,7 @@ internal sealed partial class EditorState : ObservableObject
     /// <summary>Goes one step forward. Does nothing if there is no step or a drag is in progress.</summary>
     public void Redo()
     {
+        DropPlacements();
         var from = History.CurrentIndex;
         if (CanRedo && History.Redo() is { } document)
         {
@@ -259,6 +270,7 @@ internal sealed partial class EditorState : ObservableObject
     public void JumpToStep(int index)
     {
         var from = History.CurrentIndex;
+        DropPlacements();
         if (!IsDragInProgress && History.JumpTo(index) is { } document)
         {
             ApplyFromHistory(document, from);
@@ -446,6 +458,12 @@ internal sealed partial class EditorState : ObservableObject
 
     private void SetSelectionCore(ImmutableArray<Guid> ids)
     {
+        // Shapes are only shown while a sketch layer is active.
+        if (IsSketchLayerActive)
+        {
+            ids = ImmutableArray<Guid>.Empty;
+        }
+
         EnterGeneratorAround(ids);
         if (ids.SequenceEqual(SelectedShapeIds))
         {
@@ -521,6 +539,7 @@ internal sealed partial class EditorState : ObservableObject
         }
 
         _layerOrder = [.. value.Layers.Select(l => l.Id)];
+        FitToolToLayer();
 
         OnPropertyChanged(nameof(ArtboardWidth));
         OnPropertyChanged(nameof(ArtboardHeight));

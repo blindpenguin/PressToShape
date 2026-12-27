@@ -54,6 +54,7 @@
                                             OriginX="{Binding OriginX}"
                                             OriginY="{Binding OriginY}"
                                             Draft="{Binding Draft}"
+                                            SketchPreview="{Binding SketchPreview}"
                                             Overlay="{Binding Overlay}"
                                             CropOverlay="{Binding CropOverlay}"
                                             PenOverlay="{Binding PenOverlay}"
@@ -114,6 +115,7 @@
             </Canvas>
             <local:SimplifyBarView DataContext="{Binding SimplifyBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
             <local:CropBarView DataContext="{Binding CropBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
+            <local:PlacementBarView DataContext="{Binding PlacementBar}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="8" />
             <!-- The ring context menu. It fills the viewport while it is open, so the canvas does not get pointer input then. -->
             <controls:RingMenuControl x:Name="RingMenu"
                                       DataContext="{Binding Ring}"

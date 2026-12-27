@@ -61,6 +61,7 @@ An sRGB color with 8 bits per channel. Alpha 255 is fully opaque.
 
 - Injected into `PressToShape.Core.Shapes.GradientStop`
 - Injected into `PressToShape.Core.Shapes.SolidPaint`
+- Injected into `PressToShape.Core.Sketching.PencilBrush`
 
 ## Corner (enum)
 

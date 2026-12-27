@@ -51,6 +51,11 @@ internal static class DocumentValidation
                 throw new ArgumentException(MixedMessage(layer.Id), nameof(Document.Layers));
             }
 
+            if (layer.Sketch is not null && !layer.Shapes.IsEmpty)
+            {
+                throw new ArgumentException($"Sketch layer {layer.Id} must not have shapes.", nameof(Document.Layers));
+            }
+
             ValidateShapes(layer.Shapes, shapeIds, layerIds, 0);
         }
 

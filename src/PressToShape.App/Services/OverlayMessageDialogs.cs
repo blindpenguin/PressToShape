@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using PressToShape.App.Localization;
 using PressToShape.App.ViewModels;
@@ -66,6 +67,14 @@ internal sealed class OverlayMessageDialogs : IMessageDialogs
         var result = await _host.ShowAsync(dialog);
 
         return (PenOnlyChoice)(result ?? dialog.CancelResult);
+    }
+
+    public async Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)
+    {
+        var dialog = MessageDialogViewModel.ForReference(_localizer, layerNames, escapeCancels: false);
+        var result = await _host.ShowAsync(dialog) ?? dialog.CancelResult;
+
+        return result < 0 ? null : result;
     }
 
     public async Task ShowErrorAsync(string message)

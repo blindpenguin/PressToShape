@@ -37,6 +37,14 @@ internal sealed partial class ObjectRowViewModel : ViewModelBase
     /// <summary>Whether the row is a layer header.</summary>
     public bool IsLayer => Type == ObjectRowType.Layer;
 
+    /// <summary>Whether the row is the header of a sketch layer.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsShapeLayer))]
+    public partial bool IsSketch { get; set; }
+
+    /// <summary>Whether the row is the header of a layer of shapes.</summary>
+    public bool IsShapeLayer => IsLayer && !IsSketch;
+
     /// <summary>Whether the row is a normal group, so it can be opened and closed.</summary>
     public bool IsGroup => Type == ObjectRowType.Group;
 

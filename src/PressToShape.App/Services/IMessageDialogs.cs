@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace PressToShape.App.Services;
@@ -25,6 +26,12 @@ internal interface IMessageDialogs
 
     /// <summary>Asks whether only the pen shall draw. Closing the question counts as no answer.</summary>
     Task<PenOnlyChoice> AskPenOnlyAsync();
+
+    /// <summary>
+    /// Asks which reference picture a merge of sketch layers keeps. The result is the index of the chosen layer, or <c>null</c> for Cancel,
+    /// which closing the question counts as.
+    /// </summary>
+    Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames);
 
     /// <summary>Shows an error message and returns when the user has dismissed it.</summary>
     Task ShowErrorAsync(string message);

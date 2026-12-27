@@ -34,6 +34,26 @@ internal abstract partial class EditorShellViewModel
 
     private bool CanImportImage() => Images.CanImport;
 
+    private async Task LoadReferenceAsync()
+    {
+        var paths = await _imageDialogs.PickImagesAsync();
+        if (paths.Count == 0)
+        {
+            return;
+        }
+
+        // A layer takes one reference, so the first file counts.
+        foreach (var path in paths.Skip(1))
+        {
+            _imageFiles.Release(path);
+        }
+
+        if (await Images.ReadReferenceAsync(Source(paths[0])) is { } picture)
+        {
+            new SketchReferenceEditor(State).Load(picture);
+        }
+    }
+
     [RelayCommand(CanExecute = nameof(CanCropImage))]
     private void CropImage() => State.BeginCrop();
 

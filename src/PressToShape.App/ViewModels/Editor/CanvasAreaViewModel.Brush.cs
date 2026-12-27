@@ -16,6 +16,9 @@ internal partial class CanvasAreaViewModel
 
     public bool IsBrushTool => _state.ActiveTool == Tool.Brush;
 
+    /// <summary>Whether the active tool draws lines, so that a quick second press starts another line and is no double-click.</summary>
+    public bool IsStrokeTool => IsBrushTool || _state.IsSketchLayerActive;
+
     /// <summary>The ring that stands for the pointer of the Brush, or <c>null</c> when the pointer is something else.</summary>
     public ScreenBrushRing? BrushRing =>
         _brushPointer is var (x, y) && CursorType == CanvasCursorType.Hidden ? new ScreenBrushRing(x, y, BrushDiameter) : null;

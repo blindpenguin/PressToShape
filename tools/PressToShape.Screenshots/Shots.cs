@@ -34,6 +34,7 @@ internal static class Shots
             shell.State.ApplyWidthPreset(WidthPresetType.Nib, 45);
             shell.State.SelectedWidthPoint = new WidthPointRef(shell.State.SelectedShapeIds[0], 0, 1);
         }),
+        new("sketching", "landscape.p2s", Sketch),
         new("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
         new("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),
         new("booleans-live-shape", "landscape.p2s", Select("Cloud")),
@@ -60,6 +61,40 @@ internal static class Shots
             shell.State.SetCropFrame(new ImageCrop(0.15, 0.1, 0.9, 0.85));
         }),
     ];
+
+    // A few pencil lines on a sketch layer: a house with a roof, drawn by hand.
+    private static void Sketch(DesktopShellViewModel shell)
+    {
+        var state = shell.State;
+        new LayerEditor(state, LocalizationHost.Localizer).AddSketch();
+        foreach (var layer in state.Document.Layers.Where(layer => layer.Sketch is null).ToList())
+        {
+            state.Edit(HistoryStepType.ChangeLayerOpacity, document => document.SetLayerOpacity(layer.Id, 0.15));
+        }
+
+        state.ActiveTool = Tool.Pencil;
+        state.Sketch.PencilSize = 12;
+        var interaction = new CanvasInteraction(state);
+        foreach (var line in new (double X, double Y)[][]
+        {
+            [(300, 520), (305, 320), (520, 300), (530, 515), (300, 520)],
+            [(270, 340), (410, 190), (560, 315)],
+            [(380, 515), (385, 420), (445, 415), (450, 510)],
+        })
+        {
+            interaction.PointerPressed(line[0].X, line[0].Y);
+            // Many points along each side, as a hand gives them, so that the corners stay.
+            foreach (var (from, to) in line.Zip(line.Skip(1)))
+            {
+                for (var step = 1; step <= 40; step++)
+                {
+                    interaction.PointerMoved(from.X + (to.X - from.X) * step / 40, from.Y + (to.Y - from.Y) * step / 40);
+                }
+            }
+
+            interaction.PointerReleased(line[^1].X, line[^1].Y);
+        }
+    }
 
     private static ExportWindow ExportDialog(DesktopShellViewModel shell) => new ExportWindow
     {

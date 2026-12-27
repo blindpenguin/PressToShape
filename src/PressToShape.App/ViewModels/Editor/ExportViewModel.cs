@@ -100,6 +100,11 @@ internal sealed partial class ExportViewModel : LocalizedViewModel
 
     [ObservableProperty] public partial bool Transparent { get; set; }
 
+    /// <summary>Whether the sketch layers are exported too. Off each time, so that a sketch does not slip into a file.</summary>
+    [ObservableProperty] public partial bool IncludeSketches { get; set; }
+
+    public bool ShowsIncludeSketches => _document.Layers.Any(layer => layer.Sketch is not null && layer.IsVisible);
+
     /// <summary>From 1 to 100. A double, because a slider sets it.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(QualityText))]
@@ -139,7 +144,7 @@ internal sealed partial class ExportViewModel : LocalizedViewModel
     public int Height => Pixels(_document.ArtboardHeight);
 
     /// <summary>What Export would write.</summary>
-    public ExportOptions Options => new(Format, Width, Height, Transparent && ShowsTransparent, Percent);
+    public ExportOptions Options => new(Format, Width, Height, Transparent && ShowsTransparent, Percent, IncludeSketches);
 
     /// <summary>The preview that is being made, for tests.</summary>
     internal Task Preview { get; private set; } = Task.CompletedTask;
@@ -155,6 +160,8 @@ internal sealed partial class ExportViewModel : LocalizedViewModel
     partial void OnFormatIndexChanged(int value) => Update();
 
     partial void OnTransparentChanged(bool value) => Update();
+
+    partial void OnIncludeSketchesChanged(bool value) => Update();
 
     partial void OnQualityChanged(double value) => Update();
 

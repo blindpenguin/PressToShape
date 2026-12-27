@@ -69,8 +69,9 @@ The outline pieces of a path with a changing width.
 - `public IReadOnlyList<ScreenWidthPoint>? WidthPoints { get; set; }` - _(no documentation)_
 - `public IBrush? ImagePlaceholderBrush { get; set; }` - _(no documentation)_
 - `public StyledProperty<Document?> DocumentProperty` - _(no documentation)_
-- `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
+- `public StyledProperty<SketchPreview?> SketchPreviewProperty` - _(no documentation)_
 - `public void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1)` - Draws the shapes of a scene, and nothing of the editor, into a context whose pixels are the screen pixels of the scene. Unlike the canvas it throws if something cannot be drawn.
+- `public StyledProperty<double> ZoomPercentProperty` - Zoom in percent. 100 means one document unit per screen pixel.
 - `public StyledProperty<double> OriginXProperty` - Position of the artboard's left edge in this control, in screen pixels.
 - `public StyledProperty<double> OriginYProperty` - Position of the artboard's top edge in this control, in screen pixels.
 - `public StyledProperty<ScreenShape?> DraftProperty` - The shape that is being drawn, in screen space. It is not part of the document.
@@ -114,6 +115,7 @@ The outline pieces of a path with a changing width.
 - `public LiveShapeResults? LiveResults { get; set; }` - _(no documentation)_
 - `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
 - `public Document? Document { get; set; }` - _(no documentation)_
+- `public SketchPreview? SketchPreview { get; set; }` - The pixels of a sketch layer while a stroke is drawn on it.
 - `public double ZoomPercent { get; set; }` - _(no documentation)_
 - `public double OriginX { get; set; }` - _(no documentation)_
 - `public double OriginY { get; set; }` - _(no documentation)_
@@ -367,6 +369,19 @@ A horizontal or vertical ruler. It asks PressToShape.App.Workspace.RulerTicks fo
 - `public double ZoomPercent { get; set; }` - _(no documentation)_
 - `public double OriginPx { get; set; }` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
+
+## SketchRenderer (class)
+
+`internal static class SketchRenderer`
+
+Source: `src/PressToShape.App/Controls/SketchRenderer.cs:14-108`
+
+Draws the pixels of a sketch layer, on the canvas and in exported pictures.
+
+**Members**
+
+- `public void Draw(DrawingContext context, ScreenSketch sketch)` - _(no documentation)_
+- `public void Paint(SKCanvas canvas, ScreenSketch sketch, double opacity)` - Draws the tiles that reach the canvas, cut to the artboard.
 
 ## StrokeStyleIcon (class)
 

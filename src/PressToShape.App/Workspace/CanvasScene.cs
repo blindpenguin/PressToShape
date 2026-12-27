@@ -5,8 +5,22 @@ using System.Linq;
 using PressToShape.Core.Documents;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.App.Workspace;
+
+/// <summary>What of the sketch layers a scene holds.</summary>
+internal enum SketchParts
+{
+    /// <summary>Nothing: sketch layers are left out.</summary>
+    None,
+
+    /// <summary>What is drawn, without the reference pictures.</summary>
+    Drawing,
+
+    /// <summary>What is drawn and the reference pictures below it.</summary>
+    All,
+}
 
 /// <summary>
 /// Turns a document into the shapes to draw on the canvas, so the drawing control needs no geometry rules.
@@ -26,19 +40,41 @@ internal static partial class CanvasScene
     /// <param name="hiddenShapeId">A shape that is left out because a draft takes its place, for example a path that is being continued, or a text that is being edited. <c>null</c> leaves nothing out.</param>
     /// <param name="measurer">Lays out the texts. Without one, texts have no lines and nothing of them is drawn.</param>
     /// <param name="liveResults">Gives the path of each live shape, which is drawn as one shape without its children. Without it the result is computed on the spot.</param>
-    public static IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null)
+    /// <param name="sketches">What of the sketch layers is drawn.</param>
+    /// <param name="preview">The pixels of a layer on which a stroke is being drawn.</param>
+    public static IReadOnlyList<ScreenShape> Build(Document document, double zoomPercent, double originX, double originY, Guid? enteredGroupId = null, Guid? hiddenShapeId = null, ITextMeasurer? measurer = null, LiveShapeResults? liveResults = null, SketchParts sketches = SketchParts.All, SketchPreview? preview = null)
     {
         ArgumentNullException.ThrowIfNull(document);
 
         var shapes = new List<ScreenShape>();
         foreach (var layer in document.Layers)
         {
-            if (!layer.IsVisible)
+            if (!layer.IsVisible || (layer.Sketch is not null && sketches == SketchParts.None))
             {
                 continue;
             }
 
             var first = shapes.Count;
+            if (layer.Sketch is { } sketch)
+            {
+                // The reference lies below what is drawn over it.
+                if (sketches == SketchParts.All && sketch.Reference is { IsVisible: true } reference)
+                {
+                    shapes.Add(BuildShape(reference, zoomPercent, originX, originY, measurer) with { IsDimmed = enteredGroupId is not null });
+                }
+
+                var shown = preview?.LayerId == layer.Id ? preview : null;
+                var pixels = BuildSketch(shown?.Raster ?? sketch.Raster, document, zoomPercent, originX, originY);
+                if (shown?.Floating is { } floating)
+                {
+                    var scale = zoomPercent / 100;
+                    var box = new ScreenFloating(floating.Picture, originX + floating.X * scale, originY + floating.Y * scale, floating.Width * scale, floating.Height * scale, floating.Rotation);
+                    pixels = pixels with { Sketch = pixels.Sketch! with { Floating = box } };
+                }
+
+                shapes.Add(pixels with { IsDimmed = enteredGroupId is not null });
+            }
+
             AddShapes(layer.Shapes, shapes, zoomPercent, originX, originY, dimmed: enteredGroupId is not null, enteredGroupId, hiddenShapeId, measurer, liveResults);
             if (layer.Opacity < 1)
             {
@@ -47,6 +83,17 @@ internal static partial class CanvasScene
         }
 
         return shapes;
+    }
+
+    private static ScreenShape BuildSketch(SketchRaster raster, Document document, double zoomPercent, double originX, double originY)
+    {
+        var scale = zoomPercent / 100;
+        var width = document.ArtboardWidth * scale;
+        var height = document.ArtboardHeight * scale;
+        return new ScreenShape(ScreenShapeType.Sketch, originX, originY, width, height, Fill: null, Stroke: null, StrokeWidth: 0, Opacity: 1)
+        {
+            Sketch = new ScreenSketch(raster, originX + raster.Left * scale, originY + raster.Top * scale, raster.UnitsPerPixel * scale, originX, originY, width, height),
+        };
     }
 
     // The shapes from this index on are one faded layer of the document.

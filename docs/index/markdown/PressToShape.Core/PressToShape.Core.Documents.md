@@ -82,7 +82,7 @@ The built-in palette: greys, and a light and a dark shade of the main hues.
 
 `public sealed record Document : IEquatable<Document>`
 
-Source: `src/PressToShape.Core/Documents/Document.cs:14-530`
+Source: `src/PressToShape.Core/Documents/Document.cs:14-549`
 
 A drawing: an artboard and a stack of layers. Immutable: every edit method returns a new document and leaves this one unchanged. Unchanged layers are shared between the two. A document always has at least one layer.
 
@@ -110,8 +110,9 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 - `public Document MoveLayerAbove(Guid layerId, Guid targetId)` - Returns a document in which the layer is directly above targetId. Returns this document if it is there already.
 - `public Document DuplicateLayer(Guid layerId, Guid newLayerId, string name, Func<Guid> newShapeId)` - Returns a document with a copy of the layer directly above it: same flags, a copy of every shape and group below it, and new ids for the copy and everything in it.
 - `public Document SetLayerOpacity(Guid layerId, double opacity)` - Gives the layer an opacity from 0 to 1. Returns this document if it has it already.
-- `public Document MergeLayerDown(Guid layerId)` - Returns a document in which the layer's shapes are on top of the layer below and the layer is gone. The lower layer keeps its id, name and flags.
-- `public Document MergeVisibleLayers()` - Merges each run of neighboring layers that are visible and not locked. Returns this document if there is none.
+- `public Document MergeLayerDown(Guid layerId, Guid? referenceLayerId = null)` - Returns a document in which the layer's shapes are on top of the layer below and the layer is gone. The lower layer keeps its id, name and flags.
+- `public Document MergeVisibleLayers(IReadOnlySet<Guid>? referenceLayerIds = null)` - Merges each run of neighboring layers that are visible, not locked and of one type. Returns this document if there is none. For a run of sketch layers with several reference pictures, referenceLayerIds names the one to keep.
+- `public IReadOnlyList<ImmutableArray<Layer>> MergeableLayerRuns()` - The runs of layers that PressToShape.Core.Documents.Document.MergeVisibleLayers would merge.
 - `public Document MoveShapesToLayer(IReadOnlySet<Guid> ids, Guid layerId)` - Returns a document in which the shapes, nested ones included, are top-level shapes at the top of the layer, in their old document order. A group that loses its last child goes with it. Returns this document if ids is empty.
 - `public Document RemoveLayer(Guid layerId)` - Returns a document without the layer and its shapes.
 - `public Document UpdateLayer(Guid layerId, Func<Layer, Layer> change)` - Returns a document in which the layer is replaced by the result of change.
@@ -148,7 +149,7 @@ A drawing: an artboard and a stack of layers. Immutable: every edit method retur
 
 `internal static class DocumentValidation`
 
-Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:11-249`
+Source: `src/PressToShape.Core/Documents/DocumentValidation.cs:11-254`
 
 The rules a document's layers must follow. A broken value never becomes a document.
 
@@ -258,7 +259,7 @@ The commands on images. The result is a new document, the input is never changed
 
 `public sealed record Layer : IEquatable<Layer>`
 
-Source: `src/PressToShape.Core/Documents/Layer.cs:11-55`
+Source: `src/PressToShape.Core/Documents/Layer.cs:12-59`
 
 A named group of shapes that can be hidden or locked. Immutable: change it with with. Records compare PressToShape.Core.Documents.Layer.Shapes by reference, not by content.
 
@@ -269,6 +270,7 @@ A named group of shapes that can be hidden or locked. Immutable: change it with 
 - `public bool IsVisible { get; init; }` - Whether the layer is shown. Hidden layers are not hit by PressToShape.Core.Documents.Document.HitTest.
 - `public bool IsLocked { get; init; }` - Whether the layer is locked. Tools decide what a lock means, the model still reports hits.
 - `public double Opacity { get; init; }` - Opacity from 0 (invisible) to 1 (opaque). The layer fades as one picture, so its shapes do not show through each other.
+- `public SketchContent? Sketch { get; init; }` - The pixels of a sketch layer, or null for a layer of shapes. A document rejects a sketch layer with shapes.
 - `public ImmutableArray<Shape> Shapes { get; init; }` - The shapes in stacking order, bottom first. Never the uninitialized default array.
 
 **Relationships**
@@ -280,7 +282,7 @@ A named group of shapes that can be hidden or locked. Immutable: change it with 
 
 `internal static class LayerOperations`
 
-Source: `src/PressToShape.Core/Documents/LayerOperations.cs:10-238`
+Source: `src/PressToShape.Core/Documents/LayerOperations.cs:11-297`
 
 Changes to the list of layers of a document: insert, reorder and fade. Layers are listed bottom first.
 
@@ -291,9 +293,9 @@ Changes to the list of layers of a document: insert, reorder and fade. Layers ar
 - `public Document MoveAbove(Document document, Guid layerId, Guid targetId)` - Puts the layer directly above the target layer. Returns the same document if it is there already.
 - `public Document SetOpacity(Document document, Guid layerId, double opacity)` - Gives the layer this opacity. Returns the same document if it has it already.
 - `public Document Duplicate(Document document, Guid layerId, Guid newLayerId, string name, Func<Guid> newShapeId)` - Inserts a copy of the layer directly above it, with the same flags and a copy of every shape below it. The copy, and each shape and group in it, gets a new id.
-- `public Document MergeDown(Document document, Guid layerId)` - Moves the shapes of the layer onto the top of the layer below and removes the layer. The lower layer keeps its id, name and flags. The opacity of a faded layer goes into its shapes (see PressToShape.Core.Documents.LayerOperations.Faded), and the merged layer is opaque.
-- `public Document MergeVisible(Document document)` - Merges every run of two or more neighboring layers that are visible and not locked into one layer, as PressToShape.Core.Documents.LayerOperations.MergeDown does. Hidden and locked layers stay, and the stacking order does not change. Returns the same document if there is no such run.
-- `public bool IsOpen(Layer layer)` - Whether a layer can take part in a merge: it is visible and not locked.
+- `public Document MergeDown(Document document, Guid layerId, Guid? referenceLayerId = null)` - Merges the layer into the layer below and removes it. The lower layer keeps its id, name and flags, and the merged layer is opaque. Shapes go on top of the lower ones and take the opacity of their layer (see PressToShape.Core.Documents.LayerOperations.Faded). The pixels of two sketch layers are drawn over each other, each at its opacity.
+- `public IReadOnlyList<ImmutableArray<Layer>> MergeRuns(Document document)` - The layers that PressToShape.Core.Documents.LayerOperations.MergeVisible would join, lowest run first: two or more neighbors that are visible, not locked and all sketch layers or all layers of shapes.
+- `public Document MergeVisible(Document document, IReadOnlySet<Guid>? referenceLayerIds = null)` - Merges every run of PressToShape.Core.Documents.LayerOperations.MergeRuns into one layer, as PressToShape.Core.Documents.LayerOperations.MergeDown does. Other layers stay, and the stacking order does not change. Returns the same document if there is no run.
 - `public Document MoveShapesToLayer(Document document, IReadOnlySet<Guid> ids, Guid layerId)` - Moves the shapes onto the top of the layer. Shapes inside groups leave their group, and a group that loses its last child goes with it. The shapes keep their order in the document: lower layers first, then stack order. A shape and its own group move together.
 
 ## LiveShapeOperations (class)

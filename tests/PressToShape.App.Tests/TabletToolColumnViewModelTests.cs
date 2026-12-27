@@ -19,7 +19,7 @@ public class TabletToolColumnViewModelTests
     {
         var column = Make(out _);
 
-        var firstTools = column.Groups.Select(g => g.Members[0].Definition.Tool).ToArray();
+        var firstTools = column.VisibleGroups.Select(g => g.Members[0].Definition.Tool).ToArray();
 
         Assert.Equal([Tool.Select, Tool.Pen, Tool.Text, Tool.Rectangle, Tool.Eyedropper, Tool.Hand], firstTools);
     }
@@ -62,11 +62,11 @@ public class TabletToolColumnViewModelTests
     public void CloseFlyouts_ClosesTheOpenOne()
     {
         var column = Make(out _);
-        column.Groups[5].OpenFlyoutCommand.Execute(null);
+        column.VisibleGroups[5].OpenFlyoutCommand.Execute(null);
 
         column.CloseFlyouts();
 
         Assert.False(column.HasOpenFlyout);
-        Assert.False(column.Groups[5].IsFlyoutOpen);
+        Assert.False(column.VisibleGroups[5].IsFlyoutOpen);
     }
 }

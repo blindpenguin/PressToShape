@@ -71,8 +71,9 @@ graph LR
   the oldest steps are dropped; the last step is always kept.
 - `ProjectFile`: format version 5 for every saved file; 1, 2 and 4 still open. A layer gets `opacity`, and `sketch`
   (origin, scale, tile list, reference). Tiles are entries `sketch/<layer id>/<x>_<y>` with raw pixels, deflated; the
-  compressed bytes are cached on the tile, so autosave packs only new tiles. The file limit stays 64 MB; unpacked
-  tiles have their own limit of 512 MB, and the entry limit rises to 40,000.
+  compressed bytes are cached on the tile, so autosave packs only new tiles. The file limit rises from 64 MB to
+  512 MB; unpacked tiles have their own limit of 512 MB, and the entry limit rises to 40,000. Saving (Save, Save As,
+  autosave, gallery, recovery copy) refuses a drawing that is over a limit and could not be opened again.
 - `SvgExport`: a layer with opacity becomes a `<g opacity>`. With sketches included, a sketch layer becomes an
   `<image>` with a PNG data URI.
 
@@ -104,8 +105,8 @@ SketchTile     128 x 128 x 4 bytes, immutable
 
 | Case | Handling | User sees |
 |---|---|---|
-| Damaged or missing tile | The tile is empty | The existing "parts are missing" notice on open |
-| Drawing over the size limits | Not written, old file stays | The existing "too large" message |
+| Damaged or missing tile | The tile is empty | New message on open: "Parts of a sketch could not be read and are empty." |
+| Drawing over the size limits | Not written, old file stays | The "Could not save" message, saying that the drawing is too large |
 | Not enough memory for a fill or merge | Caught around the operation, document unchanged | A message |
 | Tool on a hidden or locked sketch layer | Nothing happens | As with other tools |
 

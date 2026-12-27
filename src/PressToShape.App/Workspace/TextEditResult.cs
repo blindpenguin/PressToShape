@@ -27,7 +27,7 @@ internal static class TextEditResult
 
         return session.Outcome switch
         {
-            TextEditOutcome.Create when document.Layers.FirstOrDefault(l => l.Id == activeLayerId) is { IsVisible: true, IsLocked: false } =>
+            TextEditOutcome.Create when document.Layers.FirstOrDefault(l => l.Id == activeLayerId) is { IsVisible: true, IsLocked: false, Sketch: null } =>
                 WithMeasuredBox(TextOperations.Create(document, activeLayerId, text)),
             TextEditOutcome.Update => WithMeasuredBox(Restyled(TextOperations.SetText(document, text.Id, text.Text), session)),
             TextEditOutcome.Delete => document.RemoveShapes(new HashSet<Guid> { text.Id }),
@@ -47,7 +47,7 @@ internal static class TextEditResult
     {
         ArgumentNullException.ThrowIfNull(state);
 
-        var document = state.History.Current;
+        var document = state.WithPlacement(state.History.Current);
         return state.TextEdit is { } session ? Apply(document, session, state.ActiveLayerId, measurer) : document;
     }
 }

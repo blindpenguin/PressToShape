@@ -68,7 +68,29 @@ internal sealed class LayerDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? Opacity { get; set; }
 
+    // Written only for a sketch layer.
+    [JsonPropertyName("sketch")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public SketchDto? Sketch { get; set; }
+
     [JsonPropertyName("shapes")] public List<ShapeDto?>? Shapes { get; set; }
+}
+
+internal sealed class SketchDto
+{
+    [JsonPropertyName("left")] public double? Left { get; set; }
+
+    [JsonPropertyName("top")] public double? Top { get; set; }
+
+    // The width of a pixel in document units.
+    [JsonPropertyName("scale")] public double? Scale { get; set; }
+
+    // Column and row of each tile that has an entry.
+    [JsonPropertyName("tiles")] public List<int[]?>? Tiles { get; set; }
+
+    [JsonPropertyName("reference")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ShapeDto? Reference { get; set; }
 }
 
 internal sealed class ShapeDto

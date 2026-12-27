@@ -77,7 +77,7 @@ public class ProjectFileContainerTests
     [Fact]
     public void Read_TooManyEntries_IsTooLarge()
     {
-        var entries = Enumerable.Range(0, 10_001).Select(i => ($"{i}", Array.Empty<byte>())).ToArray();
+        var entries = Enumerable.Range(0, 40_001).Select(i => ($"{i}", Array.Empty<byte>())).ToArray();
 
         Assert.Equal(ProjectFileError.TooLarge, ProjectFile.Read(ProjectFileContent.Pack(entries)).Error);
     }

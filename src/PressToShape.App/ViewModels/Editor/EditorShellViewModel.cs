@@ -50,7 +50,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings), new PenPreferences(services.Settings));
+        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings), new PenPreferences(services.Settings), new SketchPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
@@ -86,7 +86,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Generators = new GeneratorEditor(State, services.Messages, localizer);
         Mirrors = new MirrorEditor(State, services.Messages, localizer);
         Masks = new MaskEditor(State, services.Messages, localizer);
-        LayerEditing = new LayerEditor(State, localizer);
+        LayerEditing = new LayerEditor(State, localizer, messages: services.Messages);
         Images = new ImageImport(State, services.PictureImporter ?? new PictureImporter(), services.Messages, localizer);
         _imageFiles = services.Files;
         _imageDialogs = services.Dialogs;
@@ -211,6 +211,9 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _session.PropertyChanged += (_, _) => NotifyDocumentNameChanged();
         State.PropertyChanged += OnStateHistoryAvailabilityChanged;
         State.Clipboard.Changed += OnObjectsCopied;
+        State.FillFailed += (_, _) => _ = services.Messages.ShowErrorAsync(localizer.T("There is not enough memory to fill this area."));
+        State.ShapesRefused += (_, _) => _ = services.Messages.ShowErrorAsync(localizer.T("A sketch layer holds no shapes. Select another layer first."));
+        State.ReferenceRequested += (_, _) => _ = LoadReferenceAsync();
         localizer.LanguageChanged += (_, _) => NotifyDocumentNameChanged();
     }
 

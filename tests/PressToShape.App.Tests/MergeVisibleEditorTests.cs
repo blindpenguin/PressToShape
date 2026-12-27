@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -9,7 +10,7 @@ namespace PressToShape.App.Tests;
 public class MergeVisibleEditorTests
 {
     [Fact]
-    public void MergeVisible_ActiveLayerMergedAway_ActivatesTheLayerThatTookItsPlace_AsOneStep()
+    public async Task MergeVisible_ActiveLayerMergedAway_ActivatesTheLayerThatTookItsPlace_AsOneStep()
     {
         var document = Document.Create("hidden");
         document = document.UpdateLayer(document.Layers[0].Id, layer => layer with { IsVisible = false })
@@ -18,7 +19,7 @@ public class MergeVisibleEditorTests
         var state = new EditorState(document);
         var editor = new LayerEditor(state, FakeLocalizer.Create());
 
-        editor.MergeVisible();
+        await editor.MergeVisibleAsync();
 
         Assert.Equal(["hidden", "low"], state.Document.Layers.Select(layer => layer.Name));
         Assert.Equal(state.Document.Layers[1].Id, state.ActiveLayerId);

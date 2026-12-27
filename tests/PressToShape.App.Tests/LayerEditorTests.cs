@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -301,14 +302,14 @@ public class LayerEditorTests
     }
 
     [Fact]
-    public void MergeDown_ActiveLayer_MovesShapesToLowerLayerAndActivatesIt()
+    public async Task MergeDown_ActiveLayer_MovesShapesToLowerLayerAndActivatesIt()
     {
         var f = Create();
         Activate(f.State, 1);
         f.State.SetSelection([f.C.Id]);
         var steps = f.State.History.Steps.Count;
 
-        f.Editor.MergeDown();
+        await f.Editor.MergeDownAsync();
 
         Assert.Equal("Layer 1,Layer 3", Names(f.State));
         Assert.Equal("Layer 1", ActiveName(f.State));
@@ -319,12 +320,12 @@ public class LayerEditorTests
     }
 
     [Fact]
-    public void MergeDown_Undo_RestoresBothLayers()
+    public async Task MergeDown_Undo_RestoresBothLayers()
     {
         var f = Create();
         Activate(f.State, 1);
 
-        f.Editor.MergeDown();
+        await f.Editor.MergeDownAsync();
         f.State.Undo();
 
         Assert.Equal("Layer 1,Layer 2,Layer 3", Names(f.State));

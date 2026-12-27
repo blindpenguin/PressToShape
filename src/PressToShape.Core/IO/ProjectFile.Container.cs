@@ -14,7 +14,7 @@ public static partial class ProjectFile
 {
     private const string DrawingEntry = "drawing.json";
     private const string PictureFolder = "pictures/";
-    private const int MaxEntries = 10_000;
+    private const int MaxEntries = 40_000;
 
     // Every entry has the same time, so that the same drawing gives the same bytes.
     private static readonly DateTimeOffset EntryTime = new(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
@@ -30,7 +30,7 @@ public static partial class ProjectFile
         _ => ".webp",
     };
 
-    private static byte[] Pack(byte[] drawing, IReadOnlyList<PictureData> pictures)
+    private static byte[] Pack(byte[] drawing, IReadOnlyList<PictureData> pictures, IReadOnlyList<(string Name, byte[] Content)> tiles)
     {
         using var stream = new MemoryStream();
         using (var archive = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true))
@@ -40,6 +40,12 @@ public static partial class ProjectFile
             {
                 // A picture file is compressed already.
                 Add(archive, EntryOf(picture.Hash, picture.Format), picture.Bytes.AsSpan(), CompressionLevel.NoCompression);
+            }
+
+            foreach (var (name, content) in tiles)
+            {
+                // Deflated already.
+                Add(archive, name, content, CompressionLevel.NoCompression);
             }
         }
 
@@ -125,7 +131,12 @@ public static partial class ProjectFile
                 pictures[id] = picture;
             }
 
-            return TryBuild(file, pictures);
+            if (ReadTiles(archive, file) is not { } tiles)
+            {
+                return ProjectFileResult.Failure(ProjectFileError.TooLarge, $"The sketches unpack to more than {MaxSketchBytes} bytes.");
+            }
+
+            return TryBuild(file, pictures, tiles);
         }
         catch (Exception ex) when (ex is InvalidDataException or IOException or NotSupportedException or ArgumentException)
         {

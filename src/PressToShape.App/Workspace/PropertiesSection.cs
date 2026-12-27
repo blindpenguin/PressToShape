@@ -27,4 +27,7 @@ internal enum PropertiesSection
 
     /// <summary>The mode, width, smoothing and switches of the Brush.</summary>
     Brush = 512,
+
+    /// <summary>The color and size of the sketch tools.</summary>
+    Sketch = 1024,
 }

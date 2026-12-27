@@ -15,7 +15,8 @@ internal enum ExportFormat
 /// <param name="Height">The height of a picture in pixels.</param>
 /// <param name="Transparent">Whether the background is left empty instead of white. JPEG is always white.</param>
 /// <param name="Quality">From 1 to 100, for JPEG and WebP.</param>
-internal sealed record ExportOptions(ExportFormat Format, int Width, int Height, bool Transparent, int Quality);
+/// <param name="IncludeSketches">Whether the visible sketch layers are exported too. Their reference pictures never are.</param>
+internal sealed record ExportOptions(ExportFormat Format, int Width, int Height, bool Transparent, int Quality, bool IncludeSketches = false);
 
 /// <summary>What the formats differ in.</summary>
 internal static class ExportFormats

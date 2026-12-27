@@ -6,14 +6,15 @@ Project: PressToShape.Core
 
 `public sealed class DocumentHistory`
 
-Source: `src/PressToShape.Core/History/DocumentHistory.cs:11-133`
+Source: `src/PressToShape.Core/History/DocumentHistory.cs:14-181`
 
-The undo and redo history of a document, kept as snapshots. Documents are immutable and share unchanged layers, so a snapshot costs little. At most PressToShape.Core.History.DocumentHistory.MaxSteps + 1 documents are kept.
+The undo and redo history of a document, kept as snapshots. Documents are immutable and share unchanged layers, so a snapshot costs little. At most PressToShape.Core.History.DocumentHistory.MaxSteps + 1 documents are kept. The pixels of sketches are the exception, so old steps are also dropped when the tiles of all kept documents take more than a budget.
 
 **Members**
 
 - `public int DefaultMaxSteps` - The number of steps that can be undone when nothing else is given.
-- `public DocumentHistory(Document start, int maxSteps = 100)` - Creates a history that starts at the given document.
+- `public long DefaultSketchBudget` - The most bytes the sketch tiles of all kept documents take when nothing else is given.
+- `public DocumentHistory(Document start, int maxSteps = 100, long sketchBudget = 268435456)` - Creates a history that starts at the given document.
 - `public int MaxSteps { get; }` - The most steps that are kept.
 - `public Document Current { get; }` - The document at the current position.
 - `public int CurrentIndex { get; private set; }` - The current position: 0 is the start state, k is the state after the k-th kept step.
@@ -35,7 +36,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-366`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-390`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -148,6 +149,14 @@ What a step of the history did. The app turns each value into a translated name.
 - `public MakeClipGroup` - A clip group was made from shapes.
 - `public ChangeGradient` - The stops or the direction of a gradient were changed.
 - `public DrawBrush` - A stroke was drawn with the brush.
+- `public DrawSketch` - A line was drawn with the pencil on a sketch layer.
+- `public EraseSketch` - Pixels of a sketch layer were erased.
+- `public FillSketch` - An area of a sketch layer was filled with color.
+- `public MoveSketchSelection` - A part of a sketch was moved, resized or turned.
+- `public DeleteSketchSelection` - A part of a sketch was deleted.
+- `public SetReference` - A reference picture of a sketch layer was loaded or placed again.
+- `public RemoveReference` - A reference picture of a sketch layer was removed.
+- `public FadeReference` - A reference picture of a sketch layer was faded.
 - `public ChangeArtboardSize` - The size of the artboard was changed.
 - `public ChangeStrokeDash` - The dashes of strokes were changed.
 - `public StrokeToPath` - _(no documentation)_

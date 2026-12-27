@@ -13,6 +13,10 @@ internal static class ToolGroups
         new([Tool.Text]),
         new([Tool.Rectangle, Tool.Ellipse]),
         new([Tool.Eyedropper, Tool.Gradient]),
+        new([Tool.Pencil]),
+        new([Tool.SketchEraser]),
+        new([Tool.Fill]),
+        new([Tool.Lasso]),
         new([Tool.Hand, Tool.Zoom]),
     ];
 

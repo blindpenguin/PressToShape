@@ -104,10 +104,23 @@ public sealed record Document
 
         return resized with
         {
-            Layers = [.. _layers.Select(layer => layer with { Shapes = [.. layer.Shapes.Select(shape => ShapeTree.Translate(shape, dx, dy))] })],
+            Layers = [.. _layers.Select(layer => Translated(layer, dx, dy))],
             Guides = [.. _guides.Select(guide => guide with { Position = guide.Position + (guide.Orientation == GuideOrientation.Vertical ? dx : dy) })],
         };
     }
+
+    // The shapes of the layer, and of a sketch layer the pixels and the reference, so that nothing is cut off or resampled.
+    private static Layer Translated(Layer layer, double dx, double dy) => layer with
+    {
+        Shapes = [.. layer.Shapes.Select(shape => ShapeTree.Translate(shape, dx, dy))],
+        Sketch = layer.Sketch is { } sketch
+            ? sketch with
+            {
+                Raster = sketch.Raster.Moved(dx, dy),
+                Reference = sketch.Reference is { } reference ? (ImageShape)ShapeTree.Translate(reference, dx, dy) : null,
+            }
+            : null,
+    };
 
     /// <summary>Returns a document with the guide added at the end.</summary>
     /// <exception cref="ArgumentException">A guide with this id exists already.</exception>
@@ -233,10 +246,16 @@ public sealed record Document
     /// </summary>
     /// <exception cref="KeyNotFoundException">No layer has this id.</exception>
     /// <exception cref="InvalidOperationException">The layer is the bottom layer.</exception>
-    public Document MergeLayerDown(Guid layerId) => LayerOperations.MergeDown(this, layerId);
+    public Document MergeLayerDown(Guid layerId, Guid? referenceLayerId = null) => LayerOperations.MergeDown(this, layerId, referenceLayerId);
 
-    /// <summary>Merges each run of neighboring layers that are visible and not locked. Returns this document if there is none.</summary>
-    public Document MergeVisibleLayers() => LayerOperations.MergeVisible(this);
+    /// <summary>
+    /// Merges each run of neighboring layers that are visible, not locked and of one type. Returns this document if there is none. For
+    /// a run of sketch layers with several reference pictures, <paramref name="referenceLayerIds"/> names the one to keep.
+    /// </summary>
+    public Document MergeVisibleLayers(IReadOnlySet<Guid>? referenceLayerIds = null) => LayerOperations.MergeVisible(this, referenceLayerIds);
+
+    /// <summary>The runs of layers that <see cref="MergeVisibleLayers"/> would merge.</summary>
+    public IReadOnlyList<ImmutableArray<Layer>> MergeableLayerRuns() => LayerOperations.MergeRuns(this);
 
     /// <summary>
     /// Returns a document in which the shapes, nested ones included, are top-level shapes at the top of the layer, in their old document

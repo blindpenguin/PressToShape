@@ -54,6 +54,19 @@ public partial class LayersView : UserControl
                 List?.PreviewOpacity(value);
             }
         };
+
+        ReferenceOpacitySlider.AddHandler(PointerPressedEvent, (_, _) => List?.BeginReferenceDrag(), RoutingStrategies.Tunnel, handledEventsToo: true);
+        ReferenceOpacitySlider.AddHandler(PointerReleasedEvent, (_, _) => List?.EndReferenceDrag(), RoutingStrategies.Bubble, handledEventsToo: true);
+        ReferenceOpacitySlider.PointerCaptureLost += (_, _) => List?.EndReferenceDrag();
+        ReferenceOpacitySlider.KeyDown += (_, _) => List?.BeginReferenceDrag();
+        ReferenceOpacitySlider.KeyUp += (_, _) => List?.EndReferenceDrag();
+        ReferenceOpacitySlider.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == RangeBase.ValueProperty && e.NewValue is double value)
+            {
+                List?.PreviewReferenceOpacity(value);
+            }
+        };
     }
 
     private LayersViewModel? List => DataContext as LayersViewModel;

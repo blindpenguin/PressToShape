@@ -44,7 +44,7 @@ Class: `PressToShape.App.Views.Tablet.TabletToolColumnView`.
 - line 63: materialIcons:MaterialIcon.Kind = Binding `Icon` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Icon` (verified)
 - line 64: TextBlock.Text = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Name` (verified)
 - line 82: local:TabletColorSwatchView.DataContext = Binding `ColorSwatch` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.ColorSwatch` (verified)
-- line 85: ItemsControl.ItemsSource = Binding `Groups` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.Groups` (verified)
+- line 85: ItemsControl.ItemsSource = Binding `VisibleGroups` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.VisibleGroups` (verified)
 
 ## Resource references
 

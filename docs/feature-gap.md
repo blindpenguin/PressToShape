@@ -47,7 +47,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Text | After MVP | Point text (click) and area text (drag a box), typed on the canvas, see section 7 |
 | ❌ | Arc, pie and polygon (n sides) | Unplanned |  |
 | ❌ | Eraser, knife / scissors | Unplanned |  |
-| 💤 | Sketch layer: pixel drawing inside the app, to trace with paths and shapes | Out of scope | Idea (2026-12-27): a sketching mode on its own layer, so an illustration starts without another app. `product.md` excludes raster editing, so it would need that changed first |
+| ✅ | Sketch layer: pixel drawing inside the app, to trace with paths and shapes | After MVP | Pencil, eraser, color fill, lasso, pictures and a reference image on their own layer |
 | 🚫 | Star | Out of scope | Not planned, the tool was removed |
 | 🚫 | Spiral | Out of scope | Not planned, the tool was removed |
 

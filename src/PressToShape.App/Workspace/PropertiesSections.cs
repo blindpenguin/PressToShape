@@ -25,6 +25,8 @@ internal static class PropertiesSections
         Tool.Node => PropertiesSection.Appearance | PropertiesSection.Path | PropertiesSection.Node,
         Tool.Width => PropertiesSection.Appearance,
         Tool.Eyedropper or Tool.Hand or Tool.Zoom => PropertiesSection.None,
+        Tool.Pencil or Tool.SketchEraser or Tool.Fill => PropertiesSection.Sketch,
+        Tool.Lasso => PropertiesSection.None,
         _ => throw new ArgumentOutOfRangeException(nameof(tool), tool, null),
     };
 }

@@ -11,24 +11,26 @@ namespace PressToShape.App.ViewModels.Editor;
 /// </summary>
 internal sealed class LayerMenuCommands
 {
-    private readonly RelayCommand[] _all;
+    private readonly IRelayCommand[] _all;
 
     public LayerMenuCommands(LayerEditor layers)
     {
         ArgumentNullException.ThrowIfNull(layers);
 
         var add = new RelayCommand(layers.Add, () => layers.CanAdd);
+        var addSketch = new RelayCommand(layers.AddSketch, () => layers.CanAdd);
         var duplicate = new RelayCommand(layers.Duplicate, () => layers.CanDuplicate);
         var delete = new RelayCommand(layers.Delete, () => layers.CanDelete);
-        var mergeDown = new RelayCommand(layers.MergeDown, () => layers.CanMerge);
-        var mergeVisible = new RelayCommand(layers.MergeVisible, () => layers.CanMergeVisible);
+        var mergeDown = new AsyncRelayCommand(layers.MergeDownAsync, () => layers.CanMerge);
+        var mergeVisible = new AsyncRelayCommand(layers.MergeVisibleAsync, () => layers.CanMergeVisible);
         var moveUp = new RelayCommand(layers.MoveUp, () => layers.CanMoveUp);
         var moveDown = new RelayCommand(layers.MoveDown, () => layers.CanMoveDown);
         var moveSelectionUp = new RelayCommand(layers.MoveSelectionUp, () => layers.CanMoveSelectionUp);
         var moveSelectionDown = new RelayCommand(layers.MoveSelectionDown, () => layers.CanMoveSelectionDown);
-        _all = [add, duplicate, delete, mergeDown, mergeVisible, moveUp, moveDown, moveSelectionUp, moveSelectionDown];
+        _all = [add, addSketch, duplicate, delete, mergeDown, mergeVisible, moveUp, moveDown, moveSelectionUp, moveSelectionDown];
 
         Add = add;
+        AddSketch = addSketch;
         Duplicate = duplicate;
         Delete = delete;
         MergeDown = mergeDown;
@@ -41,6 +43,9 @@ internal sealed class LayerMenuCommands
 
     /// <summary>Adds an empty layer above the active layer.</summary>
     public ICommand Add { get; }
+
+    /// <summary>Adds an empty sketch layer below all layers.</summary>
+    public ICommand AddSketch { get; }
 
     /// <summary>Copies the active layer.</summary>
     public ICommand Duplicate { get; }

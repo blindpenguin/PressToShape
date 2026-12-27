@@ -1,17 +1,25 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.Core.History;
 
 /// <summary>
 /// The undo and redo history of a document, kept as snapshots. Documents are immutable and share unchanged layers,
-/// so a snapshot costs little. At most <see cref="MaxSteps"/> + 1 documents are kept.
+/// so a snapshot costs little. At most <see cref="MaxSteps"/> + 1 documents are kept. The pixels of sketches are the exception, so
+/// old steps are also dropped when the tiles of all kept documents take more than a budget.
 /// </summary>
 public sealed class DocumentHistory
 {
     /// <summary>The number of steps that can be undone when nothing else is given.</summary>
     public const int DefaultMaxSteps = 100;
+
+    /// <summary>The most bytes the sketch tiles of all kept documents take when nothing else is given.</summary>
+    public const long DefaultSketchBudget = 256L * 1024 * 1024;
+
+    private readonly long _sketchBudget;
 
     // _snapshots[0] is the start state, _snapshots[i] is the state after _steps[i - 1].
     private readonly List<Document> _snapshots;
@@ -20,10 +28,14 @@ public sealed class DocumentHistory
     /// <summary>Creates a history that starts at the given document.</summary>
     /// <param name="start">The first state. It cannot be undone to anything before.</param>
     /// <param name="maxSteps">The most steps that are kept. At least 1.</param>
-    public DocumentHistory(Document start, int maxSteps = DefaultMaxSteps)
+    /// <param name="sketchBudget">The most bytes of sketch tiles that are kept, each tile counted once. The last step is kept anyway.</param>
+    public DocumentHistory(Document start, int maxSteps = DefaultMaxSteps, long sketchBudget = DefaultSketchBudget)
     {
         ArgumentNullException.ThrowIfNull(start);
         ArgumentOutOfRangeException.ThrowIfLessThan(maxSteps, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(sketchBudget);
+
+        _sketchBudget = sketchBudget;
 
         MaxSteps = maxSteps;
         _snapshots = [start];
@@ -68,13 +80,8 @@ public sealed class DocumentHistory
         _steps.Add(type);
         CurrentIndex++;
 
-        while (_steps.Count > MaxSteps)
-        {
-            _snapshots.RemoveAt(0);
-            _steps.RemoveAt(0);
-            CurrentIndex--;
-        }
-
+        DropOldest(Math.Max(_steps.Count - MaxSteps, 0));
+        DropOldest(OverBudget());
         return true;
     }
 
@@ -95,6 +102,7 @@ public sealed class DocumentHistory
         if (CurrentIndex > 0 && !CanRedo && _steps[CurrentIndex - 1] == type)
         {
             _snapshots[CurrentIndex] = after;
+            DropOldest(OverBudget());
             return true;
         }
 
@@ -123,6 +131,46 @@ public sealed class DocumentHistory
         _snapshots.Add(start);
         _steps.Clear();
         CurrentIndex = 0;
+    }
+
+    private void DropOldest(int count)
+    {
+        _snapshots.RemoveRange(0, count);
+        _steps.RemoveRange(0, count);
+        CurrentIndex -= count;
+    }
+
+    // How many of the oldest steps do not fit the budget. Counted from the newest document back, so shared tiles count where they are
+    // used last. Nothing can be redone when this is asked.
+    private int OverBudget()
+    {
+        var tiles = new HashSet<SketchTile>(ReferenceEqualityComparer.Instance);
+        var rasters = new HashSet<ImmutableDictionary<TilePosition, SketchTile>>(ReferenceEqualityComparer.Instance);
+        var bytes = 0L;
+        for (var i = _snapshots.Count - 1; i >= 0; i--)
+        {
+            foreach (var layer in _snapshots[i].Layers)
+            {
+                // Layers that did not change share their tiles as a whole, which saves looking at each.
+                if (layer.Sketch is { } sketch && rasters.Add(sketch.Raster.Tiles))
+                {
+                    foreach (var tile in sketch.Raster.Tiles.Values)
+                    {
+                        if (tiles.Add(tile))
+                        {
+                            bytes += SketchTile.ByteCount;
+                        }
+                    }
+                }
+            }
+
+            if (bytes > _sketchBudget)
+            {
+                return Math.Min(i + 1, _steps.Count - 1);
+            }
+        }
+
+        return 0;
     }
 
     private Document MoveTo(int index)

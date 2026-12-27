@@ -35,8 +35,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     private Document? _previewBase;
     private bool _opacityDragging;
 
-    // Whether the running pick from the canvas is for the color of the Brush.
+    // Whether the running pick from the canvas is for the color of the Brush, or of the sketch tools.
     private bool _pickForBrush;
+    private bool _pickForSketch;
 
     /// <param name="objects">The editor behind the Group and Ungroup buttons. Without one the view model makes its own.</param>
     /// <param name="paths">The commands behind the buttons of the Path Operations section. The shell passes the ones it shares with the menus. Without them the buttons cannot run.</param>
@@ -121,6 +122,10 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             SetBrushColorNow);
         BrushColor.SetEnabled(true);
         _state.Brush.Changed += (_, _) => RefreshBrushValues();
+        SketchSize = new NumberFieldViewModel(localizer, SketchPreferences.MinSize, SketchPreferences.MaxEraserSize, SetSketchSize);
+        SketchColor = new ColorFieldViewModel(PreviewSketchColor, CommitSketchColor, SetSketchColorNow);
+        SketchColor.SetEnabled(true);
+        _state.Sketch.Changed += (_, _) => RefreshSketchValues();
 
         _state.PropertyChanged += OnStateChanged;
         _state.ColorPicked += OnColorPicked;
@@ -128,6 +133,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         AlignTo = new AlignTargetViewModel(_state.Align, localizer);
         RefreshValues();
         RefreshBrushValues();
+        RefreshSketchValues();
         RefreshWidthValues();
     }
 
@@ -139,6 +145,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         IsNodeExpanded |= section == PropertiesSection.Node;
         IsBrushExpanded |= section == PropertiesSection.Brush;
+        IsSketchExpanded |= section == PropertiesSection.Sketch;
         IsTextExpanded |= section == PropertiesSection.Text;
         IsAppearanceExpanded |= section == PropertiesSection.Appearance;
         SectionToReveal = section;
@@ -181,7 +188,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         Generator?.CommitPendingEdits();
         Mirror?.CommitPendingEdits();
-        foreach (var field in new[] { BrushWidth, BrushSmoothing, PointWidth, NibAngle, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
+        foreach (var field in new[] { BrushWidth, BrushSmoothing, SketchSize, PointWidth, NibAngle, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
             {
@@ -321,6 +328,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     public void StartPick(ColorPickTarget target)
     {
         _pickForBrush = false;
+        _pickForSketch = false;
         _state.BeginColorPick(target);
     }
 
@@ -329,6 +337,13 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         StartPick(ColorPickTarget.Stroke);
         _pickForBrush = true;
+    }
+
+    /// <summary>Starts a pick from the canvas for the color of the sketch tools.</summary>
+    public void StartSketchPick()
+    {
+        StartPick(ColorPickTarget.Fill);
+        _pickForSketch = true;
     }
 
     /// <summary>The user started to move the opacity slider. The changes until <see cref="EndOpacityDrag"/> are one step.</summary>
@@ -373,6 +388,12 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
             return;
         }
 
+        if (_pickForSketch)
+        {
+            SetSketchColorNow(color);
+            return;
+        }
+
         var field = target != ColorPickTarget.Stroke ? Fill : _pickForBrush ? BrushColor : Stroke;
         // A gradient is replaced even by the color of its first stop, which the picker path would take for no change.
         if (field.Paint is GradientPaint)
@@ -390,6 +411,17 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     // Each selected shape gets the paint, fitted to its own box; without a selection it becomes the default.
     private void OnPaintPicked(ColorPickTarget target, Paint paint)
     {
+        // The sketch tools have no gradients.
+        if (_pickForSketch)
+        {
+            if (paint.FlatColor is { } flat)
+            {
+                SetSketchColorNow(flat);
+            }
+
+            return;
+        }
+
         var toStroke = target == ColorPickTarget.Stroke;
         SetColorNow(
             toStroke ? HistoryStepType.ChangeStroke : HistoryStepType.ChangeFill,
@@ -641,6 +673,8 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 RefreshLiveShapeValues();
                 OnPropertyChanged(nameof(ShowPath));
                 OnPropertyChanged(nameof(ShowBrush));
+                OnPropertyChanged(nameof(ShowSketch));
+                RefreshSketchValues();
                 RefreshWidthValues();
                 OnPropertyChanged(nameof(ShowCorners));
                 OnPropertyChanged(nameof(ShowText));

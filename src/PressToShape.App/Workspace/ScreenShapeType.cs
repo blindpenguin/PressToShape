@@ -15,6 +15,9 @@ internal enum ScreenShapeType
     /// <summary>A mask group, see <see cref="ScreenShape.Masked"/>.</summary>
     Masked,
 
+    /// <summary>The pixels of a sketch layer, see <see cref="ScreenShape.Sketch"/>.</summary>
+    Sketch,
+
     /// <summary>A picture, see <see cref="ScreenShape.Image"/>.</summary>
     Image,
 }

@@ -11,6 +11,7 @@ using PressToShape.Core.History;
 using PressToShape.Core.Images;
 using PressToShape.Core.IO;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.App.Workspace;
 
@@ -51,7 +52,7 @@ internal sealed class ImageImport
     /// <summary>Imports the pictures. Does nothing when <see cref="CanImport"/> is false.</summary>
     /// <param name="sources">The pictures, in the order they are stacked, bottom first.</param>
     /// <param name="center">Where the first picture is centered, in document units. <c>null</c> is the middle of the artboard.</param>
-    /// <returns>Whether at least one image was added.</returns>
+    /// <returns>Whether at least one image was added, or floats over a sketch.</returns>
     public async Task<bool> ImportAsync(IReadOnlyList<PictureSource> sources, (double X, double Y)? center = null)
     {
         ArgumentNullException.ThrowIfNull(sources);
@@ -60,9 +61,11 @@ internal sealed class ImageImport
             return false;
         }
 
+        var intoSketch = _state.IsSketchLayerActive;
         var start = _state.Document;
         var layerId = _state.ActiveLayerId;
         var images = new List<ImageShape>();
+        var floating = new List<FloatingSketch>();
         var failures = new List<string>();
         SetBusy(true);
         try
@@ -74,6 +77,20 @@ internal sealed class ImageImport
                 if (picture is null)
                 {
                     failures.Add($"{NameOf(_localizer, source)}: {reason}");
+                    continue;
+                }
+
+                // A sketch takes the pixels, so nothing of the file stays.
+                if (intoSketch)
+                {
+                    if (await Task.Run(() => SketchPicture.TryDecode(picture)) is not { } pixels)
+                    {
+                        failures.Add($"{NameOf(_localizer, source)}: {ReasonOf(_localizer, PictureImportError.Damaged)}");
+                        continue;
+                    }
+
+                    var box = Placed(picture, start, center, floating.Count * Offset);
+                    floating.Add(new FloatingSketch(pixels, box.X, box.Y, box.Width, box.Height));
                     continue;
                 }
 
@@ -99,8 +116,12 @@ internal sealed class ImageImport
         }
 
         // The drawing may have been replaced while the pictures were read.
-        var added = images.Count > 0 && ReferenceEquals(_state.Document, start);
-        if (added)
+        var added = images.Count + floating.Count > 0 && ReferenceEquals(_state.Document, start);
+        if (added && intoSketch)
+        {
+            _state.BeginPictures(layerId, floating);
+        }
+        else if (added)
         {
             _state.Edit(HistoryStepType.ImportImage, document => document.AddShapes(layerId, images));
             _state.ActiveTool = Tool.Select;
@@ -113,6 +134,30 @@ internal sealed class ImageImport
         }
 
         return added;
+    }
+
+    /// <summary>Reads the picture for a reference. Null if it cannot be used, which the user is told.</summary>
+    public async Task<PictureData?> ReadReferenceAsync(PictureSource source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        var start = _state.Document;
+        var layerId = _state.ActiveLayerId;
+        var (picture, reason) = await ReadAsync(source);
+        if (picture is not null)
+        {
+            var candidate = start.UpdateLayer(layerId, layer => layer.Sketch is { } sketch
+                ? layer with { Sketch = sketch with { Reference = Placed(picture, start, center: null, offset: 0) } }
+                : layer);
+            if (await Task.Run(() => ProjectFile.Fits(candidate)))
+            {
+                return picture;
+            }
+
+            reason = _localizer.T("The drawing would get too large to be saved.");
+        }
+
+        await _messages.ShowErrorAsync($"{NameOf(_localizer, source)}: {reason}");
+        return null;
     }
 
     private async Task<(PictureData? Picture, string? Reason)> ReadAsync(PictureSource source)

@@ -20,6 +20,7 @@ namespace PressToShape.Core.IO;
 /// A live shape is one <c>path</c> with its result.
 /// Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and
 /// the output holds no scripts and no external references: each picture is in the file once, as data.
+/// Sketch layers are left out unless asked for.
 /// </summary>
 public static partial class SvgExport
 {
@@ -30,7 +31,7 @@ public static partial class SvgExport
     /// Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area
     /// text are the ones of the editor and not left to the viewer.
     /// </summary>
-    public static byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false)
+    public static byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false, bool includeSketches = false)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(measurer);
@@ -72,7 +73,11 @@ public static partial class SvgExport
             WritePictures(writer, context);
             for (var i = 0; i < document.Layers.Length; i++)
             {
-                WriteLayer(writer, document.Layers[i], i + 1, context);
+                var layer = document.Layers[i];
+                if (layer.IsVisible && (layer.Sketch is null || includeSketches))
+                {
+                    WriteLayer(writer, document, layer, i + 1, context);
+                }
             }
 
             writer.WriteEndElement();
@@ -82,13 +87,8 @@ public static partial class SvgExport
         return stream.ToArray();
     }
 
-    private static void WriteLayer(XmlWriter writer, Layer layer, int number, Writing context)
+    private static void WriteLayer(XmlWriter writer, Document document, Layer layer, int number, Writing context)
     {
-        if (!layer.IsVisible)
-        {
-            return;
-        }
-
         writer.WriteStartElement("g", SvgNamespace);
         writer.WriteAttributeString("id", "layer-" + number.ToString(CultureInfo.InvariantCulture));
         writer.WriteAttributeString("inkscape", "groupmode", InkscapeNamespace, "layer");
@@ -101,6 +101,11 @@ public static partial class SvgExport
         foreach (var shape in layer.Shapes)
         {
             WriteShape(writer, shape, context);
+        }
+
+        if (layer.Sketch is { } sketch)
+        {
+            WriteSketch(writer, sketch.Raster, document);
         }
 
         writer.WriteEndElement();

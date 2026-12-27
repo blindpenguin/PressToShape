@@ -150,7 +150,7 @@ The font families of the system, with the bundled default font in front. Only th
 
 `internal sealed class AvaloniaMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:11-84`
+Source: `src/PressToShape.App/Services/AvaloniaMessageDialogs.cs:12-93`
 
 Shows the questions and messages as modal dialogs over the main window.
 
@@ -163,6 +163,7 @@ Shows the questions and messages as modal dialogs over the main window.
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
 - `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
+- `public Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**
@@ -453,7 +454,7 @@ Closes the application when it runs with a classic desktop lifetime. Does nothin
 
 `internal sealed class DocumentExporter : IDocumentExporter`
 
-Source: `src/PressToShape.App/Services/DocumentExporter.cs:26-231`
+Source: `src/PressToShape.App/Services/DocumentExporter.cs:26-234`
 
 Exports the artboard. Pictures and PDF are drawn with the drawing code of the canvas, so that they look like the editor shows them; SVG is written from the document.
 
@@ -522,7 +523,7 @@ The file formats a drawing can be exported to, in the order the dialog lists the
 
 `internal static class ExportFormats`
 
-Source: `src/PressToShape.App/Services/ExportOptions.cs:21-48`
+Source: `src/PressToShape.App/Services/ExportOptions.cs:22-49`
 
 What the formats differ in.
 
@@ -538,15 +539,16 @@ What the formats differ in.
 
 `internal sealed record ExportOptions : IEquatable<ExportOptions>`
 
-Source: `src/PressToShape.App/Services/ExportOptions.cs:18-18`
+Source: `src/PressToShape.App/Services/ExportOptions.cs:19-19`
 
 What to export. A format that has no use for a value ignores it.
 
 **Members**
 
-- `public ExportOptions(ExportFormat Format, int Width, int Height, bool Transparent, int Quality)` - What to export. A format that has no use for a value ignores it.
+- `public ExportOptions(ExportFormat Format, int Width, int Height, bool Transparent, int Quality, bool IncludeSketches = false)` - What to export. A format that has no use for a value ignores it.
 - `public ExportFormat Format { get; init; }` - _(no documentation)_
 - `public int Height { get; init; }` - The height of a picture in pixels.
+- `public bool IncludeSketches { get; init; }` - Whether the visible sketch layers are exported too. Their reference pictures never are.
 - `public int Quality { get; init; }` - From 1 to 100, for JPEG and WebP.
 - `public bool Transparent { get; init; }` - Whether the background is left empty instead of white. JPEG is always white.
 - `public int Width { get; init; }` - The width of a picture in pixels.
@@ -1015,7 +1017,7 @@ What the platform hands to the app, for example files shared by another app. It 
 
 `internal interface IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/IMessageDialogs.cs:6-31`
+Source: `src/PressToShape.App/Services/IMessageDialogs.cs:7-38`
 
 The questions and messages shown to the user. The texts are translated by the caller.
 
@@ -1027,6 +1029,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - Asks for the name of a palette. null if the user cancels.
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - Asks what to do about a palette name that is taken. Closing counts as Cancel.
 - `public Task<PenOnlyChoice> AskPenOnlyAsync()` - Asks whether only the pen shall draw. Closing the question counts as no answer.
+- `public Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)` - Asks which reference picture a merge of sketch layers keeps. The result is the index of the chosen layer, or null for Cancel, which closing the question counts as.
 - `public Task ShowErrorAsync(string message)` - Shows an error message and returns when the user has dismissed it.
 
 **Relationships**
@@ -1045,6 +1048,7 @@ The questions and messages shown to the user. The texts are translated by the ca
 - Injected into `PressToShape.App.Workspace.DrawingSaver`
 - Injected into `PressToShape.App.Workspace.GeneratorEditor`
 - Injected into `PressToShape.App.Workspace.ImageImport`
+- Injected into `PressToShape.App.Workspace.LayerEditor`
 - Injected into `PressToShape.App.Workspace.LiveShapeEditor`
 - Injected into `PressToShape.App.Workspace.MaskEditor`
 - Injected into `PressToShape.App.Workspace.MirrorEditor`
@@ -1136,6 +1140,7 @@ Turns the content of a file into a picture as a drawing stores it.
 - Implemented by `PressToShape.App.Tests.ImageImportTests.FakeImporter`
 - Implemented by `PressToShape.App.Tests.IncomingPicturesTests.Importer`
 - Implemented by `PressToShape.App.Tests.PasteImageTests.Importer`
+- Implemented by `PressToShape.App.Tests.SketchImportTests.FakeImporter`
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.ImageImport`
@@ -1505,7 +1510,7 @@ Shows the export dialog for a platform without windows: inside the layout, throu
 
 `internal sealed class OverlayMessageDialogs : IMessageDialogs`
 
-Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:13-75`
+Source: `src/PressToShape.App/Services/OverlayMessageDialogs.cs:14-84`
 
 The questions and messages for a platform without windows: they are shown inside the layout through a PressToShape.App.ViewModels.Tablet.MessageDialogHost. The texts and the results are the same as in PressToShape.App.Services.AvaloniaMessageDialogs.
 
@@ -1518,6 +1523,7 @@ The questions and messages for a platform without windows: they are shown inside
 - `public Task<string?> AskPaletteNameAsync(string title, string suggested)` - _(no documentation)_
 - `public Task<PaletteClashChoice> AskPaletteClashAsync(string name, bool canReplace)` - _(no documentation)_
 - `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
+- `public Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)` - _(no documentation)_
 - `public Task ShowErrorAsync(string message)` - _(no documentation)_
 
 **Relationships**

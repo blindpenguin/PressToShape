@@ -57,6 +57,10 @@
                         ToolTip.Tip="{loc:T 'Add layer'}" AutomationProperties.Name="{loc:T 'Add layer'}">
                     <materialIcons:MaterialIcon Kind="Plus" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
+                <Button Classes="icon" Command="{Binding AddSketchLayerCommand}"
+                        ToolTip.Tip="{loc:T 'Add sketch layer'}" AutomationProperties.Name="{loc:T 'Add sketch layer'}">
+                    <materialIcons:MaterialIcon Kind="Draw" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                </Button>
                 <Button Classes="icon" Command="{Binding DuplicateLayerCommand}"
                         ToolTip.Tip="{loc:T 'Duplicate layer'}" AutomationProperties.Name="{loc:T 'Duplicate layer'}">
                     <materialIcons:MaterialIcon Kind="ContentCopy" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
@@ -92,6 +96,33 @@
                     <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
                 </TextBox>
             </Grid>
+            <!-- The reference picture of a sketch layer. -->
+            <StackPanel IsVisible="{Binding ShowReference}" Margin="0,4,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Classes="label" Text="{loc:T 'Reference'}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                    <Button Classes="icon" Command="{Binding LoadReferenceCommand}"
+                            ToolTip.Tip="{loc:T 'Load reference picture'}" AutomationProperties.Name="{loc:T 'Load reference picture'}">
+                        <materialIcons:MaterialIcon Kind="ImagePlusOutline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                    </Button>
+                    <Button Classes="icon" Command="{Binding AdjustReferenceCommand}"
+                            ToolTip.Tip="{loc:T 'Adjust reference picture'}" AutomationProperties.Name="{loc:T 'Adjust reference picture'}">
+                        <materialIcons:MaterialIcon Kind="CursorMove" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                    </Button>
+                    <Button Classes="icon" Command="{Binding RemoveReferenceCommand}"
+                            ToolTip.Tip="{loc:T 'Remove reference picture'}" AutomationProperties.Name="{loc:T 'Remove reference picture'}">
+                        <materialIcons:MaterialIcon Kind="ImageRemoveOutline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                    </Button>
+                </StackPanel>
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasReference}">
+                    <Slider x:Name="ReferenceOpacitySlider" Minimum="0" Maximum="100"
+                            Value="{Binding ReferenceOpacitySliderValue, Mode=OneWay}" AutomationProperties.Name="{loc:T 'Reference opacity'}" />
+                    <TextBox Grid.Column="1" Classes="field" Width="{DynamicResource LayerOpacityFieldWidth}" Margin="8,0,0,0"
+                             Text="{Binding ReferenceOpacity.Text}" Tag="{Binding ReferenceOpacity}"
+                             AutomationProperties.Name="{loc:T 'Reference opacity percent'}">
+                        <TextBox.InnerRightContent><TextBlock Classes="unit" Text="%" /></TextBox.InnerRightContent>
+                    </TextBox>
+                </Grid>
+            </StackPanel>
         </StackPanel>
 
         <!-- Layers, and below each one its shapes and groups, topmost first. A click selects the object or makes the layer active, a double-click renames it. A drag puts an object above another object of the same group or onto a layer, and a layer above another layer. -->
@@ -123,7 +154,9 @@
                                 </Button>
                             </Panel>
                             <Panel Grid.Column="2" Margin="0,0,8,0" VerticalAlignment="Center">
-                                <materialIcons:MaterialIcon Kind="LayersOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsLayer}" />
+                                <materialIcons:MaterialIcon Kind="LayersOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsShapeLayer}" />
+                                <materialIcons:MaterialIcon Kind="Draw" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsSketch}"
+                                                            ToolTip.Tip="{loc:T 'Sketch layer'}" AutomationProperties.Name="{loc:T 'Sketch layer'}" />
                                 <materialIcons:MaterialIcon Kind="RectangleOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsRectangle}" />
                                 <materialIcons:MaterialIcon Kind="EllipseOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsEllipse}" />
                                 <materialIcons:MaterialIcon Kind="ImageOutline" Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}" IsVisible="{Binding IsImage}" />

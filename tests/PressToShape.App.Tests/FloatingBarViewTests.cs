@@ -231,6 +231,23 @@ public sealed class FloatingBarViewTests
         window.Close();
     });
 
+    [Fact]
+    public void SketchColorButton_OpensThePickerForTheSketchColor() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        new LayerEditor(shell.State, FakeLocalizer.Create()).AddSketch();
+        Dispatcher.UIThread.RunJobs();
+        var button = Bar(view).GetVisualDescendants().OfType<Button>().Single(b => b.Name == "SketchButton");
+
+        button.Flyout!.ShowAt(button);
+        Dispatcher.UIThread.RunJobs();
+
+        var picker = (PressToShape.App.Views.Editor.ColorPickerView)((Flyout)button.Flyout!).Content!;
+        Assert.Same(shell.Inspector.Properties, picker.DataContext);
+        Assert.False(picker.FindControl<Button>("NoneButton")!.IsVisible);
+        window.Close();
+    });
+
     private static void Press(Window window, Point point)
     {
         // Hit testing needs a rendered frame.

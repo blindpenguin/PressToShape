@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
@@ -42,6 +43,8 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         _objects = objects ?? throw new ArgumentNullException(nameof(objects));
         _layers = layers ?? new LayerEditor(state, localizer);
 
+        _reference = new SketchReferenceEditor(state);
+        ReferenceOpacity = new NumberFieldViewModel(localizer, 0, 100, value => _reference.SetFade(value / 100));
         LayerOpacity = new NumberFieldViewModel(localizer, 0, 100, value => _layers.SetOpacity(value / 100));
 
         _state.PropertyChanged += OnStateChanged;
@@ -60,6 +63,52 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
     [ObservableProperty] public partial double LayerOpacitySliderValue { get; private set; } = 100;
 
     private bool _fading;
+
+    private readonly SketchReferenceEditor _reference;
+    private bool _fadingReference;
+
+    /// <summary>Whether the commands of the reference picture are shown.</summary>
+    public bool ShowReference => _state.IsSketchLayerActive;
+
+    public bool HasReference => _reference.Reference is not null;
+
+    /// <summary>The opacity of the reference picture in percent.</summary>
+    public NumberFieldViewModel ReferenceOpacity { get; }
+
+    [ObservableProperty] public partial double ReferenceOpacitySliderValue { get; private set; } = 100;
+
+    public void BeginReferenceDrag() => _fadingReference = true;
+
+    public void PreviewReferenceOpacity(double percent)
+    {
+        if (_fadingReference && double.IsFinite(percent))
+        {
+            _reference.PreviewFade(Math.Clamp(percent, 0, 100) / 100);
+        }
+    }
+
+    public void EndReferenceDrag()
+    {
+        if (_fadingReference)
+        {
+            _fadingReference = false;
+            _reference.CommitFade();
+        }
+    }
+
+    /// <summary>Loads a picture under the sketch, in place of the one that is there.</summary>
+    [RelayCommand(CanExecute = nameof(CanLoadReference))]
+    private void LoadReference() => _state.RequestReference();
+
+    private bool CanLoadReference() => _reference.CanEdit;
+
+    [RelayCommand(CanExecute = nameof(CanChangeReference))]
+    private void AdjustReference() => _reference.Adjust();
+
+    [RelayCommand(CanExecute = nameof(CanChangeReference))]
+    private void RemoveReference() => _reference.Remove();
+
+    private bool CanChangeReference() => _reference.CanEdit && HasReference;
 
     /// <summary>The opacity slider started to move. The changes until <see cref="EndOpacityDrag"/> are one step.</summary>
     public void BeginOpacityDrag() => _fading = true;
@@ -88,6 +137,12 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         var percent = _layers.ActiveOpacity * 100;
         LayerOpacity.SetValue(percent);
         LayerOpacitySliderValue = percent;
+
+        var fade = (_reference.Reference?.Appearance.Opacity ?? 1) * 100;
+        ReferenceOpacity.SetValue(fade);
+        ReferenceOpacitySliderValue = fade;
+        OnPropertyChanged(nameof(ShowReference));
+        OnPropertyChanged(nameof(HasReference));
     }
 
     /// <summary>
@@ -227,13 +282,17 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
 
     /// <summary>Merges the active layer into the layer below it.</summary>
     [RelayCommand(CanExecute = nameof(CanMergeLayerDown))]
-    private void MergeLayerDown() => _layers.MergeDown();
+    private Task MergeLayerDownAsync() => _layers.MergeDownAsync();
 
     private bool CanMergeLayerDown() => _layers.CanMerge;
 
+    /// <summary>Adds an empty sketch layer below all layers.</summary>
+    [RelayCommand]
+    private void AddSketchLayer() => _layers.AddSketch();
+
     /// <summary>Merges the neighboring visible layers.</summary>
     [RelayCommand(CanExecute = nameof(CanMergeVisibleLayers))]
-    private void MergeVisibleLayers() => _layers.MergeVisible();
+    private Task MergeVisibleLayersAsync() => _layers.MergeVisibleAsync();
 
     private bool CanMergeVisibleLayers() => _layers.CanMergeVisible;
 
@@ -357,6 +416,9 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         MoveLayerDownCommand.NotifyCanExecuteChanged();
         MergeLayerDownCommand.NotifyCanExecuteChanged();
         MergeVisibleLayersCommand.NotifyCanExecuteChanged();
+        LoadReferenceCommand.NotifyCanExecuteChanged();
+        AdjustReferenceCommand.NotifyCanExecuteChanged();
+        RemoveReferenceCommand.NotifyCanExecuteChanged();
     }
 
     private void ShowActiveLayer()
@@ -440,6 +502,7 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         {
             var w = wanted[i];
             _all[i].Update(w.Name, w.StoredName, w.IsVisible, w.IsLocked, w.EffectivelyHidden, w.EffectivelyLocked, w.IsMask, w.IsBase);
+            _all[i].IsSketch = w.IsSketch;
             _all[i].IsExpanded = _all[i].HasChildren && _expanded.Contains(_all[i].Id);
         }
 
@@ -496,7 +559,10 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         bool EffectivelyHidden,
         bool EffectivelyLocked,
         bool IsMask = false,
-        bool IsBase = false);
+        bool IsBase = false)
+    {
+        public bool IsSketch { get; init; }
+    }
 
     // The rows of the document, topmost first: a layer and then everything in it, a group before what is in it.
     private List<Described> Describe(Document document)
@@ -504,7 +570,10 @@ internal sealed partial class LayersViewModel : LocalizedViewModel
         var rows = new List<Described>();
         foreach (var layer in document.Layers.Reverse())
         {
-            rows.Add(new Described(layer.Id, ObjectRowType.Layer, 0, layer.Id, layer.Name, layer.Name, layer.IsVisible, layer.IsLocked, !layer.IsVisible, layer.IsLocked));
+            rows.Add(new Described(layer.Id, ObjectRowType.Layer, 0, layer.Id, layer.Name, layer.Name, layer.IsVisible, layer.IsLocked, !layer.IsVisible, layer.IsLocked)
+            {
+                IsSketch = layer.Sketch is not null,
+            });
             AddShapes(rows, layer.Shapes, layer.Id, 1, !layer.IsVisible, layer.IsLocked);
         }
 

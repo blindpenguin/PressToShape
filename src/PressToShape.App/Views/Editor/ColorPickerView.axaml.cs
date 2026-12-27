@@ -36,6 +36,9 @@ public partial class ColorPickerView : UserControl
     /// <summary>Whether the picker edits the color of the Brush, which the floating bar offers.</summary>
     public bool IsBrush { get; set; }
 
+    /// <summary>Whether the picker edits the color of the sketch tools, which cannot be none.</summary>
+    public bool IsSketch { get; set; }
+
     /// <summary>The accessible name of the color view.</summary>
     public string Label
     {
@@ -43,12 +46,13 @@ public partial class ColorPickerView : UserControl
         set => SetValue(LabelProperty, value);
     }
 
-    private ColorFieldViewModel? Field => IsBrush ? _properties?.BrushColor : IsStroke ? _properties?.Stroke : _properties?.Fill;
+    private ColorFieldViewModel? Field => IsSketch ? _properties?.SketchColor : IsBrush ? _properties?.BrushColor : IsStroke ? _properties?.Stroke : _properties?.Fill;
 
     /// <summary>The flyout opened: shows the color of the field and begins the edit.</summary>
     public void Open()
     {
         _properties = DataContext as PropertiesViewModel;
+        NoneButton.IsVisible = !IsSketch;
         if (Field is { } field)
         {
             Editor.Color = CoreColorConverter.ToAvalonia(field.Color);
@@ -77,7 +81,11 @@ public partial class ColorPickerView : UserControl
     {
         var properties = _properties;
         CloseRequested?.Invoke(this, EventArgs.Empty);
-        if (IsBrush)
+        if (IsSketch)
+        {
+            properties?.StartSketchPick();
+        }
+        else if (IsBrush)
         {
             properties?.StartBrushPick();
         }

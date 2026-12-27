@@ -157,7 +157,7 @@ public partial class CanvasAreaView : UserControl
             var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             var suspendSnap = e.KeyModifiers.HasFlag(KeyModifiers.Control);
             // Quick dabs of the brush are two strokes, not a double click.
-            if (e.ClickCount == 2 && !viewModel.IsBrushTool)
+            if (e.ClickCount == 2 && !viewModel.IsStrokeTool)
             {
                 viewModel.DoubleClick(position.X, position.Y, alt, shift, suspendSnap: suspendSnap);
             }

@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using PressToShape.App.Services;
@@ -44,7 +45,7 @@ internal static class RecoveryFile
         var path = header.Path is { } file && StorageFileRegistry.IsReference(file) ? null : header.Path;
         var line = JsonSerializer.SerializeToUtf8Bytes(
             new HeaderDto(FormatName, Version, header.WrittenAt, path, header.Name, header.FileHash), Options);
-        var project = ProjectFile.Write(document);
+        var project = ProjectFile.TryWrite(document) ?? throw new InvalidDataException("The drawing is too large.");
 
         var bytes = new byte[line.Length + 1 + project.Length];
         line.CopyTo(bytes, 0);

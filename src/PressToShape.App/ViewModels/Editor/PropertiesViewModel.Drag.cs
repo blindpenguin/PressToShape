@@ -12,6 +12,7 @@ internal enum SliderTargetType
     FontSize,
     BrushWidth,
     BrushSmoothing,
+    SketchSize,
 }
 
 /// <summary>
@@ -108,6 +109,9 @@ internal sealed partial class PropertiesViewModel
                 break;
             case SliderTargetType.BrushSmoothing:
                 _state.Brush.Smoothing = value;
+                break;
+            case SliderTargetType.SketchSize:
+                SetSketchSize(value);
                 break;
         }
     }

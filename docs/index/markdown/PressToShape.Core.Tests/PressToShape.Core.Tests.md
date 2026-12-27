@@ -72,6 +72,21 @@ _(no documentation)_
 - `public void Core_References_NoOtherSolutionProject()` - _(no documentation)_
 - `public void Clipper2_IsUsedOnlyByBooleanEngine()` - _(no documentation)_
 
+## DocumentHistoryBudgetTests (class)
+
+`public class DocumentHistoryBudgetTests`
+
+Source: `tests/PressToShape.Core.Tests/DocumentHistoryBudgetTests.cs:9-72`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Record_OverTheBudget_DropsTheOldestSteps()` - _(no documentation)_
+- `public void Record_SharedTiles_CountOnce()` - _(no documentation)_
+- `public void Record_OneStepOverTheBudgetAlone_IsKept()` - _(no documentation)_
+- `public void Record_WithoutSketches_KeepsAllSteps()` - _(no documentation)_
+
 ## FakeTextMeasurer (class)
 
 `internal sealed class FakeTextMeasurer : ITextMeasurer`
@@ -134,6 +149,25 @@ A deterministic outliner for tests: one square contour for each character that i
 **Relationships**
 
 - Implements `PressToShape.Core.Shapes.ITextOutliner`
+
+## FloodFillTests (class)
+
+`public class FloodFillTests`
+
+Source: `tests/PressToShape.Core.Tests/FloodFillTests.cs:9-146`
+
+_(no documentation)_
+
+**Members**
+
+- `public FloodFillTests(ITestOutputHelper output)` - _(no documentation)_
+- `public void Fill_InsideAPencilSquare_StaysInsideDespiteTheGrain(double pressure)` - _(no documentation)_
+- `public void Fill_BesideALine_LeavesNoSeamAndKeepsTheLine()` - _(no documentation)_
+- `public void Fill_AreaWithAGap_LeaksPastIt()` - _(no documentation)_
+- `public void Fill_AFilledArea_RecolorsIt()` - _(no documentation)_
+- `public void Fill_EmptyRaster_CoversTheArtboardOnly()` - _(no documentation)_
+- `public void Fill_OutsideTheArtboard_DoesNothing()` - _(no documentation)_
+- `public void Fill_FullPageOfTheLargestSize_PrintsItsTime()` - _(no documentation)_
 
 ## GradientGeometryTests (class)
 
@@ -388,3 +422,109 @@ The JSON inside a written project file, and a project file around a changed JSON
 - `public (string Name, byte[] Content)[] Entries(byte[] file)` - _(no documentation)_
 - `public byte[] Pack(string json)` - _(no documentation)_
 - `public byte[] Pack(params (string Name, byte[] Content)[] entries)` - _(no documentation)_
+
+## ProjectFileSketchTests (class)
+
+`public class ProjectFileSketchTests`
+
+Source: `tests/PressToShape.Core.Tests/ProjectFileSketchTests.cs:14-167`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Write_ThenRead_GivesTheSameSketch()` - _(no documentation)_
+- `public void Write_ReadDocumentAgain_GivesTheSameBytes()` - _(no documentation)_
+- `public void Write_Reference_IsKeptWithItsPicture()` - _(no documentation)_
+- `public void Read_LostOrDamagedTile_OpensWithoutItAndSaysSo(bool damaged)` - _(no documentation)_
+- `public void Read_TileThatUnpacksToMore_IsDamaged()` - _(no documentation)_
+- `public void Read_ScaleBelowOneUnit_IsRefused()` - _(no documentation)_
+- `public void Fits_SmallSketch_IsTrue()` - _(no documentation)_
+- `public void TryWrite_MoreTilesThanAFileMayHold_ReturnsNull()` - _(no documentation)_
+
+## SketchBrushTests (class)
+
+`public class SketchBrushTests`
+
+Source: `tests/PressToShape.Core.Tests/SketchBrushTests.cs:8-123`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Pencil_RepeatedOrPressedHarder_IsDarker()` - _(no documentation)_
+- `public void Pencil_WithoutPressure_PaintsAsWithMediumPressure()` - _(no documentation)_
+- `public void Pencil_SameStroke_GivesTheSamePixels()` - _(no documentation)_
+- `public void Pencil_LeavesTheOpenedRasterAndUntouchedTiles()` - _(no documentation)_
+- `public void Pencil_OutsideTheArtboard_PaintsNothingThere()` - _(no documentation)_
+- `public void Eraser_OverTheLine_ClearsItAway()` - _(no documentation)_
+- `public void Eraser_WhereNothingIs_ReturnsTheSameRaster()` - _(no documentation)_
+- `public void Session_ReportsTouchedTilesOnce_AndShowsThemBeforeTheCommit()` - _(no documentation)_
+
+## SketchLayerOperationTests (class)
+
+`public class SketchLayerOperationTests`
+
+Source: `tests/PressToShape.Core.Tests/SketchLayerOperationTests.cs:12-109`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Duplicate_SketchLayer_CopiesPixelsAndReference()` - _(no documentation)_
+- `public void MergeDown_SketchIntoShapes_IsRefused()` - _(no documentation)_
+- `public void MergeDown_TwoSketches_JoinsThePixelsAndKeepsTheOnlyReference()` - _(no documentation)_
+- `public void MergeDown_TwoReferences_NeedsAChoice()` - _(no documentation)_
+- `public void MergeVisible_RunsEndWhereTheTypeChanges()` - _(no documentation)_
+- `public void MergeVisible_TwoRunsWithReferences_TakesTheChosenOfEach()` - _(no documentation)_
+
+## SketchRasterTests (class)
+
+`public class SketchRasterTests`
+
+Source: `tests/PressToShape.Core.Tests/SketchRasterTests.cs:13-100`
+
+_(no documentation)_
+
+**Members**
+
+- `public void With_OneTile_SharesTheUnchangedTiles()` - _(no documentation)_
+- `public void With_NullOrBlankTile_RemovesIt()` - _(no documentation)_
+- `public void Tile_CopiesItsPixels()` - _(no documentation)_
+- `public void ForArtboard_LongerSide_IsAtMostMaxSidePixels(double width, double height, double expected)` - _(no documentation)_
+- `public void Document_SketchLayerWithShapes_IsRejected()` - _(no documentation)_
+- `public void ResizeArtboard_MovesPixelsAndReference_WithoutLoss()` - _(no documentation)_
+- `public void SkiaSharp_NativeLibrary_Loads()` - _(no documentation)_
+
+## SketchSelectionTests (class)
+
+`public class SketchSelectionTests`
+
+Source: `tests/PressToShape.Core.Tests/SketchSelectionTests.cs:8-151`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Cut_PartInside_IsTakenOutAndTheBoxFitsIt()` - _(no documentation)_
+- `public void Cut_PutBack_GivesTheSamePixels()` - _(no documentation)_
+- `public void Cut_NothingInside_ReturnsNullAndChangesNothing()` - _(no documentation)_
+- `public void Place_MovedBetweenPixels_StaysSharp()` - _(no documentation)_
+- `public void Place_ScaledAndTurned_CoversTheTurnedBox()` - _(no documentation)_
+- `public void Place_PartOutsideTheArtboard_IsDropped()` - _(no documentation)_
+- `public void Merge_FadedLayers_KeepTheirLook()` - _(no documentation)_
+- `public void Merge_OtherOriginAndFinerPixels_KeepsThePositions()` - _(no documentation)_
+
+## SvgSketchTests (class)
+
+`public class SvgSketchTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgSketchTests.cs:16-73`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ToUtf8_Default_LeavesSketchLayersOut()` - _(no documentation)_
+- `public void ToUtf8_WithSketches_WritesAPictureInItsPlaceWithoutTheReference()` - _(no documentation)_
+- `public void ToUtf8_HiddenOrEmptySketch_WritesNoPicture()` - _(no documentation)_

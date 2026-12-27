@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:loc="using:PressToShape.App.Localization"
+             x:Class="PressToShape.App.Views.Editor.PlacementBarView"
+             x:DataType="vm:PlacementBarViewModel"
+             IsVisible="{Binding IsVisible, FallbackValue=False}">
+
+    <Border Classes="floatingBar">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{loc:T 'Confirm'}" Command="{Binding ConfirmCommand}" VerticalAlignment="Center" />
+            <Button Content="{loc:T 'Cancel'}" Command="{Binding CancelCommand}" VerticalAlignment="Center" />
+            <Button Content="{loc:T 'Delete'}" Command="{Binding DeleteCommand}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+
+</UserControl>

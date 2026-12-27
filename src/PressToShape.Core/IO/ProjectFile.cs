@@ -9,6 +9,7 @@ using PressToShape.Core.Documents;
 using PressToShape.Core.Images;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.Core.IO;
 
@@ -23,7 +24,7 @@ public static partial class ProjectFile
     public const int FormatVersion = 5;
 
     /// <summary>The largest content <see cref="Read"/> accepts, in bytes.</summary>
-    public const long MaxBytes = 64L * 1024 * 1024;
+    public const long MaxBytes = 512L * 1024 * 1024;
 
     /// <summary>The largest content of a container once it is unpacked, in bytes.</summary>
     public const long MaxUnpackedBytes = 128L * 1024 * 1024;
@@ -67,15 +68,23 @@ public static partial class ProjectFile
     }
 
     /// <summary>Whether the written document would be small enough to be read again.</summary>
-    public static bool Fits(Document document)
+    public static bool Fits(Document document) => TryWrite(document) is not null;
+
+    /// <summary>
+    /// Writes the document as <see cref="Write"/> does, or returns null if it is over a limit and could not be read again. Use it
+    /// wherever a file is saved.
+    /// </summary>
+    public static byte[]? TryWrite(Document document)
     {
         ArgumentNullException.ThrowIfNull(document);
 
-        var (bytes, unpacked) = Serialize(document);
-        return bytes.LongLength <= MaxBytes && unpacked <= MaxUnpackedBytes;
+        var (bytes, unpacked, sketch, entries) = Serialize(document);
+        return bytes.LongLength <= MaxBytes && unpacked <= MaxUnpackedBytes && sketch <= MaxSketchBytes && entries <= MaxEntries
+            ? bytes
+            : null;
     }
 
-    private static (byte[] Bytes, long Unpacked) Serialize(Document document)
+    private static (byte[] Bytes, long Unpacked, long Sketch, int Entries) Serialize(Document document)
     {
         var pictures = PicturesOf(document);
         var file = new FileDto
@@ -90,7 +99,12 @@ public static partial class ProjectFile
         };
 
         var json = JsonSerializer.SerializeToUtf8Bytes(file, Options);
-        return (Pack(json, pictures), json.LongLength + pictures.Sum(picture => (long)picture.Bytes.Length));
+        var tiles = TileEntries(document).ToList();
+        return (
+            Pack(json, pictures, tiles),
+            json.LongLength + pictures.Sum(picture => (long)picture.Bytes.Length),
+            (long)tiles.Count * SketchTile.ByteCount,
+            1 + pictures.Count + tiles.Count);
     }
 
     /// <summary>
@@ -118,7 +132,7 @@ public static partial class ProjectFile
         {
             Base64PictureVersion => ProjectFileResult.Failure(ProjectFileError.UnsupportedFormat, "Pictures stored in the JSON are no longer read."),
             > LastPlainVersion => ProjectFileResult.Failure(ProjectFileError.NotProjectFile, "This version is not a plain file."),
-            _ => TryBuild(file, []),
+            _ => TryBuild(file, [], tiles: null),
         };
     }
 
@@ -149,11 +163,11 @@ public static partial class ProjectFile
         return failure is null;
     }
 
-    private static ProjectFileResult TryBuild(FileDto file, Dictionary<string, PictureData> pictures)
+    private static ProjectFileResult TryBuild(FileDto file, Dictionary<string, PictureData> pictures, SketchTiles? tiles)
     {
         try
         {
-            return Build(file, pictures);
+            return Build(file, pictures, tiles);
         }
         catch (ArgumentException ex)
         {
@@ -164,7 +178,7 @@ public static partial class ProjectFile
     private static bool IsParseFailure(Exception ex) =>
         ex is JsonException or FormatException or InvalidOperationException or NotSupportedException or OverflowException;
 
-    private static ProjectFileResult Build(FileDto file, Dictionary<string, PictureData> pictures)
+    private static ProjectFileResult Build(FileDto file, Dictionary<string, PictureData> pictures, SketchTiles? tiles)
     {
         if (file.Artboard is not { Width: { } width, Height: { } height } || file.Layers is null || file.Layers.Count == 0)
         {
@@ -196,8 +210,15 @@ public static partial class ProjectFile
                 shapes.Add(shape);
             }
 
+            var sketch = BuildSketch(layerDto, tiles, pictures, out var sketchFailure);
+            if (sketchFailure is not null)
+            {
+                return sketchFailure;
+            }
+
             layers.Add(new Layer
             {
+                Sketch = sketch,
                 Id = layerId,
                 Name = layerDto.Name,
                 IsVisible = layerDto.Visible.Value,
@@ -227,7 +248,7 @@ public static partial class ProjectFile
             Palette = palette.ToImmutable(),
             Guides = BuildGuides(file.Guides),
         };
-        return ProjectFileResult.Success(document);
+        return ProjectFileResult.Success(document) with { SketchDataMissing = tiles?.Damaged == true };
     }
 
     private static GuideDto ToDto(Guide guide) => new()
@@ -504,6 +525,7 @@ public static partial class ProjectFile
         Visible = layer.IsVisible,
         Locked = layer.IsLocked,
         Opacity = layer.Opacity < 1 ? layer.Opacity : null,
+        Sketch = ToSketchDto(layer.Sketch),
         Shapes = new List<ShapeDto?>(layer.Shapes.Select(shape => ToDto(shape, inLiveShape: false))),
     };
 

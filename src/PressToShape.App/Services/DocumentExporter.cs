@@ -45,7 +45,7 @@ internal sealed class DocumentExporter : IDocumentExporter
         {
             if (options.Format == ExportFormat.Svg)
             {
-                return await Task.Run(() => SvgExport.ToUtf8(document, _measurer, !options.Transparent), cancellation);
+                return await Task.Run(() => SvgExport.ToUtf8(document, _measurer, !options.Transparent, options.IncludeSketches), cancellation);
             }
 
             // The canvas may show old or partial results of large live shapes. An export must not, so they are computed first.
@@ -53,7 +53,7 @@ internal sealed class DocumentExporter : IDocumentExporter
             await PictureBitmaps.LoadAllAsync(document);
             cancellation.ThrowIfCancellationRequested();
             return options.Format == ExportFormat.Pdf
-                ? await DrawPdfAsync(document, options.Transparent)
+                ? await DrawPdfAsync(document, options.Transparent, SketchesOf(options))
                 : await EncodeAsync(document, options, cancellation);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -77,7 +77,8 @@ internal sealed class DocumentExporter : IDocumentExporter
                 Math.Max(1, (int)Math.Round(document.ArtboardWidth * scale)),
                 Math.Max(1, (int)Math.Round(document.ArtboardHeight * scale)),
                 options.Transparent,
-                100);
+                100,
+                options.IncludeSketches);
             picture = await ExportAsync(document, drawn, cancellation);
         }
 
@@ -172,6 +173,8 @@ internal sealed class DocumentExporter : IDocumentExporter
         }
     }
 
+    private static SketchParts SketchesOf(ExportOptions options) => options.IncludeSketches ? SketchParts.Drawing : SketchParts.None;
+
     private SKBitmap Draw(Document document, ExportOptions options)
     {
         var width = options.Width;
@@ -180,7 +183,7 @@ internal sealed class DocumentExporter : IDocumentExporter
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
 
         var zoomPercent = width / document.ArtboardWidth * 100;
-        var shapes = CanvasScene.Build(document, zoomPercent, 0, 0, measurer: _measurer);
+        var shapes = CanvasScene.Build(document, zoomPercent, 0, 0, measurer: _measurer, sketches: SketchesOf(options));
         using var bitmap = new RenderTargetBitmap(new PixelSize(width, height));
         using (var context = bitmap.CreateDrawingContext())
         {
@@ -205,11 +208,11 @@ internal sealed class DocumentExporter : IDocumentExporter
         return pixels;
     }
 
-    private async Task<byte[]> DrawPdfAsync(Document document, bool transparent)
+    private async Task<byte[]> DrawPdfAsync(Document document, bool transparent, SketchParts sketches)
     {
         var width = document.ArtboardWidth;
         var height = document.ArtboardHeight;
-        var picture = new PictureControl(CanvasScene.Build(document, 100, 0, 0, measurer: _measurer), new Size(width, height), PointsPerUnit, PdfMaskDpi / 96, transparent)
+        var picture = new PictureControl(CanvasScene.Build(document, 100, 0, 0, measurer: _measurer, sketches: sketches), new Size(width, height), PointsPerUnit, PdfMaskDpi / 96, transparent)
         {
             Width = width,
             Height = height,

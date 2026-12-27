@@ -207,6 +207,27 @@
                     </StackPanel>
                 </controls:CollapsibleSection>
 
+                <controls:CollapsibleSection x:Name="SketchSection" Header="{loc:T 'Sketch'}" IsExpanded="{Binding IsSketchExpanded}" IsVisible="{Binding ShowSketch}">
+                    <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" IsVisible="{Binding ShowSketchSize}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left" IsVisible="{Binding ShowSketchSize}"
+                                 Text="{Binding SketchSize.Text}" Tag="{Binding SketchSize}" AutomationProperties.Name="{loc:T 'Width'}" />
+
+                        <TextBlock Grid.Row="1" Classes="label" Text="{loc:T 'Color'}" IsVisible="{Binding ShowSketchColor}" />
+                        <Button x:Name="SketchSwatchButton" Grid.Row="1" Grid.Column="1" Classes="swatchButton" HorizontalAlignment="Left" IsVisible="{Binding ShowSketchColor}"
+                                ToolTip.Tip="{loc:T 'Sketch color'}" AutomationProperties.Name="{loc:T 'Sketch color'}">
+                            <Button.Flyout>
+                                <Flyout Placement="LeftEdgeAlignedTop" Opened="OnSketchFlyoutOpened" Closed="OnSketchFlyoutClosed">
+                                    <local:ColorPickerView x:Name="SketchPicker" IsSketch="True" Label="{loc:T 'Sketch color'}" CloseRequested="OnSketchCloseRequested" />
+                                </Flyout>
+                            </Button.Flyout>
+                            <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}">
+                                <Border CornerRadius="2" Background="{Binding SketchColor.Paint, Converter={x:Static local:PaintBrushConverter.Instance}}" />
+                            </Border>
+                        </Button>
+                    </Grid>
+                </controls:CollapsibleSection>
+
                 <controls:CollapsibleSection x:Name="AppearanceSection" Header="{loc:T 'Appearance'}" IsExpanded="{Binding IsAppearanceExpanded}" IsVisible="{Binding ShowAppearance}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                         <!-- A grid of their own, so that no space is left when a generator hides them. -->

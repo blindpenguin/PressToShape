@@ -3572,7 +3572,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-226`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-236`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3584,6 +3584,9 @@ Answers the unsaved-changes question with a fixed or queued choice, and records 
 - `public Exception? AskFailure { get; set; }` - Thrown by the unsaved-changes question, to test the flows that ask it.
 - `public Exception? ErrorFailure { get; set; }` - Thrown by the error message, to test a dialog that cannot be shown.
 - `public Task<UnsavedChoice> AskUnsavedChangesAsync(string documentName)` - _(no documentation)_
+- `public int? ReferenceAnswer { get; set; }` - _(no documentation)_
+- `public List<IReadOnlyList<string>> ReferenceQuestions { get; }` - _(no documentation)_
+- `public Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)` - _(no documentation)_
 - `public PenOnlyChoice PenOnlyAnswer { get; set; }` - _(no documentation)_
 - `public int PenOnlyQuestions { get; private set; }` - _(no documentation)_
 - `public Task<PenOnlyChoice> AskPenOnlyAsync()` - _(no documentation)_
@@ -3698,7 +3701,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:273-314`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:283-324`
 
 A settings window that stays open until the test closes it.
 
@@ -3827,7 +3830,7 @@ _(no documentation)_
 
 `public sealed class FloatingBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:22-242`
+Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:22-259`
 
 _(no documentation)_
 
@@ -3841,6 +3844,7 @@ _(no documentation)_
 - `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
 - `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
 - `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
+- `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
 
 ## GalleryImageImportTests (class)
 
@@ -4676,7 +4680,7 @@ _(no documentation)_
 
 `public class LayerEditorTests`
 
-Source: `tests/PressToShape.App.Tests/LayerEditorTests.cs:12-496`
+Source: `tests/PressToShape.App.Tests/LayerEditorTests.cs:13-497`
 
 _(no documentation)_
 
@@ -4701,8 +4705,8 @@ _(no documentation)_
 - `public void Duplicate_ActiveLayer_InsertsCopyAboveSelectsItAndClearsSelection()` - _(no documentation)_
 - `public void Duplicate_InGerman_UsesTheTranslatedName()` - _(no documentation)_
 - `public void Duplicate_Undo_RemovesTheCopyAndActivatesTheOriginal()` - _(no documentation)_
-- `public void MergeDown_ActiveLayer_MovesShapesToLowerLayerAndActivatesIt()` - _(no documentation)_
-- `public void MergeDown_Undo_RestoresBothLayers()` - _(no documentation)_
+- `public Task MergeDown_ActiveLayer_MovesShapesToLowerLayerAndActivatesIt()` - _(no documentation)_
+- `public Task MergeDown_Undo_RestoresBothLayers()` - _(no documentation)_
 - `public void MergeDown_BottomLayer_IsDisabled()` - _(no documentation)_
 - `public void MergeDown_LockedOrHiddenLayerOfTheTwo_IsDisabled(int layerIndex, bool locked)` - _(no documentation)_
 - `public void MergeDown_OtherLayerLocked_StaysEnabled()` - _(no documentation)_
@@ -5321,7 +5325,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:229-243`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:239-253`
 
 Settings kept in memory.
 
@@ -5494,13 +5498,13 @@ _(no documentation)_
 
 `public class MergeVisibleEditorTests`
 
-Source: `tests/PressToShape.App.Tests/MergeVisibleEditorTests.cs:9-31`
+Source: `tests/PressToShape.App.Tests/MergeVisibleEditorTests.cs:10-32`
 
 _(no documentation)_
 
 **Members**
 
-- `public void MergeVisible_ActiveLayerMergedAway_ActivatesTheLayerThatTookItsPlace_AsOneStep()` - _(no documentation)_
+- `public Task MergeVisible_ActiveLayerMergedAway_ActivatesTheLayerThatTookItsPlace_AsOneStep()` - _(no documentation)_
 - `public void CanMergeVisible_OneLayer_IsFalse()` - _(no documentation)_
 
 ## MessageDialogHostTests (class)
@@ -6665,6 +6669,28 @@ _(no documentation)_
 - `public Task ImportAsync_TurnedPhoto_IsStoredUprightWithoutItsData(int orientation, int width, int height, bool right, bool bottom)` - _(no documentation)_
 - `public Task ImportAsync_LargePicture_IsScaledDown(SKEncodedImageFormat format, int width, int height, int storedWidth, int storedHeight)` - _(no documentation)_
 - `public Task ImportAsync_OtherOrDamagedContent_GivesTheReason()` - _(no documentation)_
+
+## PlacementSessionTests (class)
+
+`public class PlacementSessionTests`
+
+Source: `tests/PressToShape.App.Tests/PlacementSessionTests.cs:10-172`
+
+_(no documentation)_
+
+**Members**
+
+- `public PlacementSessionTests()` - _(no documentation)_
+- `public void Lasso_LetsThePixelsFloat_WithoutChangingTheDocument()` - _(no documentation)_
+- `public void Drag_Inside_MovesIt_AndEnterOfTheBarRecordsOneStep()` - _(no documentation)_
+- `public void Drag_OnACorner_Resizes()` - _(no documentation)_
+- `public void Placement_IsPlaced(string how)` - _(no documentation)_
+- `public void Cancel_PutsThePixelsBack()` - _(no documentation)_
+- `public void Undo_WhileFloating_OnlyDropsTheSelection()` - _(no documentation)_
+- `public void CanUndo_WhileFloating_IsTrueWithoutAnyStep()` - _(no documentation)_
+- `public void Confirm_WithoutAMove_RecordsNothing()` - _(no documentation)_
+- `public void Delete_RemovesThePixels_AsOneStep()` - _(no documentation)_
+- `public void Snapshot_WhileFloating_KeepsThePixels()` - _(no documentation)_
 
 ## PoEntry (record)
 
@@ -8135,6 +8161,178 @@ _(no documentation)_
 - `public Task SetStrength_LargePaths_OnlyTheLatestResultCounts()` - _(no documentation)_
 - `public void CanStart_NoPathSelected_IsFalse()` - _(no documentation)_
 
+## SketchExportTests (class)
+
+`public class SketchExportTests`
+
+Source: `tests/PressToShape.App.Tests/SketchExportTests.cs:9-48`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Options_ByDefault_LeaveSketchesOut()` - _(no documentation)_
+- `public void Options_Ticked_IncludeSketchesInEveryFormat(int format)` - _(no documentation)_
+- `public void Dialog_WithoutASketch_HidesTheOption()` - _(no documentation)_
+
+## SketchFileTests (class)
+
+`public class SketchFileTests`
+
+Source: `tests/PressToShape.App.Tests/SketchFileTests.cs:16-95`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task SaveAs_DrawingOverTheLimit_WritesNothingAndSaysWhy()` - _(no documentation)_
+- `public Task Open_DamagedSketch_OpensAndSaysSo()` - _(no documentation)_
+- `public Task DrawingSaver_DrawingOverTheLimit_KeepsTheStoredOneAndSaysWhy()` - _(no documentation)_
+
+## SketchFillTests (class)
+
+`public class SketchFillTests`
+
+Source: `tests/PressToShape.App.Tests/SketchFillTests.cs:9-94`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchFillTests()` - _(no documentation)_
+- `public void Tap_FillsTheAreaAndRecordsOneStep()` - _(no documentation)_
+- `public void Undo_AfterAFill_EmptiesTheSketchAgain()` - _(no documentation)_
+- `public void Tap_OutsideTheArtboard_DoesNothing()` - _(no documentation)_
+- `public void Tap_OnALockedLayer_DoesNothing()` - _(no documentation)_
+- `public void Abort_BeforeTheRelease_DoesNotFill()` - _(no documentation)_
+- `public void Tap_OnAnArtboardTooLargeToFill_ReportsItAndChangesNothing()` - _(no documentation)_
+
+## SketchImportTests (class)
+
+`public class SketchImportTests`
+
+Source: `tests/PressToShape.App.Tests/SketchImportTests.cs:14-133`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchImportTests()` - _(no documentation)_
+- `public Task Import_OnASketchLayer_FloatsInTheMiddle()` - _(no documentation)_
+- `public Task Import_Confirmed_BecomesPixels()` - _(no documentation)_
+- `public Task Import_Cancelled_LeavesTheSketch()` - _(no documentation)_
+- `public Task Import_TwoPictures_ArePlacedOneAfterAnother()` - _(no documentation)_
+- `public Task Snapshot_WhilePicturesWait_KeepsAllOfThem()` - _(no documentation)_
+- `public Task Tap_Outside_WithThePencil_PlacesAndDrawsNothing()` - _(no documentation)_
+- `public Task Import_OfAPictureThatCannotBeDecoded_SaysSo()` - _(no documentation)_
+
+## SketchInteractionTests (class)
+
+`public class SketchInteractionTests`
+
+Source: `tests/PressToShape.App.Tests/SketchInteractionTests.cs:9-131`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchInteractionTests()` - _(no documentation)_
+- `public void Pencil_PressMoveRelease_RecordsOneStep()` - _(no documentation)_
+- `public void Pencil_WhileDrawing_ShowsThePixelsWithoutChangingTheDocument()` - _(no documentation)_
+- `public void Pencil_WithoutAPen_DrawsAtMediumPressure()` - _(no documentation)_
+- `public void Eraser_OverALine_RemovesIt_AsOneStep()` - _(no documentation)_
+- `public void Eraser_OnAnEmptySketch_RecordsNothing()` - _(no documentation)_
+- `public void Pencil_OnAHiddenOrLockedLayer_DoesNothing(bool visible, bool locked)` - _(no documentation)_
+- `public void Abort_DuringAStroke_LeavesNoTrace()` - _(no documentation)_
+
+## SketchLayerTests (class)
+
+`public class SketchLayerTests`
+
+Source: `tests/PressToShape.App.Tests/SketchLayerTests.cs:11-91`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchLayerTests()` - _(no documentation)_
+- `public void AddSketch_PutsAnActiveSketchLayerAtTheBottom_AsOneStep()` - _(no documentation)_
+- `public void CanDraw_SketchLayerActive_IsFalse()` - _(no documentation)_
+- `public void Paste_OnASketchLayer_ChangesNothingAndSaysWhy()` - _(no documentation)_
+- `public void MoveSelection_ToASketchLayer_ChangesNothingAndSaysWhy()` - _(no documentation)_
+- `public void LayerRow_OfASketchLayer_IsMarked()` - _(no documentation)_
+
+## SketchReferenceTests (class)
+
+`public class SketchReferenceTests`
+
+Source: `tests/PressToShape.App.Tests/SketchReferenceTests.cs:11-145`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchReferenceTests()` - _(no documentation)_
+- `public void Load_Confirmed_IsOneStepUnderTheLayer()` - _(no documentation)_
+- `public void Load_Cancelled_AddsNothing()` - _(no documentation)_
+- `public void Adjust_Moved_KeepsTheNewPlace()` - _(no documentation)_
+- `public void Adjust_Unchanged_RecordsNothing()` - _(no documentation)_
+- `public void FadeAndRemove_AreOneStepEach()` - _(no documentation)_
+- `public void Load_AgainOverAFadedOne_KeepsTheFade()` - _(no documentation)_
+- `public Task Merge_WithTwoReferences_Asks(bool visible)` - _(no documentation)_
+- `public Task Merge_WithTwoReferences_Cancelled_MergesNothing()` - _(no documentation)_
+- `public void Snapshot_WhilePlacing_KeepsTheReference()` - _(no documentation)_
+
+## SketchRenderTests (class)
+
+`public class SketchRenderTests`
+
+Source: `tests/PressToShape.App.Tests/SketchRenderTests.cs:14-97`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Build_SketchLayer_LiesInItsPlaceAndFades()` - _(no documentation)_
+- `public void Build_SketchParts_LeaveOutWhatIsNotAskedFor(int parts, int expected)` - _(no documentation)_
+- `public void Build_HiddenSketchLayer_IsLeftOut()` - _(no documentation)_
+- `public void Paint_Tiles_MeetWithoutASeamAndAreCutToTheArtboard()` - _(no documentation)_
+- `public void Paint_WithOpacity_Fades()` - _(no documentation)_
+
+## SketchSettingsTests (class)
+
+`public class SketchSettingsTests`
+
+Source: `tests/PressToShape.App.Tests/SketchSettingsTests.cs:7-60`
+
+_(no documentation)_
+
+**Members**
+
+- `public void SketchPreferences_AreKept()` - _(no documentation)_
+- `public void SketchPreferences_WithoutStoredValues_AreGraphiteWithTheDefaultSizes()` - _(no documentation)_
+- `public void SketchSize_OfPencilAndEraser_AreSeparate()` - _(no documentation)_
+- `public void SketchColor_ChosenForSketching_LeavesTheShapeColors()` - _(no documentation)_
+
+## SketchToolColumnTests (class)
+
+`public class SketchToolColumnTests`
+
+Source: `tests/PressToShape.App.Tests/SketchToolColumnTests.cs:12-123`
+
+_(no documentation)_
+
+**Members**
+
+- `public SketchToolColumnTests()` - _(no documentation)_
+- `public void VisibleTools_FollowTheActiveLayer()` - _(no documentation)_
+- `public void ActiveTool_IsRestoredPerLayerType()` - _(no documentation)_
+- `public void ActiveTool_UndoOfAddSketch_ReturnsTheShapeTool()` - _(no documentation)_
+- `public void TrySelectByKey_SharedKey_SelectsTheToolOfTheLayer(char key, string onSketch, string onShapes)` - _(no documentation)_
+- `public void TrySelectByKey_ToolOfTheOtherLayerType_DoesNothing()` - _(no documentation)_
+- `public void Selection_WhileASketchLayerIsActive_StaysEmpty()` - _(no documentation)_
+- `public void TabletColumn_ShowsTheGroupsOfTheActiveLayer()` - _(no documentation)_
+
 ## SmartSnapSizeTests (class)
 
 `public sealed class SmartSnapSizeTests`
@@ -8830,7 +9028,7 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:246-270`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:256-280`
 
 Creates the file services of the shell from fakes.
 
@@ -8991,7 +9189,7 @@ _(no documentation)_
 
 `public class ToolDefinitionsTests`
 
-Source: `tests/PressToShape.App.Tests/ToolDefinitionsTests.cs:7-71`
+Source: `tests/PressToShape.App.Tests/ToolDefinitionsTests.cs:7-73`
 
 _(no documentation)_
 
@@ -8999,7 +9197,7 @@ _(no documentation)_
 
 - `public void All_ListsEveryTool_InMockupOrder()` - _(no documentation)_
 - `public void All_CoversEveryEnumValue()` - _(no documentation)_
-- `public void ShortcutKeys_AreUnique()` - _(no documentation)_
+- `public void ShortcutKeys_AreUniqueAmongTheToolsOfALayerType(bool sketch)` - _(no documentation)_
 - `public void FindByShortcut_KnownKey_ReturnsTool(char key, string expectedTool)` - _(no documentation)_
 - `public void FindByShortcut_UnknownKey_ReturnsNull(char key)` - _(no documentation)_
 - `public void ToolTip_ShowsShortcutWhenPresent()` - _(no documentation)_
@@ -9048,17 +9246,17 @@ _(no documentation)_
 
 `public class ToolGroupsTests`
 
-Source: `tests/PressToShape.App.Tests/ToolGroupsTests.cs:8-60`
+Source: `tests/PressToShape.App.Tests/ToolGroupsTests.cs:8-64`
 
 _(no documentation)_
 
 **Members**
 
-- `public void All_HasTheSixGroupsInOrder()` - _(no documentation)_
+- `public void All_HasTheGroupsInOrder()` - _(no documentation)_
 - `public void All_ContainsEveryToolExactlyOnce()` - _(no documentation)_
 - `public void Of_ForEveryTool_ReturnsTheGroupThatHoldsIt()` - _(no documentation)_
 - `public void DefaultTool_IsTheFirstToolOfTheGroup()` - _(no documentation)_
-- `public void IsGroup_IsFalseOnlyForText()` - _(no documentation)_
+- `public void IsGroup_IsFalseForTheSingleTools()` - _(no documentation)_
 
 ## ToolbarOverflowTests (class)
 

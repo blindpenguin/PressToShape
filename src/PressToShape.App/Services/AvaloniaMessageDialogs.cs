@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using PressToShape.App.Localization;
@@ -64,6 +65,14 @@ internal sealed class AvaloniaMessageDialogs : IMessageDialogs
         var result = await ShowAsync(dialog);
 
         return (PenOnlyChoice)(result ?? dialog.CancelResult);
+    }
+
+    public async Task<int?> AskReferenceAsync(IReadOnlyList<string> layerNames)
+    {
+        var dialog = MessageDialogViewModel.ForReference(_localizer, layerNames);
+        var result = await ShowAsync(dialog) ?? dialog.CancelResult;
+
+        return result < 0 ? null : result;
     }
 
     public async Task ShowErrorAsync(string message)

@@ -16,4 +16,10 @@ internal enum Tool
     Gradient,
     Hand,
     Zoom,
+
+    // The tools of a sketch layer.
+    Pencil,
+    SketchEraser,
+    Fill,
+    Lasso,
 }

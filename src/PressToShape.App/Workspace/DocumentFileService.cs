@@ -301,7 +301,14 @@ internal sealed class DocumentFileService
         var path = WithExtension(chosen, ProjectExtension);
         try
         {
-            await _files.WriteAllBytesAtomicAsync(path, ProjectFile.Write(document));
+            if (ProjectFile.TryWrite(document) is { } bytes)
+            {
+                await _files.WriteAllBytesAtomicAsync(path, bytes);
+            }
+            else
+            {
+                await ShowTooLargeAsync(path);
+            }
         }
         catch (Exception ex) when (IsFileFailure(ex))
         {
@@ -413,8 +420,16 @@ internal sealed class DocumentFileService
         _session.Reset(path, _state.Document, hash);
         _recent.Add(path);
         _fitToWindow();
+        if (result.SketchDataMissing)
+        {
+            await _messages.ShowErrorAsync(_localizer.T("Parts of a sketch could not be read and are empty."));
+        }
+
         return true;
     }
+
+    private Task ShowTooLargeAsync(string path) =>
+        _messages.ShowErrorAsync(Format(_localizer.T("Could not save “{0}”. {1}"), FileName(path), _localizer.T("The drawing is too large.")));
 
     private Task ShowOpenErrorAsync(string path, string reason) =>
         _messages.ShowErrorAsync(Format(_localizer.T("Could not open “{0}”. {1}"), FileName(path), reason));
@@ -427,7 +442,13 @@ internal sealed class DocumentFileService
         string hash;
         try
         {
-            var bytes = await Task.Run(() => ProjectFile.Write(document));
+            if (await Task.Run(() => ProjectFile.TryWrite(document)) is not { } bytes)
+            {
+                await ShowTooLargeAsync(path);
+                ReleaseUnlessCurrent(path);
+                return false;
+            }
+
             hash = Hash(bytes);
             await _files.WriteAllBytesAtomicAsync(path, bytes);
         }

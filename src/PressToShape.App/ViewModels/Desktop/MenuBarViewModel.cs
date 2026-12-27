@@ -193,6 +193,7 @@ internal sealed class MenuBarViewModel : ViewModelBase
                     Item(N("Re_lease Mask"), command: masks.Release))),
             Submenu(N("_Layer"),
                 Item(N("_Add Layer"), command: layers.Add),
+                Item(N("Add S_ketch Layer"), command: layers.AddSketch),
                 Item(N("Dupli_cate Layer"), command: layers.Duplicate),
                 Item(N("_Delete Layer"), command: layers.Delete),
                 Separator(),

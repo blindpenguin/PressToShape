@@ -12,11 +12,13 @@ PressToShape reads **PNG**, **JPEG** and **WebP**.
 
 A picture keeps one pixel per drawing pixel, and is made smaller if it would not fit on the artboard. Several pictures are placed a little apart, and one **Undo** removes them all.
 
-The picture is stored inside your `.p2s` file, so there is no second file to keep. A drawing file can be at most 64 MB. On the way in:
+The picture is stored inside your `.p2s` file, so there is no second file to keep. The pictures of a drawing can take at most 128 MB together. On the way in:
 
 - A picture longer than 4096 pixels is scaled down to 4096.
 - It is turned the right way up, and information such as the place and the camera is removed.
 - If the drawing file would get too large to be saved, the picture is not added.
+
+On a [sketch layer](sketching.md) these ways add the picture to the sketch instead.
 
 ## Resizing
 

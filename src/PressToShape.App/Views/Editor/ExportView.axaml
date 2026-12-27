@@ -54,6 +54,7 @@
                 </StackPanel>
 
                 <CheckBox Content="{loc:T 'Transparent background'}" IsChecked="{Binding Transparent}" IsVisible="{Binding ShowsTransparent}" />
+                <CheckBox Content="{loc:T 'Include sketches'}" IsChecked="{Binding IncludeSketches}" IsVisible="{Binding ShowsIncludeSketches}" />
 
                 <TextBlock Classes="secondary" Text="{Binding StatusText}" TextWrapping="Wrap" />
             </StackPanel>

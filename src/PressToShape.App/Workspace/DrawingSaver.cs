@@ -164,7 +164,13 @@ internal sealed class DrawingSaver
 
                 try
                 {
-                    var bytes = ProjectFile.Write(document);
+                    var bytes = ProjectFile.TryWrite(document);
+                    target.TooLarge = bytes is null;
+                    if (bytes is null)
+                    {
+                        return false;
+                    }
+
                     if (target.Id is { } id)
                     {
                         _library.Write(id, bytes);
@@ -202,12 +208,17 @@ internal sealed class DrawingSaver
         }
 
         target.FailureReported = true;
-        await _messages.ShowErrorAsync(_localizer.T("The drawing could not be saved. The last saved version is kept."));
+        await _messages.ShowErrorAsync(target.TooLarge
+            ? _localizer.T("The drawing is too large to be saved. The last saved version is kept.")
+            : _localizer.T("The drawing could not be saved. The last saved version is kept."));
     }
 
     private sealed class Target(Guid? id, string name)
     {
         public Guid? Id { get; set; } = id;
+
+        // Whether the last failed write was one of a drawing that is over the limits of a file.
+        public bool TooLarge { get; set; }
 
         public string Name { get; } = name;
 

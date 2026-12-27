@@ -271,9 +271,10 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             }
 
             _library.HasReopenMarker = true;
-            var (name, document) = await Task.Run(() => (
+            var (name, result) = await Task.Run(() => (
                 _library.List().FirstOrDefault(entry => entry.Id == resume.Id)?.Name,
-                ProjectFile.Read(_library.Read(resume.Id)).Document));
+                ProjectFile.Read(_library.Read(resume.Id))));
+            var document = result.Document;
             if (document is null || string.IsNullOrWhiteSpace(name))
             {
                 _library.HasReopenMarker = false;
@@ -292,6 +293,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
                 _pendingView = resume;
             }
 
+            await ReportMissingSketchAsync(result);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
@@ -350,17 +352,17 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
     private async Task LoadDrawingAsync(Guid id, string name)
     {
-        Core.Documents.Document? document = null;
+        ProjectFileResult? result = null;
         try
         {
-            document = await Task.Run(() => ProjectFile.Read(_library.Read(id)).Document);
+            result = await Task.Run(() => ProjectFile.Read(_library.Read(id)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
             // Reported below.
         }
 
-        if (document is null)
+        if (result?.Document is not { } document)
         {
             await ReportFailureAsync();
             await Gallery.RefreshAsync();
@@ -369,7 +371,13 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
         FileService.Show(document);
         ShowDrawing(id, name);
+        await ReportMissingSketchAsync(result);
     }
+
+    private Task ReportMissingSketchAsync(ProjectFileResult result) =>
+        result.SketchDataMissing
+            ? _messages.ShowErrorAsync(_localizer.T("Parts of a sketch could not be read and are empty."))
+            : Task.CompletedTask;
 
     // Back and the gallery button. The result is always "the app stays".
     private async Task<bool> CloseDrawingAsync()

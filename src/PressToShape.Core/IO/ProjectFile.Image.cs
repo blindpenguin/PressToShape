@@ -13,7 +13,8 @@ public static partial class ProjectFile
     // The pictures that images of the document show, each once. A missing one is listed too, so that its images can name it.
     private static List<PictureData> PicturesOf(Document document)
     {
-        return [.. document.Layers.SelectMany(layer => layer.Shapes).SelectMany(Images).Select(image => image.Picture).Distinct()];
+        var references = document.Layers.Select(layer => layer.Sketch?.Reference).OfType<ImageShape>();
+        return [.. document.Layers.SelectMany(layer => layer.Shapes).SelectMany(Images).Concat(references).Select(image => image.Picture).Distinct()];
 
         static IEnumerable<ImageShape> Images(Shape shape) => shape switch
         {

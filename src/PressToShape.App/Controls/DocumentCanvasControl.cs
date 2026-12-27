@@ -23,6 +23,9 @@ internal sealed partial class DocumentCanvasControl : Control
     public static readonly StyledProperty<Document?> DocumentProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, Document?>(nameof(Document));
 
+    public static readonly StyledProperty<SketchPreview?> SketchPreviewProperty =
+        AvaloniaProperty.Register<DocumentCanvasControl, SketchPreview?>(nameof(SketchPreview));
+
     /// <summary>Zoom in percent. 100 means one document unit per screen pixel.</summary>
     public static readonly StyledProperty<double> ZoomPercentProperty =
         AvaloniaProperty.Register<DocumentCanvasControl, double>(nameof(ZoomPercent), 100);
@@ -183,6 +186,7 @@ internal sealed partial class DocumentCanvasControl : Control
             OriginXProperty,
             OriginYProperty,
             DraftProperty,
+            SketchPreviewProperty,
             OverlayProperty,
             MirrorAxisBrushProperty,
             PenOverlayProperty,
@@ -295,6 +299,13 @@ internal sealed partial class DocumentCanvasControl : Control
     {
         get => GetValue(DocumentProperty);
         set => SetValue(DocumentProperty, value);
+    }
+
+    /// <summary>The pixels of a sketch layer while a stroke is drawn on it.</summary>
+    public SketchPreview? SketchPreview
+    {
+        get => GetValue(SketchPreviewProperty);
+        set => SetValue(SketchPreviewProperty, value);
     }
 
     public double ZoomPercent
@@ -469,7 +480,7 @@ internal sealed partial class DocumentCanvasControl : Control
         DrawGrid(context);
 
         var dim = double.IsFinite(DimOpacity) ? System.Math.Clamp(DimOpacity, 0, 1) : 1;
-        var shapes = CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults);
+        var shapes = CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults, preview: SketchPreview);
         DrawShapes(context, shapes, new Rect(Bounds.Size), dim);
 
         if (Draft is { } draft)
@@ -567,6 +578,10 @@ internal sealed partial class DocumentCanvasControl : Control
                         DrawMasked(context, masked, visible, dim);
                         DrawShapes(context, masked.Over, visible, dim);
                     }
+                }
+                else if (shape.Sketch is { } sketch)
+                {
+                    SketchRenderer.Draw(context, sketch);
                 }
                 else
                 {

@@ -21,16 +21,23 @@ internal static class ToolDefinitions
         new(Tool.Ellipse, N("Ellipse"), 'L', MaterialIconKind.EllipseOutline),
         new(Tool.Eyedropper, N("Eyedropper"), 'I', MaterialIconKind.Eyedropper),
         new(Tool.Gradient, N("Gradient"), 'G', MaterialIconKind.GradientHorizontal),
-        new(Tool.Hand, N("Hand"), 'H', MaterialIconKind.HandBackLeftOutline),
-        new(Tool.Zoom, N("Zoom"), 'Z', MaterialIconKind.Magnify),
+        new(Tool.Pencil, N("Pencil"), 'B', MaterialIconKind.LeadPencil, ToolLayers.Sketch),
+        new(Tool.SketchEraser, N("Eraser"), 'E', MaterialIconKind.Eraser, ToolLayers.Sketch),
+        new(Tool.Fill, N("Color Fill"), 'G', MaterialIconKind.FormatColorFill, ToolLayers.Sketch),
+        new(Tool.Lasso, N("Lasso"), 'L', MaterialIconKind.Lasso, ToolLayers.Sketch),
+        new(Tool.Hand, N("Hand"), 'H', MaterialIconKind.HandBackLeftOutline, ToolLayers.Both),
+        new(Tool.Zoom, N("Zoom"), 'Z', MaterialIconKind.Magnify, ToolLayers.Both),
     ];
 
     public static ToolDefinition Get(Tool tool) => All.First(d => d.Tool == tool);
 
-    /// <summary>Finds the tool for a shortcut key, ignoring case. Returns null for unknown keys.</summary>
-    public static ToolDefinition? FindByShortcut(char key)
+    /// <summary>
+    /// Finds the tool for a shortcut key, ignoring case, among the tools of a sketch layer or of a layer of shapes. Returns null for
+    /// unknown keys.
+    /// </summary>
+    public static ToolDefinition? FindByShortcut(char key, bool sketch = false)
     {
         var upper = char.ToUpperInvariant(key);
-        return All.FirstOrDefault(d => d.ShortcutKey is { } k && char.ToUpperInvariant(k) == upper);
+        return All.FirstOrDefault(d => d.Fits(sketch) && d.ShortcutKey is { } k && char.ToUpperInvariant(k) == upper);
     }
 }

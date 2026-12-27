@@ -323,6 +323,30 @@ public enum HistoryStepType
     /// <summary>A stroke was drawn with the brush.</summary>
     DrawBrush,
 
+    /// <summary>A line was drawn with the pencil on a sketch layer.</summary>
+    DrawSketch,
+
+    /// <summary>Pixels of a sketch layer were erased.</summary>
+    EraseSketch,
+
+    /// <summary>An area of a sketch layer was filled with color.</summary>
+    FillSketch,
+
+    /// <summary>A part of a sketch was moved, resized or turned.</summary>
+    MoveSketchSelection,
+
+    /// <summary>A part of a sketch was deleted.</summary>
+    DeleteSketchSelection,
+
+    /// <summary>A reference picture of a sketch layer was loaded or placed again.</summary>
+    SetReference,
+
+    /// <summary>A reference picture of a sketch layer was removed.</summary>
+    RemoveReference,
+
+    /// <summary>A reference picture of a sketch layer was faded.</summary>
+    FadeReference,
+
     /// <summary>The size of the artboard was changed.</summary>
     ChangeArtboardSize,
 

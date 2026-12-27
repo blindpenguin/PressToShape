@@ -487,7 +487,9 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             Math.Max(1, (int)Math.Round(document.ArtboardWidth * scale)),
             Math.Max(1, (int)Math.Round(document.ArtboardHeight * scale)),
             Transparent: false,
-            Quality: 100);
+            Quality: 100,
+            // The gallery shows a drawing as its maker sees it, sketches too.
+            IncludeSketches: true);
     }
 
     private Task ShowOpenErrorAsync(string fileName, string reason) =>

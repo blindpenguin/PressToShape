@@ -129,7 +129,7 @@ One tab of the actions panel: its title and its headings with their buttons.
 
 `internal enum BarContentType`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:13-21`
+Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:13-22`
 
 What the floating bar is about.
 
@@ -138,6 +138,7 @@ What the floating bar is about.
 - `public None` - _(no documentation)_
 - `public Node` - _(no documentation)_
 - `public Brush` - _(no documentation)_
+- `public Sketch` - _(no documentation)_
 - `public Text` - _(no documentation)_
 - `public Object` - _(no documentation)_
 - `public NextShape` - _(no documentation)_
@@ -239,7 +240,7 @@ Shows the export dialog inside the layout. It is closed by Export, Cancel or the
 
 `internal partial sealed class FloatingBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:27-234`
+Source: `src/PressToShape.App/ViewModels/Tablet/FloatingBarViewModel.cs:28-247`
 
 The floating bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
@@ -263,11 +264,13 @@ The floating bar of the tablet: the few settings that fit what is selected or wh
 - `public BarNumberViewModel FontSize { get; }` - _(no documentation)_
 - `public BarNumberViewModel BrushWidth { get; }` - _(no documentation)_
 - `public BarNumberViewModel Smoothing { get; }` - _(no documentation)_
+- `public BarNumberViewModel SketchSize { get; }` - _(no documentation)_
 - `public BarContentType Content { get; private set; }` - _(no documentation)_
 - `public bool IsVisible { get; private set; }` - _(no documentation)_
 - `public bool ShowNode { get; }` - _(no documentation)_
 - `public bool ShowBrush { get; }` - _(no documentation)_
 - `public bool ShowText { get; }` - _(no documentation)_
+- `public bool ShowSketch { get; }` - _(no documentation)_
 - `public bool ShowFill { get; }` - _(no documentation)_
 - `public bool ShowStroke { get; }` - _(no documentation)_
 - `public bool ShowOpacity { get; }` - _(no documentation)_
@@ -319,7 +322,7 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-500`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-502`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
@@ -534,7 +537,7 @@ The small color swatch at the bottom of the tablet tool column: the fill in the 
 
 `internal partial sealed class TabletPanelViewModel : LocalizedViewModel, ICanvasPressGuard`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-133`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-134`
 
 The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop.
 
@@ -629,16 +632,17 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 
 ## TabletToolColumnViewModel (class)
 
-`internal sealed class TabletToolColumnViewModel : ViewModelBase`
+`internal partial sealed class TabletToolColumnViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:15-65`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:16-87`
 
 The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the small fill and stroke swatch below. Only one group flyout is open at a time.
 
 **Members**
 
 - `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, TabletColorSwatchViewModel colorSwatch)` - _(no documentation)_
-- `public IReadOnlyList<ToolGroupViewModel> Groups { get; }` - The icons from top to bottom.
+- `public IReadOnlyList<ToolGroupViewModel> Groups { get; }` - Every group of tools.
+- `public IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }` - _(no documentation)_
 - `public TabletColorSwatchViewModel ColorSwatch { get; }` - The small fill and stroke swatch below the icons. A tap opens the Properties panel.
 - `public bool HasOpenFlyout { get; }` - Whether a group flyout is open.
 - `public void CloseFlyouts()` - Closes every open group flyout.

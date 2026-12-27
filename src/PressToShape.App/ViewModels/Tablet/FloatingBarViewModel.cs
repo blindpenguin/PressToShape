@@ -15,6 +15,7 @@ internal enum BarContentType
     None,
     Node,
     Brush,
+    Sketch,
     Text,
     Object,
     NextShape,
@@ -44,6 +45,8 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
         FontSize = new BarNumberViewModel(properties, properties.FontSize, SliderTargetType.FontSize, 6, 200, string.Empty);
         BrushWidth = new BarNumberViewModel(properties, properties.BarBrushWidth, SliderTargetType.BrushWidth, BrushPreferences.MinWidth, BrushPreferences.MaxWidth, " px");
         Smoothing = new BarNumberViewModel(properties, properties.BrushSmoothing, SliderTargetType.BrushSmoothing, 0, BrushPreferences.MaxSmoothing, " %");
+
+        SketchSize = new BarNumberViewModel(properties, properties.SketchSize, SliderTargetType.SketchSize, SketchPreferences.MinSize, SketchPreferences.MaxPencilSize, " px");
 
         // The bar lives as long as the shell, so the subscriptions are never removed.
         _state.PropertyChanged += OnStateChanged;
@@ -76,6 +79,8 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
 
     public BarNumberViewModel Smoothing { get; }
 
+    public BarNumberViewModel SketchSize { get; }
+
     [ObservableProperty] public partial BarContentType Content { get; private set; }
 
     [ObservableProperty] public partial bool IsVisible { get; private set; }
@@ -85,6 +90,8 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
     public bool ShowBrush => Content == BarContentType.Brush;
 
     public bool ShowText => Content == BarContentType.Text;
+
+    public bool ShowSketch => Content == BarContentType.Sketch;
 
     public bool ShowFill => Content is BarContentType.Object or BarContentType.NextShape or BarContentType.Text && OffersColors;
 
@@ -124,6 +131,7 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
         {
             BarContentType.Node => PropertiesSection.Node,
             BarContentType.Brush => PropertiesSection.Brush,
+            BarContentType.Sketch => PropertiesSection.Sketch,
             BarContentType.Text => PropertiesSection.Text,
             _ => PropertiesSection.Appearance,
         };
@@ -191,6 +199,11 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
             return BarContentType.Brush;
         }
 
+        if (tool is Tool.Pencil or Tool.SketchEraser or Tool.Fill)
+        {
+            return BarContentType.Sketch;
+        }
+
         var leaves = SelectionQueries.SelectedLeaves(_state.Document, _state.SelectedShapeIds).ToList();
         if (_state.TextEdit is not null || (tool == Tool.Text && !_state.HasSelection) || (leaves.Count > 0 && leaves.All(shape => shape is TextShape)))
         {
@@ -215,7 +228,7 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
         var empty = Content == BarContentType.None || (Content is BarContentType.Object or BarContentType.NextShape && !Properties.ShowAppearance);
         IsVisible = !busy && !empty;
 
-        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowText), nameof(ShowFill), nameof(ShowStroke), nameof(ShowOpacity),
+        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowText), nameof(ShowFill), nameof(ShowStroke), nameof(ShowOpacity),
             nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])
         {
             OnPropertyChanged(name);

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
@@ -26,11 +28,15 @@ internal sealed partial class ToolboxViewModel : ViewModelBase
         }
 
         Tools = items;
+        VisibleTools = Offered();
         _state.PropertyChanged += OnStateChanged;
     }
 
     /// <summary>All tools in display order.</summary>
     public IReadOnlyList<ToolItemViewModel> Tools { get; }
+
+    /// <summary>The tools of the column: those that work on the active layer.</summary>
+    [ObservableProperty] public partial IReadOnlyList<ToolItemViewModel> VisibleTools { get; private set; }
 
     public SwatchesViewModel? Swatches { get; }
 
@@ -43,7 +49,7 @@ internal sealed partial class ToolboxViewModel : ViewModelBase
     /// <summary>Selects the tool for a shortcut key. Returns false if the key has no tool.</summary>
     public bool TrySelectByKey(char key)
     {
-        var definition = ToolDefinitions.FindByShortcut(key);
+        var definition = ToolDefinitions.FindByShortcut(key, _state.IsSketchLayerActive);
         if (definition is null)
         {
             return false;
@@ -53,8 +59,15 @@ internal sealed partial class ToolboxViewModel : ViewModelBase
         return true;
     }
 
+    private List<ToolItemViewModel> Offered() => Tools.Where(tool => tool.Definition.Fits(_state.IsSketchLayerActive)).ToList();
+
     private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(EditorState.IsSketchLayerActive))
+        {
+            VisibleTools = Offered();
+        }
+
         if (e.PropertyName != nameof(EditorState.ActiveTool))
         {
             return;

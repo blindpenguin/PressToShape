@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.GradientView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.GradientViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:324 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:324)
+- `T:PressToShape.App.ViewModels.Editor.GradientViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/PropertiesView.axaml:345 (src/PressToShape.App/Views/Editor/PropertiesView.axaml:345)
 - `T:PressToShape.App.ViewModels.Editor.GradientViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/GradientView.axaml:1)
 
 ## Bindings

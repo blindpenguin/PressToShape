@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.Core.Documents;
 
@@ -45,6 +46,9 @@ public sealed record Layer
         get => _opacity;
         init => _opacity = Guard.FiniteInRange(value, 0, 1, nameof(Opacity));
     }
+
+    /// <summary>The pixels of a sketch layer, or null for a layer of shapes. A document rejects a sketch layer with shapes.</summary>
+    public SketchContent? Sketch { get; init; }
 
     /// <summary>The shapes in stacking order, bottom first. Never the uninitialized default array.</summary>
     public ImmutableArray<Shape> Shapes

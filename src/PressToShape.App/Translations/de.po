@@ -2325,3 +2325,93 @@ msgstr "_Sichtbare zusammenführen"
 
 msgid "Merge visible layers"
 msgstr "Sichtbare Ebenen zusammenführen"
+
+msgid "The drawing is too large."
+msgstr "Die Zeichnung ist zu groß."
+
+msgid "The drawing is too large to be saved. The last saved version is kept."
+msgstr "Die Zeichnung ist zu groß zum Speichern. Die zuletzt gespeicherte Fassung bleibt erhalten."
+
+msgid "Parts of a sketch could not be read and are empty."
+msgstr "Teile einer Skizze konnten nicht gelesen werden und sind leer."
+
+msgid "A sketch layer holds no shapes. Select another layer first."
+msgstr "Eine Skizzenebene enthält keine Formen. Wählen Sie zuerst eine andere Ebene."
+
+msgid "Sketch {0}"
+msgstr "Skizze {0}"
+
+msgid "Add S_ketch Layer"
+msgstr "S_kizzenebene hinzufügen"
+
+msgid "Add sketch layer"
+msgstr "Skizzenebene hinzufügen"
+
+msgid "Sketch layer"
+msgstr "Skizzenebene"
+
+msgid "Pencil"
+msgstr "Bleistift"
+
+msgid "Eraser"
+msgstr "Radierer"
+
+msgid "Color Fill"
+msgstr "Farbfüllung"
+
+msgid "Lasso"
+msgstr "Lasso"
+
+msgid "Pencil line"
+msgstr "Bleistiftstrich"
+
+msgid "Erase sketch"
+msgstr "Skizze radieren"
+
+msgid "Sketch"
+msgstr "Skizze"
+
+msgid "Sketch color"
+msgstr "Skizzenfarbe"
+
+msgid "Fill sketch"
+msgstr "Skizze füllen"
+
+msgid "There is not enough memory to fill this area."
+msgstr "Zum Füllen dieser Fläche reicht der Arbeitsspeicher nicht."
+
+msgid "Move sketch selection"
+msgstr "Skizzenauswahl verschieben"
+
+msgid "Delete sketch selection"
+msgstr "Skizzenauswahl löschen"
+
+msgid "A merged layer holds one reference picture. Which one should stay?"
+msgstr "Eine vereinte Ebene hat nur ein Vorlagenbild. Welches soll bleiben?"
+
+msgid "Place reference picture"
+msgstr "Vorlagenbild platzieren"
+
+msgid "Remove reference picture"
+msgstr "Vorlagenbild entfernen"
+
+msgid "Fade reference picture"
+msgstr "Vorlagenbild verblassen"
+
+msgid "Load reference picture"
+msgstr "Vorlagenbild laden"
+
+msgid "Adjust reference picture"
+msgstr "Vorlagenbild anpassen"
+
+msgid "Reference"
+msgstr "Vorlage"
+
+msgid "Reference opacity"
+msgstr "Deckkraft der Vorlage"
+
+msgid "Reference opacity percent"
+msgstr "Deckkraft der Vorlage in Prozent"
+
+msgid "Include sketches"
+msgstr "Skizzen einbeziehen"

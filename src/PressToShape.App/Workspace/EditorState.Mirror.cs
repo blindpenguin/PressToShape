@@ -28,10 +28,13 @@ internal sealed partial class EditorState
         }
     }
 
-    /// <summary>Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not locked.</summary>
-    public bool CanDraw => DrawsIntoEnteredGroup
+    /// <summary>
+    /// Whether a new shape can be drawn: into the entered mirror or mask group, or else into the active layer if it is shown and not
+    /// locked. Never while a sketch layer is active.
+    /// </summary>
+    public bool CanDraw => !IsSketchLayerActive && (DrawsIntoEnteredGroup
         ? SelectionQueries.IsSelectable(Document, EnteredGroupId!.Value)
-        : Document.Layers.FirstOrDefault(layer => layer.Id == ActiveLayerId) is { IsVisible: true, IsLocked: false };
+        : Document.Layers.FirstOrDefault(layer => layer.Id == ActiveLayerId) is { IsVisible: true, IsLocked: false });
 
     /// <summary>Whether new shapes go into the entered group: it is a mirror or a mask group, or inside one.</summary>
     public bool DrawsIntoEnteredGroup

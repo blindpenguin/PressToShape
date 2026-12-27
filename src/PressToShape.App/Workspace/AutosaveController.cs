@@ -174,7 +174,7 @@ internal sealed class AutosaveController : IDisposable
                 action();
                 return true;
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or SecurityException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException or ArgumentException or SecurityException)
             {
                 return false;
             }

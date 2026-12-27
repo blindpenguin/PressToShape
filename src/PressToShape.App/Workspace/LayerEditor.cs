@@ -1,9 +1,13 @@
-using System.Diagnostics.CodeAnalysis;
 using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Threading.Tasks;
 using PressToShape.App.Localization;
+using PressToShape.App.Services;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.App.Workspace;
 
@@ -17,15 +21,18 @@ internal sealed class LayerEditor
     private readonly EditorState _state;
     private readonly ILocalizer _localizer;
     private readonly Func<Guid> _newId;
+    private readonly IMessageDialogs? _messages;
 
     /// <param name="state">The editor state to work on.</param>
     /// <param name="localizer">Translates the default names of new layers.</param>
     /// <param name="idSource">Creates the ids of new layers and of copied shapes. Defaults to new GUIDs, tests pass their own.</param>
-    public LayerEditor(EditorState state, ILocalizer localizer, Func<Guid>? idSource = null)
+    /// <param name="messages">Asks which reference picture a merge keeps. Without it, two references cannot be merged.</param>
+    public LayerEditor(EditorState state, ILocalizer localizer, Func<Guid>? idSource = null, IMessageDialogs? messages = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
         _newId = idSource ?? Guid.NewGuid;
+        _messages = messages;
     }
 
     /// <summary>Always true: a layer can be added to any document.</summary>
@@ -39,14 +46,17 @@ internal sealed class LayerEditor
     [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "One of the Can properties of the editor, read through the instance.")]
     public bool CanDuplicate => true;
 
-    /// <summary>Whether the active layer can be merged into the one below: there is one, and neither of the two is hidden or locked.</summary>
+    /// <summary>
+    /// Whether the active layer can be merged into the one below: there is one, neither of the two is hidden or locked, and both are
+    /// sketch layers or both are not.
+    /// </summary>
     public bool CanMerge
     {
         get
         {
             var index = ActiveIndex;
             var layers = _state.Document.Layers;
-            return index > 0 && IsOpen(layers[index]) && IsOpen(layers[index - 1]);
+            return index > 0 && _state.Document.MergeableLayerRuns().Any(run => run.Contains(layers[index - 1]) && run.Contains(layers[index]));
         }
     }
 
@@ -64,16 +74,33 @@ internal sealed class LayerEditor
 
     /// <summary>Whether the selection can move to this layer: something is selected and the layer exists and is neither hidden nor locked.</summary>
     public bool CanMoveSelectionTo(Guid layerId) =>
-        _state.HasSelection && _state.Document.Layers.FirstOrDefault(l => l.Id == layerId) is { } layer && IsOpen(layer);
+        _state.HasSelection && _state.Document.Layers.FirstOrDefault(l => l.Id == layerId) is { Sketch: null } layer && IsOpen(layer);
 
     /// <summary>
     /// Adds an empty layer above the active layer. It becomes the active layer, and the selection and the entered group are cleared.
     /// </summary>
     public void Add()
     {
-        var layer = new Layer { Id = _newId(), Name = NextName() };
+        var layer = new Layer { Id = _newId(), Name = NextName(_localizer.T("Layer {0}")) };
         var index = ActiveIndex + 1;
         _state.Edit(HistoryStepType.AddLayer, document => document.InsertLayer(index, layer));
+        Activate(layer.Id);
+    }
+
+    /// <summary>
+    /// Adds an empty sketch layer below all layers, to draw over. It becomes the active layer, and the selection and the entered group are
+    /// cleared.
+    /// </summary>
+    public void AddSketch()
+    {
+        var document = _state.Document;
+        var layer = new Layer
+        {
+            Id = _newId(),
+            Name = NextName(_localizer.T("Sketch {0}")),
+            Sketch = new SketchContent { Raster = SketchRaster.ForArtboard(document.ArtboardWidth, document.ArtboardHeight) },
+        };
+        _state.Edit(HistoryStepType.AddLayer, current => current.InsertLayer(0, layer));
         Activate(layer.Id);
     }
 
@@ -99,50 +126,82 @@ internal sealed class LayerEditor
         Activate(copyId);
     }
 
-    /// <summary>Merges the active layer into the layer below it, which becomes the active layer. Does nothing if <see cref="CanMerge"/> is false.</summary>
-    public void MergeDown()
+    /// <summary>
+    /// Merges the active layer into the layer below it, which becomes the active layer. Does nothing if <see cref="CanMerge"/> is false,
+    /// or if the question which reference picture to keep is cancelled.
+    /// </summary>
+    public async Task MergeDownAsync()
     {
         if (!CanMerge)
         {
             return;
         }
 
+        var start = _state.Document;
         var id = _state.ActiveLayerId;
-        var lower = _state.Document.Layers[ActiveIndex - 1].Id;
-        _state.Edit(HistoryStepType.MergeLayers, document => document.MergeLayerDown(id));
-        _state.ActiveLayerId = lower;
+        var lower = start.Layers[ActiveIndex - 1];
+        if (await ChooseReferenceAsync([lower, start.Layers[ActiveIndex]]) is not { } reference || !ReferenceEquals(_state.Document, start))
+        {
+            return;
+        }
+
+        _state.Edit(HistoryStepType.MergeLayers, document => document.MergeLayerDown(id, reference == Guid.Empty ? null : reference));
+        _state.ActiveLayerId = lower.Id;
     }
 
-    /// <summary>Whether two neighboring layers are visible and not locked.</summary>
-    public bool CanMergeVisible
+    // The layer whose reference stays, Guid.Empty if there is nothing to ask, or null if the user cancels.
+    private async Task<Guid?> ChooseReferenceAsync(IEnumerable<Layer> layers)
     {
-        get
+        var withReference = layers.Where(layer => layer.Sketch?.Reference is not null).ToList();
+        if (withReference.Count < 2 || _messages is null)
         {
-            var layers = _state.Document.Layers;
-            return layers.Zip(layers.Skip(1)).Any(pair => IsOpen(pair.First) && IsOpen(pair.Second));
+            return Guid.Empty;
         }
+
+        return await _messages.AskReferenceAsync([.. withReference.Select(layer => layer.Name)]) is { } index ? withReference[index].Id : null;
     }
+
+    /// <summary>Whether two neighboring layers can be merged.</summary>
+    public bool CanMergeVisible => _state.Document.MergeableLayerRuns().Count > 0;
 
     /// <summary>
-    /// Merges each run of neighboring layers that are visible and not locked, as one step. If the active layer is merged away, the layer
+    /// Merges each run of neighboring layers that are visible, not locked and of one type, as one step. If the active layer is merged away, the layer
     /// that took its objects becomes active. Does nothing if <see cref="CanMergeVisible"/> is false.
     /// </summary>
-    public void MergeVisible()
+    public async Task MergeVisibleAsync()
     {
         if (!CanMergeVisible)
         {
             return;
         }
 
-        var layers = _state.Document.Layers;
-        var taker = ActiveIndex;
-        while (taker > 0 && IsOpen(layers[taker]) && IsOpen(layers[taker - 1]))
+        var start = _state.Document;
+        var references = new HashSet<Guid>();
+        foreach (var run in start.MergeableLayerRuns())
         {
-            taker--;
+            if (await ChooseReferenceAsync(run) is not { } reference)
+            {
+                return;
+            }
+
+            references.Add(reference);
         }
 
-        var active = layers[taker].Id;
-        _state.Edit(HistoryStepType.MergeLayers, document => document.MergeVisibleLayers());
+        if (!ReferenceEquals(_state.Document, start))
+        {
+            return;
+        }
+
+        var active = _state.ActiveLayerId;
+        foreach (var run in start.MergeableLayerRuns())
+        {
+            if (run.Any(layer => layer.Id == active))
+            {
+                active = run[0].Id;
+            }
+        }
+
+        _state.Edit(HistoryStepType.MergeLayers, document => document.MergeVisibleLayers(references));
         _state.ActiveLayerId = active;
     }
 
@@ -204,6 +263,11 @@ internal sealed class LayerEditor
     {
         if (!CanMoveSelectionTo(layerId))
         {
+            if (_state.HasSelection && _state.Document.Layers.Any(layer => layer.Id == layerId && layer.Sketch is not null))
+            {
+                _state.RefuseShapes();
+            }
+
             return;
         }
 
@@ -288,7 +352,7 @@ internal sealed class LayerEditor
 
         var target = index + step;
         var layers = _state.Document.Layers;
-        return target >= 0 && target < layers.Length && IsOpen(layers[target]);
+        return target >= 0 && target < layers.Length && layers[target].Sketch is null && IsOpen(layers[target]);
     }
 
     private void MoveSelectionBy(int step)
@@ -304,13 +368,13 @@ internal sealed class LayerEditor
         before.Layers.Length == after.Layers.Length
         && before.Layers.Zip(after.Layers).All(pair => pair.First.Shapes.Select(s => s.Id).SequenceEqual(pair.Second.Shapes.Select(s => s.Id)));
 
-    // "Layer N" with the lowest N that no layer has as its name.
-    private string NextName()
+    // The format with the lowest number that no layer has as its name.
+    private string NextName(string format)
     {
         var used = _state.Document.Layers.Select(l => l.Name).ToHashSet();
         for (var number = 1; ; number++)
         {
-            var name = string.Format(_localizer.Culture, _localizer.T("Layer {0}"), number);
+            var name = string.Format(_localizer.Culture, format, number);
             if (!used.Contains(name))
             {
                 return name;

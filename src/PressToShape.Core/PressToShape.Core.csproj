@@ -4,6 +4,7 @@
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="Clipper2"/>
+        <PackageReference Include="SkiaSharp"/>
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="PressToShape.Core.Tests"/>

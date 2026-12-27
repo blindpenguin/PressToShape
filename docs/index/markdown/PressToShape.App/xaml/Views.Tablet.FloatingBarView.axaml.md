@@ -61,11 +61,17 @@ Class: `PressToShape.App.Views.Tablet.FloatingBarView`.
 - line 157: Border.Background = Binding `BrushColor.Paint` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Paint` (verified), converter x:Static editor:PaintBrushConverter.Instance
 - line 159: Border.IsVisible = Binding `!BrushColor.HasColor` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.HasColor` (verified)
 - line 160: TextBlock.IsVisible = Binding `BrushColor.IsMixed` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.IsMixed` (verified)
-- line 167: tablet:BarNumberView.DataContext = Binding `StrokeWidth` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.StrokeWidth` (verified)
-- line 167: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowStroke` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).ShowStroke, which is not modelled, source $parent[UserControl]
-- line 168: tablet:BarNumberView.DataContext = Binding `Opacity` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Opacity` (verified)
-- line 168: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowOpacity` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).ShowOpacity, which is not modelled, source $parent[UserControl]
-- line 170: Button.Command = Binding `MoreCommand` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MoreCommand` (verified), command
+- line 167: StackPanel.IsVisible = Binding `ShowSketch` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.ShowSketch` (verified)
+- line 168: SketchButton.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchColor` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchColor, which is not modelled, source $parent[UserControl]
+- line 169: SketchButton.DataContext = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).Properties, which is not modelled, source $parent[UserControl]
+- line 177: Border.Background = Binding `SketchColor.Paint` -> `P:PressToShape.App.ViewModels.Editor.ColorFieldViewModel.Paint` (verified), converter x:Static editor:PaintBrushConverter.Instance
+- line 180: tablet:BarNumberView.DataContext = Binding `SketchSize` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.SketchSize` (verified)
+- line 181: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchSize` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchSize, which is not modelled, source $parent[UserControl]
+- line 184: tablet:BarNumberView.DataContext = Binding `StrokeWidth` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.StrokeWidth` (verified)
+- line 184: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowStroke` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).ShowStroke, which is not modelled, source $parent[UserControl]
+- line 185: tablet:BarNumberView.DataContext = Binding `Opacity` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.Opacity` (verified)
+- line 185: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowOpacity` -> unresolved: at the start the path has an attached property or cast ((vm:FloatingBarViewModel)DataContext).ShowOpacity, which is not modelled, source $parent[UserControl]
+- line 187: Button.Command = Binding `MoreCommand` -> `P:PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.MoreCommand` (verified), command
 
 ## Resource references
 
@@ -113,8 +119,9 @@ Class: `PressToShape.App.Views.Tablet.FloatingBarView`.
 - line 154: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 156: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
 - line 159: Border.Background = DynamicResource `ControlBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ControlBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ControlBackgroundBrush@Light` (verified)
-- line 171: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 171: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 176: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
+- line 188: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 188: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 
 ## Styles
 
@@ -134,3 +141,6 @@ Class: `PressToShape.App.Views.Tablet.FloatingBarView`.
 - line 149: Flyout.Closed = `OnColorFlyoutClosed` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorFlyoutClosed(System.Object,System.EventArgs)` (verified)
 - line 149: Flyout.Opened = `OnColorFlyoutOpened` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorFlyoutOpened(System.Object,System.EventArgs)` (verified)
 - line 150: BrushPicker.CloseRequested = `OnColorCloseRequested` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorCloseRequested(System.Object,System.EventArgs)` (verified)
+- line 172: Flyout.Closed = `OnColorFlyoutClosed` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorFlyoutClosed(System.Object,System.EventArgs)` (verified)
+- line 172: Flyout.Opened = `OnColorFlyoutOpened` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorFlyoutOpened(System.Object,System.EventArgs)` (verified)
+- line 173: SketchBarPicker.CloseRequested = `OnColorCloseRequested` -> `M:PressToShape.App.Views.Tablet.FloatingBarView.OnColorCloseRequested(System.Object,System.EventArgs)` (verified)

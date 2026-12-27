@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using PressToShape.Core.Images;
 using PressToShape.Core.Masking;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.App.Workspace;
 
@@ -55,7 +56,36 @@ internal readonly record struct ScreenShape(
 {
     /// <summary>The faded layer of the document the shape is on, around <see cref="Layer"/>. <c>null</c> on an opaque layer.</summary>
     public ScreenLayer? DocumentLayer { get; init; }
+
+    /// <summary>What a sketch layer draws. <c>null</c> for every type except <see cref="ScreenShapeType.Sketch"/>.</summary>
+    public ScreenSketch? Sketch { get; init; }
 }
+
+/// <summary>The pixels of a sketch layer on the screen.</summary>
+/// <param name="Raster">The pixels.</param>
+/// <param name="X">Screen position of the raster's origin.</param>
+/// <param name="Y">Screen position of the raster's origin.</param>
+/// <param name="Scale">Screen pixels per pixel of the raster.</param>
+/// <param name="PageX">Left edge of the artboard, which cuts the sketch off.</param>
+/// <param name="PageY">Top edge of the artboard.</param>
+/// <param name="PageWidth">Width of the artboard.</param>
+/// <param name="PageHeight">Height of the artboard.</param>
+internal sealed record ScreenSketch(
+    SketchRaster Raster,
+    double X,
+    double Y,
+    double Scale,
+    double PageX,
+    double PageY,
+    double PageWidth,
+    double PageHeight)
+{
+    /// <summary>A picture that floats over the layer, or null.</summary>
+    public ScreenFloating? Floating { get; init; }
+}
+
+/// <summary>A floating picture of a sketch in screen space, turned around the center of its box.</summary>
+internal sealed record ScreenFloating(SketchPicture Picture, double X, double Y, double Width, double Height, double Rotation);
 
 /// <summary>The picture that fills the box of an image.</summary>
 /// <param name="Picture">The picture.</param>

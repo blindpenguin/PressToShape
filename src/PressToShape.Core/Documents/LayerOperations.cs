@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PressToShape.Core.Shapes;
+using PressToShape.Core.Sketching;
 
 namespace PressToShape.Core.Documents;
 
@@ -98,12 +99,18 @@ internal static class LayerOperations
     }
 
     /// <summary>
-    /// Moves the shapes of the layer onto the top of the layer below and removes the layer. The lower layer keeps its id, name and flags.
-    /// The opacity of a faded layer goes into its shapes (see <see cref="Faded"/>), and the merged layer is opaque.
+    /// Merges the layer into the layer below and removes it. The lower layer keeps its id, name and flags, and the merged layer is opaque.
+    /// Shapes go on top of the lower ones and take the opacity of their layer (see <see cref="Faded"/>). The pixels of two sketch layers
+    /// are drawn over each other, each at its opacity.
     /// </summary>
+    /// <param name="document">The document.</param>
+    /// <param name="layerId">The upper of the two layers.</param>
+    /// <param name="referenceLayerId">The layer whose reference picture is kept, needed if both sketch layers have one.</param>
     /// <exception cref="KeyNotFoundException">No layer has this id.</exception>
-    /// <exception cref="InvalidOperationException">The layer is the bottom layer.</exception>
-    public static Document MergeDown(Document document, Guid layerId)
+    /// <exception cref="InvalidOperationException">
+    /// The layer is the bottom layer, one of the two is a sketch layer and the other is not, or both have a reference and none was chosen.
+    /// </exception>
+    public static Document MergeDown(Document document, Guid layerId, Guid? referenceLayerId = null)
     {
         ArgumentNullException.ThrowIfNull(document);
 
@@ -113,55 +120,107 @@ internal static class LayerOperations
             throw new InvalidOperationException("The bottom layer has no layer below to merge into.");
         }
 
-        return Merge(document, index - 1, 2);
+        if (!SameType(document.Layers[index - 1], document.Layers[index]))
+        {
+            throw new InvalidOperationException("A sketch layer merges only with a sketch layer.");
+        }
+
+        return Merge(document, index - 1, 2, referenceLayerId is { } id ? new HashSet<Guid> { id } : null);
     }
 
     /// <summary>
-    /// Merges every run of two or more neighboring layers that are visible and not locked into one layer, as <see cref="MergeDown"/> does.
-    /// Hidden and locked layers stay, and the stacking order does not change. Returns the same document if there is no such run.
+    /// The layers that <see cref="MergeVisible"/> would join, lowest run first: two or more neighbors that are visible, not locked and
+    /// all sketch layers or all layers of shapes.
     /// </summary>
-    public static Document MergeVisible(Document document)
+    public static IReadOnlyList<ImmutableArray<Layer>> MergeRuns(Document document)
     {
         ArgumentNullException.ThrowIfNull(document);
 
-        // From the top, so that the indices below a merged run stay right.
-        var end = document.Layers.Length;
-        for (var i = end - 1; i >= -1; i--)
+        var layers = document.Layers;
+        var runs = new List<ImmutableArray<Layer>>();
+        var start = 0;
+        for (var i = 1; i <= layers.Length; i++)
         {
-            if (i >= 0 && IsOpen(document.Layers[i]))
+            if (i < layers.Length && CanMergeInto(layers[i - 1], layers[i]))
             {
                 continue;
             }
 
-            var count = end - i - 1;
-            if (count > 1)
+            if (i - start > 1)
             {
-                document = Merge(document, i + 1, count);
+                runs.Add(layers.Slice(start, i - start));
             }
 
-            end = i;
+            start = i;
+        }
+
+        return runs;
+    }
+
+    /// <summary>
+    /// Merges every run of <see cref="MergeRuns"/> into one layer, as <see cref="MergeDown"/> does. Other layers stay, and the stacking
+    /// order does not change. Returns the same document if there is no run.
+    /// </summary>
+    /// <param name="document">The document.</param>
+    /// <param name="referenceLayerIds">For each run with several reference pictures, the layer whose picture is kept.</param>
+    /// <exception cref="InvalidOperationException">A run has several references and not exactly one was chosen.</exception>
+    public static Document MergeVisible(Document document, IReadOnlySet<Guid>? referenceLayerIds = null)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        // From the top, so that the indices below a merged run stay right.
+        foreach (var run in MergeRuns(document).Reverse())
+        {
+            document = Merge(document, IndexOf(document, run[0].Id), run.Length, referenceLayerIds);
         }
 
         return document;
     }
 
-    /// <summary>Whether a layer can take part in a merge: it is visible and not locked.</summary>
-    public static bool IsOpen(Layer layer)
+    // Both are visible and not locked, and of one type.
+    private static bool CanMergeInto(Layer lower, Layer upper)
     {
-        ArgumentNullException.ThrowIfNull(layer);
-        return layer.IsVisible && !layer.IsLocked;
+        return lower.IsVisible && !lower.IsLocked && upper.IsVisible && !upper.IsLocked && SameType(lower, upper);
     }
 
+    private static bool SameType(Layer a, Layer b) => (a.Sketch is null) == (b.Sketch is null);
+
     // The layers from the lowest one on become the lowest one.
-    private static Document Merge(Document document, int lowest, int count)
+    private static Document Merge(Document document, int lowest, int count, IReadOnlySet<Guid>? referenceLayerIds)
     {
         var layers = document.Layers;
-        var merged = layers[lowest] with
-        {
-            Shapes = [.. layers.Skip(lowest).Take(count).SelectMany(layer => layer.Shapes.Select(shape => Faded(shape, layer.Opacity)))],
-            Opacity = 1,
-        };
+        var run = layers.Slice(lowest, count);
+        var merged = run[0].Sketch is null
+            ? run[0] with
+            {
+                Shapes = [.. run.SelectMany(layer => layer.Shapes.Select(shape => Faded(shape, layer.Opacity)))],
+                Opacity = 1,
+            }
+            : run[0] with { Sketch = Composited(run, referenceLayerIds), Opacity = 1 };
         return document with { Layers = layers.RemoveRange(lowest, count).Insert(lowest, merged) };
+    }
+
+    private static SketchContent Composited(ImmutableArray<Layer> run, IReadOnlySet<Guid>? referenceLayerIds)
+    {
+        var withReference = run.Where(layer => layer.Sketch!.Reference is not null).ToList();
+        if (withReference.Count > 1)
+        {
+            withReference = withReference.Where(layer => referenceLayerIds?.Contains(layer.Id) == true).ToList();
+            if (withReference.Count != 1)
+            {
+                throw new InvalidOperationException("Choose one of the reference pictures to keep.");
+            }
+        }
+
+        var raster = run[0].Sketch!.Raster;
+        var opacity = run[0].Opacity;
+        foreach (var layer in run.Skip(1))
+        {
+            raster = SketchComposite.Merge(raster, opacity, layer.Sketch!.Raster, layer.Opacity);
+            opacity = 1;
+        }
+
+        return new SketchContent { Raster = raster, Reference = withReference.SingleOrDefault()?.Sketch!.Reference };
     }
 
     // The shape with its layer's opacity multiplied into it. An ordinary group has no opacity of its own, so the shapes in it take it.

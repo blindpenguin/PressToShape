@@ -55,6 +55,8 @@ The floating bar of the tablet. The code-behind opens and closes the color picke
 - `public FloatingBarView()` - _(no documentation)_
 - `internal Button BrushButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `internal Button SketchButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
 - `internal HoldName Names { get; }` - Holding a button of the bar shows its name.
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

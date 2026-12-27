@@ -17,7 +17,7 @@ Class: `PressToShape.App.Views.Editor.ToolboxView`.
 - line 20: controls:ToolToggleButton.AutomationProperties.Name = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Name` (verified)
 - line 22: materialIcons:MaterialIcon.Kind = Binding `Icon` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Icon` (verified)
 - line 33: editor:SwatchesView.DataContext = Binding `Swatches` -> `P:PressToShape.App.ViewModels.Editor.ToolboxViewModel.Swatches` (verified)
-- line 36: ItemsControl.ItemsSource = Binding `Tools` -> `P:PressToShape.App.ViewModels.Editor.ToolboxViewModel.Tools` (verified)
+- line 36: ItemsControl.ItemsSource = Binding `VisibleTools` -> `P:PressToShape.App.ViewModels.Editor.ToolboxViewModel.VisibleTools` (verified)
 
 ## Resource references
 

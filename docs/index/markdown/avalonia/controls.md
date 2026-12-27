@@ -48,43 +48,44 @@ The outline pieces of a path with a changing width.
 **Properties**
 
 - `CropOverlay` (Styled, `CropOverlay?`, default not set) at line 11
-- `DimOpacity` (Styled, `double`, default 0.35) at line 107
+- `DimOpacity` (Styled, `double`, default 0.35) at line 110
 - `Document` (Styled, `Document?`, default not set) at line 23
-- `Draft` (Styled, `ScreenShape?`, default not set) at line 39
-- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 103
-- `GridBrush` (Styled, `IBrush?`, default not set) at line 119
-- `GridSpacing` (Styled, `double`, default 10) at line 115
-- `GuideBrush` (Styled, `IBrush?`, default not set) at line 127
-- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 99
-- `HiddenShapeId` (Styled, `Guid?`, default not set) at line 55
+- `Draft` (Styled, `ScreenShape?`, default not set) at line 42
+- `EnteredGroupId` (Styled, `Guid?`, default not set) at line 106
+- `GridBrush` (Styled, `IBrush?`, default not set) at line 122
+- `GridSpacing` (Styled, `double`, default 10) at line 118
+- `GuideBrush` (Styled, `IBrush?`, default not set) at line 130
+- `HandleSize` (Styled, `double`, default SelectionOverlay.HandleSize) at line 102
+- `HiddenShapeId` (Styled, `Guid?`, default not set) at line 58
 - `ImagePlaceholderBrush` (Styled, `IBrush?`, default not set) at line 15
-- `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 71
-- `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 75
-- `LiveOutlineDash` (Styled, `double`, default 4) at line 87
-- `LiveOutlineThickness` (Styled, `double`, default 1) at line 83
-- `LiveOutlines` (Styled, `IReadOnlyList<LiveChildOutline>?`, default not set) at line 67
-- `LiveResults` (Styled, `LiveShapeResults?`, default not set) at line 63
-- `MirrorAxisBrush` (Styled, `IBrush?`, default not set) at line 79
-- `NodeOverlay` (Styled, `ScreenNodeOverlay?`, default not set) at line 51
-- `OriginX` (Styled, `double`, default not set) at line 31
-- `OriginY` (Styled, `double`, default not set) at line 35
-- `Overlay` (Styled, `SelectionOverlay?`, default not set) at line 43
-- `PenOverlay` (Styled, `ScreenPenOverlay?`, default not set) at line 47
-- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 147
-- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 139
-- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 143
-- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 131
-- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 91
-- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 95
-- `ShowGrid` (Styled, `bool`, default not set) at line 111
-- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 151
-- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 159
-- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 155
-- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 135
-- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 123
-- `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 59
+- `LiveAddBrush` (Styled, `IBrush?`, default not set) at line 74
+- `LiveCutBrush` (Styled, `IBrush?`, default not set) at line 78
+- `LiveOutlineDash` (Styled, `double`, default 4) at line 90
+- `LiveOutlineThickness` (Styled, `double`, default 1) at line 86
+- `LiveOutlines` (Styled, `IReadOnlyList<LiveChildOutline>?`, default not set) at line 70
+- `LiveResults` (Styled, `LiveShapeResults?`, default not set) at line 66
+- `MirrorAxisBrush` (Styled, `IBrush?`, default not set) at line 82
+- `NodeOverlay` (Styled, `ScreenNodeOverlay?`, default not set) at line 54
+- `OriginX` (Styled, `double`, default not set) at line 34
+- `OriginY` (Styled, `double`, default not set) at line 38
+- `Overlay` (Styled, `SelectionOverlay?`, default not set) at line 46
+- `PenOverlay` (Styled, `ScreenPenOverlay?`, default not set) at line 50
+- `RulerGuideActiveBrush` (Styled, `IBrush?`, default not set) at line 150
+- `RulerGuideBrush` (Styled, `IBrush?`, default not set) at line 142
+- `RulerGuideSelectedBrush` (Styled, `IBrush?`, default not set) at line 146
+- `RulerGuides` (Styled, `IReadOnlyList<ScreenRulerGuide>?`, default not set) at line 134
+- `SelectionBrush` (Styled, `IBrush?`, default not set) at line 94
+- `SelectionHandleFillBrush` (Styled, `IBrush?`, default not set) at line 98
+- `ShowGrid` (Styled, `bool`, default not set) at line 114
+- `SketchPreview` (Styled, `SketchPreview?`, default not set) at line 26
+- `SmartGuideBrush` (Styled, `IBrush?`, default not set) at line 154
+- `SmartGuideLabelBackgroundBrush` (Styled, `IBrush?`, default not set) at line 162
+- `SmartGuideTextBrush` (Styled, `IBrush?`, default not set) at line 158
+- `SmartMarkers` (Styled, `IReadOnlyList<ScreenSmartMarker>?`, default not set) at line 138
+- `SnapGuides` (Styled, `IReadOnlyList<ScreenSnapGuide>?`, default not set) at line 126
+- `TextMeasurer` (Styled, `ITextMeasurer?`, default not set) at line 62
 - `WidthPoints` (Styled, `IReadOnlyList<ScreenWidthPoint>?`, default not set) at line 12
-- `ZoomPercent` (Styled, `double`, default 100) at line 27
+- `ZoomPercent` (Styled, `double`, default 100) at line 30
 
 **Events**
 

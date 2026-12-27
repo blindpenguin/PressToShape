@@ -12,7 +12,7 @@ public class ToolDefinitionsTests
         var expected = new[]
         {
             Tool.Select, Tool.DirectSelect, Tool.Pen, Tool.Brush, Tool.Node, Tool.Width, Tool.Text, Tool.Rectangle,
-            Tool.Ellipse, Tool.Eyedropper, Tool.Gradient, Tool.Hand, Tool.Zoom,
+            Tool.Ellipse, Tool.Eyedropper, Tool.Gradient, Tool.Pencil, Tool.SketchEraser, Tool.Fill, Tool.Lasso, Tool.Hand, Tool.Zoom,
         };
 
         Assert.Equal(expected, ToolDefinitions.All.Select(d => d.Tool));
@@ -26,10 +26,12 @@ public class ToolDefinitionsTests
         Assert.Equal(allTools.Length, ToolDefinitions.All.Count);
     }
 
-    [Fact]
-    public void ShortcutKeys_AreUnique()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ShortcutKeys_AreUniqueAmongTheToolsOfALayerType(bool sketch)
     {
-        var keys = ToolDefinitions.All.Where(d => d.ShortcutKey.HasValue).Select(d => d.ShortcutKey!.Value).ToList();
+        var keys = ToolDefinitions.All.Where(d => d.Fits(sketch) && d.ShortcutKey.HasValue).Select(d => d.ShortcutKey!.Value).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }

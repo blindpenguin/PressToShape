@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Localization;
 using PressToShape.App.Services;
@@ -198,6 +199,25 @@ internal sealed class MessageDialogViewModel
             ])
         {
             CancelResult = (int)PenOnlyChoice.Dismissed,
+        };
+    }
+
+    /// <summary>The question which reference picture to keep. The result is the index of the layer, or -1 for Cancel.</summary>
+    public static MessageDialogViewModel ForReference(ILocalizer localizer, IReadOnlyList<string> layerNames, bool escapeCancels = true)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+        ArgumentNullException.ThrowIfNull(layerNames);
+
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("Merge layers"),
+            localizer.T("A merged layer holds one reference picture. Which one should stay?"),
+            choose => [
+                .. layerNames.Select((name, index) => Button(name, index, isDefault: false, isCancel: false, choose)),
+                Button(cancel, -1, isDefault: true, isCancel: escapeCancels, choose),
+            ])
+        {
+            CancelResult = -1,
         };
     }
 

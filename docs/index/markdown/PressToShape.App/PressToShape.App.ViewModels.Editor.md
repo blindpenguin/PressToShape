@@ -41,7 +41,7 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-104`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-107`
 
 What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.
 
@@ -61,21 +61,22 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
-- `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
 - `public bool ClaimsPress { get; }` - Whether a press now would be used up by PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PressGuard. The view asks before it takes the focus: taking it ends the typing of a text, which changes the drawing. A pick from the canvas is never claimed.
+- `public bool IsStrokeTool { get; }` - Whether the active tool draws lines, so that a quick second press starts another line and is no double-click.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
 - `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
+- `public ScreenBrushRing? BrushRing { get; }` - The ring that stands for the pointer of the Brush, or null when the pointer is something else.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
-- `public ScreenBrushEnds? BrushEnds { get; }` - The marks at the ends of the line the next stroke can carry on, or null without one. Not while something is dragged.
 - `public void Tick()` - Time passed. When a finger or a pen has stayed down long enough without moving, the action the press started is undone and the ring menu opens at the press. The release that follows is no tap.
+- `public ScreenBrushEnds? BrushEnds { get; }` - The marks at the ends of the line the next stroke can carry on, or null without one. Not while something is dragged.
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
 - `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null, HandleLayout handleLayout = Desktop)` - _(no documentation)_
-- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
+- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
 - `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
@@ -90,10 +91,12 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public GeneratorBarViewModel? Bar { get; }` - The floating bar of a selected generator, or null when the canvas was made without one.
 - `public SimplifyBarViewModel? SimplifyBar { get; }` - _(no documentation)_
 - `public CropBarViewModel? CropBar { get; }` - The Confirm and Cancel bar of crop mode. null without a localizer.
+- `public PlacementBarViewModel? PlacementBar { get; }` - _(no documentation)_
 - `public CropOverlay? CropOverlay { get; }` - The picture and the frame of crop mode, or null.
 - `public Document Document { get; }` - The document the canvas draws.
 - `public ScreenShape? Draft { get; }` - The shape that is being drawn, in screen space, or null.
 - `public BrushStrokeState? BrushStroke { get; }` - The brush stroke being drawn.
+- `public SketchPreview? SketchPreview { get; }` - _(no documentation)_
 - `public SelectionOverlay Overlay { get; }` - Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.
 - `public IReadOnlyList<ScreenWidthPoint> WidthPoints { get; }` - The width points of the selected lines (Width tool only).
 - `internal IReadOnlyList<LiveChildOutline> LiveOutlines { get; }` - The group that was entered, or null. The canvas dims everything outside it.
@@ -130,7 +133,7 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public void TouchCancelled()` - The system took the fingers away, or the pointer capture was lost. All fingers are forgotten and an action of one finger that was not finished is undone. Does nothing if no finger is down, for example after a normal release.
 - `public void MiddlePressed(double screenX, double screenY)` - The middle button went down: drags the view with any tool, unless another drag is in progress.
 - `public void PointerMoved(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved. The position is in screen pixels of the canvas area.
-- `public bool IsBrushing { get; }` - Whether a brush stroke is being drawn, so the view passes on every recorded position.
+- `public bool IsBrushing { get; }` - Whether a stroke of the Brush, pencil or eraser is being drawn, so the view passes on every recorded position.
 - `public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up. The position is in screen pixels of the canvas area.
 - `public void PointerHover(double screenX, double screenY, InputPointerType inputType = Mouse)` - The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.
 - `public void PointerLeft()` - The pointer left the canvas: no handle is hovered any more.
@@ -587,7 +590,7 @@ Autosave and recovery of the shell.
 
 `internal partial sealed class ExportViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:31-356`
+Source: `src/PressToShape.App/ViewModels/Editor/ExportViewModel.cs:31-363`
 
 The export dialog: the format, its options and a preview. The size in pixels keeps the proportions of the artboard, with no side larger than PressToShape.App.ViewModels.Editor.ExportViewModel.MaxSide, and is remembered as a multiple of the artboard's size.
 
@@ -607,6 +610,8 @@ The export dialog: the format, its options and a preview. The size in pixels kee
 - `public string WidthText { get; set; }` - _(no documentation)_
 - `public string HeightText { get; set; }` - _(no documentation)_
 - `public bool Transparent { get; set; }` - _(no documentation)_
+- `public bool IncludeSketches { get; set; }` - _(no documentation)_
+- `public bool ShowsIncludeSketches { get; }` - _(no documentation)_
 - `public double Quality { get; set; }` - _(no documentation)_
 - `public PreviewState State { get; private set; }` - _(no documentation)_
 - `public Bitmap? Picture { get; private set; }` - _(no documentation)_
@@ -1093,7 +1098,7 @@ State of the inspector: the selected tab and the view models of its tabs.
 
 `internal sealed class LayerMenuCommands`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayerMenuCommands.cs:12-77`
+Source: `src/PressToShape.App/ViewModels/Editor/LayerMenuCommands.cs:12-82`
 
 What the items of the Layer menu do. Each command runs a PressToShape.App.Workspace.LayerEditor command and is disabled while that would change nothing. Call PressToShape.App.ViewModels.Editor.LayerMenuCommands.NotifyCanExecuteChanged when the document, the active layer or the selection changed.
 
@@ -1101,6 +1106,7 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 - `public LayerMenuCommands(LayerEditor layers)` - _(no documentation)_
 - `public ICommand Add { get; }` - Adds an empty layer above the active layer.
+- `public ICommand AddSketch { get; }` - Adds an empty sketch layer below all layers.
 - `public ICommand Duplicate { get; }` - Copies the active layer.
 - `public ICommand Delete { get; }` - Deletes the active layer. Disabled for the last layer.
 - `public ICommand MergeDown { get; }` - Merges the active layer into the one below.
@@ -1121,23 +1127,34 @@ What the items of the Layer menu do. Each command runs a PressToShape.App.Worksp
 
 `internal partial sealed class LayersViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:25-567`
+Source: `src/PressToShape.App/ViewModels/Editor/LayersViewModel.cs:26-636`
 
 State of the Layers tab: the layers of the document as header rows, and below each layer its shapes and groups as a tree, topmost first. PressToShape.App.ViewModels.Editor.LayersViewModel.Rows is the flat list that the view shows: the rows whose groups and layer are expanded. The list follows the document. When only names, flags or the selection changed, the existing rows are updated, so the list is not rebuilt under the user's click, and which groups are open survives undo and redo as far as the groups still exist.
 
 **Members**
 
 - `public IRelayCommand AddLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.AddLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.AddLayer.
+- `public IRelayCommand AddSketchLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.AddSketchLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.AddSketchLayer.
+- `public IRelayCommand AdjustReferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.AdjustReference`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.AdjustReference.
 - `public IRelayCommand DeleteLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.DeleteLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.DeleteLayer.
 - `public IRelayCommand DuplicateLayerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.DuplicateLayer`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.DuplicateLayer.
-- `public IRelayCommand MergeLayerDownCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDown`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDown.
-- `public IRelayCommand MergeVisibleLayersCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayers`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayers.
+- `public IRelayCommand LoadReferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.LoadReference`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.LoadReference.
+- `public IAsyncRelayCommand MergeLayerDownCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDownAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeLayerDownAsync.
+- `public IAsyncRelayCommand MergeVisibleLayersCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayersAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MergeVisibleLayersAsync.
 - `public IRelayCommand MoveLayerDownCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerDown`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerDown.
 - `public IRelayCommand MoveLayerUpCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerUp`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.MoveLayerUp.
+- `public IRelayCommand RemoveReferenceCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.LayersViewModel.RemoveReference`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.LayersViewModel.RemoveReference.
 - `public LayersViewModel(EditorState state, ObjectEditor objects, ILocalizer localizer, LayerEditor? layers = null)` - _(no documentation)_
 - `public ObservableCollection<ObjectRowViewModel> Rows { get; }` - The rows to show, topmost first: a layer, then what is in it, and so on. Rows below a closed group or layer are not in it.
 - `public NumberFieldViewModel LayerOpacity { get; }` - The opacity of the active layer in percent.
 - `public double LayerOpacitySliderValue { get; private set; }` - _(no documentation)_
+- `public bool ShowReference { get; }` - Whether the commands of the reference picture are shown.
+- `public bool HasReference { get; }` - _(no documentation)_
+- `public NumberFieldViewModel ReferenceOpacity { get; }` - The opacity of the reference picture in percent.
+- `public double ReferenceOpacitySliderValue { get; private set; }` - _(no documentation)_
+- `public void BeginReferenceDrag()` - _(no documentation)_
+- `public void PreviewReferenceOpacity(double percent)` - _(no documentation)_
+- `public void EndReferenceDrag()` - _(no documentation)_
 - `public void BeginOpacityDrag()` - The opacity slider started to move. The changes until PressToShape.App.ViewModels.Editor.LayersViewModel.EndOpacityDrag are one step.
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown.
@@ -1538,7 +1555,7 @@ What a row of the object list stands for. It decides the icon and the default na
 
 `internal partial sealed class ObjectRowViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:12-173`
+Source: `src/PressToShape.App/ViewModels/Editor/ObjectRowViewModel.cs:12-181`
 
 One row of the object list: a layer header, a shape or a group. The values are display values that PressToShape.App.ViewModels.Editor.LayersViewModel copies from the document. The commands ask the list to change the document, they never change these values themselves.
 
@@ -1556,6 +1573,8 @@ One row of the object list: a layer header, a shape or a group. The values are d
 - `public int Depth { get; }` - How deep the row is: 0 for a layer, 1 for what is on the top level of a layer, 2 below a group, and so on.
 - `public Guid ParentId { get; }` - The id of the layer or group that holds this row. The layer's own row has its own id here.
 - `public bool IsLayer { get; }` - Whether the row is a layer header.
+- `public bool IsSketch { get; set; }` - _(no documentation)_
+- `public bool IsShapeLayer { get; }` - Whether the row is the header of a layer of shapes.
 - `public bool IsGroup { get; }` - Whether the row is a normal group, so it can be opened and closed.
 - `public bool IsLiveShape { get; }` - Whether the row is a live shape, which can be opened and closed like a group.
 - `public bool IsGenerator { get; }` - Whether the row is a generator.
@@ -1791,6 +1810,29 @@ Asks at the first pen touch whether only the pen shall draw, at most once per ru
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
 
+## PlacementBarViewModel (class)
+
+`internal partial sealed class PlacementBarViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Editor/PlacementBarViewModel.cs:10-53`
+
+The bar over the canvas while a piece of a sketch floats: Confirm, Cancel and Delete.
+
+**Members**
+
+- `public IRelayCommand CancelCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Cancel`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Cancel.
+- `public IRelayCommand ConfirmCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Confirm`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Confirm.
+- `public IRelayCommand DeleteCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Delete`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PlacementBarViewModel.Delete.
+- `public PlacementBarViewModel(EditorState state, ILocalizer localizer)` - _(no documentation)_
+- `public bool IsVisible { get; }` - _(no documentation)_
+- `public bool TryCancel()` - Drops the floating picture. False if there was none.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+
 ## PreviewState (enum)
 
 `internal enum PreviewState`
@@ -1816,7 +1858,9 @@ The Brush section: the settings of the tool, which never change the document.
 **Members**
 
 - `public bool ShowBrush { get; }` - _(no documentation)_
+- `public bool ShowSketch { get; }` - _(no documentation)_
 - `public bool IsBrushExpanded { get; set; }` - _(no documentation)_
+- `public bool IsSketchExpanded { get; set; }` - _(no documentation)_
 - `public IRelayCommand<WidthPresetType> ApplyWidthPresetCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ApplyWidthPreset(PressToShape.Core.Shapes.WidthPresetType)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.ApplyWidthPreset.
 - `public IRelayCommand ClosePathCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.ClosePath`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.ClosePath.
 - `public IRelayCommand DeleteWidthPointCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.DeleteWidthPoint`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.DeleteWidthPoint.
@@ -1843,23 +1887,27 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IRelayCommand UseEvenOddFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill.
 - `public IRelayCommand UseNonZeroFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill.
 - `public NumberFieldViewModel BrushWidth { get; }` - The stroke width of the next line.
+- `public NumberFieldViewModel SketchSize { get; }` - The width of the active tool: the pencil or the eraser, which each keep their own.
 - `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
 - `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
 - `public bool ShowWidth { get; }` - Whether the section is shown: the tool is Width or a selection tool, and a path, rectangle or ellipse is selected.
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel LinkedRadius { get; }` - The radius of all four corners. Empty when the four differ. An entry sets all four radii.
+- `public ColorFieldViewModel SketchColor { get; }` - _(no documentation)_
 - `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
 - `public bool TaperEnds { get; set; }` - _(no documentation)_
 - `public bool ShowWidthPoint { get; }` - Whether the field and the delete button of one point are shown.
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
+- `public bool ShowSketchSize { get; }` - The fill has no size.
 - `public NumberFieldViewModel TopLeftRadius { get; }` - The radius of the top left corner.
 - `public bool IsWidthExpanded { get; set; }` - _(no documentation)_
 - `public bool ShowLiveMode { get; }` - Whether exactly one shape is selected and it is a child of a live shape: its mode can be shown.
 - `public object? StrokeDashValue { get; }` - The dash style to picture on the button: a PressToShape.Core.Shapes.StrokeDashType, or null if the selected shapes differ.
 - `public bool IsPathOpen { get; }` - Whether every sub-path of every selected path is open.
 - `public NumberFieldViewModel NodeY { get; }` - The Y of the only selected node on the screen, in document units. Disabled without exactly one selected node.
+- `public bool ShowSketchColor { get; }` - The eraser has no color.
 - `public NumberFieldViewModel TopRightRadius { get; }` - The radius of the top right corner.
 - `public NumberFieldViewModel DashLength { get; }` - The dash of a custom style.
 - `public NumberFieldViewModel PointWidth { get; }` - The width at the selected point in percent of the stroke width.
@@ -1867,25 +1915,26 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool UsePressure { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel BottomRightRadius { get; }` - The radius of the bottom right corner.
 - `public bool IsFillRuleNonZero { get; }` - Whether every selected path uses the non-zero fill rule.
+- `public double MaxSketchSize { get; }` - The largest size of the active tool.
 - `public bool ShowNode { get; }` - Whether the Node section is shown: for Direct Select and the Node tool.
-- `public NumberFieldViewModel BarBrushWidth { get; }` - The width of the next stroke, or of the selected line. Changing it sets both.
 - `public NumberFieldViewModel GapLength { get; }` - The gap of a custom style.
 - `public NumberFieldViewModel NibAngle { get; }` - The angle of the Nib preset in degrees. A setting of the panel, which changes nothing by itself.
 - `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
+- `public NumberFieldViewModel BarBrushWidth { get; }` - The width of the next stroke, or of the selected line. Changing it sets both.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
-- `public ColorFieldViewModel BrushColor { get; }` - The color of the next stroke, or of the selected line. Changing it sets both.
 - `public bool ExtendStrokes { get; set; }` - _(no documentation)_
 - `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
+- `public ColorFieldViewModel BrushColor { get; }` - The color of the next stroke, or of the selected line. Changing it sets both.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
 - `public string StrokeDashText { get; }` - _(no documentation)_
 - `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
-- `public void BeginSliderDrag(SliderTargetType target)` - A slider started to move. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndSliderDrag are one step.
 - `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
+- `public void BeginSliderDrag(SliderTargetType target)` - A slider started to move. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndSliderDrag are one step.
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
 - `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
@@ -1962,8 +2011,8 @@ The Brush section: the settings of the tool, which never change the document.
 - `public AlignTargetViewModel AlignTo { get; }` - The "Align to" dropdown.
 - `public bool ShowHeader { get; }` - Whether the selection header is shown: any tool that has at least one section.
 - `public bool ShowNoPropertiesHint { get; }` - Whether the active tool has no properties, so a hint replaces the sections.
-- `public string Header { get; }` - "Nothing selected", "1 selected" or "N selected".
 - `protected void OnLanguageRefreshed()` - _(no documentation)_
+- `public string Header { get; }` - "Nothing selected", "1 selected" or "N selected".
 - `public double OpacitySliderValue { get; private set; }` - _(no documentation)_
 - `public bool KeepProportions { get; set; }` - _(no documentation)_
 - `public bool IsTransformExpanded { get; set; }` - _(no documentation)_
@@ -1975,6 +2024,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool IsPathOperationsExpanded { get; set; }` - _(no documentation)_
 - `public void StartPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. The next click on a shape sets that color.
 - `public void StartBrushPick()` - Starts a pick from the canvas for the color of the Brush.
+- `public void StartSketchPick()` - Starts a pick from the canvas for the color of the sketch tools.
 - `public void BeginOpacityDrag()` - The user started to move the opacity slider. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndOpacityDrag are one step.
 - `public void PreviewOpacity(double percent)` - Shows the slider's opacity on the canvas. Ignored unless a drag began.
 - `public void EndOpacityDrag()` - The slider was let go. Records what was shown as one step, if the opacity changed.
@@ -2261,7 +2311,7 @@ The bar over the canvas while Simplify is open: the strength, the node count, Ap
 
 `internal enum SliderTargetType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-15`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-16`
 
 The values the floating bar of the tablet changes with a slider.
 
@@ -2272,6 +2322,7 @@ The values the floating bar of the tablet changes with a slider.
 - `public FontSize` - _(no documentation)_
 - `public BrushWidth` - _(no documentation)_
 - `public BrushSmoothing` - _(no documentation)_
+- `public SketchSize` - _(no documentation)_
 
 ## SnappingSettingsPageViewModel (class)
 
@@ -2399,7 +2450,7 @@ One button of the tool column.
 
 `internal partial sealed class ToolboxViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/ToolboxViewModel.cs:11-70`
+Source: `src/PressToShape.App/ViewModels/Editor/ToolboxViewModel.cs:13-83`
 
 State of the tool column: tool list, active tool, shortcut lookup, and the color squares below the tools.
 
@@ -2408,6 +2459,7 @@ State of the tool column: tool list, active tool, shortcut lookup, and the color
 - `public IRelayCommand<Tool> SelectToolCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.ToolboxViewModel.SelectTool(PressToShape.App.Workspace.Tool)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Editor.ToolboxViewModel.SelectTool.
 - `public ToolboxViewModel(EditorState state, ILocalizer localizer, SwatchesViewModel? swatches = null)` - _(no documentation)_
 - `public IReadOnlyList<ToolItemViewModel> Tools { get; }` - All tools in display order.
+- `public IReadOnlyList<ToolItemViewModel> VisibleTools { get; private set; }` - _(no documentation)_
 - `public SwatchesViewModel? Swatches { get; }` - _(no documentation)_
 - `public Tool ActiveTool { get; }` - _(no documentation)_
 - `public bool TrySelectByKey(char key)` - Selects the tool for a shortcut key. Returns false if the key has no tool.

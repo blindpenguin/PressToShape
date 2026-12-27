@@ -113,11 +113,11 @@ public class ImageImportTests
     [Fact]
     public async Task ImportAsync_PastTheFileLimit_RefusesThePicture()
     {
-        // Each of these fits into the 64 MB a file may have, both do not.
-        await _import.ImportAsync([Source("first.png", Png(10, 10, 40_000_000)), Source("second.png", Png(11, 11, 40_000_000))]);
+        // Two of these fit into the 128 MB the content of a file may have, three do not.
+        await _import.ImportAsync([Source("first.png", Png(10, 10, 45_000_000)), Source("second.png", Png(11, 11, 45_000_000)), Source("third.png", Png(12, 12, 45_000_000))]);
 
-        Assert.Single(Images);
-        Assert.Contains("second.png", Assert.Single(_messages.Errors), StringComparison.Ordinal);
+        Assert.Equal(2, Images.Count);
+        Assert.Contains("third.png", Assert.Single(_messages.Errors), StringComparison.Ordinal);
     }
 
     [Theory]

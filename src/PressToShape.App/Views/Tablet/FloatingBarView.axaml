@@ -164,6 +164,23 @@
             </Button>
             </StackPanel>
 
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowSketch}">
+                <Button x:Name="SketchButton" Classes="barValue" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchColor}"
+                        DataContext="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel"
+                        ToolTip.Tip="{loc:T 'Sketch color'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Sketch color'}">
+                    <Button.Flyout>
+                        <Flyout Placement="Bottom" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                            <editor:ColorPickerView x:Name="SketchBarPicker" IsSketch="True" Label="{loc:T 'Sketch color'}" CloseRequested="OnColorCloseRequested" />
+                        </Flyout>
+                    </Button.Flyout>
+                    <Border Classes="swatch" Background="{DynamicResource CheckerboardBrush}">
+                        <Border CornerRadius="2" Background="{Binding SketchColor.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                    </Border>
+                </Button>
+                <tablet:BarNumberView DataContext="{Binding SketchSize}" Tag="{loc:T 'Width'}" Icon="FormatLineWeight"
+                                      IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).Properties.ShowSketchSize}" />
+            </StackPanel>
+
             <tablet:BarNumberView DataContext="{Binding StrokeWidth}" Tag="{loc:T 'Stroke width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowStroke}" />
             <tablet:BarNumberView DataContext="{Binding Opacity}" Tag="{loc:T 'Opacity'}" Icon="Opacity" IsVisible="{Binding $parent[UserControl].((vm:FloatingBarViewModel)DataContext).ShowOpacity}" />
 

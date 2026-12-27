@@ -62,9 +62,18 @@ internal sealed partial class CanvasInteraction
         _state.Draft = BrushDot() is { } dot ? WithReflections(dot) : null;
     }
 
-    /// <summary>The pointer of the Brush moved through these positions, in document units. They give one update of the shown line.</summary>
+    /// <summary>
+    /// The pointer of a stroke of the Brush, pencil or eraser moved through these positions, in document units. They give one update of
+    /// the shown line.
+    /// </summary>
     public void BrushMoved(IReadOnlyList<BrushSample> samples)
     {
+        if (IsSketchDragging && samples.Count > 0 && ContinueDrag())
+        {
+            SketchMoved(samples);
+            return;
+        }
+
         if (!IsBrushDragging || samples.Count == 0 || !ContinueDrag())
         {
             return;

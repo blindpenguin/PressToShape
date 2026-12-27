@@ -78,6 +78,12 @@ internal sealed partial class SelectionEditor
             return;
         }
 
+        if (_state.IsSketchLayerActive)
+        {
+            _state.RefuseShapes();
+            return;
+        }
+
         var offset = inPlace ? 0 : _state.Clipboard.NextPasteOffset();
         var copies = _state.Clipboard.Shapes.Select(shape => Moved(shape, offset)).ToList();
         var layerId = _state.ActiveLayerId;

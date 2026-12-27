@@ -76,6 +76,15 @@ internal sealed class AppSettings
     /// <summary>Whether stylus pressure changes the width of a filled stroke (raw JSON value). Missing means on.</summary>
     public JsonElement? BrushPressure { get; set; }
 
+    /// <summary>The color of the sketch tools as eight hex digits, alpha first (raw JSON value).</summary>
+    public JsonElement? SketchColor { get; set; }
+
+    /// <summary>The width of the sketch pencil in document units (raw JSON value).</summary>
+    public JsonElement? PencilSize { get; set; }
+
+    /// <summary>The width of the sketch eraser in document units (raw JSON value).</summary>
+    public JsonElement? EraserSize { get; set; }
+
     /// <summary>Whether a brush stroke carries on a line it starts at.</summary>
     public JsonElement? BrushExtend { get; set; }
 

@@ -8,6 +8,9 @@ namespace PressToShape.Core.IO;
 /// <param name="Detail">A technical English hint for logs, for example the entry that was wrong. Not meant to be shown as is.</param>
 public sealed record ProjectFileResult(Document? Document, ProjectFileError? Error, string? Detail)
 {
+    /// <summary>Whether a part of a sketch was lost or damaged. That part of the read document is empty.</summary>
+    public bool SketchDataMissing { get; init; }
+
     /// <summary>Whether a document was read.</summary>
     public bool Succeeded => Document is not null;
 

@@ -37,7 +37,7 @@ _(no documentation)_
 
 `internal sealed class GeneratorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:330-337`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:352-359`
 
 _(no documentation)_
 
@@ -51,7 +51,7 @@ _(no documentation)_
 
 `internal sealed class GradientDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:389-418`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:411-440`
 
 _(no documentation)_
 
@@ -70,7 +70,7 @@ _(no documentation)_
 
 `internal sealed class GradientStopDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:420-425`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:442-447`
 
 _(no documentation)_
 
@@ -96,7 +96,7 @@ _(no documentation)_
 
 `internal sealed class ImageDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:287-291`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:309-313`
 
 _(no documentation)_
 
@@ -108,7 +108,7 @@ _(no documentation)_
 
 `internal sealed class LayerDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:56-72`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:56-77`
 
 _(no documentation)_
 
@@ -119,13 +119,14 @@ _(no documentation)_
 - `public bool? Visible { get; set; }` - _(no documentation)_
 - `public bool? Locked { get; set; }` - _(no documentation)_
 - `public double? Opacity { get; set; }` - _(no documentation)_
+- `public SketchDto? Sketch { get; set; }` - _(no documentation)_
 - `public List<ShapeDto?>? Shapes { get; set; }` - _(no documentation)_
 
 ## MaskDto (class)
 
 `internal sealed class MaskDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:317-327`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:339-349`
 
 _(no documentation)_
 
@@ -139,7 +140,7 @@ _(no documentation)_
 
 `internal sealed class MirrorDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:293-315`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:315-337`
 
 _(no documentation)_
 
@@ -157,7 +158,7 @@ _(no documentation)_
 
 `internal sealed class NodeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:357-387`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:379-409`
 
 _(no documentation)_
 
@@ -235,18 +236,20 @@ The outcome of PressToShape.Core.IO.PaletteFile.Read.
 
 `public partial static class ProjectFile`
 
-Source: `src/PressToShape.Core/IO/ProjectFile.Container.cs:13-164`
+Source: `src/PressToShape.Core/IO/ProjectFile.Container.cs:13-175`
 
 PressToShape's own project format: UTF-8 JSON with a format name and a version number. Reading treats the content as untrusted: it is size-checked, parsed with a depth limit and validated by the document model itself. PressToShape.Core.IO.ProjectFile.Read never throws for bad content, it returns an error.
 
 **Members**
 
 - `public int MaxPathNodes` - The most nodes one path in a file may have, over all its sub-paths together.
+- `public long MaxSketchBytes` - The most bytes of sketch tiles a container may unpack to.
 - `public int FormatVersion` - The newest format version this code reads, and the one it writes.
 - `public long MaxBytes` - The largest content PressToShape.Core.IO.ProjectFile.Read accepts, in bytes.
 - `public long MaxUnpackedBytes` - The largest content of a container once it is unpacked, in bytes.
 - `public byte[] Write(Document document)` - Writes the document as a ZIP container: drawing.json and a file for each picture.
 - `public bool Fits(Document document)` - Whether the written document would be small enough to be read again.
+- `public byte[]? TryWrite(Document document)` - Writes the document as PressToShape.Core.IO.ProjectFile.Write does, or returns null if it is over a limit and could not be read again. Use it wherever a file is saved.
 - `public ProjectFileResult Read(ReadOnlyMemory<byte> content)` - Reads a document: a container, or a plain JSON file of an older version. Returns an error result for anything that is not a valid project file.
 
 ## ProjectFileError (enum)
@@ -270,7 +273,7 @@ Why a project file could not be read. The app turns each value into a translated
 
 `public sealed record ProjectFileResult : IEquatable<ProjectFileResult>`
 
-Source: `src/PressToShape.Core/IO/ProjectFileResult.cs:9-17`
+Source: `src/PressToShape.Core/IO/ProjectFileResult.cs:9-20`
 
 The outcome of reading a project file: either a document or an error.
 
@@ -280,6 +283,7 @@ The outcome of reading a project file: either a document or an error.
 - `public string? Detail { get; init; }` - A technical English hint for logs, for example the entry that was wrong. Not meant to be shown as is.
 - `public Document? Document { get; init; }` - The document, or null if reading failed.
 - `public ProjectFileError? Error { get; init; }` - The reason for the failure, or null if reading succeeded.
+- `public bool SketchDataMissing { get; init; }` - Whether a part of a sketch was lost or damaged. That part of the read document is empty.
 - `public bool Succeeded { get; }` - Whether a document was read.
 - `internal ProjectFileResult Success(Document document)` - _(no documentation)_
 - `internal ProjectFileResult Failure(ProjectFileError error, string detail)` - _(no documentation)_
@@ -292,7 +296,7 @@ The outcome of reading a project file: either a document or an error.
 
 `internal sealed class ShapeDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:74-285`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:96-307`
 
 _(no documentation)_
 
@@ -345,11 +349,27 @@ _(no documentation)_
 - `public double[]? Crop { get; set; }` - _(no documentation)_
 - `public bool? Flipped { get; set; }` - _(no documentation)_
 
+## SketchDto (class)
+
+`internal sealed class SketchDto`
+
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:79-94`
+
+_(no documentation)_
+
+**Members**
+
+- `public double? Left { get; set; }` - _(no documentation)_
+- `public double? Top { get; set; }` - _(no documentation)_
+- `public double? Scale { get; set; }` - _(no documentation)_
+- `public List<int[]?>? Tiles { get; set; }` - _(no documentation)_
+- `public ShapeDto? Reference { get; set; }` - _(no documentation)_
+
 ## SubPathDto (class)
 
 `internal sealed class SubPathDto`
 
-Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:340-354`
+Source: `src/PressToShape.Core/IO/ProjectFileDtos.cs:362-376`
 
 _(no documentation)_
 
@@ -365,8 +385,8 @@ _(no documentation)_
 
 Source: `src/PressToShape.Core/IO/SvgExport.Gradient.cs:9-72`
 
-Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and the output holds no scripts and no external references: each picture is in the file once, as data.
+Exports a document as SVG 1.1. The artboard becomes the viewport, every visible layer one group (marked as an Inkscape layer), every shape a rect, ellipse or path and every group a g around its children. A live shape is one path with its result. Hidden shapes and the shapes below hidden groups are left out. There is no background unless a white one is asked for, and the output holds no scripts and no external references: each picture is in the file once, as data. Sketch layers are left out unless asked for.
 
 **Members**
 
-- `public byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false)` - Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area text are the ones of the editor and not left to the viewer.
+- `public byte[] ToUtf8(Document document, ITextMeasurer measurer, bool whiteBackground = false, bool includeSketches = false)` - Writes the document as UTF-8 SVG without a byte order mark. The measurer gives the lines of each text, so the line breaks of an area text are the ones of the editor and not left to the viewer.

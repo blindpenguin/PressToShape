@@ -55,7 +55,13 @@ internal sealed partial class CanvasAreaViewModel
 
     /// <summary>Ends the editing of the text: the result goes into the document as one step. Does nothing when no text is edited.</summary>
     [RelayCommand]
-    private void CommitTextEdit() => _interaction.CommitTextEdit();
+    private void CommitTextEdit()
+    {
+        _interaction.CommitTextEdit();
+
+        // Saving, export and leaving the drawing come this way too, and a floating picture belongs to the drawing by then.
+        _state.ConfirmPlacement();
+    }
 
     // The room left between the edited text and the lower edge of the canvas area, in screen pixels.
     private const double EditedTextMargin = 24;

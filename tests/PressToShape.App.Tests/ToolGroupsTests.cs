@@ -8,7 +8,7 @@ namespace PressToShape.App.Tests;
 public class ToolGroupsTests
 {
     [Fact]
-    public void All_HasTheSixGroupsInOrder()
+    public void All_HasTheGroupsInOrder()
     {
         var groups = ToolGroups.All.Select(g => g.Tools.ToArray()).ToArray();
 
@@ -19,6 +19,10 @@ public class ToolGroupsTests
                 [Tool.Text],
                 [Tool.Rectangle, Tool.Ellipse],
                 [Tool.Eyedropper, Tool.Gradient],
+                [Tool.Pencil],
+                [Tool.SketchEraser],
+                [Tool.Fill],
+                [Tool.Lasso],
                 [Tool.Hand, Tool.Zoom],
             ],
             groups);
@@ -51,10 +55,10 @@ public class ToolGroupsTests
     }
 
     [Fact]
-    public void IsGroup_IsFalseOnlyForText()
+    public void IsGroup_IsFalseForTheSingleTools()
     {
         var singles = ToolGroups.All.Where(g => !g.IsGroup).Select(g => g.DefaultTool).ToArray();
 
-        Assert.Equal([Tool.Text], singles);
+        Assert.Equal([Tool.Text, Tool.Pencil, Tool.SketchEraser, Tool.Fill, Tool.Lasso], singles);
     }
 }

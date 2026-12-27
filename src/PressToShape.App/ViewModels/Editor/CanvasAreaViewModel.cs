@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PressToShape.App.Localization;
 using PressToShape.App.Workspace;
@@ -57,6 +58,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         Bar = generators is not null && bar is not null ? new GeneratorBarViewModel(_state, generators, bar, this, localizer) : null;
         SimplifyBar = simplify is not null && localizer is not null ? new SimplifyBarViewModel(simplify, localizer) : null;
         CropBar = localizer is not null ? new CropBarViewModel(_state, localizer) : null;
+        PlacementBar = localizer is not null ? new PlacementBarViewModel(_state, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
         _state.Brush.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
@@ -96,6 +98,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The Confirm and Cancel bar of crop mode. <c>null</c> without a localizer.</summary>
     public CropBarViewModel? CropBar { get; }
 
+    public PlacementBarViewModel? PlacementBar { get; }
+
     /// <summary>The picture and the frame of crop mode, or <c>null</c>.</summary>
     public CropOverlay? CropOverlay =>
         _state.CroppedImage is { } image && _state.Crop is { } session
@@ -103,7 +107,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             : null;
 
     /// <summary>The document the canvas draws.</summary>
-    public Document Document => _state.PreviewDocument ?? _state.Document;
+    public Document Document => _state.PreviewDocument
+        // A reference that is placed lies below the pixels, so it is drawn as part of the document and not as floating.
+        ?? (_state.Placement?.Reference is null ? _state.Document : _state.WithPlacement(_state.Document));
 
     /// <summary>The shape that is being drawn, in screen space, or <c>null</c>.</summary>
     public ScreenShape? Draft => _state.Draft is { } draft ? CanvasScene.BuildShape(draft, ZoomPercent, OriginX, OriginY) : null;
@@ -111,10 +117,34 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The brush stroke being drawn.</summary>
     public BrushStrokeState? BrushStroke => _state.BrushStroke;
 
+    public SketchPreview? SketchPreview => _state.Placement is { Reference: null } placement
+        ? new SketchPreview(placement.LayerId, placement.Rest, placement.Floating)
+        : _state.SketchPreview;
+
     /// <summary>Everything the canvas draws for the selection: outlines, frame, handles and the box being dragged.</summary>
-    public SelectionOverlay Overlay => _state.Crop is not null ? SelectionOverlay.Empty : WithMirrorHint(WithGeneratorHint(
+    public SelectionOverlay Overlay => _state.Crop is not null ? SelectionOverlay.Empty : SketchOverlay() ?? WithMirrorHint(WithGeneratorHint(
         SelectionOverlay.Build(_state.Document, _state.SelectedShapeIds, _state.ActiveTool, ZoomPercent, OriginX, OriginY, _state.SelectionBox, _state.EnteredGroupId, _state.EditedCopy,
             _state.GradientSlot, _state.SelectedStop, _state.StopShapeId, _interaction.HandleLayout)));
+
+    // The frame of a floating picture, or the line of the lasso.
+    private SelectionOverlay? SketchOverlay()
+    {
+        if (_state.Placement is { Floating: var floating })
+        {
+            var box = CanvasInteraction.Box(floating);
+            var document = Document.UpdateLayer(_state.ActiveLayerId, layer => layer with { Sketch = null, Shapes = [box] });
+            return SelectionOverlay.Build(document, [box.Id], Tool.Select, ZoomPercent, OriginX, OriginY, handleLayout: _interaction.HandleLayout) with { RadiusHandles = [] };
+        }
+
+        if (_state.LassoOutline is { } outline)
+        {
+            var scale = ZoomPercent / 100;
+            var points = outline.Select(point => new ScreenPoint(OriginX + point.X * scale, OriginY + point.Y * scale)).ToList();
+            return SelectionOverlay.Empty with { Outlines = [new ScreenPolygon(points)] };
+        }
+
+        return null;
+    }
 
     /// <summary>The width points of the selected lines (Width tool only).</summary>
     public IReadOnlyList<ScreenWidthPoint> WidthPoints => _state.Crop is not null ? [] : CanvasScene.BuildWidthPoints(
@@ -209,6 +239,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return _state.ActiveTool switch
             {
                 Tool.Rectangle or Tool.Ellipse or Tool.Pen or Tool.Gradient => CanvasCursorType.Crosshair,
+                Tool.Pencil or Tool.SketchEraser or Tool.Fill or Tool.Lasso => CanvasCursorType.Crosshair,
                 Tool.Brush => BrushDiameter >= MinimumRingPixels ? CanvasCursorType.Hidden : CanvasCursorType.Crosshair,
                 Tool.Eyedropper => CanvasCursorType.Eyedropper,
                 Tool.Hand => CanvasCursorType.OpenHand,
@@ -584,8 +615,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap, pressure);
     }
 
-    /// <summary>Whether a brush stroke is being drawn, so the view passes on every recorded position.</summary>
-    public bool IsBrushing => _interaction.IsBrushDragging;
+    /// <summary>Whether a stroke of the Brush, pencil or eraser is being drawn, so the view passes on every recorded position.</summary>
+    public bool IsBrushing => _interaction.IsBrushDragging || _interaction.IsSketchDragging;
 
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
@@ -690,6 +721,22 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return true;
         }
 
+        // A floating picture is placed by Enter and dropped by Escape.
+        if (_state.Placement is not null && key is CanvasKey.Enter or CanvasKey.Escape)
+        {
+            _interaction.Abort();
+            if (key == CanvasKey.Enter)
+            {
+                _state.PlaceAndContinue();
+            }
+            else
+            {
+                _state.CancelPlacement();
+            }
+
+            return true;
+        }
+
         if (key == CanvasKey.ContextMenu)
         {
             return OpenContextMenuFromKeyboard();
@@ -712,7 +759,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging || _interaction.IsWidthDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging || _interaction.IsWidthDragging || _interaction.IsSketchDragging || _interaction.IsPlacementDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();
@@ -980,6 +1027,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 OnPropertyChanged(nameof(Document));
                 NotifyOverlayChanged();
                 break;
+            case nameof(EditorState.SketchPreview):
+                // As for the Brush stroke below: only the pixels changed.
+                OnPropertyChanged(nameof(SketchPreview));
+                break;
             case nameof(EditorState.BrushStroke):
                 // Only the stroke: a pen movement must not rebuild anything else.
                 OnPropertyChanged(nameof(BrushStroke));
@@ -1024,6 +1075,14 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.BrushTargetId):
                 OnPropertyChanged(nameof(BrushEnds));
+                break;
+            case nameof(EditorState.Placement):
+                OnPropertyChanged(nameof(Document));
+                OnPropertyChanged(nameof(SketchPreview));
+                OnPropertyChanged(nameof(Overlay));
+                break;
+            case nameof(EditorState.LassoOutline):
+                OnPropertyChanged(nameof(Overlay));
                 break;
             case nameof(EditorState.Crop):
                 SetHover(null);

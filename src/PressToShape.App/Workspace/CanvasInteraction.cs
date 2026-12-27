@@ -66,6 +66,7 @@ internal sealed partial class CanvasInteraction
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _textMeasurer = textMeasurer;
+        _sketch = new SketchInteraction(state);
         _state.PropertyChanged += OnStatePropertyChanged;
     }
 
@@ -89,6 +90,10 @@ internal sealed partial class CanvasInteraction
         CreatingText,
         Gradient,
         Brushing,
+        Sketching,
+        Filling,
+        Lassoing,
+        Placing,
         Cropping,
         Width,
     }
@@ -128,6 +133,11 @@ internal sealed partial class CanvasInteraction
         CommitTextEdit();
 
         _pendingPick = null;
+
+        if (PressOnPlacement(x, y))
+        {
+            return;
+        }
 
         // While an image is cropped, the pointer only moves the frame.
         if (_state.Crop is not null)
@@ -179,6 +189,16 @@ internal sealed partial class CanvasInteraction
             case Tool.Brush:
                 PressWithBrush(x, y, pressure);
                 break;
+            case Tool.Pencil:
+            case Tool.SketchEraser:
+                PressWithSketchTool(x, y, pressure);
+                break;
+            case Tool.Fill:
+                PressWithFill(x, y);
+                break;
+            case Tool.Lasso:
+                PressWithLasso(x, y);
+                break;
             case Tool.Pen:
                 PenPressed(x, y, inputType);
                 break;
@@ -223,6 +243,18 @@ internal sealed partial class CanvasInteraction
         {
             case DragType.Brushing:
                 BrushMoved([new BrushSample(x, y, pressure)]);
+                break;
+            case DragType.Sketching:
+                SketchMoved([new BrushSample(x, y, pressure)]);
+                break;
+            case DragType.Filling:
+                // The fill stays at the press.
+                break;
+            case DragType.Lassoing:
+                DragLasso(x, y);
+                break;
+            case DragType.Placing:
+                DragFloating(x, y, shift, alt);
                 break;
             case DragType.Cropping:
                 ShowCropDrag(x, y);
@@ -394,6 +426,31 @@ internal sealed partial class CanvasInteraction
             return;
         }
 
+        if (_drag == DragType.Lassoing)
+        {
+            ReleaseLasso();
+            return;
+        }
+
+        if (_drag == DragType.Placing)
+        {
+            DragFloating(x, y, shift, alt);
+            EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Filling)
+        {
+            ReleaseFill();
+            return;
+        }
+
+        if (_drag == DragType.Sketching)
+        {
+            ReleaseSketch(x, y);
+            return;
+        }
+
         if (_drag == DragType.Brushing)
         {
             ReleaseBrush(x, y);
@@ -471,6 +528,11 @@ internal sealed partial class CanvasInteraction
             _state.Preview(original);
         }
 
+        if (_drag == DragType.Placing && _floatingAtPress is { } floating)
+        {
+            _state.MoveFloating(floating);
+        }
+
         if (_drag == DragType.Width)
         {
             _state.SelectedWidthPoint = _widthSelectionAtPress;
@@ -490,6 +552,13 @@ internal sealed partial class CanvasInteraction
     /// </summary>
     public void DeleteSelection()
     {
+        if (_state.Placement is not null)
+        {
+            Abort();
+            _state.DeletePlacement();
+            return;
+        }
+
         // A selected ruler guide is deleted when no shape is selected.
         if (_state.SelectedGuideId is not null && !_state.HasSelection)
         {
@@ -725,6 +794,9 @@ internal sealed partial class CanvasInteraction
         _brushSamples.Clear();
         _brushPreview = null;
         _state.BrushStroke = null;
+        _sketch.Abandon();
+        _state.LassoOutline = null;
+        _floatingAtPress = null;
         ClearExtension();
         _state.SelectionBox = null;
         _startShapes = [];

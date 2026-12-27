@@ -25,9 +25,11 @@ Class: `PressToShape.App.Views.Editor.ExportView`.
 - line 53: Slider.Value = Binding `Quality` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.Quality` (verified)
 - line 56: CheckBox.IsChecked = Binding `Transparent` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.Transparent` (verified)
 - line 56: CheckBox.IsVisible = Binding `ShowsTransparent` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.ShowsTransparent` (verified)
-- line 58: TextBlock.Text = Binding `StatusText` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.StatusText` (verified)
-- line 65: Button.Command = Binding `ExportCommand` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.ExportCommand` (verified), command
-- line 66: Button.Command = Binding `CancelCommand` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.CancelCommand` (verified), command
+- line 57: CheckBox.IsChecked = Binding `IncludeSketches` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.IncludeSketches` (verified)
+- line 57: CheckBox.IsVisible = Binding `ShowsIncludeSketches` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.ShowsIncludeSketches` (verified)
+- line 59: TextBlock.Text = Binding `StatusText` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.StatusText` (verified)
+- line 66: Button.Command = Binding `ExportCommand` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.ExportCommand` (verified), command
+- line 67: Button.Command = Binding `CancelCommand` -> `P:PressToShape.App.ViewModels.Editor.ExportViewModel.CancelCommand` (verified), command
 
 ## Resource references
 
@@ -42,10 +44,10 @@ Class: `PressToShape.App.Views.Editor.ExportView`.
 - line 22: StackPanel.Width = DynamicResource `ExportOptionsWidth` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ExportOptionsWidth` (verified)
 - line 27: StackPanel.Spacing = DynamicResource `SettingsRowSpacing` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/SettingsRowSpacing` (verified)
 - line 28: Grid.ColumnSpacing = DynamicResource `PanelSpacing` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelSpacing` (verified)
-- line 62: Border.BorderBrush = DynamicResource `BorderSubtleBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Light` (verified)
-- line 63: Border.Background = DynamicResource `PanelBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Light` (verified)
-- line 63: Border.Padding = DynamicResource `PanelPadding` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelPadding` (verified)
-- line 64: StackPanel.Spacing = DynamicResource `PanelSpacing` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelSpacing` (verified)
+- line 63: Border.BorderBrush = DynamicResource `BorderSubtleBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderSubtleBrush@Light` (verified)
+- line 64: Border.Background = DynamicResource `PanelBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelBackgroundBrush@Light` (verified)
+- line 64: Border.Padding = DynamicResource `PanelPadding` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelPadding` (verified)
+- line 65: StackPanel.Spacing = DynamicResource `PanelSpacing` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelSpacing` (verified)
 
 ## Event handlers
 

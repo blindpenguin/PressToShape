@@ -119,6 +119,16 @@ public partial class PropertiesView : UserControl
 
     private void OnFillNoneClick(object? sender, RoutedEventArgs e) => Properties?.Fill.ToggleNone();
 
+    private void OnSketchFlyoutOpened(object? sender, System.EventArgs e) => SketchPicker.Open();
+
+    private void OnSketchFlyoutClosed(object? sender, System.EventArgs e)
+    {
+        SketchPicker.Close();
+        CanvasFocus.RestoreAfterFlyout(SketchSwatchButton);
+    }
+
+    private void OnSketchCloseRequested(object? sender, System.EventArgs e) => SketchSwatchButton.Flyout?.Hide();
+
     private void OnStrokeFlyoutOpened(object? sender, System.EventArgs e) => StrokePicker.Open();
 
     private void OnStrokeFlyoutClosed(object? sender, System.EventArgs e)
