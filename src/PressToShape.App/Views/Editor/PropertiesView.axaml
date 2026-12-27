@@ -12,6 +12,14 @@
              x:Class="PressToShape.App.Views.Editor.PropertiesView"
              x:DataType="vm:PropertiesViewModel">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://PressToShape.App/Styles/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <UserControl.Styles>
         <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
     </UserControl.Styles>
@@ -445,21 +453,49 @@
                             <TextBlock Classes="label" Text="{loc:T 'Node type'}" />
                             <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
                                 <Button Classes="choice" Classes.selected="{Binding IsNodeCorner}" Command="{Binding MakeNodeCornerCommand}"
-                                        Content="{loc:T 'Corner'}" AutomationProperties.Name="{loc:T 'Corner'}" />
+                                        AutomationProperties.Name="{loc:T 'Corner'}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon Data="{StaticResource CornerNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                        <TextBlock Text="{loc:T 'Corner'}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                                 <Button Classes="choice" Classes.selected="{Binding IsNodeSmooth}" Command="{Binding MakeNodeSmoothCommand}"
-                                        Content="{loc:T 'Smooth'}" AutomationProperties.Name="{loc:T 'Smooth'}" />
+                                        AutomationProperties.Name="{loc:T 'Smooth'}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon Data="{StaticResource SmoothNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                        <TextBlock Text="{loc:T 'Smooth'}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                                 <Button Classes="choice" Classes.selected="{Binding IsNodeSymmetric}" Command="{Binding MakeNodeSymmetricCommand}"
-                                        Content="{loc:T 'Symmetric'}" AutomationProperties.Name="{loc:T 'Symmetric'}" />
+                                        AutomationProperties.Name="{loc:T 'Symmetric'}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon Data="{StaticResource SymmetricNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                        <TextBlock Text="{loc:T 'Symmetric'}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                             </WrapPanel>
                             <TextBlock Classes="label" Text="{loc:T 'Segment'}" />
                             <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
                                 <Button Classes="choice" Command="{Binding MakeSegmentStraightCommand}"
-                                        Content="{loc:T 'Straight segment'}" AutomationProperties.Name="{loc:T 'Straight segment'}" />
+                                        AutomationProperties.Name="{loc:T 'Straight segment'}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon Data="{StaticResource StraightSegmentIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                        <TextBlock Text="{loc:T 'Straight segment'}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                                 <Button Classes="choice" Command="{Binding MakeSegmentCurvedCommand}"
-                                        Content="{loc:T 'Curved segment'}" AutomationProperties.Name="{loc:T 'Curved segment'}" />
+                                        AutomationProperties.Name="{loc:T 'Curved segment'}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon Data="{StaticResource CurvedSegmentIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                        <TextBlock Text="{loc:T 'Curved segment'}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                             </WrapPanel>
                         </StackPanel>
-                        <TextBlock Classes="label" Text="{loc:T 'Merge'}" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Data="{StaticResource MergeNodesIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                            <TextBlock Classes="label" Text="{loc:T 'Merge'}" />
+                        </StackPanel>
                         <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
                             <Button Classes="choice" Command="{Binding MergeNodesAtFirstCommand}"
                                     Content="{loc:T 'At first'}" ToolTip.Tip="{loc:T 'Merge at the node picked first'}" AutomationProperties.Name="{loc:T 'Merge at the node picked first'}" />
