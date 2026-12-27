@@ -548,12 +548,13 @@ _(no documentation)_
 
 `public class CanvasAreaViewModelPenTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelPenTests.cs:9-246`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelPenTests.cs:9-264`
 
 _(no documentation)_
 
 **Members**
 
+- `public void Press_OnTheSquareOfTheFirstPoint_ClosesThePath(bool tablet, double offset, bool closes)` - _(no documentation)_
 - `public void Enter_WhileThePenDraws_FinishesThePath()` - _(no documentation)_
 - `public void Enter_WithoutADrawing_IsNotHandledAndKeepsTheSelection()` - _(no documentation)_
 - `public void Escape_WhileThePenDraws_DropsThePathAndKeepsTheSelection()` - _(no documentation)_
@@ -3813,7 +3814,7 @@ _(no documentation)_
 
 `public sealed class FloatingBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:18-177`
+Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:22-242`
 
 _(no documentation)_
 
@@ -3825,6 +3826,8 @@ _(no documentation)_
 - `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
 - `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
 - `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
+- `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
+- `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
 
 ## GalleryImageImportTests (class)
 
@@ -4482,6 +4485,18 @@ _(no documentation)_
 - `public void MoreThanTheLimit_KeepsAtMostOneHundredOneRows()` - _(no documentation)_
 - `public void Names_AreTranslatedAndFollowALanguageSwitch()` - _(no documentation)_
 - `public void Constructor_NullArguments_Throw()` - _(no documentation)_
+
+## IconGeometryTests (class)
+
+`public partial sealed class IconGeometryTests`
+
+Source: `tests/PressToShape.App.Tests/IconGeometryTests.cs:11-45`
+
+_(no documentation)_
+
+**Members**
+
+- `public void OwnIcons_AllFigures_RunClockwise()` - _(no documentation)_
 
 ## ImageDropTests (class)
 
@@ -5978,6 +5993,18 @@ _(no documentation)_
 - `public void ToggleNode_RemovedAndAddedAgain_IsPickedLast()` - _(no documentation)_
 - `public void AddToNodeSelection_AfterAPick_SharesOneLaterRank()` - _(no documentation)_
 - `public void SetNodeSelection_TheSameNodesTogether_ForgetsTheOrder()` - _(no documentation)_
+
+## NodeSquareHitTests (class)
+
+`public class NodeSquareHitTests`
+
+Source: `tests/PressToShape.App.Tests/NodeSquareHitTests.cs:10-30`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Press_NearTheCornerOfANodeSquare_PicksTheNode(bool tablet, object tool, double offset, bool picks)` - _(no documentation)_
 
 ## NumberFieldViewModelTests (class)
 

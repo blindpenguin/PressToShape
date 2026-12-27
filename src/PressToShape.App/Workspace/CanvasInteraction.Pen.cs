@@ -82,9 +82,8 @@ internal sealed partial class CanvasInteraction
         }
 
         var scale = _state.ZoomPercent / 100;
-        var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
         var samePoint = (inputType == InputPointerType.Touch ? PenSamePointTouchPixels : PenSamePointPixels) / scale;
-        var closeDistance = grab / 2 / scale;
+        var closeDistance = NodeGrabRadius(inputType) / scale;
         var (nodeX, nodeY) = SnappedToAxis(x, y, PenSnapped(x, y, samePoint, closeDistance));
         var result = _pen.Press(x, y, samePoint, closeDistance, nodeX, nodeY);
         switch (result)
@@ -110,7 +109,7 @@ internal sealed partial class CanvasInteraction
         }
 
         var scale = _state.ZoomPercent / 100;
-        var closeDistance = SelectionGeometry.GrabSize / 2 / scale;
+        var closeDistance = NodeGrabRadius(InputPointerType.Mouse) / scale;
         if (_pen.IsPressing)
         {
             // The end of the handle snaps. The node that was just added is no target for it.

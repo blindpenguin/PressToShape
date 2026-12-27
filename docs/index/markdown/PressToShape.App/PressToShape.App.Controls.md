@@ -206,6 +206,20 @@ A text field for a color in hex. It shows PressToShape.App.Controls.HexColorBox.
 - `protected void OnKeyDown(KeyEventArgs e)` - _(no documentation)_
 - `protected void OnLostFocus(FocusChangedEventArgs e)` - _(no documentation)_
 
+## HoldName (class)
+
+`public sealed class HoldName`
+
+Source: `src/PressToShape.App/Controls/HoldName.cs:18-92`
+
+Shows the name of a button with only an icon while it is held down, for screens without hover. The name is the tool tip of the button, and holding does not run the button. It watches the presses of a whole bar rather than of each button, so that a greyed out button, which gets no input itself, tells its name too.
+
+**Members**
+
+- `internal Func<long> Clock { get; set; }` - The time source. Tests replace it so they need no real time.
+- `public HoldName Attach(Control root)` - _(no documentation)_
+- `internal void Tick()` - One tick of the timer. Public to the tests only.
+
 ## MaskPixels (class)
 
 `internal static class MaskPixels`

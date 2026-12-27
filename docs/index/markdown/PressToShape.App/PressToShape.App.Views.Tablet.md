@@ -21,25 +21,27 @@ The actions panel. The only thing it does itself is to scroll back to the top wh
 
 `public partial class BarNumberView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/BarNumberView.axaml.cs:15-67`
+Source: `src/PressToShape.App/Views/Tablet/BarNumberView.axaml.cs:16-78`
 
-A number of the floating bar. Avalonia.Controls.Control.Tag is its translated name. The code-behind only forwards the drag of the slider and attaches the behavior of the number fields to the popup.
+A number of the floating bar. Avalonia.Controls.Control.Tag is its translated name, shown in the popup and on holding. The code-behind only forwards the drag of the slider and attaches the behavior of the number fields to the popup.
 
 **Members**
 
 - `internal UserControl Root` _(generated)_ - _(no documentation)_
 - `internal Button ValueButton` _(generated)_ - _(no documentation)_
 - `internal StackPanel Popup` _(generated)_ - _(no documentation)_
+- `public StyledProperty<MaterialIconKind> IconProperty` - _(no documentation)_
 - `internal Slider ValueSlider` _(generated)_ - _(no documentation)_
 - `public BarNumberView()` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `public MaterialIconKind Icon { get; set; }` - What the bar shows in place of the name.
 - `public void CloseFlyout()` - Closes the popup. A running drag ends.
 
 ## FloatingBarView (class)
 
 `public partial class FloatingBarView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:16-72`
+Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:17-77`
 
 The floating bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.
 
@@ -53,6 +55,7 @@ The floating bar of the tablet. The code-behind opens and closes the color picke
 - `public FloatingBarView()` - _(no documentation)_
 - `internal Button BrushButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `internal HoldName Names { get; }` - Holding a button of the bar shows its name.
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 

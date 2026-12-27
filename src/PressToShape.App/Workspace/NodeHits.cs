@@ -56,7 +56,8 @@ internal static class NodeHits
     /// <param name="y">The position, in document units.</param>
     /// <param name="tolerance">How far a node, handle or segment may be, in document units.</param>
     /// <param name="includeSegments">Whether a segment counts as a hit.</param>
-    public static NodeHit Find(IReadOnlyList<PathShape> paths, IReadOnlySet<NodeRef> selectedNodes, double x, double y, double tolerance, bool includeSegments)
+    /// <param name="nodeTolerance">How far a node may be if that differs from <paramref name="tolerance"/>, in document units.</param>
+    public static NodeHit Find(IReadOnlyList<PathShape> paths, IReadOnlySet<NodeRef> selectedNodes, double x, double y, double tolerance, bool includeSegments, double? nodeTolerance = null)
     {
         ArgumentNullException.ThrowIfNull(paths);
         ArgumentNullException.ThrowIfNull(selectedNodes);
@@ -85,7 +86,7 @@ internal static class NodeHits
             return best;
         }
 
-        bestDistance = tolerance;
+        bestDistance = nodeTolerance ?? tolerance;
         for (var p = paths.Count - 1; p >= 0; p--)
         {
             var nodes = paths[p].ToDocumentNodes();

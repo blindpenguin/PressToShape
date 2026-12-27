@@ -25,7 +25,7 @@ internal sealed partial class CanvasInteraction
 
         var nodes = onScreen.ToDocumentNodes();
         var nearest = -1;
-        var nearestDistance = radius;
+        var nearestDistance = NodeGrabRadius(inputType) / scale;
         for (var i = 0; i < nodes.Count; i++)
         {
             var distance = PointMath.Distance(nodes[i].X, nodes[i].Y, x, y);

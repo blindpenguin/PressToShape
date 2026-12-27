@@ -278,8 +278,8 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
 - `public NodeRef? NodeAt(double x, double y, InputPointerType inputType)` - The node under the position that a node tool would grab, or null. Always null with the other tools.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
-- `public void ToggleHeldNode(NodeRef node, ImmutableDictionary<NodeRef, int> picksBeforePress)` - A node was held: the pick from before the press comes back, and the node is added to it or removed from it.
 - `public bool IsDragging { get; }` - Whether a drag is in progress.
+- `public void ToggleHeldNode(NodeRef node, ImmutableDictionary<NodeRef, int> picksBeforePress)` - A node was held: the pick from before the press comes back, and the node is added to it or removed from it.
 - `public HandleType? DraggedHandle { get; }` - The handle that is being dragged, or null if no resize or rotate drag is in progress.
 - `public void DeleteSelectedGuide()` - Deletes the selected ruler guide as one step. Does nothing when no guide is selected.
 - `public double TouchGrabSize { get; set; }` - The size of the area that grabs a selection handle for a finger, in screen pixels. A press by mouse or pen uses PressToShape.App.Workspace.SelectionGeometry.GrabSize.
@@ -1808,14 +1808,14 @@ What a PressToShape.App.Workspace.NodeHit found.
 
 `internal static class NodeHits`
 
-Source: `src/PressToShape.App/Workspace/NodeHits.cs:10-141`
+Source: `src/PressToShape.App/Workspace/NodeHits.cs:10-142`
 
 Finds the node, handle or segment under a position, for Direct Select and the Node tool. Pure: it works on the positions on the screen.
 
 **Members**
 
 - `public IReadOnlyCollection<(int Index, NodeHandleSide Side)> VisibleHandles(PathShape path, IReadOnlySet<int> selected)` - The handle points that are shown for the selected nodes of a path: both handles of each selected node, and the handle of each neighbor that belongs to the segment between the neighbor and the selected node (the out handle of the previous node, the in handle of the next one).
-- `public NodeHit Find(IReadOnlyList<PathShape> paths, IReadOnlySet<NodeRef> selectedNodes, double x, double y, double tolerance, bool includeSegments)` - What the position hits. Handles that are shown come first, then nodes, then (if includeSegments) segments, so a handle on top of a node can still be grabbed. Within one kind the nearest one wins, on a tie the shape that is drawn later (above).
+- `public NodeHit Find(IReadOnlyList<PathShape> paths, IReadOnlySet<NodeRef> selectedNodes, double x, double y, double tolerance, bool includeSegments, double? nodeTolerance = null)` - What the position hits. Handles that are shown come first, then nodes, then (if includeSegments) segments, so a handle on top of a node can still be grabbed. Within one kind the nearest one wins, on a tie the shape that is drawn later (above).
 
 ## NodeOverlayBuilder (class)
 
@@ -3309,7 +3309,7 @@ The box around the selection, in document units: one shape gives its own (possib
 
 `internal static class SelectionGeometry`
 
-Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:9-154`
+Source: `src/PressToShape.App/Workspace/SelectionGeometry.cs:9-157`
 
 Where the selection frame and its handles are, and which handle a point hits. Pure functions, document units.
 
@@ -3317,6 +3317,7 @@ Where the selection frame and its handles are, and which handle a point hits. Pu
 
 - `public double RotateHandleDistance` - How far the rotate handle is from the top edge, in screen pixels.
 - `public double GrabSize` - The size of the area that grabs a handle with a mouse or a pen, in screen pixels.
+- `public double TouchHandleSize` - The size of the node squares of the tablet layout, as SelectionHandleSize of the theme draws them.
 - `public double TouchGrabSize` - The size of the area that grabs a handle with a finger, in screen pixels. The tablet layout can set its own through the theme.
 - `public SelectionFrame? FrameOf(IReadOnlyList<Shape> shapes)` - The frame of the shapes, or null for none.
 - `public (int X, int Y) Direction(HandleType handle)` - The direction of a handle from the frame center in frame units: (-1, -1) is the top left corner.

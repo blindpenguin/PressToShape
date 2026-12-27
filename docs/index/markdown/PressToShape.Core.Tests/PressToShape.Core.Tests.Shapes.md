@@ -373,7 +373,7 @@ _(no documentation)_
 
 **Members**
 
-- `public void SetNodeType_ToCorner_OnlyChangesTheType()` - _(no documentation)_
+- `public void SetNodeType_ToCorner_RemovesTheHandlesForASharpPoint()` - _(no documentation)_
 - `public void SetNodeType_ToSmoothWithBothHandles_TheOutDirectionWinsAndTheInHandleKeepsItsLength()` - _(no documentation)_
 - `public void SetNodeType_ToSymmetricWithBothHandles_TheInHandleGetsTheOutLength()` - _(no documentation)_
 - `public void SetNodeType_NodeWithOnlyAnInHandle_TheOutHandleFollowsIt()` - _(no documentation)_

@@ -1,0 +1,16 @@
+{"SchemaVersion":3,"Id":"X:src/PressToShape.App/Styles/Icons.axaml","Project":"PressToShape.App","File":"src/PressToShape.App/Styles/Icons.axaml","Root":"ResourceDictionary","Namespaces":{"(default)":"https://github.com/avaloniaui","x":"http://schemas.microsoft.com/winfx/2006/xaml"},"Findings":[],"Elements":[
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"ResourceDictionary","Line":1},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[1]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":8},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[2]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":11},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[3]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":14},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[4]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":17},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[5]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":20},
+{"Id":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StreamGeometry[6]","ParentId":"X:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary","Type":"StreamGeometry","Line":23}
+],"Bindings":[],"Resources":[
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/CornerNodeIcon","Key":"CornerNodeIcon","Type":"StreamGeometry","Line":8},
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/SmoothNodeIcon","Key":"SmoothNodeIcon","Type":"StreamGeometry","Line":11},
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/SymmetricNodeIcon","Key":"SymmetricNodeIcon","Type":"StreamGeometry","Line":14},
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/StraightSegmentIcon","Key":"StraightSegmentIcon","Type":"StreamGeometry","Line":17},
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/CurvedSegmentIcon","Key":"CurvedSegmentIcon","Type":"StreamGeometry","Line":20},
+{"Id":"R:src/PressToShape.App/Styles/Icons.axaml#/ResourceDictionary/MergeNodesIcon","Key":"MergeNodesIcon","Type":"StreamGeometry","Line":23}
+],"ResourceRefs":[],"Styles":[],"Templates":[],"Handlers":[]}

@@ -100,6 +100,10 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Ellipse.ringCenter` at line 435, 3 setters
 - style `TextBlock.ringCenterText` at line 440, 4 setters
 
+### src/PressToShape.App/Styles/Icons.axaml
+
+- 6 resources, 0 styles
+
 ### src/PressToShape.App/Styles/Theme.axaml
 
 - 184 resources, 0 styles, variants Dark, Light
@@ -195,7 +199,8 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 - 0 resources, 1 styles
 - includes `src/PressToShape.App/Styles/ColorPicker.axaml` (StyleInclude avares://PressToShape.App/Styles/ColorPicker.axaml)
-- style `Border.swatch` at line 19, 2 setters
+- includes `src/PressToShape.App/Styles/Icons.axaml` (ResourceInclude avares://PressToShape.App/Styles/Icons.axaml)
+- style `Border.swatch` at line 27, 2 setters
 
 ### src/PressToShape.App/Views/Tablet/GalleryView.axaml
 

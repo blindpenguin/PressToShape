@@ -14,6 +14,9 @@ internal static class SelectionGeometry
     /// <summary>The size of the area that grabs a handle with a mouse or a pen, in screen pixels.</summary>
     public const double GrabSize = 10;
 
+    /// <summary>The size of the node squares of the tablet layout, as <c>SelectionHandleSize</c> of the theme draws them.</summary>
+    public const double TouchHandleSize = 18;
+
     /// <summary>The size of the area that grabs a handle with a finger, in screen pixels. The tablet layout can set its own through the theme.</summary>
     public const double TouchGrabSize = 44;
 

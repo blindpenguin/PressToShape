@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -31,7 +32,7 @@ internal sealed partial class CanvasInteraction
         var scale = _state.ZoomPercent / 100;
         var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
         var paths = EditablePathsOnScreen();
-        var hit = NodeHits.Find(paths, _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: _state.ActiveTool == Tool.Node);
+        var hit = NodeHits.Find(paths, _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: _state.ActiveTool == Tool.Node, NodeGrabRadius(inputType) / scale);
 
         switch (hit.Type)
         {
@@ -89,7 +90,7 @@ internal sealed partial class CanvasInteraction
 
         var scale = _state.ZoomPercent / 100;
         var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
-        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: false);
+        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: false, NodeGrabRadius(inputType) / scale);
         return hit.Type == NodeHitType.Node ? new NodeRef(hit.ShapeId, hit.Index) : null;
     }
 
@@ -101,6 +102,19 @@ internal sealed partial class CanvasInteraction
         _state.ToggleNode(node);
     }
 
+    // How close to a node, in screen pixels, a press still means that node. The whole square that is drawn for it counts, up to its
+    // corners; the squares of the tablet are much larger than what a stylus grabs otherwise.
+    private double NodeGrabRadius(InputPointerType inputType)
+    {
+        if (inputType == InputPointerType.Touch)
+        {
+            return TouchGrabSize / 2;
+        }
+
+        var square = HandleLayout == HandleLayout.Touch ? SelectionGeometry.TouchHandleSize / 2 * Math.Sqrt(2) : 0;
+        return Math.Max(SelectionGeometry.GrabSize / 2, square);
+    }
+
     private bool IsNodeTool => _state.ActiveTool is Tool.DirectSelect or Tool.Node;
 
     // A double click or double tap on a node with the Node tool: a corner becomes smooth, a smooth or symmetric node becomes a corner, as if
@@ -109,7 +123,7 @@ internal sealed partial class CanvasInteraction
     {
         var scale = _state.ZoomPercent / 100;
         var grab = inputType == InputPointerType.Touch ? TouchGrabSize : SelectionGeometry.GrabSize;
-        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: false);
+        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, grab / 2 / scale, includeSegments: false, NodeGrabRadius(inputType) / scale);
         if (hit.Type != NodeHitType.Node
             || _state.Document.FindShape(hit.ShapeId)?.Shape is not { } shape
             || EditablePath.For(shape) is not { } path)
@@ -133,7 +147,7 @@ internal sealed partial class CanvasInteraction
         }
 
         var scale = _state.ZoomPercent / 100;
-        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, SelectionGeometry.GrabSize / 2 / scale, includeSegments: _state.ActiveTool == Tool.Node);
+        var hit = NodeHits.Find(EditablePathsOnScreen(), _state.SelectedNodes, x, y, SelectionGeometry.GrabSize / 2 / scale, includeSegments: _state.ActiveTool == Tool.Node, NodeGrabRadius(InputPointerType.Mouse) / scale);
         return hit.Type != NodeHitType.None;
     }
 
