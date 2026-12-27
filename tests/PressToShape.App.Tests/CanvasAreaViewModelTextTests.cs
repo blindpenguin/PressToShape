@@ -195,4 +195,30 @@ public class CanvasAreaViewModelTextTests
 
         Assert.True(double.IsNaN(canvas.EditedTextLineHeight));
     }
+
+    // The soft keyboard makes the canvas area of the tablet lower: the view follows, so the text being typed stays visible.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void LowerViewport_WhileTextIsEdited_KeepsTheTextVisibleOnTheTablet(bool tablet)
+    {
+        var state = new EditorState { ActiveTool = Tool.Text };
+        var layout = tablet ? HandleLayout.Touch : HandleLayout.Desktop;
+        var canvas = new CanvasAreaViewModel(state, textMeasurer: Measurer, handleLayout: layout) { ViewportWidth = 1200, ViewportHeight = 800 };
+        Click(canvas, 100, 700);
+        canvas.EditedText = "Hello";
+        var originBefore = canvas.OriginY;
+
+        canvas.ViewportHeight = 300;
+
+        var top = canvas.OriginY + 700 * canvas.ZoomPercent / 100;
+        if (tablet)
+        {
+            Assert.InRange(top, 0, 290);
+        }
+        else
+        {
+            Assert.Equal(originBefore - 250, canvas.OriginY, 6);
+        }
+    }
 }

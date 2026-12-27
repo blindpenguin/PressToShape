@@ -878,6 +878,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     partial void OnViewportHeightChanged(double value)
     {
         _state.SetViewport(ViewportWidth, value);
+        KeepEditedTextVisible();
         OnPropertyChanged(nameof(OriginY));
         NotifyOverlayChanged();
         NotifyScrollChanged();
@@ -1053,6 +1054,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             case nameof(EditorState.TextEdit):
                 OnPropertyChanged(nameof(HiddenShapeId));
+                KeepEditedTextVisible();
                 NotifyEditedTextChanged();
                 Bar?.Refresh();
                 break;

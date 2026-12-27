@@ -54,10 +54,10 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public IRelayCommand CommitTextEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEdit.
 - `public PenQuestion? PenQuestion { get; set; }` - Asks at the first pen touch. Without one the question is never asked.
 - `public ICanvasPressGuard? PressGuard { get; set; }` - May use up a press before the tool gets it. Without one every press reaches the tool.
+- `public Guid? EditedTextId { get; }` - The id of the text that is being edited, or null.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
 - `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public bool PenOnly { get; }` - Whether fingers leave the drawing alone.
-- `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
@@ -65,6 +65,7 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public bool ClaimsPress { get; }` - Whether a press now would be used up by PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.PressGuard. The view asks before it takes the focus: taking it ends the typing of a text, which changes the drawing. A pick from the canvas is never claimed.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
+- `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
 - `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
 - `public IReadOnlyList<ScreenRulerGuide> ScreenGuides { get; }` - The ruler guides in screen pixels. Empty while the guides are hidden.
@@ -73,8 +74,8 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public IReadOnlyList<ScreenSmartMarker> ScreenMarkers { get; }` - The markers and labels of the smart guides for the current drag, in screen pixels.
 - `public ScreenShape? EditedTextShape { get; }` - The text that is being edited, in screen space with its font and its draft content, or null when none is.
 - `public CanvasAreaViewModel(EditorState state, SelectionEditor? editor = null, TimeProvider? time = null, RingMenuViewModel? ring = null, ILocalizer? localizer = null, ITextMeasurer? textMeasurer = null, GeneratorEditor? generators = null, GeneratorBarPreferences? bar = null, SimplifySession? simplify = null, HandleLayout handleLayout = Desktop)` - _(no documentation)_
-- `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
 - `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush. Does nothing with another tool or during a drag.
+- `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
 - `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.

@@ -1,3 +1,4 @@
+using System;
 using CommunityToolkit.Mvvm.Input;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
@@ -9,6 +10,9 @@ internal sealed partial class CanvasAreaViewModel
 {
     /// <summary>Whether a text is being edited on the canvas.</summary>
     public bool IsEditingText => _state.TextEdit is not null;
+
+    /// <summary>The id of the text that is being edited, or <c>null</c>.</summary>
+    public Guid? EditedTextId => _state.TextEdit?.TextId;
 
     /// <summary>
     /// The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change
@@ -52,6 +56,27 @@ internal sealed partial class CanvasAreaViewModel
     /// <summary>Ends the editing of the text: the result goes into the document as one step. Does nothing when no text is edited.</summary>
     [RelayCommand]
     private void CommitTextEdit() => _interaction.CommitTextEdit();
+
+    // The room left between the edited text and the lower edge of the canvas area, in screen pixels.
+    private const double EditedTextMargin = 24;
+
+    // On the tablet the soft keyboard takes the lower half of the screen and the canvas area gets lower. The view then moves up far
+    // enough to show the text being typed (R8.3 of text-tool).
+    private void KeepEditedTextVisible()
+    {
+        if (_interaction.HandleLayout != HandleLayout.Touch || _state.TextEdit is not { } session || ViewportHeight <= 0)
+        {
+            return;
+        }
+
+        var box = session.Text.RotatedBounds;
+        var height = TextMeasurer is { } measurer ? Math.Max(box.Height, measurer.Layout(session.Text).Height) : box.Height;
+        var hidden = OriginY + (box.Y + height) * ZoomPercent / 100 - (ViewportHeight - EditedTextMargin);
+        if (hidden > 0)
+        {
+            _state.PanBy(0, -hidden);
+        }
+    }
 
     private void NotifyEditedTextChanged()
     {

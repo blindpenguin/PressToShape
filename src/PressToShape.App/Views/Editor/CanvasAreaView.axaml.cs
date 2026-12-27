@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using Avalonia;
@@ -15,6 +16,7 @@ public partial class CanvasAreaView : UserControl
 {
     // The button that started the current pointer interaction. Further presses while it lasts are ignored.
     private MouseButton? _activeButton;
+    private Guid? _editedTextAtPress;
 
     // The fingers that are down on the viewport. Each finger is its own pointer with its own capture.
     private readonly HashSet<int> _touches = [];
@@ -93,6 +95,8 @@ public partial class CanvasAreaView : UserControl
 
     private void OnViewportPointerPressed(object? sender, PointerPressedEventArgs e)
     {
+        _editedTextAtPress = (DataContext as CanvasAreaViewModel)?.EditedTextId;
+
         if (DataContext is CanvasAreaViewModel touchViewModel && e.Pointer.Type == PointerType.Touch)
         {
             // Focus makes the Delete key reach this panel. The view model decides what one or two fingers do.
@@ -266,6 +270,7 @@ public partial class CanvasAreaView : UserControl
                 touchViewModel.TouchReleased(e.Pointer.Id, touchPosition.X, touchPosition.Y);
                 e.Pointer.Capture(null);
                 e.Handled = true;
+                FocusTextOpenedSincePress(touchViewModel);
             }
 
             return;
@@ -281,6 +286,17 @@ public partial class CanvasAreaView : UserControl
         viewModel.PointerReleased(position.X, position.Y, e.KeyModifiers.HasFlag(KeyModifiers.Shift), e.KeyModifiers.HasFlag(KeyModifiers.Alt), e.KeyModifiers.HasFlag(KeyModifiers.Control));
         e.Pointer.Capture(null);
         e.Handled = true;
+        FocusTextOpenedSincePress(viewModel);
+    }
+
+    // A pen or a finger gives the canvas the focus when it is lifted. That takes the focus from the editor of a text that the press
+    // opened, which would end the editing at once: the editor takes it back.
+    private void FocusTextOpenedSincePress(CanvasAreaViewModel viewModel)
+    {
+        if (viewModel.EditedTextId is { } id && id != _editedTextAtPress)
+        {
+            TextEditor.Box.Focus();
+        }
     }
 
     // Also called after a normal release, where the drag has ended already and Cancel does nothing.

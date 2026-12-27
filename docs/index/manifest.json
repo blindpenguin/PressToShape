@@ -12,15 +12,15 @@
     {
       "Name": "PressToShape.App",
       "Path": "src/PressToShape.App/PressToShape.App.csproj",
-      "SymbolCount": 8000,
-      "RelationshipCount": 31473,
+      "SymbolCount": 8005,
+      "RelationshipCount": 31508,
       "XamlFileCount": 59
     },
     {
       "Name": "PressToShape.App.Tests",
       "Path": "tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj",
-      "SymbolCount": 6659,
-      "RelationshipCount": 59087,
+      "SymbolCount": 6662,
+      "RelationshipCount": 59135,
       "XamlFileCount": 0
     },
     {
@@ -73,7 +73,7 @@
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 19982,
-  "RelationshipCount": 120142,
+  "SymbolCount": 19990,
+  "RelationshipCount": 120225,
   "Warnings": []
 }

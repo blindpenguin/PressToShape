@@ -742,7 +742,7 @@ _(no documentation)_
 
 `public class CanvasAreaViewModelTextTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelTextTests.cs:12-198`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelTextTests.cs:12-224`
 
 _(no documentation)_
 
@@ -760,6 +760,7 @@ _(no documentation)_
 - `public void ZoomChange_UpdatesTheScreenShapeOfTheEditedText()` - _(no documentation)_
 - `public void EditingAnExistingText_ShowsItsContentAndHidesItOnTheCanvas()` - _(no documentation)_
 - `public void WithoutAMeasurer_TheLineHeightIsLeftToTheEditor()` - _(no documentation)_
+- `public void LowerViewport_WhileTextIsEdited_KeepsTheTextVisibleOnTheTablet(bool tablet)` - _(no documentation)_
 
 ## CanvasAreaViewModelTouchTests (class)
 
@@ -808,6 +809,18 @@ _(no documentation)_
 - `public void Guides_ReachTheControl()` - _(no documentation)_
 - `public void Desktop_ShowsTheRulersByDefault()` - _(no documentation)_
 - `public void Tablet_HidesTheRulersByDefault_AndShowsThemWhenTheSettingSaysSo()` - _(no documentation)_
+
+## CanvasAreaViewTextFocusTests (class)
+
+`public class CanvasAreaViewTextFocusTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewTextFocusTests.cs:18-46`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Release_AfterAPressThatOpenedAText_KeepsItOpenAndFocused()` - _(no documentation)_
 
 ## CanvasInteractionBrushExtendTests (class)
 
