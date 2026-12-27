@@ -24,15 +24,15 @@ public class PathNodeEditingTypeTests
     }
 
     [Fact]
-    public void SetNodeType_ToCorner_OnlyChangesTheType()
+    public void SetNodeType_ToCorner_RemovesTheHandlesForASharpPoint()
     {
         var path = Around(WithHandles(NodeType.Symmetric));
 
         var result = Middle(PathNodeEditing.SetNodeType(path, [1], NodeType.Corner));
 
         Assert.Equal(NodeType.Corner, result.Type);
-        Assert.Equal((80, 90), (result.InX!.Value, result.InY!.Value));
-        Assert.Equal((140, 100), (result.OutX!.Value, result.OutY!.Value));
+        Assert.False(result.HasIn);
+        Assert.False(result.HasOut);
     }
 
     [Fact]

@@ -109,6 +109,7 @@ Choose **Node / Curve** (`N`) or **Direct Select** (`A`) and click a path. Its n
 ![The Node / Curve tool on a path, with the Node section in the Properties panel](images/drawing-nodes.png)
 
 - Drag a node or a handle. `Alt`+drag moves one handle on its own and makes the node a corner.
+- **Corner** removes the handles of the node, which makes a sharp point. **Smooth** and **Symmetric** give it handles on one line. Double-clicking a node switches between corner and smooth.
 - Drag a segment with **Node / Curve** to bend it.
 - Choose **Corner**, **Smooth** or **Symmetric** for the selected nodes. A double-click on a node switches between corner and smooth.
 - Press `Delete` to remove the selected nodes.

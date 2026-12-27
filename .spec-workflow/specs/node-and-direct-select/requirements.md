@@ -78,7 +78,7 @@ Make the Direct Select and Node / Curve tools work. They edit the nodes of paths
 #### Acceptance Criteria
 
 1. WHEN the Node tool is active and at least one node is selected THEN the Node section of the properties SHALL show buttons for Corner, Smooth and Symmetric, and the buttons SHALL show the type of the selected nodes (none marked when they differ).
-2. WHEN the user presses Corner THEN the type of the selected nodes SHALL become corner and their handles SHALL stay as they are.
+2. WHEN the user presses Corner THEN the type of the selected nodes SHALL become corner and their handles SHALL be removed, so the point is sharp. (Changed 2026-12-27 at the owner's request; before, the handles stayed. `Alt`-drag (R4.4) still unlinks a handle and keeps both.)
 3. WHEN the user presses Smooth THEN each selected node SHALL become smooth: the direction of its out handle wins and the in handle turns to the opposite side with its own length. IF the node has no handle THEN the system SHALL create handles on the line between its neighbors, each one third of the distance to the neighbor on its side. IF the node is an end node THEN only the handle toward its one neighbor SHALL be created, and the node SHALL have the type of the button.
 4. WHEN the user presses Symmetric THEN each selected node SHALL become symmetric: as for smooth, and the in handle gets the length of the out handle.
 5. WHEN the user double-clicks or double-taps a node with the Node tool THEN a corner node SHALL become smooth, and a smooth or symmetric node SHALL become a corner, as if the matching button had been pressed.

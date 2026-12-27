@@ -8,7 +8,7 @@ namespace PressToShape.Core.Shapes;
 public static partial class PathNodeEditing
 {
     /// <summary>
-    /// Gives the nodes the type. A corner only changes the type, the handles stay. A smooth or symmetric node first needs its handles on
+    /// Gives the nodes the type. A corner loses its handles, so the point is sharp. A smooth or symmetric node first needs its handles on
     /// one line on opposite sides: if it has an out handle, the direction of that handle wins and the in handle turns to the opposite side
     /// (with its own length for smooth, with the length of the out handle for symmetric), and if it only has an in handle the out handle
     /// follows it in the same way. A node without handles gets handles on the line from its previous to its next neighbor, a third of
@@ -38,7 +38,7 @@ public static partial class PathNodeEditing
             var (subPath, local) = path.Locate(index);
             var before = original[subPath];
             buffer.Nodes(subPath)[local] = type == NodeType.Corner
-                ? WithType(before.Nodes[local], NodeType.Corner)
+                ? new DocumentNode(before.Nodes[local].X, before.Nodes[local].Y, type: NodeType.Corner)
                 : Aligned(before.Nodes, local, before.IsClosed, type);
         }
 
