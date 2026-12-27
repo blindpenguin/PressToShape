@@ -51,7 +51,7 @@ public class MainActivity : AvaloniaMainActivity
         }
 
         // An intent is handled once: not again when the activity is created anew, or started from the list of recent apps.
-        if (savedInstanceState is null && Intent is { } intent && !intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory))
+        if (savedInstanceState is null && Intent is { } intent && !intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory) && !IsReplayedView(intent))
         {
             Receive(intent);
         }
@@ -65,6 +65,11 @@ public class MainActivity : AvaloniaMainActivity
             Receive(intent);
         }
     }
+
+    // Some devices start the app again after an update with the request the task began with. The permission to read the file is gone
+    // then, which a real "Open with" always brings along.
+    private static bool IsReplayedView(Intent intent) =>
+        intent.Action == Intent.ActionView && !intent.Flags.HasFlag(ActivityFlags.GrantReadUriPermission);
 
     // The share sheet of Android, with the text as it is.
     private bool Share(string text)

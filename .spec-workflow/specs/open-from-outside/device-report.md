@@ -27,3 +27,6 @@ The file was opened by a `VIEW` intent with type `application/octet-stream`, sen
 - Double-click, menu entry and icon in the owner's own desktop session.
 - "Open with" chosen by hand in a file app on the tablet.
 - Windows.
+
+## Found later (2026-12-27)
+- After installing an update, the tablet started the app again with the "Open with" request the task had begun with, and an error said the file could not be read. The activity now ignores such a request when it starts without the permission to read the file. Checked: the next starts after an update show no error. Not checked since the change: a real "Open with" from a file app.
