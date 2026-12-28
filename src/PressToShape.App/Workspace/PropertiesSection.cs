@@ -33,4 +33,7 @@ internal enum PropertiesSection
 
     /// <summary>The size of the eraser.</summary>
     Eraser = 2048,
+
+    /// <summary>The gap of the knife.</summary>
+    Knife = 4096,
 }

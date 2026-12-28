@@ -7,7 +7,7 @@ using PressToShape.Core.Shapes;
 namespace PressToShape.Core.Cutting;
 
 /// <summary>
-/// Cuts an outline along its center: the eraser removes the stretches under its tip, the knife breaks it where it crosses and the
+/// Cuts an outline along its center: the eraser removes the stretches under its tip, the knife breaks it where it crosses, leaving out its gap there, and the
 /// scissors at the point. A closed line broken once opens there.
 /// </summary>
 internal static class LineCut
@@ -41,7 +41,8 @@ internal static class LineCut
         // The ends of an open line cannot be broken.
         if (!subPath.IsClosed && tool.Type != CutType.Erase)
         {
-            removed = removed.Where(cut => cut.From >= MinLength && cut.From <= total - MinLength).ToList();
+            // A stretch the knife's gap widened counts by its middle, where the crossing is.
+            removed = removed.Where(cut => (cut.From + cut.To) / 2 is var at && at >= MinLength && at <= total - MinLength).ToList();
         }
 
         if (removed.Count == 0)
@@ -169,7 +170,7 @@ internal static class LineCut
                         if (t >= 0 && t < 1 && u >= 0 && u < 1)
                         {
                             var at = LengthOf(lengths, i, (k - 1 + t) / steps);
-                            result.Add((at, at));
+                            result.Add((at - (tool.Gap / 2), at + (tool.Gap / 2)));
                         }
                     }
                 }

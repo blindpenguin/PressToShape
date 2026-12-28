@@ -10,7 +10,7 @@ using PressToShape.Core.Shapes;
 namespace PressToShape.Core.Cutting;
 
 /// <summary>Applies a <see cref="CutTool"/> to the shapes of a document.</summary>
-public static class CutOperations
+public static partial class CutOperations
 {
     /// <summary>
     /// The document after the cut. The eraser and the knife take the selected objects (with the members of a selected group), or, without
@@ -64,7 +64,7 @@ public static class CutOperations
         }
     }
 
-    private sealed class Run(CutTool tool, HashSet<Guid> selected, Func<Guid> newId, CancellationToken cancellationToken)
+    private sealed partial class Run(CutTool tool, HashSet<Guid> selected, Func<Guid> newId, CancellationToken cancellationToken)
     {
         // Set by the scissors once they met an outline, or something in front of the outlines.
         private bool _isDone;
@@ -199,6 +199,7 @@ public static class CutOperations
 
             var objects = cutter.Type != CutType.Break && path.Appearance.Fill is not null
                 ? AreaCut.Cut(turned, cutter, cancellationToken)
+                : cutter.Gap > 0 ? Framed(turned, cutter)
                 : Lines(turned, cutter);
             if (objects is null)
             {

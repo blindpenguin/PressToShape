@@ -449,11 +449,12 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal CollapsibleSection TextSection` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection BrushSection` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection EraserSection` _(generated)_ - _(no documentation)_
+- `internal CollapsibleSection KnifeSection` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection SketchSection` _(generated)_ - _(no documentation)_
 - `internal Button SketchSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView SketchPicker` _(generated)_ - _(no documentation)_
-- `internal CollapsibleSection AppearanceSection` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
+- `internal CollapsibleSection AppearanceSection` _(generated)_ - _(no documentation)_
 - `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
@@ -462,8 +463,8 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 - `internal ItemsControl PaletteStrip` _(generated)_ - _(no documentation)_
 - `internal Slider OpacitySlider` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection NodeSection` _(generated)_ - _(no documentation)_
-- `internal Button MaskButton` _(generated)_ - _(no documentation)_
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `internal Button MaskButton` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## RecoveryView (class)

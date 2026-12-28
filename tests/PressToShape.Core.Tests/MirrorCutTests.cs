@@ -91,4 +91,13 @@ public class MirrorCutTests
         Assert.Null(Group(result).Mask);
         Assert.Single(Group(result).Children);
     }
+
+    [Fact]
+    public void Apply_KnifeWithGapOverTheCopy_LeavesTheGapInTheSource()
+    {
+        var result = CutOperations.Apply(With(Mirror(Box(20))), CutTool.Slice([(150, -10), (150, 50)], 10), [], Guid.NewGuid);
+
+        var widths = Group(result).Children.Select(piece => Math.Round(piece.Width));
+        Assert.Equal([5, 25], widths.Order());
+    }
 }

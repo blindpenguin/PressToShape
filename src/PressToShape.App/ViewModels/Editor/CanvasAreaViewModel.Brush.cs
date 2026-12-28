@@ -62,13 +62,13 @@ internal partial class CanvasAreaViewModel
     }
 
     /// <summary>
-    /// The <c>[</c> and <c>]</c> keys: a narrower or wider brush or eraser. Does nothing with another
+    /// The <c>[</c> and <c>]</c> keys: a narrower or wider brush, eraser or knife gap. Does nothing with another
     /// tool or during a drag.
     /// </summary>
     /// <returns>Whether the key was for one of them.</returns>
     public bool StepBrushWidth(bool wider)
     {
-        if (_state.ActiveTool is not (Tool.Brush or Tool.Eraser) || _state.IsDragInProgress)
+        if (_state.ActiveTool is not (Tool.Brush or Tool.Eraser or Tool.Knife) || _state.IsDragInProgress)
         {
             return false;
         }
@@ -76,6 +76,14 @@ internal partial class CanvasAreaViewModel
         if (_state.ActiveTool == Tool.Eraser)
         {
             _state.Cut.EraserWidth = BrushPreferences.Step(_state.Cut.EraserWidth, wider, CutPreferences.MaxWidth);
+            return true;
+        }
+
+        if (_state.ActiveTool == Tool.Knife)
+        {
+            // The gap goes down to none, which the widths of a brush do not.
+            var gap = _state.Cut.KnifeGap;
+            _state.Cut.KnifeGap = wider || gap > 1 ? BrushPreferences.Step(gap, wider, CutPreferences.MaxGap) : 0;
             return true;
         }
 

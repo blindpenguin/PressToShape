@@ -6,7 +6,7 @@ Project: PressToShape.Core
 
 `internal partial static class AreaCut`
 
-Source: `src/PressToShape.Core/Cutting/AreaCut.Knife.cs:11-165`
+Source: `src/PressToShape.Core/Cutting/AreaCut.Knife.cs:11-192`
 
 Cuts the area of a filled path. Its sub-paths are grouped into parts, each an outline with its holes and whatever overlaps it. Only the parts the tool reaches are cut, the others keep their nodes.
 
@@ -16,9 +16,9 @@ Cuts the area of a filled path. Its sub-paths are grouped into parts, each an ou
 
 ## CutOperations (class)
 
-`public static class CutOperations`
+`public partial static class CutOperations`
 
-Source: `src/PressToShape.Core/Cutting/CutOperations.cs:13-338`
+Source: `src/PressToShape.Core/Cutting/CutOperations.Frames.cs:8-43`
 
 Applies a PressToShape.Core.Cutting.CutTool to the shapes of a document.
 
@@ -77,7 +77,7 @@ A type of object that is not cut.
 
 `public sealed record CutTool : IEquatable<CutTool>`
 
-Source: `src/PressToShape.Core/Cutting/CutTool.cs:12-71`
+Source: `src/PressToShape.Core/Cutting/CutTool.cs:12-77`
 
 What a cut is made with, in document units. Immutable by convention: the lists are not changed.
 
@@ -86,9 +86,10 @@ What a cut is made with, in document units. Immutable by convention: the lists a
 - `public CutType Type { get; }` - _(no documentation)_
 - `public IReadOnlyList<IReadOnlyList<(double X, double Y)>> Lines { get; }` - The trails of the eraser or the lines of the knife. For the scissors each line is one point.
 - `public double Radius { get; }` - The radius of the eraser tip, or how far from an outline the scissors still take it. Zero for the knife.
+- `public double Gap { get; }` - How wide the strip is that the knife removes. Zero for a cut without a gap and for the other tools.
 - `public CutTool Erase(IReadOnlyList<(double X, double Y)> trail, double radius)` - A round eraser dragged along the trail. A trail of one point is a tap.
-- `public CutTool Slice(IReadOnlyList<(double X, double Y)> line)` - A knife drawn along the line.
-- `public CutTool SmoothSlice(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize)` - A knife drawn freehand, smoothed as a brush stroke is.
+- `public CutTool Slice(IReadOnlyList<(double X, double Y)> line, double gap = 0)` - A knife drawn along the line.
+- `public CutTool SmoothSlice(IReadOnlyList<BrushSample> samples, double smoothing, double pixelSize, double gap = 0)` - A knife drawn freehand, smoothed as a brush stroke is.
 - `public CutTool Break((double X, double Y) point, double tolerance)` - The scissors at a point.
 - `internal CutTool With(IReadOnlyList<IReadOnlyList<(double X, double Y)>> lines)` - The same tool along other lines, as for the sources of a mirror.
 - `internal IEnumerable<(double X, double Y)> Points { get; }` - _(no documentation)_
@@ -101,7 +102,7 @@ What a cut is made with, in document units. Immutable by convention: the lists a
 
 `public enum CutType`
 
-Source: `src/PressToShape.Core/Cutting/CutTool.cs:74-84`
+Source: `src/PressToShape.Core/Cutting/CutTool.cs:80-90`
 
 The type of a cut.
 
@@ -127,9 +128,9 @@ Keeps the colors of a gradient where they are when its shape gets another box.
 
 `internal static class LineCut`
 
-Source: `src/PressToShape.Core/Cutting/LineCut.cs:13-275`
+Source: `src/PressToShape.Core/Cutting/LineCut.cs:13-276`
 
-Cuts an outline along its center: the eraser removes the stretches under its tip, the knife breaks it where it crosses and the scissors at the point. A closed line broken once opens there.
+Cuts an outline along its center: the eraser removes the stretches under its tip, the knife breaks it where it crosses, leaving out its gap there, and the scissors at the point. A closed line broken once opens there.
 
 **Members**
 

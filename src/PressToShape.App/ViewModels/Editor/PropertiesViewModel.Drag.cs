@@ -14,6 +14,7 @@ internal enum SliderTargetType
     BrushSmoothing,
     SketchSize,
     EraserSize,
+    KnifeGap,
 }
 
 /// <summary>
@@ -113,6 +114,9 @@ internal sealed partial class PropertiesViewModel
                 break;
             case SliderTargetType.EraserSize:
                 _state.Cut.EraserWidth = value;
+                break;
+            case SliderTargetType.KnifeGap:
+                _state.Cut.KnifeGap = value;
                 break;
             case SliderTargetType.SketchSize:
                 SetSketchSize(value);

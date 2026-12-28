@@ -6,7 +6,7 @@ Project: PressToShape.Core.Tests
 
 `public class AreaCutTests`
 
-Source: `tests/PressToShape.Core.Tests/AreaCutTests.cs:10-116`
+Source: `tests/PressToShape.Core.Tests/AreaCutTests.cs:10-161`
 
 _(no documentation)_
 
@@ -23,6 +23,11 @@ _(no documentation)_
 - `public void Cut_KnifeThroughOneSideOfARing_OpensIt()` - _(no documentation)_
 - `public void Cut_OpenFilledPath_HasNoOutlineOnTheClosingSide()` - _(no documentation)_
 - `public void Cut_OpenFilledPathWithoutStroke_StaysClosed()` - _(no documentation)_
+- `public void Cut_KnifeWithGap_LeavesTheGapBetweenTheEdges()` - _(no documentation)_
+- `public void Cut_KnifeWithGapAtAnAngle_LeavesNoSliver(double rise)` - _(no documentation)_
+- `public void Cut_KnifeWithGapAlongACurve_SplitsInTwo()` - _(no documentation)_
+- `public void Cut_KnifeWithGapNotAcross_DoesNotReach()` - _(no documentation)_
+- `public void Cut_KnifeWithGapWiderThanThePiece_DropsThePiece()` - _(no documentation)_
 
 ## ClipGroupModelTests (class)
 
@@ -98,7 +103,7 @@ _(no documentation)_
 
 `public class CutOperationsTests`
 
-Source: `tests/PressToShape.Core.Tests/CutOperationsTests.cs:11-160`
+Source: `tests/PressToShape.Core.Tests/CutOperationsTests.cs:11-222`
 
 _(no documentation)_
 
@@ -117,6 +122,12 @@ _(no documentation)_
 - `public void Apply_ScissorsOnAnOpenLine_GiveTwoObjects()` - _(no documentation)_
 - `public void Apply_Scissors_TakeOnlyTheTopmostOutline()` - _(no documentation)_
 - `public void Apply_ScissorsOnALockedOutline_ChangeNothing()` - _(no documentation)_
+- `public void Apply_KnifeWithGapOnAFrame_GivesTwoClosedFrames()` - _(no documentation)_
+- `public void Apply_KnifeWithoutGapOnAFrame_OnlyBreaksTheOutline()` - _(no documentation)_
+- `public void Apply_KnifeWithGapNotAcrossAFrame_ChangesNothing()` - _(no documentation)_
+- `public void Apply_KnifeWithGapOnAFrameWithAHole_JoinsTheHoleToTheFrames()` - _(no documentation)_
+- `public void Apply_KnifeWithGapOnAFrameOfVariableWidth_KeepsTheWidths()` - _(no documentation)_
+- `public void Apply_KnifeWithGapOnClosedAndOpenSubPaths_CutsEachItsWay()` - _(no documentation)_
 
 ## CutShapes (class)
 
@@ -300,7 +311,7 @@ _(no documentation)_
 
 `public class LineCutTests`
 
-Source: `tests/PressToShape.Core.Tests/LineCutTests.cs:9-82`
+Source: `tests/PressToShape.Core.Tests/LineCutTests.cs:9-114`
 
 _(no documentation)_
 
@@ -310,6 +321,10 @@ _(no documentation)_
 - `public void Cut_EraserBeside_DoesNotReach()` - _(no documentation)_
 - `public void Cut_EraserOverAll_LeavesNothing()` - _(no documentation)_
 - `public void Cut_KnifeTwice_GivesThreeLines()` - _(no documentation)_
+- `public void Cut_KnifeWithGap_RemovesAStretchAsLongAsTheGap()` - _(no documentation)_
+- `public void Cut_KnifeGapsOverlapping_Merge()` - _(no documentation)_
+- `public void Cut_KnifeGapNearAnEnd_ShortensTheLine()` - _(no documentation)_
+- `public void Cut_KnifeGapLongerThanTheLine_LeavesNothing()` - _(no documentation)_
 - `public void Cut_BreakAtAnEnd_DoesNothing(double x)` - _(no documentation)_
 - `public void Cut_BreakClosed_OpensThere()` - _(no documentation)_
 - `public void Cut_ClosedCutTwice_JoinsOverTheStart()` - _(no documentation)_
@@ -458,7 +473,7 @@ _(no documentation)_
 
 `public class MirrorCutTests`
 
-Source: `tests/PressToShape.Core.Tests/MirrorCutTests.cs:13-94`
+Source: `tests/PressToShape.Core.Tests/MirrorCutTests.cs:13-103`
 
 _(no documentation)_
 
@@ -470,6 +485,7 @@ _(no documentation)_
 - `public void Apply_MaskNotSelected_IsLeftAlone()` - _(no documentation)_
 - `public void Apply_MaskSelected_IsCutAndStaysOneObject()` - _(no documentation)_
 - `public void Apply_MaskErased_ReleasesTheContent()` - _(no documentation)_
+- `public void Apply_KnifeWithGapOverTheCopy_LeavesTheGapInTheSource()` - _(no documentation)_
 
 ## ObjectNumberFieldTests (class)
 

@@ -181,12 +181,14 @@ Three tools take shapes apart. They work on ordinary layers; a sketch layer has 
 
 **Knife.** Draw across a shape, from outside to outside; a cut that stops inside changes nothing. Hold `Shift` for a straight cut.
 
+**Knife gap.** Set **Gap** under **Knife** in the Properties panel (on the tablet in the bar over the canvas), or change it with `[` and `]`, to cut the pieces apart, for example into comic panels or tiles. While you drag you see the strip that will be removed. The gap is the distance between the edges of the pieces, so thick outlines make the visible space narrower. A shape with only an outline, such as an empty frame, becomes separate closed frames; an open line loses a part as long as the gap. Set the gap to 0 to cut without one.
+
 **Scissors.** Click the outline of a shape. A closed shape opens at that point, an open line becomes two objects.
 
 With objects selected, the eraser and the knife cut only those, and the pieces stay selected. Without a selection they cut everything they cross. Hidden and locked objects are never cut.
 
 - Each separate piece is its own object with the same colors, line style and place in the stacking order.
-- A shape without fill is cut along its line only.
+- A shape without fill is cut along its line only, except by a knife with a gap (see above).
 - A rectangle or ellipse becomes a path when it is cut.
 - Members of groups and the sources of [mirrors](mirrors.md) are cut where you see them. A [mask](masks.md) shape is cut only when you select it, and stays one object.
 - Text, pictures, live shapes and generators are not cut; a message names them. Turn them into shapes first.

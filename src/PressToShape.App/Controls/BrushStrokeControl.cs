@@ -268,7 +268,7 @@ internal sealed class BrushStrokeControl : Control
         return copies;
     }
 
-    // The eraser shows the area it covers, the knife a thin line with the colors of the ring.
+    // The eraser shows the area it covers, the knife a thin line with the colors of the ring, on the strip of its gap if it has one.
     private void DrawTrail(DrawingContext context)
     {
         if (Trail is not { Points.Count: > 0 } trail)
@@ -294,9 +294,11 @@ internal sealed class BrushStrokeControl : Control
 
         if (trail.Width > 0)
         {
-            context.DrawGeometry(null, new Pen(EraserTrailBrush, trail.Width * scale, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), geometry);
+            var cap = trail.IsStrip ? PenLineCap.Flat : PenLineCap.Round;
+            context.DrawGeometry(null, new Pen(EraserTrailBrush, trail.Width * scale, lineCap: cap, lineJoin: PenLineJoin.Round), geometry);
         }
-        else if (RingBrush is { } brush && RingHaloBrush is { } halo)
+
+        if ((trail.Width <= 0 || trail.IsStrip) && RingBrush is { } brush && RingHaloBrush is { } halo)
         {
             context.DrawGeometry(null, new Pen(halo, RingThickness * 3), geometry);
             context.DrawGeometry(null, new Pen(brush, RingThickness), geometry);

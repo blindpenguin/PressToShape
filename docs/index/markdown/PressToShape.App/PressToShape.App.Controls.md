@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class BrushStrokeControl : Control`
 
-Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-337`
+Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-339`
 
 The brush stroke being drawn, the ring at the pointer of the Brush and the ends it can carry on, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
 

@@ -7,13 +7,17 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.Core.Cutting;
 
-// The knife removes a strip too thin to see, along the stretches of its line that cross the area from outside to outside.
+// The knife removes a strip, without a gap one too thin to see, along the stretches of its line that cross the area from outside to outside.
 internal static partial class AreaCut
 {
     private const double StripWidth = 0.01;
 
     // The strip goes this far past the outline, so that it surely cuts through.
     private const double Overshoot = 0.05;
+
+    // With a gap an end is lengthened in steps of this share of half the gap, to at most this many half gaps.
+    private const double EndStep = 0.125;
+    private const double MaxEnd = 10;
 
     // Rounding must not lose a crossing exactly through a corner, and such a corner is met only once, not once per edge.
     private const double Slack = 1e-9;
@@ -22,13 +26,16 @@ internal static partial class AreaCut
     private static Outline? Strips(Outline area, CutTool tool)
     {
         var rings = area.SubPaths.Select(Flattened).ToList();
-        var stretches = tool.Lines.SelectMany(line => Crossings(line, rings, area.FillRule)).ToList();
+        var half = tool.Gap / 2;
+        var stretches = tool.Lines.SelectMany(line => Crossings(line, rings, area.FillRule))
+            .Select(stretch => Extended(stretch, half, rings, area.FillRule))
+            .ToList();
         if (stretches.Count == 0)
         {
             return null;
         }
 
-        var pieces = StrokeOutliner.Pieces([.. stretches.Select(Polyline)], Tip(StripWidth, StrokeCapType.Flat));
+        var pieces = StrokeOutliner.Pieces([.. stretches.Select(Polyline)], Tip(Math.Max(tool.Gap, StripWidth), StrokeCapType.Flat));
         return Ring(BooleanEngine.Union(pieces));
     }
 
@@ -71,7 +78,7 @@ internal static partial class AreaCut
             }
             else if (!inside && isInside && from >= 0)
             {
-                yield return Extended(points.GetRange(from, previous - from + 1));
+                yield return points.GetRange(from, previous - from + 1);
             }
 
             isInside = inside;
@@ -143,13 +150,33 @@ internal static partial class AreaCut
         return fillRule == FillRule.EvenOdd ? crossed % 2 == 1 : winding != 0;
     }
 
-    private static List<(double X, double Y)> Extended(List<(double X, double Y)> stretch)
+    // The ends go a little past the outline. A wide strip has to go on until both corners of its flat end are outside,
+    // or a sliver stays where the knife meets an edge at an angle. It never goes on into the area again.
+    private static List<(double X, double Y)> Extended(
+        List<(double X, double Y)> stretch, double half, List<List<(double X, double Y)>> rings, FillRule fillRule)
     {
-        static (double X, double Y) Past((double X, double Y) end, (double X, double Y) before)
+        (double X, double Y) Past((double X, double Y) end, (double X, double Y) before)
         {
             var (dx, dy) = (end.X - before.X, end.Y - before.Y);
             var length = PointMath.Length(dx, dy);
-            return length == 0 ? end : (end.X + (dx / length * Overshoot), end.Y + (dy / length * Overshoot));
+            if (length == 0)
+            {
+                return end;
+            }
+
+            (dx, dy) = (dx / length, dy / length);
+            (double X, double Y) At(double distance, double aside) =>
+                (end.X + (dx * distance) - (dy * aside), end.Y + (dy * distance) + (dx * aside));
+
+            var reach = Overshoot;
+            while (half > 0 && reach < half * MaxEnd
+                && (IsInside(At(reach, half), rings, fillRule) || IsInside(At(reach, -half), rings, fillRule))
+                && !IsInside(At(reach + (half * EndStep), 0), rings, fillRule))
+            {
+                reach += half * EndStep;
+            }
+
+            return At(reach, 0);
         }
 
         var clean = stretch.Where((point, i) => i == 0 || point != stretch[i - 1]).ToList();

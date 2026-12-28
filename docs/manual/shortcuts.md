@@ -84,7 +84,7 @@ Pencil, Eraser, Color Fill and Lasso are there while a sketch layer is active; `
 | Arrow keys | Move the selection or the selected nodes; with `Shift`, ten times as far |
 | `Escape` | Cancel a drag, a crop or a floating part of a sketch, leave a group, or clear the selection |
 | `Enter` | Finish an open path with the Pen, or confirm a crop or a floating part of a sketch |
-| `[` and `]` | Make the Brush or the eraser narrower or wider |
+| `[` and `]` | Make the Brush, the eraser or the knife gap narrower or wider |
 | `Menu` key or `Shift+F10` | Open the ring menu |
 | Right-click (Select tool) | Open the ring menu |
 | Double-click on a group, live shape, generator, mirror or mask | Edit what is inside |

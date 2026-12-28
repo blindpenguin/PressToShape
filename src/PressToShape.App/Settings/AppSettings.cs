@@ -88,6 +88,9 @@ internal sealed class AppSettings
     /// <summary>The width of the eraser of vector layers, see <c>CutPreferences</c>.</summary>
     public JsonElement? EraserWidth { get; set; }
 
+    /// <summary>The gap of the knife, see <c>CutPreferences</c>.</summary>
+    public JsonElement? KnifeGap { get; set; }
+
     /// <summary>Whether a brush stroke carries on a line it starts at.</summary>
     public JsonElement? BrushExtend { get; set; }
 

@@ -113,4 +113,49 @@ public class AreaCutTests
 
         Assert.All(pieces, piece => Assert.All(piece, line => Assert.True(line.IsClosed)));
     }
+
+    [Fact]
+    public void Cut_KnifeWithGap_LeavesTheGapBetweenTheEdges()
+    {
+        var pieces = AreaCut.Cut(Box, CutTool.Slice([(-10, 30), (110, 30)], 10), CancellationToken.None)!;
+
+        Assert.Equal([2500, 6500], pieces.Select(Area).Select(area => System.Math.Round(area)).Order());
+    }
+
+    [Theory]
+    [InlineData(20)]
+    [InlineData(60)]
+    public void Cut_KnifeWithGapAtAnAngle_LeavesNoSliver(double rise)
+    {
+        // The strip meets the left and right sides at an angle, and must go all the way through them.
+        var cut = CutTool.Slice([(-10, 20 - (rise / 10)), (110, 20 + rise + (rise / 10))], 10);
+
+        var pieces = AreaCut.Cut(Box, cut, CancellationToken.None)!;
+
+        var strip = 100 * 10 * System.Math.Sqrt((120 * 120) + (System.Math.Pow(rise * 1.2, 2))) / 120;
+        Assert.Equal(2, pieces.Count);
+        Assert.Equal(10000 - strip, pieces.Sum(Area), 0);
+    }
+
+    [Fact]
+    public void Cut_KnifeWithGapAlongACurve_SplitsInTwo()
+    {
+        var pieces = AreaCut.Cut(Box, CutTool.Slice([(-10, 30), (30, 60), (70, 60), (110, 30)], 8), CancellationToken.None)!;
+
+        Assert.Equal(2, pieces.Count);
+    }
+
+    [Fact]
+    public void Cut_KnifeWithGapNotAcross_DoesNotReach()
+    {
+        Assert.Null(AreaCut.Cut(Box, CutTool.Slice([(-10, 30), (60, 30)], 10), CancellationToken.None));
+    }
+
+    [Fact]
+    public void Cut_KnifeWithGapWiderThanThePiece_DropsThePiece()
+    {
+        var pieces = AreaCut.Cut(Box, CutTool.Slice([(-10, 5), (110, 5)], 20), CancellationToken.None)!;
+
+        Assert.Equal(8500, Area(Assert.Single(pieces)), 0);
+    }
 }

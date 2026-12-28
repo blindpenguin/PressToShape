@@ -6,8 +6,9 @@ Class: `PressToShape.App.Views.Tablet.BarNumberView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:104 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:104)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:108 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:108)
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:109 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:109)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:113 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:113)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:114 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:114)
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:67 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:67)
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:68 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:68)
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:73 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:73)

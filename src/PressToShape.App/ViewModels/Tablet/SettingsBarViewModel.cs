@@ -17,6 +17,7 @@ internal enum BarContentType
     Brush,
     Sketch,
     Eraser,
+    Knife,
     Text,
     Object,
     NextShape,
@@ -48,6 +49,7 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
         Smoothing = new BarNumberViewModel(properties, properties.BrushSmoothing, SliderTargetType.BrushSmoothing, 0, BrushPreferences.MaxSmoothing, " %");
 
         EraserSize = new BarNumberViewModel(properties, properties.EraserSize, SliderTargetType.EraserSize, CutPreferences.MinWidth, CutPreferences.MaxWidth, " px");
+        KnifeGap = new BarNumberViewModel(properties, properties.KnifeGap, SliderTargetType.KnifeGap, 0, CutPreferences.MaxGap, " px");
         SketchSize = new BarNumberViewModel(properties, properties.SketchSize, SliderTargetType.SketchSize, SketchPreferences.MinSize, SketchPreferences.MaxPencilSize, " px");
 
         // The bar lives as long as the shell, so the subscriptions are never removed.
@@ -85,6 +87,8 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
 
     public BarNumberViewModel EraserSize { get; }
 
+    public BarNumberViewModel KnifeGap { get; }
+
     [ObservableProperty] public partial BarContentType Content { get; private set; }
 
     [ObservableProperty] public partial bool IsVisible { get; private set; }
@@ -110,6 +114,8 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
     public bool ShowSketch => Content == BarContentType.Sketch;
 
     public bool ShowEraser => Content == BarContentType.Eraser;
+
+    public bool ShowKnife => Content == BarContentType.Knife;
 
     public bool ShowStrokeWidth => Content is BarContentType.Object or BarContentType.NextShape && OffersColors;
 
@@ -149,6 +155,7 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
             BarContentType.Brush => PropertiesSection.Brush,
             BarContentType.Sketch => PropertiesSection.Sketch,
             BarContentType.Eraser => PropertiesSection.Eraser,
+            BarContentType.Knife => PropertiesSection.Knife,
             BarContentType.Text => PropertiesSection.Text,
             _ => PropertiesSection.Appearance,
         };
@@ -222,6 +229,11 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
             return BarContentType.Eraser;
         }
 
+        if (tool == Tool.Knife)
+        {
+            return BarContentType.Knife;
+        }
+
         if (tool is Tool.Pencil or Tool.SketchEraser or Tool.Fill)
         {
             return BarContentType.Sketch;
@@ -279,7 +291,7 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
         RefreshColors();
         IsVisible = HasSettings();
 
-        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowEraser), nameof(ShowText), nameof(ShowStrokeWidth), nameof(ShowOpacity),
+        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowEraser), nameof(ShowKnife), nameof(ShowText), nameof(ShowStrokeWidth), nameof(ShowOpacity),
             nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])
         {
             OnPropertyChanged(name);

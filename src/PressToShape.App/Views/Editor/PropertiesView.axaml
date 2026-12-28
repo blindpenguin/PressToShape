@@ -215,6 +215,14 @@
                     </Grid>
                 </controls:CollapsibleSection>
 
+                <controls:CollapsibleSection x:Name="KnifeSection" Header="{loc:T 'Knife'}" IsExpanded="{Binding IsKnifeExpanded}" IsVisible="{Binding ShowKnife}">
+                    <Grid Margin="12,4,12,12" ColumnDefinitions="100,*">
+                        <TextBlock Classes="label" Text="{loc:T 'Gap'}" />
+                        <TextBox Grid.Column="1" Classes="field px" Width="96" HorizontalAlignment="Left"
+                                 Text="{Binding KnifeGap.Text}" Tag="{Binding KnifeGap}" AutomationProperties.Name="{loc:T 'Gap'}" />
+                    </Grid>
+                </controls:CollapsibleSection>
+
                 <controls:CollapsibleSection x:Name="SketchSection" Header="{loc:T 'Sketch'}" IsExpanded="{Binding IsSketchExpanded}" IsVisible="{Binding ShowSketch}">
                     <Grid Margin="12,4,12,12" ColumnDefinitions="100,*" RowDefinitions="Auto,Auto" RowSpacing="8">
                         <TextBlock Grid.Row="0" Classes="label" Text="{loc:T 'Width'}" IsVisible="{Binding ShowSketchSize}" />

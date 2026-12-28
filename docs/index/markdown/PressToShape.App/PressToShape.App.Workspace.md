@@ -582,18 +582,20 @@ The facts about the cursor images of the canvas: which size fits a screen scale,
 
 `internal sealed class CutPreferences`
 
-Source: `src/PressToShape.App/Workspace/CutPreferences.cs:11-65`
+Source: `src/PressToShape.App/Workspace/CutPreferences.cs:11-88`
 
-The settings of the eraser, kept in the settings file. The stored values are untrusted: a missing or invalid value gives the default for that value. Every real change raises PressToShape.App.Workspace.CutPreferences.Changed.
+The settings of the eraser and the knife, kept in the settings file. The stored values are untrusted: a missing or invalid value gives the default for that value. Every real change raises PressToShape.App.Workspace.CutPreferences.Changed.
 
 **Members**
 
 - `public double MinWidth` - _(no documentation)_
 - `public double MaxWidth` - _(no documentation)_
 - `public double DefaultWidth` - _(no documentation)_
+- `public double MaxGap` - _(no documentation)_
 - `public CutPreferences(ISettingsStore? store = null)` - _(no documentation)_
 - `public EventHandler? Changed` - Raised after a value changed.
 - `public double EraserWidth { get; set; }` - The width of the eraser tip in document units.
+- `public double KnifeGap { get; set; }` - The width of the strip the knife removes, in document units. Zero cuts without a gap.
 
 **Relationships**
 
@@ -606,11 +608,12 @@ The settings of the eraser, kept in the settings file. The stored values are unt
 
 Source: `src/PressToShape.App/Workspace/CutTrail.cs:6-6`
 
-The trail of an eraser or knife drag that is shown, in document units. The width of a knife is zero.
+The trail of an eraser or knife drag that is shown, in document units. The width of a knife is its gap, and then the trail is a strip.
 
 **Members**
 
-- `public CutTrail(IReadOnlyList<(double X, double Y)> Points, double Width)` - The trail of an eraser or knife drag that is shown, in document units. The width of a knife is zero.
+- `public CutTrail(IReadOnlyList<(double X, double Y)> Points, double Width, bool IsStrip = false)` - The trail of an eraser or knife drag that is shown, in document units. The width of a knife is its gap, and then the trail is a strip.
+- `public bool IsStrip { get; init; }` - _(no documentation)_
 - `public IReadOnlyList<(double X, double Y)> Points { get; init; }` - _(no documentation)_
 - `public double Width { get; init; }` - _(no documentation)_
 
@@ -2439,7 +2442,7 @@ Why a project file cannot be opened, in the words of the user.
 
 `internal enum PropertiesSection`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSection.cs:6-36`
+Source: `src/PressToShape.App/Workspace/PropertiesSection.cs:6-39`
 
 The sections of the Properties tab. Combined as flags to say which ones a tool shows.
 
@@ -2458,12 +2461,13 @@ The sections of the Properties tab. Combined as flags to say which ones a tool s
 - `public Brush` - The mode, width, smoothing and switches of the Brush.
 - `public Sketch` - The color and size of the sketch tools.
 - `public Eraser` - The size of the eraser.
+- `public Knife` - The gap of the knife.
 
 ## PropertiesSections (class)
 
 `internal static class PropertiesSections`
 
-Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-33`
+Source: `src/PressToShape.App/Workspace/PropertiesSections.cs:6-34`
 
 Which sections of the Properties tab are relevant for a tool.
 

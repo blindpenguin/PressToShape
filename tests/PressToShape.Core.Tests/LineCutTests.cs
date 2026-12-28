@@ -40,6 +40,38 @@ public class LineCutTests
         Assert.Equal([30, 30, 40], lines.Select(Length).Select(length => System.Math.Round(length, 2)).Order());
     }
 
+    [Fact]
+    public void Cut_KnifeWithGap_RemovesAStretchAsLongAsTheGap()
+    {
+        var lines = LineCut.Cut(Straight, CutTool.Slice([(50, -10), (50, 10)], 10))!;
+
+        Assert.Equal([45, 45], lines.Select(Length).Select(length => System.Math.Round(length, 2)));
+    }
+
+    [Fact]
+    public void Cut_KnifeGapsOverlapping_Merge()
+    {
+        var zigzag = CutTool.Slice([(45, -10), (45, 10), (55, 10), (55, -10)], 20);
+
+        var lines = LineCut.Cut(Straight, zigzag)!;
+
+        Assert.Equal([35, 35], lines.Select(Length).Select(length => System.Math.Round(length, 2)));
+    }
+
+    [Fact]
+    public void Cut_KnifeGapNearAnEnd_ShortensTheLine()
+    {
+        var lines = LineCut.Cut(Straight, CutTool.Slice([(3, -10), (3, 10)], 10))!;
+
+        Assert.Equal(92, Length(Assert.Single(lines)), 2);
+    }
+
+    [Fact]
+    public void Cut_KnifeGapLongerThanTheLine_LeavesNothing()
+    {
+        Assert.Empty(LineCut.Cut(Straight, CutTool.Slice([(50, -10), (50, 10)], 200))!);
+    }
+
     [Theory]
     [InlineData(0.2)]
     [InlineData(99.9)]

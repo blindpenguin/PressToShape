@@ -124,6 +124,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         _state.Brush.Changed += (_, _) => RefreshBrushValues();
         SketchSize = new NumberFieldViewModel(localizer, SketchPreferences.MinSize, SketchPreferences.MaxEraserSize, SetSketchSize);
         EraserSize = new NumberFieldViewModel(localizer, CutPreferences.MinWidth, CutPreferences.MaxWidth, value => _state.Cut.EraserWidth = value);
+        KnifeGap = new NumberFieldViewModel(localizer, 0, CutPreferences.MaxGap, value => _state.Cut.KnifeGap = value);
         _state.Cut.Changed += (_, _) => RefreshCutValues();
         SketchColor = new ColorFieldViewModel(PreviewSketchColor, CommitSketchColor, SetSketchColorNow);
         SketchColor.SetEnabled(true);
@@ -150,6 +151,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
         IsBrushExpanded |= section == PropertiesSection.Brush;
         IsSketchExpanded |= section == PropertiesSection.Sketch;
         IsEraserExpanded |= section == PropertiesSection.Eraser;
+        IsKnifeExpanded |= section == PropertiesSection.Knife;
         IsTextExpanded |= section == PropertiesSection.Text;
         IsAppearanceExpanded |= section == PropertiesSection.Appearance;
         SectionToReveal = section;
@@ -192,7 +194,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     {
         Generator?.CommitPendingEdits();
         Mirror?.CommitPendingEdits();
-        foreach (var field in new[] { BrushWidth, BrushSmoothing, SketchSize, EraserSize, PointWidth, NibAngle, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
+        foreach (var field in new[] { BrushWidth, BrushSmoothing, SketchSize, EraserSize, KnifeGap, PointWidth, NibAngle, X, Y, Width, Height, Rotation, StrokeWidth, DashLength, GapLength, OpacityPercent, FontSize, LineSpacing, LetterSpacing, NodeX, NodeY, LinkedRadius, TopLeftRadius, TopRightRadius, BottomRightRadius, BottomLeftRadius })
         {
             if (field.IsEditing)
             {
@@ -682,6 +684,7 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
                 OnPropertyChanged(nameof(ShowBrush));
                 OnPropertyChanged(nameof(ShowSketch));
                 OnPropertyChanged(nameof(ShowEraser));
+                OnPropertyChanged(nameof(ShowKnife));
                 RefreshSketchValues();
                 RefreshWidthValues();
                 OnPropertyChanged(nameof(ShowCorners));

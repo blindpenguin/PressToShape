@@ -3,7 +3,7 @@ using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-/// <summary>The settings of the eraser, which never change the document.</summary>
+/// <summary>The settings of the eraser and the knife, which never change the document.</summary>
 internal sealed partial class PropertiesViewModel
 {
     public bool ShowEraser => Sections.HasFlag(PropertiesSection.Eraser);
@@ -12,5 +12,15 @@ internal sealed partial class PropertiesViewModel
 
     public NumberFieldViewModel EraserSize { get; }
 
-    private void RefreshCutValues() => EraserSize.SetValue(_state.Cut.EraserWidth);
+    public bool ShowKnife => Sections.HasFlag(PropertiesSection.Knife);
+
+    [ObservableProperty] public partial bool IsKnifeExpanded { get; set; } = true;
+
+    public NumberFieldViewModel KnifeGap { get; }
+
+    private void RefreshCutValues()
+    {
+        EraserSize.SetValue(_state.Cut.EraserWidth);
+        KnifeGap.SetValue(_state.Cut.KnifeGap);
+    }
 }

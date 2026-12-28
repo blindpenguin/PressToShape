@@ -73,11 +73,20 @@ internal sealed partial class CanvasInteraction
 
     private void ShowCutTrail()
     {
-        if (_cutTool != Tool.Scissors)
+        if (_cutTool == Tool.Knife && _state.Cut.KnifeGap > 0)
+        {
+            // With a gap the strip lies where it will be cut, so the line is smoothed as on release.
+            _state.CutTrail = new CutTrail(Knife().Lines[0], _state.Cut.KnifeGap, IsStrip: true);
+        }
+        else if (_cutTool != Tool.Scissors)
         {
             _state.CutTrail = new CutTrail(CutPoints(), _cutTool == Tool.Eraser ? _state.Cut.EraserWidth : 0);
         }
     }
+
+    private CutTool Knife() => IsCutStraight
+        ? CutTool.Slice(CutPoints(), _state.Cut.KnifeGap)
+        : CutTool.SmoothSlice(_cutSamples, _state.Brush.Smoothing, PixelSize, _state.Cut.KnifeGap);
 
     private void ReleaseCut(double x, double y, bool shift)
     {
@@ -85,8 +94,7 @@ internal sealed partial class CanvasInteraction
         var tool = _cutTool switch
         {
             Tool.Eraser => CutTool.Erase(CutPoints(), _state.Cut.EraserWidth / 2),
-            Tool.Knife when IsCutStraight => CutTool.Slice(CutPoints()),
-            Tool.Knife => CutTool.SmoothSlice(_cutSamples, _state.Brush.Smoothing, PixelSize),
+            Tool.Knife => Knife(),
             _ => CutTool.Break((_startX, _startY), Math.Max(ScissorsReachPixels, _slopPixels) * PixelSize),
         };
         EndDrag();

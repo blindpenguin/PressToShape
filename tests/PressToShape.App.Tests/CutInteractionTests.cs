@@ -177,4 +177,50 @@ public sealed class CutInteractionTests
         canvas.PointerHover(10, 10, InputPointerType.Pen);
         Assert.Null(canvas.BrushRing);
     }
+
+    [Fact]
+    public void KnifeGap_DragShowsAStripAndTheReleaseCutsIt()
+    {
+        _state.Cut.KnifeGap = 10;
+        _state.ActiveTool = Tool.Knife;
+
+        _interaction.PointerPressed(50, -50);
+        _interaction.PointerMoved(50, 350);
+        var trail = _state.CutTrail!;
+        _interaction.PointerReleased(50, 350);
+
+        Assert.True(trail.IsStrip);
+        Assert.Equal(10, trail.Width);
+        Assert.Equal(4, Shapes.Length);
+        Assert.All(Shapes, shape => Assert.Equal(45, shape.Width, 1));
+    }
+
+    [Fact]
+    public void KnifeGap_WithShift_ShowsAndCutsAStraightStrip()
+    {
+        _state.Cut.KnifeGap = 10;
+        _state.ActiveTool = Tool.Knife;
+
+        _interaction.PointerPressed(50, -50, shift: true);
+        _interaction.PointerMoved(53, 350, shift: true);
+        var trail = _state.CutTrail!;
+        _interaction.PointerReleased(53, 350, shift: true);
+
+        Assert.Equal(2, trail.Points.Count);
+        Assert.True(trail.IsStrip);
+        Assert.All(Shapes, shape => Assert.Equal(45, shape.Width, 1));
+    }
+
+    [Fact]
+    public void KnifeGap_Keys_GoFromNoneAndBack()
+    {
+        _state.ActiveTool = Tool.Knife;
+        var canvas = new CanvasAreaViewModel(_state);
+
+        canvas.StepBrushWidth(wider: true);
+        Assert.Equal(1, _state.Cut.KnifeGap);
+        canvas.StepBrushWidth(wider: false);
+
+        Assert.Equal(0, _state.Cut.KnifeGap);
+    }
 }

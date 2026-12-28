@@ -44,7 +44,7 @@ public sealed class SettingsBarViewModelTests
     [InlineData(nameof(Tool.Rectangle), nameof(BarContentType.NextShape))]
     [InlineData(nameof(Tool.Pen), nameof(BarContentType.NextShape))]
     [InlineData(nameof(Tool.Eraser), nameof(BarContentType.Eraser))]
-    [InlineData(nameof(Tool.Knife), nameof(BarContentType.None))]
+    [InlineData(nameof(Tool.Knife), nameof(BarContentType.Knife))]
     public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)
     {
         var f = Create(tool);
@@ -264,4 +264,20 @@ public sealed class SettingsBarViewModelTests
 
     private static (bool Fill, bool Stroke, bool Brush, bool Sketch) Colors(SettingsBarViewModel bar) =>
         (bar.ShowFillColor, bar.ShowStrokeColor, bar.ShowBrushColor, bar.ShowSketchColor);
+
+    [Fact]
+    public void KnifeGap_SliderAndMore_SetTheGapAndOpenTheKnifeSection()
+    {
+        var f = Create(nameof(Tool.Knife));
+
+        f.Bar.Properties.BeginSliderDrag(SliderTargetType.KnifeGap);
+        f.Bar.Properties.PreviewSlider(24);
+        f.Bar.Properties.EndSliderDrag();
+        f.Bar.MoreCommand.Execute(null);
+
+        Assert.Equal("24", f.Bar.Properties.KnifeGap.Text);
+        Assert.True(f.Bar.ShowKnife);
+        Assert.True(f.Bar.Properties.ShowKnife);
+        Assert.Equal(PropertiesSection.Knife, f.Bar.Properties.SectionToReveal);
+    }
 }

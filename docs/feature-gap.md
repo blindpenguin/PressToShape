@@ -46,7 +46,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Rounded corners on rectangles | Unplanned | Four radii per rectangle, set in the Properties panel or by radius handles, saved, exported to SVG |
 | ✅ | Text | After MVP | Point text (click) and area text (drag a box), typed on the canvas, see section 7 |
 | ❌ | Arc, pie and polygon (n sides) | Unplanned |  |
-| ✅ | Eraser, knife, scissors | Unplanned | On vector layers: the eraser removes area, the knife splits, the scissors break an outline |
+| ✅ | Eraser, knife, scissors | Unplanned | On vector layers: the eraser removes area, the knife splits, also with a gap, the scissors break an outline |
 | ✅ | Sketch layer: pixel drawing inside the app, to trace with paths and shapes | After MVP | Pencil, eraser, color fill, lasso, pictures and a reference image on their own layer |
 | 🚫 | Star | Out of scope | Not planned, the tool was removed |
 | 🚫 | Spiral | Out of scope | Not planned, the tool was removed |

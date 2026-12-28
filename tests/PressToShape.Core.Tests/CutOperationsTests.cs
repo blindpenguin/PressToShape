@@ -157,4 +157,66 @@ public class CutOperationsTests
 
         Assert.Same(document, Apply(document, CutTool.Break((50, 0), 3)).Document);
     }
+
+    private static PathShape Frame(params DocumentSubPath[] subPaths) => Path(Outlined, subPaths);
+
+    private static PathShape[] Paths(CutResult result) => [.. Shapes(result).Cast<PathShape>()];
+
+    private static readonly CutTool Gap = CutTool.Slice([(-10, 30), (110, 30)], 10);
+
+    [Fact]
+    public void Apply_KnifeWithGapOnAFrame_GivesTwoClosedFrames()
+    {
+        var pieces = Paths(Apply(With(Frame(Square(0, 0, 100))), Gap));
+
+        Assert.Equal(2, pieces.Length);
+        Assert.All(pieces, piece => Assert.True(Assert.Single(piece.SubPaths).IsClosed && piece.Appearance.Fill is null));
+        Assert.Equal([25, 65], pieces.Select(piece => System.Math.Round(piece.Height)).Order());
+    }
+
+    [Fact]
+    public void Apply_KnifeWithoutGapOnAFrame_OnlyBreaksTheOutline()
+    {
+        var pieces = Paths(Apply(With(Frame(Square(0, 0, 100))), CutTool.Slice([(-10, 30), (110, 30)])));
+
+        Assert.All(pieces, piece => Assert.False(Assert.Single(piece.SubPaths).IsClosed));
+    }
+
+    [Fact]
+    public void Apply_KnifeWithGapNotAcrossAFrame_ChangesNothing()
+    {
+        var document = With(Frame(Square(0, 0, 100)));
+
+        Assert.Same(document, Apply(document, CutTool.Slice([(-10, 30), (60, 30)], 10)).Document);
+    }
+
+    [Fact]
+    public void Apply_KnifeWithGapOnAFrameWithAHole_JoinsTheHoleToTheFrames()
+    {
+        var pieces = Paths(Apply(With(Frame(Square(0, 0, 100), Square(20, 20, 60))), CutTool.Slice([(50, -10), (50, 110)], 10)));
+
+        Assert.Equal(2, pieces.Length);
+        Assert.All(pieces, piece => Assert.True(Assert.Single(piece.SubPaths).IsClosed));
+    }
+
+    [Fact]
+    public void Apply_KnifeWithGapOnAFrameOfVariableWidth_KeepsTheWidths()
+    {
+        var line = Square(0, 0, 100) with { Widths = [new WidthPoint(0, 2), new WidthPoint(0.5, 1)] };
+
+        var pieces = Paths(Apply(With(Frame(line)), Gap));
+
+        Assert.All(pieces, piece => Assert.NotEmpty(Assert.Single(piece.SubPaths).Widths));
+    }
+
+    [Fact]
+    public void Apply_KnifeWithGapOnClosedAndOpenSubPaths_CutsEachItsWay()
+    {
+        var path = Frame(Square(0, 0, 100), Line(false, (150, 0), (150, 100)));
+
+        var pieces = Paths(Apply(With(path), CutTool.Slice([(-10, 30), (200, 30)], 10)));
+
+        var lines = pieces.SelectMany(piece => piece.SubPaths).ToList();
+        Assert.Equal((2, 2), (lines.Count(line => line.IsClosed), lines.Count(line => !line.IsClosed)));
+    }
 }

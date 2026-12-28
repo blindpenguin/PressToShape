@@ -47,6 +47,31 @@ public sealed class CanvasAreaViewBrushTests
     });
 
     [Fact]
+    public void Drag_KnifeWithAGap_DrawsTheStrip() => HeadlessUi.Run(() =>
+    {
+        var (state, window, viewport, control) = Show();
+        var trail = control.GetVisualParent()!.GetVisualDescendants().OfType<BrushStrokeControl>().Single();
+        state.Cut.KnifeGap = 30;
+        state.ActiveTool = Tool.Knife;
+
+        window.MouseDown(InWindow(viewport, window, 100, 100), MouseButton.Left);
+        window.MouseMove(InWindow(viewport, window, 200, 120));
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(trail.Trail!.IsStrip);
+        using (var bitmap = new RenderTargetBitmap(new PixelSize(800, 600)))
+        {
+            bitmap.Render(trail);
+        }
+
+        window.MouseUp(InWindow(viewport, window, 200, 120), MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Null(trail.Trail);
+        window.Close();
+    });
+
+    [Fact]
     public void Drag_TwoQuickDabs_AreTwoStrokes() => HeadlessUi.Run(() =>
     {
         var (state, window, viewport, _) = Show();

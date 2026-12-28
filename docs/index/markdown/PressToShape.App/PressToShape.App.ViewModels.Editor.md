@@ -41,7 +41,7 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-140`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-148`
 
 What the canvas shows for the Brush and the eraser: the ring at the pointer and the ends of the line it can carry on.
 
@@ -79,16 +79,16 @@ What the canvas shows for the Brush and the eraser: the ring at the pointer and 
 - `public double EditedTextLineHeight { get; }` - The height of a line of the edited text in screen pixels, with its line spacing. NaN when nothing is edited or there is no measurer, which leaves the line height to the editor.
 - `public void BeginGuideDrag(GuideOrientation orientation)` - The user pressed a ruler and starts a guide: a horizontal ruler makes a horizontal guide, a vertical ruler a vertical one. The guide follows the pointer until PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.GuidePointerReleased. Positions of the next two calls are in screen pixels relative to the canvas area.
 - `public void GuidePointerMoved(double screenX, double screenY)` - The pointer moved during a drag from a ruler. Does nothing without one.
-- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush or eraser. Does nothing with another tool or during a drag.
+- `public bool StepBrushWidth(bool wider)` - The [ and ] keys: a narrower or wider brush, eraser or knife gap. Does nothing with another tool or during a drag.
 - `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
 - `public bool IsPointerDown { get; private set; }` - _(no documentation)_
 - `public (double X, double Y)? PressPosition { get; private set; }` - _(no documentation)_
 - `public void ExpectTopShift(double shift)` - Says that the top edge of the canvas area moved this far down, before its new height arrives.
-- `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions, bool shift = false)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
+- `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions, bool shift = false)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
 - `public CountSteppersViewModel Steppers { get; }` - The count steppers of a selected generator.
@@ -1896,16 +1896,19 @@ The Brush section: the settings of the tool, which never change the document.
 - `public IRelayCommand UseEvenOddFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseEvenOddFill.
 - `public IRelayCommand UseNonZeroFillCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.PropertiesViewModel.UseNonZeroFill.
 - `public NumberFieldViewModel BrushWidth { get; }` - The stroke width of the next line.
+- `public bool ShowKnife { get; }` - _(no documentation)_
 - `public NumberFieldViewModel SketchSize { get; }` - The width of the active tool: the pencil or the eraser, which each keep their own.
 - `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
 - `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
 - `public bool ShowWidth { get; }` - Whether the section is shown: the tool is Width or a selection tool, and a path, rectangle or ellipse is selected.
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
+- `public bool IsKnifeExpanded { get; set; }` - _(no documentation)_
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_
 - `public NumberFieldViewModel LinkedRadius { get; }` - The radius of all four corners. Empty when the four differ. An entry sets all four radii.
 - `public ColorFieldViewModel SketchColor { get; }` - _(no documentation)_
 - `public object? StrokeJoinValue { get; }` - The join to picture on the button: a PressToShape.Core.Shapes.StrokeJoinType, or null if the selected shapes differ.
 - `public bool TaperEnds { get; set; }` - _(no documentation)_
+- `public NumberFieldViewModel KnifeGap { get; }` - _(no documentation)_
 - `public bool ShowWidthPoint { get; }` - Whether the field and the delete button of one point are shown.
 - `public bool IsPathClosed { get; }` - Whether every sub-path of every selected path is closed.
 - `public NumberFieldViewModel NodeX { get; }` - The X of the only selected node on the screen, in document units. Disabled without exactly one selected node.
@@ -1929,23 +1932,23 @@ The Brush section: the settings of the tool, which never change the document.
 - `public NumberFieldViewModel GapLength { get; }` - The gap of a custom style.
 - `public NumberFieldViewModel NibAngle { get; }` - The angle of the Nib preset in degrees. A setting of the panel, which changes nothing by itself.
 - `public bool ShowLiveShape { get; }` - Whether the Live Shape section is shown.
-- `public NumberFieldViewModel BarBrushWidth { get; }` - The width of the next stroke, or of the selected line. Changing it sets both.
 - `public NumberFieldViewModel BottomLeftRadius { get; }` - The radius of the bottom left corner.
 - `public bool IsFillRuleEvenOdd { get; }` - Whether every selected path uses the even-odd fill rule.
 - `public bool ShowNodeTypeTools { get; }` - Whether the buttons for the node type and the segments are shown: only the Node tool changes them.
+- `public NumberFieldViewModel BarBrushWidth { get; }` - The width of the next stroke, or of the selected line. Changing it sets both.
 - `public bool ExtendStrokes { get; set; }` - _(no documentation)_
 - `public bool ShowDashFields { get; }` - Whether the Dash and Gap fields are shown: every shape the panel shows has a custom style.
 - `public bool IsCornersExpanded { get; set; }` - _(no documentation)_
-- `public ColorFieldViewModel BrushColor { get; }` - The color of the next stroke, or of the selected line. Changing it sets both.
 - `public bool HasNodesSelected { get; }` - Whether at least one node that can be edited is selected.
 - `public string StrokeDashText { get; }` - _(no documentation)_
+- `public ColorFieldViewModel BrushColor { get; }` - The color of the next stroke, or of the selected line. Changing it sets both.
 - `public bool LiveModeEnabled { get; }` - Whether the mode can be changed: the child is not the lowest shown child (the others are combined onto it, so its mode has no effect) and the live shape can be edited.
 - `public bool HasRectangleSelected { get; }` - Whether exactly one rectangle (and nothing else) is selected.
 - `public bool IsNodeCorner { get; }` - Whether every selected node is a corner.
 - `public bool IsLiveModeAdd { get; }` - Whether the selected child adds (union).
 - `public bool ShowCorners { get; }` - Whether the Corners section is shown: the tool has it and one rectangle is selected.
-- `public void BeginSliderDrag(SliderTargetType target)` - A slider started to move. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndSliderDrag are one step.
 - `public bool IsNodeSmooth { get; }` - Whether every selected node is smooth.
+- `public void BeginSliderDrag(SliderTargetType target)` - A slider started to move. The changes until PressToShape.App.ViewModels.Editor.PropertiesViewModel.EndSliderDrag are one step.
 - `public bool IsLiveModeSubtract { get; }` - Whether the selected child subtracts (difference).
 - `public NumberFieldViewModel FontSize { get; }` - The font size. Empty when the selected texts differ.
 - `public bool IsNodeSymmetric { get; }` - Whether every selected node is symmetric.
@@ -2323,7 +2326,7 @@ The bar over the canvas while Simplify is open: the strength, the node count, Ap
 
 `internal enum SliderTargetType`
 
-Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-17`
+Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-18`
 
 The values the settings bar of the tablet changes with a slider.
 
@@ -2336,6 +2339,7 @@ The values the settings bar of the tablet changes with a slider.
 - `public BrushSmoothing` - _(no documentation)_
 - `public SketchSize` - _(no documentation)_
 - `public EraserSize` - _(no documentation)_
+- `public KnifeGap` - _(no documentation)_
 
 ## SnappingSettingsPageViewModel (class)
 

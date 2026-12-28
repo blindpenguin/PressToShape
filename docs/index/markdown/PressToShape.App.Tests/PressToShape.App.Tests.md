@@ -349,13 +349,14 @@ _(no documentation)_
 
 `public sealed class CanvasAreaViewBrushTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:18-102`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:18-127`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Drag_PreviewAndRingReachTheControlAndRender()` - _(no documentation)_
+- `public void Drag_KnifeWithAGap_DrawsTheStrip()` - _(no documentation)_
 - `public void Drag_TwoQuickDabs_AreTwoStrokes()` - _(no documentation)_
 - `public void Render_LongStroke_KeepsTheGeometryOfFinishedPieces()` - _(no documentation)_
 
@@ -2242,7 +2243,7 @@ _(no documentation)_
 
 `public sealed class CutInteractionTests`
 
-Source: `tests/PressToShape.App.Tests/CutInteractionTests.cs:13-180`
+Source: `tests/PressToShape.App.Tests/CutInteractionTests.cs:13-226`
 
 _(no documentation)_
 
@@ -2260,12 +2261,15 @@ _(no documentation)_
 - `public void EraserEnd_OnAVectorLayer_ErasesAndKeepsTheTool()` - _(no documentation)_
 - `public void EraserEnd_OnASketchLayer_ErasesPixels()` - _(no documentation)_
 - `public void ViewModel_EraserEndHovering_ShowsTheEraserRing()` - _(no documentation)_
+- `public void KnifeGap_DragShowsAStripAndTheReleaseCutsIt()` - _(no documentation)_
+- `public void KnifeGap_WithShift_ShowsAndCutsAStraightStrip()` - _(no documentation)_
+- `public void KnifeGap_Keys_GoFromNoneAndBack()` - _(no documentation)_
 
 ## CutPreferencesTests (class)
 
 `public sealed class CutPreferencesTests`
 
-Source: `tests/PressToShape.App.Tests/CutPreferencesTests.cs:7-51`
+Source: `tests/PressToShape.App.Tests/CutPreferencesTests.cs:7-85`
 
 _(no documentation)_
 
@@ -2275,6 +2279,9 @@ _(no documentation)_
 - `public void Change_IsKeptForTheNextStart()` - _(no documentation)_
 - `public void EraserWidth_OutOfRange_IsBroughtIn(double set, double expected)` - _(no documentation)_
 - `public void New_WithBrokenSettings_HasTheDefaults()` - _(no documentation)_
+- `public void KnifeGap_IsNoneAtFirstAndKeptForTheNextStart()` - _(no documentation)_
+- `public void KnifeGap_OutOfRange_IsBroughtIn(double set, double expected)` - _(no documentation)_
+- `public void New_WithABrokenGap_CutsWithoutOne(string json)` - _(no documentation)_
 
 ## DefaultAppearanceTests (class)
 
@@ -8112,7 +8119,7 @@ _(no documentation)_
 
 `public sealed class SettingsBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsBarViewModelTests.cs:15-267`
+Source: `tests/PressToShape.App.Tests/SettingsBarViewModelTests.cs:15-283`
 
 _(no documentation)_
 
@@ -8133,6 +8140,7 @@ _(no documentation)_
 - `public void ColorButtons_OnASketchLayer_ShowTheSketchColorWithoutADrawingTool(string tool)` - _(no documentation)_
 - `public void ColorButtons_DuringADrag_HoldStill()` - _(no documentation)_
 - `public void IsVisible_WithASketchTool_NeedsASettingBesidesMore(string tool, bool visible)` - _(no documentation)_
+- `public void KnifeGap_SliderAndMore_SetTheGapAndOpenTheKnifeSection()` - _(no documentation)_
 
 ## SettingsBarViewTests (class)
 
