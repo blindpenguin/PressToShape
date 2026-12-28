@@ -99,6 +99,7 @@ internal sealed partial class SettingsViewModel
                 SelectedLanguage = FindLanguage(LanguageSelector.Choose(null, _systemUiCulture));
                 Autosave = AutosavePreferences.DefaultEnabled;
                 OpenDrawingFiles = false;
+                OpenSvgFiles = false;
                 break;
             case SettingsCategoryType.Canvas:
                 PenOnly = false;

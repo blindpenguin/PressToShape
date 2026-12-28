@@ -2023,8 +2023,8 @@ msgstr "_Kopie speichern…"
 msgid "The drawing would get too large to be saved."
 msgstr "Die Zeichnung würde zu groß zum Speichern."
 
-msgid "These pictures were not imported:"
-msgstr "Diese Bilder wurden nicht importiert:"
+msgid "These files were not imported:"
+msgstr "Diese Dateien wurden nicht importiert:"
 
 msgid "The file cannot be read."
 msgstr "Die Datei kann nicht gelesen werden."
@@ -2044,8 +2044,8 @@ msgstr "Bild importieren"
 msgid "Pictures"
 msgstr "Bilder"
 
-msgid "Import _Image…"
-msgstr "Bild _importieren…"
+msgid "I_mport…"
+msgstr "I_mportieren…"
 
 msgid "Import image"
 msgstr "Bild importieren"
@@ -2448,3 +2448,93 @@ msgstr "Kein Werkzeug passt."
 
 msgid "Turn your tablet"
 msgstr "Dreh dein Tablet"
+
+msgid "The file has too many objects."
+msgstr "Die Datei hat zu viele Objekte."
+
+msgid "The file has too many path points."
+msgstr "Die Datei hat zu viele Pfadpunkte."
+
+msgid "The file has groups nested too deeply."
+msgstr "Die Gruppen in der Datei sind zu tief verschachtelt."
+
+msgid "The page of the file is too large."
+msgstr "Die Seite der Datei ist zu groß."
+
+msgid "This is not an SVG file."
+msgstr "Dies ist keine SVG-Datei."
+
+msgid "Some things in the pasted SVG were left out or changed:"
+msgstr "Einiges aus der eingefügten SVG wurde weggelassen oder geändert:"
+
+msgid "Some things in “{0}” were left out or changed:"
+msgstr "Einiges aus „{0}“ wurde weggelassen oder geändert:"
+
+msgid "Filters were left out ({0})."
+msgstr "Filter wurden weggelassen ({0})."
+
+msgid "Pattern fills were replaced ({0})."
+msgstr "Musterfüllungen wurden ersetzt ({0})."
+
+msgid "Line markers such as arrow heads were left out ({0})."
+msgstr "Linienmarker wie Pfeilspitzen wurden weggelassen ({0})."
+
+msgid "Repeating gradients end in their last color instead ({0})."
+msgstr "Wiederholte Verläufe enden stattdessen in ihrer letzten Farbe ({0})."
+
+msgid "Dash patterns were shortened to one dash and gap ({0})."
+msgstr "Strichmuster wurden auf einen Strich und eine Lücke gekürzt ({0})."
+
+msgid "Slanted rectangles, ellipses, texts or pictures were straightened ({0})."
+msgstr "Geneigte Rechtecke, Ellipsen, Texte oder Bilder wurden begradigt ({0})."
+
+msgid "Mirrored texts are not mirrored ({0})."
+msgstr "Gespiegelte Texte sind nicht gespiegelt ({0})."
+
+msgid "Unevenly stretched line widths or texts were made even ({0})."
+msgstr "Ungleich gestreckte Linienbreiten oder Texte wurden angeglichen ({0})."
+
+msgid "Texts with mixed styles use the style of their start ({0})."
+msgstr "Texte mit gemischten Stilen verwenden den Stil ihres Anfangs ({0})."
+
+msgid "Texts on a path are straight ({0})."
+msgstr "Texte auf einem Pfad sind gerade ({0})."
+
+msgid "Linked pictures were left out: {0}"
+msgstr "Verknüpfte Bilder wurden weggelassen: {0}"
+
+msgid "Embedded pictures could not be read ({0})."
+msgstr "Eingebettete Bilder konnten nicht gelesen werden ({0})."
+
+msgid "Style rules that are not supported were ignored ({0})."
+msgstr "Nicht unterstützte Stilregeln wurden ignoriert ({0})."
+
+msgid "Unsupported elements were left out: {0}"
+msgstr "Nicht unterstützte Elemente wurden weggelassen: {0}"
+
+msgid "Damaged elements were left out ({0})."
+msgstr "Beschädigte Elemente wurden weggelassen ({0})."
+
+msgid "Objects over the limits of a drawing were left out or shortened ({0})."
+msgstr "Objekte über den Grenzen einer Zeichnung wurden weggelassen oder gekürzt ({0})."
+
+msgid "Drawings"
+msgstr "Zeichnungen"
+
+msgid "Import SVG"
+msgstr "SVG importieren"
+
+msgid "Pictures and SVG files"
+msgstr "Bilder und SVG-Dateien"
+
+msgid "These pictures were not imported:"
+msgstr "Diese Bilder wurden nicht importiert:"
+
+msgid "Offer PressToShape for opening .svg files"
+msgstr "PressToShape zum Öffnen von .svg-Dateien anbieten"
+
+msgid "PressToShape could not be offered for .svg files."
+msgstr "PressToShape konnte nicht für .svg-Dateien angeboten werden."
+
+msgid "The offer for .svg files could not be removed."
+msgstr "Das Angebot für .svg-Dateien konnte nicht entfernt werden."

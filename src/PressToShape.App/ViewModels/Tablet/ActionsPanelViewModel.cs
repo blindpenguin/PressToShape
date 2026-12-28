@@ -53,7 +53,7 @@ internal sealed partial class ActionsPanelViewModel : ViewModelBase
                     l => l.T("Document"),
                     [Item(N("_New"), files.New),
                     Item(N("Save a _Copy…"), saveCopy),
-                    Item(N("Import _Image…"), files.ImportImage),
+                    Item(N("I_mport…"), files.ImportImage),
                     .. photo,
                     Item(N("_Export…"), files.Export),
                     Item(N("_Document Settings…"), files.DocumentSettings)]),

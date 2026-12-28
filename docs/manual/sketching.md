@@ -27,7 +27,7 @@ Draw around it with the **Lasso**. The part gets a frame: drag inside it to move
 
 ## Pictures in a sketch
 
-While a sketch layer is active, **Paste**, **Import Image…** and dropping a file put the picture into the sketch. It floats like a lasso part until you place it, and is then pixels of the sketch.
+While a sketch layer is active, **Paste**, **Import…** and dropping a file put the picture into the sketch. It floats like a lasso part until you place it, and is then pixels of the sketch.
 
 ## Reference picture
 

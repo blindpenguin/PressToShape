@@ -44,6 +44,19 @@ internal static class SharedFiles
         return uris;
     }
 
+    public static bool IsSvg(ContentResolver resolver, AndroidUri uri)
+    {
+        try
+        {
+            return resolver.GetType(uri) is { } type && type.StartsWith("image/svg", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Java.Lang.SecurityException)
+        {
+            // Reading it fails too, which the user is then told.
+            return false;
+        }
+    }
+
     public static SharedPicture ReadPicture(ContentResolver resolver, AndroidUri uri)
     {
         var (name, content, isTooLarge) = Read(resolver, uri, PressToShapeApp.MaxPictureBytes);

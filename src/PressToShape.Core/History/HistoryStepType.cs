@@ -358,6 +358,9 @@ public enum HistoryStepType
     /// <summary>Pictures were imported as images.</summary>
     ImportImage,
 
+    /// <summary>The layers of an SVG file were added.</summary>
+    ImportSvg,
+
     /// <summary>The visible part of an image was changed.</summary>
     CropImage,
 

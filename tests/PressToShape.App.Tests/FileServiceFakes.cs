@@ -76,6 +76,9 @@ internal sealed class FakeFileDialogs : IFileDialogs
     public Task<IReadOnlyList<string>> PickImagesAsync() =>
         Task.FromResult<IReadOnlyList<string>>(ImageAnswers.Count > 0 ? ImageAnswers.Dequeue() : []);
 
+    /// <summary>Takes the image answers too: in the drawing both pickers stand for "choose files".</summary>
+    public Task<IReadOnlyList<string>> PickForDrawingAsync() => PickImagesAsync();
+
     /// <summary>For an import of several files. Without one, the next open answer is the one file that is picked.</summary>
     public Queue<string[]> ImportAnswers { get; } = new();
 

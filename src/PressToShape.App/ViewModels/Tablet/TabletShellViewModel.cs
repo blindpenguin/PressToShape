@@ -80,7 +80,8 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         _saver = new DrawingSaver(State, library, TextMeasurer, time, services.Messages, localizer);
         Gallery = new GalleryViewModel(
             localizer, library, services.Files, services.Dialogs, services.Messages, dialogs,
-            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter, palettes: services.Palettes);
+            services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter, palettes: services.Palettes,
+            svg: new SvgLoader(TextMeasurer, services.PictureImporter ?? new PictureImporter(), localizer));
         FileService.NameWithoutFile = () => _saver.Name;
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel, new AsyncRelayCommand(() => GuardAsync(CloseDrawingAsync)));
         // The panel lives as long as the shell, so this subscription is never removed.

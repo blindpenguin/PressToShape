@@ -34,7 +34,11 @@ internal sealed class DocumentFileService
     private readonly INewDocumentDialogs? _newDocumentDialogs;
     private readonly ExportServices? _export;
     private readonly IPaletteStore? _palettes;
+    private readonly SvgLoader _svg;
     private bool _newDialogOpen;
+
+    // The name of the SVG file the drawing was made from. It has no file of its own, but a save dialog suggests this name.
+    private string? _importedName;
 
     public DocumentFileService(
         EditorState state,
@@ -48,7 +52,8 @@ internal sealed class DocumentFileService
         INewDocumentDialogs? newDocumentDialogs = null,
         Action? finishEditing = null,
         ExportServices? export = null,
-        IPaletteStore? palettes = null)
+        IPaletteStore? palettes = null,
+        SvgLoader? svg = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _session = session ?? throw new ArgumentNullException(nameof(session));
@@ -62,6 +67,7 @@ internal sealed class DocumentFileService
         _finishEditing = finishEditing;
         _export = export;
         _palettes = palettes;
+        _svg = svg ?? new SvgLoader(new AvaloniaTextMeasurer(), new PictureImporter(), localizer);
     }
 
     /// <summary>
@@ -139,6 +145,7 @@ internal sealed class DocumentFileService
         ArgumentNullException.ThrowIfNull(document);
 
         var previous = _session.Path;
+        _importedName = null;
         _state.ReplaceDocument(document);
         _session.Reset(null, _state.Document);
         ReleaseUnlessCurrent(previous);
@@ -230,6 +237,7 @@ internal sealed class DocumentFileService
         ArgumentNullException.ThrowIfNull(document);
 
         var previous = _session.Path;
+        _importedName = null;
         _state.ReplaceDocument(document);
         _session.Restore(path, fileHash);
         ReleaseUnlessCurrent(previous);
@@ -379,19 +387,29 @@ internal sealed class DocumentFileService
     {
         var previous = _session.Path;
         var opened = await TryOpenFileAsync(path);
-        ReleaseUnlessCurrent(opened ? previous : path);
+        if (opened)
+        {
+            ReleaseUnlessCurrent(previous);
+        }
+
+        // The picked file is not current after a failure, nor after an SVG, which is read into a drawing without a file.
+        ReleaseUnlessCurrent(path);
         return opened;
     }
 
     // Nothing changes unless the whole file was read and is valid.
     private async Task<bool> TryOpenFileAsync(string path)
     {
-        ProjectFileResult result;
-        string hash;
+        ProjectFileResult? result = null;
+        string hash = string.Empty;
+        byte[] bytes;
         try
         {
-            var bytes = await _files.ReadAllBytesAsync(path, ProjectFile.MaxBytes);
-            (result, hash) = await Task.Run(() => (ProjectFile.Read(bytes), Hash(bytes)));
+            bytes = await _files.ReadAllBytesAsync(path, ProjectFile.MaxBytes);
+            if (!await Task.Run(() => SvgLoader.IsSvg(bytes)))
+            {
+                (result, hash) = await Task.Run(() => (ProjectFile.Read(bytes), Hash(bytes)));
+            }
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
@@ -410,12 +428,18 @@ internal sealed class DocumentFileService
             return false;
         }
 
+        if (result is null)
+        {
+            return await OpenSvgAsync(path, bytes);
+        }
+
         if (result.Document is not { } document)
         {
             await ShowOpenErrorAsync(path, ProjectFileReasons.Of(_localizer, result.Error));
             return false;
         }
 
+        _importedName = null;
         _state.ReplaceDocument(document);
         _session.Reset(path, _state.Document, hash);
         _recent.Add(path);
@@ -423,6 +447,29 @@ internal sealed class DocumentFileService
         if (result.SketchDataMissing)
         {
             await _messages.ShowErrorAsync(_localizer.T("Parts of a sketch could not be read and are empty."));
+        }
+
+        return true;
+    }
+
+    // An SVG becomes a new drawing that counts as saved until it is changed, and that Save writes to a new file.
+    private async Task<bool> OpenSvgAsync(string path, byte[] bytes)
+    {
+        var read = await _svg.ReadAsync(bytes);
+        if (read.Error is { } error)
+        {
+            await ShowOpenErrorAsync(path, _svg.ReasonOf(error));
+            return false;
+        }
+
+        var name = FileName(path);
+        _state.ReplaceDocument(PaletteLibrary.ForNewDrawing(read.ToDocument(_localizer.T("Layer 1")), _palettes, _localizer));
+        _session.Reset(null, _state.Document);
+        _fitToWindow();
+        _importedName = Path.GetFileNameWithoutExtension(name);
+        if (_svg.MessageOf(read.Notes, name) is { } message)
+        {
+            await _messages.ShowErrorAsync(message);
         }
 
         return true;
@@ -493,7 +540,7 @@ internal sealed class DocumentFileService
     {
         var name = _session.Path is { } path
             ? Path.GetFileNameWithoutExtension(FileName(path))
-            : NameWithoutFile?.Invoke()?.Replace('/', '-').Replace('\\', '-') ?? _localizer.T("Untitled");
+            : _importedName ?? NameWithoutFile?.Invoke()?.Replace('/', '-').Replace('\\', '-') ?? _localizer.T("Untitled");
         return name + extension;
     }
 

@@ -16,7 +16,9 @@ Class: `PressToShape.App.Views.Editor.GeneralSettingsPageView`.
 - line 26: AutosaveSwitch.IsVisible = Binding `Settings.OffersAutosave` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersAutosave` (verified)
 - line 28: FileAssociationSwitch.IsChecked = Binding `Settings.OpenDrawingFiles` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OpenDrawingFiles` (verified)
 - line 28: FileAssociationSwitch.IsVisible = Binding `Settings.OffersFileAssociation` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersFileAssociation` (verified)
-- line 31: Button.Command = Binding `Settings.RestoreDefaultsCommand` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.RestoreDefaultsCommand` (verified), command
+- line 30: SvgAssociationSwitch.IsChecked = Binding `Settings.OpenSvgFiles` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OpenSvgFiles` (verified)
+- line 30: SvgAssociationSwitch.IsVisible = Binding `Settings.OffersSvgAssociation` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.OffersSvgAssociation` (verified)
+- line 33: Button.Command = Binding `Settings.RestoreDefaultsCommand` -> `P:PressToShape.App.ViewModels.Editor.SettingsViewModel.RestoreDefaultsCommand` (verified), command
 
 ## Resource references
 

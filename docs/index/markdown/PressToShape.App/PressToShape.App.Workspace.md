@@ -603,13 +603,13 @@ The direction along which Distribute spaces the objects.
 
 `internal sealed class DocumentFileService`
 
-Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-513`
+Source: `src/PressToShape.App/Workspace/DocumentFileService.cs:21-560`
 
 The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export, and the question what to do with unsaved changes. It works through interfaces for files, dialogs and messages, so it is tested without a UI. Parsing and serializing run off the calling (UI) context, and the file store does its reading and writing without blocking it. State changes happen on the calling context.
 
 **Members**
 
-- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null, IPaletteStore? palettes = null)` - _(no documentation)_
+- `public DocumentFileService(EditorState state, DocumentSession session, RecentFiles recent, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, ILocalizer localizer, Action fitToWindow, INewDocumentDialogs? newDocumentDialogs = null, Action? finishEditing = null, ExportServices? export = null, IPaletteStore? palettes = null, SvgLoader? svg = null)` - _(no documentation)_
 - `public Task<bool> ConfirmDiscardAsync()` - Makes sure unsaved changes may be dropped: returns true without a question if there are none. Otherwise it asks. Save returns true only if the save worked, Don't save returns true, Cancel returns false.
 - `public Task NewAsync()` - The New command: asks about unsaved changes, then shows the new document dialog. Without a dialog service it replaces the document by an empty one of the default size. Does nothing while the dialog is already open.
 - `public Func<string?>? NameWithoutFile { get; set; }` - Gives the name of a document without a file, for the suggested file names. Without it the name is "Untitled".
@@ -641,6 +641,7 @@ The file actions of the File menu: New, Open, Open Recent, Save, Save As, Export
 - Depends on (constructor) `PressToShape.App.Workspace.DocumentSession`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Depends on (constructor) `PressToShape.App.Workspace.RecentFiles`
+- Depends on (constructor) `PressToShape.App.Workspace.SvgLoader`
 
 ## DocumentPreset (record)
 
@@ -1336,7 +1337,7 @@ A color as the user types it: RRGGBB or RRGGBBAA, with or without '#'.
 
 `internal static class HistoryStepNames`
 
-Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-148`
+Source: `src/PressToShape.App/Workspace/HistoryStepNames.cs:8-149`
 
 The message ids (English texts) for the rows of the history list. Translate them with ILocalizer.T when shown.
 
@@ -1373,14 +1374,14 @@ A node on the screen with the handles that are shown for it.
 
 `internal sealed class ImageImport`
 
-Source: `src/PressToShape.App/Workspace/ImageImport.cs:26-230`
+Source: `src/PressToShape.App/Workspace/ImageImport.cs:26-330`
 
-Puts pictures into the drawing, from wherever they come: each becomes an image on the active layer, all of them as one history step, and they are selected. What cannot be imported is named in one message and leaves the drawing as it was. While it runs, the editor state counts it as a drag in progress, which keeps other edits from running.
+Puts pictures into the drawing, from wherever they come: each becomes an image on the active layer, all of them as one history step, and they are selected. An SVG among them adds its layers above the active one instead, at its own coordinates, in the same step. What cannot be imported is named in one message and leaves the drawing as it was. While it runs, the editor state counts it as a drag in progress, which keeps other edits from running.
 
 **Members**
 
 - `public double Offset` - The distance in document units between pictures that are imported together.
-- `public ImageImport(EditorState state, IPictureImporter importer, IMessageDialogs messages, ILocalizer localizer)` - _(no documentation)_
+- `public ImageImport(EditorState state, IPictureImporter importer, IMessageDialogs messages, ILocalizer localizer, SvgLoader? svg = null)` - _(no documentation)_
 - `public EventHandler? BusyChanged` - Raised when PressToShape.App.Workspace.ImageImport.IsBusy changes.
 - `public bool IsBusy { get; private set; }` - _(no documentation)_
 - `public bool CanImport { get; }` - Whether pictures can be imported now: the active layer is visible and not locked, and nothing else is going on.
@@ -1396,6 +1397,7 @@ Puts pictures into the drawing, from wherever they come: each becomes an image o
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.SvgLoader`
 - Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 
 ## InputPointerType (enum)
@@ -3398,6 +3400,7 @@ Edits that work on the selected shapes and do not need the mouse: select all, de
 - `public void DistributeSelection(DistributeAxis axis)` - Spaces the selected objects evenly along the axis, as one step. No step if the gaps are equal or PressToShape.App.Workspace.SelectionEditor.CanDistribute is false.
 - `public void Cut()` - Copies the selected shapes and removes them from the document, as one step.
 - `public void Paste(bool inPlace)` - Adds copies of the clipboard shapes to the top of the active layer, as one step, and selects them. Each paste moves the copies 10 units further right and down, unless inPlace is true.
+- `public void PasteCentered(IReadOnlyList<Shape> shapes, double x, double y)` - Adds shapes that come from outside the drawing, such as pasted SVG, to the top of the active layer, as one step, with the box around them centered on this point, and selects them.
 - `public void Duplicate()` - Adds copies of the selected shapes and groups, each at the top of its own layer or group, 10 units right and down, as one step, and selects them. The clipboard is not touched.
 - `public void Nudge(double dx, double dy)` - Moves the selected shapes by the distance in document units, not limited to the artboard. Repeated nudges of the same selection become one history step, as long as the document was not changed by anything else in between.
 - `public void Apply(HistoryStepType type, Func<Shape, Shape> change)` - Applies the change to every selected shape as one step. A selected group is not changed itself: the change is applied to the shapes below it. No step if no shape changed.
@@ -4137,6 +4140,32 @@ Loads a stored palette into the swatches of the drawing and stores the swatches 
 - Depends on (constructor) `PressToShape.App.Services.IMessageDialogs`
 - Depends on (constructor) `PressToShape.App.Settings.IPaletteStore`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+
+## SvgLoader (class)
+
+`internal sealed class SvgLoader`
+
+Source: `src/PressToShape.App/Workspace/SvgLoader.cs:17-100`
+
+Reads SVG files and texts for opening, importing and pasting, off the calling context, and words what the user is told about them.
+
+**Members**
+
+- `public SvgLoader(ITextMeasurer measurer, IPictureImporter pictures, ILocalizer localizer)` - _(no documentation)_
+- `public bool IsSvg(byte[] file)` - Whether the content of a file is SVG, plain or compressed.
+- `public bool IsSvgText(string? text)` - Whether a text, such as one on the clipboard, is SVG.
+- `public Task<SvgImportResult> ReadAsync(byte[] file, CancellationToken cancellation = default(CancellationToken))` - _(no documentation)_
+- `public string ReasonOf(SvgImportError error)` - Why nothing was read.
+- `public string? MessageOf(IReadOnlyList<SvgNote> notes, string? name)` - The one message about what was left out or changed, or null if everything was read as it was.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
+- Depends on (constructor) `PressToShape.App.Services.IPictureImporter`
+- Depends on (constructor) `PressToShape.Core.Shapes.ITextMeasurer`
+- Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
+- Injected into `PressToShape.App.Workspace.DocumentFileService`
+- Injected into `PressToShape.App.Workspace.ImageImport`
 
 ## TextDefaults (record)
 

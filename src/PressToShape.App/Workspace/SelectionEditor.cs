@@ -92,6 +92,33 @@ internal sealed partial class SelectionEditor
     }
 
     /// <summary>
+    /// Adds shapes that come from outside the drawing, such as pasted SVG, to the top of the active layer, as one step, with the box around
+    /// them centered on this point, and selects them.
+    /// </summary>
+    public void PasteCentered(IReadOnlyList<Shape> shapes, double x, double y)
+    {
+        ArgumentNullException.ThrowIfNull(shapes);
+        if (shapes.Count == 0 || !ActiveLayerAcceptsShapes())
+        {
+            return;
+        }
+
+        if (_state.IsSketchLayerActive)
+        {
+            _state.RefuseShapes();
+            return;
+        }
+
+        var boxes = shapes.Select(shape => shape.RotatedBounds).ToList();
+        var dx = x - (boxes.Min(box => box.X) + boxes.Max(box => box.X + box.Width)) / 2;
+        var dy = y - (boxes.Min(box => box.Y) + boxes.Max(box => box.Y + box.Height)) / 2;
+        var placed = shapes.Select(shape => shape.MovedCopy(_newId, dx, dy)).ToList();
+        var layerId = _state.ActiveLayerId;
+        _state.Edit(HistoryStepType.PasteShapes, document => document.AddShapes(layerId, placed));
+        _state.SetSelection(placed.Select(shape => shape.Id));
+    }
+
+    /// <summary>
     /// Adds copies of the selected shapes and groups, each at the top of its own layer or group, 10 units right and down, as one step, and
     /// selects them.
     /// The clipboard is not touched.

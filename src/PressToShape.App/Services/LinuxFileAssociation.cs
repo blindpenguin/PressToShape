@@ -8,15 +8,20 @@ using System.Threading.Tasks;
 namespace PressToShape.App.Services;
 
 /// <summary>
-/// The registration on Linux, after the freedesktop.org rules: a launcher, a file type for <c>*.p2s</c> and two icons under the user's data
-/// folder. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough.
+/// The registration on Linux, after the freedesktop.org rules, in the user's data folder. For drawings: a launcher, a file type for
+/// <c>*.p2s</c> and two icons. The launcher is the only application of the new type, so no default application has to be set, and removing
+/// the files is enough. For SVG files: a second launcher that is not listed in the menus, so that the app is offered for them. The system
+/// knows their type already, and no default is set. Both use the app icon, which stays while one of them is there.
 /// </summary>
 /// <param name="dataFolder">The user's data folder, usually <c>~/.local/share</c>.</param>
 /// <param name="programPath">The file that starts the app, or <c>null</c> if it is not known.</param>
-internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner processes, string dataFolder, string? programPath) : IFileAssociation
+/// <param name="forSvg">Whether this is the registration for SVG files instead of the one for drawings.</param>
+internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner processes, string dataFolder, string? programPath, bool forSvg = false) : IFileAssociation
 {
     private const string Id = "de.limeonfire.presstoshape";
     private const string MimeType = "application/x-presstoshape";
+    private const string SvgMimeTypes = "image/svg+xml;image/svg+xml-compressed";
+    private const string SvgId = Id + ".svg";
 
     private const string TypeDefinition = """
         <?xml version="1.0" encoding="UTF-8"?>
@@ -37,7 +42,9 @@ internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner proc
 
     private string Icons => Path.Combine(dataFolder, "icons", "hicolor");
 
-    private string Launcher => Path.Combine(Applications, Id + ".desktop");
+    private string Launcher => Path.Combine(Applications, (forSvg ? SvgId : Id) + ".desktop");
+
+    private string OtherLauncher => Path.Combine(Applications, (forSvg ? Id : SvgId) + ".desktop");
 
     private string TypeFile => Path.Combine(Mime, "packages", Id + ".xml");
 
@@ -94,9 +101,13 @@ internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner proc
         try
         {
             var icon = Resource("presstoshape.png");
-            files.Write(TypeFile, Encoding.UTF8.GetBytes(TypeDefinition));
             files.Write(AppIcon, icon);
-            files.Write(TypeIcon, icon);
+            if (!forSvg)
+            {
+                files.Write(TypeFile, Encoding.UTF8.GetBytes(TypeDefinition));
+                files.Write(TypeIcon, icon);
+            }
+
             files.Write(Launcher, Encoding.UTF8.GetBytes(LauncherText(programPath)));
             return UpdateCaches();
         }
@@ -112,9 +123,16 @@ internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner proc
         try
         {
             // The launcher first: without it the app counts as not registered.
-            foreach (var path in new[] { Launcher, TypeFile, AppIcon, TypeIcon })
+            files.Delete(Launcher);
+            if (!forSvg)
             {
-                files.Delete(path);
+                files.Delete(TypeFile);
+                files.Delete(TypeIcon);
+            }
+
+            if (!files.Exists(OtherLauncher))
+            {
+                files.Delete(AppIcon);
             }
 
             UpdateCaches();
@@ -130,7 +148,8 @@ internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner proc
     // The type database is required, the file managers know the type only from it. The other two only speed things up.
     private bool UpdateCaches()
     {
-        var typesUpdated = processes.Run("update-mime-database", [Mime]);
+        // The SVG registration adds no type, so the type database stays as it is.
+        var typesUpdated = forSvg || processes.Run("update-mime-database", [Mime]);
         processes.Run("update-desktop-database", [Applications]);
 
         // A cache that is not there is not made: it would stay behind, and would have to be kept up to date from then on.
@@ -143,11 +162,12 @@ internal sealed class LinuxFileAssociation(IUserFiles files, IProcessRunner proc
     }
 
     // The launcher of the packaging, with the full path of the program and the file type.
-    private static string LauncherText(string program)
+    private string LauncherText(string program)
     {
         var lines = Encoding.UTF8.GetString(Resource("presstoshape.desktop")).ReplaceLineEndings("\n").TrimEnd('\n').Split('\n')
             .Select(line => line.StartsWith("Exec=", StringComparison.Ordinal) ? $"Exec={Quoted(program)} %F" : line);
-        return string.Join('\n', lines) + $"\nMimeType={MimeType};\n";
+        var types = forSvg ? SvgMimeTypes : MimeType;
+        return string.Join('\n', lines) + $"\nMimeType={types};\n" + (forSvg ? "NoDisplay=true\n" : string.Empty);
     }
 
     // Two rounds of escaping, as the desktop entry rules ask: first inside the quotes of Exec, then as a text value of the file.

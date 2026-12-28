@@ -65,6 +65,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         _crashes = services.Crashes;
         _appLauncher = services.AppLauncher;
         _fileAssociation = services.FileAssociation;
+        _svgAssociation = services.SvgAssociation;
         _recovery = services.Recovery;
         _recoveryDialogs = services.RecoveryDialogs;
         if (_recovery is not null)
@@ -87,7 +88,8 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         Mirrors = new MirrorEditor(State, services.Messages, localizer);
         Masks = new MaskEditor(State, services.Messages, localizer);
         LayerEditing = new LayerEditor(State, localizer, messages: services.Messages);
-        Images = new ImageImport(State, services.PictureImporter ?? new PictureImporter(), services.Messages, localizer);
+        _svg = new SvgLoader(TextMeasurer, services.PictureImporter ?? new PictureImporter(), localizer);
+        Images = new ImageImport(State, services.PictureImporter ?? new PictureImporter(), services.Messages, localizer, _svg);
         _imageFiles = services.Files;
         _imageDialogs = services.Dialogs;
         _systemClipboard = services.SystemClipboard;

@@ -25,6 +25,8 @@ public class CrashReportViewModelTests
 
         public Task WriteMarkerAsync(string id) => throw new NotSupportedException();
 
+        public Task<string?> ReadTextAsync() => Task.FromResult(Text);
+
         public Task<bool> HasPictureAsync() => throw new NotSupportedException();
 
         public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync() => throw new NotSupportedException();

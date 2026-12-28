@@ -12,6 +12,7 @@ internal abstract partial class EditorShellViewModel
     private bool _started;
     private readonly IAppLauncher? _appLauncher;
     private readonly IFileAssociation? _fileAssociation;
+    private readonly IFileAssociation? _svgAssociation;
 
     /// <summary>
     /// Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls
@@ -45,6 +46,11 @@ internal abstract partial class EditorShellViewModel
         if (_fileAssociation is not null)
         {
             await _fileAssociation.RefreshAsync();
+        }
+
+        if (_svgAssociation is not null)
+        {
+            await _svgAssociation.RefreshAsync();
         }
 
         var outcome = StartRequest.OffersRecovery ? await TryRecoverAsync() : RecoveryOutcome.NothingRestored;

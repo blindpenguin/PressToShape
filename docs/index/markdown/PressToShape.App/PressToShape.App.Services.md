@@ -105,7 +105,7 @@ Shows the export dialog as a modal window over the main window.
 
 `internal sealed class AvaloniaFileDialogs : IFileDialogs`
 
-Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:17-201`
+Source: `src/PressToShape.App/Services/AvaloniaFileDialogs.cs:17-214`
 
 The platform's file pickers, opened over the main window. A picker that is not available gives null, which the callers treat like Cancel. A picked file with a local path gives that path. A file without one (Android) gives a reference from the PressToShape.App.Services.StorageFileRegistry, or null if there is no registry.
 
@@ -114,6 +114,7 @@ The platform's file pickers, opened over the main window. A picker that is not a
 - `public AvaloniaFileDialogs(Func<TopLevel?> owner, ILocalizer localizer, StorageFileRegistry? registry = null)` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<string>> PickImagesAsync()` - _(no documentation)_
+- `public Task<IReadOnlyList<string>> PickForDrawingAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<string>> PickImportAsync()` - _(no documentation)_
 - `public Task<string?> PickPaletteToOpenAsync()` - _(no documentation)_
 - `public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)` - _(no documentation)_
@@ -226,7 +227,7 @@ Shows the settings as a modal window over the main window.
 
 `internal sealed class AvaloniaSystemClipboard : ISystemClipboard`
 
-Source: `src/PressToShape.App/Services/AvaloniaSystemClipboard.cs:18-116`
+Source: `src/PressToShape.App/Services/AvaloniaSystemClipboard.cs:18-134`
 
 The clipboard of the window or view that owner gives.
 
@@ -235,6 +236,7 @@ The clipboard of the window or view that owner gives.
 - `public AvaloniaSystemClipboard(Func<TopLevel?> owner, ILocalizer localizer)` - The clipboard of the window or view that owner gives.
 - `public Task WriteMarkerAsync(string id)` - _(no documentation)_
 - `public Task<bool> WriteTextAsync(string text)` - _(no documentation)_
+- `public Task<string?> ReadTextAsync()` - _(no documentation)_
 - `public Task<bool> HasPictureAsync()` - _(no documentation)_
 - `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - _(no documentation)_
 
@@ -593,13 +595,13 @@ What export needs besides the file services: its dialog, the exporter and the se
 
 `internal sealed record FileServices : IEquatable<FileServices>`
 
-Source: `src/PressToShape.App/Services/FileServices.cs:25-48`
+Source: `src/PressToShape.App/Services/FileServices.cs:25-49`
 
 What the file actions need from the outside: settings, files, file pickers and message dialogs.
 
 **Members**
 
-- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null, CrashServices? Crashes = null, IAppLauncher? AppLauncher = null, IFileAssociation? FileAssociation = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
+- `public FileServices(ISettingsStore Settings, IFileStore Files, IFileDialogs Dialogs, IMessageDialogs Messages, bool RemembersRecentFiles = true, ISettingsDialogs? SettingsDialogs = null, INewDocumentDialogs? NewDocumentDialogs = null, ITextMeasurer? TextMeasurer = null, ITextOutliner? TextOutliner = null, IFontCatalog? FontCatalog = null, IRecoveryStore? Recovery = null, IRecoveryDialogs? RecoveryDialogs = null, TimeProvider? Time = null, IExportDialogs? ExportDialogs = null, IDocumentExporter? DocumentExporter = null, IDocumentSettingsDialogs? DocumentSettingsDialogs = null, IPictureImporter? PictureImporter = null, ISystemClipboard? SystemClipboard = null, ICamera? Camera = null, IPaletteStore? Palettes = null, CrashServices? Crashes = null, IAppLauncher? AppLauncher = null, IFileAssociation? FileAssociation = null, IFileAssociation? SvgAssociation = null)` - What the file actions need from the outside: settings, files, file pickers and message dialogs.
 - `public ISettingsStore Settings { get; init; }` - _(no documentation)_
 - `public IFileStore Files { get; init; }` - _(no documentation)_
 - `public IFileDialogs Dialogs { get; init; }` - _(no documentation)_
@@ -623,6 +625,7 @@ What the file actions need from the outside: settings, files, file pickers and m
 - `public CrashServices? Crashes { get; init; }` - Tells of a crash of an earlier run. null tells of none.
 - `public IAppLauncher? AppLauncher { get; init; }` - _(no documentation)_
 - `public IFileAssociation? FileAssociation { get; init; }` - _(no documentation)_
+- `public IFileAssociation? SvgAssociation { get; init; }` - _(no documentation)_
 
 **Relationships**
 
@@ -923,7 +926,7 @@ The registration that opens drawings with this app on a double-click, for the cu
 
 `internal interface IFileDialogs`
 
-Source: `src/PressToShape.App/Services/IFileDialogs.cs:7-29`
+Source: `src/PressToShape.App/Services/IFileDialogs.cs:7-32`
 
 The file pickers. Each returns a local file path, or null if the user cancelled.
 
@@ -933,6 +936,7 @@ The file pickers. Each returns a local file path, or null if the user cancelled.
 - `public Task<string?> PickProjectToSaveAsync(string suggestedFileName)` - Lets the user choose where to save a project file. The suggested name includes the .p2s ending.
 - `public Task<string?> PickExportAsync(string suggestedFileName, ExportFormat format)` - Lets the user choose where to export the SVG. The suggested name includes the .svg ending.
 - `public Task<IReadOnlyList<string>> PickImagesAsync()` - Lets the user pick pictures to import. Empty if the user cancelled.
+- `public Task<IReadOnlyList<string>> PickForDrawingAsync()` - Lets the user pick pictures and SVG files to import into the drawing. Empty if the user cancelled.
 - `public Task<IReadOnlyList<string>> PickImportAsync()` - Lets the user pick drawings and pictures to import into the gallery. Empty if the user cancelled.
 - `public Task<string?> PickPaletteToOpenAsync()` - Lets the user pick a palette file to import.
 - `public Task<PickedPaletteTarget?> PickPaletteToSaveAsync(string baseName)` - Lets the user choose where to export the palette. The suggested name is baseName, without a folder or ending.
@@ -1144,6 +1148,7 @@ Turns the content of a file into a picture as a drawing stores it.
 - Injected into `PressToShape.App.Services.FileServices`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.Workspace.ImageImport`
+- Injected into `PressToShape.App.Workspace.SvgLoader`
 
 ## IProcessRunner (interface)
 
@@ -1246,14 +1251,15 @@ Shows the settings window: a modal window on the desktop, an overlay inside the 
 
 `internal interface ISystemClipboard`
 
-Source: `src/PressToShape.App/Services/ISystemClipboard.cs:11-24`
+Source: `src/PressToShape.App/Services/ISystemClipboard.cs:11-27`
 
-The clipboard of the system, as far as images need it. Copied objects stay in the app (PressToShape.App.Workspace.ShapeClipboard). The system clipboard only gets a marker then, so that a picture copied before does not count as the newest any more.
+The clipboard of the system, as far as images and SVG texts need it. Copied objects stay in the app (PressToShape.App.Workspace.ShapeClipboard). The system clipboard only gets a marker then, so that a picture copied before does not count as the newest any more.
 
 **Members**
 
 - `public Task WriteMarkerAsync(string id)` - Replaces the content by the marker of a copy of objects. A clipboard that cannot be written stays as it is.
 - `public Task<bool> WriteTextAsync(string text)` - Replaces the content by a text. Returns false if the clipboard cannot be written.
+- `public Task<string?> ReadTextAsync()` - The text on the clipboard, or null if there is none or it cannot be read.
 - `public Task<bool> HasPictureAsync()` - Whether a picture or picture files are on the clipboard. False if it cannot be read.
 - `public Task<IReadOnlyList<PictureSource>> ReadPicturesAsync()` - The picture or the picture files on the clipboard. Empty if there are none or it cannot be read.
 
@@ -1350,13 +1356,13 @@ Opens a web address, and shows it in a message when that fails, so it can be cop
 
 `internal sealed class LinuxFileAssociation : IFileAssociation`
 
-Source: `src/PressToShape.App/Services/LinuxFileAssociation.cs:16-171`
+Source: `src/PressToShape.App/Services/LinuxFileAssociation.cs:19-191`
 
-The registration on Linux, after the freedesktop.org rules: a launcher, a file type for *.p2s and two icons under the user's data folder. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough.
+The registration on Linux, after the freedesktop.org rules, in the user's data folder. For drawings: a launcher, a file type for *.p2s and two icons. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough. For SVG files: a second launcher that is not listed in the menus, so that the app is offered for them. The system knows their type already, and no default is set. Both use the app icon, which stays while one of them is there.
 
 **Members**
 
-- `public LinuxFileAssociation(IUserFiles files, IProcessRunner processes, string dataFolder, string? programPath)` - The registration on Linux, after the freedesktop.org rules: a launcher, a file type for *.p2s and two icons under the user's data folder. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough.
+- `public LinuxFileAssociation(IUserFiles files, IProcessRunner processes, string dataFolder, string? programPath, bool forSvg = false)` - The registration on Linux, after the freedesktop.org rules, in the user's data folder. For drawings: a launcher, a file type for *.p2s and two icons. The launcher is the only application of the new type, so no default application has to be set, and removing the files is enough. For SVG files: a second launcher that is not listed in the menus, so that the app is offered for them. The system knows their type already, and no default is set. Both use the app icon, which stays while one of them is there.
 - `public string DataFolder(Func<string, string?> environment, string home)` - The user's data folder by the XDG rules: XDG_DATA_HOME if it is a full path.
 - `public bool IsRegistered { get; }` - _(no documentation)_
 - `public Task<bool> RegisterAsync()` - _(no documentation)_

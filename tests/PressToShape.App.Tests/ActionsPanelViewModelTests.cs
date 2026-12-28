@@ -31,7 +31,7 @@ public class ActionsPanelViewModelTests
     }
 
     [Theory]
-    [InlineData(0, "Document: New|Save a Copy…|Import Image…|Export…|Document Settings…;App: Preferences…;Language: English|Deutsch")]
+    [InlineData(0, "Document: New|Save a Copy…|Import…|Export…|Document Settings…;App: Preferences…;Language: English|Deutsch")]
     [InlineData(1, "Clipboard: Cut|Copy|Paste|Paste in Place|Copy Appearance|Paste Appearance|Duplicate|Delete;Selection: Select All|Deselect")]
     [InlineData(2, "Group: Group|Ungroup;Arrange: Bring to Front|Bring Forward|Send Backward|Send to Back;Move to layer: To Layer Above|To Layer Below;Lock and hide: Lock|Unlock All|Hide|Show All")]
     [InlineData(3, "Convert: Convert Object to Path|Convert Text to Path|Stroke to Path;Boolean: Union|Difference|Intersection|Exclusion;Combine: Combine|Break Apart;Edit path: Reverse Direction|Simplify")]

@@ -45,4 +45,5 @@ internal sealed record FileServices(
     IPaletteStore? Palettes = null,
     CrashServices? Crashes = null,
     IAppLauncher? AppLauncher = null,
-    IFileAssociation? FileAssociation = null);
+    IFileAssociation? FileAssociation = null,
+    IFileAssociation? SvgAssociation = null);

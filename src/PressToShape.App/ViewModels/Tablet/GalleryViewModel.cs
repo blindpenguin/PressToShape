@@ -39,6 +39,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     private readonly Func<Task> _create;
     private readonly List<UnreadableCopy> _copies = [];
     private readonly IPaletteStore? _palettes;
+    private readonly SvgLoader _svg;
     private int _listing;
 
     public GalleryViewModel(
@@ -53,7 +54,8 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         Func<Task> create,
         RenameDialogHost? renameHost = null,
         IPictureImporter? pictures = null,
-        IPaletteStore? palettes = null)
+        IPaletteStore? palettes = null,
+        SvgLoader? svg = null)
         : base(localizer)
     {
         _library = library ?? throw new ArgumentNullException(nameof(library));
@@ -67,6 +69,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         RenameHost = renameHost ?? new RenameDialogHost();
         _pictures = pictures ?? new PictureImporter();
         _palettes = palettes;
+        _svg = svg ?? new SvgLoader(new AvaloniaTextMeasurer(), _pictures, localizer);
     }
 
     /// <summary>Whether the gallery covers the editor.</summary>
@@ -207,7 +210,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         }
     }
 
-    // What the file is decides its content, not its name: a picture becomes a new drawing, everything else must be a drawing.
+    // What the file is decides its content, not its name: a picture or an SVG becomes a new drawing, everything else must be a drawing.
     private async Task ImportFileAsync(string path)
     {
         var fileName = path[(path.LastIndexOfAny(['/', '\\']) + 1)..];
@@ -216,6 +219,12 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         try
         {
             bytes = await _files.ReadAllBytesAsync(path, PictureImporter.MaxFileBytes);
+            if (await Task.Run(() => SvgLoader.IsSvg(bytes)))
+            {
+                await AddSvgAsync(fileName, bytes);
+                return;
+            }
+
             var picture = await _pictures.ImportAsync(bytes);
             if (picture.Picture is { } data)
             {
@@ -277,6 +286,11 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             return null;
         }
 
+        if (await Task.Run(() => SvgLoader.IsSvg(bytes)))
+        {
+            return await AddSvgAsync(fileName, bytes);
+        }
+
         var result = await Task.Run(() => ProjectFile.Read(bytes));
         if (result.Document is null)
         {
@@ -285,6 +299,33 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         }
 
         return await AddDrawingFileAsync(fileName, bytes);
+    }
+
+    // An SVG becomes a drawing of its own, named after the file.
+    private async Task<(Guid Id, string Name)?> AddSvgAsync(string fileName, byte[] bytes)
+    {
+        var read = await _svg.ReadAsync(bytes);
+        if (read.Error is { } error)
+        {
+            await ShowOpenErrorAsync(fileName, _svg.ReasonOf(error));
+            return null;
+        }
+
+        var drawing = PaletteLibrary.ForNewDrawing(read.ToDocument(Localizer.T("Layer 1")), _palettes, Localizer);
+        var written = await Task.Run(() => ProjectFile.Fits(drawing) ? ProjectFile.Write(drawing) : null);
+        if (written is null)
+        {
+            await ShowOpenErrorAsync(fileName, Localizer.T("The drawing would get too large to be saved."));
+            return null;
+        }
+
+        var added = await AddAsync(Path.GetFileNameWithoutExtension(fileName), written);
+        if (added is not null && _svg.MessageOf(read.Notes, fileName) is { } message)
+        {
+            await _messages.ShowErrorAsync(message);
+        }
+
+        return added;
     }
 
     // The drawing is named after the file, without its extension.

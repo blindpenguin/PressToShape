@@ -6,7 +6,7 @@ A drawing can hold pictures, for example a photo to trace over, a sketch or a lo
 
 PressToShape reads **PNG**, **JPEG** and **WebP**.
 
-- **File > Import Image…** adds one or several pictures to the middle of the artboard.
+- **File > Import…** adds one or several pictures to the middle of the artboard. It also takes [SVG files](files.md#svg-files), which arrive as layers of objects.
 - **Drop** picture files from your file manager onto the canvas. They are placed where you drop them.
 - **Paste** (`Ctrl+V`) adds a picture or screenshot you copied in another program. Paste always takes what you copied last, whether that was a picture or objects in PressToShape.
 
@@ -40,6 +40,7 @@ Drag the edges and corners of the frame, then press **Confirm** or `Enter`. **Ca
 
 ## On the tablet
 
-- **Import Image…** and **Take Photo** are on the **File** tab of the actions panel, the **⋮** button. **Take Photo** is there if the tablet has a camera app.
-- **Import** in the gallery makes a new drawing from each picture, in the picture's size.
+- **Import…** and **Take Photo** are on the **File** tab of the actions panel, the **⋮** button. **Take Photo** is there if the tablet has a camera app.
+- **Import** in the gallery makes a new drawing from each picture, in the picture's size, and from each [SVG file](files.md#svg-files).
+- **Open with** from another app makes a new drawing from an SVG file, as does sharing one to PressToShape.
 - **Share** pictures to PressToShape from another app. They go into the open drawing, or become a new one.

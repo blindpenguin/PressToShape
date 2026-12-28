@@ -12,6 +12,11 @@ internal sealed partial class CanvasAreaViewModel
 
     public bool CanDropPictures => Images is { CanImport: true };
 
+    /// <summary>The document point in the middle of the canvas area, or of the artboard before the area has a size.</summary>
+    public (double X, double Y) ViewCenter => ViewportWidth > 0 && ViewportHeight > 0
+        ? (ToDocumentX(ViewportWidth / 2), ToDocumentY(ViewportHeight / 2))
+        : (_state.Document.ArtboardWidth / 2, _state.Document.ArtboardHeight / 2);
+
     /// <summary>Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.</summary>
     public async Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)
     {

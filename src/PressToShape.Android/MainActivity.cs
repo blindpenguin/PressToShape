@@ -26,6 +26,8 @@ namespace PressToShape.Android;
 // "Open with" for drawings. Most file apps do not know the extension and call such a file an unknown one, so those are offered too.
 [IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault], DataScheme = "content", DataMimeType = "application/x-presstoshape")]
 [IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault], DataScheme = "content", DataMimeType = "application/octet-stream")]
+// SVG files become drawings of their own.
+[IntentFilter([Intent.ActionView], Categories = [Intent.CategoryDefault], DataScheme = "content", DataMimeType = "image/svg+xml")]
 public class MainActivity : AvaloniaMainActivity
 {
     private const string ResumeKey = "resume";
@@ -137,8 +139,27 @@ public class MainActivity : AvaloniaMainActivity
 
         _ = Task.Run(() =>
         {
-            var pictures = uris.Select(uri => SharedFiles.ReadPicture(resolver, uri)).ToList();
-            RunOnUiThread(() => (Avalonia.Application.Current as PressToShapeApp)?.ReceivePictures(pictures));
+            // A shared SVG is opened like with "Open with", not put into the drawing as a picture.
+            var svg = uris.Where(uri => SharedFiles.IsSvg(resolver, uri)).ToList();
+            var drawings = svg.Select(uri => SharedFiles.ReadDrawing(resolver, uri)).ToList();
+            var pictures = uris.Except(svg).Select(uri => SharedFiles.ReadPicture(resolver, uri)).ToList();
+            RunOnUiThread(() =>
+            {
+                if (Avalonia.Application.Current is not PressToShapeApp app)
+                {
+                    return;
+                }
+
+                if (drawings.Count > 0)
+                {
+                    app.ReceiveDrawings(drawings);
+                }
+
+                if (pictures.Count > 0)
+                {
+                    app.ReceivePictures(pictures);
+                }
+            });
         });
     }
 

@@ -27,6 +27,8 @@
 
             <CheckBox x:Name="FileAssociationSwitch" Classes="setting" IsVisible="{Binding Settings.OffersFileAssociation}" Content="{loc:T 'Open .p2s files with PressToShape'}" IsChecked="{Binding Settings.OpenDrawingFiles}" />
 
+            <CheckBox x:Name="SvgAssociationSwitch" Classes="setting" IsVisible="{Binding Settings.OffersSvgAssociation}" Content="{loc:T 'Offer PressToShape for opening .svg files'}" IsChecked="{Binding Settings.OpenSvgFiles}" />
+
             <Button Classes="dialogButton" HorizontalAlignment="Left" Content="{loc:T 'Restore defaults'}"
                     Command="{Binding Settings.RestoreDefaultsCommand}" />
 

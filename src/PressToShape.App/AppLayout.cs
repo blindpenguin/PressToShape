@@ -52,7 +52,8 @@ internal static class AppLayout
                 Palettes: palettes,
                 Crashes: crashes is null ? null : new CrashServices(crashes, new AvaloniaCrashDialogs(() => desktop.MainWindow), Launcher: new AvaloniaUriLauncher(() => desktop.MainWindow)),
                 AppLauncher: new ProcessAppLauncher(),
-                FileAssociation: CreateFileAssociation());
+                FileAssociation: CreateFileAssociation(forSvg: false),
+                SvgAssociation: CreateFileAssociation(forSvg: true));
             var window = new MainWindow
             {
                 DataContext = new DesktopShellViewModel(
@@ -77,12 +78,13 @@ internal static class AppLayout
     }
 
     // Only Linux can be set up from inside the app.
-    private static LinuxFileAssociation? CreateFileAssociation() => OperatingSystem.IsLinux()
+    private static LinuxFileAssociation? CreateFileAssociation(bool forSvg) => OperatingSystem.IsLinux()
         ? new LinuxFileAssociation(
             new LocalUserFiles(),
             new ProcessRunner(),
             LinuxFileAssociation.DataFolder(Environment.GetEnvironmentVariable, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)),
-            ProcessAppLauncher.ProgramPath(Environment.GetEnvironmentVariable, Environment.ProcessPath))
+            ProcessAppLauncher.ProgramPath(Environment.GetEnvironmentVariable, Environment.ProcessPath),
+            forSvg)
         : null;
 
     // Questions and pickers opened from the settings window must be owned by it, or they could open behind it.

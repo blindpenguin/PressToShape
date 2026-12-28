@@ -59,6 +59,24 @@ internal sealed class AvaloniaSystemClipboard(Func<TopLevel?> owner, ILocalizer 
         }
     }
 
+    public async Task<string?> ReadTextAsync()
+    {
+        if (owner()?.Clipboard is not { } clipboard)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await clipboard.TryGetTextAsync();
+        }
+        catch (Exception ex)
+        {
+            Report(ex);
+            return null;
+        }
+    }
+
     public async Task<bool> HasPictureAsync() => (await ReadPicturesAsync()).Count > 0;
 
     // The content of a picture is only read when the source is asked for it.

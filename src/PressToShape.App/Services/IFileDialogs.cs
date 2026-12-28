@@ -18,6 +18,9 @@ internal interface IFileDialogs
     /// <summary>Lets the user pick pictures to import. Empty if the user cancelled.</summary>
     Task<IReadOnlyList<string>> PickImagesAsync();
 
+    /// <summary>Lets the user pick pictures and SVG files to import into the drawing. Empty if the user cancelled.</summary>
+    Task<IReadOnlyList<string>> PickForDrawingAsync();
+
     /// <summary>Lets the user pick drawings and pictures to import into the gallery. Empty if the user cancelled.</summary>
     Task<IReadOnlyList<string>> PickImportAsync();
 

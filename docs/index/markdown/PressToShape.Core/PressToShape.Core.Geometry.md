@@ -57,6 +57,7 @@ An axis-aligned rectangle in document units. Origin is the artboard's top-left c
 - Injected into `PressToShape.App.Workspace.PathPointTargets.NearSegment`
 - Injected into `PressToShape.App.Workspace.SmartBox`
 - Injected into `PressToShape.App.Workspace.SmartSize`
+- Injected into `PressToShape.Core.IO.Svg.SvgImportResult`
 
 ## Cubic (record)
 

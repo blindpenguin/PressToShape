@@ -515,6 +515,134 @@ _(no documentation)_
 - `public void Merge_FadedLayers_KeepTheirLook()` - _(no documentation)_
 - `public void Merge_OtherOriginAndFinerPixels_KeepsThePositions()` - _(no documentation)_
 
+## SvgImportMaskTests (class)
+
+`public sealed class SvgImportMaskTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportMaskTests.cs:10-56`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Read_ClipPath_IsAClippingMaskOnTop()` - _(no documentation)_
+- `public Task Read_ClipPathOfSeveralShapes_IsOnePath()` - _(no documentation)_
+- `public Task Read_Mask_IsAnOpacityMask()` - _(no documentation)_
+- `public Task Read_EmptyOrMissingOrSelfReferringClip_Ends()` - _(no documentation)_
+
+## SvgImportPaintTests (class)
+
+`public sealed class SvgImportPaintTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportPaintTests.cs:8-107`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Read_NoPaint_IsFilledBlackWithoutStroke()` - _(no documentation)_
+- `public Task Read_StrokeSettings_AreScaledWithTheShape()` - _(no documentation)_
+- `public Task Read_Dashes_BecomeOneDashAndGap(string dashes, StrokeDashType type, int notes)` - _(no documentation)_
+- `public Task Read_LinearGradient_HasTheSameColorsAsTheFile(string gradient, string transform)` - _(no documentation)_
+- `public Task Read_RadialGradient_FromAReference_KeepsCenterAxesAndFocus()` - _(no documentation)_
+- `public Task Read_WhatAPaintCannotBe_IsNotedOrFallsBack()` - _(no documentation)_
+
+## SvgImportRoundTripTests (class)
+
+`public sealed class SvgImportRoundTripTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportRoundTripTests.cs:15-151`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Shapes_KeepTypeBoxTurnAndLook()` - _(no documentation)_
+- `public Task Layers_KeepNameOpacityAndGroups()` - _(no documentation)_
+- `public Task Texts_KeepWordsPlaceAndStyle(TextAlignType alignment, double rotation)` - _(no documentation)_
+- `public Task Pictures_KeepCropFlipAndTurn()` - _(no documentation)_
+- `public Task Masks_StayMasks(MaskType type)` - _(no documentation)_
+
+## SvgImportShapeTests (class)
+
+`public sealed class SvgImportShapeTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportShapeTests.cs:9-100`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Read_Rect_WithRoundCorners()` - _(no documentation)_
+- `public Task Read_Rect_WithUnevenRadii_IsAPath()` - _(no documentation)_
+- `public Task Read_TurnedAndScaledRect_StaysARectangle()` - _(no documentation)_
+- `public Task Read_SlantedRect_LosesTheSlantAndKeepsItsSides()` - _(no documentation)_
+- `public Task Read_CircleAndEllipse()` - _(no documentation)_
+- `public Task Read_LinePolylinePolygon_ArePaths()` - _(no documentation)_
+- `public Task Read_SlantedPath_KeepsItsExactOutline()` - _(no documentation)_
+- `public Task Read_UseAndSymbolAndNestedSvg_PlaceTheirContent()` - _(no documentation)_
+- `public Task Read_NothingToDraw_IsDroppedWithoutANote()` - _(no documentation)_
+
+## SvgImportTests (class)
+
+`public sealed class SvgImportTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportTests.cs:12-169`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Read_PageSize_ComesFromSizeOrViewBox(string size, double width, double height)` - _(no documentation)_
+- `public Task Read_ViewBox_ScalesTheContent()` - _(no documentation)_
+- `public Task ToDocument_WithoutAPage_FitsTheContent()` - _(no documentation)_
+- `public Task Read_InkscapeLayersAndLooseShapes_KeepTheirOrder()` - _(no documentation)_
+- `public Task Read_GroupsAndHidden_AreKept()` - _(no documentation)_
+- `public Task Read_Compressed_IsTheSameAsPlain()` - _(no documentation)_
+- `public Task Read_Unreadable_GivesAnError(string text, SvgImportError error)` - _(no documentation)_
+- `public Task Read_EntityBombOrExternalEntity_LoadsNothing()` - _(no documentation)_
+- `public Task Read_DeepNesting_GivesAnError()` - _(no documentation)_
+- `public Task Read_TooMany_GivesAnError()` - _(no documentation)_
+- `public Task Read_UseThatHoldsItself_Ends()` - _(no documentation)_
+- `public Task Read_UsesThatMultiplyEachOther_GiveAnError()` - _(no documentation)_
+- `public Task Read_WhatCannotBeShown_IsNoted()` - _(no documentation)_
+
+## SvgImportTextImageTests (class)
+
+`public sealed class SvgImportTextImageTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgImportTextImageTests.cs:9-74`
+
+_(no documentation)_
+
+**Members**
+
+- `public Task Read_Text_KeepsBaselineAndAnchor(string anchor, double x)` - _(no documentation)_
+- `public Task Read_TextLines_BecomeLineBreaksWithTheirSpacing()` - _(no documentation)_
+- `public Task Read_MixedStyles_BecomeTheFirstStyleWithANote()` - _(no documentation)_
+- `public Task Read_EmbeddedPicture_KeepsItsProportionsInTheBox()` - _(no documentation)_
+- `public Task Read_MirroredPicture_IsFlipped()` - _(no documentation)_
+- `public Task Read_LinkedAndBrokenPictures_AreLeftOutAndNamed()` - _(no documentation)_
+
+## SvgReads (class)
+
+`internal static class SvgReads`
+
+Source: `tests/PressToShape.Core.Tests/SvgReads.cs:13-45`
+
+_(no documentation)_
+
+**Members**
+
+- `public string Png` - _(no documentation)_
+- `public SvgImportOptions Options()` - _(no documentation)_
+- `public Task<SvgImportResult> Read(string svg)` - _(no documentation)_
+- `public Task<SvgImportResult> Body(string body, string size = "width='100' height='100'")` - _(no documentation)_
+- `public Task<T> Single<T>(string body)` - _(no documentation)_
+- `public int Count(this SvgImportResult result, SvgNoteType type)` - _(no documentation)_
+- `public void Near(double expected, double actual)` - _(no documentation)_
+- `public void Box(Shape shape, double x, double y, double width, double height)` - _(no documentation)_
+
 ## SvgSketchTests (class)
 
 `public class SvgSketchTests`
@@ -528,3 +656,41 @@ _(no documentation)_
 - `public void ToUtf8_Default_LeavesSketchLayersOut()` - _(no documentation)_
 - `public void ToUtf8_WithSketches_WritesAPictureInItsPlaceWithoutTheReference()` - _(no documentation)_
 - `public void ToUtf8_HiddenOrEmptySketch_WritesNoPicture()` - _(no documentation)_
+
+## SvgStyleTests (class)
+
+`public sealed class SvgStyleTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgStyleTests.cs:7-54`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Declared_Weight_DecidesWhatHolds(string element, string expected)` - _(no documentation)_
+- `public void Declared_TypeRuleAndList_Apply()` - _(no documentation)_
+- `public void Declared_Important_BeatsTheStyleAttribute()` - _(no documentation)_
+- `public void Add_WhatIsNotUnderstood_IsCountedAndSkipped()` - _(no documentation)_
+- `public void Child_TakesOverInheritedPropertiesOnly()` - _(no documentation)_
+
+## SvgValueTests (class)
+
+`public sealed class SvgValueTests`
+
+Source: `tests/PressToShape.Core.Tests/SvgValueTests.cs:8-111`
+
+_(no documentation)_
+
+**Members**
+
+- `public void PathData_LinesRelativeAndAbsolute_GiveTheirPoints()` - _(no documentation)_
+- `public void PathData_ClosedWithACurveBackToTheStart_HasNoDoubleNode()` - _(no documentation)_
+- `public void PathData_Quadratics_BecomeCubics()` - _(no documentation)_
+- `public void PathData_ArcWithJoinedFlags_EndsAtItsTarget()` - _(no documentation)_
+- `public void PathData_SubPathsAndACommandAfterClose_AreSeparateOutlines()` - _(no documentation)_
+- `public void PathData_BadData_KeepsWhatWasGood(string data, int outlines)` - _(no documentation)_
+- `public void Transform_List_AppliesTheLastFirst()` - _(no documentation)_
+- `public void Transform_SkewAndMirror_AreRecognized()` - _(no documentation)_
+- `public void Color_EveryForm_IsRead(string text, byte r, byte g, byte b, byte a)` - _(no documentation)_
+- `public void Color_Unknown_IsNone(string text)` - _(no documentation)_
+- `public void Length_Units_AreAt96PerInch(string text, double expected)` - _(no documentation)_

@@ -56,8 +56,8 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public ICanvasPressGuard? PressGuard { get; set; }` - May use up a press before the tool gets it. Without one every press reaches the tool.
 - `public Guid? EditedTextId { get; }` - The id of the text that is being edited, or null.
 - `public double GridSpacing { get; }` - The distance between grid lines in document units.
-- `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public bool PenOnly { get; }` - Whether fingers leave the drawing alone.
+- `public (double X, double Y) ViewCenter { get; }` - The document point in the middle of the canvas area, or of the artboard before the area has a size.
 - `public bool IsBrushTool { get; }` - _(no documentation)_
 - `public bool SmartGuides { get; }` - Whether the smart guides (labels, equal spacing, equal size, path points) are on.
 - `public bool ShowRulers { get; }` - Whether the rulers are shown.
@@ -65,6 +65,7 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public bool IsStrokeTool { get; }` - Whether the active tool draws lines, so that a quick second press starts another line and is no double-click.
 - `public bool IsWatchingLongPress { get; }` - Whether a press may still become a long press, so the view keeps calling PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.Tick.
 - `public bool ShowGuides { get; }` - Whether the ruler guides are drawn, can be moved and are snapped to.
+- `public Task DropPicturesAsync(IReadOnlyList<PictureSource> sources, double screenX, double screenY)` - Imports the dropped files centered on the drop point, given in screen pixels of the canvas area.
 - `public string EditedText { get; set; }` - The content of the text that is being edited, empty when none is. The editor sets it while the user types. The document does not change until the editing ends (see PressToShape.App.ViewModels.Editor.CanvasAreaViewModel.CommitTextEditCommand), and a point text gets the measured size of its content meanwhile.
 - `public IReadOnlyList<ScreenSnapGuide> SnapGuidesOnScreen { get; }` - The guide lines of the current drag in screen pixels. Empty without a snap to an object.
 - `public bool TakesFocus(InputPointerType inputType)` - Whether the canvas takes the focus for a press. Not for a press that does nothing else, and not for a finger that leaves a typed text alone: losing the focus ends the typing, which changes the drawing.
@@ -532,11 +533,11 @@ Autosave and recovery of the shell.
 - `public IRelayCommand UngroupCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.Ungroup.
 - `public IAsyncRelayCommand UnionShapesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnionShapes.
 - `public IRelayCommand UnlockAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Editor.EditorShellViewModel.UnlockAll.
-- `public Task RefreshClipboardAsync()` - Looks at the system clipboard again. The layout calls it when the app comes to the front.
-- `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `public ImageImport Images { get; }` - Puts pictures into the drawing. Paste, drop and the platform hooks use it too.
-- `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `protected bool OffersAutosave { get; }` - Whether the settings have the autosave switch.
 - `public Task<bool> ImportImagesAsync(IReadOnlyList<string> paths, (double X, double Y)? center = null)` - Imports the files of these paths. Each path is released when it was read.
+- `public Task TryStartAsync()` - Runs the start of the layout, once, when it is shown. A failure is reported to the user and does not escape, because the view calls this from an async void handler. Later calls do nothing.
+- `public Task RefreshClipboardAsync()` - Looks at the system clipboard again. The layout calls it when the app comes to the front.
 - `internal AutosavePreferences Autosave { get; }` - The autosave switch.
 - `public Task AutosaveTickAsync()` - Looks for changes to protect. The view calls this about once a second; no failure escapes.
 - `public GeneratorBarPreferences BarPreferences { get; }` - Whether the floating bar of a generator is shown.
@@ -2236,7 +2237,7 @@ One row of the category list of the settings window, with the page it shows.
 
 `internal partial sealed class SettingsViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-120`
+Source: `src/PressToShape.App/ViewModels/Editor/SettingsViewModel.Navigation.cs:13-121`
 
 The content of the settings window: a copy of the user settings that the user edits, and the rules for applying it. Nothing reaches PressToShape.App.Workspace.SnapPreferences or the language before PressToShape.App.ViewModels.Editor.SettingsViewModel.Apply (the window has OK and Cancel). The categories, the navigation and the commands are in the other part of this class.
 
@@ -2251,12 +2252,14 @@ The content of the settings window: a copy of the user settings that the user ed
 - `public IReadOnlyList<SettingsCategoryViewModel> Categories { get; private set; }` - The categories in the order of the list.
 - `public SettingsCategoryViewModel SelectedCategory { get; set; }` - _(no documentation)_
 - `public bool IsPageOpen { get; set; }` - _(no documentation)_
-- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null, IFileAssociation? association = null)` - _(no documentation)_
+- `public SettingsViewModel(SnapPreferences snapping, ILocalizer localizer, CultureInfo systemUiCulture, bool defaultShowRulers, AutosavePreferences autosave, PaletteSettingsServices? palettes = null, PenPreferences? pen = null, IFileAssociation? association = null, IFileAssociation? svgAssociation = null)` - _(no documentation)_
 - `public PalettesSettingsPageViewModel? Palettes { get; }` - The Palettes page, with its own copy of the stored palettes. null where there is none.
 - `public Task SavePalettesAsync()` - Stores the changes of the Palettes page. Called after OK, and not for Cancel.
 - `public bool OffersAutosave { get; init; }` - Whether the autosave switch is offered. A layout without recovery copies turns it off.
 - `public bool OffersFileAssociation { get; }` - Whether the switch for opening drawings on a double-click is offered.
 - `public bool OpenDrawingFiles { get; set; }` - _(no documentation)_
+- `public bool OffersSvgAssociation { get; }` - Whether the switch for offering the app for SVG files is there.
+- `public bool OpenSvgFiles { get; set; }` - _(no documentation)_
 - `public IReadOnlyList<LanguageInfo> Languages { get; }` - The languages the user can choose from, each with its name in its own language.
 - `public LanguageInfo SelectedLanguage { get; set; }` - _(no documentation)_
 - `public bool ShowRulers { get; set; }` - _(no documentation)_

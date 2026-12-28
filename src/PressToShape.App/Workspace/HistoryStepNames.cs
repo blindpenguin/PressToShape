@@ -135,6 +135,7 @@ internal static class HistoryStepNames
         HistoryStepType.AlignShapes => N("Align"),
         HistoryStepType.DistributeShapes => N("Distribute"),
         HistoryStepType.ImportImage => N("Import image"),
+        HistoryStepType.ImportSvg => N("Import SVG"),
         HistoryStepType.CropImage => N("Crop image"),
         HistoryStepType.AddWidthPoint => N("Add width point"),
         HistoryStepType.ChangeWidth => N("Change line width"),

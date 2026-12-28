@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
+using PressToShape.App.Localization;
+using PressToShape.App.Services;
 
 namespace PressToShape.App.ViewModels.Editor;
 
@@ -25,7 +27,7 @@ internal abstract partial class EditorShellViewModel
             return;
         }
 
-        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings, State.Pen, _fileAssociation) { OffersAutosave = OffersAutosave };
+        var viewModel = new SettingsViewModel(State.Snapping, _localizer, CultureInfo.CurrentUICulture, _showRulersByDefault, Autosave, _paletteSettings, State.Pen, _fileAssociation, _svgAssociation) { OffersAutosave = OffersAutosave };
         var accepted = false;
         viewModel.CloseRequested += (_, ok) => accepted = ok;
 
@@ -45,28 +47,31 @@ internal abstract partial class EditorShellViewModel
         {
             viewModel.Apply();
             await viewModel.SavePalettesAsync();
-            await ApplyFileAssociationAsync(viewModel.OpenDrawingFiles);
+            await ApplyFileAssociationAsync(
+                _fileAssociation, viewModel.OpenDrawingFiles,
+                Localizer.N("PressToShape could not be set up to open .p2s files."), Localizer.N("The setup for opening .p2s files could not be removed."));
+            await ApplyFileAssociationAsync(
+                _svgAssociation, viewModel.OpenSvgFiles,
+                Localizer.N("PressToShape could not be offered for .svg files."), Localizer.N("The offer for .svg files could not be removed."));
         }
     }
 
     // The system is only touched when the switch differs from what is registered. A failure shows the next time the window is opened.
-    private async Task ApplyFileAssociationAsync(bool wanted)
+    private async Task ApplyFileAssociationAsync(IFileAssociation? association, bool wanted, string notAdded, string notRemoved)
     {
-        if (_fileAssociation is null || _fileAssociation.IsRegistered == wanted)
+        if (association is null || association.IsRegistered == wanted)
         {
             return;
         }
 
-        if (wanted ? await _fileAssociation.RegisterAsync() : await _fileAssociation.UnregisterAsync())
+        if (wanted ? await association.RegisterAsync() : await association.UnregisterAsync())
         {
             return;
         }
 
         if (_messages is not null)
         {
-            await _messages.ShowErrorAsync(wanted
-                ? _localizer.T("PressToShape could not be set up to open .p2s files.")
-                : _localizer.T("The setup for opening .p2s files could not be removed."));
+            await _messages.ShowErrorAsync(_localizer.T(wanted ? notAdded : notRemoved));
         }
     }
 }

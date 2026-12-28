@@ -36,7 +36,7 @@ The undo and redo history of a document, kept as snapshots. Documents are immuta
 
 `public enum HistoryStepType`
 
-Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-390`
+Source: `src/PressToShape.Core/History/HistoryStepType.cs:4-393`
 
 What a step of the history did. The app turns each value into a translated name.
 
@@ -162,6 +162,7 @@ What a step of the history did. The app turns each value into a translated name.
 - `public StrokeToPath` - _(no documentation)_
 - `public SimplifyPath` - _(no documentation)_
 - `public ImportImage` - Pictures were imported as images.
+- `public ImportSvg` - The layers of an SVG file were added.
 - `public CropImage` - The visible part of an image was changed.
 - `public AddWidthPoint` - A width point was added to a line.
 - `public ChangeWidth` - The width at a width point was changed.

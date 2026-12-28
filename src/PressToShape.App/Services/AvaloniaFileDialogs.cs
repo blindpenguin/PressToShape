@@ -38,13 +38,26 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
         {
             Title = _localizer.T("Open drawing"),
             AllowMultiple = false,
-            FileTypeFilter = [ProjectFileType(), AllFilesType()],
+            FileTypeFilter = [new(_localizer.T("Drawings")) { Patterns = ["*.p2s", "*.svg", "*.svgz"] }, AllFilesType()],
         });
 
         return files.Select(ResultOf).FirstOrDefault(p => p is not null);
     }
 
-    public async Task<IReadOnlyList<string>> PickImagesAsync()
+    public Task<IReadOnlyList<string>> PickImagesAsync() => PickManyAsync(_localizer.T("Import Image"), PictureFileType());
+
+    public Task<IReadOnlyList<string>> PickForDrawingAsync()
+    {
+        var pictures = PictureFileType();
+        return PickManyAsync(_localizer.T("Import"), new(_localizer.T("Pictures and SVG files"))
+        {
+            Patterns = [.. pictures.Patterns ?? [], "*.svg", "*.svgz"],
+            MimeTypes = [.. pictures.MimeTypes ?? [], "image/svg+xml", "image/svg+xml-compressed", "application/gzip"],
+            AppleUniformTypeIdentifiers = pictures.AppleUniformTypeIdentifiers,
+        });
+    }
+
+    private async Task<IReadOnlyList<string>> PickManyAsync(string title, FilePickerFileType type)
     {
         if (_owner()?.StorageProvider is not { CanOpen: true } storage)
         {
@@ -53,9 +66,9 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
 
         var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = _localizer.T("Import Image"),
+            Title = title,
             AllowMultiple = true,
-            FileTypeFilter = [PictureFileType(), AllFilesType()],
+            FileTypeFilter = [type, AllFilesType()],
         });
 
         return [.. files.Select(ResultOf).OfType<string>()];
@@ -75,7 +88,7 @@ internal sealed class AvaloniaFileDialogs : IFileDialogs
             AllowMultiple = true,
             FileTypeFilter =
             [
-                new(_localizer.T("Drawings and pictures")) { Patterns = ["*.p2s", "*.png", "*.jpg", "*.jpeg", "*.webp"] },
+                new(_localizer.T("Drawings and pictures")) { Patterns = ["*.p2s", "*.svg", "*.svgz", "*.png", "*.jpg", "*.jpeg", "*.webp"] },
                 AllFilesType(),
             ],
         });

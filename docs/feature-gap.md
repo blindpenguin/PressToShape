@@ -20,13 +20,13 @@ All MVP features are built; the tablet still has open device checks.
 | Area | ✅ | 🟡 | ❌ | Still open |
 |---|:---:|:---:|:---:|---|
 | [Drawing tools](#1-drawing-tools) | 7 |  | 2 | Arc, pie and polygon (n sides); Eraser, knife / scissors |
-| [Selection and editing](#2-selection-and-editing) | 10 | 1 | 6 | Node types (corner, smooth, symmetric) with Direct Select; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again |
+| [Selection and editing](#2-selection-and-editing) | 10 | 1 | 7 | Node types (corner, smooth, symmetric) with Direct Select; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again; Push tool (model a shape by pushing its outline) |
 | [Appearance](#3-appearance) | 7 |  | 7 | Stroke alignment; Patterns, mesh gradients; Blend modes; Effects: blur, drop shadow, filters; Multiple fills and strokes per object; Markers (arrowheads); Style presets |
 | [Layers and organization](#4-layers-and-organization) | 8 |  | 1 | Symbols and reusable assets |
 | [Canvas and precision](#5-canvas-and-precision) | 8 | 1 | 4 | Document settings (artboard size, units, color mode); Smart guides for rows of evenly spaced objects, snap to segment middles for moves; Outline / wireframe view; Multiple artboards; Units other than px |
 | [Path operations](#6-path-operations) | 8 |  | 3 | Offset path, inset and outset; Path effects, trace bitmap; Blend and envelope distort |
 | [Text](#7-text) | 4 |  | 1 | Text on a path |
-| [History and files](#8-history-and-files) | 12 | 1 | 2 | Double-click registration on Windows; SVG import; Export of a selection or area |
+| [History and files](#8-history-and-files) | 13 | 1 | 1 | Double-click registration on Windows; Export of a selection or area |
 | [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 6 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
 | [Standards and interoperability](#10-standards-and-interoperability) | 1 | 1 |  | Accessibility (keyboard navigation, screen reader names) |
 
@@ -72,6 +72,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ❌ | Select same fill or stroke, select by type | Unplanned |  |
 | ❌ | Lasso select | Unplanned |  |
 | ❌ | Transform again | Unplanned |  |
+| ❌ | Push tool (model a shape by pushing its outline) | Unplanned | An idea of the owner (2026-12-28): drag a round brush over an outline and what is inside moves with it, most in the middle, like soft clay. Start with push and a size; pen pressure could set the strength; twirl and bloat later. To solve: add nodes where pushed and simplify afterwards, keep sharp corners, turn rectangles and ellipses into paths, stay smooth on the tablet. Elsewhere: Inkscape's Tweak tool, Illustrator's Warp, CorelDRAW's Smear, Nudge in Concepts |
 
 ## 3. Appearance
 
@@ -167,7 +168,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | User manual, keyboard shortcut list, about box | Unplanned | Desktop |
 | ✅ | Translations (English, German) | Beyond the steering docs |  |
 | 🟡 | Open a drawing from outside the app | Unplanned | A path on the command line (Linux and Windows), double-click after a switch in Preferences (Linux), "Open with" on the tablet (a copy in the gallery). Missing: double-click registration on Windows |
-| ❌ | SVG import | After MVP |  |
+| ✅ | SVG import | After MVP | Open, Import, drag and drop, paste of SVG text and "Open with"; .svg and .svgz; Inkscape layers, shapes, paths, groups, text, gradients, pictures and masks stay editable; what cannot be shown is left out and listed |
 | ❌ | Export of a selection or area | Unplanned |  |
 
 ## 9. Touch and stylus (tablet)

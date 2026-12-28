@@ -2109,7 +2109,7 @@ _(no documentation)_
 
 `public class CrashReportViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/CrashReportViewModelTests.cs:12-105`
+Source: `tests/PressToShape.App.Tests/CrashReportViewModelTests.cs:12-107`
 
 _(no documentation)_
 
@@ -3495,7 +3495,7 @@ _(no documentation)_
 
 `internal sealed class FakeExportDialogs : IExportDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:125-144`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:128-147`
 
 Chooses a format in the export dialog and confirms it, or cancels.
 
@@ -3515,7 +3515,7 @@ Chooses a format in the export dialog and confirms it, or cancels.
 
 `internal sealed class FakeFileDialogs : IFileDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-122`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:58-125`
 
 Returns queued answers instead of showing pickers, and records what it was asked.
 
@@ -3530,6 +3530,7 @@ Returns queued answers instead of showing pickers, and records what it was asked
 - `public Exception? Failure { get; set; }` - _(no documentation)_
 - `public Queue<string[]> ImageAnswers { get; }` - _(no documentation)_
 - `public Task<IReadOnlyList<string>> PickImagesAsync()` - _(no documentation)_
+- `public Task<IReadOnlyList<string>> PickForDrawingAsync()` - Takes the image answers too: in the drawing both pickers stand for "choose files".
 - `public Queue<string[]> ImportAnswers { get; }` - For an import of several files. Without one, the next open answer is the one file that is picked.
 - `public Task<IReadOnlyList<string>> PickImportAsync()` - _(no documentation)_
 - `public Task<string?> PickProjectToOpenAsync()` - _(no documentation)_
@@ -3587,7 +3588,7 @@ Creates real PressToShape.App.Localization.Localizer instances with fake German 
 
 `internal sealed class FakeMessageDialogs : IMessageDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:147-236`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:150-239`
 
 Answers the unsaved-changes question with a fixed or queued choice, and records questions and errors.
 
@@ -3716,7 +3717,7 @@ Recovery copies in memory.
 
 `internal sealed class FakeSettingsDialogs : ISettingsDialogs`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:283-324`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:286-327`
 
 A settings window that stays open until the test closes it.
 
@@ -4881,7 +4882,7 @@ _(no documentation)_
 
 `public class LinuxFileAssociationTests`
 
-Source: `tests/PressToShape.App.Tests/LinuxFileAssociationTests.cs:11-148`
+Source: `tests/PressToShape.App.Tests/LinuxFileAssociationTests.cs:11-185`
 
 _(no documentation)_
 
@@ -4894,6 +4895,8 @@ _(no documentation)_
 - `public Task Refresh_AnotherProgramPath_RegistersAgain()` - _(no documentation)_
 - `public Task Refresh_SamePathOrNotRegistered_WritesNothing()` - _(no documentation)_
 - `public void DataFolder_FollowsXdgDataHome(string? value, string expected)` - _(no documentation)_
+- `public Task RegisterSvg_WritesAHiddenLauncherForSvgAndNoType()` - _(no documentation)_
+- `public Task UnregisterOne_LeavesTheOtherWithItsIcon()` - _(no documentation)_
 
 ## LiveChildOutlinesTests (class)
 
@@ -5303,7 +5306,7 @@ _(no documentation)_
 
 `internal sealed class MemorySettingsStore : ISettingsStore`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:239-253`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:242-256`
 
 Settings kept in memory.
 
@@ -6366,7 +6369,7 @@ _(no documentation)_
 
 `public class PasteImageTests`
 
-Source: `tests/PressToShape.App.Tests/PasteImageTests.cs:14-107`
+Source: `tests/PressToShape.App.Tests/PasteImageTests.cs:14-155`
 
 _(no documentation)_
 
@@ -6377,6 +6380,9 @@ _(no documentation)_
 - `public Task Paste_PictureCopiedAfterTheObjects_ImportsIt()` - _(no documentation)_
 - `public Task Paste_ObjectsCopiedAfterThePicture_PastesThem()` - _(no documentation)_
 - `public Task Paste_NothingCopiedButAPicture_IsEnabledAfterRefreshAndImports()` - _(no documentation)_
+- `public Task Paste_SvgText_PutsItsObjectsOnTheActiveLayerInTheMiddle()` - _(no documentation)_
+- `public Task Paste_OtherTextAfterCopiedObjects_PastesTheObjects()` - _(no documentation)_
+- `public Task RefreshClipboard_SvgText_EnablesPaste()` - _(no documentation)_
 
 ## PathEditingFeaturesTests (class)
 
@@ -8786,6 +8792,70 @@ _(no documentation)_
 - `public Task Save_BuiltInName_DoesNotOfferReplace()` - _(no documentation)_
 - `public Task Save_StoreFails_SaysSo()` - _(no documentation)_
 
+## SvgGalleryImportTests (class)
+
+`public sealed class SvgGalleryImportTests`
+
+Source: `tests/PressToShape.App.Tests/SvgGalleryImportTests.cs:15-70`
+
+_(no documentation)_
+
+**Members**
+
+- `public SvgGalleryImportTests()` - _(no documentation)_
+- `public Task Import_Svg_MakesADrawingNamedAfterTheFile()` - _(no documentation)_
+- `public Task AddSharedDrawing_SvgWithLeftOutParts_IsAddedAndTold()` - _(no documentation)_
+- `public Task AddSharedDrawing_RefusedSvg_AddsNothing()` - _(no documentation)_
+
+## SvgImportCommandTests (class)
+
+`public sealed class SvgImportCommandTests`
+
+Source: `tests/PressToShape.App.Tests/SvgImportCommandTests.cs:14-78`
+
+_(no documentation)_
+
+**Members**
+
+- `public SvgImportCommandTests()` - _(no documentation)_
+- `public Task Import_Svg_AddsItsLayersAboveTheActiveOneInOneStep()` - _(no documentation)_
+- `public Task Import_SvgAndAFileThatIsNothing_ImportsTheOneAndNamesTheOther()` - _(no documentation)_
+- `public Task Import_SvgWithLeftOutParts_TellsOnceForTheFile()` - _(no documentation)_
+- `public Task Import_RefusedSvg_LeavesTheDrawing()` - _(no documentation)_
+
+## SvgLoaderTests (class)
+
+`public sealed class SvgLoaderTests`
+
+Source: `tests/PressToShape.App.Tests/SvgLoaderTests.cs:13-56`
+
+_(no documentation)_
+
+**Members**
+
+- `public void IsSvgText_Text_TellsWhetherItIsSvg(string? text, bool expected)` - _(no documentation)_
+- `public Task ReadAsync_File_ReadsItsShapes()` - _(no documentation)_
+- `public void MessageOf_NoNotes_IsNull()` - _(no documentation)_
+- `public void MessageOf_Notes_IsOneMessageWithCountsAndNames()` - _(no documentation)_
+- `public void MessageOf_PastedText_SaysSo()` - _(no documentation)_
+- `public void ReasonOf_EveryError_HasItsOwnText()` - _(no documentation)_
+
+## SvgOpenTests (class)
+
+`public sealed class SvgOpenTests`
+
+Source: `tests/PressToShape.App.Tests/SvgOpenTests.cs:13-92`
+
+_(no documentation)_
+
+**Members**
+
+- `public SvgOpenTests()` - _(no documentation)_
+- `public Task OpenStartFile_Svg_IsANewSavedDrawingWithoutAFile()` - _(no documentation)_
+- `public Task SaveAs_AfterOpeningSvg_SuggestsItsNameAndLeavesItAlone()` - _(no documentation)_
+- `public Task OpenStartFile_SvgWithLeftOutParts_TellsOnce()` - _(no documentation)_
+- `public Task OpenStartFile_SvgOverALimit_ChangesNothing()` - _(no documentation)_
+
 ## SwatchesViewModelTests (class)
 
 `public class SwatchesViewModelTests`
@@ -9034,7 +9104,7 @@ _(no documentation)_
 
 `internal static class TestFileServices`
 
-Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:256-280`
+Source: `tests/PressToShape.App.Tests/FileServiceFakes.cs:259-283`
 
 Creates the file services of the shell from fakes.
 

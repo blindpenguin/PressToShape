@@ -8,7 +8,7 @@ using PressToShape.App.Workspace;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-// Importing and cropping images.
+// Importing pictures and SVG files, and cropping images.
 internal abstract partial class EditorShellViewModel
 {
     private readonly IFileStore _imageFiles;
@@ -24,7 +24,7 @@ internal abstract partial class EditorShellViewModel
     [RelayCommand(CanExecute = nameof(CanImportImage))]
     private async Task ImportImageAsync()
     {
-        var paths = await _imageDialogs.PickImagesAsync();
+        var paths = await _imageDialogs.PickForDrawingAsync();
         if (paths.Count > 0)
         {
             Canvas.CommitTextEditCommand.Execute(null);

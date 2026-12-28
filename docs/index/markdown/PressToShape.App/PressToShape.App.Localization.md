@@ -162,6 +162,7 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.Workspace.PaletteLibrary`
 - Injected into `PressToShape.App.Workspace.PathEditor`
 - Injected into `PressToShape.App.Workspace.StoredPaletteActions`
+- Injected into `PressToShape.App.Workspace.SvgLoader`
 
 ## ITranslationCatalog (interface)
 

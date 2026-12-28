@@ -3,12 +3,12 @@
 ## New and open
 
 - **File > New** (`Ctrl+N`) opens the new document dialog. It offers presets under **Paper**, **Screen**, **Square** and **Device**, and a **Custom size** in `px`, `mm` or `in`, in **Portrait** or **Landscape**.
-- **File > Open…** (`Ctrl+O`) opens a PressToShape file.
+- **File > Open…** (`Ctrl+O`) opens a PressToShape file or an [SVG file](#svg-files).
 - **File > Open Recent** lists the files you used last.
 
 ## Open a drawing from outside
 
-**From the command line** (Linux and Windows), give the path of one or more `.p2s` files, for example `PressToShape.Desktop logo.p2s`. Each file opens in a window of its own, without the new document dialog. If you restore [unsaved work](#autosave-and-recovery) at that start, the files open in further windows.
+**From the command line** (Linux and Windows), give the path of one or more `.p2s` or `.svg` files, for example `PressToShape.Desktop logo.p2s`. Each file opens in a window of its own, without the new document dialog. If you restore [unsaved work](#autosave-and-recovery) at that start, the files open in further windows.
 
 **By double-click** (Linux): switch on **Open .p2s files with PressToShape** under **Edit > Preferences…**, in **General**, and press **OK**. For your user account only, this
 
@@ -18,7 +18,23 @@
 
 Switching it off removes all three. If you move the app, or start a newer AppImage with another file name, start it once by hand: it then updates the registration.
 
+**Offer PressToShape for opening .svg files**, in the same place, adds PressToShape to the **Open with** list of your file manager for `.svg` and `.svgz` files. It does not become the program that opens them on a double-click. The switch is off until you turn it on.
+
 On Windows there is no such switch yet. You can choose PressToShape yourself with **Open with** in the Explorer.
+
+## SVG files
+
+PressToShape reads SVG files, plain (`.svg`) and compressed (`.svgz`).
+
+- **Open** makes a new drawing. The artboard is the page of the file, or the box around its content if it gives no page size. Layers made in Inkscape stay layers; everything else goes into one layer. The SVG file is never changed: **Save** asks for a `.p2s` file.
+- **File > Import…** and dropping the file on the canvas add its layers above the active layer, at the positions they have in the file. The artboard keeps its size, and one **Undo** removes them.
+- **Paste** (`Ctrl+V`) also takes SVG text, as some programs and web pages copy it. The objects go to the active layer, in the middle of the view.
+
+Shapes, paths, groups, text, gradients, strokes, embedded pictures, clip paths and masks stay editable. A text becomes one text object, in the style of its first letters. Rectangles, ellipses, texts and pictures lose a slant; paths keep their exact outline. Hidden objects are read as hidden objects.
+
+Some things have no counterpart, such as filters, patterns, arrowheads, animation, style rules beyond simple names, and pictures that are only linked. They are left out or simplified, and one message lists them after the file is read. PressToShape reads nothing but the file itself and runs no scripts.
+
+A file is not read at all if it holds more than 32 MB of XML, 20,000 objects or 200,000 path points, or if its page is larger than a drawing can be (16384 px).
 
 ## Artboard size
 

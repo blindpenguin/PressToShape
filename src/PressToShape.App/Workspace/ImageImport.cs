@@ -20,7 +20,7 @@ internal sealed record PictureSource(string Name, Func<Task<byte[]>> Read);
 
 /// <summary>
 /// Puts pictures into the drawing, from wherever they come: each becomes an image on the active layer, all of them as one history step,
-/// and they are selected. What cannot be imported is named in one message and leaves the drawing as it was. While it runs, the editor
+/// and they are selected. An SVG among them adds its layers above the active one instead, at its own coordinates, in the same step. What cannot be imported is named in one message and leaves the drawing as it was. While it runs, the editor
 /// state counts it as a drag in progress, which keeps other edits from running.
 /// </summary>
 internal sealed class ImageImport
@@ -33,8 +33,12 @@ internal sealed class ImageImport
     private readonly IMessageDialogs _messages;
     private readonly ILocalizer _localizer;
 
-    public ImageImport(EditorState state, IPictureImporter importer, IMessageDialogs messages, ILocalizer localizer)
+    private readonly SvgLoader? _svg;
+
+    /// <param name="svg">Reads SVG files. Without it they are not taken.</param>
+    public ImageImport(EditorState state, IPictureImporter importer, IMessageDialogs messages, ILocalizer localizer, SvgLoader? svg = null)
     {
+        _svg = svg;
         _state = state ?? throw new ArgumentNullException(nameof(state));
         _importer = importer ?? throw new ArgumentNullException(nameof(importer));
         _messages = messages ?? throw new ArgumentNullException(nameof(messages));
@@ -52,7 +56,7 @@ internal sealed class ImageImport
     /// <summary>Imports the pictures. Does nothing when <see cref="CanImport"/> is false.</summary>
     /// <param name="sources">The pictures, in the order they are stacked, bottom first.</param>
     /// <param name="center">Where the first picture is centered, in document units. <c>null</c> is the middle of the artboard.</param>
-    /// <returns>Whether at least one image was added, or floats over a sketch.</returns>
+    /// <returns>Whether at least one image or layer was added, or a picture floats over a sketch.</returns>
     public async Task<bool> ImportAsync(IReadOnlyList<PictureSource> sources, (double X, double Y)? center = null)
     {
         ArgumentNullException.ThrowIfNull(sources);
@@ -67,13 +71,22 @@ internal sealed class ImageImport
         var images = new List<ImageShape>();
         var floating = new List<FloatingSketch>();
         var failures = new List<string>();
+        var layers = new List<Layer>();
+        var notes = new List<string>();
         SetBusy(true);
         try
         {
             var known = Pictures(start).Distinct().ToDictionary(picture => picture);
             foreach (var source in sources)
             {
-                var (picture, reason) = await ReadAsync(source);
+                var (bytes, unread) = await ReadBytesAsync(source);
+                if (bytes is not null && _svg is not null && await Task.Run(() => SvgLoader.IsSvg(bytes)))
+                {
+                    await ReadLayersAsync(_svg, source, bytes, start, layers, notes, failures);
+                    continue;
+                }
+
+                var (picture, reason) = bytes is null ? (null, unread) : await DecodeAsync(bytes);
                 if (picture is null)
                 {
                     failures.Add($"{NameOf(_localizer, source)}: {reason}");
@@ -116,24 +129,103 @@ internal sealed class ImageImport
         }
 
         // The drawing may have been replaced while the pictures were read.
-        var added = images.Count + floating.Count > 0 && ReferenceEquals(_state.Document, start);
-        if (added && intoSketch)
+        var current = ReferenceEquals(_state.Document, start);
+        var added = current && images.Count + floating.Count + layers.Count > 0;
+        if (added)
         {
-            _state.BeginPictures(layerId, floating);
-        }
-        else if (added)
-        {
-            _state.Edit(HistoryStepType.ImportImage, document => document.AddShapes(layerId, images));
-            _state.ActiveTool = Tool.Select;
-            _state.SetSelection(images.Select(image => image.Id));
+            if (images.Count > 0 || layers.Count > 0)
+            {
+                Add(layerId, images, layers);
+            }
+
+            if (floating.Count > 0)
+            {
+                _state.BeginPictures(layerId, floating);
+            }
         }
 
         if (failures.Count > 0)
         {
-            await _messages.ShowErrorAsync(_localizer.T("These pictures were not imported:") + "\n\n" + string.Join("\n", failures));
+            await _messages.ShowErrorAsync(_localizer.T("These files were not imported:") + "\n\n" + string.Join("\n", failures));
+        }
+
+        foreach (var note in notes)
+        {
+            await _messages.ShowErrorAsync(note);
         }
 
         return added;
+    }
+
+    // One history step. New layers become active; without them the images are selected.
+    private void Add(Guid layerId, List<ImageShape> images, List<Layer> layers)
+    {
+        _state.Edit(layers.Count > 0 ? HistoryStepType.ImportSvg : HistoryStepType.ImportImage, document =>
+        {
+            var changed = images.Count > 0 ? document.AddShapes(layerId, images) : document;
+            var index = changed.Layers.Select(layer => layer.Id).ToList().IndexOf(layerId) + 1;
+            foreach (var layer in layers)
+            {
+                changed = changed.InsertLayer(index++, layer);
+            }
+
+            return changed;
+        });
+
+        _state.ActiveTool = Tool.Select;
+        if (layers.Count > 0)
+        {
+            _state.ActiveLayerId = layers[^1].Id;
+            _state.ClearSelection();
+            _state.LeaveAllGroups();
+        }
+        else
+        {
+            _state.SetSelection(images.Select(image => image.Id));
+        }
+    }
+
+    // Takes the layers of an SVG, with names that are not taken yet.
+    private async Task ReadLayersAsync(
+        SvgLoader svg, PictureSource source, byte[] bytes, Document document, List<Layer> layers, List<string> notes, List<string> failures)
+    {
+        var name = NameOf(_localizer, source);
+        var read = await svg.ReadAsync(bytes);
+        if (read.Error is { } error)
+        {
+            failures.Add($"{name}: {svg.ReasonOf(error)}");
+            return;
+        }
+
+        var used = document.Layers.Concat(layers).Select(layer => layer.Name).ToHashSet();
+        var taken = read.Layers.Select(layer => layer with { Name = FreeName(layer.Name, used) }).ToList();
+        var candidate = taken.Aggregate(document, (current, layer) => current.InsertLayer(current.Layers.Length, layer));
+        if (!await Task.Run(() => ProjectFile.Fits(candidate)))
+        {
+            failures.Add($"{name}: {_localizer.T("The drawing would get too large to be saved.")}");
+            return;
+        }
+
+        layers.AddRange(taken);
+        if (svg.MessageOf(read.Notes, name) is { } message)
+        {
+            notes.Add(message);
+        }
+    }
+
+    private string FreeName(string name, HashSet<string> used)
+    {
+        // A default name gets the next free default number, any other name a number behind it.
+        var isDefault = name == _localizer.T("Layer 1");
+        var free = name;
+        for (var number = 2; !used.Add(free); number++)
+        {
+            free = isDefault
+                ? string.Format(_localizer.Culture, _localizer.T("Layer {0}"), number)
+                : string.Format(_localizer.Culture, "{0} {1}", name, number);
+        }
+
+        return free;
     }
 
     /// <summary>Reads the picture for a reference. Null if it cannot be used, which the user is told.</summary>
@@ -162,10 +254,15 @@ internal sealed class ImageImport
 
     private async Task<(PictureData? Picture, string? Reason)> ReadAsync(PictureSource source)
     {
-        byte[] bytes;
+        var (bytes, reason) = await ReadBytesAsync(source);
+        return bytes is null ? (null, reason) : await DecodeAsync(bytes);
+    }
+
+    private async Task<(byte[]? Bytes, string? Reason)> ReadBytesAsync(PictureSource source)
+    {
         try
         {
-            bytes = await source.Read();
+            return (await source.Read(), null);
         }
         catch (InvalidDataException)
         {
@@ -175,7 +272,10 @@ internal sealed class ImageImport
         {
             return (null, _localizer.T("The file cannot be read."));
         }
+    }
 
+    private async Task<(PictureData? Picture, string? Reason)> DecodeAsync(byte[] bytes)
+    {
         var result = await _importer.ImportAsync(bytes);
         return result.Picture is { } picture ? (picture, null) : (null, ReasonOf(_localizer, result.Error!.Value));
     }

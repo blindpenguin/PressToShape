@@ -34,7 +34,7 @@ A photo by the camera app, which writes it into a file in the cache. The app dec
 
 `public class MainActivity : AvaloniaMainActivity`
 
-Source: `src/PressToShape.Android/MainActivity.cs:13-189`
+Source: `src/PressToShape.Android/MainActivity.cs:13-210`
 
 _(no documentation)_
 
@@ -58,12 +58,13 @@ Android Resource Designer class. Exposes the Android Resource designer assembly 
 
 `internal static class SharedFiles`
 
-Source: `src/PressToShape.Android/SharedFiles.cs:13-104`
+Source: `src/PressToShape.Android/SharedFiles.cs:13-117`
 
 Reads what another app shares with SEND or SEND_MULTIPLE, or asks to open with VIEW.
 
 **Members**
 
 - `public IReadOnlyList<Uri> UrisOf(Intent? intent)` - The shared files of the intent. Empty if it shares nothing.
+- `public bool IsSvg(ContentResolver resolver, Uri uri)` - _(no documentation)_
 - `public SharedPicture ReadPicture(ContentResolver resolver, Uri uri)` - _(no documentation)_
 - `public SharedDrawing ReadDrawing(ContentResolver resolver, Uri uri)` - _(no documentation)_

@@ -145,4 +145,41 @@ public class LinuxFileAssociationTests
     [InlineData("relative", "/home/u/.local/share")]
     public void DataFolder_FollowsXdgDataHome(string? value, string expected) =>
         Assert.Equal(expected, LinuxFileAssociation.DataFolder(_ => value, "/home/u"));
+
+    private LinuxFileAssociation Svg() => new(_files, _processes, "/data", "/opt/p2s/PressToShape.Desktop", forSvg: true);
+
+    private const string SvgLauncher = "/data/applications/de.limeonfire.presstoshape.svg.desktop";
+
+    private const string AppIcon = "/data/icons/hicolor/256x256/apps/presstoshape.png";
+
+    [Fact]
+    public async Task RegisterSvg_WritesAHiddenLauncherForSvgAndNoType()
+    {
+        Assert.True(await Svg().RegisterAsync());
+
+        Assert.Equal([SvgLauncher, AppIcon], _files.Files.Keys.Order(System.StringComparer.Ordinal));
+        var text = Text(SvgLauncher);
+        Assert.Contains("\nMimeType=image/svg+xml;image/svg+xml-compressed;\n", text, System.StringComparison.Ordinal);
+        Assert.Contains("\nNoDisplay=true\n", text, System.StringComparison.Ordinal);
+        Assert.Equal(["update-desktop-database"], _processes.Started);
+    }
+
+    [Fact]
+    public async Task UnregisterOne_LeavesTheOtherWithItsIcon()
+    {
+        await Association().RegisterAsync();
+        await Svg().RegisterAsync();
+
+        await Svg().UnregisterAsync();
+
+        Assert.True(Association().IsRegistered);
+        Assert.False(Svg().IsRegistered);
+        Assert.Contains(AppIcon, _files.Files.Keys);
+
+        await Svg().RegisterAsync();
+        await Association().UnregisterAsync();
+
+        Assert.True(Svg().IsRegistered);
+        Assert.Equal([SvgLauncher, AppIcon], _files.Files.Keys.Order(System.StringComparer.Ordinal));
+    }
 }

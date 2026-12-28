@@ -12,7 +12,7 @@ namespace PressToShape.App.Tests;
 public class MenuBarViewModelTests
 {
     private static readonly string[] FileEditObjectLayerItems = ["File", "Edit", "Object", "Layer", "Path", "Generator", "Mirror", "Text", "View", "Window", "Help"];
-    private static readonly string[] NewOpenSaveSaveItems = ["New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import Image…", "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)", "Properties", "Layers", "History", "English", "Deutsch", "Add Layer", "Add Sketch Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel", "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Draw with the Pen Only"];
+    private static readonly string[] NewOpenSaveSaveItems = ["New", "Open…", "Save", "Save As…", "Export…", "Document Settings…", "Import…", "Quit", "Zoom In", "Zoom Out", "Fit Artboard in Window", "Actual Size (100%)", "Properties", "Layers", "History", "English", "Deutsch", "Add Layer", "Add Sketch Layer", "Duplicate Layer", "Preferences…", "Font…", "Character Panel", "Show Rulers", "Show Grid", "Snap to Grid", "Snap to Objects", "Smart Guides", "Show Guides", "Draw with the Pen Only"];
     private static readonly string[] AddLayerDuplicateLayerItems = ["Add Layer", "Add Sketch Layer", "Duplicate Layer", "Delete Layer", "-", "Merge Down", "Merge Visible", "-", "Move Up", "Move Down", "-", "Move Selection"];
     private static readonly string[] EnglishDeutschItems = ["English", "Deutsch"];
     private static readonly string[] TwoP2sOneP2sItems = ["two.p2s", "one.p2s"];
