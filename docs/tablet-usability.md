@@ -96,3 +96,13 @@ Desktop not tried.
 
 **Done** (spec `brush-extend-path`, 2026-12-26): a Brush stroke from an end of a line carries it on, redraws its tail, closes it
 or joins another line.
+
+## 7. The floating bar flashes while drawing
+
+**Problem** (the owner, 2026-12-28): the bar of item 4 goes away and comes back with every stroke, which is very distracting.
+It can also be in the way where it is.
+
+**Idea** (the owner): put it at the side and keep it there, like a stripped-down version of the desktop's Properties panel on
+the left, with the content of the floating bar.
+
+For later. Nothing is decided.

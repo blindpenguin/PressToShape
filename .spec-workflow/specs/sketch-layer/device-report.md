@@ -28,10 +28,10 @@ events. Drawing: an A3 scratch drawing with one sketch layer. "Pen only" on.
 
 ## Findings
 
-1. **Memory.** Heavy sketching takes the app from about 360 MB to about 1 GB (graphics about 400 MB, native heap about
-   270 MB). It grew much less after the first 150 strokes and nothing crashed. Likely causes, not verified: every changed
-   tile makes a new `SKImage` that lives until its tile is collected, and each one is uploaded to the GPU
-   (`Controls/SketchRenderer.cs`).
+1. **Memory. Improved on 2026-12-28.** Heavy sketching took the app from about 320 MB to about 1 GB. It was not a leak, but every
+   tile that undo held also kept an image and a texture. Now only the tiles on screen keep one (`Controls/SketchImages.cs`).
+   The same 400 long strokes on A3, before and after: 992 and 578 MB in total, graphics 417 and 161 MB, native heap 276 and
+   124 MB. Undo and redo of 40 steps draws correctly. About 240 MB of the rest did not change, probably the tiles kept for undo.
 2. **Fill leaves a light fringe.** A dark fill over pencil lines leaves the faint edge pixels of the grain unfilled, so the
    lines show as pale specks.
 

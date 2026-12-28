@@ -26,7 +26,7 @@ internal sealed partial class DocumentCanvasControl
     /// canvas it throws if something cannot be drawn.
     /// </summary>
     public static void PaintPicture(DrawingContext context, IReadOnlyList<ScreenShape> shapes, Rect area, double maskScaling = 1) =>
-        new DocumentCanvasControl { _failsOnError = true, _maskScaling = maskScaling }.DrawShapes(context, shapes, area, dim: 1);
+        new DocumentCanvasControl { _failsOnError = true, _maskScaling = maskScaling, _sketchImages = null }.DrawShapes(context, shapes, area, dim: 1);
 
     // The part of a mask group that is inside the visible rectangle is composed at the resolution of the screen. A failure leaves the group
     // out, so that the rest of the drawing stays usable.

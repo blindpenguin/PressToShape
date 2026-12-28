@@ -13,15 +13,12 @@ namespace PressToShape.App.Controls;
 /// <summary>Draws the pixels of a sketch layer, on the canvas and in exported pictures.</summary>
 internal static class SketchRenderer
 {
-    // A tile never changes, so its image is made once. It goes with the tile, when no document and no undo step holds that any more.
-    private static readonly ConditionalWeakTable<SketchTile, SKImage> Images = [];
-
     private static readonly ConditionalWeakTable<SketchPicture, SKImage> Floating = [];
 
-    public static void Draw(DrawingContext context, ScreenSketch sketch) => context.Custom(new Operation(sketch));
+    public static void Draw(DrawingContext context, ScreenSketch sketch, SketchImages? images = null) => context.Custom(new Operation(sketch, images));
 
-    /// <summary>Draws the tiles that reach the canvas, cut to the artboard.</summary>
-    public static void Paint(SKCanvas canvas, ScreenSketch sketch, double opacity)
+    /// <summary>Draws the tiles that reach the canvas, cut to the artboard. Without <paramref name="images"/> no tile image is kept.</summary>
+    public static void Paint(SKCanvas canvas, ScreenSketch sketch, double opacity, SketchImages? images = null)
     {
         using var paint = new SKPaint { Color = SKColors.White.WithAlpha((byte)Math.Round(Math.Clamp(opacity, 0, 1) * 255)) };
 
@@ -39,9 +36,19 @@ internal static class SketchRenderer
                 (float)(sketch.Y + position.Y * side),
                 (float)(sketch.X + (position.X + 1) * side),
                 (float)(sketch.Y + (position.Y + 1) * side));
-            if (!canvas.QuickReject(box))
+            if (canvas.QuickReject(box))
             {
-                canvas.DrawImage(Images.GetValue(tile, ImageOf), box, sampling, paint);
+                continue;
+            }
+
+            if (images is null)
+            {
+                using var image = ImageOf(tile);
+                canvas.DrawImage(image, box, sampling, paint);
+            }
+            else
+            {
+                images.Draw(canvas, tile, box, sampling, paint);
             }
         }
 
@@ -79,10 +86,10 @@ internal static class SketchRenderer
     private static SKImage ImageOf(SketchPicture picture) =>
         SKImage.FromPixelCopy(new SKImageInfo(picture.Width, picture.Height, SKColorType.Rgba8888, SKAlphaType.Premul), picture.Pixels);
 
-    private static SKImage ImageOf(SketchTile tile) =>
+    internal static SKImage ImageOf(SketchTile tile) =>
         SKImage.FromPixelCopy(new SKImageInfo(SketchTile.Size, SketchTile.Size, SKColorType.Rgba8888, SKAlphaType.Premul), tile.Pixels);
 
-    private sealed class Operation(ScreenSketch sketch) : ICustomDrawOperation
+    private sealed class Operation(ScreenSketch sketch, SketchImages? images) : ICustomDrawOperation
     {
         public Rect Bounds { get; } = BoundsOf(sketch);
 
@@ -102,7 +109,7 @@ internal static class SketchRenderer
             }
 
             using var lease = feature.Lease();
-            Paint(lease.SkCanvas, sketch, lease.CurrentOpacity);
+            Paint(lease.SkCanvas, sketch, lease.CurrentOpacity, images);
         }
     }
 }

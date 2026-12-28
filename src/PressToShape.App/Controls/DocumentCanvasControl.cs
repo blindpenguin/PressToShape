@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Sketching;
 using Appearance = PressToShape.Core.Shapes.Appearance;
 using StrokeDash = PressToShape.Core.Shapes.StrokeDash;
 using StrokeCapType = PressToShape.Core.Shapes.StrokeCapType;
@@ -470,6 +472,15 @@ internal sealed partial class DocumentCanvasControl : Control
         set => SetValue(GuideBrushProperty, value);
     }
 
+    // Null on the canvas that paints a picture, which keeps nothing.
+    private SketchImages? _sketchImages = new();
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        _sketchImages?.Keep([]);
+    }
+
     public override void Render(DrawingContext context)
     {
         if (Document is not { } document)
@@ -481,6 +492,7 @@ internal sealed partial class DocumentCanvasControl : Control
 
         var dim = double.IsFinite(DimOpacity) ? System.Math.Clamp(DimOpacity, 0, 1) : 1;
         var shapes = CanvasScene.Build(document, ZoomPercent, OriginX, OriginY, EnteredGroupId, HiddenShapeId, TextMeasurer, LiveResults, preview: SketchPreview);
+        _sketchImages?.Keep(shapes.Select(shape => shape.Sketch?.Raster).OfType<SketchRaster>());
         DrawShapes(context, shapes, new Rect(Bounds.Size), dim);
 
         if (Draft is { } draft)
@@ -581,7 +593,7 @@ internal sealed partial class DocumentCanvasControl : Control
                 }
                 else if (shape.Sketch is { } sketch)
                 {
-                    SketchRenderer.Draw(context, sketch);
+                    SketchRenderer.Draw(context, sketch, _sketchImages);
                 }
                 else
                 {

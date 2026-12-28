@@ -83,6 +83,25 @@ public class SketchRenderTests
     }
 
     [Fact]
+    public void Keep_TilesNoLongerShown_LosesTheirImages()
+    {
+        var images = new SketchImages();
+        var before = Red((0, 0), (1, 0));
+        var after = before.With([new KeyValuePair<TilePosition, SketchTile?>(new TilePosition(1, 0), null)]);
+        using var bitmap = new SKBitmap(new SKImageInfo(300, 200, SKColorType.Rgba8888, SKAlphaType.Premul));
+        using var canvas = new SKCanvas(bitmap);
+        images.Keep([before]);
+        SketchRenderer.Paint(canvas, new ScreenSketch(before, 0, 0, 1, 0, 0, 300, 200), 1, images);
+        Assert.Equal(2, images.Count);
+
+        images.Keep([after]);
+        Assert.Equal(1, images.Count);
+
+        images.Keep([]);
+        Assert.Equal(0, images.Count);
+    }
+
+    [Fact]
     public void Paint_WithOpacity_Fades()
     {
         using var bitmap = new SKBitmap(new SKImageInfo(10, 10, SKColorType.Rgba8888, SKAlphaType.Premul));

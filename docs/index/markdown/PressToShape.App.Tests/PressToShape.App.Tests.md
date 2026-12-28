@@ -8287,7 +8287,7 @@ _(no documentation)_
 
 `public class SketchRenderTests`
 
-Source: `tests/PressToShape.App.Tests/SketchRenderTests.cs:14-97`
+Source: `tests/PressToShape.App.Tests/SketchRenderTests.cs:14-116`
 
 _(no documentation)_
 
@@ -8297,6 +8297,7 @@ _(no documentation)_
 - `public void Build_SketchParts_LeaveOutWhatIsNotAskedFor(int parts, int expected)` - _(no documentation)_
 - `public void Build_HiddenSketchLayer_IsLeftOut()` - _(no documentation)_
 - `public void Paint_Tiles_MeetWithoutASeamAndAreCutToTheArtboard()` - _(no documentation)_
+- `public void Keep_TilesNoLongerShown_LosesTheirImages()` - _(no documentation)_
 - `public void Paint_WithOpacity_Fades()` - _(no documentation)_
 
 ## SketchSettingsTests (class)

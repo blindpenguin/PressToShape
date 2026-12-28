@@ -143,6 +143,7 @@ The outline pieces of a path with a changing width.
 - `public IBrush? SmartGuideTextBrush { get; set; }` - _(no documentation)_
 - `public IBrush? SmartGuideLabelBackgroundBrush { get; set; }` - _(no documentation)_
 - `public IBrush? GuideBrush { get; set; }` - _(no documentation)_
+- `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
 - `internal ImmutablePen DocumentPen(IImmutableBrush? brush, double width, StrokeDash dash, StrokeCapType cap, StrokeJoinType join)` - _(no documentation)_
 - `internal Color ToAvalonia(Color color)` - _(no documentation)_
@@ -370,18 +371,37 @@ A horizontal or vertical ruler. It asks PressToShape.App.Workspace.RulerTicks fo
 - `public double OriginPx { get; set; }` - _(no documentation)_
 - `public void Render(DrawingContext context)` - _(no documentation)_
 
+## SketchImages (class)
+
+`internal sealed class SketchImages`
+
+Source: `src/PressToShape.App/Controls/SketchImages.cs:14-71`
+
+The images of the sketch tiles a canvas shows, so that a tile is copied and uploaded once. Only the tiles of the drawing as it is keep an image. Undo holds many more tiles, and an image and a texture for each of them would take several times their memory.
+
+**Members**
+
+- `public int Count { get; }` - The number of images held.
+- `public void Keep(IEnumerable<SketchRaster> rasters)` - Says which rasters are shown now, and lets go of the images of all other tiles.
+- `public void Draw(SKCanvas canvas, SketchTile tile, SKRect box, SKSamplingOptions sampling, SKPaint paint)` - Draws a tile into the box, making its image if there is none.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Controls.SketchRenderer.Operation`
+
 ## SketchRenderer (class)
 
 `internal static class SketchRenderer`
 
-Source: `src/PressToShape.App/Controls/SketchRenderer.cs:14-108`
+Source: `src/PressToShape.App/Controls/SketchRenderer.cs:14-115`
 
 Draws the pixels of a sketch layer, on the canvas and in exported pictures.
 
 **Members**
 
-- `public void Draw(DrawingContext context, ScreenSketch sketch)` - _(no documentation)_
-- `public void Paint(SKCanvas canvas, ScreenSketch sketch, double opacity)` - Draws the tiles that reach the canvas, cut to the artboard.
+- `public void Draw(DrawingContext context, ScreenSketch sketch, SketchImages? images = null)` - _(no documentation)_
+- `public void Paint(SKCanvas canvas, ScreenSketch sketch, double opacity, SketchImages? images = null)` - Draws the tiles that reach the canvas, cut to the artboard. Without images no tile image is kept.
+- `internal SKImage ImageOf(SketchTile tile)` - _(no documentation)_
 
 ## StrokeStyleIcon (class)
 
