@@ -87,19 +87,6 @@ public sealed class CutInteractionTests
     }
 
     [Fact]
-    public void Knife_Straight_KeepsOnlyBothEnds()
-    {
-        _state.Cut.IsKnifeStraight = true;
-        _state.ActiveTool = Tool.Knife;
-
-        _interaction.PointerPressed(50, -50);
-        _interaction.PointerMoved(300, 40);
-        _interaction.PointerMoved(50, 150);
-
-        Assert.Equal([(50, -50), (50, 150)], _state.CutTrail!.Points);
-    }
-
-    [Fact]
     public void Scissors_ClickOnAnOutline_OpensIt()
     {
         Drag(Tool.Scissors, (50, 0), (50, 0));

@@ -123,3 +123,16 @@ Rotation and distance of points, in one place. Angles are in degrees and turn cl
 - `public (double X, double Y) Rotate(double x, double y, (double Sin, double Cos) turn)` - The point turned around the origin, with the result of PressToShape.Core.Geometry.PointMath.SinCos, for turning many points by one angle.
 - `public double Length(double x, double y)` - The length of the vector.
 - `public double Distance(double x1, double y1, double x2, double y2)` - The distance between two points.
+
+## StraightLine (class)
+
+`public static class StraightLine`
+
+Source: `src/PressToShape.Core/Geometry/StraightLine.cs:7-51`
+
+The straight line that a stroke becomes while Shift is on.
+
+**Members**
+
+- `public (double X, double Y) End((double X, double Y) start, (double X, double Y) pen)` - Where the line from the start ends: at the pen, or, within 3 degrees of a multiple of 45 degrees, turned to it with its length kept.
+- `public IReadOnlyList<(double X, double Y)> Points((double X, double Y) start, (double X, double Y) end, double spacing)` - Points evenly spaced from the start to the end, both included, no further apart than spacing, so that a tapered end has points to shape.

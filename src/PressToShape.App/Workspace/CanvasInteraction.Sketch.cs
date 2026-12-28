@@ -16,9 +16,9 @@ internal sealed partial class CanvasInteraction
     /// <summary>Whether a stroke is being drawn on a sketch layer.</summary>
     public bool IsSketchDragging => _drag == DragType.Sketching;
 
-    private void PressWithSketchTool(double x, double y, double? pressure, bool erase = false)
+    private void PressWithSketchTool(double x, double y, double? pressure, bool straight, bool erase = false)
     {
-        if (_sketch.TryBegin(x, y, pressure, erase))
+        if (_sketch.TryBegin(x, y, pressure, erase, straight))
         {
             BeginDrag(DragType.Sketching, x, y);
             _lastSketchPoint = new(x, y, pressure);
@@ -41,18 +41,22 @@ internal sealed partial class CanvasInteraction
         _sketch.Fill(x, y);
     }
 
-    private void SketchMoved(IReadOnlyList<BrushSample> samples)
+    private void SketchMoved(IReadOnlyList<BrushSample> samples, bool shift)
     {
         _lastSketchPoint = samples[^1];
-        _sketch.MoveTo(samples);
+        _sketch.MoveTo(samples, shift);
     }
 
-    private void ReleaseSketch(double x, double y)
+    private void ReleaseSketch(double x, double y, bool shift)
     {
         // A lifting stylus reports almost no pressure, so the line ends where the last move left it unless the release is elsewhere.
         if (x != _lastSketchPoint.X || y != _lastSketchPoint.Y)
         {
-            _sketch.MoveTo([new(x, y, _lastSketchPoint.Pressure)]);
+            _sketch.MoveTo([new(x, y, _lastSketchPoint.Pressure)], shift);
+        }
+        else
+        {
+            _sketch.SetStraight(shift);
         }
 
         _sketch.Finish();

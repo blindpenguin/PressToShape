@@ -129,7 +129,7 @@ One tab of the actions panel: its title and its headings with their buttons.
 
 `internal enum BarContentType`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:13-24`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:13-23`
 
 What the settings bar is about.
 
@@ -140,7 +140,6 @@ What the settings bar is about.
 - `public Brush` - _(no documentation)_
 - `public Sketch` - _(no documentation)_
 - `public Eraser` - _(no documentation)_
-- `public Knife` - _(no documentation)_
 - `public Text` - _(no documentation)_
 - `public Object` - _(no documentation)_
 - `public NextShape` - _(no documentation)_
@@ -329,6 +328,7 @@ The gallery of the tablet layout: the drawings of the library, the last changed 
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.RenameDialogHost`
 - Depends on (constructor) `PressToShape.App.Workspace.SvgLoader`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ModifierButtonsViewModel`
 
 ## MessageDialogHost (class)
 
@@ -351,6 +351,31 @@ Shows message dialogs inside the layout, for a platform without windows. The lay
 - Injected into `PressToShape.App.Services.OverlayMessageDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
+
+## ModifierButtonsViewModel (class)
+
+`internal sealed class ModifierButtonsViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ModifierButtonsViewModel.cs:11-70`
+
+The Shift and Alt buttons of the tablet layout. They show while fingers leave the drawing alone and a drawing is open. Nothing stays on while they are hidden.
+
+**Members**
+
+- `public ModifierButtonsViewModel(EditorState state, GalleryViewModel gallery)` - _(no documentation)_
+- `public bool IsVisible { get; }` - _(no documentation)_
+- `public bool IsShiftOn { get; }` - _(no documentation)_
+- `public bool IsAltOn { get; }` - _(no documentation)_
+- `public void Press(ModifierType type)` - _(no documentation)_
+- `public void Release(ModifierType type)` - _(no documentation)_
+- `public void Cancel(ModifierType type)` - The finger was taken away without going up.
+- `public void Clear()` - Turns both off, for when the app goes away.
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
 ## NewDocumentDialogHost (class)
 
@@ -461,7 +486,7 @@ The dialog that asks for the new name of a drawing. Its texts are in the view.
 
 `internal partial sealed class SettingsBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:30-301`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:29-298`
 
 The settings bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
@@ -499,7 +524,6 @@ The settings bar of the tablet: the few settings that fit what is selected or wh
 - `public bool ShowText { get; }` - _(no documentation)_
 - `public bool ShowSketch { get; }` - _(no documentation)_
 - `public bool ShowEraser { get; }` - _(no documentation)_
-- `public bool ShowKnife { get; }` - _(no documentation)_
 - `public bool ShowStrokeWidth { get; }` - _(no documentation)_
 - `public bool ShowOpacity { get; }` - _(no documentation)_
 - `public bool IsCorner { get; }` - _(no documentation)_
@@ -596,6 +620,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 - `public ToolMenuViewModel ToolMenu { get; }` - The menu with every tool, which the button at the left end of the status bar opens.
 - `public FavoriteToolsViewModel FavoriteTools { get; }` - The favorite tools that float over the left side of the canvas.
+- `public ModifierButtonsViewModel ModifierButtons { get; }` - The Shift and Alt buttons at the bottom left of the canvas.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
 - `public CrashReportDialogHost CrashHost { get; }` - The message about a crash that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayCrashDialogs.
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.

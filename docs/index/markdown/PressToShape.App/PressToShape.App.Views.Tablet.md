@@ -68,6 +68,21 @@ The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" 
 - `internal ScrollViewer Scroller` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
+## ModifierButtonsView (class)
+
+`public partial class ModifierButtonsView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/ModifierButtonsView.axaml.cs:8-34`
+
+The Shift and Alt buttons of the tablet layout.
+
+**Members**
+
+- `public ModifierButtonsView()` - _(no documentation)_
+- `internal Border ShiftButton` _(generated)_ - _(no documentation)_
+- `internal Border AltButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
 ## PngToBitmapConverter (class)
 
 `internal sealed class PngToBitmapConverter : IValueConverter`
@@ -156,7 +171,7 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:26-279`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:26-281`
 
 The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the tool menu and the actions panel on a press outside them or on Escape, it fades the favorite tools near a stroke, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 
@@ -166,14 +181,15 @@ The root of the tablet layout. The code-behind has view-only jobs that need the 
 - `internal TabletToolbarView ToolbarView` _(generated)_ - _(no documentation)_
 - `internal Panel SettingsBarCell` _(generated)_ - _(no documentation)_
 - `internal CanvasAreaView CanvasArea` _(generated)_ - _(no documentation)_
+- `internal ModifierButtonsView ModifiersView` _(generated)_ - _(no documentation)_
 - `internal FavoriteToolsView FavoritesView` _(generated)_ - _(no documentation)_
 - `internal ToolLauncherView LauncherView` _(generated)_ - _(no documentation)_
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
 - `internal Border ToolMenuBackdrop` _(generated)_ - _(no documentation)_
 - `internal ToolMenuView MenuView` _(generated)_ - _(no documentation)_
 - `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_
-- `internal Panel GalleryPanel` _(generated)_ - _(no documentation)_
 - `public TabletShellView()` - _(no documentation)_
+- `internal Panel GalleryPanel` _(generated)_ - _(no documentation)_
 - `internal Panel CrashPanel` _(generated)_ - _(no documentation)_
 - `internal Border DialogScrim` _(generated)_ - _(no documentation)_
 - `internal Border PortraitLayer` _(generated)_ - _(no documentation)_

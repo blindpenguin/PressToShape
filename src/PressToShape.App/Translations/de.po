@@ -2575,5 +2575,8 @@ msgstr "Live-Formen"
 msgid "generators"
 msgstr "Generatoren"
 
-msgid "Straight"
-msgstr "Gerade"
+msgid "Shift key"
+msgstr "Umschalttaste"
+
+msgid "Alt key"
+msgstr "Alt-Taste"

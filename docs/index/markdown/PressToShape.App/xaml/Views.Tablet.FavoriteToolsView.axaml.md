@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.FavoriteToolsView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:37 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:37)
+- `T:PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:39 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:39)
 - `T:PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml:1)
 
 ## Bindings

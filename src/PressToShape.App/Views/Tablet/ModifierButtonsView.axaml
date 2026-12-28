@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:loc="using:PressToShape.App.Localization"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.ModifierButtonsView"
+             x:DataType="vm:ModifierButtonsViewModel"
+             IsVisible="{Binding IsVisible}">
+
+    <!-- Two keys that are held with one hand while the pen draws with the other. They are not Buttons: a finger that goes down and one that
+         goes up both count, and they must never take the focus. -->
+    <UserControl.Styles>
+        <Style Selector="Border.modifier">
+            <Setter Property="Width" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="Height" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FavoriteButtonCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.modifier > TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.modifier.on">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+        </Style>
+        <Style Selector="Border.modifier.on > TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- The names of keys are not translated. -->
+    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource FavoriteSpacing}">
+        <Border x:Name="ShiftButton" Classes="modifier" Classes.on="{Binding IsShiftOn}" AutomationProperties.Name="{loc:T 'Shift key'}">
+            <TextBlock Text="Shift" />
+        </Border>
+        <Border x:Name="AltButton" Classes="modifier" Classes.on="{Binding IsAltOn}" AutomationProperties.Name="{loc:T 'Alt key'}">
+            <TextBlock Text="Alt" />
+        </Border>
+    </StackPanel>
+
+</UserControl>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using PressToShape.Core.Brush;
 using PressToShape.Core.Cutting;
+using PressToShape.Core.Geometry;
 
 namespace PressToShape.App.Workspace;
 
@@ -57,13 +58,14 @@ internal sealed partial class CanvasInteraction
         ShowCutTrail();
     }
 
-    private bool IsKnifeStraight => _cutTool == Tool.Knife && (_cutStraight || _state.Cut.IsKnifeStraight);
+    private bool IsCutStraight => _cutTool != Tool.Scissors && _cutStraight;
 
     private IReadOnlyList<(double X, double Y)> CutPoints()
     {
-        if (IsKnifeStraight)
+        if (IsCutStraight)
         {
-            return [(_cutSamples[0].X, _cutSamples[0].Y), (_cutSamples[^1].X, _cutSamples[^1].Y)];
+            var start = (_cutSamples[0].X, _cutSamples[0].Y);
+            return [start, StraightLine.End(start, (_cutSamples[^1].X, _cutSamples[^1].Y))];
         }
 
         return [.. _cutSamples.ConvertAll(sample => (sample.X, sample.Y))];
@@ -83,7 +85,7 @@ internal sealed partial class CanvasInteraction
         var tool = _cutTool switch
         {
             Tool.Eraser => CutTool.Erase(CutPoints(), _state.Cut.EraserWidth / 2),
-            Tool.Knife when IsKnifeStraight => CutTool.Slice(CutPoints()),
+            Tool.Knife when IsCutStraight => CutTool.Slice(CutPoints()),
             Tool.Knife => CutTool.SmoothSlice(_cutSamples, _state.Brush.Smoothing, PixelSize),
             _ => CutTool.Break((_startX, _startY), Math.Max(ScissorsReachPixels, _slopPixels) * PixelSize),
         };

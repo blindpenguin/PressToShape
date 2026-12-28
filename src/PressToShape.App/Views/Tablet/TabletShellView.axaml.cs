@@ -177,6 +177,8 @@ public partial class TabletShellView : UserControl
     {
         if (e.Kind == ActivationKind.Background)
         {
+            // A finger that is still on a button when the app goes away is never reported as lifted.
+            (DataContext as TabletShellViewModel)?.ModifierButtons.Clear();
             (DataContext as TabletShellViewModel)?.FlushAutosave();
         }
     }

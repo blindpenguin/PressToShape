@@ -41,7 +41,7 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-138`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-140`
 
 What the canvas shows for the Brush and the eraser: the ring at the pointer and the ends of the line it can carry on.
 
@@ -86,8 +86,8 @@ What the canvas shows for the Brush and the eraser: the ring at the pointer and 
 - `public bool IsPointerDown { get; private set; }` - _(no documentation)_
 - `public (double X, double Y)? PressPosition { get; private set; }` - _(no documentation)_
 - `public void ExpectTopShift(double shift)` - Says that the top edge of the canvas area moved this far down, before its new height arrives.
-- `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions, bool shift = false)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
+- `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
 - `public RingMenuViewModel? Ring { get; }` - The ring context menu, or null when the canvas was made without one.
@@ -1899,7 +1899,6 @@ The Brush section: the settings of the tool, which never change the document.
 - `public NumberFieldViewModel SketchSize { get; }` - The width of the active tool: the pencil or the eraser, which each keep their own.
 - `public object? StrokeCapValue { get; }` - The cap to picture on the button: a PressToShape.Core.Shapes.StrokeCapType, or null if the selected shapes differ.
 - `public NumberFieldViewModel BrushSmoothing { get; }` - _(no documentation)_
-- `public bool IsKnifeStraight { get; set; }` - Whether the knife cuts straight lines, as with Shift.
 - `public bool ShowWidth { get; }` - Whether the section is shown: the tool is Width or a selection tool, and a path, rectangle or ellipse is selected.
 - `public bool HasPathSelected { get; }` - Whether the selection has at least one path (also inside a selected group).
 - `public bool IsNodeExpanded { get; set; }` - _(no documentation)_

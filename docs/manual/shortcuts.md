@@ -92,6 +92,7 @@ Pencil, Eraser, Color Fill and Lasso are there while a sketch layer is active; `
 | Double-click on a node (Node / Curve) | Switch between corner and smooth |
 | `Shift`+click | Add to or remove from the selection |
 | `Shift` while drawing | Square or circle |
+| `Shift` while brushing, sketching, erasing or cutting | Straight line |
 | `Alt` while drawing | Draw from the center |
 | `Shift` while resizing | Keep the proportions; for a picture, resize freely from a corner |
 | `Alt` while resizing | Keep the center in place |

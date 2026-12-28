@@ -6,7 +6,7 @@ Class: `PressToShape.App.Views.Editor.DocumentSettingsView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/DocumentSettingsViewTests.cs:20)
-- `T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:83 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:83)
+- `T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:85 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:85)
 - `T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/DocumentSettingsView.axaml:1)
 
 ## Bindings

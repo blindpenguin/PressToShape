@@ -17,7 +17,6 @@ internal enum BarContentType
     Brush,
     Sketch,
     Eraser,
-    Knife,
     Text,
     Object,
     NextShape,
@@ -111,8 +110,6 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
     public bool ShowSketch => Content == BarContentType.Sketch;
 
     public bool ShowEraser => Content == BarContentType.Eraser;
-
-    public bool ShowKnife => Content == BarContentType.Knife;
 
     public bool ShowStrokeWidth => Content is BarContentType.Object or BarContentType.NextShape && OffersColors;
 
@@ -220,9 +217,9 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
             return BarContentType.Brush;
         }
 
-        if (tool is Tool.Eraser or Tool.Knife)
+        if (tool == Tool.Eraser)
         {
-            return tool == Tool.Eraser ? BarContentType.Eraser : BarContentType.Knife;
+            return BarContentType.Eraser;
         }
 
         if (tool is Tool.Pencil or Tool.SketchEraser or Tool.Fill)
@@ -282,7 +279,7 @@ internal sealed partial class SettingsBarViewModel : ViewModelBase
         RefreshColors();
         IsVisible = HasSettings();
 
-        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowEraser), nameof(ShowKnife), nameof(ShowText), nameof(ShowStrokeWidth), nameof(ShowOpacity),
+        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowEraser), nameof(ShowText), nameof(ShowStrokeWidth), nameof(ShowOpacity),
             nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])
         {
             OnPropertyChanged(name);

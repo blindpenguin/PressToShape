@@ -158,7 +158,7 @@ internal sealed partial class CanvasInteraction
         {
             if (_state.IsSketchLayerActive)
             {
-                PressWithSketchTool(x, y, pressure, erase: true);
+                PressWithSketchTool(x, y, pressure, shift, erase: true);
             }
             else
             {
@@ -203,11 +203,11 @@ internal sealed partial class CanvasInteraction
                 PressWithWidthTool(x, y, shift, inputType);
                 break;
             case Tool.Brush:
-                PressWithBrush(x, y, pressure);
+                PressWithBrush(x, y, pressure, shift);
                 break;
             case Tool.Pencil:
             case Tool.SketchEraser:
-                PressWithSketchTool(x, y, pressure);
+                PressWithSketchTool(x, y, pressure, shift);
                 break;
             case Tool.Eraser:
             case Tool.Knife:
@@ -231,6 +231,29 @@ internal sealed partial class CanvasInteraction
                 PressWithSelectToolOnGenerator(x, y, shift, inputType);
 
                 break;
+        }
+    }
+
+    /// <summary>
+    /// Shift or Alt changed while the pointer rests at this position: the drag is shown again with them. A stroke gets no new point.
+    /// </summary>
+    public void ModifiersChanged(double x, double y, bool shift, bool alt, bool suspendSnap, double? pressure)
+    {
+        if (IsCutDragging)
+        {
+            CutMoved([], shift);
+        }
+        else if (IsBrushDragging)
+        {
+            SetBrushStraight(shift);
+        }
+        else if (IsSketchDragging)
+        {
+            _sketch.SetStraight(shift);
+        }
+        else
+        {
+            PointerMoved(x, y, shift, alt, suspendSnap, pressure);
         }
     }
 
@@ -270,10 +293,10 @@ internal sealed partial class CanvasInteraction
         switch (_drag)
         {
             case DragType.Brushing:
-                BrushMoved([new BrushSample(x, y, pressure)]);
+                BrushMoved([new BrushSample(x, y, pressure)], shift);
                 break;
             case DragType.Sketching:
-                SketchMoved([new BrushSample(x, y, pressure)]);
+                SketchMoved([new BrushSample(x, y, pressure)], shift);
                 break;
             case DragType.Filling:
                 // The fill stays at the press.
@@ -481,13 +504,13 @@ internal sealed partial class CanvasInteraction
 
         if (_drag == DragType.Sketching)
         {
-            ReleaseSketch(x, y);
+            ReleaseSketch(x, y, shift);
             return;
         }
 
         if (_drag == DragType.Brushing)
         {
-            ReleaseBrush(x, y);
+            ReleaseBrush(x, y, shift);
             return;
         }
 

@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -41,6 +43,71 @@ public class SketchInteractionTests
         }
 
         return total;
+    }
+
+    // The rows of the raster that have any paint.
+    private int PaintedRows() => Raster.Tiles.SelectMany(tile => Enumerable.Range(0, tile.Value.Pixels.Length / 4)
+            .Where(i => tile.Value.Pixels[(i * 4) + 3] > 0)
+            .Select(i => (tile.Key.Y * (int)Math.Sqrt(tile.Value.Pixels.Length / 4)) + (i / (int)Math.Sqrt(tile.Value.Pixels.Length / 4))))
+        .Distinct()
+        .Count();
+
+    private void Bend(bool shift)
+    {
+        _interaction.PointerPressed(20, 20, shift);
+        _interaction.PointerMoved(60, 200, shift);
+        _interaction.PointerMoved(300, 24, shift);
+    }
+
+    [Fact]
+    public void Pencil_WithShift_IsOneLevelLine()
+    {
+        _state.ActiveTool = Tool.Pencil;
+        Bend(shift: false);
+        _interaction.PointerReleased(300, 24);
+        var freehand = PaintedRows();
+        _state.Undo();
+
+        Bend(shift: true);
+        _interaction.PointerReleased(300, 24, shift: true);
+
+        Assert.True(PaintedRows() * 4 < freehand);
+    }
+
+    [Fact]
+    public void SketchEraser_WithShift_ErasesOnlyAlongTheStraightLine()
+    {
+        _state.ActiveTool = Tool.Pencil;
+        _interaction.PointerPressed(20, 200);
+        _interaction.PointerMoved(300, 200);
+        _interaction.PointerReleased(300, 200);
+        var drawn = Alpha();
+        _state.ActiveTool = Tool.SketchEraser;
+
+        Bend(shift: true);
+        _interaction.PointerReleased(300, 24, shift: true);
+
+        // The freehand path would have crossed the pencil line at the bottom of its bend.
+        Assert.Equal(drawn, Alpha());
+    }
+
+    [Fact]
+    public void Stroke_ShiftReleasedBeforeThePenLifts_BringsTheFreehandStrokeBack()
+    {
+        _state.ActiveTool = Tool.Pencil;
+        Bend(shift: false);
+        _interaction.PointerReleased(300, 24);
+        var freehand = Alpha();
+        _state.Undo();
+
+        _interaction.PointerPressed(20, 20);
+        _interaction.PointerMoved(60, 200);
+        _interaction.ModifiersChanged(60, 200, shift: true, alt: false, suspendSnap: false, pressure: null);
+        _interaction.ModifiersChanged(60, 200, shift: false, alt: false, suspendSnap: false, pressure: null);
+        _interaction.PointerMoved(300, 24);
+        _interaction.PointerReleased(300, 24);
+
+        Assert.Equal(freehand, Alpha());
     }
 
     [Fact]

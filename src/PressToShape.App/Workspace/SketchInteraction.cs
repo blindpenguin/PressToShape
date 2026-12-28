@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using PressToShape.Core.Brush;
 using PressToShape.Core.Documents;
+using PressToShape.Core.Geometry;
 using PressToShape.Core.History;
 using PressToShape.Core.Sketching;
 
@@ -21,6 +22,9 @@ internal sealed class SketchInteraction
     private SketchStroke? _stroke;
     private Guid _layerId;
     private HistoryStepType _step;
+    private readonly List<BrushSample> _samples = [];
+    private bool _erase;
+    private bool _straight;
 
     public SketchInteraction(EditorState state)
     {
@@ -31,38 +35,37 @@ internal sealed class SketchInteraction
     public bool CanPaint => Active() is not null;
 
     /// <summary>Starts a stroke here. Returns false, and does nothing, unless <see cref="CanPaint"/>.</summary>
-    public bool TryBegin(double x, double y, double? pressure, bool erase = false)
+    public bool TryBegin(double x, double y, double? pressure, bool erase = false, bool straight = false)
     {
         Abandon();
-        if (Active() is not { Sketch: { } sketch } active)
+        if (Active() is not { } active)
         {
             return false;
         }
 
         _layerId = active.Id;
-        var raster = sketch.Raster;
-        _session = new SketchSession(raster, _state.Document.ArtboardWidth, _state.Document.ArtboardHeight);
-        if (erase || _state.ActiveTool == Tool.SketchEraser)
-        {
-            _stroke = new EraserBrush(_session, _state.Sketch.EraserSize / raster.UnitsPerPixel);
-            _step = HistoryStepType.EraseSketch;
-        }
-        else
-        {
-            _stroke = new PencilBrush(_session, _state.Sketch.Color, _state.Sketch.PencilSize / raster.UnitsPerPixel);
-            _step = HistoryStepType.DrawSketch;
-        }
-
-        _stroke.Begin(x, y, pressure);
-        Show(raster);
+        _erase = erase || _state.ActiveTool == Tool.SketchEraser;
+        _step = _erase ? HistoryStepType.EraseSketch : HistoryStepType.DrawSketch;
+        _straight = straight;
+        _samples.Clear();
+        _samples.Add(new BrushSample(x, y, pressure));
+        Paint(active.Sketch!.Raster);
         return true;
     }
 
-    /// <summary>The pointer moved through these positions, in document units.</summary>
-    public void MoveTo(IReadOnlyList<BrushSample> samples)
+    /// <summary>The pointer moved through these positions, in document units. With <paramref name="straight"/> the line is straight.</summary>
+    public void MoveTo(IReadOnlyList<BrushSample> samples, bool straight = false)
     {
         if (_stroke is null || _state.SketchPreview is not { } preview)
         {
+            return;
+        }
+
+        _samples.AddRange(samples);
+        if (straight || _straight)
+        {
+            _straight = straight;
+            Repaint();
             return;
         }
 
@@ -72,6 +75,16 @@ internal sealed class SketchInteraction
         }
 
         Show(preview.Raster);
+    }
+
+    /// <summary>Turns the line straight, or back into the freehand one, while the pointer rests.</summary>
+    public void SetStraight(bool straight)
+    {
+        if (_stroke is not null && _straight != straight)
+        {
+            _straight = straight;
+            Repaint();
+        }
     }
 
     /// <summary>Ends the line and records it, if it changed anything.</summary>
@@ -129,6 +142,46 @@ internal sealed class SketchInteraction
         {
             _state.BeginPlacement(new Placement(active.Id, sketch.Raster, session.Commit(), floating, floating, HistoryStepType.MoveSketchSelection));
         }
+    }
+
+    private void Repaint()
+    {
+        if (Active() is { Sketch: { } sketch } active && active.Id == _layerId)
+        {
+            Paint(sketch.Raster);
+        }
+    }
+
+    // Paints the whole line on the layer's picture as it was before the stroke.
+    private void Paint(SketchRaster raster)
+    {
+        _stroke?.Dispose();
+        _session?.Dispose();
+        _session = new SketchSession(raster, _state.Document.ArtboardWidth, _state.Document.ArtboardHeight);
+        _stroke = _erase
+            ? new EraserBrush(_session, _state.Sketch.EraserSize / raster.UnitsPerPixel)
+            : new PencilBrush(_session, _state.Sketch.Color, _state.Sketch.PencilSize / raster.UnitsPerPixel);
+
+        var first = _samples[0];
+        if (_straight)
+        {
+            // One even line with the pressure of the pen as it is now.
+            var last = _samples[^1];
+            var end = StraightLine.End((first.X, first.Y), (last.X, last.Y));
+            _stroke.Begin(first.X, first.Y, last.Pressure);
+            _stroke.MoveTo(end.X, end.Y, last.Pressure);
+            _stroke.End();
+        }
+        else
+        {
+            _stroke.Begin(first.X, first.Y, first.Pressure);
+            foreach (var sample in _samples.Skip(1))
+            {
+                _stroke.MoveTo(sample.X, sample.Y, sample.Pressure);
+            }
+        }
+
+        Show(raster);
     }
 
     /// <summary>Drops a stroke in progress without a trace. Does nothing without one.</summary>

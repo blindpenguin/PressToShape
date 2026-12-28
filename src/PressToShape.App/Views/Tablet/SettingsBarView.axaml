@@ -105,13 +105,6 @@
                                       IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowEraser}" />
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowKnife}">
-                <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding Properties.IsKnifeStraight}"
-                              ToolTip.Tip="{loc:T 'Straight'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Straight'}">
-                    <materialIcons:MaterialIcon Kind="VectorLine" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
-                </ToggleButton>
-            </StackPanel>
-
             <tablet:BarNumberView DataContext="{Binding StrokeWidth}" Tag="{loc:T 'Stroke width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth}" />
             <tablet:BarNumberView DataContext="{Binding Opacity}" Tag="{loc:T 'Opacity'}" Icon="Opacity" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowOpacity}" />
 

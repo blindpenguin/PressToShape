@@ -8,7 +8,7 @@ Class: `PressToShape.App.Views.Tablet.ToolLauncherView`.
 - `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:712)
 - `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:735)
 - `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:759)
-- `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43)
+- `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:45 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:45)
 - `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:1)
 
 ## Bindings

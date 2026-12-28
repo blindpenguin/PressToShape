@@ -234,7 +234,7 @@ The pointer shape the canvas should show. The view turns it into a real cursor.
 
 `internal partial sealed class CanvasInteraction`
 
-Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-179`
+Source: `src/PressToShape.App/Workspace/CanvasInteraction.Brush.cs:15-236`
 
 The Brush: the drag records positions and pressure and shows the stroke, and the release adds one path. Nothing snaps and the document is not touched before the release, so cancelling or aborting the drag leaves no trace.
 
@@ -259,18 +259,18 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public GeneratorHandleType? HoverGenerator(double x, double y)` - The layout handle under the pointer while nothing is dragged, or null.
 - `public MirrorHandle? HoverMirror(double x, double y)` - The axis handle under the pointer while nothing is dragged, or null.
 - `public GuideOrientation? GuideDragOrientation { get; }` - The orientation of the guide that is being moved or made, or null without such a drag.
-- `public bool IsCutDragging { get; }` - Whether the eraser, knife or scissors are pressed.
 - `public bool IsNodeDragging { get; }` - Whether a node, handle or bend drag is in progress.
+- `public bool IsCutDragging { get; }` - Whether the eraser, knife or scissors are pressed.
 - `public bool IsGradientHandleDragging { get; }` - Whether a handle of one gradient is being dragged, not a new line.
-- `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
 - `public bool IsGuideDragging { get; }` - Whether a guide is being moved or made.
 - `public bool IsPenDrawing { get; }` - Whether the Pen has an unfinished path.
-- `public Task LastCut { get; private set; }` - The cut started by the last release, done for all but large drawings when the release returns.
 - `public bool IsOverGradientHandle(double x, double y)` - Whether a press by a mouse here would take a gradient handle.
+- `public Task LastCut { get; private set; }` - The cut started by the last release, done for all but large drawings when the release returns.
 - `public bool FinishPen()` - Finishes the path of the Pen as an open path (the Enter key). A path with fewer than two nodes is dropped. Returns whether there was a path to finish.
 - `public Guide? GuideAt(double x, double y, InputPointerType inputType = Mouse)` - The guide that a press at this document position would take: the nearest one within 4 screen pixels (12 for a finger), or null. Also null when guides are hidden.
-- `public void CutMoved(IReadOnlyList<BrushSample> samples, bool shift = false)` - The pointer of an eraser or knife drag moved through these positions, in document units.
+- `public bool IsBrushDragging { get; }` - Whether a brush stroke is being drawn.
 - `public bool IsCopyDragging { get; }` - Whether a handle of the first or last copy is being dragged.
+- `public void CutMoved(IReadOnlyList<BrushSample> samples, bool shift = false)` - The pointer of an eraser or knife drag moved through these positions, in document units.
 - `public CopyHandleType? DraggedCopyHandle { get; }` - _(no documentation)_
 - `public CopyHandle? HoverCopyHandle(double x, double y)` - The handle of the open copy under the pointer while nothing is dragged, or null.
 - `public bool DiscardPen()` - Drops the unfinished path of the Pen (the Escape key). Returns whether there was one.
@@ -279,9 +279,9 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void BeginGuideFromRuler(GuideOrientation orientation)` - Starts the making of a guide from a ruler: a new guide follows the pointer. Guides are shown from now on, because a new guide would be invisible otherwise. Moves arrive through PressToShape.App.Workspace.CanvasInteraction.PointerMoved, the end through PressToShape.App.Workspace.CanvasInteraction.EndGuideDrag.
 - `internal bool IsSnapSuspended { get; }` - Whether the last pointer event suspended snapping (the Ctrl key was held).
 - `public CanvasInteraction(EditorState state, ITextMeasurer? textMeasurer = null)` - _(no documentation)_
-- `public void BrushMoved(IReadOnlyList<BrushSample> samples)` - The pointer of a stroke of the Brush, pencil or eraser moved through these positions, in document units. They give one update of the shown line.
 - `public void EndGuideDrag(double x, double y, bool overCanvas)` - Ends a guide drag at this document position. overCanvas tells whether the pointer is inside the canvas: a moved guide that is dropped outside is deleted and a new one is not made. Does nothing without a guide drag.
 - `internal RectangleShape Box(FloatingSketch floating)` - _(no documentation)_
+- `public void BrushMoved(IReadOnlyList<BrushSample> samples, bool shift = false)` - The pointer of a stroke of the Brush, pencil or eraser moved through these positions, in document units. They give one update of the shown line. With shift the line is straight.
 - `public NodeRef? NodeAt(double x, double y, InputPointerType inputType)` - The node under the position that a node tool would grab, or null. Always null with the other tools.
 - `public void CommitTextEdit()` - Ends the editing of the text, if one is edited, and puts the result into the document as one step: a new text is created (and selected), the content of an existing one is replaced, an emptied text is deleted, an unchanged one stays as it is. A text that stays empty leaves nothing behind. Does nothing when no text is edited.
 - `public void ToggleHeldNode(NodeRef node, ImmutableDictionary<NodeRef, int> picksBeforePress)` - A node was held: the pick from before the press comes back, and the node is added to it or removed from it.
@@ -293,6 +293,7 @@ The Brush: the drag records positions and pressure and shows the stroke, and the
 - `public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = Mouse, bool suspendSnap = false, double? pressure = null, bool isEraser = false)` - The primary button went down at this document position. shift adds to or removes from the selection. suspendSnap (the Ctrl key) turns snapping off for this event. inputType is the device: a finger grabs a handle from a larger area than a mouse or a pen. pressure is the stylus pressure from 0 to 1, or null when the device reports none; only the Brush uses it.
 - `public bool IsOverNodeTarget(double x, double y)` - Whether the position is over something the node tools can grab: a node, a shown handle or (Node tool) a segment of a selected shape. Always false during a drag and for the other tools. Used for the cursor.
 - `public GroupShape? SelectedGenerator()` - The one selected generator that can be edited, or null.
+- `public void ModifiersChanged(double x, double y, bool shift, bool alt, bool suspendSnap, double? pressure)` - Shift or Alt changed while the pointer rests at this position: the drag is shown again with them. A stroke gets no new point.
 - `public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)` - The pointer moved to this document position. Does nothing without a drag.
 - `public void PointerReleased(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false)` - The button went up at this document position. Ends the drag in every case.
 - `public void Cancel()` - Ends a drag without a result: the draft is dropped and a moved shape keeps the position it has, which then counts as one step if the shape moved.
@@ -581,9 +582,9 @@ The facts about the cursor images of the canvas: which size fits a screen scale,
 
 `internal sealed class CutPreferences`
 
-Source: `src/PressToShape.App/Workspace/CutPreferences.cs:11-82`
+Source: `src/PressToShape.App/Workspace/CutPreferences.cs:11-65`
 
-The settings of the eraser and the knife, kept in the settings file. The stored values are untrusted: a missing or invalid value gives the default for that value. Every real change raises PressToShape.App.Workspace.CutPreferences.Changed.
+The settings of the eraser, kept in the settings file. The stored values are untrusted: a missing or invalid value gives the default for that value. Every real change raises PressToShape.App.Workspace.CutPreferences.Changed.
 
 **Members**
 
@@ -593,7 +594,6 @@ The settings of the eraser and the knife, kept in the settings file. The stored 
 - `public CutPreferences(ISettingsStore? store = null)` - _(no documentation)_
 - `public EventHandler? Changed` - Raised after a value changed.
 - `public double EraserWidth { get; set; }` - The width of the eraser tip in document units.
-- `public bool IsKnifeStraight { get; set; }` - Whether the knife cuts from press to release in a straight line, also without Shift.
 
 **Relationships**
 
@@ -882,7 +882,7 @@ Which line the next brush stroke can carry on.
 - `public void SelectGuide(Guid guideId)` - Selects a ruler guide and clears the shape selection. A guide that does not exist in the document is not selected.
 - `public void SetNodeSelection(IEnumerable<NodeRef> nodes)` - Replaces the selected nodes, all picked together. Repeated nodes count once.
 - `public void NotifyTextRestyled()` - Reports that the draft of the edited text got another format or color. Typing is not reported this way.
-- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null, SketchPreferences? sketch = null, CutPreferences? cut = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
+- `public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null, SketchPreferences? sketch = null, CutPreferences? cut = null, ModifierState? modifiers = null)` - Creates the state. Without a document it starts with an empty one: Core has no default layer name, the shell passes the real start document.
 - `internal Func<Func<CutResult>, Task<CutResult>> CutInBackground { get; set; }` - Runs a cut off the UI thread. Tests pass their own to control when it ends.
 - `public EventHandler? ReferenceRequested` - A picture file is wanted as the reference of the active sketch layer. The shell picks and reads it.
 - `public void RequestReference()` - _(no documentation)_
@@ -900,49 +900,50 @@ Which line the next brush stroke can carry on.
 - `public void ReportFillFailed()` - Raises PressToShape.App.Workspace.EditorState.FillFailed.
 - `public void ApplyWidthPreset(WidthPresetType preset, double nibAngle)` - Gives every target the line shape, as one step. A rectangle or an ellipse becomes a path and a shape without a stroke gets one. The even preset only takes points away, so it leaves shapes without points alone.
 - `public void ToggleNode(NodeRef node)` - Adds the node to the selected nodes, or removes it if it is selected.
-- `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
+- `public ModifierState Modifiers { get; }` - The on-screen Shift and Alt buttons of the tablet.
 - `public void ConfirmCrop()` - Applies the crop as one step and ends crop mode. No step if the frame is the one the image has.
 - `public void MoveFloating(FloatingSketch floating)` - _(no documentation)_
+- `public BrushPreferences Brush { get; }` - The settings of the Brush tool.
 - `public Action<ColorPickTarget, Color>? ColorPicked` - Raised when a pick from the canvas ended on a shape: the target that asked for it and the color that was taken.
-- `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public void LeaveAllGroups()` - Leaves every entered group at once, so the top level of the drawing is selectable again. The selection stays.
 - `public void RestoreNodePicks(ImmutableDictionary<NodeRef, int> picks)` - Selects what PressToShape.App.Workspace.EditorState.NodePicks held before, with its order.
-- `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
+- `public Action<ColorPickTarget, Paint>? PaintPicked` - A whole paint was picked from the canvas for the fill or the stroke.
 - `public void ConfirmPlacement()` - Draws all that floats onto its layer, one step for each picture. Does nothing without one.
-- `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
+- `public EventHandler? HistoryChanged` - Raised after the undo history changed: a step was recorded, undone or redone, or the history was reset.
 - `public void LeaveEntered(Func<GroupShape, bool> matches)` - Leaves the entered group if it matches, for a command that takes shapes out of it. They land beside it, so its parent group is entered if it has one.
-- `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public void ClearNodeSelection()` - Clears the selected nodes.
+- `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes of the document, for the canvas. Not part of the document.
 - `public void CancelCrop()` - Ends crop mode without a change.
 - `public Document WithDrawnShape(Document document, Shape shape)` - The document with the new shape on top of the entered group if it takes new shapes (see PressToShape.App.Workspace.EditorState.DrawsIntoEnteredGroup), in a mask group directly below the mask, otherwise on top of the active layer.
-- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
+- `public DocumentHistory History { get; }` - The undo history of the current document.
 - `public void PlaceAndContinue()` - Draws the floating picture onto its layer, as one step. The next one that waits floats then.
-- `public bool CanUndo { get; }` - Whether a step can be undone right now.
+- `public bool IsDragInProgress { get; set; }` - _(no documentation)_
 - `public double? SelectedWidthFactor { get; }` - The factor at the selected width point, or null without one.
+- `public bool CanUndo { get; }` - Whether a step can be undone right now.
+- `public void SetSelectedWidthFactor(double factor)` - Gives the selected width point another factor, as one step.
 - `public bool CanRedo { get; }` - Whether a step can be redone right now.
 - `public Document Document { get; set; }` - _(no documentation)_
-- `public void SetSelectedWidthFactor(double factor)` - Gives the selected width point another factor, as one step.
 - `public Guid ActiveLayerId { get; set; }` - _(no documentation)_
 - `public ImmutableArray<Guid> SelectedShapeIds { get; private set; }` - _(no documentation)_
+- `public void DeleteSelectedWidthPoint()` - Deletes the selected width point as one step.
 - `public Guid? SelectedShapeId { get; }` - The id of the selected shape if exactly one shape is selected, otherwise null.
 - `public int SelectedCount { get; }` - How many shapes are selected.
-- `public void DeleteSelectedWidthPoint()` - Deletes the selected width point as one step.
-- `public bool HasSelection { get; }` - Whether at least one shape is selected.
 - `public void CancelPlacement()` - Drops the floating picture: a cut piece is where it was, a pasted one is gone.
+- `public bool HasSelection { get; }` - Whether at least one shape is selected.
 - `public Shape? Draft { get; set; }` - _(no documentation)_
 - `public BrushStrokeState? BrushStroke { get; set; }` - _(no documentation)_
+- `public void DropPlacements()` - Drops the floating picture and those that wait.
 - `public Tool ActiveTool { get; set; }` - _(no documentation)_
 - `public ColorPickTarget ColorPick { get; private set; }` - _(no documentation)_
-- `public void DropPlacements()` - Drops the floating picture and those that wait.
 - `public void BeginColorPick(ColorPickTarget target)` - Starts a pick from the canvas for the fill or the stroke. A new pick replaces the one before.
-- `public void CancelColorPick()` - Ends the pick without a color (Escape, or a click away from every shape).
 - `public void DeletePlacement()` - Removes the floating picture. For a cut piece this is one step.
+- `public void CancelColorPick()` - Ends the pick without a color (Escape, or a click away from every shape).
 - `public void CompleteColorPick(Color? color)` - Ends the pick. A color is reported to PressToShape.App.Workspace.EditorState.ColorPicked, null ends the pick without a change.
 - `public void CompletePaintPick(Paint? paint)` - Ends the pick with a whole paint, reported to PressToShape.App.Workspace.EditorState.PaintPicked. null ends the pick without a change.
 - `public Appearance DefaultAppearance { get; set; }` - _(no documentation)_
 - `public bool LinkCornerRadii { get; set; }` - _(no documentation)_
-- `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
 - `public Document WithPlacement(Document document)` - The document as it would be with all that floats placed. Neither the state nor its history changes.
+- `public ShapeClipboard Clipboard { get; }` - The shapes that were copied or cut. Kept by the app, nothing goes to the system clipboard.
 - `public Appearance? CopiedAppearance { get; set; }` - _(no documentation)_
 - `public ImmutableArray<(double Share, double Factor)>? CopiedWidths { get; set; }` - The width points that go with PressToShape.App.Workspace.EditorState.CopiedAppearance: those of the first line of a path (empty for an even one), or null for an object that cannot have any, which leaves those of the targets alone.
 - `public Document? PreviewDocument { get; set; }` - _(no documentation)_
@@ -983,6 +984,7 @@ Which line the next brush stroke can carry on.
 - Depends on (constructor) `PressToShape.App.Workspace.AlignPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.BrushPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.CutPreferences`
+- Depends on (constructor) `PressToShape.App.Workspace.ModifierState`
 - Depends on (constructor) `PressToShape.App.Workspace.PenPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SketchPreferences`
 - Depends on (constructor) `PressToShape.App.Workspace.SnapPreferences`
@@ -1028,6 +1030,7 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ModifierButtonsViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 - Injected into `PressToShape.App.Workspace.AppearanceEditor`
@@ -1826,6 +1829,47 @@ A value that is the same for every selected shape, or marked as mixed when the s
 **Relationships**
 
 - Injected into `PressToShape.App.Workspace.SelectionValues`
+
+## ModifierState (class)
+
+`internal sealed class ModifierState`
+
+Source: `src/PressToShape.App/Workspace/ModifierState.cs:13-113`
+
+What the on-screen Shift and Alt buttons say. A button is on while a finger rests on it. A short tap locks it until the next canvas action ends, or until it is tapped again.
+
+Some tablets report a resting finger as lifted the moment the pen touches down. So a hold that ended just before an action began counts for that action.
+
+**Members**
+
+- `public ModifierState(TimeProvider? time = null)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised after PressToShape.App.Workspace.ModifierState.IsShift or PressToShape.App.Workspace.ModifierState.IsAlt changed.
+- `public bool IsShift { get; }` - _(no documentation)_
+- `public bool IsAlt { get; }` - _(no documentation)_
+- `public void Press(ModifierType type)` - A finger went down on the button. A second finger on the same button counts for nothing.
+- `public void Release(ModifierType type)` - The finger went up.
+- `public void Cancel(ModifierType type)` - The system took the finger away: the hold ends and nothing gets locked.
+- `public void ActionStarted()` - An action on the canvas begins: a hold that ended just now is kept for it.
+- `public void ActionCancelled()` - The action was dropped without an effect: a kept hold ends, and locks stay for the next one.
+- `public void ActionEnded()` - An action on the canvas ended: locks are used up, and a button that is still held was used.
+- `public void Clear()` - Turns everything off.
+
+**Relationships**
+
+- Injected into `PressToShape.App.Workspace.EditorState`
+
+## ModifierType (enum)
+
+`internal enum ModifierType`
+
+Source: `src/PressToShape.App/Workspace/ModifierType.cs:4-8`
+
+The keys that the on-screen buttons of the tablet stand in for.
+
+**Members**
+
+- `public Shift` - _(no documentation)_
+- `public Alt` - _(no documentation)_
 
 ## NodeEditor (class)
 
@@ -3711,7 +3755,7 @@ A unit in which the user enters a document size.
 
 `internal sealed class SketchInteraction`
 
-Source: `src/PressToShape.App/Workspace/SketchInteraction.cs:16-162`
+Source: `src/PressToShape.App/Workspace/SketchInteraction.cs:17-215`
 
 One stroke of the pencil or the eraser on the active sketch layer. While it is drawn the canvas shows PressToShape.App.Workspace.EditorState.SketchPreview and the document stays as it is; PressToShape.App.Workspace.SketchInteraction.Finish records the stroke as one step.
 
@@ -3719,8 +3763,9 @@ One stroke of the pencil or the eraser on the active sketch layer. While it is d
 
 - `public SketchInteraction(EditorState state)` - _(no documentation)_
 - `public bool CanPaint { get; }` - Whether the active layer is a sketch layer that can be painted on: shown and not locked.
-- `public bool TryBegin(double x, double y, double? pressure, bool erase = false)` - Starts a stroke here. Returns false, and does nothing, unless PressToShape.App.Workspace.SketchInteraction.CanPaint.
-- `public void MoveTo(IReadOnlyList<BrushSample> samples)` - The pointer moved through these positions, in document units.
+- `public bool TryBegin(double x, double y, double? pressure, bool erase = false, bool straight = false)` - Starts a stroke here. Returns false, and does nothing, unless PressToShape.App.Workspace.SketchInteraction.CanPaint.
+- `public void MoveTo(IReadOnlyList<BrushSample> samples, bool straight = false)` - The pointer moved through these positions, in document units. With straight the line is straight.
+- `public void SetStraight(bool straight)` - Turns the line straight, or back into the freehand one, while the pointer rests.
 - `public void Finish()` - Ends the line and records it, if it changed anything.
 - `public void Fill(double x, double y)` - Fills the area at this position with the sketch color, as one step. Without enough memory the drawing stays as it is and the state reports it.
 - `public void Cut(IReadOnlyList<(double X, double Y)> outline)` - Lets the pixels inside the outline float, to move, resize, turn or delete them.

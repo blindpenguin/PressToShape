@@ -148,7 +148,7 @@ internal sealed partial class CanvasInteraction
         var options = _extendOptions!.Value;
         if (_state.Document.FindShape(target.Id) is not { IsEffectivelyLocked: false, IsEffectivelyVisible: true } location
             || !ReferenceEquals(location.Shape, target)
-            || BrushStrokes.Line(Eased(_brushSamples), options, _state.Brush.Smoothing, PixelSize, BrushCloseDistance) is not { } part)
+            || BrushStrokes.Line(ShapedSamples(), options, _state.Brush.Smoothing, PixelSize, BrushCloseDistance) is not { } part)
         {
             return false;
         }

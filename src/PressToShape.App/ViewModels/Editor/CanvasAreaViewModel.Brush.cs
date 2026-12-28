@@ -103,6 +103,8 @@ internal partial class CanvasAreaViewModel
         }
 
         TrackPointer(x, y);
+        _lastMove = _lastMove with { X = x, Y = y, Shift = shift, Pressure = positions[^1].Pressure };
+        shift = WithShift(shift);
         List<BrushSample> samples = [.. positions.Select(p => new BrushSample(ToDocumentX(p.X), ToDocumentY(p.Y), p.Pressure))];
         if (_interaction.IsCutDragging)
         {
@@ -110,7 +112,7 @@ internal partial class CanvasAreaViewModel
         }
         else
         {
-            _interaction.BrushMoved(samples);
+            _interaction.BrushMoved(samples, shift);
         }
     }
 

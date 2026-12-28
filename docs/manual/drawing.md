@@ -49,6 +49,21 @@ While it is on:
 - A tap with a finger selects (Select, Direct Select and Node), zooms (Zoom) or picks a color (Eyedropper and **Pick from canvas**). With the Select tool, holding a finger opens the ring menu, and with the node tools holding it on a node picks that node too.
 - Fingers never draw, move or reshape anything.
 
+### Shift and Alt on the tablet
+
+While **Draw with the pen only** is on, the tablet layout shows a **Shift** and an **Alt** button at the bottom left. They do what the keys do.
+
+- **Hold** a button and put the pen down: it counts for that stroke.
+- **Tap** a button: it stays on for the next stroke, drag or tap of the pen. Tap it again to switch it off.
+
+Many tablets ignore your finger as soon as the pen touches the screen. On such a tablet, lift the finger and put it down again for the next stroke, and you cannot press or release a button in the middle of a stroke.
+
+## Straight lines
+
+Hold `Shift` while you use the Brush, the pencil, an eraser or the knife: the stroke becomes a straight line from its start to the pen. A line that is almost level, upright or diagonal snaps to it. Let go of `Shift` before the stroke ends to get your freehand stroke back.
+
+A straight Brush line has the same width along its whole length; **Taper ends** still applies. A straight pencil line takes its darkness from how hard you press at the moment.
+
 ## Draw a path with the Pen
 
 - Click to add a corner point. Drag to add a smooth point with curve handles.
@@ -164,7 +179,7 @@ Three tools take shapes apart. They work on ordinary layers; a sketch layer has 
 
 **Eraser.** The circle at the pointer shows its size. Change it with `[` and `]` or under **Eraser** in the Properties panel, on the tablet in the bar over the canvas. A shape that you cover completely is deleted. With a stylus that has an eraser end, turn the pen around to erase with any tool.
 
-**Knife.** Draw across a shape, from outside to outside; a cut that stops inside changes nothing. Hold `Shift` for a straight cut, or switch on **Straight** in the bar on the tablet.
+**Knife.** Draw across a shape, from outside to outside; a cut that stops inside changes nothing. Hold `Shift` for a straight cut.
 
 **Scissors.** Click the outline of a shape. A closed shape opens at that point, an open line becomes two objects.
 

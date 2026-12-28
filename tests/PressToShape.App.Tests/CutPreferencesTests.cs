@@ -14,18 +14,16 @@ public sealed class CutPreferencesTests
         var preferences = new CutPreferences(_store);
 
         Assert.Equal(CutPreferences.DefaultWidth, preferences.EraserWidth);
-        Assert.False(preferences.IsKnifeStraight);
     }
 
     [Fact]
     public void Change_IsKeptForTheNextStart()
     {
-        var preferences = new CutPreferences(_store) { EraserWidth = 55, IsKnifeStraight = true };
+        var preferences = new CutPreferences(_store) { EraserWidth = 55 };
 
         var next = new CutPreferences(_store);
 
         Assert.Equal(55, next.EraserWidth);
-        Assert.True(next.IsKnifeStraight);
     }
 
     [Theory]
@@ -44,12 +42,10 @@ public sealed class CutPreferencesTests
     {
         var settings = _store.Load();
         settings.EraserWidth = JsonSerializer.SerializeToElement("wide");
-        settings.KnifeStraight = JsonSerializer.SerializeToElement(3);
         _store.Save(settings);
 
         var preferences = new CutPreferences(_store);
 
         Assert.Equal(CutPreferences.DefaultWidth, preferences.EraserWidth);
-        Assert.False(preferences.IsKnifeStraight);
     }
 }

@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.ToolMenuView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:49 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:49)
+- `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:51 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:51)
 - `T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/ToolMenuView.axaml:1)
 
 ## Bindings

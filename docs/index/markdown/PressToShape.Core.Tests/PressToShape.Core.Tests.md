@@ -629,6 +629,21 @@ _(no documentation)_
 - `public void Merge_FadedLayers_KeepTheirLook()` - _(no documentation)_
 - `public void Merge_OtherOriginAndFinerPixels_KeepsThePositions()` - _(no documentation)_
 
+## StraightLineTests (class)
+
+`public class StraightLineTests`
+
+Source: `tests/PressToShape.Core.Tests/StraightLineTests.cs:7-51`
+
+_(no documentation)_
+
+**Members**
+
+- `public void End_NearAStep_TurnsToItAndKeepsTheLength(double degrees, double expected)` - _(no documentation)_
+- `public void End_AwayFromEveryStep_IsThePointer(double degrees)` - _(no documentation)_
+- `public void Points_AreEvenlySpacedAndIncludeBothEnds()` - _(no documentation)_
+- `public void Points_WithoutLength_AreTheStartAndTheEnd()` - _(no documentation)_
+
 ## SvgImportMaskTests (class)
 
 `public sealed class SvgImportMaskTests`

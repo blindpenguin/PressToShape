@@ -82,6 +82,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             localizer, library, services.Files, services.Dialogs, services.Messages, dialogs,
             services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter, palettes: services.Palettes,
             svg: new SvgLoader(TextMeasurer, services.PictureImporter ?? new PictureImporter(), localizer));
+        ModifierButtons = new ModifierButtonsViewModel(State, Gallery);
         FileService.NameWithoutFile = () => _saver.Name;
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel, new AsyncRelayCommand(() => GuardAsync(CloseDrawingAsync)));
         // The panel lives as long as the shell, so this subscription is never removed.
@@ -117,6 +118,9 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
     /// <summary>The favorite tools that float over the left side of the canvas.</summary>
     public FavoriteToolsViewModel FavoriteTools { get; }
+
+    /// <summary>The Shift and Alt buttons at the bottom left of the canvas.</summary>
+    public ModifierButtonsViewModel ModifierButtons { get; }
 
     /// <summary>The message dialog that is shown over the layout, or nothing.</summary>
     public MessageDialogHost Dialogs { get; }

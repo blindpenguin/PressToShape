@@ -24,6 +24,12 @@ internal sealed partial class CanvasInteraction
     // Whether the pointer left the press point, so it is a stroke and not a click.
     private bool _brushMoved;
 
+    // Whether the stroke is a straight line from its start to the pen. The freehand samples are recorded all the same.
+    private bool _brushStraight;
+
+    // The distance between the points of a straight stroke, in screen pixels.
+    private const double StraightSpacingPixels = 2;
+
     /// <summary>Whether a brush stroke is being drawn.</summary>
     public bool IsBrushDragging => _drag == DragType.Brushing;
 
@@ -42,7 +48,7 @@ internal sealed partial class CanvasInteraction
     private Paint BrushPaint =>
         _state.DefaultAppearance.Stroke ?? _state.DefaultAppearance.Fill ?? Appearance.Default.Stroke!;
 
-    private void PressWithBrush(double x, double y, double? pressure)
+    private void PressWithBrush(double x, double y, double? pressure, bool straight)
     {
         if (!_state.CanDraw)
         {
@@ -53,6 +59,7 @@ internal sealed partial class CanvasInteraction
         _state.ClearSelection();
         _state.BrushTargetId = target?.Id;
         _brushMoved = false;
+        _brushStraight = straight;
         _brushPreview = new BrushPreview(BrushOptions, _state.Brush.Smoothing, PixelSize, CloseDistancePixels * PixelSize);
         BeginDrag(DragType.Brushing, x, y);
         FindExtension(target, x, y);
@@ -64,13 +71,13 @@ internal sealed partial class CanvasInteraction
 
     /// <summary>
     /// The pointer of a stroke of the Brush, pencil or eraser moved through these positions, in document units. They give one update of
-    /// the shown line.
+    /// the shown line. With <paramref name="shift"/> the line is straight.
     /// </summary>
-    public void BrushMoved(IReadOnlyList<BrushSample> samples)
+    public void BrushMoved(IReadOnlyList<BrushSample> samples, bool shift = false)
     {
         if (IsSketchDragging && samples.Count > 0 && ContinueDrag())
         {
-            SketchMoved(samples);
+            SketchMoved(samples, shift);
             return;
         }
 
@@ -96,8 +103,19 @@ internal sealed partial class CanvasInteraction
             _brushMoved |= PointMath.Distance(first.X, first.Y, sample.X, sample.Y) >= reach;
         }
 
-        _brushPreview!.Add(Eased(taken));
+        var turned = _brushStraight != shift;
+        _brushStraight = shift;
+        if (!shift && !turned)
+        {
+            _brushPreview!.Add(Eased(taken));
+        }
+
         DecideExtension();
+        if (shift || turned)
+        {
+            RebuildBrushPreview();
+        }
+
         if (_brushMoved)
         {
             // While a line is carried on, the draft is the part of it that stays.
@@ -110,8 +128,47 @@ internal sealed partial class CanvasInteraction
         }
     }
 
-    private void ReleaseBrush(double x, double y)
+    // The stroke turns straight, or freehand again, while the pen rests.
+    private void SetBrushStraight(bool straight)
     {
+        if (_brushStraight != straight)
+        {
+            _brushStraight = straight;
+            RebuildBrushPreview();
+            if (_brushMoved)
+            {
+                ShowBrush();
+            }
+        }
+    }
+
+    // A straight line has no part that stays, so its preview is made anew.
+    private void RebuildBrushPreview()
+    {
+        _brushPreview = new BrushPreview(BrushOptions, _state.Brush.Smoothing, PixelSize, ShapedCloseDistance);
+        _brushPreview.Add(ShapedSamples());
+    }
+
+    // What the line is made from: the recorded positions, or the straight line from the first to the last, without pressure.
+    private IReadOnlyList<BrushSample> ShapedSamples()
+    {
+        if (!_brushStraight)
+        {
+            return Eased(_brushSamples);
+        }
+
+        var ends = Eased([_brushSamples[0], _brushSamples[^1]]);
+        var start = (ends[0].X, ends[0].Y);
+        var end = StraightLine.End(start, (ends[1].X, ends[1].Y));
+        return [.. StraightLine.Points(start, end, StraightSpacingPixels * PixelSize).Select(point => new BrushSample(point.X, point.Y))];
+    }
+
+    private double ShapedCloseDistance => _brushStraight ? -1 : BrushCloseDistance;
+
+    private void ReleaseBrush(double x, double y, bool shift)
+    {
+        SetBrushStraight(shift);
+
         // A lifting stylus reports almost no pressure, so the end keeps the pressure of the last move.
         var last = _brushSamples[^1];
         if (x != last.X || y != last.Y)
@@ -136,7 +193,7 @@ internal sealed partial class CanvasInteraction
     // The path of the recorded stroke, or null if it makes none.
     private PathShape? BrushShape() => !_brushMoved
         ? BrushDot()
-        : LineShape(BrushStrokes.Line(_brushSamples, BrushOptions, _state.Brush.Smoothing, PixelSize, BrushCloseDistance));
+        : LineShape(BrushStrokes.Line(ShapedSamples(), BrushOptions, _state.Brush.Smoothing, PixelSize, ShapedCloseDistance));
 
     // A click beside the artboard would leave a dot that is easy to miss, so it makes none.
     private bool IsOffArtboard(BrushSample sample) =>

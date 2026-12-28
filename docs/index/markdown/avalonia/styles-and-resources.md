@@ -212,6 +212,14 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Button.tile` at line 19, 4 setters
 - style `MenuItem` at line 25, 1 setters
 
+### src/PressToShape.App/Views/Tablet/ModifierButtonsView.axaml
+
+- 0 resources, 4 styles
+- style `Border.modifier` at line 14, 6 setters
+- style `Border.modifier > TextBlock` at line 22, 2 setters
+- style `Border.modifier.on` at line 26, 1 setters
+- style `Border.modifier.on > TextBlock` at line 29, 1 setters
+
 ### src/PressToShape.App/Views/Tablet/SettingsBarView.axaml
 
 - 0 resources, 0 styles

@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.MessageDialogView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:108 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:108)
+- `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:110 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:110)
 - `T:PressToShape.App.ViewModels.MessageDialogViewModel` (verified): x:DataType (src/PressToShape.App/Views/MessageDialogView.axaml:1)
 
 ## Bindings

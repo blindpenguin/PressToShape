@@ -27,7 +27,7 @@ All MVP features are built; the tablet still has open device checks.
 | [Path operations](#6-path-operations) | 8 |  | 3 | Offset path, inset and outset; Path effects, trace bitmap; Blend and envelope distort |
 | [Text](#7-text) | 4 |  | 1 | Text on a path |
 | [History and files](#8-history-and-files) | 13 | 1 | 1 | Double-click registration on Windows; Export of a selection or area |
-| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 6 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions; On-screen modifier keys (shift, ctrl) |
+| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 7 | 1 | 5 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions |
 | [Standards and interoperability](#10-standards-and-interoperability) | 1 | 1 |  | Accessibility (keyboard navigation, screen reader names) |
 
 ## The base
@@ -186,7 +186,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ❌ | Pen tilt | Unplanned |  |
 | ❌ | Customizable ring slots | Unplanned | The settings dialog now exists, it has no ring page yet |
 | ❌ | Other stylus-button actions | Unplanned | The eraser end erases (not checked with such a pen yet) |
-| ❌ | On-screen modifier keys (shift, ctrl) | Unplanned |  |
+| ✅ | On-screen modifier keys (Shift, Alt) | Unplanned | Two buttons on the tablet, held or tapped, while drawing with the pen only. No Ctrl button: snapping is switched in the status bar |
 | 💤 | Palm rejection | Unplanned | Shelved, see [palm-detection.md](palm-detection.md) |
 | ❌ | Left-handed mode | Unplanned | The tool column and the settings column at the right, the panels at the left. To be looked at later (the owner, 2026-12-28) |
 | 💤 | Switch tools by voice | Unplanned | An idea of the owner (2026-12-28): say a tool name while the pen keeps drawing. Open: microphone permission, recognition without a network, false triggers |

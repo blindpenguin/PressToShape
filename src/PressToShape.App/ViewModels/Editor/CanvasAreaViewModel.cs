@@ -63,6 +63,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _state.Brush.Changed += (_, _) => NotifyBrushChanged();
         _state.Cut.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
+        _state.Modifiers.Changed += OnModifiersChanged;
     }
 
     /// <summary>Width of the area that shows the artboard, in screen pixels. Set by the view.</summary>
@@ -344,6 +345,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// </summary>
     public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null, bool isEraser = false)
     {
+        _pressType = inputType;
+        _isCanvasAction = false;
+        _lastMove = (screenX, screenY, shift, alt, suspendSnap, pressure);
+        (shift, alt) = (WithShift(shift), WithAlt(alt));
         IsAltHeld = alt;
         if (inputType == InputPointerType.Pen && PenQuestion?.TakesPenPress() == true)
         {
@@ -372,6 +377,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         if (_state.ColorPick != ColorPickTarget.None)
         {
             // A pick from the canvas takes the click, whatever the active tool is.
+            BeginCanvasAction(ref shift, ref alt);
             _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap);
             return;
         }
@@ -389,6 +395,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 _state.ZoomAround(zoom, screenX, screenY);
                 break;
             default:
+                BeginCanvasAction(ref shift, ref alt);
                 TrackPointer(screenX, screenY);
                 _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap, pressure, isEraser);
                 SetHover(null);
@@ -629,6 +636,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
+        _lastMove = (screenX, screenY, shift, alt, suspendSnap, pressure);
+        (shift, alt) = (WithShift(shift), WithAlt(alt));
         IsAltHeld = alt;
         _longPress.Move(screenX, screenY);
         if (PressPosition is not null)
@@ -658,9 +667,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
     {
-        Release(screenX, screenY, shift, alt, suspendSnap);
+        Release(screenX, screenY, WithShift(shift), WithAlt(alt), suspendSnap);
         IsPointerDown = false;
         PressPosition = null;
+        EndCanvasAction();
     }
 
     private void Release(double screenX, double screenY, bool shift, bool alt, bool suspendSnap)
@@ -888,6 +898,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Ends a drag without a result, for example when the pointer capture is lost.</summary>
     public void Cancel()
     {
+        DropCanvasAction();
         CancelPress();
         IsPointerDown = false;
         PressPosition = null;

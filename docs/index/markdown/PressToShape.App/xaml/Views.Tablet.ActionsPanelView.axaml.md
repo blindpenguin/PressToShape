@@ -6,7 +6,7 @@ Class: `PressToShape.App.Views.Tablet.ActionsPanelView`.
 ## View model links
 
 - `T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/ActionsPanelViewTests.cs:39)
-- `T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:54 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:54)
+- `T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:56 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:56)
 - `T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:1)
 
 ## Bindings

@@ -2242,7 +2242,7 @@ _(no documentation)_
 
 `public sealed class CutInteractionTests`
 
-Source: `tests/PressToShape.App.Tests/CutInteractionTests.cs:13-193`
+Source: `tests/PressToShape.App.Tests/CutInteractionTests.cs:13-180`
 
 _(no documentation)_
 
@@ -2253,7 +2253,6 @@ _(no documentation)_
 - `public void Drag_WithASelection_SelectsThePieces()` - _(no documentation)_
 - `public void Drag_BeforeTheRelease_ShowsTheTrailAndChangesNothing()` - _(no documentation)_
 - `public void Abort_DuringADrag_LeavesNoTrace()` - _(no documentation)_
-- `public void Knife_Straight_KeepsOnlyBothEnds()` - _(no documentation)_
 - `public void Scissors_ClickOnAnOutline_OpensIt()` - _(no documentation)_
 - `public void Drag_OverText_ReportsItOnce()` - _(no documentation)_
 - `public Task Cut_LargeDrawingChangedMeanwhile_IsDropped()` - _(no documentation)_
@@ -2266,7 +2265,7 @@ _(no documentation)_
 
 `public sealed class CutPreferencesTests`
 
-Source: `tests/PressToShape.App.Tests/CutPreferencesTests.cs:7-55`
+Source: `tests/PressToShape.App.Tests/CutPreferencesTests.cs:7-51`
 
 _(no documentation)_
 
@@ -5805,6 +5804,70 @@ _(no documentation)_
 - `public void Crop_IsNotOffered()` - _(no documentation)_
 - `public void Eyedropper_FindsNoColor()` - _(no documentation)_
 
+## ModifierButtonsViewModelTests (class)
+
+`public class ModifierButtonsViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/ModifierButtonsViewModelTests.cs:8-57`
+
+_(no documentation)_
+
+**Members**
+
+- `public void IsVisible_FollowsPenOnlyAndTheGallery()` - _(no documentation)_
+- `public void Press_WhileHidden_DoesNothing()` - _(no documentation)_
+- `public void Hiding_WithALockedButton_TurnsItOff()` - _(no documentation)_
+
+## ModifierButtonsViewsTests (class)
+
+`public class ModifierButtonsViewsTests`
+
+Source: `tests/PressToShape.App.Tests/ModifierButtonsViewsTests.cs:15-81`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Buttons_WithoutPenOnly_AreHidden()` - _(no documentation)_
+- `public void ShiftButton_PressedAndReleased_HoldsThenLocks()` - _(no documentation)_
+- `public void Buttons_AtTheBottomLeft_CoverNoOtherControl()` - _(no documentation)_
+
+## ModifierCanvasTests (class)
+
+`public class ModifierCanvasTests`
+
+Source: `tests/PressToShape.App.Tests/ModifierCanvasTests.cs:9-103`
+
+_(no documentation)_
+
+**Members**
+
+- `public ModifierCanvasTests()` - _(no documentation)_
+- `public void Draw_WithLockedShift_MakesOneSquareAndUnlocks()` - _(no documentation)_
+- `public void Draw_ShiftPressedAndReleasedDuringTheDrag_FollowsWithoutAMove()` - _(no documentation)_
+- `public void Draw_WithAFinger_GetsNoModifierAndKeepsTheLock()` - _(no documentation)_
+- `public void Draw_WithAHoldCutOffAsThePenLands_MakesASquare()` - _(no documentation)_
+- `public void Pan_WithALockedButton_KeepsTheLock()` - _(no documentation)_
+
+## ModifierStateTests (class)
+
+`public class ModifierStateTests`
+
+Source: `tests/PressToShape.App.Tests/ModifierStateTests.cs:7-137`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Press_WhileHeld_IsOnAndReleasedAfterALongHoldIsOff()` - _(no documentation)_
+- `public void Release_AfterATap_LocksUntilTheNextAction()` - _(no documentation)_
+- `public void Release_AfterASecondTap_Unlocks()` - _(no documentation)_
+- `public void Release_AfterAnActionDuringTheHold_DoesNotLock()` - _(no documentation)_
+- `public void Cancel_OfAHeldButton_TurnsItOffWithoutLocking()` - _(no documentation)_
+- `public void Clear_WithBothOn_TurnsBothOffAndReportsOnce()` - _(no documentation)_
+- `public void ActionStarted_AfterAHoldThatJustEnded_KeepsItForTheAction(int milliseconds, bool kept)` - _(no documentation)_
+- `public void ActionCancelled_WithAKeptHold_EndsItAndKeepsALock()` - _(no documentation)_
+
 ## NewDocumentDialogHostTests (class)
 
 `public sealed class NewDocumentDialogHostTests`
@@ -8319,13 +8382,16 @@ _(no documentation)_
 
 `public class SketchInteractionTests`
 
-Source: `tests/PressToShape.App.Tests/SketchInteractionTests.cs:9-131`
+Source: `tests/PressToShape.App.Tests/SketchInteractionTests.cs:11-198`
 
 _(no documentation)_
 
 **Members**
 
 - `public SketchInteractionTests()` - _(no documentation)_
+- `public void Pencil_WithShift_IsOneLevelLine()` - _(no documentation)_
+- `public void SketchEraser_WithShift_ErasesOnlyAlongTheStraightLine()` - _(no documentation)_
+- `public void Stroke_ShiftReleasedBeforeThePenLifts_BringsTheFreehandStrokeBack()` - _(no documentation)_
 - `public void Pencil_PressMoveRelease_RecordsOneStep()` - _(no documentation)_
 - `public void Pencil_WhileDrawing_ShowsThePixelsWithoutChangingTheDocument()` - _(no documentation)_
 - `public void Pencil_WithoutAPen_DrawsAtMediumPressure()` - _(no documentation)_
@@ -8830,6 +8896,23 @@ _(no documentation)_
 - `public Task Save_TakenName_AsksWhatToDo(string answer, string names, int changedOrAdded)` - _(no documentation)_
 - `public Task Save_BuiltInName_DoesNotOfferReplace()` - _(no documentation)_
 - `public Task Save_StoreFails_SaysSo()` - _(no documentation)_
+
+## StraightStrokeTests (class)
+
+`public sealed class StraightStrokeTests`
+
+Source: `tests/PressToShape.App.Tests/StraightStrokeTests.cs:10-100`
+
+_(no documentation)_
+
+**Members**
+
+- `public StraightStrokeTests()` - _(no documentation)_
+- `public void Brush_WithShift_DrawsALevelLineOfTheSetWidth()` - _(no documentation)_
+- `public void Brush_ShiftReleasedBeforeThePenLifts_BringsTheFreehandLineBack()` - _(no documentation)_
+- `public void Brush_ShiftPressedDuringTheStroke_StraightensAllOfIt()` - _(no documentation)_
+- `public void Brush_StraightFromTheEndOfALine_CarriesItOn()` - _(no documentation)_
+- `public void Cut_WithShift_ShowsAStraightTrail(string tool)` - _(no documentation)_
 
 ## SvgGalleryImportTests (class)
 

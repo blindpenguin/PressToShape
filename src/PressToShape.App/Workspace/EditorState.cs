@@ -27,11 +27,12 @@ internal sealed partial class EditorState : ObservableObject
     /// <param name="document">The start document.</param>
     /// <param name="snapping">The grid and snap settings. Without them the state keeps its own, in memory only.</param>
     /// <param name="align">The align target setting. Without it the state keeps its own, in memory only.</param>
-    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null, SketchPreferences? sketch = null, CutPreferences? cut = null)
+    public EditorState(Document? document = null, SnapPreferences? snapping = null, AlignPreferences? align = null, BrushPreferences? brush = null, PenPreferences? pen = null, SketchPreferences? sketch = null, CutPreferences? cut = null, ModifierState? modifiers = null)
     {
         Brush = brush ?? BrushPreferences.InMemory();
         Sketch = sketch ?? new SketchPreferences();
         Cut = cut ?? new CutPreferences();
+        Modifiers = modifiers ?? new ModifierState();
         Snapping = snapping ?? SnapPreferences.InMemory();
         Pen = pen ?? PenPreferences.InMemory();
         Pen = pen ?? PenPreferences.InMemory();
@@ -40,6 +41,9 @@ internal sealed partial class EditorState : ObservableObject
         ActiveLayerId = Document.Layers[^1].Id;
         History = new DocumentHistory(Document);
     }
+
+    /// <summary>The on-screen Shift and Alt buttons of the tablet.</summary>
+    public ModifierState Modifiers { get; }
 
     /// <summary>The settings of the Brush tool.</summary>
     public BrushPreferences Brush { get; }

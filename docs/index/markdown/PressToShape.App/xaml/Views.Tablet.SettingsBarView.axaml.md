@@ -49,13 +49,11 @@ Class: `PressToShape.App.Views.Tablet.SettingsBarView`.
 - line 103: StackPanel.IsVisible = Binding `ShowEraser` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.ShowEraser` (verified)
 - line 104: tablet:BarNumberView.DataContext = Binding `EraserSize` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.EraserSize` (verified)
 - line 105: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowEraser` -> unresolved: at the start the path has an attached property or cast ((vm:SettingsBarViewModel)DataContext).ShowEraser, which is not modelled, source $parent[UserControl]
-- line 108: StackPanel.IsVisible = Binding `ShowKnife` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.ShowKnife` (verified)
-- line 109: ToggleButton.IsChecked = Binding `Properties.IsKnifeStraight` -> `P:PressToShape.App.ViewModels.Editor.PropertiesViewModel.IsKnifeStraight` (verified)
-- line 115: tablet:BarNumberView.DataContext = Binding `StrokeWidth` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.StrokeWidth` (verified)
-- line 115: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth` -> unresolved: at the start the path has an attached property or cast ((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth, which is not modelled, source $parent[UserControl]
-- line 116: tablet:BarNumberView.DataContext = Binding `Opacity` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Opacity` (verified)
-- line 116: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowOpacity` -> unresolved: at the start the path has an attached property or cast ((vm:SettingsBarViewModel)DataContext).ShowOpacity, which is not modelled, source $parent[UserControl]
-- line 118: Button.Command = Binding `MoreCommand` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MoreCommand` (verified), command
+- line 108: tablet:BarNumberView.DataContext = Binding `StrokeWidth` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.StrokeWidth` (verified)
+- line 108: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth` -> unresolved: at the start the path has an attached property or cast ((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth, which is not modelled, source $parent[UserControl]
+- line 109: tablet:BarNumberView.DataContext = Binding `Opacity` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Opacity` (verified)
+- line 109: tablet:BarNumberView.IsVisible = Binding `$parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowOpacity` -> unresolved: at the start the path has an attached property or cast ((vm:SettingsBarViewModel)DataContext).ShowOpacity, which is not modelled, source $parent[UserControl]
+- line 111: Button.Command = Binding `MoreCommand` -> `P:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MoreCommand` (verified), command
 
 ## Resource references
 
@@ -89,10 +87,8 @@ Class: `PressToShape.App.Views.Tablet.SettingsBarView`.
 - line 89: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 93: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 - line 93: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 111: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 111: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 119: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
-- line 119: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 112: materialIcons:MaterialIcon.Height = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
+- line 112: materialIcons:MaterialIcon.Width = DynamicResource `PanelIconSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/PanelIconSize` (verified)
 
 ## Event handlers
 

@@ -137,6 +137,7 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ModifierButtonsViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Inherited by `PressToShape.App.ViewModels.Tablet.RenameViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
