@@ -17,6 +17,9 @@ internal sealed class FakeDrawingLibrary : IDrawingLibrary
 
     public Exception? Failure { get; set; }
 
+    /// <summary>Drawings whose delete fails.</summary>
+    public HashSet<Guid> Undeletable { get; } = [];
+
     public bool HasReopenMarker { get; set; }
 
     public Guid Add(string? name, byte[] bytes, bool readable = true)
@@ -64,6 +67,11 @@ internal sealed class FakeDrawingLibrary : IDrawingLibrary
     public void Delete(Guid id)
     {
         Check();
+        if (Undeletable.Contains(id))
+        {
+            throw new IOException("Cannot delete");
+        }
+
         Drawings.Remove(id);
     }
 

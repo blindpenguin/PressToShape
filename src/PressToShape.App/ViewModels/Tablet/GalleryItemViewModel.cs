@@ -52,6 +52,17 @@ internal sealed partial class GalleryItemViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool IsReadable { get; set; }
 
+    /// <summary>Whether the gallery is in select mode, where a tile has no menu.</summary>
+    [ObservableProperty]
+    public partial bool IsSelecting { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
+    public partial bool IsSelected { get; set; }
+
+    /// <summary>What a screen reader says for the tile.</summary>
+    public string AccessibleName => IsSelected ? string.Format(_localizer.Culture, _localizer.T("{0}, selected"), Name) : Name;
+
     public IAsyncRelayCommand OpenCommand { get; }
 
     public IAsyncRelayCommand RenameCommand { get; }
@@ -63,7 +74,11 @@ internal sealed partial class GalleryItemViewModel : ViewModelBase
     public IAsyncRelayCommand DeleteCommand { get; }
 
     /// <summary>The language changed: the date is written differently.</summary>
-    public void RefreshTexts() => OnPropertyChanged(nameof(DateText));
+    public void RefreshTexts()
+    {
+        OnPropertyChanged(nameof(DateText));
+        OnPropertyChanged(nameof(AccessibleName));
+    }
 
     partial void OnIsReadableChanged(bool value)
     {

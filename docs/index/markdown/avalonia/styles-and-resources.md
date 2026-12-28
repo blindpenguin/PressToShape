@@ -207,10 +207,12 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Views/Tablet/GalleryView.axaml
 
-- 0 resources, 3 styles
+- 0 resources, 5 styles
 - style `Button.galleryAction` at line 14, 3 setters
 - style `Button.tile` at line 19, 4 setters
-- style `MenuItem` at line 25, 1 setters
+- style `Button.tile /template/ ContentPresenter#PART_ContentPresenter` at line 26, 1 setters
+- style `Button.tile.selected /template/ ContentPresenter#PART_ContentPresenter` at line 29, 1 setters
+- style `MenuItem` at line 32, 1 setters
 
 ### src/PressToShape.App/Views/Tablet/ModifierButtonsView.axaml
 

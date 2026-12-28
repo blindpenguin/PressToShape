@@ -456,12 +456,12 @@ The favorite tools over the left side of the tablet canvas. The code-behind fade
 
 ### GalleryView
 
-`T:PressToShape.App.Views.Tablet.GalleryView` at src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:11. XAML: `src/PressToShape.App/Views/Tablet/GalleryView.axaml`, 13 bindings.
-The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, and the release that ends a long press does not open the drawing.
+`T:PressToShape.App.Views.Tablet.GalleryView` at src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:12. XAML: `src/PressToShape.App/Views/Tablet/GalleryView.axaml`, 26 bindings.
+The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, the release that ends a long press does not open the drawing, and in select mode a tap ticks a tile, which then has no menu.
 
-- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/GalleryView.axaml:1); 2 commands, 14 test classes
-- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:61 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:61); 2 commands, 14 test classes
-- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/GalleryViewTests.cs:50); 2 commands, 14 test classes
+- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/GalleryView.axaml:1); 6 commands, 14 test classes
+- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:61 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:61); 6 commands, 14 test classes
+- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/GalleryViewTests.cs:50); 6 commands, 14 test classes
 
 ### ModifierButtonsView
 

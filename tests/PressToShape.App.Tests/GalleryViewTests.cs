@@ -68,7 +68,7 @@ public class GalleryViewTests
         var (_, view, window) = Show(3);
 
         Assert.Equal(3, Buttons(view, "tile").Length);
-        Assert.All(Buttons(view, "tool").Concat(Buttons(view, "galleryAction")),
+        Assert.All(Buttons(view, "tool").Concat(Buttons(view, "galleryAction")).Where(b => b.IsEffectivelyVisible),
             b => Assert.True(b.Bounds.Width >= MinimumTouchTarget && b.Bounds.Height >= MinimumTouchTarget));
         Assert.False(view.FindControl<TextBlock>("EmptyText")!.IsVisible);
         window.Close();
@@ -80,7 +80,7 @@ public class GalleryViewTests
         var (_, view, window) = Show(0);
 
         Assert.True(view.FindControl<TextBlock>("EmptyText")!.IsVisible);
-        Assert.Equal(2, Buttons(view, "galleryAction").Length);
+        Assert.Equal(2, Buttons(view, "galleryAction").Count(b => b.IsEffectivelyVisible));
         window.Close();
     });
 
@@ -129,6 +129,30 @@ public class GalleryViewTests
 
         Assert.Equal(0, _opened);
         ((Control)tile.Parent!).ContextFlyout!.Hide();
+        window.Close();
+    });
+
+    [Fact]
+    public void SelectMode_ATapTicksAndThereIsNoMenu() => HeadlessUi.Run(() =>
+    {
+        var (gallery, view, window) = Show(2);
+        Assert.True(view.FindControl<Button>("SelectButton")!.IsEffectivelyVisible);
+        Assert.False(view.FindControl<Button>("DeleteButton")!.IsEffectivelyVisible);
+
+        gallery.SelectCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        var tile = Buttons(view, "tile")[0];
+        Click(tile);
+        tile.RaiseEvent(new ContextRequestedEventArgs());
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(0, _opened);
+        Assert.Equal(1, gallery.SelectedCount);
+        Assert.Contains("selected", tile.Classes);
+        Assert.False(((Control)tile.Parent!).ContextFlyout!.IsOpen);
+        Assert.All(Buttons(view, "tool"), more => Assert.False(more.IsVisible));
+        Assert.True(view.FindControl<Button>("DeleteButton")!.IsEffectivelyVisible);
+        Assert.False(view.FindControl<Button>("NewButton")!.IsEffectivelyVisible);
         window.Close();
     });
 }

@@ -78,7 +78,7 @@ One button of a message dialog. Choosing it closes the dialog with Result.
 
 `internal sealed class MessageDialogViewModel`
 
-Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:15-286`
+Source: `src/PressToShape.App/ViewModels/MessageDialogViewModel.cs:15-306`
 
 The content of a small modal dialog: a title, a message and a row of buttons. It holds no window code. Choosing a button raises PressToShape.App.ViewModels.MessageDialogViewModel.CloseRequested with that button's result. The texts are translated once when the dialog is created, because the dialog is short-lived.
 
@@ -100,6 +100,7 @@ The content of a small modal dialog: a title, a message and a row of buttons. It
 - `public MessageDialogViewModel ForReference(ILocalizer localizer, IReadOnlyList<string> layerNames, bool escapeCancels = true)` - The question which reference picture to keep. The result is the index of the layer, or -1 for Cancel.
 - `public MessageDialogViewModel ForError(ILocalizer localizer, string message, bool escapeCancels = true)` - An error message with a single OK button. escapeCancels is as for PressToShape.App.ViewModels.MessageDialogViewModel.ForUnsavedChanges.
 - `public MessageDialogViewModel ForDeleteDrawing(ILocalizer localizer, string name)` - The question before a drawing of the gallery is removed. The result is 1 for Delete and 0 for Cancel.
+- `public MessageDialogViewModel ForDeleteDrawings(ILocalizer localizer, int count)` - The question before several drawings of the gallery are removed. The result is 1 for Delete and 0 for Cancel.
 - `public MessageDialogViewModel ForLosingChanges(ILocalizer localizer, string name)` - The question when a drawing that is to be closed cannot be saved. The result is 1 to leave it and 0 to stay.
 
 ## ViewModelBase (class)

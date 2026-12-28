@@ -2580,3 +2580,15 @@ msgstr "Umschalttaste"
 
 msgid "Alt key"
 msgstr "Alt-Taste"
+
+msgid "Select all"
+msgstr "Alle auswählen"
+
+msgid "Delete drawings"
+msgstr "Zeichnungen löschen"
+
+msgid "Delete {0} drawings? This cannot be undone."
+msgstr "{0} Zeichnungen löschen? Das kann nicht rückgängig gemacht werden."
+
+msgid "{0}, selected"
+msgstr "{0}, ausgewählt"

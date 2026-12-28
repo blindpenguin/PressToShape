@@ -55,15 +55,20 @@ The favorite tools over the left side of the tablet canvas. The code-behind fade
 
 `public partial class GalleryView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:11-38`
+Source: `src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:12-61`
 
-The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, and the release that ends a long press does not open the drawing.
+The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, the release that ends a long press does not open the drawing, and in select mode a tap ticks a tile, which then has no menu.
 
 **Members**
 
+- `internal Button SelectAllButton` _(generated)_ - _(no documentation)_
+- `internal Button DeleteButton` _(generated)_ - _(no documentation)_
+- `internal Button CancelButton` _(generated)_ - _(no documentation)_
+- `public GalleryView()` - _(no documentation)_
+- `internal Button SelectButton` _(generated)_ - _(no documentation)_
 - `internal Button NewButton` _(generated)_ - _(no documentation)_
 - `internal Button ImportButton` _(generated)_ - _(no documentation)_
-- `public GalleryView()` - _(no documentation)_
+- `internal TextBlock SelectionCount` _(generated)_ - _(no documentation)_
 - `internal TextBlock EmptyText` _(generated)_ - _(no documentation)_
 - `internal ScrollViewer Scroller` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

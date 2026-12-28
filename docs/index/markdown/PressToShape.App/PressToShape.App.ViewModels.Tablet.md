@@ -262,7 +262,7 @@ The favorite tools that float over the left side of the tablet canvas: the set o
 
 `internal partial sealed class GalleryItemViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryItemViewModel.cs:11-75`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryItemViewModel.cs:11-90`
 
 One tile of the gallery: a drawing with its picture and what can be done with it.
 
@@ -275,6 +275,9 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 - `public string DateText { get; }` - The date and time of the last change, in the way of the chosen language.
 - `public byte[]? Thumbnail { get; set; }` - _(no documentation)_
 - `public bool IsReadable { get; set; }` - _(no documentation)_
+- `public bool IsSelecting { get; set; }` - _(no documentation)_
+- `public bool IsSelected { get; set; }` - _(no documentation)_
+- `public string AccessibleName { get; }` - What a screen reader says for the tile.
 - `public IAsyncRelayCommand OpenCommand { get; }` - _(no documentation)_
 - `public IAsyncRelayCommand RenameCommand { get; }` - _(no documentation)_
 - `public IAsyncRelayCommand DuplicateCommand { get; }` - _(no documentation)_
@@ -292,14 +295,22 @@ One tile of the gallery: a drawing with its picture and what can be done with it
 
 `internal partial sealed class GalleryViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:24-543`
+Source: `src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.Select.cs:14-142`
 
 The gallery of the tablet layout: the drawings of the library, the last changed first, with New, Import and what can be done with a drawing. Opening and creating are done by the shell.
 
 **Members**
 
+- `public IRelayCommand CancelSelectionCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.CancelSelection`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.CancelSelection.
+- `public IAsyncRelayCommand DeleteSelectedCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.DeleteSelectedAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.DeleteSelectedAsync.
 - `public IAsyncRelayCommand ImportCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.ImportAsync.
 - `public IAsyncRelayCommand NewCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync`)_ - Gets an CommunityToolkit.Mvvm.Input.IAsyncRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.NewAsync.
+- `public IRelayCommand SelectAllCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.SelectAll`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.SelectAll.
+- `public IRelayCommand SelectCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.GalleryViewModel.Select`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.GalleryViewModel.Select.
+- `public bool IsSelecting { get; private set; }` - _(no documentation)_
+- `public bool CanSelect { get; }` - _(no documentation)_
+- `public int SelectedCount { get; }` - _(no documentation)_
+- `public string SelectionText { get; }` - _(no documentation)_
 - `public int ThumbnailSide` - The longer side of a thumbnail in pixels.
 - `public GalleryViewModel(ILocalizer localizer, IDrawingLibrary library, IFileStore files, IFileDialogs dialogs, IMessageDialogs messages, MessageDialogHost questions, IDocumentExporter exporter, Func<Guid, string, Task> open, Func<Task> create, RenameDialogHost? renameHost = null, IPictureImporter? pictures = null, IPaletteStore? palettes = null, SvgLoader? svg = null)` - _(no documentation)_
 - `public bool IsOpen { get; set; }` - _(no documentation)_
@@ -641,7 +652,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `internal void StartNewDrawing((double Width, double Height)? size)` - Shows an empty drawing with the next free name. It gets its place in the library with its first change.
 - `protected Task StartAsync()` - The start: the copies of earlier versions become drawings, and the gallery is shown.
 - `protected Task CreateDocumentAsync()` - New: asks for the size, closes the open drawing and shows an empty one.
-- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
+- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), select mode of the gallery, the ring menu, the actions panel, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
 - `public Task<bool> RequestLeaveAsync()` - Leaving was asked for. While a dialog is open, it is closed and the app stays. With a drawing open, the drawing is saved and the gallery is shown. In the gallery the app is left, without a question, because nothing is unsaved there.
 

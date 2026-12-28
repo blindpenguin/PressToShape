@@ -37,7 +37,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     private readonly IPictureImporter _pictures;
     private readonly Func<Guid, string, Task> _open;
     private readonly Func<Task> _create;
-    private readonly List<UnreadableCopy> _copies = [];
+    private readonly List<(Guid Id, UnreadableCopy Copy)> _copies = [];
     private readonly IPaletteStore? _palettes;
     private readonly SvgLoader _svg;
     private int _listing;
@@ -112,12 +112,12 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
     }
 
     /// <summary>Shows these recovery copies as drawings that can only be deleted, from the next listing on.</summary>
-    public void AddUnreadableCopies(IEnumerable<UnreadableCopy> copies) => _copies.AddRange(copies);
+    public void AddUnreadableCopies(IEnumerable<UnreadableCopy> copies) => _copies.AddRange(copies.Select(copy => (Guid.NewGuid(), copy)));
 
     /// <summary>Lets go of the recovery copies and keeps them.</summary>
     public void ReleaseCopies()
     {
-        foreach (var copy in _copies)
+        foreach (var (_, copy) in _copies)
         {
             copy.Copy.Dispose();
         }
@@ -137,7 +137,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         catch (Exception ex) when (IsStorageFailure(ex))
         {
             Items.Clear();
-            OnPropertyChanged(nameof(IsEmpty));
+            NotifyItemsChanged();
             await ShowFailureAsync();
             return;
         }
@@ -147,6 +147,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             return;
         }
 
+        var ticked = TickedIds();
         Items.Clear();
         var stale = new List<(GalleryItemViewModel Item, DrawingEntry Entry)>();
         foreach (var (entry, name, thumbnail) in found)
@@ -155,19 +156,19 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
             {
                 Thumbnail = thumbnail,
             };
-            Items.Add(item);
+            Show(item, ticked);
             if (entry.IsReadable && !entry.IsThumbnailCurrent)
             {
                 stale.Add((item, entry));
             }
         }
 
-        foreach (var copy in _copies)
+        foreach (var (id, copy) in _copies)
         {
-            Items.Add(ItemOf(copy));
+            Show(ItemOf(id, copy), ticked);
         }
 
-        OnPropertyChanged(nameof(IsEmpty));
+        NotifyItemsChanged();
         Thumbnails = MakeThumbnailsAsync(stale, listing);
     }
 
@@ -177,6 +178,8 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         {
             item.RefreshTexts();
         }
+
+        OnPropertyChanged(nameof(SelectionText));
     }
 
     [RelayCommand]
@@ -357,9 +360,9 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
         return added;
     }
 
-    private GalleryItemViewModel ItemOf(UnreadableCopy copy)
+    private GalleryItemViewModel ItemOf(Guid id, UnreadableCopy copy)
     {
-        var entry = new DrawingEntry(Guid.NewGuid(), copy.Name, copy.WrittenAt ?? default, IsThumbnailCurrent: true, IsReadable: false);
+        var entry = new DrawingEntry(id, copy.Name, copy.WrittenAt ?? default, IsThumbnailCurrent: true, IsReadable: false);
         return new GalleryItemViewModel(
             Localizer, entry, copy.Name ?? Localizer.T("Untitled"), OpenAsync, RenameAsync, DuplicateAsync, SaveCopyAsync, item => DeleteCopyAsync(copy, item));
     }
@@ -373,7 +376,7 @@ internal sealed partial class GalleryViewModel : LocalizedViewModel
 
         copy.Copy.Delete();
         copy.Copy.Dispose();
-        _copies.Remove(copy);
+        _copies.RemoveAll(held => held.Copy == copy);
         await RefreshAsync();
     }
 

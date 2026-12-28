@@ -191,7 +191,7 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Services.DrawingEntry`. What the library knows about a drawing without reading it.
 
 - used by: `GalleryItemViewModel`
-- created at `LocalDrawingLibrary.Entry` (src/PressToShape.App/Services/LocalDrawingLibrary.cs:204), `GalleryViewModel.ItemOf` (src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:362)
+- created at `LocalDrawingLibrary.Entry` (src/PressToShape.App/Services/LocalDrawingLibrary.cs:204), `GalleryViewModel.ItemOf` (src/PressToShape.App/ViewModels/Tablet/GalleryViewModel.cs:365)
 
 ### EditMenuCommands (class)
 

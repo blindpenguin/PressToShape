@@ -178,4 +178,18 @@ public sealed class NewDocumentDialogHostTests
         Assert.False(host.IsOpen);
         window.Close();
     });
+
+    [Fact]
+    public async Task Back_WhileSelectingInTheGallery_LeavesTheModeAndStays()
+    {
+        var (shell, _, shutdown) = CreateShell();
+        shell.Gallery.IsOpen = true;
+        shell.Gallery.SelectCommand.Execute(null);
+
+        var left = await shell.RequestBackAsync();
+
+        Assert.False(left);
+        Assert.False(shell.Gallery.IsSelecting);
+        Assert.Equal(0, shutdown.Calls);
+    }
 }

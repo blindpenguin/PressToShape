@@ -217,4 +217,126 @@ public class GalleryViewModelTests
         Assert.True(copy.Deleted);
         Assert.True(_gallery.IsEmpty);
     }
+
+    private async Task DeleteTickedAsync(int answer)
+    {
+        var deleting = _gallery.DeleteSelectedCommand.ExecuteAsync(null);
+        _questions.Current!.Buttons.Single(button => button.Result == answer).Command.Execute(null);
+        await deleting;
+        await _gallery.Thumbnails;
+    }
+
+    private async Task SelectAsync(params string[] names)
+    {
+        foreach (var name in (string[])["One", "Two", "Three"])
+        {
+            _library.Add(name, Project());
+        }
+
+        await RefreshAsync();
+        _gallery.SelectCommand.Execute(null);
+        foreach (var name in names)
+        {
+            Item(name).IsSelected = true;
+        }
+    }
+
+    [Fact]
+    public async Task Select_StartsWithNothingTickedAndDeleteOff()
+    {
+        await SelectAsync();
+
+        Assert.True(_gallery.IsSelecting);
+        Assert.False(_gallery.CanSelect);
+        Assert.Equal("0 selected", _gallery.SelectionText);
+        Assert.False(_gallery.DeleteSelectedCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task SelectAll_TicksEveryTileAndCancelLeavesThemAll()
+    {
+        await SelectAsync();
+
+        _gallery.SelectAllCommand.Execute(null);
+        Assert.Equal(3, _gallery.SelectedCount);
+        Assert.All(_gallery.Items, item => Assert.EndsWith(", selected", item.AccessibleName));
+        _gallery.CancelSelectionCommand.Execute(null);
+
+        Assert.False(_gallery.IsSelecting);
+        Assert.Equal(0, _gallery.SelectedCount);
+        Assert.Equal(3, _library.Drawings.Count);
+    }
+
+    [Fact]
+    public async Task DeleteSelected_Confirmed_DeletesTheTickedAndLeavesTheMode()
+    {
+        await SelectAsync("One", "Three");
+
+        await DeleteTickedAsync(1);
+
+        Assert.Equal(["Two"], Names);
+        Assert.False(_gallery.IsSelecting);
+    }
+
+    [Fact]
+    public async Task DeleteSelected_Refused_KeepsDrawingsAndTicks()
+    {
+        await SelectAsync("One", "Three");
+
+        await DeleteTickedAsync(0);
+
+        Assert.Equal(3, _library.Drawings.Count);
+        Assert.Equal(2, _gallery.SelectedCount);
+        Assert.True(_gallery.IsSelecting);
+    }
+
+    [Fact]
+    public async Task Refresh_WhileSelecting_KeepsTheTicks()
+    {
+        await SelectAsync("Two");
+
+        await RefreshAsync();
+
+        Assert.True(Item("Two").IsSelected);
+        Assert.True(Item("Two").IsSelecting);
+        Assert.Equal(1, _gallery.SelectedCount);
+    }
+
+    [Fact]
+    public async Task ClosingTheGallery_LeavesSelectMode()
+    {
+        _gallery.IsOpen = true;
+        await SelectAsync("One");
+
+        _gallery.IsOpen = false;
+
+        Assert.False(_gallery.IsSelecting);
+        Assert.Equal(0, _gallery.SelectedCount);
+    }
+
+    [Fact]
+    public async Task DeleteSelected_OneFails_DeletesTheOthersAndSaysSoOnce()
+    {
+        await SelectAsync("One", "Two", "Three");
+        _library.Undeletable.Add(Item("Two").Id);
+
+        await DeleteTickedAsync(1);
+
+        Assert.Equal(["Two"], Names);
+        Assert.Single(_messages.Errors);
+    }
+
+    [Fact]
+    public async Task DeleteSelected_AnUnreadableCopy_IsRemovedToo()
+    {
+        var copy = new FakeOrphan([1]);
+        _gallery.AddUnreadableCopies([new UnreadableCopy(copy, "Lost", null)]);
+        await SelectAsync("One");
+        _gallery.SelectAllCommand.Execute(null);
+
+        await DeleteTickedAsync(1);
+
+        Assert.True(copy.Deleted && copy.Disposed);
+        Assert.True(_gallery.IsEmpty);
+    }
 }

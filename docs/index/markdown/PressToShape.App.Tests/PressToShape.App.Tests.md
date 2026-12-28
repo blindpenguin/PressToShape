@@ -3494,7 +3494,7 @@ _(no documentation)_
 
 `internal sealed class FakeDrawingLibrary : IDrawingLibrary`
 
-Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:10-105`
+Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:10-113`
 
 Drawings in memory. Every change gets a later time than the one before.
 
@@ -3503,6 +3503,7 @@ Drawings in memory. Every change gets a later time than the one before.
 - `public Dictionary<Guid, Stored> Drawings { get; }` - _(no documentation)_
 - `public int WriteCount { get; private set; }` - _(no documentation)_
 - `public Exception? Failure { get; set; }` - _(no documentation)_
+- `public HashSet<Guid> Undeletable { get; }` - Drawings whose delete fails.
 - `public bool HasReopenMarker { get; set; }` - _(no documentation)_
 - `public Guid Add(string? name, byte[] bytes, bool readable = true)` - _(no documentation)_
 - `public IReadOnlyList<DrawingEntry> List()` - _(no documentation)_
@@ -3523,7 +3524,7 @@ Drawings in memory. Every change gets a later time than the one before.
 
 `internal sealed class FakeDrawingLibrary.Stored`
 
-Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:91-104`
+Source: `tests/PressToShape.App.Tests/FakeDrawingLibrary.cs:99-112`
 
 _(no documentation)_
 
@@ -3888,7 +3889,7 @@ _(no documentation)_
 
 `public class GalleryViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryViewModelTests.cs:15-220`
+Source: `tests/PressToShape.App.Tests/GalleryViewModelTests.cs:15-342`
 
 _(no documentation)_
 
@@ -3908,12 +3909,20 @@ _(no documentation)_
 - `public Task Import_BadFile_ShowsTheReasonAndAddsNothing()` - _(no documentation)_
 - `public Task Refresh_StorageFails_ShowsAnErrorAndNothing()` - _(no documentation)_
 - `public Task UnreadableCopy_IsATileWhoseDeleteRemovesTheCopy()` - _(no documentation)_
+- `public Task Select_StartsWithNothingTickedAndDeleteOff()` - _(no documentation)_
+- `public Task SelectAll_TicksEveryTileAndCancelLeavesThemAll()` - _(no documentation)_
+- `public Task DeleteSelected_Confirmed_DeletesTheTickedAndLeavesTheMode()` - _(no documentation)_
+- `public Task DeleteSelected_Refused_KeepsDrawingsAndTicks()` - _(no documentation)_
+- `public Task Refresh_WhileSelecting_KeepsTheTicks()` - _(no documentation)_
+- `public Task ClosingTheGallery_LeavesSelectMode()` - _(no documentation)_
+- `public Task DeleteSelected_OneFails_DeletesTheOthersAndSaysSoOnce()` - _(no documentation)_
+- `public Task DeleteSelected_AnUnreadableCopy_IsRemovedToo()` - _(no documentation)_
 
 ## GalleryViewTests (class)
 
 `public class GalleryViewTests`
 
-Source: `tests/PressToShape.App.Tests/GalleryViewTests.cs:18-134`
+Source: `tests/PressToShape.App.Tests/GalleryViewTests.cs:18-158`
 
 _(no documentation)_
 
@@ -3924,6 +3933,7 @@ _(no documentation)_
 - `public void ManyDrawings_ScrollUnderNewAndImport()` - _(no documentation)_
 - `public void Tile_ClickOpens_AndTheMoreButtonShowsTheMenu()` - _(no documentation)_
 - `public void Tile_AfterTheMenuWasAskedFor_TheReleaseDoesNotOpen()` - _(no documentation)_
+- `public void SelectMode_ATapTicksAndThereIsNoMenu()` - _(no documentation)_
 
 ## GeneratorBarPlacementTests (class)
 
@@ -5879,7 +5889,7 @@ _(no documentation)_
 
 `public sealed class NewDocumentDialogHostTests`
 
-Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:16-181`
+Source: `tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:16-195`
 
 _(no documentation)_
 
@@ -5894,6 +5904,7 @@ _(no documentation)_
 - `public Task StartDialog_ShownThroughTheShell_AppearsInTheHost()` - _(no documentation)_
 - `public void TabletView_Builds_AndItsControlsHaveTouchSize()` - _(no documentation)_
 - `public void TabletShellView_Loaded_ShowsTheGallery_AndNewShowsTheDialogOverIt()` - _(no documentation)_
+- `public Task Back_WhileSelectingInTheGallery_LeavesTheModeAndStays()` - _(no documentation)_
 
 ## NewDocumentViewHeadlessTests (class)
 

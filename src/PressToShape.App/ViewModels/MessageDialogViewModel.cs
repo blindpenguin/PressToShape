@@ -258,6 +258,26 @@ internal sealed class MessageDialogViewModel
         };
     }
 
+    /// <summary>The question before several drawings of the gallery are removed. The result is 1 for Delete and 0 for Cancel.</summary>
+    public static MessageDialogViewModel ForDeleteDrawings(ILocalizer localizer, int count)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+
+        var message = string.Format(localizer.Culture, localizer.T("Delete {0} drawings? This cannot be undone."), count);
+        var delete = localizer.T("Delete");
+        var cancel = localizer.T("Cancel");
+        return new MessageDialogViewModel(
+            localizer.T("Delete drawings"),
+            message,
+            choose => [
+                Button(delete, 1, isDefault: false, isCancel: false, choose),
+                Button(cancel, 0, isDefault: true, isCancel: false, choose),
+            ])
+        {
+            CancelResult = 0,
+        };
+    }
+
     /// <summary>The question when a drawing that is to be closed cannot be saved. The result is 1 to leave it and 0 to stay.</summary>
     public static MessageDialogViewModel ForLosingChanges(ILocalizer localizer, string name)
     {
