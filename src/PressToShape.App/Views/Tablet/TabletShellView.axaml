@@ -33,8 +33,8 @@
                     <tablet:TabletPanelView HorizontalAlignment="Right" DataContext="{Binding Panel}" />
                 </Grid>
 
-                <!-- Over the left side. It spans the settings bar too, with a margin of its height, so it stays put while the bar comes and goes. -->
-                <tablet:FavoriteToolsView x:Name="FavoritesView" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top"
+                <!-- Over the left side. Centred over the settings bar and the canvas together, so it stays put while the bar comes and goes. -->
+                <tablet:FavoriteToolsView x:Name="FavoritesView" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center"
                                           Margin="{DynamicResource FavoritesMargin}" DataContext="{Binding FavoriteTools}" />
             </Grid>
 

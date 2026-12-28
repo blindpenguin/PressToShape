@@ -8942,7 +8942,7 @@ _(no documentation)_
 
 `public class TabletToolMenuViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletToolMenuViewsTests.cs:18-186`
+Source: `tests/PressToShape.App.Tests/TabletToolMenuViewsTests.cs:18-202`
 
 _(no documentation)_
 
@@ -8952,6 +8952,7 @@ _(no documentation)_
 - `public void Menu_APressOnTheCanvas_OnlyClosesIt()` - _(no documentation)_
 - `public void Menu_Escape_ClosesIt()` - _(no documentation)_
 - `public void Favorites_ATapSelectsTheTool()` - _(no documentation)_
+- `public void Favorites_StandInTheMiddleBetweenTheTopAndTheStatusBar()` - _(no documentation)_
 - `public void Favorites_StayPut_WhileTheSettingsBarComesAndGoes()` - _(no documentation)_
 - `public void Favorites_FadeNearAStroke_AndReturnAfterIt()` - _(no documentation)_
 - `public void Portrait_CoversEverything_AndLandscapeBringsItBack()` - _(no documentation)_

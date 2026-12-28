@@ -117,6 +117,22 @@ public class TabletToolMenuViewsTests
     });
 
     [Fact]
+    public void Favorites_StandInTheMiddleBetweenTheTopAndTheStatusBar() => HeadlessUi.Run(() =>
+    {
+        var (_, view, window) = Open();
+        var buttons = Favorites(view);
+        var toolbar = Only<TabletToolbarView>(view);
+        var status = Only<TabletStatusBarView>(view);
+
+        var middle = (Center(buttons[0], window).Y + Center(buttons[^1], window).Y) / 2;
+
+        var top = toolbar.TranslatePoint(new Point(0, toolbar.Bounds.Height), window)!.Value.Y;
+        var bottom = status.TranslatePoint(default, window)!.Value.Y;
+        Assert.Equal((top + bottom) / 2, middle, 1.0);
+        window.Close();
+    });
+
+    [Fact]
     public void Favorites_StayPut_WhileTheSettingsBarComesAndGoes() => HeadlessUi.Run(() =>
     {
         var (shell, view, window) = Open();
