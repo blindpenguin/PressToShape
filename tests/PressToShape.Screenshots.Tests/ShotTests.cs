@@ -13,6 +13,8 @@ public partial class ShotTests
     private static readonly string Manual = ManualFolder.Find(AppContext.BaseDirectory)
         ?? throw new InvalidOperationException("PressToShape.sln not found above " + AppContext.BaseDirectory);
 
+    private static readonly Lazy<ManualResetEventSlim> UiThread = new(StartUiThread);
+
     [Fact]
     public void Images_UsedByThePages_AreExactlyTheShots()
     {
@@ -45,10 +47,22 @@ public partial class ShotTests
         Assert.Equal(first, second);
     }
 
+    // The gallery has the dates and the thumbnails, which are made on other threads.
+    [Fact]
+    public void RenderPng_TabletGalleryTwice_GivesTheSameBytes()
+    {
+        var samples = Path.Combine(Manual, "samples");
+        var shot = new TabletShot("x", null);
+
+        var (first, second) = OnUiThread(() => (ShotRenderer.RenderPng(shot, samples), ShotRenderer.RenderPng(shot, samples)));
+
+        Assert.Equal(first, second);
+    }
+
     [Fact]
     public void RenderPng_MissingSample_NamesTheFile()
     {
-        var shot = new Shot("x", "missing.p2s");
+        var shot = new DesktopShot("x", "missing.p2s");
 
         var exception = Assert.Throws<InvalidDataException>(() => ShotRenderer.RenderPng(shot, Path.Combine(Manual, "samples")));
 
@@ -58,7 +72,13 @@ public partial class ShotTests
     // Avalonia must be started and used on one thread with a running dispatcher.
     private static T OnUiThread<T>(Func<T> action)
     {
-        using var ready = new ManualResetEventSlim();
+        UiThread.Value.Wait();
+        return Dispatcher.UIThread.Invoke(action);
+    }
+
+    private static ManualResetEventSlim StartUiThread()
+    {
+        var ready = new ManualResetEventSlim();
         var thread = new Thread(() =>
         {
             ScreenshotRenderer.Start();
@@ -69,8 +89,7 @@ public partial class ShotTests
             IsBackground = true,
         };
         thread.Start();
-        ready.Wait();
-        return Dispatcher.UIThread.Invoke(action);
+        return ready;
     }
 
     [GeneratedRegex(@"\]\(images/([^)\s]+)\.png")]

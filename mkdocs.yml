@@ -27,6 +27,10 @@ theme:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
+  - Tablet:
+      - Getting started on a tablet: tablet-getting-started.md
+      - The tablet screen: tablet-screen.md
+      - Pen and touch: tablet-pen.md
   - Files: files.md
   - Drawing and editing: drawing.md
   - Pictures: images.md

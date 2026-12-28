@@ -181,7 +181,7 @@ Project file: `src/PressToShape.Desktop/PressToShape.Desktop.csproj`. 5 symbols,
 
 ## PressToShape.Screenshots.Tests
 
-Project file: `tests/PressToShape.Screenshots.Tests/PressToShape.Screenshots.Tests.csproj`. 30 symbols, 21 relationships.
+Project file: `tests/PressToShape.Screenshots.Tests/PressToShape.Screenshots.Tests.csproj`. 33 symbols, 25 relationships.
 
 - [<global namespace>](PressToShape.Screenshots.Tests/_global_namespace_.md) (1 types)
 - [PressToShape.Screenshots.Tests](PressToShape.Screenshots.Tests/PressToShape.Screenshots.Tests.md) (1 types)

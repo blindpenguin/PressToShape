@@ -68,12 +68,12 @@
     {
       "Name": "PressToShape.Screenshots.Tests",
       "Path": "tests/PressToShape.Screenshots.Tests/PressToShape.Screenshots.Tests.csproj",
-      "SymbolCount": 30,
-      "RelationshipCount": 21,
+      "SymbolCount": 33,
+      "RelationshipCount": 25,
       "XamlFileCount": 0
     }
   ],
-  "SymbolCount": 21871,
-  "RelationshipCount": 130901,
+  "SymbolCount": 21874,
+  "RelationshipCount": 130905,
   "Warnings": []
 }

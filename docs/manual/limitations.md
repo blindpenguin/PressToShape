@@ -33,3 +33,11 @@ PressToShape is in development. These are things you might expect that are not t
 - SVG files are [read](files.md#svg-files), but not written back: use **Export**. Pictures can be [imported](images.md) as PNG, JPEG and WebP only, not as HEIC, GIF or BMP.
 - No editing of the pixels of a picture, and no linked pictures.
 - No symbols or reusable assets.
+
+## On a tablet
+
+- Only Android tablets, in landscape. Tested on one tablet, a Lenovo with a stylus.
+- Updating the app means uninstalling it, which deletes the drawings in the gallery (see [Installing](tablet-getting-started.md#installing)).
+- In the gallery, only deleting works on several drawings at once: copies are saved one at a time.
+- The favorite tools cannot be moved or reordered, and there is no left-handed layout.
+- The **Help** menu of the desktop app, with this manual, is not there.

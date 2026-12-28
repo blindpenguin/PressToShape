@@ -49,14 +49,7 @@ While it is on:
 - A tap with a finger selects (Select, Direct Select and Node), zooms (Zoom) or picks a color (Eyedropper and **Pick from canvas**). With the Select tool, holding a finger opens the ring menu, and with the node tools holding it on a node picks that node too.
 - Fingers never draw, move or reshape anything.
 
-### Shift and Alt on the tablet
-
-While **Draw with the pen only** is on, the tablet layout shows a **Shift** and an **Alt** button at the bottom left. They do what the keys do.
-
-- **Hold** a button and put the pen down: it counts for that stroke.
-- **Tap** a button: it stays on for the next stroke, drag or tap of the pen. Tap it again to switch it off.
-
-Many tablets ignore your finger as soon as the pen touches the screen. On such a tablet, lift the finger and put it down again for the next stroke, and you cannot press or release a button in the middle of a stroke.
+On a tablet, **Shift** and **Alt** are buttons on the screen: see [Pen and touch](tablet-pen.md#shift-and-alt).
 
 ## Straight lines
 

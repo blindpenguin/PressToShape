@@ -1,6 +1,6 @@
 # PressToShape User Manual
 
-PressToShape is a vector drawing program for hobbyists. This manual describes the desktop app on Linux and Windows.
+PressToShape is a vector drawing program for hobbyists. This manual covers the desktop app on Linux and Windows and the app for Android tablets. The pages describe the desktop app; [Getting started on a tablet](tablet-getting-started.md), [The tablet screen](tablet-screen.md) and [Pen and touch](tablet-pen.md) show what differs on a tablet.
 
 ![The PressToShape window with a sample drawing open](images/window.png)
 

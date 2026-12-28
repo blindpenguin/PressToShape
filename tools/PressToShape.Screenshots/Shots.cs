@@ -18,11 +18,11 @@ internal static class Shots
 {
     public static IReadOnlyList<Shot> All { get; } =
     [
-        new("window", "landscape.p2s"),
-        new("getting-started", "getting-started.p2s", Select("Sun")),
-        new("drawing-nodes", "landscape.p2s", Select(Tool.Node, "Hill")),
-        new("drawing-brush", "landscape.p2s", Select(Tool.Brush, [])),
-        new("drawing-width", "landscape.p2s", shell =>
+        new DesktopShot("window", "landscape.p2s"),
+        new DesktopShot("getting-started", "getting-started.p2s", Select("Sun")),
+        new DesktopShot("drawing-nodes", "landscape.p2s", Select(Tool.Node, "Hill")),
+        new DesktopShot("drawing-brush", "landscape.p2s", Select(Tool.Brush, [])),
+        new DesktopShot("drawing-width", "landscape.p2s", shell =>
         {
             Select(Tool.Width, "Hill")(shell);
 
@@ -34,21 +34,21 @@ internal static class Shots
             shell.State.ApplyWidthPreset(WidthPresetType.Nib, 45);
             shell.State.SelectedWidthPoint = new WidthPointRef(shell.State.SelectedShapeIds[0], 0, 1);
         }),
-        new("drawing-cut", "landscape.p2s", shell =>
+        new DesktopShot("drawing-cut", "landscape.p2s", shell =>
         {
             shell.State.ActiveTool = Tool.Eraser;
             shell.State.CutTrail = new CutTrail(
                 [.. Enumerable.Range(0, 40).Select(i => (260 + i * 14.0, 430 + 60 * Math.Sin(i / 8.0)))], shell.State.Cut.EraserWidth);
         }),
-        new("sketching", "landscape.p2s", Sketch),
-        new("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
-        new("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),
-        new("booleans-live-shape", "landscape.p2s", Select("Cloud")),
-        new("masks-clip-group", "clip-group.p2s", shell => shell.State.SetSelection(shell.State.Document.Layers[0].Shapes.Select(shape => shape.Id))),
-        new("mirrors", "landscape.p2s", Select("Balloon")),
-        new("generators", "landscape.p2s", Select("Left trees")),
-        new("files-export", "landscape.p2s", Dialog: ExportDialog),
-        new("drawing-simplify", "landscape.p2s", shell =>
+        new DesktopShot("sketching", "landscape.p2s", Sketch),
+        new DesktopShot("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
+        new DesktopShot("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),
+        new DesktopShot("booleans-live-shape", "landscape.p2s", Select("Cloud")),
+        new DesktopShot("masks-clip-group", "clip-group.p2s", shell => shell.State.SetSelection(shell.State.Document.Layers[0].Shapes.Select(shape => shape.Id))),
+        new DesktopShot("mirrors", "landscape.p2s", Select("Balloon")),
+        new DesktopShot("generators", "landscape.p2s", Select("Left trees")),
+        new DesktopShot("files-export", "landscape.p2s", Dialog: ExportDialog),
+        new DesktopShot("drawing-simplify", "landscape.p2s", shell =>
         {
             // A line with many nodes, as the Brush draws them.
             var line = PathShape.Create([.. Enumerable.Range(0, 80).Select(i => new DocumentNode(100 + i * 13, 180 + 70 * Math.Sin(i / 9.0)))]) with
@@ -59,12 +59,30 @@ internal static class Shots
             shell.State.SetSelection([line.Id]);
             _ = shell.Simplification.StartAsync();
         }),
-        new("files-document-settings", "landscape.p2s", Dialog: DocumentSettingsDialog),
-        new("images-crop", "image.p2s", shell =>
+        new DesktopShot("files-document-settings", "landscape.p2s", Dialog: DocumentSettingsDialog),
+        new DesktopShot("images-crop", "image.p2s", shell =>
         {
             Select("Photo")(shell);
             shell.State.BeginCrop();
             shell.State.SetCropFrame(new ImageCrop(0.15, 0.1, 0.9, 0.85));
+        }),
+        new TabletShot("tablet-gallery", null),
+        new TabletShot("tablet-gallery-select", null, shell =>
+        {
+            shell.Gallery.SelectCommand.Execute(null);
+            shell.Gallery.Items[1].IsSelected = true;
+            shell.Gallery.Items[2].IsSelected = true;
+        }),
+        new TabletShot("tablet-screen", "landscape.p2s", shell => Select(shell.State, Tool.Select, "Hill")),
+        new TabletShot("tablet-tool-menu", "landscape.p2s", shell => shell.ToolMenu.ToggleOpenCommand.Execute(null)),
+        new TabletShot("tablet-actions", "landscape.p2s", shell => shell.Actions.ToggleCommand.Execute(null)),
+        new TabletShot("tablet-layers", "landscape.p2s", shell => shell.Panel.Open(InspectorTab.Layers)),
+        new TabletShot("tablet-knife", "landscape.p2s", shell =>
+        {
+            shell.State.ActiveTool = Tool.Knife;
+            shell.State.Cut.KnifeGap = 24;
+            shell.State.CutTrail = new CutTrail(
+                [.. Enumerable.Range(0, 30).Select(i => (500 + i * 6.0, 250 + i * 14.0))], shell.State.Cut.KnifeGap, IsStrip: true);
         }),
     ];
 
@@ -124,12 +142,14 @@ internal static class Shots
 
     private static Action<DesktopShellViewModel> Select(params string[] names) => Select(Tool.Select, names);
 
-    private static Action<DesktopShellViewModel> Select(Tool tool, params string[] names) => shell =>
+    private static Action<DesktopShellViewModel> Select(Tool tool, params string[] names) => shell => Select(shell.State, tool, names);
+
+    private static void Select(EditorState state, Tool tool, params string[] names)
     {
-        shell.State.ActiveTool = tool;
-        var shapes = shell.State.Document.Layers.SelectMany(layer => layer.Shapes).ToList();
-        shell.State.SetSelection(names.Select(name => IdOf(shapes, name)));
-    };
+        state.ActiveTool = tool;
+        var shapes = state.Document.Layers.SelectMany(layer => layer.Shapes).ToList();
+        state.SetSelection(names.Select(name => IdOf(shapes, name)));
+    }
 
     private static Guid IdOf(IEnumerable<Shape> shapes, string name) =>
         shapes.FirstOrDefault(shape => shape.Name == name)?.Id

@@ -1,4 +1,9 @@
 using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -10,12 +15,14 @@ using PressToShape.App.Services;
 using PressToShape.App.Settings;
 using PressToShape.App.ViewModels.Desktop;
 using PressToShape.App.ViewModels.Editor;
+using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Views;
+using PressToShape.App.Views.Tablet;
 
 namespace PressToShape.Screenshots;
 
 /// <summary>
-/// Renders the real desktop window headlessly: the app's own themes and views, dark, in English, with the Inter font, at a fixed size.
+/// Renders the real desktop window or tablet layout headlessly: the app's own themes and views, dark, in English, with the Inter font, at a fixed size.
 /// It keeps its settings in memory and writes no recovery copies, so the user's files are neither read nor changed.
 /// Everything must be called from the thread that called <see cref="Start"/>.
 /// </summary>
@@ -24,6 +31,13 @@ internal static class ScreenshotRenderer
     public const int Width = 1440;
 
     public const int Height = 900;
+
+    /// <summary>The size of a tablet of 2560x1600 pixels in layout units.</summary>
+    public const int TabletWidth = 1280;
+
+    public const int TabletHeight = 800;
+
+    private static readonly TimeSpan LoadLimit = TimeSpan.FromSeconds(30);
 
     private static bool _started;
 
@@ -71,6 +85,80 @@ internal static class ScreenshotRenderer
         }
     }
 
+    /// <summary>
+    /// Shows a fresh tablet layout with the samples in its gallery, opens the drawing <paramref name="open"/> if one is given, lets
+    /// <paramref name="setup"/> arrange it and returns the picture.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The gallery or the drawing did not load.</exception>
+    public static Bitmap RenderTablet(SampleLibrary library, Guid? open, Action<TabletShellViewModel>? setup)
+    {
+        ArgumentNullException.ThrowIfNull(library);
+
+        var localizer = LocalizationHost.Localizer;
+        var settings = new FixedSettingsStore(penOnly: true);
+        var dialogs = new MessageDialogHost();
+        var settingsHost = new SettingsDialogHost();
+        var newDocumentHost = new NewDocumentDialogHost();
+        var exportHost = new ExportDialogHost();
+        var documentSettingsHost = new DocumentSettingsDialogHost();
+        var view = new TabletShellView();
+        var services = new FileServices(
+            settings,
+            new LocalFileStore(),
+            new AvaloniaFileDialogs(() => TopLevel.GetTopLevel(view), localizer),
+            new OverlayMessageDialogs(dialogs, localizer),
+            RemembersRecentFiles: false,
+            SettingsDialogs: new OverlaySettingsDialogs(settingsHost),
+            NewDocumentDialogs: new OverlayNewDocumentDialogs(newDocumentHost),
+            ExportDialogs: new OverlayExportDialogs(exportHost),
+            DocumentSettingsDialogs: new OverlayDocumentSettingsDialogs(documentSettingsHost));
+        var shell = new TabletShellViewModel(
+            new DelegateAppShutdown(() => { }), localizer, services, dialogs, library, settingsHost, newDocumentHost, exportHost, documentSettingsHost);
+        view.DataContext = shell;
+        var window = new Window { Width = TabletWidth, Height = TabletHeight, Content = view };
+        try
+        {
+            window.Show();
+            WaitFor(() => shell.Gallery.Items.Count > 0 && shell.Gallery.Thumbnails.IsCompleted, "The gallery did not load.");
+            if (open is { } id)
+            {
+                var opening = shell.Gallery.Items.Single(item => item.Id == id).OpenCommand.ExecuteAsync(null);
+                WaitFor(() => opening.IsCompleted && !shell.Gallery.IsOpen, "The drawing did not open.");
+                shell.FitToWindow();
+            }
+
+            Settle();
+            setup?.Invoke(shell);
+            Settle();
+            return Capture(window);
+        }
+        finally
+        {
+            shell.ReleaseAutosave();
+            window.Close();
+            Settle();
+        }
+    }
+
+    private static void WaitFor(Func<bool> done, string failure)
+    {
+        // Listing, thumbnails and reading a drawing run on other threads.
+        var watch = Stopwatch.StartNew();
+        do
+        {
+            Settle();
+            if (done())
+            {
+                return;
+            }
+
+            Thread.Sleep(1);
+        }
+        while (watch.Elapsed < LoadLimit);
+
+        throw new InvalidDataException(failure);
+    }
+
     private static WriteableBitmap RenderDialog(Window dialog)
     {
         try
@@ -111,9 +199,9 @@ internal static class ScreenshotRenderer
     }
 
     // The defaults of a fresh installation, in English on every machine.
-    internal sealed class FixedSettingsStore : ISettingsStore
+    internal sealed class FixedSettingsStore(bool penOnly = false) : ISettingsStore
     {
-        public AppSettings Load() => new() { Language = "en" };
+        public AppSettings Load() => new() { Language = "en", PenOnly = penOnly ? JsonSerializer.SerializeToElement(true) : null };
 
         public void Save(AppSettings settings)
         {

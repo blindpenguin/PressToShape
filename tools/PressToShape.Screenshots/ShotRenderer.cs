@@ -19,16 +19,16 @@ internal static class ShotRenderer
         ArgumentNullException.ThrowIfNull(shot);
         ArgumentNullException.ThrowIfNull(samplesFolder);
 
-        var document = ReadSample(Path.Combine(samplesFolder, shot.Sample));
-        using var picture = ScreenshotRenderer.Render(dialog: shot.Dialog, setup: shell =>
+        using var picture = shot switch
         {
-            shell.State.ReplaceDocument(document);
-            shell.FitToWindow();
-            shot.Setup?.Invoke(shell);
-        });
+            DesktopShot desktop => RenderDesktop(desktop, samplesFolder),
+            TabletShot tablet => ScreenshotRenderer.RenderTablet(
+                new SampleLibrary(samplesFolder), tablet.Sample.Length == 0 ? null : SampleLibrary.IdOf(tablet.Sample), tablet.Setup),
+            _ => throw new InvalidOperationException($"Unknown shot: {shot.Name}"),
+        };
 
         using var png = new MemoryStream();
-        if (shot.Crop is { } crop)
+        if (shot is DesktopShot { Crop: { } crop })
         {
             using var cropped = new RenderTargetBitmap(crop.Size);
             using (var context = cropped.CreateDrawingContext())
@@ -70,6 +70,17 @@ internal static class ShotRenderer
         {
             File.WriteAllBytes(Path.Combine(imagesFolder, name), png);
         }
+    }
+
+    private static Bitmap RenderDesktop(DesktopShot shot, string samplesFolder)
+    {
+        var document = ReadSample(Path.Combine(samplesFolder, shot.Sample));
+        return ScreenshotRenderer.Render(dialog: shot.Dialog, setup: shell =>
+        {
+            shell.State.ReplaceDocument(document);
+            shell.FitToWindow();
+            shot.Setup?.Invoke(shell);
+        });
     }
 
     private static Document ReadSample(string path)
