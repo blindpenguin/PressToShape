@@ -61,6 +61,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         PlacementBar = localizer is not null ? new PlacementBarViewModel(_state, localizer) : null;
         _state.PropertyChanged += OnStateChanged;
         _state.Brush.Changed += (_, _) => NotifyBrushChanged();
+        _state.Cut.Changed += (_, _) => NotifyBrushChanged();
         _state.Snapping.Changed += OnSnappingChanged;
     }
 
@@ -127,6 +128,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     /// <summary>The brush stroke being drawn.</summary>
     public BrushStrokeState? BrushStroke => _state.BrushStroke;
+
+    /// <summary>The trail of the eraser or knife drag in progress.</summary>
+    public CutTrail? CutTrail => _state.CutTrail;
 
     public SketchPreview? SketchPreview => _state.Placement is { Reference: null } placement
         ? new SketchPreview(placement.LayerId, placement.Rest, placement.Floating)
@@ -247,11 +251,17 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 return CanvasCursorType.OpenHand;
             }
 
+            if (_isEraserEnd)
+            {
+                return RingDiameter >= MinimumRingPixels ? CanvasCursorType.Hidden : CanvasCursorType.Crosshair;
+            }
+
             return _state.ActiveTool switch
             {
                 Tool.Rectangle or Tool.Ellipse or Tool.Pen or Tool.Gradient => CanvasCursorType.Crosshair,
                 Tool.Pencil or Tool.SketchEraser or Tool.Fill or Tool.Lasso => CanvasCursorType.Crosshair,
-                Tool.Brush => BrushDiameter >= MinimumRingPixels ? CanvasCursorType.Hidden : CanvasCursorType.Crosshair,
+                Tool.Brush or Tool.Eraser => RingDiameter >= MinimumRingPixels ? CanvasCursorType.Hidden : CanvasCursorType.Crosshair,
+                Tool.Knife or Tool.Scissors => CanvasCursorType.Crosshair,
                 Tool.Eyedropper => CanvasCursorType.Eyedropper,
                 Tool.Hand => CanvasCursorType.OpenHand,
                 Tool.Zoom => IsAltHeld ? CanvasCursorType.MagnifierMinus : CanvasCursorType.Magnifier,
@@ -332,7 +342,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// dragging the view, with the Zoom tool it zooms one step in (with <paramref name="alt"/>: out) around the position,
     /// with the other tools it is handled by the tool. <paramref name="inputType"/> is the device: a finger grabs handles from a larger area.
     /// </summary>
-    public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
+    public void PointerPressed(double screenX, double screenY, bool alt = false, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null, bool isEraser = false)
     {
         IsAltHeld = alt;
         if (inputType == InputPointerType.Pen && PenQuestion?.TakesPenPress() == true)
@@ -350,7 +360,14 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
         IsPointerDown = true;
         PressPosition = (screenX, screenY);
-        WatchLongPress(screenX, screenY, inputType);
+        SetEraserEnd(isEraser);
+
+        // Holding the eraser end still is erasing, not asking for the menu.
+        if (!isEraser)
+        {
+            WatchLongPress(screenX, screenY, inputType);
+        }
+
         SetBrushPointer(inputType == InputPointerType.Touch ? null : (screenX, screenY));
         if (_state.ColorPick != ColorPickTarget.None)
         {
@@ -359,7 +376,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
-        switch (_state.ActiveTool)
+        // The eraser end erases also while the Hand or Zoom tool is chosen.
+        switch (isEraser ? Tool.Eraser : _state.ActiveTool)
         {
             case Tool.Hand:
                 _interaction.Cancel();
@@ -372,7 +390,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
                 break;
             default:
                 TrackPointer(screenX, screenY);
-                _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap, pressure);
+                _interaction.PointerPressed(ToDocumentX(screenX), ToDocumentY(screenY), shift, inputType, suspendSnap, pressure, isEraser);
                 SetHover(null);
                 SetNodeHover(null);
                 SetGeneratorHover(null);
@@ -634,8 +652,8 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         _interaction.PointerMoved(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap, pressure);
     }
 
-    /// <summary>Whether a stroke of the Brush, pencil or eraser is being drawn, so the view passes on every recorded position.</summary>
-    public bool IsBrushing => _interaction.IsBrushDragging || _interaction.IsSketchDragging;
+    /// <summary>Whether a stroke of the Brush, pencil, eraser or knife is being drawn, so the view passes on every recorded position.</summary>
+    public bool IsBrushing => _interaction.IsBrushDragging || _interaction.IsSketchDragging || _interaction.IsCutDragging;
 
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
@@ -672,7 +690,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
         var draggedGenerator = _interaction.IsGeneratorDragging || _interaction.IsCopyDragging || _interaction.IsMirrorDragging;
         _interaction.PointerReleased(ToDocumentX(screenX), ToDocumentY(screenY), shift, alt, suspendSnap);
-        PointerHover(screenX, screenY);
+        PointerHover(screenX, screenY, _brushPointerType, _isEraserEnd);
         if (draggedGenerator)
         {
             // The last change was recorded while the drag still counted, so its value would stay on the canvas.
@@ -685,8 +703,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     }
 
     /// <summary>The pointer moved over the canvas without a drag: the handle under it decides the cursor, and the Pen shows its next segment.</summary>
-    public void PointerHover(double screenX, double screenY, InputPointerType inputType = InputPointerType.Mouse)
+    public void PointerHover(double screenX, double screenY, InputPointerType inputType = InputPointerType.Mouse, bool isEraser = false)
     {
+        SetEraserEnd(isEraser);
         _brushPointerType = inputType;
         if (_state.ActiveTool == Tool.Pen && !_panning)
         {
@@ -785,7 +804,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         // Escape during the drag of a radius or layout handle puts the values back and records nothing, as a second finger does.
-        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging || _interaction.IsWidthDragging || _interaction.IsSketchDragging || _interaction.IsPlacementDragging))
+        if (key == CanvasKey.Escape && (_interaction.IsRadiusDragging || _interaction.IsGradientDragging || _interaction.IsCopyDragging || _interaction.IsGeneratorDragging || _interaction.IsMirrorDragging || _interaction.IsGuideDragging || _interaction.IsBrushDragging || _interaction.IsWidthDragging || _interaction.IsSketchDragging || _interaction.IsPlacementDragging || _interaction.IsCutDragging))
         {
             _interaction.Abort();
             NotifyGeneratorDragEnded();
@@ -1065,6 +1084,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             case nameof(EditorState.SketchPreview):
                 // As for the Brush stroke below: only the pixels changed.
                 OnPropertyChanged(nameof(SketchPreview));
+                break;
+            case nameof(EditorState.CutTrail):
+                OnPropertyChanged(nameof(CutTrail));
                 break;
             case nameof(EditorState.BrushStroke):
                 // Only the stroke: a pen movement must not rebuild anything else.

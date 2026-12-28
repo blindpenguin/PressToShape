@@ -13,6 +13,7 @@ internal enum SliderTargetType
     BrushWidth,
     BrushSmoothing,
     SketchSize,
+    EraserSize,
 }
 
 /// <summary>
@@ -109,6 +110,9 @@ internal sealed partial class PropertiesViewModel
                 break;
             case SliderTargetType.BrushSmoothing:
                 _state.Brush.Smoothing = value;
+                break;
+            case SliderTargetType.EraserSize:
+                _state.Cut.EraserWidth = value;
                 break;
             case SliderTargetType.SketchSize:
                 SetSketchSize(value);

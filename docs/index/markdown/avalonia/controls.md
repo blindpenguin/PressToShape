@@ -9,16 +9,18 @@ The brush stroke being drawn, the ring at the pointer of the Brush and the ends 
 
 **Properties**
 
-- `EndBrush` (Styled, `IBrush?`, default not set) at line 42
-- `EndFillBrush` (Styled, `IBrush?`, default not set) at line 45
-- `EndSize` (Styled, `double`, default not set) at line 48
-- `Ends` (Styled, `ScreenBrushEnds?`, default not set) at line 39
+- `EndBrush` (Styled, `IBrush?`, default not set) at line 48
+- `EndFillBrush` (Styled, `IBrush?`, default not set) at line 51
+- `EndSize` (Styled, `double`, default not set) at line 54
+- `Ends` (Styled, `ScreenBrushEnds?`, default not set) at line 45
+- `EraserTrailBrush` (Styled, `IBrush?`, default not set) at line 36
 - `OriginX` (Styled, `double`, default not set) at line 24
 - `OriginY` (Styled, `double`, default not set) at line 27
 - `Ring` (Styled, `ScreenBrushRing?`, default not set) at line 30
-- `RingBrush` (Styled, `IBrush?`, default not set) at line 33
-- `RingHaloBrush` (Styled, `IBrush?`, default not set) at line 36
+- `RingBrush` (Styled, `IBrush?`, default not set) at line 39
+- `RingHaloBrush` (Styled, `IBrush?`, default not set) at line 42
 - `Stroke` (Styled, `BrushStrokeState?`, default not set) at line 18
+- `Trail` (Styled, `CutTrail?`, default not set) at line 33
 - `ZoomPercent` (Styled, `double`, default 100) at line 21
 
 **Events**

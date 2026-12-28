@@ -129,7 +129,7 @@ One tab of the actions panel: its title and its headings with their buttons.
 
 `internal enum BarContentType`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:13-22`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:13-24`
 
 What the settings bar is about.
 
@@ -139,6 +139,8 @@ What the settings bar is about.
 - `public Node` - _(no documentation)_
 - `public Brush` - _(no documentation)_
 - `public Sketch` - _(no documentation)_
+- `public Eraser` - _(no documentation)_
+- `public Knife` - _(no documentation)_
 - `public Text` - _(no documentation)_
 - `public Object` - _(no documentation)_
 - `public NextShape` - _(no documentation)_
@@ -459,7 +461,7 @@ The dialog that asks for the new name of a drawing. Its texts are in the view.
 
 `internal partial sealed class SettingsBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:28-286`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:30-301`
 
 The settings bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
@@ -484,6 +486,7 @@ The settings bar of the tablet: the few settings that fit what is selected or wh
 - `public BarNumberViewModel BrushWidth { get; }` - _(no documentation)_
 - `public BarNumberViewModel Smoothing { get; }` - _(no documentation)_
 - `public BarNumberViewModel SketchSize { get; }` - _(no documentation)_
+- `public BarNumberViewModel EraserSize { get; }` - _(no documentation)_
 - `public BarContentType Content { get; private set; }` - _(no documentation)_
 - `public bool IsVisible { get; private set; }` - _(no documentation)_
 - `public bool IsEnabled { get; private set; }` - _(no documentation)_
@@ -495,6 +498,8 @@ The settings bar of the tablet: the few settings that fit what is selected or wh
 - `public bool ShowBrush { get; }` - _(no documentation)_
 - `public bool ShowText { get; }` - _(no documentation)_
 - `public bool ShowSketch { get; }` - _(no documentation)_
+- `public bool ShowEraser { get; }` - _(no documentation)_
+- `public bool ShowKnife { get; }` - _(no documentation)_
 - `public bool ShowStrokeWidth { get; }` - _(no documentation)_
 - `public bool ShowOpacity { get; }` - _(no documentation)_
 - `public bool IsCorner { get; }` - _(no documentation)_
@@ -535,7 +540,7 @@ Shows the settings inside the layout. They are closed by OK, by Cancel or by dis
 
 `internal partial sealed class TabletPanelViewModel : LocalizedViewModel, ICanvasPressGuard`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-134`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletPanelViewModel.cs:14-135`
 
 The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop.
 

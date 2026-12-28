@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 35 symbols
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 33801 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8586 symbols, 34216 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (5 types)
@@ -36,7 +36,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 3380
 - [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (13 types)
 - [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (34 types)
 - [PressToShape.App.Views.Tablet](PressToShape.App/PressToShape.App.Views.Tablet.md) (16 types)
-- [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (231 types)
+- [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (233 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App/System.Text.RegularExpressions.Generated.md) (6 types)
 - [PressToShapeApp.axaml](PressToShape.App/xaml/PressToShapeApp.axaml.md) (XAML, 0 bindings)
 - [ColorPicker.axaml](PressToShape.App/xaml/Styles.ColorPicker.axaml.md) (XAML, 0 bindings)
@@ -54,7 +54,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 3380
 - [SettingsWindow.axaml](PressToShape.App/xaml/Views.Desktop.SettingsWindow.axaml.md) (XAML, 0 bindings)
 - [StatusBarView.axaml](PressToShape.App/xaml/Views.Desktop.StatusBarView.axaml.md) (XAML, 22 bindings)
 - [ToolbarView.axaml](PressToShape.App/xaml/Views.Desktop.ToolbarView.axaml.md) (XAML, 18 bindings)
-- [CanvasAreaView.axaml](PressToShape.App/xaml/Views.Editor.CanvasAreaView.axaml.md) (XAML, 61 bindings)
+- [CanvasAreaView.axaml](PressToShape.App/xaml/Views.Editor.CanvasAreaView.axaml.md) (XAML, 62 bindings)
 - [CanvasSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.CanvasSettingsPageView.axaml.md) (XAML, 7 bindings)
 - [ColorEditorView.axaml](PressToShape.App/xaml/Views.Editor.ColorEditorView.axaml.md) (XAML, 2 bindings)
 - [ColorPickerView.axaml](PressToShape.App/xaml/Views.Editor.ColorPickerView.axaml.md) (XAML, 4 bindings)
@@ -75,7 +75,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 3380
 - [NewDocumentView.axaml](PressToShape.App/xaml/Views.Editor.NewDocumentView.axaml.md) (XAML, 31 bindings)
 - [PalettesSettingsPageView.axaml](PressToShape.App/xaml/Views.Editor.PalettesSettingsPageView.axaml.md) (XAML, 17 bindings)
 - [PlacementBarView.axaml](PressToShape.App/xaml/Views.Editor.PlacementBarView.axaml.md) (XAML, 4 bindings)
-- [PropertiesView.axaml](PressToShape.App/xaml/Views.Editor.PropertiesView.axaml.md) (XAML, 258 bindings)
+- [PropertiesView.axaml](PressToShape.App/xaml/Views.Editor.PropertiesView.axaml.md) (XAML, 262 bindings)
 - [RecoveryView.axaml](PressToShape.App/xaml/Views.Editor.RecoveryView.axaml.md) (XAML, 9 bindings)
 - [SettingsView.axaml](PressToShape.App/xaml/Views.Editor.SettingsView.axaml.md) (XAML, 8 bindings)
 - [SimplifyBarView.axaml](PressToShape.App/xaml/Views.Editor.SimplifyBarView.axaml.md) (XAML, 5 bindings)
@@ -90,7 +90,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 3380
 - [FavoriteToolsView.axaml](PressToShape.App/xaml/Views.Tablet.FavoriteToolsView.axaml.md) (XAML, 6 bindings)
 - [GalleryView.axaml](PressToShape.App/xaml/Views.Tablet.GalleryView.axaml.md) (XAML, 13 bindings)
 - [RenameView.axaml](PressToShape.App/xaml/Views.Tablet.RenameView.axaml.md) (XAML, 4 bindings)
-- [SettingsBarView.axaml](PressToShape.App/xaml/Views.Tablet.SettingsBarView.axaml.md) (XAML, 41 bindings)
+- [SettingsBarView.axaml](PressToShape.App/xaml/Views.Tablet.SettingsBarView.axaml.md) (XAML, 46 bindings)
 - [TabletNewDocumentView.axaml](PressToShape.App/xaml/Views.Tablet.TabletNewDocumentView.axaml.md) (XAML, 0 bindings)
 - [TabletPanelView.axaml](PressToShape.App/xaml/Views.Tablet.TabletPanelView.axaml.md) (XAML, 9 bindings)
 - [TabletSettingsView.axaml](PressToShape.App/xaml/Views.Tablet.TabletSettingsView.axaml.md) (XAML, 13 bindings)
@@ -103,10 +103,10 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8509 symbols, 3380
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6858 symbols, 60631 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6883 symbols, 60890 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (466 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (468 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App.Tests/System.Text.RegularExpressions.Generated.md) (2 types)
 
@@ -130,10 +130,11 @@ Project file: `tests/PressToShape.CodeIndex.Tests/PressToShape.CodeIndex.Tests.c
 
 ## PressToShape.Core
 
-Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 2440 symbols, 11000 relationships.
+Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 2543 symbols, 11588 relationships.
 
 - [PressToShape.Core](PressToShape.Core/PressToShape.Core.md) (1 types)
 - [PressToShape.Core.Brush](PressToShape.Core/PressToShape.Core.Brush.md) (10 types)
+- [PressToShape.Core.Cutting](PressToShape.Core/PressToShape.Core.Cutting.md) (10 types)
 - [PressToShape.Core.Documents](PressToShape.Core/PressToShape.Core.Documents.md) (29 types)
 - [PressToShape.Core.Generators](PressToShape.Core/PressToShape.Core.Generators.md) (19 types)
 - [PressToShape.Core.Geometry](PressToShape.Core/PressToShape.Core.Geometry.md) (7 types)
@@ -149,10 +150,10 @@ Project file: `src/PressToShape.Core/PressToShape.Core.csproj`. 2440 symbols, 11
 
 ## PressToShape.Core.Tests
 
-Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 2403 symbols, 19821 relationships.
+Project file: `tests/PressToShape.Core.Tests/PressToShape.Core.Tests.csproj`. 2470 symbols, 20261 relationships.
 
 - [<global namespace>](PressToShape.Core.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.Core.Tests](PressToShape.Core.Tests/PressToShape.Core.Tests.md) (39 types)
+- [PressToShape.Core.Tests](PressToShape.Core.Tests/PressToShape.Core.Tests.md) (45 types)
 - [PressToShape.Core.Tests.Brush](PressToShape.Core.Tests/PressToShape.Core.Tests.Brush.md) (6 types)
 - [PressToShape.Core.Tests.Documents](PressToShape.Core.Tests/PressToShape.Core.Tests.Documents.md) (30 types)
 - [PressToShape.Core.Tests.Generators](PressToShape.Core.Tests/PressToShape.Core.Tests.Generators.md) (10 types)

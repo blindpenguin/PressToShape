@@ -12,6 +12,9 @@ Each tool has a key.
 | Brush | `B` | Draw by hand |
 | Node / Curve | `N` | Edit nodes and curves |
 | Width | `W` | Make parts of a line thick or thin |
+| Eraser | `E` | Rub out parts of shapes |
+| Knife | `K` | Split shapes |
+| Scissors | `C` | Break an outline |
 | Text | `T` | Add text |
 | Rectangle | `M` | Draw rectangles |
 | Ellipse | `L` | Draw ellipses |
@@ -146,6 +149,32 @@ Sharp corners and the ends of open lines stay where they are.
 - A shape without fill is replaced by the outline.
 - A shape with fill becomes a group: the shape without its stroke, with the outline on top. If the shape is transparent, the outline is cut out of the lower part, so it looks as before.
 - A text needs **Convert Text to Path** first, and a live shape or generator needs **Expand**.
+
+## Erase and cut
+
+Three tools take shapes apart. They work on ordinary layers; a sketch layer has its own [eraser](sketching.md).
+
+![The eraser dragged across the drawing](images/drawing-cut.png)
+
+| Tool | What it does |
+|---|---|
+| Eraser (`E`) | Removes the area you drag over. A click removes a circle |
+| Knife (`K`) | Splits shapes along the line you draw |
+| Scissors (`C`) | Breaks an outline where you click |
+
+**Eraser.** The circle at the pointer shows its size. Change it with `[` and `]` or under **Eraser** in the Properties panel, on the tablet in the bar over the canvas. A shape that you cover completely is deleted. With a stylus that has an eraser end, turn the pen around to erase with any tool.
+
+**Knife.** Draw across a shape, from outside to outside; a cut that stops inside changes nothing. Hold `Shift` for a straight cut, or switch on **Straight** in the bar on the tablet.
+
+**Scissors.** Click the outline of a shape. A closed shape opens at that point, an open line becomes two objects.
+
+With objects selected, the eraser and the knife cut only those, and the pieces stay selected. Without a selection they cut everything they cross. Hidden and locked objects are never cut.
+
+- Each separate piece is its own object with the same colors, line style and place in the stacking order.
+- A shape without fill is cut along its line only.
+- A rectangle or ellipse becomes a path when it is cut.
+- Members of groups and the sources of [mirrors](mirrors.md) are cut where you see them. A [mask](masks.md) shape is cut only when you select it, and stays one object.
+- Text, pictures, live shapes and generators are not cut; a message names them. Turn them into shapes first.
 
 ## Text
 

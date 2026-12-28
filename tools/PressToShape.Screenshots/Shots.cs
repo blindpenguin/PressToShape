@@ -34,6 +34,12 @@ internal static class Shots
             shell.State.ApplyWidthPreset(WidthPresetType.Nib, 45);
             shell.State.SelectedWidthPoint = new WidthPointRef(shell.State.SelectedShapeIds[0], 0, 1);
         }),
+        new("drawing-cut", "landscape.p2s", shell =>
+        {
+            shell.State.ActiveTool = Tool.Eraser;
+            shell.State.CutTrail = new CutTrail(
+                [.. Enumerable.Range(0, 40).Select(i => (260 + i * 14.0, 430 + 60 * Math.Sin(i / 8.0)))], shell.State.Cut.EraserWidth);
+        }),
         new("sketching", "landscape.p2s", Sketch),
         new("appearance-gradient", "gradient.p2s", Select(Tool.Gradient, "Sky")),
         new("organizing-align", "overlap.p2s", Select("Window", "Band", "Dot")),

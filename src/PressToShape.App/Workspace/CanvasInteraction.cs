@@ -91,6 +91,7 @@ internal sealed partial class CanvasInteraction
         Gradient,
         Brushing,
         Sketching,
+        Cutting,
         Filling,
         Lassoing,
         Placing,
@@ -116,7 +117,7 @@ internal sealed partial class CanvasInteraction
     /// <paramref name="inputType"/> is the device: a finger grabs a handle from a larger area than a mouse or a pen.
     /// <paramref name="pressure"/> is the stylus pressure from 0 to 1, or <c>null</c> when the device reports none; only the Brush uses it.
     /// </summary>
-    public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null)
+    public void PointerPressed(double x, double y, bool shift = false, InputPointerType inputType = InputPointerType.Mouse, bool suspendSnap = false, double? pressure = null, bool isEraser = false)
     {
         _suspendSnap = suspendSnap;
         Cancel();
@@ -149,6 +150,21 @@ internal sealed partial class CanvasInteraction
         if (_state.ColorPick != ColorPickTarget.None)
         {
             PressToPick(x, y, inputType);
+            return;
+        }
+
+        // The eraser end of a stylus erases with the eraser of the layer type, whatever the active tool is.
+        if (isEraser)
+        {
+            if (_state.IsSketchLayerActive)
+            {
+                PressWithSketchTool(x, y, pressure, erase: true);
+            }
+            else
+            {
+                PressWithCutTool(Tool.Eraser, x, y, shift);
+            }
+
             return;
         }
 
@@ -193,6 +209,11 @@ internal sealed partial class CanvasInteraction
             case Tool.SketchEraser:
                 PressWithSketchTool(x, y, pressure);
                 break;
+            case Tool.Eraser:
+            case Tool.Knife:
+            case Tool.Scissors:
+                PressWithCutTool(_state.ActiveTool, x, y, shift);
+                break;
             case Tool.Fill:
                 PressWithFill(x, y);
                 break;
@@ -217,9 +238,16 @@ internal sealed partial class CanvasInteraction
     public void PointerMoved(double x, double y, bool shift = false, bool alt = false, bool suspendSnap = false, double? pressure = null)
     {
         _suspendSnap = suspendSnap;
-        if (_state.ActiveTool == Tool.Pen && !IsGuideDragging)
+        if (_state.ActiveTool == Tool.Pen && !IsGuideDragging && !IsCutDragging && !IsSketchDragging)
         {
             PenMoved(x, y);
+            return;
+        }
+
+        // A cut takes every move, also the small ones of a slow drag.
+        if (_drag == DragType.Cutting)
+        {
+            CutMoved([new BrushSample(x, y, pressure)], shift);
             return;
         }
 
@@ -436,6 +464,12 @@ internal sealed partial class CanvasInteraction
         {
             DragFloating(x, y, shift, alt);
             EndDrag();
+            return;
+        }
+
+        if (_drag == DragType.Cutting)
+        {
+            ReleaseCut(x, y, shift);
             return;
         }
 
@@ -793,6 +827,8 @@ internal sealed partial class CanvasInteraction
         _state.Draft = null;
         _brushSamples.Clear();
         _brushPreview = null;
+        _cutSamples.Clear();
+        _state.CutTrail = null;
         _state.BrushStroke = null;
         _sketch.Abandon();
         _state.LassoOutline = null;

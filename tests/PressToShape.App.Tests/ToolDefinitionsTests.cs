@@ -11,7 +11,7 @@ public class ToolDefinitionsTests
     {
         var expected = new[]
         {
-            Tool.Select, Tool.DirectSelect, Tool.Pen, Tool.Brush, Tool.Node, Tool.Width, Tool.Text, Tool.Rectangle,
+            Tool.Select, Tool.DirectSelect, Tool.Pen, Tool.Brush, Tool.Node, Tool.Width, Tool.Eraser, Tool.Knife, Tool.Scissors, Tool.Text, Tool.Rectangle,
             Tool.Ellipse, Tool.Eyedropper, Tool.Gradient, Tool.Pencil, Tool.SketchEraser, Tool.Fill, Tool.Lasso, Tool.Hand, Tool.Zoom,
         };
 

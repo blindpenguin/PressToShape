@@ -390,4 +390,13 @@ public enum HistoryStepType
 
     /// <summary>A stored palette was loaded into the swatches.</summary>
     LoadPalette,
+
+    /// <summary>Shapes were cut with the eraser.</summary>
+    Erase,
+
+    /// <summary>Shapes were split with the knife.</summary>
+    Cut,
+
+    /// <summary>An outline was broken with the scissors.</summary>
+    BreakPath,
 }

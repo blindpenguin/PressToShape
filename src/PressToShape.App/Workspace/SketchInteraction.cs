@@ -31,7 +31,7 @@ internal sealed class SketchInteraction
     public bool CanPaint => Active() is not null;
 
     /// <summary>Starts a stroke here. Returns false, and does nothing, unless <see cref="CanPaint"/>.</summary>
-    public bool TryBegin(double x, double y, double? pressure)
+    public bool TryBegin(double x, double y, double? pressure, bool erase = false)
     {
         Abandon();
         if (Active() is not { Sketch: { } sketch } active)
@@ -42,7 +42,7 @@ internal sealed class SketchInteraction
         _layerId = active.Id;
         var raster = sketch.Raster;
         _session = new SketchSession(raster, _state.Document.ArtboardWidth, _state.Document.ArtboardHeight);
-        if (_state.ActiveTool == Tool.SketchEraser)
+        if (erase || _state.ActiveTool == Tool.SketchEraser)
         {
             _stroke = new EraserBrush(_session, _state.Sketch.EraserSize / raster.UnitsPerPixel);
             _step = HistoryStepType.EraseSketch;

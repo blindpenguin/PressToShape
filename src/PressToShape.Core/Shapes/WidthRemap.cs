@@ -91,6 +91,32 @@ internal static class WidthRemap
         return Fit(Distinct(result.OrderBy(point => point.Position)), joined, before.IsClosed);
     }
 
+    /// <summary>The points of the open line cut out between two lengths, with the width the line had at both ends.</summary>
+    /// <param name="widths">The points of the source.</param>
+    /// <param name="before">The lengths of the source.</param>
+    /// <param name="isClosed">Whether the source is closed.</param>
+    /// <param name="from">Where the line starts, as a length along the source.</param>
+    /// <param name="to">Where it ends. Past the length of a closed source it runs over the start.</param>
+    /// <param name="after">The lengths of the new line.</param>
+    public static ImmutableArray<WidthPoint> Slice(
+        ImmutableArray<WidthPoint> widths, ArcLengths before, bool isClosed, double from, double to, ArcLengths after)
+    {
+        var total = before.Total;
+        var profile = WidthProfile.Of(widths, before, isClosed);
+        var inside = widths
+            .SelectMany(point => new[] { 0, total }.Select(lap => (At: before.LengthAt(point.Position) + lap, point.Factor)))
+            .Where(point => point.At > from && point.At < to && (isClosed || point.At < total))
+            .OrderBy(point => point.At);
+        var ends = new[] { (At: from, Factor: profile.FactorAt(from)) };
+        var points = ends.Concat(inside).Append((At: to, Factor: profile.FactorAt(to > total ? to - total : to))).ToList();
+        if (points.All(point => Math.Abs(point.Factor - 1) <= WidthReduction.Tolerance))
+        {
+            return [];
+        }
+
+        return Distinct(points.Select(point => new WidthPoint(after.PositionAt(Math.Clamp(point.At - from, 0, after.Total)), point.Factor)));
+    }
+
     // Two points cannot share a place; the first one stays.
     private static ImmutableArray<WidthPoint> Distinct(IEnumerable<WidthPoint> ordered)
     {

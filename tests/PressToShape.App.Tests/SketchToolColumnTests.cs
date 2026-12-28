@@ -82,8 +82,6 @@ public class SketchToolColumnTests
     [Fact]
     public void TrySelectByKey_ToolOfTheOtherLayerType_DoesNothing()
     {
-        Assert.False(_toolbox.TrySelectByKey('E'));
-
         _layers.AddSketch();
 
         Assert.False(_toolbox.TrySelectByKey('V'));

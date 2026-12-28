@@ -5,7 +5,7 @@ using PressToShape.Core.Brush;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-/// <summary>What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.</summary>
+/// <summary>What the canvas shows for the Brush and the eraser: the ring at the pointer and the ends of the line it can carry on.</summary>
 internal partial class CanvasAreaViewModel
 {
     /// <summary>A ring smaller than this across, in screen pixels, cannot be seen, so the crosshair marks the position instead.</summary>
@@ -14,14 +14,17 @@ internal partial class CanvasAreaViewModel
     // Where a mouse or pen last was on the canvas, in screen pixels. Null for a finger and outside the canvas.
     private (double X, double Y)? _brushPointer;
 
+    // Whether the eraser end of a stylus is over the canvas.
+    private bool _isEraserEnd;
+
     public bool IsBrushTool => _state.ActiveTool == Tool.Brush;
 
     /// <summary>Whether the active tool draws lines, so that a quick second press starts another line and is no double-click.</summary>
-    public bool IsStrokeTool => IsBrushTool || _state.IsSketchLayerActive;
+    public bool IsStrokeTool => IsBrushTool || _state.IsSketchLayerActive || _state.ActiveTool is Tool.Eraser or Tool.Knife or Tool.Scissors;
 
-    /// <summary>The ring that stands for the pointer of the Brush, or <c>null</c> when the pointer is something else.</summary>
+    /// <summary>The ring that stands for the pointer of the Brush or the eraser, or <c>null</c> when the pointer is something else.</summary>
     public ScreenBrushRing? BrushRing =>
-        _brushPointer is var (x, y) && CursorType == CanvasCursorType.Hidden ? new ScreenBrushRing(x, y, BrushDiameter) : null;
+        _brushPointer is var (x, y) && CursorType == CanvasCursorType.Hidden ? new ScreenBrushRing(x, y, RingDiameter) : null;
 
     // The type of the pointer that hovers, which decides how near to an end it has to be.
     private InputPointerType _brushPointerType;
@@ -43,18 +46,37 @@ internal partial class CanvasAreaViewModel
         }
     }
 
-    private double BrushDiameter => _state.Brush.Width * ZoomPercent / 100;
+    private double RingDiameter => RingWidth * ZoomPercent / 100;
+
+    private double RingWidth => _isEraserEnd
+        ? (_state.IsSketchLayerActive ? _state.Sketch.EraserSize : _state.Cut.EraserWidth)
+        : _state.ActiveTool == Tool.Eraser ? _state.Cut.EraserWidth : _state.Brush.Width;
+
+    private void SetEraserEnd(bool isEraser)
+    {
+        if (_isEraserEnd != isEraser)
+        {
+            _isEraserEnd = isEraser;
+            NotifyBrushChanged();
+        }
+    }
 
     /// <summary>
-    /// The <c>[</c> and <c>]</c> keys: a narrower or wider brush. Does nothing with another
+    /// The <c>[</c> and <c>]</c> keys: a narrower or wider brush or eraser. Does nothing with another
     /// tool or during a drag.
     /// </summary>
-    /// <returns>Whether the key was for the Brush.</returns>
+    /// <returns>Whether the key was for one of them.</returns>
     public bool StepBrushWidth(bool wider)
     {
-        if (!IsBrushTool || _state.IsDragInProgress)
+        if (_state.ActiveTool is not (Tool.Brush or Tool.Eraser) || _state.IsDragInProgress)
         {
             return false;
+        }
+
+        if (_state.ActiveTool == Tool.Eraser)
+        {
+            _state.Cut.EraserWidth = BrushPreferences.Step(_state.Cut.EraserWidth, wider, CutPreferences.MaxWidth);
+            return true;
         }
 
         _state.Brush.Width = BrushPreferences.Step(_state.Brush.Width, wider, BrushPreferences.MaxWidth);
@@ -65,7 +87,7 @@ internal partial class CanvasAreaViewModel
     /// The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is
     /// updated once, and the ring goes to the last position.
     /// </summary>
-    public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)
+    public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions, bool shift = false)
     {
         if (_pressClaimed || !IsBrushing || positions.Count == 0)
         {
@@ -81,7 +103,15 @@ internal partial class CanvasAreaViewModel
         }
 
         TrackPointer(x, y);
-        _interaction.BrushMoved([.. positions.Select(p => new BrushSample(ToDocumentX(p.X), ToDocumentY(p.Y), p.Pressure))]);
+        List<BrushSample> samples = [.. positions.Select(p => new BrushSample(ToDocumentX(p.X), ToDocumentY(p.Y), p.Pressure))];
+        if (_interaction.IsCutDragging)
+        {
+            _interaction.CutMoved(samples, shift);
+        }
+        else
+        {
+            _interaction.BrushMoved(samples);
+        }
     }
 
     private void SetBrushPointer((double X, double Y)? position)

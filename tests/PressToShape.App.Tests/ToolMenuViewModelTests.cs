@@ -22,11 +22,11 @@ public class ToolMenuViewModelTests
         menu.Groups.SelectMany(group => group.Entries).Single(entry => entry.Tool.Definition.Tool == tool);
 
     [Fact]
-    public void Groups_AtFirst_AreTheFourGroupsWithTheFavoritesMarked()
+    public void Groups_AtFirst_AreTheFiveGroupsWithTheFavoritesMarked()
     {
         var menu = Make(out _, out _);
 
-        Assert.Equal(["Select", "Draw", "Shapes and text", "Color and view"], menu.Groups.Select(group => group.Title));
+        Assert.Equal(["Select", "Draw", "Cut", "Shapes and text", "Color and view"], menu.Groups.Select(group => group.Title));
         Assert.True(Entry(menu, Tool.Pen).IsPinned);
         Assert.False(Entry(menu, Tool.Text).IsPinned);
         Assert.False(menu.IsOpen);

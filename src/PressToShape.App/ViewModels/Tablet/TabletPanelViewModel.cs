@@ -65,7 +65,8 @@ internal sealed partial class TabletPanelViewModel : LocalizedViewModel, ICanvas
     // With these tools a press on the canvas adds something, so while the panel is open it only closes the panel. The other tools work on
     // what is there and are used together with the panel.
     public bool Claims(Tool tool) => IsOpen && tool is Tool.Pen or Tool.Brush or Tool.Rectangle or Tool.Ellipse or Tool.Text
-        or Tool.Pencil or Tool.SketchEraser or Tool.Fill;
+        or Tool.Pencil or Tool.SketchEraser or Tool.Fill
+        or Tool.Eraser or Tool.Knife or Tool.Scissors;
 
     void ICanvasPressGuard.Dismiss() => Close();
 

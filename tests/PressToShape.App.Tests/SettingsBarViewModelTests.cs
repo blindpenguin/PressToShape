@@ -43,6 +43,8 @@ public sealed class SettingsBarViewModelTests
     [InlineData(nameof(Tool.Text), nameof(BarContentType.Text))]
     [InlineData(nameof(Tool.Rectangle), nameof(BarContentType.NextShape))]
     [InlineData(nameof(Tool.Pen), nameof(BarContentType.NextShape))]
+    [InlineData(nameof(Tool.Eraser), nameof(BarContentType.Eraser))]
+    [InlineData(nameof(Tool.Knife), nameof(BarContentType.Knife))]
     public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)
     {
         var f = Create(tool);

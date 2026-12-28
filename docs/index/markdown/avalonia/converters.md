@@ -26,7 +26,7 @@ Turns the Core color of a shape into a brush, for swatches. It does not convert 
 - used at src/PressToShape.App/Views/Editor/GradientView.axaml:54
 - used at src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:41
 - used at src/PressToShape.App/Views/Editor/PalettesSettingsPageView.axaml:66
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:377
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:385
 
 ## CoreColorConverter
 
@@ -47,9 +47,9 @@ Turns the depth of a row of the object list into the width of the empty space in
 `T:PressToShape.App.Views.Editor.PaintBrushConverter` at src/PressToShape.App/Views/Editor/PaintBrushConverter.cs:10, implements `IValueConverter`.
 The brush of a swatch for a color or a gradient.
 
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:225
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:246
-- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:267
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:233
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:254
+- used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:275
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:54
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:73
 - used at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:110

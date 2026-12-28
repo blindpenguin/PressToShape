@@ -2238,6 +2238,45 @@ _(no documentation)_
 - `public void SizeDependentMembers_UnknownSize_Throw(int size)` - _(no documentation)_
 - `public void Hotspot_Arrow_Throws()` - _(no documentation)_
 
+## CutInteractionTests (class)
+
+`public sealed class CutInteractionTests`
+
+Source: `tests/PressToShape.App.Tests/CutInteractionTests.cs:13-193`
+
+_(no documentation)_
+
+**Members**
+
+- `public CutInteractionTests()` - _(no documentation)_
+- `public void Drag_AcrossBothShapes_CutsThemAsOneStep(string tool)` - _(no documentation)_
+- `public void Drag_WithASelection_SelectsThePieces()` - _(no documentation)_
+- `public void Drag_BeforeTheRelease_ShowsTheTrailAndChangesNothing()` - _(no documentation)_
+- `public void Abort_DuringADrag_LeavesNoTrace()` - _(no documentation)_
+- `public void Knife_Straight_KeepsOnlyBothEnds()` - _(no documentation)_
+- `public void Scissors_ClickOnAnOutline_OpensIt()` - _(no documentation)_
+- `public void Drag_OverText_ReportsItOnce()` - _(no documentation)_
+- `public Task Cut_LargeDrawingChangedMeanwhile_IsDropped()` - _(no documentation)_
+- `public void ViewModel_EraserPointer_IsARingOfTheEraserSizeAndTheKeysChangeIt()` - _(no documentation)_
+- `public void EraserEnd_OnAVectorLayer_ErasesAndKeepsTheTool()` - _(no documentation)_
+- `public void EraserEnd_OnASketchLayer_ErasesPixels()` - _(no documentation)_
+- `public void ViewModel_EraserEndHovering_ShowsTheEraserRing()` - _(no documentation)_
+
+## CutPreferencesTests (class)
+
+`public sealed class CutPreferencesTests`
+
+Source: `tests/PressToShape.App.Tests/CutPreferencesTests.cs:7-55`
+
+_(no documentation)_
+
+**Members**
+
+- `public void New_WithoutSettings_HasTheDefaults()` - _(no documentation)_
+- `public void Change_IsKeptForTheNextStart()` - _(no documentation)_
+- `public void EraserWidth_OutOfRange_IsBroughtIn(double set, double expected)` - _(no documentation)_
+- `public void New_WithBrokenSettings_HasTheDefaults()` - _(no documentation)_
+
 ## DefaultAppearanceTests (class)
 
 `public class DefaultAppearanceTests`
@@ -8010,7 +8049,7 @@ _(no documentation)_
 
 `public sealed class SettingsBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsBarViewModelTests.cs:15-265`
+Source: `tests/PressToShape.App.Tests/SettingsBarViewModelTests.cs:15-267`
 
 _(no documentation)_
 
@@ -8369,7 +8408,7 @@ _(no documentation)_
 
 `public class SketchToolColumnTests`
 
-Source: `tests/PressToShape.App.Tests/SketchToolColumnTests.cs:11-107`
+Source: `tests/PressToShape.App.Tests/SketchToolColumnTests.cs:11-105`
 
 _(no documentation)_
 
@@ -9308,7 +9347,7 @@ _(no documentation)_
 
 **Members**
 
-- `public void Groups_AtFirst_AreTheFourGroupsWithTheFavoritesMarked()` - _(no documentation)_
+- `public void Groups_AtFirst_AreTheFiveGroupsWithTheFavoritesMarked()` - _(no documentation)_
 - `public void SearchText_KeepsOnlyMatchingNames_IgnoringCase()` - _(no documentation)_
 - `public void SearchText_WithoutAMatch_SaysSo()` - _(no documentation)_
 - `public void Pick_OutsideEditMode_SelectsTheToolAndCloses()` - _(no documentation)_

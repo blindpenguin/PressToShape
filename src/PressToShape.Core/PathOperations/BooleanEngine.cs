@@ -91,6 +91,18 @@ public static class BooleanEngine
             .ToList();
     }
 
+    /// <summary>The area the outline covers, with its own fill rule.</summary>
+    internal static double Area(Outline outline) => Clipper.Area(Normalized(Flatten(outline, 0, new SourceCurves()), outline.FillRule));
+
+    /// <summary>The area both outlines cover, each with its own fill rule.</summary>
+    internal static double OverlapArea(Outline first, Outline second)
+    {
+        var sources = new SourceCurves();
+        var a = Normalized(Flatten(first, 0, sources), first.FillRule);
+        var b = Normalized(Flatten(second, 1, sources), second.FillRule);
+        return Clipper.Area(Clipper.Intersect(a, b, ClipperFillRule.NonZero, Precision));
+    }
+
     // Every sub-path of the operand as a polygon. An open sub-path is closed by the polygon itself.
     private static PathsD Flatten(Outline outline, int operand, SourceCurves sources)
     {

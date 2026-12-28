@@ -61,7 +61,7 @@ public class TabletToolMenuViewsTests
         Assert.True(menu.TranslatePoint(new Point(0, menu.Bounds.Height), window)!.Value.Y <= bar.TranslatePoint(default, window)!.Value.Y);
         Assert.False(menu.GetVisualDescendants().OfType<TextBox>().Single().IsFocused);
         var entries = menu.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("menuTool")).ToList();
-        Assert.Equal(13, entries.Count);
+        Assert.Equal(16, entries.Count);
         Assert.All(entries, entry => Assert.True(entry.Bounds.Width >= 48 && entry.Bounds.Height >= 48));
 
         Click(window, Center(button, window));

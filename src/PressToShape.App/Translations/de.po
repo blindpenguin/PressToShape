@@ -2538,3 +2538,42 @@ msgstr "PressToShape konnte nicht für .svg-Dateien angeboten werden."
 
 msgid "The offer for .svg files could not be removed."
 msgstr "Das Angebot für .svg-Dateien konnte nicht entfernt werden."
+
+msgid "Knife"
+msgstr "Messer"
+
+msgid "Scissors"
+msgstr "Schere"
+
+msgid "Cut"
+msgstr "Schneiden"
+
+msgid "Erase"
+msgstr "Radieren"
+
+msgid "Knife cut"
+msgstr "Messerschnitt"
+
+msgid "Break path"
+msgstr "Pfad auftrennen"
+
+msgid "These shapes cannot be cut. Nothing was changed."
+msgstr "Diese Formen können nicht geschnitten werden. Es wurde nichts geändert."
+
+msgid "Not cut: {0}."
+msgstr "Nicht geschnitten: {0}."
+
+msgid "text"
+msgstr "Text"
+
+msgid "pictures"
+msgstr "Bilder"
+
+msgid "live shapes"
+msgstr "Live-Formen"
+
+msgid "generators"
+msgstr "Generatoren"
+
+msgid "Straight"
+msgstr "Gerade"

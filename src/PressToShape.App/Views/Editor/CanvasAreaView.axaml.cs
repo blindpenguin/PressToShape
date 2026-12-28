@@ -157,13 +157,13 @@ public partial class CanvasAreaView : UserControl
             var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             var suspendSnap = e.KeyModifiers.HasFlag(KeyModifiers.Control);
             // Quick dabs of the brush are two strokes, not a double click.
-            if (e.ClickCount == 2 && !viewModel.IsStrokeTool)
+            if (e.ClickCount == 2 && !viewModel.IsStrokeTool && !properties.IsEraser)
             {
                 viewModel.DoubleClick(position.X, position.Y, alt, shift, suspendSnap: suspendSnap);
             }
             else
             {
-                viewModel.PointerPressed(position.X, position.Y, alt, shift, InputTypeOf(e.Pointer.Type), suspendSnap, PressureOf(e.Pointer, properties));
+                viewModel.PointerPressed(position.X, position.Y, alt, shift, InputTypeOf(e.Pointer.Type), suspendSnap, PressureOf(e.Pointer, properties), properties.IsEraser);
                 WatchLongPress(viewModel, e.Pointer);
             }
         }
@@ -239,7 +239,7 @@ public partial class CanvasAreaView : UserControl
         {
             // Every recorded position counts for a stroke, also those between two move events.
             viewModel.BrushMoved([.. e.GetIntermediatePoints(Viewport)
-                .Select(point => (point.Position.X, point.Position.Y, PressureOf(e.Pointer, point.Properties)))]);
+                .Select(point => (point.Position.X, point.Position.Y, PressureOf(e.Pointer, point.Properties)))], e.KeyModifiers.HasFlag(KeyModifiers.Shift));
         }
         else if (e.Pointer.Captured == Viewport)
         {
@@ -247,7 +247,8 @@ public partial class CanvasAreaView : UserControl
         }
         else
         {
-            viewModel.PointerHover(position.X, position.Y, e.Pointer.Type == PointerType.Pen ? InputPointerType.Pen : InputPointerType.Mouse);
+            viewModel.PointerHover(position.X, position.Y, e.Pointer.Type == PointerType.Pen ? InputPointerType.Pen : InputPointerType.Mouse,
+                e.GetCurrentPoint(Viewport).Properties.IsEraser);
         }
     }
 

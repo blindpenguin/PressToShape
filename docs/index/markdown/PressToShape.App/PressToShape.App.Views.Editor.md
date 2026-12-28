@@ -448,12 +448,13 @@ The Properties tab. The code-behind only forwards: the number fields (shared wit
 
 - `internal CollapsibleSection TextSection` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection BrushSection` _(generated)_ - _(no documentation)_
+- `internal CollapsibleSection EraserSection` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection SketchSection` _(generated)_ - _(no documentation)_
 - `internal Button SketchSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView SketchPicker` _(generated)_ - _(no documentation)_
 - `internal CollapsibleSection AppearanceSection` _(generated)_ - _(no documentation)_
-- `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
 - `public PropertiesView()` - _(no documentation)_
+- `internal Button FillSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
 - `internal Button StrokeSwatchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_

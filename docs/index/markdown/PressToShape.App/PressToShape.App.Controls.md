@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class BrushStrokeControl : Control`
 
-Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-281`
+Source: `src/PressToShape.App/Controls/BrushStrokeControl.cs:16-337`
 
 The brush stroke being drawn, the ring at the pointer of the Brush and the ends it can carry on, above the drawing. Only this control redraws while the pen moves. The finished pieces of a stroke are turned into geometry once.
 
@@ -17,6 +17,8 @@ The brush stroke being drawn, the ring at the pointer of the Brush and the ends 
 - `public StyledProperty<double> OriginXProperty` - _(no documentation)_
 - `public StyledProperty<double> OriginYProperty` - _(no documentation)_
 - `public StyledProperty<ScreenBrushRing?> RingProperty` - _(no documentation)_
+- `public StyledProperty<CutTrail?> TrailProperty` - _(no documentation)_
+- `public StyledProperty<IBrush?> EraserTrailBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> RingBrushProperty` - _(no documentation)_
 - `public StyledProperty<IBrush?> RingHaloBrushProperty` - _(no documentation)_
 - `public StyledProperty<ScreenBrushEnds?> EndsProperty` - _(no documentation)_
@@ -29,6 +31,8 @@ The brush stroke being drawn, the ring at the pointer of the Brush and the ends 
 - `public double OriginX { get; set; }` - _(no documentation)_
 - `public double OriginY { get; set; }` - _(no documentation)_
 - `public ScreenBrushRing? Ring { get; set; }` - _(no documentation)_
+- `public CutTrail? Trail { get; set; }` - The trail of the eraser or knife.
+- `public IBrush? EraserTrailBrush { get; set; }` - What the eraser is about to remove.
 - `public IBrush? RingBrush { get; set; }` - _(no documentation)_
 - `public IBrush? RingHaloBrush { get; set; }` - The light line around the dark one, so the ring shows on every color.
 - `public ScreenBrushEnds? Ends { get; set; }` - _(no documentation)_

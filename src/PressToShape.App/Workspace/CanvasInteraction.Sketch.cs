@@ -16,9 +16,9 @@ internal sealed partial class CanvasInteraction
     /// <summary>Whether a stroke is being drawn on a sketch layer.</summary>
     public bool IsSketchDragging => _drag == DragType.Sketching;
 
-    private void PressWithSketchTool(double x, double y, double? pressure)
+    private void PressWithSketchTool(double x, double y, double? pressure, bool erase = false)
     {
-        if (_sketch.TryBegin(x, y, pressure))
+        if (_sketch.TryBegin(x, y, pressure, erase))
         {
             BeginDrag(DragType.Sketching, x, y);
             _lastSketchPoint = new(x, y, pressure);

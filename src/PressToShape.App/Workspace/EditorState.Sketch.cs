@@ -15,6 +15,9 @@ internal sealed partial class EditorState
     /// <summary>The color and sizes of the sketch tools. Not the fill or stroke of shapes.</summary>
     public SketchPreferences Sketch { get; }
 
+    /// <summary>The settings of the eraser and the knife.</summary>
+    public CutPreferences Cut { get; }
+
     /// <summary>The pixels of a sketch layer while a stroke is drawn on it, or null.</summary>
     [ObservableProperty] public partial SketchPreview? SketchPreview { get; set; }
 

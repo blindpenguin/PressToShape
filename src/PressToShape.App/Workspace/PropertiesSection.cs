@@ -30,4 +30,7 @@ internal enum PropertiesSection
 
     /// <summary>The color and size of the sketch tools.</summary>
     Sketch = 1024,
+
+    /// <summary>The size of the eraser.</summary>
+    Eraser = 2048,
 }

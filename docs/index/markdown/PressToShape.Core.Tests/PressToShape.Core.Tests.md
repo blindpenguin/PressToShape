@@ -2,6 +2,28 @@
 
 Project: PressToShape.Core.Tests
 
+## AreaCutTests (class)
+
+`public class AreaCutTests`
+
+Source: `tests/PressToShape.Core.Tests/AreaCutTests.cs:10-116`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Cut_EraserAcross_GivesTwoPieces()` - _(no documentation)_
+- `public void Cut_EraserAway_DoesNotReach()` - _(no documentation)_
+- `public void Cut_EraserTap_MakesAHole()` - _(no documentation)_
+- `public void Cut_EraserOverAll_LeavesNothing()` - _(no documentation)_
+- `public void Cut_OnePartOfACompoundPath_KeepsTheOtherWithIt()` - _(no documentation)_
+- `public void Cut_CrumbLeft_IsDropped()` - _(no documentation)_
+- `public void Cut_KnifeAcross_SplitsInTwoWithoutLosingArea()` - _(no documentation)_
+- `public void Cut_KnifeNotAcross_DoesNotReach(double from, double to)` - _(no documentation)_
+- `public void Cut_KnifeThroughOneSideOfARing_OpensIt()` - _(no documentation)_
+- `public void Cut_OpenFilledPath_HasNoOutlineOnTheClosingSide()` - _(no documentation)_
+- `public void Cut_OpenFilledPathWithoutStroke_StaysClosed()` - _(no documentation)_
+
 ## ClipGroupModelTests (class)
 
 `public class ClipGroupModelTests`
@@ -71,6 +93,50 @@ _(no documentation)_
 - `public void Core_References_NoAvaloniaAssembly()` - _(no documentation)_
 - `public void Core_References_NoOtherSolutionProject()` - _(no documentation)_
 - `public void Clipper2_IsUsedOnlyByBooleanEngine()` - _(no documentation)_
+
+## CutOperationsTests (class)
+
+`public class CutOperationsTests`
+
+Source: `tests/PressToShape.Core.Tests/CutOperationsTests.cs:11-160`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_NothingSelected_CutsEverythingReached()` - _(no documentation)_
+- `public void Apply_Selection_CutsOnlyThat()` - _(no documentation)_
+- `public void Apply_HiddenAndLocked_StayAsTheyAre()` - _(no documentation)_
+- `public void Apply_NotReached_KeepsTheInstance()` - _(no documentation)_
+- `public void Apply_CoveredShape_IsRemovedWithItsEmptyGroup()` - _(no documentation)_
+- `public void Apply_MemberOfAGroup_StaysInIt()` - _(no documentation)_
+- `public void Apply_TextAndPicture_AreReportedAndKept()` - _(no documentation)_
+- `public void Apply_RotatedShape_PiecesLieWhereItWas()` - _(no documentation)_
+- `public void Apply_KnifeThroughTheCorners_Splits(double rotation)` - _(no documentation)_
+- `public void Apply_ScissorsOnAnEllipse_OpensItAndKeepsTheFill()` - _(no documentation)_
+- `public void Apply_ScissorsOnAnOpenLine_GiveTwoObjects()` - _(no documentation)_
+- `public void Apply_Scissors_TakeOnlyTheTopmostOutline()` - _(no documentation)_
+- `public void Apply_ScissorsOnALockedOutline_ChangeNothing()` - _(no documentation)_
+
+## CutShapes (class)
+
+`internal static class CutShapes`
+
+Source: `tests/PressToShape.Core.Tests/CutShapes.cs:10-32`
+
+_(no documentation)_
+
+**Members**
+
+- `public Color Black` - _(no documentation)_
+- `public Color Red` - _(no documentation)_
+- `public Appearance Filled { get; }` - _(no documentation)_
+- `public Appearance Outlined { get; }` - _(no documentation)_
+- `public DocumentSubPath Line(bool closed, params (double X, double Y)[] points)` - _(no documentation)_
+- `public DocumentSubPath Square(double x, double y, double size)` - _(no documentation)_
+- `public PathShape Path(Appearance appearance, params DocumentSubPath[] subPaths)` - _(no documentation)_
+- `public double Area(IReadOnlyList<DocumentSubPath> subPaths)` - _(no documentation)_
+- `public double Length(DocumentSubPath subPath)` - _(no documentation)_
 
 ## DocumentHistoryBudgetTests (class)
 
@@ -187,6 +253,18 @@ _(no documentation)_
 - `public void Default_FlatLine_RunsAlongTheLine()` - _(no documentation)_
 - `public void ToFraction_IsTheReverseOfToPoint()` - _(no documentation)_
 
+## GradientRebaseTests (class)
+
+`public class GradientRebaseTests`
+
+Source: `tests/PressToShape.Core.Tests/GradientRebaseTests.cs:9-27`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_OtherBoxWithoutRotation_KeepsTheColors(bool radial)` - _(no documentation)_
+
 ## GradientTransformTests (class)
 
 `public class GradientTransformTests`
@@ -217,6 +295,25 @@ _(no documentation)_
 - `public void WriteThenRead_KeepsTheOpacity(double opacity)` - _(no documentation)_
 - `public void Write_OpaqueLayer_HasNoOpacityEntry()` - _(no documentation)_
 - `public void SvgExport_FadedLayerOnly_GetsAGroupOpacity(double opacity, bool written)` - _(no documentation)_
+
+## LineCutTests (class)
+
+`public class LineCutTests`
+
+Source: `tests/PressToShape.Core.Tests/LineCutTests.cs:9-82`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Cut_EraserAcross_RemovesTheCoveredStretch()` - _(no documentation)_
+- `public void Cut_EraserBeside_DoesNotReach()` - _(no documentation)_
+- `public void Cut_EraserOverAll_LeavesNothing()` - _(no documentation)_
+- `public void Cut_KnifeTwice_GivesThreeLines()` - _(no documentation)_
+- `public void Cut_BreakAtAnEnd_DoesNothing(double x)` - _(no documentation)_
+- `public void Cut_BreakClosed_OpensThere()` - _(no documentation)_
+- `public void Cut_ClosedCutTwice_JoinsOverTheStart()` - _(no documentation)_
+- `public void Cut_VariableWidth_StaysWhereItWas()` - _(no documentation)_
 
 ## MaskCommandRulesTests (class)
 
@@ -356,6 +453,23 @@ _(no documentation)_
 - `public void MergeDown_FadedLowerLayer_FadesItsShapesAndGroupChildren()` - _(no documentation)_
 - `public void MergeVisible_Runs_BecomeOneLayerEachAndKeepTheOrder()` - _(no documentation)_
 - `public void MergeVisible_NoNeighbors_ReturnsTheSameDocument()` - _(no documentation)_
+
+## MirrorCutTests (class)
+
+`public class MirrorCutTests`
+
+Source: `tests/PressToShape.Core.Tests/MirrorCutTests.cs:13-94`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Apply_DragOverTheCopy_CutsTheSourceThere()` - _(no documentation)_
+- `public void Apply_TwoAxes_DragOverTheFarCopy_CutsTheSource()` - _(no documentation)_
+- `public void Apply_KnifeAcrossJoinedHalves_SplitsTheSource()` - _(no documentation)_
+- `public void Apply_MaskNotSelected_IsLeftAlone()` - _(no documentation)_
+- `public void Apply_MaskSelected_IsCutAndStaysOneObject()` - _(no documentation)_
+- `public void Apply_MaskErased_ReleasesTheContent()` - _(no documentation)_
 
 ## ObjectNumberFieldTests (class)
 

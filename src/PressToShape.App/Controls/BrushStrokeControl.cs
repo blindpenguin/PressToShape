@@ -30,6 +30,12 @@ internal sealed class BrushStrokeControl : Control
     public static readonly StyledProperty<ScreenBrushRing?> RingProperty =
         AvaloniaProperty.Register<BrushStrokeControl, ScreenBrushRing?>(nameof(Ring));
 
+    public static readonly StyledProperty<CutTrail?> TrailProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, CutTrail?>(nameof(Trail));
+
+    public static readonly StyledProperty<IBrush?> EraserTrailBrushProperty =
+        AvaloniaProperty.Register<BrushStrokeControl, IBrush?>(nameof(EraserTrailBrush));
+
     public static readonly StyledProperty<IBrush?> RingBrushProperty =
         AvaloniaProperty.Register<BrushStrokeControl, IBrush?>(nameof(RingBrush));
 
@@ -62,7 +68,7 @@ internal sealed class BrushStrokeControl : Control
     {
         AffectsRender<BrushStrokeControl>(
             StrokeProperty, ZoomPercentProperty, OriginXProperty, OriginYProperty, RingProperty, RingBrushProperty, RingHaloBrushProperty,
-            EndsProperty, EndBrushProperty, EndFillBrushProperty, EndSizeProperty);
+            EndsProperty, EndBrushProperty, EndFillBrushProperty, EndSizeProperty, TrailProperty, EraserTrailBrushProperty);
     }
 
     public BrushStrokeControl()
@@ -98,6 +104,20 @@ internal sealed class BrushStrokeControl : Control
     {
         get => GetValue(RingProperty);
         set => SetValue(RingProperty, value);
+    }
+
+    /// <summary>The trail of the eraser or knife.</summary>
+    public CutTrail? Trail
+    {
+        get => GetValue(TrailProperty);
+        set => SetValue(TrailProperty, value);
+    }
+
+    /// <summary>What the eraser is about to remove.</summary>
+    public IBrush? EraserTrailBrush
+    {
+        get => GetValue(EraserTrailBrushProperty);
+        set => SetValue(EraserTrailBrushProperty, value);
     }
 
     public IBrush? RingBrush
@@ -154,6 +174,7 @@ internal sealed class BrushStrokeControl : Control
     public override void Render(DrawingContext context)
     {
         DrawStroke(context);
+        DrawTrail(context);
         DrawEnds(context);
         DrawRing(context);
     }
@@ -245,6 +266,41 @@ internal sealed class BrushStrokeControl : Control
         }
 
         return copies;
+    }
+
+    // The eraser shows the area it covers, the knife a thin line with the colors of the ring.
+    private void DrawTrail(DrawingContext context)
+    {
+        if (Trail is not { Points.Count: > 0 } trail)
+        {
+            return;
+        }
+
+        var scale = ZoomPercent / 100;
+        Point OnScreen((double X, double Y) point) => new(OriginX + (point.X * scale), OriginY + (point.Y * scale));
+        var geometry = new StreamGeometry();
+        using (var path = geometry.Open())
+        {
+            path.BeginFigure(OnScreen(trail.Points[0]), isFilled: false);
+
+            // A tap has one point; the line back to it gives the round tip.
+            foreach (var point in trail.Points.Count == 1 ? trail.Points : trail.Points.Skip(1))
+            {
+                path.LineTo(OnScreen(point));
+            }
+
+            path.EndFigure(isClosed: false);
+        }
+
+        if (trail.Width > 0)
+        {
+            context.DrawGeometry(null, new Pen(EraserTrailBrush, trail.Width * scale, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), geometry);
+        }
+        else if (RingBrush is { } brush && RingHaloBrush is { } halo)
+        {
+            context.DrawGeometry(null, new Pen(halo, RingThickness * 3), geometry);
+            context.DrawGeometry(null, new Pen(brush, RingThickness), geometry);
+        }
     }
 
     private void DrawEnds(DrawingContext context)

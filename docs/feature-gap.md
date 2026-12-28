@@ -19,7 +19,7 @@ All MVP features are built; the tablet still has open device checks.
 
 | Area | ✅ | 🟡 | ❌ | Still open |
 |---|:---:|:---:|:---:|---|
-| [Drawing tools](#1-drawing-tools) | 7 |  | 2 | Arc, pie and polygon (n sides); Eraser, knife / scissors |
+| [Drawing tools](#1-drawing-tools) | 8 |  | 1 | Arc, pie and polygon (n sides) |
 | [Selection and editing](#2-selection-and-editing) | 10 | 1 | 7 | Node types (corner, smooth, symmetric) with Direct Select; Rounded corners on paths (corner radius at a node); Skew / shear; Scale and rotate around a chosen origin; Select same fill or stroke, select by type; Lasso select; Transform again; Push tool (model a shape by pushing its outline) |
 | [Appearance](#3-appearance) | 7 |  | 7 | Stroke alignment; Patterns, mesh gradients; Blend modes; Effects: blur, drop shadow, filters; Multiple fills and strokes per object; Markers (arrowheads); Style presets |
 | [Layers and organization](#4-layers-and-organization) | 8 |  | 1 | Symbols and reusable assets |
@@ -27,7 +27,7 @@ All MVP features are built; the tablet still has open device checks.
 | [Path operations](#6-path-operations) | 8 |  | 3 | Offset path, inset and outset; Path effects, trace bitmap; Blend and envelope distort |
 | [Text](#7-text) | 4 |  | 1 | Text on a path |
 | [History and files](#8-history-and-files) | 13 | 1 | 1 | Double-click registration on Windows; Export of a selection or area |
-| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 6 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
+| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 6 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions; On-screen modifier keys (shift, ctrl) |
 | [Standards and interoperability](#10-standards-and-interoperability) | 1 | 1 |  | Accessibility (keyboard navigation, screen reader names) |
 
 ## The base
@@ -46,7 +46,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ✅ | Rounded corners on rectangles | Unplanned | Four radii per rectangle, set in the Properties panel or by radius handles, saved, exported to SVG |
 | ✅ | Text | After MVP | Point text (click) and area text (drag a box), typed on the canvas, see section 7 |
 | ❌ | Arc, pie and polygon (n sides) | Unplanned |  |
-| ❌ | Eraser, knife / scissors | Unplanned |  |
+| ✅ | Eraser, knife, scissors | Unplanned | On vector layers: the eraser removes area, the knife splits, the scissors break an outline |
 | ✅ | Sketch layer: pixel drawing inside the app, to trace with paths and shapes | After MVP | Pencil, eraser, color fill, lasso, pictures and a reference image on their own layer |
 | 🚫 | Star | Out of scope | Not planned, the tool was removed |
 | 🚫 | Spiral | Out of scope | Not planned, the tool was removed |
@@ -185,7 +185,7 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ❌ | Pinch to resize the selected objects (quality of life) | Unplanned | A pinch only zooms the canvas. Wanted: with objects selected, a pinch can also resize them. How it is told apart from zooming is still to be decided |
 | ❌ | Pen tilt | Unplanned |  |
 | ❌ | Customizable ring slots | Unplanned | The settings dialog now exists, it has no ring page yet |
-| ❌ | Other stylus-button actions, eraser end | Unplanned |  |
+| ❌ | Other stylus-button actions | Unplanned | The eraser end erases (not checked with such a pen yet) |
 | ❌ | On-screen modifier keys (shift, ctrl) | Unplanned |  |
 | 💤 | Palm rejection | Unplanned | Shelved, see [palm-detection.md](palm-detection.md) |
 | ❌ | Left-handed mode | Unplanned | The tool column and the settings column at the right, the panels at the left. To be looked at later (the owner, 2026-12-28) |

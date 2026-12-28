@@ -93,6 +93,8 @@
                                          OriginX="{Binding OriginX}"
                                          OriginY="{Binding OriginY}"
                                          Ring="{Binding BrushRing}"
+                                         Trail="{Binding CutTrail}"
+                                         EraserTrailBrush="{DynamicResource EraserTrailBrush}"
                                          RingBrush="{DynamicResource BrushCursorBrush}"
                                          RingHaloBrush="{DynamicResource BrushCursorHaloBrush}"
                                          Ends="{Binding BrushEnds}"

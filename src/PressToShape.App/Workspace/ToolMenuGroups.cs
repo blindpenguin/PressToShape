@@ -13,6 +13,7 @@ internal static class ToolMenuGroups
     [
         new(N("Select"), [Tool.Select, Tool.DirectSelect]),
         new(N("Draw"), [Tool.Pen, Tool.Brush, Tool.Node, Tool.Width]),
+        new(N("Cut"), [Tool.Eraser, Tool.Knife, Tool.Scissors]),
         new(N("Shapes and text"), [Tool.Rectangle, Tool.Ellipse, Tool.Text]),
         new(N("Color and view"), [Tool.Eyedropper, Tool.Gradient, Tool.Hand, Tool.Zoom]),
     ];

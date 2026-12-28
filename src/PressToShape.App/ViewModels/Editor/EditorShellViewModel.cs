@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
@@ -6,6 +7,7 @@ using PressToShape.App.Localization;
 using PressToShape.App.Services;
 using PressToShape.App.Settings;
 using PressToShape.App.Workspace;
+using PressToShape.Core.Cutting;
 using PressToShape.Core.Documents;
 using PressToShape.Core.PathOperations;
 using PressToShape.Core.Shapes;
@@ -50,7 +52,7 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         TextMeasurer = services.TextMeasurer ?? new AvaloniaTextMeasurer();
         TextOutliner = services.TextOutliner ?? new AvaloniaTextOutliner();
         _showRulersByDefault = showRulersByDefault;
-        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings), new PenPreferences(services.Settings), new SketchPreferences(services.Settings));
+        State = new EditorState(PaletteLibrary.ForNewDrawing(Document.Create(localizer.T("Layer 1")), services.Palettes, localizer), new SnapPreferences(services.Settings, showRulersByDefault), new AlignPreferences(services.Settings), new BrushPreferences(services.Settings), new PenPreferences(services.Settings), new SketchPreferences(services.Settings), new CutPreferences(services.Settings));
         _session = new DocumentSession(State);
         Recent = new RecentFiles(services.Settings, services.RemembersRecentFiles);
         // Canvas is not null when this runs: it is created below, and nothing asks about unsaved changes before the constructor is done.
@@ -215,11 +217,22 @@ internal abstract partial class EditorShellViewModel : ViewModelBase
         State.Clipboard.Changed += OnObjectsCopied;
         State.FillFailed += (_, _) => _ = services.Messages.ShowErrorAsync(localizer.T("There is not enough memory to fill this area."));
         State.ShapesRefused += (_, _) => _ = services.Messages.ShowErrorAsync(localizer.T("A sketch layer holds no shapes. Select another layer first."));
+        State.CutFailed += (_, _) => _ = services.Messages.ShowErrorAsync(localizer.T("These shapes cannot be cut. Nothing was changed."));
+        State.CutSkipped += (_, types) => _ = services.Messages.ShowErrorAsync(
+            string.Format(localizer.Culture, localizer.T("Not cut: {0}."), string.Join(", ", types.Select(type => localizer.T(NameOf(type))))));
         State.ReferenceRequested += (_, _) => _ = LoadReferenceAsync();
         localizer.LanguageChanged += (_, _) => NotifyDocumentNameChanged();
     }
 
     public EditorState State { get; }
+
+    private static string NameOf(CutSkippedType type) => type switch
+    {
+        CutSkippedType.Text => Localizer.N("text"),
+        CutSkippedType.Picture => Localizer.N("pictures"),
+        CutSkippedType.LiveShape => Localizer.N("live shapes"),
+        _ => Localizer.N("generators"),
+    };
 
     /// <summary>Measures texts. The canvas and the SVG export use it, so they all lay a text out the same way.</summary>
     internal ITextMeasurer TextMeasurer { get; }

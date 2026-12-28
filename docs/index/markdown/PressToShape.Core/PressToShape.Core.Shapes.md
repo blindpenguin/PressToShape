@@ -1198,7 +1198,7 @@ Describes a recorded or computed width along a line with few width points.
 
 `internal static class WidthRemap`
 
-Source: `src/PressToShape.Core/Shapes/WidthRemap.cs:10-108`
+Source: `src/PressToShape.Core/Shapes/WidthRemap.cs:10-134`
 
 Moves the width points of a sub-path to their new positions when its segments change.
 
@@ -1208,6 +1208,7 @@ Moves the width points of a sub-path to their new positions when its segments ch
 - `public ImmutableArray<WidthPoint> Reversed(ImmutableArray<WidthPoint> widths, int segmentCount, bool isClosed)` - The points of a sub-path that now runs the other way. A closed sub-path keeps its first node.
 - `public ImmutableArray<WidthPoint> Inserted(ImmutableArray<WidthPoint> widths, int segment, double share)` - The points after a node was added on a segment, at the given share of the segment's length.
 - `public ImmutableArray<WidthPoint> Removed(DocumentSubPath before, IReadOnlyList<int> kept)` - The points after nodes were removed. A segment that joins several old ones gives each point the share of the joined lengths that lies before it. Points on the cut off ends of an open sub-path are dropped.
+- `public ImmutableArray<WidthPoint> Slice(ImmutableArray<WidthPoint> widths, ArcLengths before, bool isClosed, double from, double to, ArcLengths after)` - The points of the open line cut out between two lengths, with the width the line had at both ends.
 
 ## WidthSharing (class)
 

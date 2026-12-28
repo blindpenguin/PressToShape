@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.PlacementBarView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.PlacementBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:118 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:118)
+- `T:PressToShape.App.ViewModels.Editor.PlacementBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:120 (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:120)
 - `T:PressToShape.App.ViewModels.Editor.PlacementBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/PlacementBarView.axaml:1)
 
 ## Bindings

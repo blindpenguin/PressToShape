@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-737` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-745` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -103,6 +103,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsAlignExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsAlignExpanded" generated properties.
 - `public PropertyChangedEventArgs IsQuickActionsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsQuickActionsExpanded" generated properties.
 - `public PropertyChangedEventArgs IsPathOperationsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPathOperationsExpanded" generated properties.
+- `public PropertyChangedEventArgs IsEraserExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsEraserExpanded" generated properties.
 - `public PropertyChangedEventArgs IsNodeExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsNodeExpanded" generated properties.
 - `public PropertyChangedEventArgs IsSketchExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsSketchExpanded" generated properties.
 - `public PropertyChangedEventArgs IsTextExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsTextExpanded" generated properties.
@@ -175,6 +176,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs PanX` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "PanX" generated properties.
 - `public PropertyChangedEventArgs PanY` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "PanY" generated properties.
 - `public PropertyChangedEventArgs EditedCopy` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "EditedCopy" generated properties.
+- `public PropertyChangedEventArgs CutTrail` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CutTrail" generated properties.
 - `public PropertyChangedEventArgs GradientSlot` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "GradientSlot" generated properties.
 - `public PropertyChangedEventArgs SelectedStop` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "SelectedStop" generated properties.
 - `public PropertyChangedEventArgs StopShapeId` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "StopShapeId" generated properties.
@@ -197,7 +199,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-737` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-745` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -294,6 +296,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsAlignExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsAlignExpanded" generated properties.
 - `public PropertyChangingEventArgs IsQuickActionsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsQuickActionsExpanded" generated properties.
 - `public PropertyChangingEventArgs IsPathOperationsExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPathOperationsExpanded" generated properties.
+- `public PropertyChangingEventArgs IsEraserExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsEraserExpanded" generated properties.
 - `public PropertyChangingEventArgs IsNodeExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsNodeExpanded" generated properties.
 - `public PropertyChangingEventArgs IsSketchExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsSketchExpanded" generated properties.
 - `public PropertyChangingEventArgs IsTextExpanded` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsTextExpanded" generated properties.
@@ -366,6 +369,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs PanX` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "PanX" generated properties.
 - `public PropertyChangingEventArgs PanY` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "PanY" generated properties.
 - `public PropertyChangingEventArgs EditedCopy` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "EditedCopy" generated properties.
+- `public PropertyChangingEventArgs CutTrail` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CutTrail" generated properties.
 - `public PropertyChangingEventArgs GradientSlot` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "GradientSlot" generated properties.
 - `public PropertyChangingEventArgs SelectedStop` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "SelectedStop" generated properties.
 - `public PropertyChangingEventArgs StopShapeId` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "StopShapeId" generated properties.
