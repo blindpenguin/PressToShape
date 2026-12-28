@@ -75,9 +75,13 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     // How far the left edge of the canvas area has moved since the last width.
     private double _leftShift;
+    private double _topShift;
 
     /// <summary>Says that the left edge of the canvas area moved this far to the right, before its new width arrives.</summary>
     public void ExpectLeftShift(double shift) => _leftShift += shift;
+
+    /// <summary>Says that the top edge of the canvas area moved this far down, before its new height arrives.</summary>
+    public void ExpectTopShift(double shift) => _topShift += shift;
 
     /// <summary>
     /// Whether the Alt key is held. Set by the view from key events, and by the pointer methods from their <c>alt</c> argument. With
@@ -948,7 +952,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     partial void OnViewportHeightChanged(double value)
     {
-        _state.SetViewport(ViewportWidth, value);
+        var shift = _topShift;
+        _topShift = 0;
+        _state.SetViewport(ViewportWidth, value, topShift: shift);
         KeepEditedTextVisible();
         OnPropertyChanged(nameof(OriginY));
         NotifyOverlayChanged();

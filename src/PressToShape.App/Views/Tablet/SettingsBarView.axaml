@@ -8,8 +8,8 @@
              xmlns:materialIcons="using:Material.Icons.Avalonia"
              xmlns:controls="using:PressToShape.App.Controls"
              controls:TextEditorControl.KeepsEditing="True"
-             x:Class="PressToShape.App.Views.Tablet.SideBarView"
-             x:DataType="vm:SideBarViewModel"
+             x:Class="PressToShape.App.Views.Tablet.SettingsBarView"
+             x:DataType="vm:SettingsBarViewModel"
              IsVisible="{Binding IsVisible, FallbackValue=False}"
              IsEnabled="{Binding IsEnabled, FallbackValue=True}">
 
@@ -21,31 +21,31 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border Classes="sideBar">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
-        <StackPanel x:Name="Items" Spacing="4">
+    <Border Classes="settingsBar">
+        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="Items" Orientation="Horizontal" Spacing="4">
             <!-- Node -->
-            <StackPanel Spacing="4" IsVisible="{Binding ShowNode}">
-                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsCorner}" Command="{Binding MakeCornerCommand}" ToolTip.Tip="{loc:T 'Corner'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Corner'}">
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowNode}">
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsCorner}" Command="{Binding MakeCornerCommand}" ToolTip.Tip="{loc:T 'Corner'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Corner'}">
                     <PathIcon Data="{StaticResource CornerNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
-                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSmooth}" Command="{Binding MakeSmoothCommand}" ToolTip.Tip="{loc:T 'Smooth'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Smooth'}">
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSmooth}" Command="{Binding MakeSmoothCommand}" ToolTip.Tip="{loc:T 'Smooth'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Smooth'}">
                     <PathIcon Data="{StaticResource SmoothNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
-                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSymmetric}" Command="{Binding MakeSymmetricCommand}" ToolTip.Tip="{loc:T 'Symmetric'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Symmetric'}">
+                <Button Classes="choice" Focusable="False" Classes.selected="{Binding IsSymmetric}" Command="{Binding MakeSymmetricCommand}" ToolTip.Tip="{loc:T 'Symmetric'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Symmetric'}">
                     <PathIcon Data="{StaticResource SymmetricNodeIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
                 <Border Classes="barSeparator" />
-                <Button Classes="choice" Focusable="False" Command="{Binding StraightenCommand}" ToolTip.Tip="{loc:T 'Straight segment'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Straight segment'}">
+                <Button Classes="choice" Focusable="False" Command="{Binding StraightenCommand}" ToolTip.Tip="{loc:T 'Straight segment'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Straight segment'}">
                     <PathIcon Data="{StaticResource StraightSegmentIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
-                <Button Classes="choice" Focusable="False" Command="{Binding CurveCommand}" ToolTip.Tip="{loc:T 'Curved segment'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Curved segment'}">
+                <Button Classes="choice" Focusable="False" Command="{Binding CurveCommand}" ToolTip.Tip="{loc:T 'Curved segment'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Curved segment'}">
                     <PathIcon Data="{StaticResource CurvedSegmentIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
-                <Button Classes="choice" Focusable="False" IsEnabled="{Binding CanMerge}" ToolTip.Tip="{loc:T 'Merge'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Merge'}">
+                <Button Classes="choice" Focusable="False" IsEnabled="{Binding CanMerge}" ToolTip.Tip="{loc:T 'Merge'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Merge'}">
                     <PathIcon Data="{StaticResource MergeNodesIcon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                     <Button.Flyout>
-                        <Flyout Placement="Right">
+                        <Flyout Placement="Bottom">
                             <StackPanel Spacing="4">
                                 <Button Classes="choice" Focusable="False" HorizontalAlignment="Stretch" Command="{Binding MergeAtFirstCommand}" Click="OnMergeChosen"
                                         Content="{loc:T 'At first'}" AutomationProperties.Name="{loc:T 'Merge at the node picked first'}" />
@@ -57,53 +57,53 @@
                         </Flyout>
                     </Button.Flyout>
                 </Button>
-                <Button Classes="choice" Focusable="False" Command="{Binding DeleteNodesCommand}" ToolTip.Tip="{loc:T 'Delete'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Delete'}">
+                <Button Classes="choice" Focusable="False" Command="{Binding DeleteNodesCommand}" ToolTip.Tip="{loc:T 'Delete'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Delete'}">
                     <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </Button>
             </StackPanel>
 
             <!-- Brush -->
-            <StackPanel Spacing="4" IsVisible="{Binding ShowBrush}">
-            <tablet:BarNumberView DataContext="{Binding BrushWidth}" Tag="{loc:T 'Width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowBrush}" />
-            <tablet:BarNumberView DataContext="{Binding Smoothing}" Tag="{loc:T 'Smoothing'}" Icon="SineWave" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowBrush}">
+            <tablet:BarNumberView DataContext="{Binding BrushWidth}" Tag="{loc:T 'Width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowBrush}" />
+            <tablet:BarNumberView DataContext="{Binding Smoothing}" Tag="{loc:T 'Smoothing'}" Icon="SineWave" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowBrush}" />
             </StackPanel>
 
             <!-- Text -->
-            <StackPanel Spacing="4" IsVisible="{Binding ShowText}">
-            <tablet:BarNumberView DataContext="{Binding FontSize}" Tag="{loc:T 'Font size'}" Icon="FormatSize" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowText}" />
-                <StackPanel Spacing="4" DataContext="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowText}">
+            <tablet:BarNumberView DataContext="{Binding FontSize}" Tag="{loc:T 'Font size'}" Icon="FormatSize" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowText}" />
+                <StackPanel Orientation="Horizontal" Spacing="4" DataContext="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
                 <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsBold}"
-                              ToolTip.Tip="{loc:T 'Bold'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Bold'}">
+                              ToolTip.Tip="{loc:T 'Bold'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Bold'}">
                     <materialIcons:MaterialIcon Kind="FormatBold" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </ToggleButton>
                 <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsItalic}"
-                              ToolTip.Tip="{loc:T 'Italic'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Italic'}">
+                              ToolTip.Tip="{loc:T 'Italic'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Italic'}">
                     <materialIcons:MaterialIcon Kind="FormatItalic" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </ToggleButton>
                 <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedLeft, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Left}"
-                              ToolTip.Tip="{loc:T 'Align Left'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Align Left'}">
+                              ToolTip.Tip="{loc:T 'Align Left'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Align Left'}">
                     <materialIcons:MaterialIcon Kind="FormatAlignLeft" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </ToggleButton>
                 <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedCenter, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Center}"
-                              ToolTip.Tip="{loc:T 'Align Center'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Align Center'}">
+                              ToolTip.Tip="{loc:T 'Align Center'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Align Center'}">
                     <materialIcons:MaterialIcon Kind="FormatAlignCenter" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </ToggleButton>
                 <ToggleButton Classes="tool" Focusable="False" IsChecked="{Binding IsAlignedRight, Mode=OneWay}" Command="{Binding SetTextAlignmentCommand}" CommandParameter="{x:Static coreShapes:TextAlignType.Right}"
-                              ToolTip.Tip="{loc:T 'Align Right'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Align Right'}">
+                              ToolTip.Tip="{loc:T 'Align Right'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'Align Right'}">
                     <materialIcons:MaterialIcon Kind="FormatAlignRight" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
                 </ToggleButton>
                 </StackPanel>
             </StackPanel>
 
-            <StackPanel Spacing="4" IsVisible="{Binding ShowSketch}">
+            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowSketch}">
                 <tablet:BarNumberView DataContext="{Binding SketchSize}" Tag="{loc:T 'Width'}" Icon="FormatLineWeight"
-                                      IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).Properties.ShowSketchSize}" />
+                                      IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).Properties.ShowSketchSize}" />
             </StackPanel>
 
-            <tablet:BarNumberView DataContext="{Binding StrokeWidth}" Tag="{loc:T 'Stroke width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowStrokeWidth}" />
-            <tablet:BarNumberView DataContext="{Binding Opacity}" Tag="{loc:T 'Opacity'}" Icon="Opacity" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowOpacity}" />
+            <tablet:BarNumberView DataContext="{Binding StrokeWidth}" Tag="{loc:T 'Stroke width'}" Icon="FormatLineWeight" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeWidth}" />
+            <tablet:BarNumberView DataContext="{Binding Opacity}" Tag="{loc:T 'Opacity'}" Icon="Opacity" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowOpacity}" />
 
-            <Button Classes="choice" Focusable="False" Command="{Binding MoreCommand}" ToolTip.Tip="{loc:T 'More'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'More'}">
+            <Button Classes="choice" Focusable="False" Command="{Binding MoreCommand}" ToolTip.Tip="{loc:T 'More'}" ToolTip.Placement="Bottom" AutomationProperties.Name="{loc:T 'More'}">
                 <materialIcons:MaterialIcon Kind="DotsHorizontal" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
             </Button>
         </StackPanel>

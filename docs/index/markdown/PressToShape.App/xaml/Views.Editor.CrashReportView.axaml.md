@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.CrashReportView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.CrashReportViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:81 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:81)
+- `T:PressToShape.App.ViewModels.Editor.CrashReportViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:89 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:89)
 - `T:PressToShape.App.ViewModels.Editor.CrashReportViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/CrashReportView.axaml:1)
 
 ## Bindings

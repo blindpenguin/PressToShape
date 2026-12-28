@@ -21,7 +21,7 @@ using Xunit;
 namespace PressToShape.App.Tests;
 
 [Collection(HeadlessUi.CollectionName)]
-public sealed class SideBarViewTests
+public sealed class SettingsBarViewTests
 {
     private static (TabletShellViewModel Shell, TabletShellView View, Window Window) Open()
     {
@@ -40,14 +40,16 @@ public sealed class SideBarViewTests
         return (shell, view, window);
     }
 
-    private static SideBarView Bar(TabletShellView view) => view.GetVisualDescendants().OfType<SideBarView>().Single();
+    private static SettingsBarView Bar(TabletShellView view) => view.GetVisualDescendants().OfType<SettingsBarView>().Single();
 
     [Fact]
-    public void Column_AppearingAndGoing_TakesWidthFromTheCanvasAndKeepsTheArtboardInPlace() => HeadlessUi.Run(() =>
+    public void Bar_AppearingAndGoing_TakesHeightFromTheCanvasAndKeepsTheArtboardInPlace() => HeadlessUi.Run(() =>
     {
         var (shell, view, window) = Open();
         var viewport = view.GetVisualDescendants().OfType<CanvasAreaView>().Single().FindControl<Control>("Viewport")!;
-        (double Width, double Artboard) Measure() => (viewport.Bounds.Width, viewport.TranslatePoint(new Point(shell.Canvas.OriginX, 0), window)!.Value.X);
+        shell.State.ActiveTool = Tool.Select;
+        Dispatcher.UIThread.RunJobs();
+        (double Height, double Artboard) Measure() => (viewport.Bounds.Height, viewport.TranslatePoint(new Point(0, shell.Canvas.OriginY), window)!.Value.Y);
         var without = Measure();
 
         shell.State.ActiveTool = Tool.Brush;
@@ -57,10 +59,35 @@ public sealed class SideBarViewTests
         Dispatcher.UIThread.RunJobs();
         var again = Measure();
 
-        Assert.Equal(without.Width - 64, with.Width, 3);
-        Assert.Equal(without.Width, again.Width, 3);
+        Assert.True(with.Height < without.Height);
+        Assert.Equal(without.Height, again.Height, 3);
         Assert.Equal(without.Artboard, with.Artboard, 3);
         Assert.Equal(without.Artboard, again.Artboard, 3);
+        window.Close();
+    });
+
+    [Fact]
+    public void Bar_IsUnderTheAppBarRightOfTheColumns_WithItsSettingsFromTheLeft() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+
+        shell.State.ActiveTool = Tool.Brush;
+        Dispatcher.UIThread.RunJobs();
+
+        var bar = Bar(view);
+        var appBar = view.GetVisualDescendants().OfType<TabletToolbarView>().Single();
+        var numbers = bar.GetVisualDescendants().OfType<BarNumberView>().Where(number => number.IsEffectivelyVisible)
+            .Select(number => number.TranslatePoint(new Point(0, 0), window)!.Value).ToList();
+        Assert.Equal(appBar.Bounds.Height, bar.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
+        var column = view.GetVisualDescendants().OfType<TabletToolColumnView>().Single();
+        Assert.Equal(appBar.Bounds.Height, column.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
+        var variants = view.GetVisualDescendants().OfType<ToolVariantsView>().Single();
+        var left = column.Bounds.Width + variants.Bounds.Width;
+        Assert.Equal(appBar.Bounds.Height, variants.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
+        Assert.Equal(left, bar.TranslatePoint(new Point(0, 0), window)!.Value.X, 0.5);
+        Assert.Equal(window.Bounds.Width - left, bar.Bounds.Width, 0.5);
+        Assert.Equal(numbers[0].Y, numbers[1].Y, 0.5);
+        Assert.True(numbers[0].X < left + 20);
         window.Close();
     });
 
@@ -114,7 +141,7 @@ public sealed class SideBarViewTests
         shell.State.ActiveTool = Tool.Brush;
         Dispatcher.UIThread.RunJobs();
 
-        shell.SideBar.MoreCommand.Execute(null);
+        shell.SettingsBar.MoreCommand.Execute(null);
         Dispatcher.UIThread.RunJobs();
 
         Assert.True(shell.Panel.IsOpen);

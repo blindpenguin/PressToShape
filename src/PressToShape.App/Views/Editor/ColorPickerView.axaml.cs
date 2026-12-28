@@ -33,7 +33,7 @@ public partial class ColorPickerView : UserControl
     /// <summary>Whether the picker edits the stroke. Otherwise it edits the fill.</summary>
     public bool IsStroke { get; set; }
 
-    /// <summary>Whether the picker edits the color of the Brush, which the side bar offers.</summary>
+    /// <summary>Whether the picker edits the color of the Brush, which the settings bar offers.</summary>
     public bool IsBrush { get; set; }
 
     /// <summary>Whether the picker edits the color of the sketch tools, which cannot be none.</summary>

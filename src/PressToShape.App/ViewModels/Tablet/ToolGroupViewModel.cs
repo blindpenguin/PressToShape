@@ -12,8 +12,8 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool; a long press, or a tap while the group is
-/// active, opens a flyout with all the tools of the group. The active tool of <see cref="EditorState"/> stays the only truth: this view model only remembers which member
+/// One icon of the tablet tool column. It shows the current tool of its group, and a tap uses that tool. The other tools of the group are
+/// chosen in the variants column. The active tool of <see cref="EditorState"/> stays the only truth: this view model only remembers which member
 /// of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
 /// </summary>
 internal sealed partial class ToolGroupViewModel : LocalizedViewModel
@@ -22,7 +22,7 @@ internal sealed partial class ToolGroupViewModel : LocalizedViewModel
     private readonly ToolboxViewModel _toolbox;
 
     /// <param name="definition">The tools of the group.</param>
-    /// <param name="toolbox">Owns the item of each tool, which the flyout shows, and the command that selects a tool.</param>
+    /// <param name="toolbox">Owns the item of each tool, which the variants column shows, and the command that selects a tool.</param>
     /// <param name="state">The editor state with the active tool.</param>
     /// <param name="localizer">The translator.</param>
     public ToolGroupViewModel(ToolGroupDefinition definition, ToolboxViewModel toolbox, EditorState state, ILocalizer localizer)
@@ -41,10 +41,10 @@ internal sealed partial class ToolGroupViewModel : LocalizedViewModel
         _state.PropertyChanged += OnStateChanged;
     }
 
-    /// <summary>The tools of the group, in order. The flyout lists them.</summary>
+    /// <summary>The tools of the group, in order. The variants column lists them.</summary>
     public IReadOnlyList<ToolItemViewModel> Members { get; }
 
-    /// <summary>Whether the group has more than one tool, so it shows a mark and has a flyout.</summary>
+    /// <summary>Whether the group has more than one tool, so it shows a mark and has variants.</summary>
     public bool IsGroup { get; }
 
     /// <summary>The tool a tap uses: the last one chosen in this group.</summary>
@@ -53,9 +53,6 @@ internal sealed partial class ToolGroupViewModel : LocalizedViewModel
     /// <summary>Whether the active tool belongs to this group.</summary>
     [ObservableProperty] public partial bool IsActive { get; set; }
 
-    /// <summary>Whether the flyout is open. The view keeps it in step with its popup.</summary>
-    [ObservableProperty] public partial bool IsFlyoutOpen { get; set; }
-
     /// <summary>The translated name of the current tool. It is also the accessible name of the icon.</summary>
     public string Name => Current.Name;
 
@@ -63,37 +60,9 @@ internal sealed partial class ToolGroupViewModel : LocalizedViewModel
 
     public MaterialIconKind Icon => Current.Icon;
 
-    /// <summary>A tap: the current tool becomes the active tool. If it is already, the tap opens the flyout to choose another one.</summary>
+    /// <summary>A tap: the current tool becomes the active tool.</summary>
     [RelayCommand]
-    private void SelectCurrent()
-    {
-        if (IsActive)
-        {
-            OpenFlyout();
-            return;
-        }
-
-        _toolbox.SelectToolCommand.Execute(Current.Definition.Tool);
-    }
-
-    /// <summary>A long press: opens the flyout. A group of one tool has none.</summary>
-    [RelayCommand]
-    private void OpenFlyout()
-    {
-        if (IsGroup)
-        {
-            IsFlyoutOpen = true;
-        }
-    }
-
-    /// <summary>A tool was chosen in the flyout: it becomes the active tool and the flyout closes.</summary>
-    [RelayCommand]
-    private void SelectMember(ToolItemViewModel member)
-    {
-        ArgumentNullException.ThrowIfNull(member);
-        _toolbox.SelectToolCommand.Execute(member.Definition.Tool);
-        IsFlyoutOpen = false;
-    }
+    private void SelectCurrent() => _toolbox.SelectToolCommand.Execute(Current.Definition.Tool);
 
     private ToolItemViewModel? ActiveMember() => Members.FirstOrDefault(item => item.Definition.Tool == _state.ActiveTool);
 

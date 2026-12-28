@@ -36,29 +36,6 @@ public class ToolGroupViewModelTests
         Assert.Equal(Tool.Node, group.Current.Definition.Tool);
     }
 
-    [Fact]
-    public void SelectCurrent_OnTheActiveGroup_OpensTheFlyout()
-    {
-        var (group, shell) = Make(Tool.Rectangle);
-        group.SelectCurrentCommand.Execute(null);
-        Assert.False(group.IsFlyoutOpen);
-
-        group.SelectCurrentCommand.Execute(null);
-
-        Assert.True(group.IsFlyoutOpen);
-        Assert.Equal(Tool.Rectangle, shell.State.ActiveTool);
-    }
-
-    [Fact]
-    public void SelectCurrent_OnAnActiveSingleTool_OpensNoFlyout()
-    {
-        var (group, _) = Make(Tool.Text);
-        group.SelectCurrentCommand.Execute(null);
-
-        group.SelectCurrentCommand.Execute(null);
-
-        Assert.False(group.IsFlyoutOpen);
-    }
 
     [Fact]
     public void SelectCurrent_MakesTheCurrentToolActive()
@@ -71,31 +48,7 @@ public class ToolGroupViewModelTests
         Assert.True(group.IsActive);
     }
 
-    [Fact]
-    public void SelectMember_SetsTheActiveToolMakesItCurrentAndClosesTheFlyout()
-    {
-        var (group, shell) = Make(Tool.Rectangle);
-        group.OpenFlyoutCommand.Execute(null);
 
-        group.SelectMemberCommand.Execute(group.Members[1]);
-
-        Assert.Equal(Tool.Ellipse, shell.State.ActiveTool);
-        Assert.Equal(Tool.Ellipse, group.Current.Definition.Tool);
-        Assert.False(group.IsFlyoutOpen);
-        Assert.Equal("Ellipse", group.Name);
-    }
-
-    [Fact]
-    public void SelectCurrent_AfterAChoiceInTheFlyout_UsesThatTool()
-    {
-        var (group, shell) = Make(Tool.Rectangle);
-        group.SelectMemberCommand.Execute(group.Members[1]);
-        shell.State.ActiveTool = Tool.Hand;
-
-        group.SelectCurrentCommand.Execute(null);
-
-        Assert.Equal(Tool.Ellipse, shell.State.ActiveTool);
-    }
 
     [Fact]
     public void ActiveTool_ChangedFromOutsideToAMember_UpdatesCurrentAndTheIcon()
@@ -136,24 +89,33 @@ public class ToolGroupViewModelTests
     }
 
     [Fact]
-    public void IsGroup_ForASingleTool_IsFalseAndOpenFlyoutDoesNothing()
+    public void SelectCurrent_OnTheActiveGroup_ChangesNothing()
     {
-        var (group, _) = Make(Tool.Text);
+        var (group, shell) = Make(Tool.Rectangle);
+        group.SelectCurrentCommand.Execute(null);
 
-        group.OpenFlyoutCommand.Execute(null);
+        group.SelectCurrentCommand.Execute(null);
 
-        Assert.False(group.IsGroup);
-        Assert.False(group.IsFlyoutOpen);
+        Assert.Equal(Tool.Rectangle, shell.State.ActiveTool);
     }
 
     [Fact]
-    public void OpenFlyout_ForAGroup_OpensIt()
+    public void SelectCurrent_AfterAnotherToolOfTheGroup_UsesThatTool()
     {
-        var (group, _) = Make(Tool.Pen);
+        var (group, shell) = Make(Tool.Rectangle);
+        shell.State.ActiveTool = Tool.Ellipse;
+        shell.State.ActiveTool = Tool.Hand;
 
-        group.OpenFlyoutCommand.Execute(null);
+        group.SelectCurrentCommand.Execute(null);
 
-        Assert.True(group.IsGroup);
-        Assert.True(group.IsFlyoutOpen);
+        Assert.Equal(Tool.Ellipse, shell.State.ActiveTool);
+    }
+
+    [Fact]
+    public void IsGroup_ForASingleTool_IsFalse()
+    {
+        var (group, _) = Make(Tool.Text);
+
+        Assert.False(group.IsGroup);
     }
 }

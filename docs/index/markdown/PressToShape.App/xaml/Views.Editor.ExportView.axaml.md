@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Editor.ExportView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Editor.ExportViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:67 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:67)
+- `T:PressToShape.App.ViewModels.Editor.ExportViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:75 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:75)
 - `T:PressToShape.App.ViewModels.Editor.ExportViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/ExportView.axaml:1)
 
 ## Bindings

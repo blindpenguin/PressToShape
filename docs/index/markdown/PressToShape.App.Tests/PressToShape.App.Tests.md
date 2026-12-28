@@ -635,13 +635,14 @@ _(no documentation)_
 
 `public class CanvasAreaViewModelSideShiftTests`
 
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSideShiftTests.cs:8-80`
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSideShiftTests.cs:8-95`
 
 _(no documentation)_
 
 **Members**
 
 - `public void ExpectLeftShift_WithTheNewWidth_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
+- `public void ExpectTopShift_WithTheNewHeight_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
 - `public void ExpectLeftShift_IsUsedOnce()` - _(no documentation)_
 - `public void ExpectLeftShift_ArtboardPannedFarLeft_MovesItBackIntoView()` - _(no documentation)_
 - `public void Pointer_PressThenRelease_IsDownOnlyInBetween()` - _(no documentation)_
@@ -7984,6 +7985,55 @@ _(no documentation)_
 - `public void Mixed_Of_HandlesEmptyOneAndManyValues()` - _(no documentation)_
 - `public void From_Null_Throws()` - _(no documentation)_
 
+## SettingsBarViewModelTests (class)
+
+`public sealed class SettingsBarViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/SettingsBarViewModelTests.cs:15-265`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)` - _(no documentation)_
+- `public void Content_WithASelection_IsItsSettings()` - _(no documentation)_
+- `public void Content_WithPickedNodes_OffersTheNodeButtons(string tool)` - _(no documentation)_
+- `public void IsVisible_WithAPanelOpenOrDuringADrag_Stays()` - _(no documentation)_
+- `public void Content_WhileThePointerIsDown_HoldsAndCatchesUpOnRelease()` - _(no documentation)_
+- `public void Content_DuringADrag_HoldsAndCatchesUpAfterwards()` - _(no documentation)_
+- `public Task IsEnabled_WhileSimplifyingOrTheRingIsOpen_IsFalse()` - _(no documentation)_
+- `public void IsEnabled_WhileCropping_IsFalse()` - _(no documentation)_
+- `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
+- `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
+- `public void ColorButtons_WithNothingSelected_FollowTheTool(string tool, bool fill, bool stroke, bool brush, bool sketch)` - _(no documentation)_
+- `public void ColorButtons_WithASelection_FollowTheContent()` - _(no documentation)_
+- `public void ColorButtons_OnASketchLayer_ShowTheSketchColorWithoutADrawingTool(string tool)` - _(no documentation)_
+- `public void ColorButtons_DuringADrag_HoldStill()` - _(no documentation)_
+- `public void IsVisible_WithASketchTool_NeedsASettingBesidesMore(string tool, bool visible)` - _(no documentation)_
+
+## SettingsBarViewTests (class)
+
+`public sealed class SettingsBarViewTests`
+
+Source: `tests/PressToShape.App.Tests/SettingsBarViewTests.cs:23-325`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Bar_AppearingAndGoing_TakesHeightFromTheCanvasAndKeepsTheArtboardInPlace()` - _(no documentation)_
+- `public void Bar_IsUnderTheAppBarRightOfTheColumns_WithItsSettingsFromTheLeft()` - _(no documentation)_
+- `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
+- `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
+- `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
+- `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
+- `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
+- `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
+- `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
+- `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
+- `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
+- `public void Column_HasNoColorSetting()` - _(no documentation)_
+
 ## SettingsDialogHostTests (class)
 
 `public sealed class SettingsDialogHostTests`
@@ -8108,54 +8158,6 @@ _(no documentation)_
 
 - `public void MenuTable_HasExactlyTheMenuShortcuts()` - _(no documentation)_
 - `public void ToolTable_HasExactlyTheToolKeys()` - _(no documentation)_
-
-## SideBarViewModelTests (class)
-
-`public sealed class SideBarViewModelTests`
-
-Source: `tests/PressToShape.App.Tests/SideBarViewModelTests.cs:15-265`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)` - _(no documentation)_
-- `public void Content_WithASelection_IsItsSettings()` - _(no documentation)_
-- `public void Content_WithPickedNodes_OffersTheNodeButtons(string tool)` - _(no documentation)_
-- `public void IsVisible_WithAPanelOpenOrDuringADrag_Stays()` - _(no documentation)_
-- `public void Content_WhileThePointerIsDown_HoldsAndCatchesUpOnRelease()` - _(no documentation)_
-- `public void Content_DuringADrag_HoldsAndCatchesUpAfterwards()` - _(no documentation)_
-- `public Task IsEnabled_WhileSimplifyingOrTheRingIsOpen_IsFalse()` - _(no documentation)_
-- `public void IsEnabled_WhileCropping_IsFalse()` - _(no documentation)_
-- `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
-- `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
-- `public void ColorButtons_WithNothingSelected_FollowTheTool(string tool, bool fill, bool stroke, bool brush, bool sketch)` - _(no documentation)_
-- `public void ColorButtons_WithASelection_FollowTheContent()` - _(no documentation)_
-- `public void ColorButtons_OnASketchLayer_ShowTheSketchColorWithoutADrawingTool(string tool)` - _(no documentation)_
-- `public void ColorButtons_DuringADrag_HoldStill()` - _(no documentation)_
-- `public void IsVisible_WithASketchTool_NeedsASettingBesidesMore(string tool, bool visible)` - _(no documentation)_
-
-## SideBarViewTests (class)
-
-`public sealed class SideBarViewTests`
-
-Source: `tests/PressToShape.App.Tests/SideBarViewTests.cs:23-298`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Column_AppearingAndGoing_TakesWidthFromTheCanvasAndKeepsTheArtboardInPlace()` - _(no documentation)_
-- `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
-- `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
-- `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
-- `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
-- `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
-- `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
-- `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
-- `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
-- `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
-- `public void Column_HasNoColorSetting()` - _(no documentation)_
 
 ## SimplifyBarTests (class)
 
@@ -8862,7 +8864,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-623`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-590`
 
 _(no documentation)_
 
@@ -8893,12 +8895,10 @@ _(no documentation)_
 - `public Task TryBack_WhileThePanelIsOpen_ClosesThePanelWithoutAMessage()` - _(no documentation)_
 - `public Task TryBack_InTheGallery_LeavesTheApp()` - _(no documentation)_
 - `public Task Back_WhileTheRenameDialogIsOpen_ClosesOnlyIt()` - _(no documentation)_
-- `public Task Back_WhileAToolFlyoutIsOpen_ClosesOnlyTheFlyout()` - _(no documentation)_
 - `public Task Back_WhileSimplifyIsOpen_ClosesOnlyTheBar()` - _(no documentation)_
 - `public Task Back_WhileThePanelIsOpen_ClosesOnlyThePanel_EvenWithUnsavedChanges()` - _(no documentation)_
 - `public Task Back_WhileTheActionsPanelIsOpen_ClosesOnlyThePanel()` - _(no documentation)_
-- `public void OpeningTheActionsPanel_ClosesAToolFlyout()` - _(no documentation)_
-- `public Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenTheDrawing()` - _(no documentation)_
+- `public Task Back_PressedRepeatedly_ClosesThePanelThenTheDrawing()` - _(no documentation)_
 - `public Task NewDocument_WhileTheLayersPanelIsOpen_KeepsThePanelAndShowsTheNewDocument()` - _(no documentation)_
 - `public Task RecentFiles_AreKept_ByDefault()` - _(no documentation)_
 - `public Task RecentFiles_AreNotKept_WhenTheServicesSayNo()` - _(no documentation)_
@@ -8927,7 +8927,7 @@ _(no documentation)_
 
 `public class TabletToolColumnViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletToolColumnViewModelTests.cs:9-73`
+Source: `tests/PressToShape.App.Tests/TabletToolColumnViewModelTests.cs:9-58`
 
 _(no documentation)_
 
@@ -8935,9 +8935,8 @@ _(no documentation)_
 
 - `public void Groups_AreTheSixGroupsInOrder()` - _(no documentation)_
 - `public void Colors_AreGiven_AndNullIsRefused()` - _(no documentation)_
-- `public void OpeningAFlyout_ClosesTheOtherOne()` - _(no documentation)_
-- `public void HasOpenFlyout_FollowsTheGroups()` - _(no documentation)_
-- `public void CloseFlyouts_ClosesTheOpenOne()` - _(no documentation)_
+- `public void Variants_WithAToolOfAGroup_AreItsTools()` - _(no documentation)_
+- `public void Variants_WithASingleTool_AreNone()` - _(no documentation)_
 
 ## TabletToolbarViewModelTests (class)
 
@@ -8970,7 +8969,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1017`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-976`
 
 _(no documentation)_
 
@@ -9012,14 +9011,12 @@ _(no documentation)_
 - `public void ToolColumn_MarksOnlyTheGroups()` - _(no documentation)_
 - `public void ToolColumn_ChangingTheToolFromOutside_MovesTheHighlightAndTheIcon()` - _(no documentation)_
 - `public void ToolColumn_ATapOnAGroupSelectsItsCurrentTool()` - _(no documentation)_
-- `public void ToolColumn_TheLongPressCommand_OpensTheFlyoutWithAllToolsOfTheGroup()` - _(no documentation)_
-- `public void ToolColumn_ChoosingAnEntry_SelectsTheToolAndClosesTheFlyout()` - _(no documentation)_
+- `public void Variants_ListTheToolsOfTheActiveGroup_AndATapSelectsOne()` - _(no documentation)_
+- `public void Variants_WithASingleTool_AreHidden()` - _(no documentation)_
 - `public void ToolColumn_TappingTheActiveToolAgain_KeepsItHighlighted()` - _(no documentation)_
 - `public void ToolColumn_ATapOnAnotherTool_StillMovesTheHighlightBothWays()` - _(no documentation)_
-- `public void ToolColumn_TappingTheActiveEntryOfAFlyoutAgain_KeepsItChecked()` - _(no documentation)_
 - `public void Toolbar_ThePanelIcon_FollowsThePanelAlsoWhenThePanelClosesByItself()` - _(no documentation)_
-- `public void ToolColumn_ASingleToolGroup_OpensNoFlyout()` - _(no documentation)_
-- `public void ToolColumn_WithTheTouchSizes_EveryButtonIsAtLeast48_AlsoInTheFlyout()` - _(no documentation)_
+- `public void ToolColumn_AndVariants_WithTheTouchSizes_EveryButtonIsAtLeast48()` - _(no documentation)_
 - `public void ToolColumn_FitsTheHeightOfATablet()` - _(no documentation)_
 - `public void ToolColumn_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48()` - _(no documentation)_
 - `public void ToolColumn_IsNarrow_AndEverythingIsCentered()` - _(no documentation)_
@@ -9204,28 +9201,11 @@ _(no documentation)_
 - `public void FindByShortcut_UnknownKey_ReturnsNull(char key)` - _(no documentation)_
 - `public void ToolTip_ShowsShortcutWhenPresent()` - _(no documentation)_
 
-## ToolGroupButtonTests (class)
-
-`public class ToolGroupButtonTests`
-
-Source: `tests/PressToShape.App.Tests/ToolGroupButtonTests.cs:13-145`
-
-_(no documentation)_
-
-**Members**
-
-- `public void ATap_RaisesTheClick_AndNoLongPress()` - _(no documentation)_
-- `public void AHold_RunsTheLongPressCommand_AndSwallowsTheClick()` - _(no documentation)_
-- `public void AHold_RunsTheLongPressCommandOnlyOnce()` - _(no documentation)_
-- `public void ATapAfterAHold_SelectsAgain()` - _(no documentation)_
-- `public void MovingFarBeforeTheDelay_CancelsTheLongPress()` - _(no documentation)_
-- `public void ALongPressCommandThatCannotRun_IsNotRun()` - _(no documentation)_
-
 ## ToolGroupViewModelTests (class)
 
 `public class ToolGroupViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-159`
+Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-121`
 
 _(no documentation)_
 
@@ -9233,16 +9213,13 @@ _(no documentation)_
 
 - `public void New_StartsWithTheFirstToolOfTheGroup()` - _(no documentation)_
 - `public void New_WhenTheActiveToolIsAMember_ShowsItAndIsActive()` - _(no documentation)_
-- `public void SelectCurrent_OnTheActiveGroup_OpensTheFlyout()` - _(no documentation)_
-- `public void SelectCurrent_OnAnActiveSingleTool_OpensNoFlyout()` - _(no documentation)_
 - `public void SelectCurrent_MakesTheCurrentToolActive()` - _(no documentation)_
-- `public void SelectMember_SetsTheActiveToolMakesItCurrentAndClosesTheFlyout()` - _(no documentation)_
-- `public void SelectCurrent_AfterAChoiceInTheFlyout_UsesThatTool()` - _(no documentation)_
 - `public void ActiveTool_ChangedFromOutsideToAMember_UpdatesCurrentAndTheIcon()` - _(no documentation)_
 - `public void ActiveTool_ChangedToAToolOfAnotherGroup_IsNotActiveAndKeepsCurrent()` - _(no documentation)_
 - `public void Name_FollowsTheLanguage()` - _(no documentation)_
-- `public void IsGroup_ForASingleTool_IsFalseAndOpenFlyoutDoesNothing()` - _(no documentation)_
-- `public void OpenFlyout_ForAGroup_OpensIt()` - _(no documentation)_
+- `public void SelectCurrent_OnTheActiveGroup_ChangesNothing()` - _(no documentation)_
+- `public void SelectCurrent_AfterAnotherToolOfTheGroup_UsesThatTool()` - _(no documentation)_
+- `public void IsGroup_ForASingleTool_IsFalse()` - _(no documentation)_
 
 ## ToolGroupsTests (class)
 

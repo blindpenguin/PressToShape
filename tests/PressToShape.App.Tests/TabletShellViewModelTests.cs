@@ -110,7 +110,7 @@ public class TabletShellViewModelTests
         Assert.NotNull(f.Shell.Actions);
         Assert.NotNull(f.Shell.Panel);
         Assert.NotNull(f.Shell.Column);
-        Assert.Same(f.Shell.SideBar, f.Shell.Column.Colors);
+        Assert.Same(f.Shell.SettingsBar, f.Shell.Column.Colors);
         Assert.NotNull(f.Shell.Dialogs);
         Assert.NotNull(f.Shell.Toolbox);
         Assert.NotNull(f.Shell.Canvas);
@@ -404,14 +404,12 @@ public class TabletShellViewModelTests
     {
         var f = new Fixture();
         f.Shell.Panel.Toggle(InspectorTab.Layers);
-        f.Shell.Column.Groups[0].OpenFlyoutCommand.Execute(null);
         var shown = f.Host.ShowAsync(MessageDialogViewModel.ForError(f.Localizer, "Oops"));
 
         var left = await f.Shell.RequestBackAsync();
 
         Assert.False(left);
         Assert.Null(await shown);
-        Assert.True(f.Shell.Column.HasOpenFlyout);
         Assert.True(f.Shell.Panel.IsOpen);
     }
 
@@ -457,22 +455,6 @@ public class TabletShellViewModelTests
         Assert.Equal(0, f.Shutdown.Calls);
     }
 
-    [Fact]
-    public async Task Back_WhileAToolFlyoutIsOpen_ClosesOnlyTheFlyout()
-    {
-        var f = new Fixture();
-        f.Edit();
-        f.Shell.Panel.Toggle(InspectorTab.Layers);
-        f.Shell.Column.Groups[3].OpenFlyoutCommand.Execute(null);
-
-        var left = await f.Shell.RequestBackAsync();
-
-        Assert.False(left);
-        Assert.False(f.Shell.Column.HasOpenFlyout);
-        Assert.True(f.Shell.Panel.IsOpen);
-        Assert.Empty(f.Messages.Questions);
-        Assert.Equal(0, f.Shutdown.Calls);
-    }
 
     [Fact]
     public async Task Back_WhileSimplifyIsOpen_ClosesOnlyTheBar()
@@ -520,27 +502,12 @@ public class TabletShellViewModelTests
         Assert.True(f.Shell.Panel.IsOpen);
     }
 
-    [Fact]
-    public void OpeningTheActionsPanel_ClosesAToolFlyout()
-    {
-        var f = new Fixture();
-        f.Shell.Column.Groups[0].OpenFlyoutCommand.Execute(null);
-
-        f.Shell.Actions.ToggleCommand.Execute(null);
-
-        Assert.False(f.Shell.Column.HasOpenFlyout);
-    }
 
     [Fact]
-    public async Task Back_PressedRepeatedly_ClosesFlyoutThenPanelThenTheDrawing()
+    public async Task Back_PressedRepeatedly_ClosesThePanelThenTheDrawing()
     {
         var f = await new Fixture().WithDrawingAsync();
         f.Shell.Panel.Toggle(InspectorTab.Properties);
-        f.Shell.Column.Groups[1].OpenFlyoutCommand.Execute(null);
-
-        await f.Shell.RequestBackAsync();
-        Assert.False(f.Shell.Column.HasOpenFlyout);
-        Assert.True(f.Shell.Panel.IsOpen);
 
         await f.Shell.RequestBackAsync();
         Assert.False(f.Shell.Panel.IsOpen);

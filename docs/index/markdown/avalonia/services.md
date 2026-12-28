@@ -85,7 +85,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`. What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.
 
-- used by: `CountSteppersViewModel`, `GeneratorBarViewModel`, `SideBarViewModel`
+- used by: `CountSteppersViewModel`, `GeneratorBarViewModel`, `SettingsBarViewModel`
 - created at `EditorShellViewModel.EditorShellViewModel` (src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs:97), `ShapeOperationBenchmarks.Setup` (tests/PressToShape.Benchmarks/ShapeOperationBenchmarks.cs:46)
 
 ### Color (class)
@@ -197,7 +197,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.Workspace.EditorState`. Which line the next brush stroke can carry on.
 
-- used by: `AppearanceEditor`, `AutosaveController`, `CanvasAreaViewModel`, `CanvasInteraction`, `CommandRunner`, `CountSteppersViewModel`, `CropBarViewModel`, `DocumentFileService`, `DocumentSession`, `DrawingSaver`, `GeneratorBarViewModel`, `GeneratorColorsViewModel`, `GeneratorEditor`, `GeneratorPanelViewModel`, `GradientViewModel`, `HistoryViewModel`, `ImageImport`, `InspectorViewModel`, `LayerEditor`, `LayersViewModel`, `LiveShapeEditor`, `MaskEditor`, `MaskPanelViewModel`, `MenuBarViewModel`, `MirrorEditor`, `MirrorPanelViewModel`, `NodeEditor`, `ObjectEditor`, `PaletteFileService`, `PaletteViewModel`, `PathEditor`, `PlacementBarViewModel`, `PropertiesViewModel`, `SelectionEditor`, `SideBarViewModel`, `SimplifySession`, `SketchInteraction`, `SketchReferenceEditor`, `StatusBarViewModel`, `StoredPaletteActions`, `TabletToolColumnViewModel`, `ToolGroupViewModel`, `ToolbarViewModel`, `ToolboxViewModel`, `ZoomViewModel`
+- used by: `AppearanceEditor`, `AutosaveController`, `CanvasAreaViewModel`, `CanvasInteraction`, `CommandRunner`, `CountSteppersViewModel`, `CropBarViewModel`, `DocumentFileService`, `DocumentSession`, `DrawingSaver`, `GeneratorBarViewModel`, `GeneratorColorsViewModel`, `GeneratorEditor`, `GeneratorPanelViewModel`, `GradientViewModel`, `HistoryViewModel`, `ImageImport`, `InspectorViewModel`, `LayerEditor`, `LayersViewModel`, `LiveShapeEditor`, `MaskEditor`, `MaskPanelViewModel`, `MenuBarViewModel`, `MirrorEditor`, `MirrorPanelViewModel`, `NodeEditor`, `ObjectEditor`, `PaletteFileService`, `PaletteViewModel`, `PathEditor`, `PlacementBarViewModel`, `PropertiesViewModel`, `SelectionEditor`, `SettingsBarViewModel`, `SimplifySession`, `SketchInteraction`, `SketchReferenceEditor`, `StatusBarViewModel`, `StoredPaletteActions`, `TabletToolColumnViewModel`, `ToolGroupViewModel`, `ToolbarViewModel`, `ToolboxViewModel`, `ZoomViewModel`
 - created at `EditorShellViewModel.EditorShellViewModel` (src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs:53), `GradientBenchmarks.Setup` (tests/PressToShape.Benchmarks/GradientBenchmarks.cs:54), `ShapeOperationBenchmarks.Setup` (tests/PressToShape.Benchmarks/ShapeOperationBenchmarks.cs:45)
 
 ### ExportDialogHost (class)
@@ -762,7 +762,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.ViewModels.Editor.PropertiesViewModel`. The Brush section: the settings of the tool, which never change the document.
 
-- used by: `BarNumberViewModel`, `SideBarViewModel`, `SwatchesViewModel`
+- used by: `BarNumberViewModel`, `SettingsBarViewModel`, `SwatchesViewModel`
 - created at `InspectorViewModel.InspectorViewModel` (src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:29)
 
 ### RecentFiles (class)
@@ -840,14 +840,14 @@ Types that other types take as constructor parameters, and where they are provid
 `T:PressToShape.App.Workspace.ScreenPoint`. A point in screen pixels.
 
 - used by: `ScreenCopyHandle`, `ScreenCopyMarker`, `ScreenGeneratorHandle`, `ScreenGradientHandle`, `ScreenHandle`, `ScreenLabel`, `ScreenLine`, `ScreenMirrorHandle`, `ScreenRadiusHandle`, `ScreenWidthPoint`
-- created at `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:139), `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:150), `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:155), `CanvasAreaViewModel.WithMirrorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Mirror.cs:29), `CanvasAreaViewModel.SketchOverlay` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.cs:151), `CanvasScene.BuildWidthPoints` (src/PressToShape.App/Workspace/CanvasScene.Width.cs:36), `CropOverlay.Build` (src/PressToShape.App/Workspace/CropOverlay.cs:24), `ScreenPolygon.FromBox` (src/PressToShape.App/Workspace/ScreenPolygon.cs:22), `SelectionOverlay.Build` (src/PressToShape.App/Workspace/SelectionOverlay.cs:144), `SelectionOverlay.BuildGradients` (src/PressToShape.App/Workspace/SelectionOverlay.cs:171), `SelectionOverlay.BuildGradients` (src/PressToShape.App/Workspace/SelectionOverlay.cs:183), `SelectionOverlay.BuildSelection` (src/PressToShape.App/Workspace/SelectionOverlay.cs:255), `SelectionOverlay.BuildRadiusHandles` (src/PressToShape.App/Workspace/SelectionOverlay.cs:332)
+- created at `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:139), `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:150), `CanvasAreaViewModel.WithGeneratorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Generator.cs:155), `CanvasAreaViewModel.WithMirrorHint` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Mirror.cs:29), `CanvasAreaViewModel.SketchOverlay` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.cs:155), `CanvasScene.BuildWidthPoints` (src/PressToShape.App/Workspace/CanvasScene.Width.cs:36), `CropOverlay.Build` (src/PressToShape.App/Workspace/CropOverlay.cs:24), `ScreenPolygon.FromBox` (src/PressToShape.App/Workspace/ScreenPolygon.cs:22), `SelectionOverlay.Build` (src/PressToShape.App/Workspace/SelectionOverlay.cs:144), `SelectionOverlay.BuildGradients` (src/PressToShape.App/Workspace/SelectionOverlay.cs:171), `SelectionOverlay.BuildGradients` (src/PressToShape.App/Workspace/SelectionOverlay.cs:183), `SelectionOverlay.BuildSelection` (src/PressToShape.App/Workspace/SelectionOverlay.cs:255), `SelectionOverlay.BuildRadiusHandles` (src/PressToShape.App/Workspace/SelectionOverlay.cs:332)
 
 ### ScreenPolygon (class)
 
 `T:PressToShape.App.Workspace.ScreenPolygon`. A closed shape of straight lines in screen pixels, for example the turned outline of a shape. Always four points here.
 
 - used by: `CropOverlay`, `SelectionOverlay`
-- created at `CanvasAreaViewModel.SketchOverlay` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.cs:152), `ScreenPolygon.FromBox` (src/PressToShape.App/Workspace/ScreenPolygon.cs:27)
+- created at `CanvasAreaViewModel.SketchOverlay` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.cs:156), `ScreenPolygon.FromBox` (src/PressToShape.App/Workspace/ScreenPolygon.cs:27)
 
 ### ScreenShape (class)
 
@@ -877,6 +877,13 @@ Types that other types take as constructor parameters, and where they are provid
 - used by: `CanvasAreaViewModel`, `InspectorViewModel`, `PropertiesViewModel`
 - created at `CanvasAreaViewModel.CanvasAreaViewModel` (src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.cs:55), `EditorShellViewModel.EditorShellViewModel` (src/PressToShape.App/ViewModels/Editor/EditorShellViewModel.cs:81), `InspectorViewModel.InspectorViewModel` (src/PressToShape.App/ViewModels/Editor/InspectorViewModel.cs:29), `ShapeOperationBenchmarks.Setup` (tests/PressToShape.Benchmarks/ShapeOperationBenchmarks.cs:47)
 
+### SettingsBarViewModel (class)
+
+`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`. The settings bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
+
+- used by: `TabletToolColumnViewModel`
+- created at `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:61)
+
 ### SettingsDialogHost (class)
 
 `T:PressToShape.App.ViewModels.Tablet.SettingsDialogHost`. Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
@@ -897,13 +904,6 @@ Types that other types take as constructor parameters, and where they are provid
 
 - used by: `Found`, `Node`, `ShapeLocation`
 - created at no creation site found
-
-### SideBarViewModel (class)
-
-`T:PressToShape.App.ViewModels.Tablet.SideBarViewModel`. The side bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
-
-- used by: `TabletToolColumnViewModel`
-- created at `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:61)
 
 ### SimplifySession (class)
 
@@ -986,7 +986,7 @@ Types that other types take as constructor parameters, and where they are provid
 
 `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`. The panel of the tablet layout, which floats over the canvas and shows one of the inspector's tabs (Properties, Layers or History) while it is open. A toolbar icon toggles it. The shown tab is kept in PressToShape.App.ViewModels.Editor.InspectorViewModel.SelectedTab, as on the desktop.
 
-- used by: `PanelButtonViewModel`, `SideBarViewModel`, `TabletToolbarViewModel`
+- used by: `PanelButtonViewModel`, `SettingsBarViewModel`, `TabletToolbarViewModel`
 - created at `TabletShellViewModel.TabletShellViewModel` (src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.cs:60)
 
 ### TextShape (class)

@@ -190,9 +190,10 @@
     <x:Double x:Key="ToolbarComboWidth">170</x:Double>
     <x:Double x:Key="SimplifySliderWidth">160</x:Double>
     <x:Double x:Key="BarSliderWidth">280</x:Double>
-    <!-- The column of settings of the tablet, beside the tool column. Its width is fixed, so the canvas does not move with a value. -->
-    <x:Double x:Key="SideBarWidth">64</x:Double>
-    <Thickness x:Key="SideBarPadding">4,6</Thickness>
+    <Thickness x:Key="SettingsBarPadding">8,4</Thickness>
+    <!-- The column of tool variants of the tablet, beside the tool column. -->
+    <x:Double x:Key="ToolVariantsWidth">64</x:Double>
+    <Thickness x:Key="ToolVariantsPadding">4,6</Thickness>
     <x:Double x:Key="StatusBarHeight">28</x:Double>
     <x:Double x:Key="RulerSize">20</x:Double>
     <x:Double x:Key="FieldHeight">28</x:Double>
@@ -231,7 +232,6 @@
     <!-- The tablet color buttons at the bottom of the tool column: the square of a color, and the hole that makes a stroke color a ring. -->
     <x:Double x:Key="ToolColorSize">32</x:Double>
     <x:Double x:Key="ToolColorHoleSize">16</x:Double>
-    <x:Double x:Key="ToolFlyoutItemHeight">36</x:Double>
 
     <!-- Panels: icon size, the color chips of the Properties panel, and the smallest tappable size that a chip button has. -->
     <x:Double x:Key="PanelIconSize">18</x:Double>
@@ -301,7 +301,6 @@
         <x:Double x:Key="ToolIconSize">28</x:Double>
         <Thickness x:Key="ToolButtonMargin">4</Thickness>
         <Thickness x:Key="ToolColumnPadding">4,8</Thickness>
-        <x:Double x:Key="ToolFlyoutItemHeight">48</x:Double>
         <x:Double x:Key="FieldHeight">48</x:Double>
         <x:Double x:Key="UiFontSize">15</x:Double>
         <x:Double x:Key="SectionHeaderFontSize">16</x:Double>

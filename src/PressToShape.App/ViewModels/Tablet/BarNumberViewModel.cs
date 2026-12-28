@@ -5,7 +5,7 @@ using PressToShape.App.ViewModels.Editor;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// A number of the side bar: a button with the value, which opens a popup with a slider and the field to type it. The slider covers
+/// A number of the settings bar: a button with the value, which opens a popup with a slider and the field to type it. The slider covers
 /// the practical range; a typed value has the range of the field.
 /// </summary>
 internal sealed class BarNumberViewModel : ViewModelBase

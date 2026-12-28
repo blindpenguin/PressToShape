@@ -9,7 +9,7 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Tablet;
 
-/// <summary>What the side bar is about.</summary>
+/// <summary>What the settings bar is about.</summary>
 internal enum BarContentType
 {
     None,
@@ -22,17 +22,17 @@ internal enum BarContentType
 }
 
 /// <summary>
-/// The side bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the
+/// The settings bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the
 /// <see cref="PropertiesViewModel"/> and the <see cref="NodeEditor"/>; this class only decides what is shown.
 /// </summary>
-internal sealed partial class SideBarViewModel : ViewModelBase
+internal sealed partial class SettingsBarViewModel : ViewModelBase
 {
     private readonly EditorState _state;
     private readonly TabletPanelViewModel _panel;
     private readonly CanvasAreaViewModel _canvas;
     private readonly NodeEditor _nodes;
 
-    public SideBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)
+    public SettingsBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         Properties = properties ?? throw new ArgumentNullException(nameof(properties));

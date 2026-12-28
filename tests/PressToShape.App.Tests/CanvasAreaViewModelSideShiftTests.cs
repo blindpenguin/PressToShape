@@ -28,6 +28,21 @@ public class CanvasAreaViewModelSideShiftTests
         Assert.Equal(before, canvas.OriginX + shift, 6);
     }
 
+    [Theory]
+    [InlineData(56)]
+    [InlineData(-56)]
+    public void ExpectTopShift_WithTheNewHeight_KeepsTheArtboardOnScreen(double shift)
+    {
+        var (state, canvas) = Create();
+        state.SetPan(0, 30);
+        var before = canvas.OriginY;
+
+        canvas.ExpectTopShift(shift);
+        canvas.ViewportHeight = 800 - shift;
+
+        Assert.Equal(before, canvas.OriginY + shift, 6);
+    }
+
     [Fact]
     public void ExpectLeftShift_IsUsedOnce()
     {

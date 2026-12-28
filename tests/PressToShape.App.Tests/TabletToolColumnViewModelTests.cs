@@ -12,7 +12,7 @@ public class TabletToolColumnViewModelTests
     {
         shell = new TestShell();
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        return new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, new SideBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State, localizer: FakeLocalizer.Create())));
+        return new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, new SettingsBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State, localizer: FakeLocalizer.Create())));
     }
 
     [Fact]
@@ -35,39 +35,24 @@ public class TabletToolColumnViewModelTests
     }
 
     [Fact]
-    public void OpeningAFlyout_ClosesTheOtherOne()
+    public void Variants_WithAToolOfAGroup_AreItsTools()
     {
-        var column = Make(out _);
-        column.Groups[0].OpenFlyoutCommand.Execute(null);
+        var column = Make(out var shell);
 
-        column.Groups[3].OpenFlyoutCommand.Execute(null);
+        shell.State.ActiveTool = Tool.Ellipse;
 
-        Assert.False(column.Groups[0].IsFlyoutOpen);
-        Assert.True(column.Groups[3].IsFlyoutOpen);
+        Assert.True(column.HasVariants);
+        Assert.Equal([Tool.Rectangle, Tool.Ellipse], column.Variants.Select(item => item.Definition.Tool));
     }
 
     [Fact]
-    public void HasOpenFlyout_FollowsTheGroups()
+    public void Variants_WithASingleTool_AreNone()
     {
-        var column = Make(out _);
-        Assert.False(column.HasOpenFlyout);
+        var column = Make(out var shell);
 
-        column.Groups[1].OpenFlyoutCommand.Execute(null);
-        Assert.True(column.HasOpenFlyout);
+        shell.State.ActiveTool = Tool.Text;
 
-        column.Groups[1].IsFlyoutOpen = false;
-        Assert.False(column.HasOpenFlyout);
-    }
-
-    [Fact]
-    public void CloseFlyouts_ClosesTheOpenOne()
-    {
-        var column = Make(out _);
-        column.VisibleGroups[5].OpenFlyoutCommand.Execute(null);
-
-        column.CloseFlyouts();
-
-        Assert.False(column.HasOpenFlyout);
-        Assert.False(column.VisibleGroups[5].IsFlyoutOpen);
+        Assert.False(column.HasVariants);
+        Assert.Empty(column.Variants);
     }
 }

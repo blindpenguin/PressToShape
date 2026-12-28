@@ -528,8 +528,9 @@ public class TabletViewsTests
         Assert.Equal(0, Origin(toolbar, window).Y);
         Assert.Equal(toolbar.Bounds.Height, Origin(column, window).Y, 0.5);
         Assert.Equal(toolbar.Bounds.Height, Origin(canvas, window).Y, 0.5);
-        Assert.Equal(column.Bounds.Width, Origin(canvas, window).X, 0.5);
-        Assert.Equal(1280, column.Bounds.Width + canvas.Bounds.Width, 0.5);
+        var variants = Only<ToolVariantsView>(view);
+        Assert.Equal(column.Bounds.Width + variants.Bounds.Width, Origin(canvas, window).X, 0.5);
+        Assert.Equal(1280, column.Bounds.Width + variants.Bounds.Width + canvas.Bounds.Width, 0.5);
         // The status bar is under the tool column and the canvas, so the canvas ends at the top of the bar.
         var bar = Only<TabletStatusBarView>(view);
         Assert.Equal(Origin(bar, window).Y, Origin(canvas, window).Y + canvas.Bounds.Height, 0.5);
@@ -548,7 +549,7 @@ public class TabletViewsTests
         var canvas = Only<PressToShape.App.Views.Editor.CanvasAreaView>(view);
 
         Assert.InRange(column.Bounds.Width, 56, 70);
-        Assert.Equal(1280 - column.Bounds.Width, canvas.Bounds.Width, 0.5);
+        Assert.Equal(1280 - column.Bounds.Width - Only<ToolVariantsView>(view).Bounds.Width, canvas.Bounds.Width, 0.5);
 
         window.Close();
     });
@@ -699,7 +700,7 @@ public class TabletViewsTests
 
     // ---- tool column ----
 
-    private static List<ToolGroupButton> GroupButtons(Visual view) => view.GetVisualDescendants().OfType<ToolGroupButton>().ToList();
+    private static List<ToolToggleButton> GroupButtons(Visual view) => view.GetVisualDescendants().OfType<ToolToggleButton>().Where(b => b.Classes.Contains("toolGroup")).ToList();
 
     [Fact]
     public void ToolColumn_ShowsSixGroupButtonsInOrder_OnlyTheActiveOneChecked() => HeadlessUi.Run(() =>
@@ -763,41 +764,34 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void ToolColumn_TheLongPressCommand_OpensTheFlyoutWithAllToolsOfTheGroup() => HeadlessUi.Run(() =>
+    public void Variants_ListTheToolsOfTheActiveGroup_AndATapSelectsOne() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var shapes = GroupButtons(view)[3];
+        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Rectangle;
+        var (view, window) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
+        var entries = view.GetVisualDescendants().OfType<ToolToggleButton>().ToList();
+        Assert.Equal(["Rectangle", "Ellipse"], entries.Select(AutomationProperties.GetName));
 
-        shapes.LongPressCommand!.Execute(null);
+        entries[1].Command!.Execute(entries[1].CommandParameter);
         Dispatcher.UIThread.RunJobs();
 
-        var popup = view.GetVisualDescendants().OfType<Popup>().Single(p => p.IsOpen);
-        var entries = popup.Child!.GetVisualDescendants().OfType<ToggleButton>().ToList();
-        Assert.Equal(["Rectangle", "Ellipse"], entries.Select(AutomationProperties.GetName));
-        Assert.True(shell.Column.Groups[3].IsFlyoutOpen);
-
+        Assert.Equal(PressToShape.App.Workspace.Tool.Ellipse, shell.State.ActiveTool);
+        Assert.Equal([false, true], view.GetVisualDescendants().OfType<ToolToggleButton>().Select(b => b.IsChecked == true));
         window.Close();
     });
 
     [Fact]
-    public void ToolColumn_ChoosingAnEntry_SelectsTheToolAndClosesTheFlyout() => HeadlessUi.Run(() =>
+    public void Variants_WithASingleTool_AreHidden() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        GroupButtons(view)[3].LongPressCommand!.Execute(null);
-        Dispatcher.UIThread.RunJobs();
-        var popup = view.GetVisualDescendants().OfType<Popup>().Single(p => p.IsOpen);
+        var (view, window) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
+        var withSelect = view.IsVisible;
 
-        var ellipse = popup.Child!.GetVisualDescendants().OfType<ToggleButton>().Single(b => AutomationProperties.GetName(b) == "Ellipse");
-        ellipse.Command!.Execute(ellipse.CommandParameter);
+        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Text;
         Dispatcher.UIThread.RunJobs();
 
-        Assert.Equal(PressToShape.App.Workspace.Tool.Ellipse, shell.State.ActiveTool);
-        Assert.False(shell.Column.Groups[3].IsFlyoutOpen);
-        Assert.All(view.GetVisualDescendants().OfType<Popup>(), p => Assert.False(p.IsOpen));
-        Assert.Equal("Ellipse", AutomationProperties.GetName(GroupButtons(view)[3]));
-
+        Assert.True(withSelect);
+        Assert.False(view.IsVisible);
         window.Close();
     });
 
@@ -839,26 +833,6 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void ToolColumn_TappingTheActiveEntryOfAFlyoutAgain_KeepsItChecked() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Rectangle;
-        GroupButtons(view)[3].LongPressCommand!.Execute(null);
-        Dispatcher.UIThread.RunJobs();
-        var popup = view.GetVisualDescendants().OfType<Popup>().Single(p => p.IsOpen);
-        var rectangle = popup.Child!.GetVisualDescendants().OfType<ToggleButton>().Single(b => AutomationProperties.GetName(b) == "Rectangle");
-        Assert.True(rectangle.IsChecked);
-
-        rectangle.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Equal(PressToShape.App.Workspace.Tool.Rectangle, shell.State.ActiveTool);
-        Assert.True(rectangle.IsChecked);
-        window.Close();
-    });
-
-    [Fact]
     public void Toolbar_ThePanelIcon_FollowsThePanelAlsoWhenThePanelClosesByItself() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
@@ -879,35 +853,20 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void ToolColumn_ASingleToolGroup_OpensNoFlyout() => HeadlessUi.Run(() =>
+    public void ToolColumn_AndVariants_WithTheTouchSizes_EveryButtonIsAtLeast48() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
+        var (column, first) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
+        var (variants, second) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
 
-        GroupButtons(view)[2].LongPressCommand!.Execute(null);
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.All(view.GetVisualDescendants().OfType<Popup>(), p => Assert.False(p.IsOpen));
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_WithTheTouchSizes_EveryButtonIsAtLeast48_AlsoInTheFlyout() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        GroupButtons(view)[3].LongPressCommand!.Execute(null);
-        Dispatcher.UIThread.RunJobs();
-        var popup = view.GetVisualDescendants().OfType<Popup>().Single(p => p.IsOpen);
-
-        var controls = InteractiveControls(view).Concat(InteractiveControls(popup.Child!)).ToList();
+        var controls = InteractiveControls(column).Concat(InteractiveControls(variants)).ToList();
 
         Assert.NotEmpty(controls);
         var small = controls.Where(c => c.Bounds.Width < MinimumTouchTarget || c.Bounds.Height < MinimumTouchTarget).Select(Describe).ToList();
         Assert.True(small.Count == 0, "Too small: " + string.Join("; ", small));
 
-        window.Close();
+        first.Close();
+        second.Close();
     });
 
     [Fact]

@@ -914,7 +914,7 @@ Which line the next brush stroke can carry on.
 - `public double ViewportWidth { get; private set; }` - _(no documentation)_
 - `public double ViewportHeight { get; private set; }` - _(no documentation)_
 - `public double ZoomPercent { get; set; }` - Zoom in percent. Values outside the allowed range are clamped. Setting it keeps the middle of the canvas area where it is.
-- `public void SetViewport(double width, double height, double leftShift = 0)` - Tells the state how large the canvas area is. The view offset is limited again for the new size. leftShift is how far the left edge of the area moved to the right with this change: the offset makes up for it, so the artboard stays where it is on the screen, as far as the limit allows.
+- `public void SetViewport(double width, double height, double leftShift = 0, double topShift = 0)` - Tells the state how large the canvas area is. The view offset is limited again for the new size. leftShift is how far the left edge of the area moved to the right with this change: the offset makes up for it, so the artboard stays where it is on the screen, as far as the limit allows.
 - `public void SetPan(double x, double y)` - Moves the view to this offset, limited so that the artboard stays visible. A non-finite value leaves that axis unchanged.
 - `public void PanBy(double dx, double dy)` - Moves the view by this distance, see PressToShape.App.Workspace.EditorState.SetPan.
 - `public void ZoomAround(double percent, double anchorX, double anchorY)` - Changes the zoom so that the point of the drawing under the screen position (anchorX, anchorY) of the canvas area stays under it. The zoom stays in its range, and the view offset stays limited.
@@ -957,7 +957,7 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.Tests.LayersViewModelLayerTests.Fixture`
 - Injected into `PressToShape.App.Tests.LayersViewModelTests.Fixture`
 - Injected into `PressToShape.App.Tests.LiveShapeLayersTests.Fixture`
-- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.SettingsBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Desktop.MenuBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Desktop.ToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
@@ -978,7 +978,7 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
 - Injected into `PressToShape.App.Workspace.AppearanceEditor`
@@ -3610,7 +3610,7 @@ Simplify while its bar is open: the paths of the selection are tried out at a st
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
-- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.SettingsBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SimplifyBarViewModel`
 

@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-721` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-725` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -151,7 +151,8 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsPrepareRequested` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPrepareRequested" generated properties.
 - `public PropertyChangedEventArgs IsPreparing` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPreparing" generated properties.
 - `public PropertyChangedEventArgs VisibleGroups` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "VisibleGroups" generated properties.
-- `public PropertyChangedEventArgs IsFlyoutOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsFlyoutOpen" generated properties.
+- `public PropertyChangedEventArgs Variants` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Variants" generated properties.
+- `public PropertyChangedEventArgs HasVariants` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasVariants" generated properties.
 - `public PropertyChangedEventArgs BrushTargetId` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "BrushTargetId" generated properties.
 - `public PropertyChangedEventArgs BrushContinuedId` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "BrushContinuedId" generated properties.
 - `public PropertyChangedEventArgs Crop` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Crop" generated properties.
@@ -193,7 +194,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-721` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-725` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -338,7 +339,8 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsPrepareRequested` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPrepareRequested" generated properties.
 - `public PropertyChangingEventArgs IsPreparing` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPreparing" generated properties.
 - `public PropertyChangingEventArgs VisibleGroups` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "VisibleGroups" generated properties.
-- `public PropertyChangingEventArgs IsFlyoutOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsFlyoutOpen" generated properties.
+- `public PropertyChangingEventArgs Variants` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Variants" generated properties.
+- `public PropertyChangingEventArgs HasVariants` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasVariants" generated properties.
 - `public PropertyChangingEventArgs BrushTargetId` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "BrushTargetId" generated properties.
 - `public PropertyChangingEventArgs BrushContinuedId` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "BrushContinuedId" generated properties.
 - `public PropertyChangingEventArgs Crop` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Crop" generated properties.

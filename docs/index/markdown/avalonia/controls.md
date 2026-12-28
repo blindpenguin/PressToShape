@@ -219,20 +219,6 @@ The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at th
 none found
 
 
-## ToolGroupButton
-
-`T:PressToShape.App.Controls.ToolGroupButton` at src/PressToShape.App/Controls/ToolGroupButton.cs:16, base `ToolToggleButton`.
-The button of a tool group in the tablet tool column. A tap selects the current tool of the group (see PressToShape.App.Controls.ToolToggleButton). Holding the pointer down for a while runs PressToShape.App.Controls.ToolGroupButton.LongPressCommand (which opens the flyout of the group), and the click that follows the release is then swallowed, so a long press never also selects the tool. The decision is made by PressToShape.App.Workspace.LongPressTracker; this control only passes it pointer events and the time. It looks like a plain toggle button, so the tool styles apply to it.
-
-**Properties**
-
-- `LongPressCommand` (Styled, `ICommand?`, default not set) at line 20
-
-**Events**
-
-none found
-
-
 ## ToolToggleButton
 
 `T:PressToShape.App.Controls.ToolToggleButton` at src/PressToShape.App/Controls/ToolToggleButton.cs:12, base `ToggleButton`.

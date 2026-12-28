@@ -20,11 +20,11 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 34 symbols
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8409 symbols, 33236 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8395 symbols, 33189 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (5 types)
-- [PressToShape.App.Controls](PressToShape.App/PressToShape.App.Controls.md) (23 types)
+- [PressToShape.App.Controls](PressToShape.App/PressToShape.App.Controls.md) (22 types)
 - [PressToShape.App.Localization](PressToShape.App/PressToShape.App.Localization.md) (13 types)
 - [PressToShape.App.Services](PressToShape.App/PressToShape.App.Services.md) (94 types)
 - [PressToShape.App.Settings](PressToShape.App/PressToShape.App.Settings.md) (7 types)
@@ -35,7 +35,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8409 symbols, 3323
 - [PressToShape.App.Views](PressToShape.App/PressToShape.App.Views.md) (3 types)
 - [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (13 types)
 - [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (34 types)
-- [PressToShape.App.Views.Tablet](PressToShape.App/PressToShape.App.Views.Tablet.md) (14 types)
+- [PressToShape.App.Views.Tablet](PressToShape.App/PressToShape.App.Views.Tablet.md) (15 types)
 - [PressToShape.App.Workspace](PressToShape.App/PressToShape.App.Workspace.md) (228 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App/System.Text.RegularExpressions.Generated.md) (6 types)
 - [PressToShapeApp.axaml](PressToShape.App/xaml/PressToShapeApp.axaml.md) (XAML, 0 bindings)
@@ -89,22 +89,23 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8409 symbols, 3323
 - [BarNumberView.axaml](PressToShape.App/xaml/Views.Tablet.BarNumberView.axaml.md) (XAML, 13 bindings)
 - [GalleryView.axaml](PressToShape.App/xaml/Views.Tablet.GalleryView.axaml.md) (XAML, 13 bindings)
 - [RenameView.axaml](PressToShape.App/xaml/Views.Tablet.RenameView.axaml.md) (XAML, 4 bindings)
-- [SideBarView.axaml](PressToShape.App/xaml/Views.Tablet.SideBarView.axaml.md) (XAML, 41 bindings)
+- [SettingsBarView.axaml](PressToShape.App/xaml/Views.Tablet.SettingsBarView.axaml.md) (XAML, 41 bindings)
 - [TabletNewDocumentView.axaml](PressToShape.App/xaml/Views.Tablet.TabletNewDocumentView.axaml.md) (XAML, 0 bindings)
 - [TabletPanelView.axaml](PressToShape.App/xaml/Views.Tablet.TabletPanelView.axaml.md) (XAML, 9 bindings)
 - [TabletSettingsView.axaml](PressToShape.App/xaml/Views.Tablet.TabletSettingsView.axaml.md) (XAML, 13 bindings)
-- [TabletShellView.axaml](PressToShape.App/xaml/Views.Tablet.TabletShellView.axaml.md) (XAML, 25 bindings)
+- [TabletShellView.axaml](PressToShape.App/xaml/Views.Tablet.TabletShellView.axaml.md) (XAML, 26 bindings)
 - [TabletStatusBarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletStatusBarView.axaml.md) (XAML, 19 bindings)
-- [TabletToolColumnView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolColumnView.axaml.md) (XAML, 18 bindings)
+- [TabletToolColumnView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolColumnView.axaml.md) (XAML, 8 bindings)
 - [TabletToolbarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolbarView.axaml.md) (XAML, 33 bindings)
 - [ToolColorsView.axaml](PressToShape.App/xaml/Views.Tablet.ToolColorsView.axaml.md) (XAML, 21 bindings)
+- [ToolVariantsView.axaml](PressToShape.App/xaml/Views.Tablet.ToolVariantsView.axaml.md) (XAML, 7 bindings)
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6816 symbols, 60449 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6793 symbols, 60260 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (462 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (461 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App.Tests/System.Text.RegularExpressions.Generated.md) (2 types)
 

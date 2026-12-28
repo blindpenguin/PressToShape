@@ -7,7 +7,7 @@ Class: `PressToShape.App.Views.Tablet.TabletPanelView`.
 
 - `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:299)
 - `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:320)
-- `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:34 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:34)
+- `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:41 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:41)
 - `T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:1)
 
 ## Bindings

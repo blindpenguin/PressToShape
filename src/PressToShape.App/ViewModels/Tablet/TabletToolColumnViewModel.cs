@@ -11,13 +11,13 @@ namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
 /// The tool column of the tablet layout: one icon per tool group (see <see cref="ToolGroups"/>), and the color buttons below.
-/// Only one group flyout is open at a time.
+/// It also holds what the variants column beside it shows.
 /// </summary>
 internal sealed partial class TabletToolColumnViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SideBarViewModel colors)
+    public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SettingsBarViewModel colors)
     {
         ArgumentNullException.ThrowIfNull(toolbox);
         Colors = colors ?? throw new ArgumentNullException(nameof(colors));
@@ -25,13 +25,11 @@ internal sealed partial class TabletToolColumnViewModel : ViewModelBase
         Groups = ToolGroups.All.Select(definition => new ToolGroupViewModel(definition, toolbox, state, localizer)).ToList();
 
         VisibleGroups = Offered();
-        _state.PropertyChanged += OnStateChanged;
+        Variants = [];
+        RefreshVariants();
 
-        // The column lives as long as the shell, so the subscriptions are never removed.
-        foreach (var group in Groups)
-        {
-            group.PropertyChanged += OnGroupChanged;
-        }
+        // The column lives as long as the shell, so the subscription is never removed.
+        _state.PropertyChanged += OnStateChanged;
     }
 
     /// <summary>Every group of tools.</summary>
@@ -40,20 +38,14 @@ internal sealed partial class TabletToolColumnViewModel : ViewModelBase
     /// <summary>The icons from top to bottom: the groups with tools for the active layer.</summary>
     [ObservableProperty] public partial IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }
 
-    /// <summary>What the color buttons below the icons show. It is the view model of the side column, which holds their rules.</summary>
-    public SideBarViewModel Colors { get; }
+    /// <summary>The tools of the group of the active tool; empty for a tool without variants.</summary>
+    [ObservableProperty] public partial IReadOnlyList<ToolItemViewModel> Variants { get; private set; }
 
-    /// <summary>Whether a group flyout is open.</summary>
-    public bool HasOpenFlyout => Groups.Any(group => group.IsFlyoutOpen);
+    /// <summary>Whether the variants column has something to choose from.</summary>
+    [ObservableProperty] public partial bool HasVariants { get; private set; }
 
-    /// <summary>Closes every open group flyout.</summary>
-    public void CloseFlyouts()
-    {
-        foreach (var group in Groups)
-        {
-            group.IsFlyoutOpen = false;
-        }
-    }
+    /// <summary>What the color buttons below the icons show. It is the view model of the settings bar, which holds their rules.</summary>
+    public SettingsBarViewModel Colors { get; }
 
     private List<ToolGroupViewModel> Offered() =>
         Groups.Where(group => group.Members.Any(member => member.Definition.Fits(_state.IsSketchLayerActive))).ToList();
@@ -62,26 +54,18 @@ internal sealed partial class TabletToolColumnViewModel : ViewModelBase
     {
         if (e.PropertyName == nameof(EditorState.IsSketchLayerActive))
         {
-            CloseFlyouts();
             VisibleGroups = Offered();
+        }
+        else if (e.PropertyName == nameof(EditorState.ActiveTool))
+        {
+            RefreshVariants();
         }
     }
 
-    private void OnGroupChanged(object? sender, PropertyChangedEventArgs e)
+    private void RefreshVariants()
     {
-        if (e.PropertyName != nameof(ToolGroupViewModel.IsFlyoutOpen) || sender is not ToolGroupViewModel opened)
-        {
-            return;
-        }
-
-        if (opened.IsFlyoutOpen)
-        {
-            foreach (var other in Groups.Where(group => !ReferenceEquals(group, opened)))
-            {
-                other.IsFlyoutOpen = false;
-            }
-        }
-
-        OnPropertyChanged(nameof(HasOpenFlyout));
+        var group = Groups.FirstOrDefault(candidate => candidate.IsGroup && candidate.Members.Any(member => member.Definition.Tool == _state.ActiveTool));
+        Variants = group?.Members ?? [];
+        HasVariants = group is not null;
     }
 }

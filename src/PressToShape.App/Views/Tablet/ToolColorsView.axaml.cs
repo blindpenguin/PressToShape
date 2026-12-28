@@ -10,11 +10,11 @@ namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
 /// The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel
-/// does. Which buttons show is decided in <see cref="SideBarViewModel"/>.
+/// does. Which buttons show is decided in <see cref="SettingsBarViewModel"/>.
 /// </summary>
 public partial class ToolColorsView : UserControl
 {
-    private SideBarViewModel? _bar;
+    private SettingsBarViewModel? _bar;
 
     public ToolColorsView()
     {
@@ -33,7 +33,7 @@ public partial class ToolColorsView : UserControl
             _bar.ContextChanged -= OnContextChanged;
         }
 
-        _bar = DataContext as SideBarViewModel;
+        _bar = DataContext as SettingsBarViewModel;
         if (_bar is not null)
         {
             _bar.ContextChanged += OnContextChanged;

@@ -435,7 +435,7 @@ The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at th
 - `public StyledProperty<string> EditedTextProperty` - The content of the text. The user's typing is written back to it.
 - `public StyledProperty<double> LineHeightProperty` - The height of a line in screen pixels. NaN leaves it to the font.
 - `public StyledProperty<ICommand?> CommitCommandProperty` - Ends the editing. Run on Escape and when the editor loses the focus to another control.
-- `public AttachedProperty<bool> KeepsEditingProperty` - Set on controls that format the edited text, such as the side bar and its popups: focus there does not end the editing.
+- `public AttachedProperty<bool> KeepsEditingProperty` - Set on controls that format the edited text, such as the settings bar and its popups: focus there does not end the editing.
 - `public StyledProperty<IBrush?> FallbackForegroundProperty` - The brush of the text when the text has no fill. It comes from the theme.
 - `public TextEditorControl()` - _(no documentation)_
 - `public ScreenShape? Shape { get; set; }` - _(no documentation)_
@@ -452,31 +452,6 @@ The editor of a text on the canvas: a borderless Avalonia.Controls.TextBox at th
 
 - Injected into `PressToShape.App.Tests.TextEditorControlTests.Setup`
 
-## ToolGroupButton (class)
-
-`public sealed class ToolGroupButton : ToolToggleButton`
-
-Source: `src/PressToShape.App/Controls/ToolGroupButton.cs:16-115`
-
-The button of a tool group in the tablet tool column. A tap selects the current tool of the group (see PressToShape.App.Controls.ToolToggleButton). Holding the pointer down for a while runs PressToShape.App.Controls.ToolGroupButton.LongPressCommand (which opens the flyout of the group), and the click that follows the release is then swallowed, so a long press never also selects the tool. The decision is made by PressToShape.App.Workspace.LongPressTracker; this control only passes it pointer events and the time. It looks like a plain toggle button, so the tool styles apply to it.
-
-**Members**
-
-- `public StyledProperty<ICommand?> LongPressCommandProperty` - _(no documentation)_
-- `internal Func<long> Clock { get; set; }` - The time source. Tests replace it so they need no real time.
-- `public ICommand? LongPressCommand { get; set; }` - Run when the button was held down long enough.
-- `protected void OnPointerPressed(PointerPressedEventArgs e)` - _(no documentation)_
-- `protected void OnPointerMoved(PointerEventArgs e)` - _(no documentation)_
-- `protected void OnPointerReleased(PointerReleasedEventArgs e)` - _(no documentation)_
-- `protected void OnPointerCaptureLost(PointerCaptureLostEventArgs e)` - _(no documentation)_
-- `protected void OnClick()` - _(no documentation)_
-- `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
-- `internal void OnTimerTick()` - One tick of the timer. Public to the tests only.
-
-**Relationships**
-
-- Inherits `PressToShape.App.Controls.ToolToggleButton`
-
 ## ToolToggleButton (class)
 
 `public class ToolToggleButton : ToggleButton`
@@ -489,10 +464,6 @@ A toggle button for something whose state lives in a view model: a tool in the t
 
 - `protected Type StyleKeyOverride { get; }` - _(no documentation)_
 - `protected void Toggle()` - _(no documentation)_
-
-**Relationships**
-
-- Inherited by `PressToShape.App.Controls.ToolGroupButton`
 
 ## TouchSizes (class)
 

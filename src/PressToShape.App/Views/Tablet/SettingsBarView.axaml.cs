@@ -10,13 +10,13 @@ using PressToShape.App.ViewModels.Tablet;
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// The side bar of the tablet. The code-behind closes every popup when the bar is about something else. Every decision is in <see cref="SideBarViewModel"/>.
+/// The settings bar of the tablet, under the app bar. The code-behind closes every popup when the bar is about something else. Every decision is in <see cref="SettingsBarViewModel"/>.
 /// </summary>
-public partial class SideBarView : UserControl
+public partial class SettingsBarView : UserControl
 {
-    private SideBarViewModel? _bar;
+    private SettingsBarViewModel? _bar;
 
-    public SideBarView()
+    public SettingsBarView()
     {
         InitializeComponent();
         Names = HoldName.Attach(this);
@@ -33,7 +33,7 @@ public partial class SideBarView : UserControl
             _bar.ContextChanged -= OnContextChanged;
         }
 
-        _bar = DataContext as SideBarViewModel;
+        _bar = DataContext as SettingsBarViewModel;
         if (_bar is not null)
         {
             _bar.ContextChanged += OnContextChanged;

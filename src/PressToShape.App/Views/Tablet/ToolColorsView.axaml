@@ -7,7 +7,7 @@
              xmlns:controls="using:PressToShape.App.Controls"
              controls:TextEditorControl.KeepsEditing="True"
              x:Class="PressToShape.App.Views.Tablet.ToolColorsView"
-             x:DataType="vm:SideBarViewModel"
+             x:DataType="vm:SettingsBarViewModel"
              IsEnabled="{Binding IsEnabled, FallbackValue=True}">
 
     <UserControl.Styles>
@@ -47,8 +47,8 @@
     </UserControl.Styles>
 
     <!-- The pickers need the view model of the panel. -->
-    <StackPanel DataContext="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
-        <Button x:Name="FillButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowFillColor}"
+    <StackPanel DataContext="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+        <Button x:Name="FillButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowFillColor}"
                 IsEnabled="{Binding Fill.IsEnabled}" ToolTip.Tip="{loc:T 'Fill color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Fill color'}">
             <Button.Flyout>
                 <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
@@ -65,7 +65,7 @@
             </Panel>
         </Button>
 
-        <Button x:Name="StrokeButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowStrokeColor}"
+        <Button x:Name="StrokeButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeColor}"
                 IsEnabled="{Binding Stroke.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
             <Button.Flyout>
                 <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
@@ -82,7 +82,7 @@
             </Panel>
         </Button>
 
-        <Button x:Name="BrushButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowBrushColor}"
+        <Button x:Name="BrushButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowBrushColor}"
                 IsEnabled="{Binding BrushColor.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
             <Button.Flyout>
                 <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
@@ -98,7 +98,7 @@
             </Panel>
         </Button>
 
-        <Button x:Name="SketchButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowSketchColor}"
+        <Button x:Name="SketchButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowSketchColor}"
                 ToolTip.Tip="{loc:T 'Sketch color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Sketch color'}">
             <Button.Flyout>
                 <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">

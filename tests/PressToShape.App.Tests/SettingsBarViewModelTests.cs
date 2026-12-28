@@ -12,9 +12,9 @@ using Xunit;
 
 namespace PressToShape.App.Tests;
 
-public sealed class SideBarViewModelTests
+public sealed class SettingsBarViewModelTests
 {
-    private sealed record Fixture(EditorState State, SideBarViewModel Bar, TabletPanelViewModel Panel, PathShape Line, Shape Box, Shape Text, CanvasAreaViewModel Canvas, SimplifySession Simplify, RingMenuViewModel Ring);
+    private sealed record Fixture(EditorState State, SettingsBarViewModel Bar, TabletPanelViewModel Panel, PathShape Line, Shape Box, Shape Text, CanvasAreaViewModel Canvas, SimplifySession Simplify, RingMenuViewModel Ring);
 
     private static Fixture Create(string tool = nameof(Tool.Select))
     {
@@ -32,7 +32,7 @@ public sealed class SideBarViewModelTests
             Content = _ => [RingSlotDefinition.WithCommand("One", MaterialIconKind.Layers, new RelayCommand(() => { }))],
         };
         var canvas = new CanvasAreaViewModel(shell.State, ring: ring, localizer: FakeLocalizer.Create(), simplify: simplify) { ViewportWidth = 2000, ViewportHeight = 1200 };
-        var bar = new SideBarViewModel(shell.State, shell.Inspector.Properties, panel, canvas);
+        var bar = new SettingsBarViewModel(shell.State, shell.Inspector.Properties, panel, canvas);
         return new Fixture(shell.State, bar, panel, line, box, text, canvas, simplify, ring);
     }
 
@@ -260,6 +260,6 @@ public sealed class SideBarViewModelTests
         Assert.Equal(visible, f.Bar.IsVisible);
     }
 
-    private static (bool Fill, bool Stroke, bool Brush, bool Sketch) Colors(SideBarViewModel bar) =>
+    private static (bool Fill, bool Stroke, bool Brush, bool Sketch) Colors(SettingsBarViewModel bar) =>
         (bar.ShowFillColor, bar.ShowStrokeColor, bar.ShowBrushColor, bar.ShowSketchColor);
 }

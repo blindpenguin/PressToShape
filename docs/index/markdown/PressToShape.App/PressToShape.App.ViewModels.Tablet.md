@@ -129,9 +129,9 @@ One tab of the actions panel: its title and its headings with their buttons.
 
 `internal enum BarContentType`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SideBarViewModel.cs:13-22`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:13-22`
 
-What the side bar is about.
+What the settings bar is about.
 
 **Members**
 
@@ -149,7 +149,7 @@ What the side bar is about.
 
 Source: `src/PressToShape.App/ViewModels/Tablet/BarNumberViewModel.cs:11-67`
 
-A number of the side bar: a button with the value, which opens a popup with a slider and the field to type it. The slider covers the practical range; a typed value has the range of the field.
+A number of the settings bar: a button with the value, which opens a popup with a slider and the field to type it. The slider covers the practical range; a typed value has the range of the field.
 
 **Members**
 
@@ -434,46 +434,27 @@ The dialog that asks for the new name of a drawing. Its texts are in the view.
 
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
-## SettingsDialogHost (class)
+## SettingsBarViewModel (class)
 
-`internal sealed class SettingsDialogHost : OverlayDialogHost<SettingsViewModel>`
+`internal partial sealed class SettingsBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SettingsDialogHost.cs:7-18`
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsBarViewModel.cs:28-286`
 
-Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
-
-**Members**
-
-- `public void Back()` - The Back button: goes from a page to the list, and cancels from the list. Does nothing if nothing is shown.
-- `protected IDisposable Subscribe(SettingsViewModel viewModel, Action close)` - _(no documentation)_
-
-**Relationships**
-
-- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
-- Injected into `PressToShape.App.Services.OverlaySettingsDialogs`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
-
-## SideBarViewModel (class)
-
-`internal partial sealed class SideBarViewModel : ViewModelBase`
-
-Source: `src/PressToShape.App/ViewModels/Tablet/SideBarViewModel.cs:28-286`
-
-The side bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
+The settings bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
 **Members**
 
-- `public IRelayCommand CurveCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.Curve`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.Curve.
-- `public IRelayCommand DeleteNodesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.DeleteNodes`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.DeleteNodes.
-- `public IRelayCommand MakeCornerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeCorner`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeCorner.
-- `public IRelayCommand MakeSmoothCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeSmooth`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeSmooth.
-- `public IRelayCommand MakeSymmetricCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeSymmetric`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MakeSymmetric.
-- `public IRelayCommand MergeAtFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeAtFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeAtFirst.
-- `public IRelayCommand MergeAtLastCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeAtLast`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeAtLast.
-- `public IRelayCommand MergeInMiddleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeInMiddle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.MergeInMiddle.
-- `public IRelayCommand MoreCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.More`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.More.
-- `public IRelayCommand StraightenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SideBarViewModel.Straighten`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SideBarViewModel.Straighten.
-- `public SideBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)` - _(no documentation)_
+- `public IRelayCommand CurveCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Curve`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Curve.
+- `public IRelayCommand DeleteNodesCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.DeleteNodes`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.DeleteNodes.
+- `public IRelayCommand MakeCornerCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeCorner`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeCorner.
+- `public IRelayCommand MakeSmoothCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeSmooth`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeSmooth.
+- `public IRelayCommand MakeSymmetricCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeSymmetric`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MakeSymmetric.
+- `public IRelayCommand MergeAtFirstCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeAtFirst`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeAtFirst.
+- `public IRelayCommand MergeAtLastCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeAtLast`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeAtLast.
+- `public IRelayCommand MergeInMiddleCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeInMiddle`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.MergeInMiddle.
+- `public IRelayCommand MoreCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.More`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.More.
+- `public IRelayCommand StraightenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Straighten`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.Straighten.
+- `public SettingsBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)` - _(no documentation)_
 - `public EventHandler? ContextChanged` - Raised when the bar is about something else, so an open popup no longer fits.
 - `public PropertiesViewModel Properties { get; }` - _(no documentation)_
 - `public BarNumberViewModel StrokeWidth { get; }` - _(no documentation)_
@@ -507,8 +488,27 @@ The side bar of the tablet: the few settings that fit what is selected or which 
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
-- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.SettingsBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
+
+## SettingsDialogHost (class)
+
+`internal sealed class SettingsDialogHost : OverlayDialogHost<SettingsViewModel>`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/SettingsDialogHost.cs:7-18`
+
+Shows the settings inside the layout. They are closed by OK, by Cancel or by dismiss.
+
+**Members**
+
+- `public void Back()` - The Back button: goes from a page to the list, and cancels from the list. Does nothing if nothing is shown.
+- `protected IDisposable Subscribe(SettingsViewModel viewModel, Action close)` - _(no documentation)_
+
+**Relationships**
+
+- Inherits `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
+- Injected into `PressToShape.App.Services.OverlaySettingsDialogs`
+- Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
 ## TabletPanelViewModel (class)
 
@@ -545,9 +545,9 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.InspectorViewModel`
 - Implements `PressToShape.App.ViewModels.Editor.ICanvasPressGuard`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
-- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
+- Injected into `PressToShape.App.Tests.SettingsBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 
 ## TabletShellViewModel (class)
@@ -566,7 +566,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `public TabletToolbarViewModel Toolbar { get; }` - _(no documentation)_
 - `public StatusBarViewModel StatusBar { get; }` - The status bar under the canvas: selection summary, the busy text and the zoom controls.
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
-- `public SideBarViewModel SideBar { get; }` - The bar at the top of the canvas with the settings that fit what is selected or the active tool.
+- `public SettingsBarViewModel SettingsBar { get; }` - The bar at the top of the canvas with the settings that fit what is selected or the active tool.
 - `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
 - `public TabletToolColumnViewModel Column { get; }` - The tool column with its tool groups and the swatches.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
@@ -586,7 +586,7 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `internal void StartNewDrawing((double Width, double Height)? size)` - Shows an empty drawing with the next free name. It gets its place in the library with its first change.
 - `protected Task StartAsync()` - The start: the copies of earlier versions become drawings, and the gallery is shown.
 - `protected Task CreateDocumentAsync()` - New: asks for the size, closes the open drawing and shows an empty one.
-- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, a tool group flyout, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
+- `public Task<bool> RequestBackAsync()` - The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, the panel. Only when none of them is open does it do what PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestLeaveAsync does.
 - `public Task<bool> TryRequestBackAsync()` - Like PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync, but a failure does not escape: it is reported to the user and the app stays. The view calls this from an async void handler, where an exception would end the app.
 - `public Task<bool> RequestLeaveAsync()` - Leaving was asked for. While a dialog is open, it is closed and the app stays. With a drawing open, the drawing is saved and the gallery is shown. In the gallery the app is left, without a question, because nothing is unsaved there.
 
@@ -610,24 +610,24 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 
 `internal partial sealed class TabletToolColumnViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:16-87`
+Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:16-71`
 
-The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the color buttons below. Only one group flyout is open at a time.
+The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the color buttons below. It also holds what the variants column beside it shows.
 
 **Members**
 
-- `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SideBarViewModel colors)` - _(no documentation)_
+- `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SettingsBarViewModel colors)` - _(no documentation)_
 - `public IReadOnlyList<ToolGroupViewModel> Groups { get; }` - Every group of tools.
 - `public IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }` - _(no documentation)_
-- `public SideBarViewModel Colors { get; }` - What the color buttons below the icons show. It is the view model of the side column, which holds their rules.
-- `public bool HasOpenFlyout { get; }` - Whether a group flyout is open.
-- `public void CloseFlyouts()` - Closes every open group flyout.
+- `public IReadOnlyList<ToolItemViewModel> Variants { get; private set; }` - _(no documentation)_
+- `public bool HasVariants { get; private set; }` - _(no documentation)_
+- `public SettingsBarViewModel Colors { get; }` - What the color buttons below the icons show. It is the view model of the settings bar, which holds their rules.
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
@@ -663,21 +663,18 @@ The compact toolbar of the tablet layout: the gallery button, the name of the dr
 
 `internal partial sealed class ToolGroupViewModel : LocalizedViewModel`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19-118`
+Source: `src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19-87`
 
-One icon of the tablet tool column. It shows the current tool of its group; a tap uses that tool; a long press, or a tap while the group is active, opens a flyout with all the tools of the group. The active tool of PressToShape.App.Workspace.EditorState stays the only truth: this view model only remembers which member of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
+One icon of the tablet tool column. It shows the current tool of its group, and a tap uses that tool. The other tools of the group are chosen in the variants column. The active tool of PressToShape.App.Workspace.EditorState stays the only truth: this view model only remembers which member of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
 
 **Members**
 
-- `public IRelayCommand OpenFlyoutCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.OpenFlyout`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.OpenFlyout.
 - `public IRelayCommand SelectCurrentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectCurrent`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectCurrent.
-- `public IRelayCommand<ToolItemViewModel> SelectMemberCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectMember(PressToShape.App.ViewModels.Editor.ToolItemViewModel)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectMember.
 - `public ToolGroupViewModel(ToolGroupDefinition definition, ToolboxViewModel toolbox, EditorState state, ILocalizer localizer)` - _(no documentation)_
-- `public IReadOnlyList<ToolItemViewModel> Members { get; }` - The tools of the group, in order. The flyout lists them.
-- `public bool IsGroup { get; }` - Whether the group has more than one tool, so it shows a mark and has a flyout.
+- `public IReadOnlyList<ToolItemViewModel> Members { get; }` - The tools of the group, in order. The variants column lists them.
+- `public bool IsGroup { get; }` - Whether the group has more than one tool, so it shows a mark and has variants.
 - `public ToolItemViewModel Current { get; private set; }` - The tool a tap uses: the last one chosen in this group.
 - `public bool IsActive { get; set; }` - _(no documentation)_
-- `public bool IsFlyoutOpen { get; set; }` - _(no documentation)_
 - `public string Name { get; }` - The translated name of the current tool. It is also the accessible name of the icon.
 - `public string ToolTip { get; }` - _(no documentation)_
 - `public MaterialIconKind Icon { get; }` - _(no documentation)_

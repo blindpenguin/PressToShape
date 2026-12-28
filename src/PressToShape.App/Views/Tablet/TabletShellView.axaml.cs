@@ -1,5 +1,4 @@
 using System;
-using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -24,7 +23,6 @@ public partial class TabletShellView : UserControl
     private readonly BackRequestGuard _backGuard = new();
     private readonly DispatcherTimer _autosaveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private TopLevel? _topLevel;
-    private TabletToolColumnViewModel? _column;
 
     public TabletShellView()
     {
@@ -37,7 +35,8 @@ public partial class TabletShellView : UserControl
         _autosaveTimer.Tick += OnAutosaveTick;
 
         ActionsBackdrop.PointerPressed += OnActionsBackdropPressed;
-        SideBarCell.PropertyChanged += OnSideBarCellChanged;
+        VariantsCell.PropertyChanged += OnVariantsCellChanged;
+        SettingsBarCell.PropertyChanged += OnSettingsBarCellChanged;
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
         // A menu or a flyout that closed a moment ago was closed by the Escape half of a Back key press, see BackRequestGuard.
@@ -50,30 +49,6 @@ public partial class TabletShellView : UserControl
         if (DataContext is TabletShellViewModel shell)
         {
             await shell.TryStartAsync();
-        }
-    }
-
-    protected override void OnDataContextChanged(EventArgs e)
-    {
-        base.OnDataContextChanged(e);
-
-        if (_column is not null)
-        {
-            _column.PropertyChanged -= OnColumnChanged;
-        }
-
-        _column = (DataContext as TabletShellViewModel)?.Column;
-        if (_column is not null)
-        {
-            _column.PropertyChanged += OnColumnChanged;
-        }
-    }
-
-    private void OnColumnChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(TabletToolColumnViewModel.HasOpenFlyout) && _column is { HasOpenFlyout: false })
-        {
-            _backGuard.NoteClosed(Environment.TickCount64);
         }
     }
 
@@ -148,7 +123,7 @@ public partial class TabletShellView : UserControl
     }
 
     // The Back button. The event is handled so Android does not leave first. A menu of the status bar is closed first and nothing else happens; otherwise the
-    // view model decides (close a dialog, a tool flyout or the panel, ask about unsaved changes, or leave).
+    // view model decides (close a dialog, or the panel, ask about unsaved changes, or leave).
     private async void OnBackRequested(object? sender, RoutedEventArgs e)
     {
         if (DataContext is TabletShellViewModel shell)
@@ -168,13 +143,22 @@ public partial class TabletShellView : UserControl
         }
     }
 
-    // The side bar appears or goes: the canvas keeps the artboard where it is. Before the canvas has a width, nothing moves.
-    private void OnSideBarCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    // The variants column or the settings bar appears or goes: the canvas keeps the artboard where it is. Before the canvas has a size, nothing moves.
+    private void OnVariantsCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == BoundsProperty && DataContext is TabletShellViewModel { Canvas.ViewportWidth: > 0 } shell)
         {
             var (before, after) = e.GetOldAndNewValue<Rect>();
             shell.Canvas.ExpectLeftShift(after.Width - before.Width);
+        }
+    }
+
+    private void OnSettingsBarCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == BoundsProperty && DataContext is TabletShellViewModel { Canvas.ViewportHeight: > 0 } shell)
+        {
+            var (before, after) = e.GetOldAndNewValue<Rect>();
+            shell.Canvas.ExpectTopShift(after.Height - before.Height);
         }
     }
 

@@ -58,8 +58,8 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         DocumentSettingsHost = documentSettingsHost ?? new DocumentSettingsDialogHost();
 
         Panel = new TabletPanelViewModel(Inspector, localizer);
-        SideBar = new SideBarViewModel(State, Inspector.Properties, Panel, Canvas);
-        Column = new TabletToolColumnViewModel(Toolbox, State, localizer, SideBar);
+        SettingsBar = new SettingsBarViewModel(State, Inspector.Properties, Panel, Canvas);
+        Column = new TabletToolColumnViewModel(Toolbox, State, localizer, SettingsBar);
         Actions = new ActionsPanelViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands, LayerCommands,
             new AsyncRelayCommand(() => GuardAsync(async () =>
             {
@@ -81,12 +81,11 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             services.DocumentExporter ?? new DocumentExporter(TextMeasurer), OpenDrawingAsync, CreateDocumentAsync, pictures: services.PictureImporter, palettes: services.Palettes);
         FileService.NameWithoutFile = () => _saver.Name;
         Toolbar = new TabletToolbarViewModel(localizer, this, UndoCommand, RedoCommand, Actions, Panel, new AsyncRelayCommand(() => GuardAsync(CloseDrawingAsync)));
-        // The panel and the column live as long as the shell, so this subscription is never removed.
+        // The panel lives as long as the shell, so this subscription is never removed.
         Actions.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ActionsPanelViewModel.IsOpen) && Actions.IsOpen)
             {
-                Column.CloseFlyouts();
                 TakePhotoCommand.NotifyCanExecuteChanged();
             }
         };
@@ -105,7 +104,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     public TabletPanelViewModel Panel { get; }
 
     /// <summary>The bar at the top of the canvas with the settings that fit what is selected or the active tool.</summary>
-    public SideBarViewModel SideBar { get; }
+    public SettingsBarViewModel SettingsBar { get; }
 
     /// <summary>The actions panel that the "..." button opens.</summary>
     public ActionsPanelViewModel Actions { get; }
@@ -387,7 +386,6 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
             if (await SaveAndStopAsync())
             {
                 Actions.Close();
-                Column.CloseFlyouts();
                 Panel.Close();
                 Gallery.IsOpen = true;
                 await Gallery.RefreshAsync();
@@ -459,7 +457,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     /// <summary>
     /// The Back button was pressed (after the view closed a menu of the status bar, if one was open). It closes the topmost thing that is open and
     /// stops there: a message dialog (as Cancel), the message about a crash, the rename dialog, the export and the Document Settings dialog, the new document dialog, the
-    /// settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, a tool group flyout, the panel. Only when none of them is open
+    /// settings (a page goes back to the list, the list cancels), the ring menu, the actions panel, the panel. Only when none of them is open
     /// does it do what <see cref="RequestLeaveAsync"/> does.
     /// </summary>
     /// <returns>Whether the app was told to end.</returns>
@@ -516,12 +514,6 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         if (Actions.IsOpen)
         {
             Actions.Close();
-            return Task.FromResult(false);
-        }
-
-        if (Column.HasOpenFlyout)
-        {
-            Column.CloseFlyouts();
             return Task.FromResult(false);
         }
 

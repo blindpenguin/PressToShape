@@ -8,7 +8,7 @@ Class: `PressToShape.App.Views.Tablet.TabletSettingsView`.
 - `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:135)
 - `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:157)
 - `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:174)
-- `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:57 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:57)
+- `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:65 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:65)
 - `T:PressToShape.App.ViewModels.Editor.SettingsViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/TabletSettingsView.axaml:1)
 
 ## Bindings
