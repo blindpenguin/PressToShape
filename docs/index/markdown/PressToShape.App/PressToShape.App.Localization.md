@@ -144,7 +144,6 @@ Translates user-visible texts. The English source text is the message id.
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`

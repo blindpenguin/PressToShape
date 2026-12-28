@@ -52,12 +52,10 @@ The brush of a swatch for a color or a gradient.
 - used at src/PressToShape.App/Views/Editor/PropertiesView.axaml:267
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:54
 - used at src/PressToShape.App/Views/Editor/SwatchesView.axaml:73
-- used at src/PressToShape.App/Views/Tablet/SideBarView.axaml:121
-- used at src/PressToShape.App/Views/Tablet/SideBarView.axaml:140
-- used at src/PressToShape.App/Views/Tablet/SideBarView.axaml:159
-- used at src/PressToShape.App/Views/Tablet/SideBarView.axaml:179
-- used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:30
-- used at src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml:36
+- used at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:110
+- used at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:60
+- used at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:77
+- used at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:94
 
 ## PngToBitmapConverter
 

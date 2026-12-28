@@ -357,9 +357,7 @@
         <Setter Property="Margin" Value="2,4" />
     </Style>
     <!-- A swatch does not grey out by itself. -->
-    <Style Selector="Border.sideBar Button:disabled Border.swatch">
-        <Setter Property="Opacity" Value="0.4" />
-    </Style>
+
 
     <Style Selector="Border.countStepper">
         <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />

@@ -6,13 +6,11 @@ using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using PressToShape.App.Controls;
 using PressToShape.App.ViewModels.Tablet;
-using PressToShape.App.Views.Editor;
 
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// The side bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when
-/// the bar is about something else. Every decision is in <see cref="SideBarViewModel"/>.
+/// The side bar of the tablet. The code-behind closes every popup when the bar is about something else. Every decision is in <see cref="SideBarViewModel"/>.
 /// </summary>
 public partial class SideBarView : UserControl
 {
@@ -57,21 +55,4 @@ public partial class SideBarView : UserControl
 
     // Posted: Click comes before the command, and a button in a closed popup has no command anymore.
     private void OnMergeChosen(object? sender, RoutedEventArgs e) => Dispatcher.UIThread.Post(() => OnContextChanged(sender, EventArgs.Empty));
-
-    private static ColorPickerView? PickerOf(object? sender) => (sender as Flyout)?.Content as ColorPickerView;
-
-    private void OnColorFlyoutOpened(object? sender, EventArgs e) => PickerOf(sender)?.Open();
-
-    private void OnColorFlyoutClosed(object? sender, EventArgs e) => PickerOf(sender)?.Close();
-
-    private void OnColorCloseRequested(object? sender, EventArgs e)
-    {
-        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
-        {
-            if (button.Flyout is Flyout { Content: var content } && ReferenceEquals(content, sender))
-            {
-                button.Flyout.Hide();
-            }
-        }
-    }
 }

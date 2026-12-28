@@ -457,7 +457,7 @@ Shows the settings inside the layout. They are closed by OK, by Cancel or by dis
 
 `internal partial sealed class SideBarViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/SideBarViewModel.cs:28-255`
+Source: `src/PressToShape.App/ViewModels/Tablet/SideBarViewModel.cs:28-286`
 
 The side bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the PressToShape.App.ViewModels.Editor.PropertiesViewModel and the PressToShape.App.Workspace.NodeEditor; this class only decides what is shown.
 
@@ -485,12 +485,15 @@ The side bar of the tablet: the few settings that fit what is selected or which 
 - `public BarContentType Content { get; private set; }` - _(no documentation)_
 - `public bool IsVisible { get; private set; }` - _(no documentation)_
 - `public bool IsEnabled { get; private set; }` - _(no documentation)_
+- `public bool ShowFillColor { get; private set; }` - _(no documentation)_
+- `public bool ShowStrokeColor { get; private set; }` - _(no documentation)_
+- `public bool ShowBrushColor { get; private set; }` - _(no documentation)_
+- `public bool ShowSketchColor { get; private set; }` - _(no documentation)_
 - `public bool ShowNode { get; }` - _(no documentation)_
 - `public bool ShowBrush { get; }` - _(no documentation)_
 - `public bool ShowText { get; }` - _(no documentation)_
 - `public bool ShowSketch { get; }` - _(no documentation)_
-- `public bool ShowFill { get; }` - _(no documentation)_
-- `public bool ShowStroke { get; }` - _(no documentation)_
+- `public bool ShowStrokeWidth { get; }` - _(no documentation)_
 - `public bool ShowOpacity { get; }` - _(no documentation)_
 - `public bool IsCorner { get; }` - _(no documentation)_
 - `public bool IsSmooth { get; }` - _(no documentation)_
@@ -505,33 +508,6 @@ The side bar of the tablet: the few settings that fit what is selected or which 
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
-
-## TabletColorSwatchViewModel (class)
-
-`internal partial sealed class TabletColorSwatchViewModel : LocalizedViewModel`
-
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletColorSwatchViewModel.cs:19-95`
-
-The small color swatch at the bottom of the tablet tool column: the fill in the middle and the stroke as a ring around it. It shows what the Properties panel shows (the color of the selection, or of the next shape when nothing is selected) by reading the fill and stroke fields of the PressToShape.App.ViewModels.Editor.PropertiesViewModel, so there is one source of truth. A tap opens the Properties panel at its Appearance section, where the colors are edited.
-
-**Members**
-
-- `public IRelayCommand OpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.Open`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.Open.
-- `public TabletColorSwatchViewModel(PropertiesViewModel properties, TabletPanelViewModel panel, ILocalizer localizer)` - _(no documentation)_
-- `public Color FillColor { get; }` - The fill color. Only meaningful while PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasFill is true.
-- `public bool HasFill { get; }` - Whether the fill has a color. False for no fill and for a selection with different fills.
-- `public Color StrokeColor { get; }` - The stroke color. Only meaningful while PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.HasStroke is true.
-- `public bool HasStroke { get; }` - Whether the stroke has a color. False for no stroke and for a selection with different strokes.
-- `public Paint? FillPaint { get; }` - What the middle square shows: the fill color or gradient.
-- `public Paint? StrokePaint { get; }` - What the ring shows: the stroke color or gradient.
-- `public string Name { get; }` - The translated name, used as the tooltip and as the accessible name.
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.PropertiesViewModel`
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
-- Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 
 ## TabletPanelViewModel (class)
@@ -572,7 +548,6 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 - Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 
 ## TabletShellViewModel (class)
@@ -637,14 +612,14 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 
 Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:16-87`
 
-The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the small fill and stroke swatch below. Only one group flyout is open at a time.
+The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the color buttons below. Only one group flyout is open at a time.
 
 **Members**
 
-- `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, TabletColorSwatchViewModel colorSwatch)` - _(no documentation)_
+- `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SideBarViewModel colors)` - _(no documentation)_
 - `public IReadOnlyList<ToolGroupViewModel> Groups { get; }` - Every group of tools.
 - `public IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }` - _(no documentation)_
-- `public TabletColorSwatchViewModel ColorSwatch { get; }` - The small fill and stroke swatch below the icons. A tap opens the Properties panel.
+- `public SideBarViewModel Colors { get; }` - What the color buttons below the icons show. It is the view model of the side column, which holds their rules.
 - `public bool HasOpenFlyout { get; }` - Whether a group flyout is open.
 - `public void CloseFlyouts()` - Closes every open group flyout.
 
@@ -652,7 +627,7 @@ The tool column of the tablet layout: one icon per tool group (see PressToShape.
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 

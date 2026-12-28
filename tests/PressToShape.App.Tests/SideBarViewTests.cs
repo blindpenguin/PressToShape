@@ -260,7 +260,7 @@ public sealed class SideBarViewTests
         var (shell, view, window) = Open();
         new LayerEditor(shell.State, FakeLocalizer.Create()).AddSketch();
         Dispatcher.UIThread.RunJobs();
-        var button = Bar(view).GetVisualDescendants().OfType<Button>().Single(b => b.Name == "SketchButton");
+        var button = view.GetVisualDescendants().OfType<ToolColorsView>().Single().GetVisualDescendants().OfType<Button>().Single(b => b.Name == "SketchButton");
 
         button.Flyout!.ShowAt(button);
         Dispatcher.UIThread.RunJobs();
@@ -268,6 +268,22 @@ public sealed class SideBarViewTests
         var picker = (ColorPickerView)((Flyout)button.Flyout!).Content!;
         Assert.Same(shell.Inspector.Properties, picker.DataContext);
         Assert.False(picker.FindControl<Button>("NoneButton")!.IsVisible);
+        window.Close();
+    });
+
+    [Fact]
+    public void Column_HasNoColorSetting() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        shell.State.ActiveTool = Tool.Rectangle;
+        Dispatcher.UIThread.RunJobs();
+
+        var names = Bar(view).GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyVisible)
+            .Select(button => AutomationProperties.GetName(button)).ToList();
+
+        Assert.DoesNotContain("Fill color", names);
+        Assert.DoesNotContain("Stroke color", names);
+        Assert.Contains("More", names);
         window.Close();
     });
 

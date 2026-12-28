@@ -190,7 +190,6 @@
     <x:Double x:Key="ToolbarComboWidth">170</x:Double>
     <x:Double x:Key="SimplifySliderWidth">160</x:Double>
     <x:Double x:Key="BarSliderWidth">280</x:Double>
-    <x:Double x:Key="BarSwatchSize">24</x:Double>
     <!-- The column of settings of the tablet, beside the tool column. Its width is fixed, so the canvas does not move with a value. -->
     <x:Double x:Key="SideBarWidth">64</x:Double>
     <Thickness x:Key="SideBarPadding">4,6</Thickness>
@@ -229,9 +228,9 @@
 
     <!-- The tablet tool column: the corner mark of a tool group, and the height of an entry in a group's flyout. -->
     <x:Double x:Key="ToolGroupMarkSize">7</x:Double>
-    <!-- The tablet color swatch at the bottom of the tool column: the stroke ring and the fill square inside it (the button around it is 48 dp). -->
-    <x:Double x:Key="ColorSwatchRingSize">40</x:Double>
-    <x:Double x:Key="ColorSwatchFillSize">22</x:Double>
+    <!-- The tablet color buttons at the bottom of the tool column: the square of a color, and the hole that makes a stroke color a ring. -->
+    <x:Double x:Key="ToolColorSize">32</x:Double>
+    <x:Double x:Key="ToolColorHoleSize">16</x:Double>
     <x:Double x:Key="ToolFlyoutItemHeight">36</x:Double>
 
     <!-- Panels: icon size, the color chips of the Properties panel, and the smallest tappable size that a chip button has. -->

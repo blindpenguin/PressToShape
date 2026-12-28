@@ -226,6 +226,9 @@ internal sealed partial class PropertiesViewModel : LocalizedViewModel
     /// </summary>
     public bool ShowFillAndStroke => Generator?.IsShown != true && Mirror?.IsShown != true && Mask?.IsMaskGroupSelected != true && !HasOnlyImagesSelected;
 
+    /// <summary>Whether fill and stroke mean something for the selection, or for the next shape, whichever tool is active.</summary>
+    public bool ColorsApply => !HasLiveChildSelected && ShowFillAndStroke;
+
     private bool HasOnlyImagesSelected =>
         SelectedShapes() is { Count: > 0 } shapes && shapes.All(shape => shape.Leaves().All(leaf => leaf is ImageShape));
 

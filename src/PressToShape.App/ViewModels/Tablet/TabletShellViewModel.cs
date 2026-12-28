@@ -58,7 +58,8 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         DocumentSettingsHost = documentSettingsHost ?? new DocumentSettingsDialogHost();
 
         Panel = new TabletPanelViewModel(Inspector, localizer);
-        Column = new TabletToolColumnViewModel(Toolbox, State, localizer, new TabletColorSwatchViewModel(Inspector.Properties, Panel, localizer));
+        SideBar = new SideBarViewModel(State, Inspector.Properties, Panel, Canvas);
+        Column = new TabletToolColumnViewModel(Toolbox, State, localizer, SideBar);
         Actions = new ActionsPanelViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands, LayerCommands,
             new AsyncRelayCommand(() => GuardAsync(async () =>
             {
@@ -92,7 +93,6 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         Canvas.PropertyChanged += OnCanvasSized;
         Canvas.PressGuard = Panel;
         StatusBar = new StatusBarViewModel(State, localizer, FitToWindow, PathEditing, Images);
-        SideBar = new SideBarViewModel(State, Inspector.Properties, Panel, Canvas);
         AttachIncoming(incoming, services.PictureImporter);
         AttachIncomingDrawings(incomingDrawings);
     }

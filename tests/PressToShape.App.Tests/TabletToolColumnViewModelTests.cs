@@ -1,4 +1,5 @@
 using System.Linq;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using Xunit;
@@ -11,7 +12,7 @@ public class TabletToolColumnViewModelTests
     {
         shell = new TestShell();
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        return new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, new TabletColorSwatchViewModel(shell.Inspector.Properties, panel, shell.LocalizerForTests));
+        return new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, new SideBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State, localizer: FakeLocalizer.Create())));
     }
 
     [Fact]
@@ -25,11 +26,11 @@ public class TabletToolColumnViewModelTests
     }
 
     [Fact]
-    public void ColorSwatch_IsGiven_AndNullIsRefused()
+    public void Colors_AreGiven_AndNullIsRefused()
     {
         var column = Make(out var shell);
 
-        Assert.NotNull(column.ColorSwatch);
+        Assert.NotNull(column.Colors);
         Assert.Throws<System.ArgumentNullException>(() => new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, null!));
     }
 

@@ -10,17 +10,17 @@ using PressToShape.App.Workspace;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// The tool column of the tablet layout: one icon per tool group (see <see cref="ToolGroups"/>), and the small fill and stroke swatch below.
+/// The tool column of the tablet layout: one icon per tool group (see <see cref="ToolGroups"/>), and the color buttons below.
 /// Only one group flyout is open at a time.
 /// </summary>
 internal sealed partial class TabletToolColumnViewModel : ViewModelBase
 {
     private readonly EditorState _state;
 
-    public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, TabletColorSwatchViewModel colorSwatch)
+    public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SideBarViewModel colors)
     {
         ArgumentNullException.ThrowIfNull(toolbox);
-        ColorSwatch = colorSwatch ?? throw new ArgumentNullException(nameof(colorSwatch));
+        Colors = colors ?? throw new ArgumentNullException(nameof(colors));
         _state = state ?? throw new ArgumentNullException(nameof(state));
         Groups = ToolGroups.All.Select(definition => new ToolGroupViewModel(definition, toolbox, state, localizer)).ToList();
 
@@ -40,8 +40,8 @@ internal sealed partial class TabletToolColumnViewModel : ViewModelBase
     /// <summary>The icons from top to bottom: the groups with tools for the active layer.</summary>
     [ObservableProperty] public partial IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }
 
-    /// <summary>The small fill and stroke swatch below the icons. A tap opens the Properties panel.</summary>
-    public TabletColorSwatchViewModel ColorSwatch { get; }
+    /// <summary>What the color buttons below the icons show. It is the view model of the side column, which holds their rules.</summary>
+    public SideBarViewModel Colors { get; }
 
     /// <summary>Whether a group flyout is open.</summary>
     public bool HasOpenFlyout => Groups.Any(group => group.IsFlyoutOpen);

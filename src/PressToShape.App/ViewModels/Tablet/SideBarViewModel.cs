@@ -88,6 +88,15 @@ internal sealed partial class SideBarViewModel : ViewModelBase
     /// <summary>Whether the buttons can be used: not while a task on the canvas runs.</summary>
     [ObservableProperty] public partial bool IsEnabled { get; private set; }
 
+    // The color buttons at the bottom of the tool column. They are set in Refresh, so they hold still with the column.
+    [ObservableProperty] public partial bool ShowFillColor { get; private set; }
+
+    [ObservableProperty] public partial bool ShowStrokeColor { get; private set; }
+
+    [ObservableProperty] public partial bool ShowBrushColor { get; private set; }
+
+    [ObservableProperty] public partial bool ShowSketchColor { get; private set; }
+
     public bool ShowNode => Content == BarContentType.Node;
 
     public bool ShowBrush => Content == BarContentType.Brush;
@@ -96,9 +105,7 @@ internal sealed partial class SideBarViewModel : ViewModelBase
 
     public bool ShowSketch => Content == BarContentType.Sketch;
 
-    public bool ShowFill => Content is BarContentType.Object or BarContentType.NextShape or BarContentType.Text && OffersColors;
-
-    public bool ShowStroke => Content is BarContentType.Object or BarContentType.NextShape && OffersColors;
+    public bool ShowStrokeWidth => Content is BarContentType.Object or BarContentType.NextShape && OffersColors;
 
     public bool ShowOpacity => Content == BarContentType.Object && Properties.ShowAppearance;
 
@@ -184,6 +191,7 @@ internal sealed partial class SideBarViewModel : ViewModelBase
             case nameof(EditorState.TextEdit):
             case nameof(EditorState.Crop):
             case nameof(EditorState.IsDragInProgress):
+            case nameof(EditorState.IsSketchLayerActive):
                 Refresh();
                 break;
         }
@@ -221,6 +229,29 @@ internal sealed partial class SideBarViewModel : ViewModelBase
         return tool is Tool.Rectangle or Tool.Ellipse or Tool.Pen ? BarContentType.NextShape : BarContentType.None;
     }
 
+    // The tool comes first, the content second.
+    private void RefreshColors()
+    {
+        var tool = _state.ActiveTool;
+        var isSketch = tool is Tool.Pencil or Tool.Fill || (tool is Tool.Lasso or Tool.Hand && _state.IsSketchLayerActive);
+        var isVector = !isSketch && tool is not (Tool.Brush or Tool.SketchEraser) && Properties.ColorsApply;
+
+        ShowBrushColor = tool == Tool.Brush;
+        ShowSketchColor = isSketch;
+        ShowFillColor = isVector;
+        ShowStrokeColor = isVector && Content != BarContentType.Text;
+    }
+
+    // Whether the column would hold more than the More button. A child of a live shape, for one, has no setting.
+    private bool HasSettings() => Content switch
+    {
+        BarContentType.None => false,
+        BarContentType.Sketch => Properties.ShowSketchSize,
+        BarContentType.Object => Properties.ShowAppearance,
+        BarContentType.NextShape => OffersColors,
+        _ => true,
+    };
+
     private void Refresh()
     {
         IsEnabled = _state.Crop is null && _canvas.SimplifyBar?.IsVisible != true && _canvas.Ring?.IsOpen != true;
@@ -233,10 +264,10 @@ internal sealed partial class SideBarViewModel : ViewModelBase
 
         Content = Fitting();
 
-        // Without any setting that applies, as for a child of a live shape, there is nothing to show.
-        IsVisible = Content != BarContentType.None && !(Content is BarContentType.Object or BarContentType.NextShape && !Properties.ShowAppearance);
+        RefreshColors();
+        IsVisible = HasSettings();
 
-        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowText), nameof(ShowFill), nameof(ShowStroke), nameof(ShowOpacity),
+        foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowText), nameof(ShowStrokeWidth), nameof(ShowOpacity),
             nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])
         {
             OnPropertyChanged(name);

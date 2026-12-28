@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 34 symbols
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8391 symbols, 33274 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8409 symbols, 33236 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (5 types)
@@ -31,7 +31,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8391 symbols, 3327
 - [PressToShape.App.ViewModels](PressToShape.App/PressToShape.App.ViewModels.md) (4 types)
 - [PressToShape.App.ViewModels.Desktop](PressToShape.App/PressToShape.App.ViewModels.Desktop.md) (6 types)
 - [PressToShape.App.ViewModels.Editor](PressToShape.App/PressToShape.App.ViewModels.Editor.md) (80 types)
-- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (27 types)
+- [PressToShape.App.ViewModels.Tablet](PressToShape.App/PressToShape.App.ViewModels.Tablet.md) (26 types)
 - [PressToShape.App.Views](PressToShape.App/PressToShape.App.Views.md) (3 types)
 - [PressToShape.App.Views.Desktop](PressToShape.App/PressToShape.App.Views.Desktop.md) (13 types)
 - [PressToShape.App.Views.Editor](PressToShape.App/PressToShape.App.Views.Editor.md) (34 types)
@@ -89,8 +89,7 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8391 symbols, 3327
 - [BarNumberView.axaml](PressToShape.App/xaml/Views.Tablet.BarNumberView.axaml.md) (XAML, 13 bindings)
 - [GalleryView.axaml](PressToShape.App/xaml/Views.Tablet.GalleryView.axaml.md) (XAML, 13 bindings)
 - [RenameView.axaml](PressToShape.App/xaml/Views.Tablet.RenameView.axaml.md) (XAML, 4 bindings)
-- [SideBarView.axaml](PressToShape.App/xaml/Views.Tablet.SideBarView.axaml.md) (XAML, 63 bindings)
-- [TabletColorSwatchView.axaml](PressToShape.App/xaml/Views.Tablet.TabletColorSwatchView.axaml.md) (XAML, 9 bindings)
+- [SideBarView.axaml](PressToShape.App/xaml/Views.Tablet.SideBarView.axaml.md) (XAML, 41 bindings)
 - [TabletNewDocumentView.axaml](PressToShape.App/xaml/Views.Tablet.TabletNewDocumentView.axaml.md) (XAML, 0 bindings)
 - [TabletPanelView.axaml](PressToShape.App/xaml/Views.Tablet.TabletPanelView.axaml.md) (XAML, 9 bindings)
 - [TabletSettingsView.axaml](PressToShape.App/xaml/Views.Tablet.TabletSettingsView.axaml.md) (XAML, 13 bindings)
@@ -98,13 +97,14 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8391 symbols, 3327
 - [TabletStatusBarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletStatusBarView.axaml.md) (XAML, 19 bindings)
 - [TabletToolColumnView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolColumnView.axaml.md) (XAML, 18 bindings)
 - [TabletToolbarView.axaml](PressToShape.App/xaml/Views.Tablet.TabletToolbarView.axaml.md) (XAML, 33 bindings)
+- [ToolColorsView.axaml](PressToShape.App/xaml/Views.Tablet.ToolColorsView.axaml.md) (XAML, 21 bindings)
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6831 symbols, 60596 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6816 symbols, 60449 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (463 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (462 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App.Tests/System.Text.RegularExpressions.Generated.md) (2 types)
 

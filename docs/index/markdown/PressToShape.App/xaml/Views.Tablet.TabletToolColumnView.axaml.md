@@ -5,8 +5,7 @@ Class: `PressToShape.App.Views.Tablet.TabletToolColumnView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:1003)
-- `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:1022)
+- `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:1002)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:708)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:724)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:740)
@@ -20,7 +19,7 @@ Class: `PressToShape.App.Views.Tablet.TabletToolColumnView`.
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:899)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:917)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:933)
-- `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:948)
+- `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:947)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:978)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24)
 - `T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:1)
@@ -43,7 +42,7 @@ Class: `PressToShape.App.Views.Tablet.TabletToolColumnView`.
 - line 61: controls:ToolToggleButton.AutomationProperties.Name = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Name` (verified)
 - line 63: materialIcons:MaterialIcon.Kind = Binding `Icon` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Icon` (verified)
 - line 64: TextBlock.Text = Binding `Name` -> `P:PressToShape.App.ViewModels.Editor.ToolItemViewModel.Name` (verified)
-- line 82: local:TabletColorSwatchView.DataContext = Binding `ColorSwatch` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.ColorSwatch` (verified)
+- line 82: local:ToolColorsView.DataContext = Binding `Colors` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.Colors` (verified)
 - line 85: ItemsControl.ItemsSource = Binding `VisibleGroups` -> `P:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel.VisibleGroups` (verified)
 
 ## Resource references

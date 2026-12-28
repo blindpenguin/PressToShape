@@ -4,7 +4,8 @@
 
 The floating bar of the tablet becomes the **side bar**: a docked column between the tool column and the canvas. It keeps the
 content rules, values and popups of the bar. What changes is its place and layout, when it shows, that it holds still while the
-pointer is down, and that the drawing stays in place when it appears or disappears.
+pointer is down, and that the drawing stays in place when it appears or disappears. The colors are not in the column: they are buttons at the bottom of
+the tool column (R5).
 
 ## Steering Document Alignment
 
@@ -20,6 +21,7 @@ The desktop layout does not change.
 ### Existing Components to Leverage
 - **`FloatingBarViewModel`**: content rules (`Fitting`), node commands, More. Renamed to `SideBarViewModel`.
 - **`FloatingBarView`**: buttons, color flyouts, merge choices, `HoldName`. Renamed to `SideBarView`, laid out vertically.
+- **`ColorPickerView`** and the color fields of `PropertiesViewModel`: the new color buttons.
 - **`BarNumberView` / `BarNumberViewModel`**: the number buttons and their slider popup.
 - **`EditorState.SetViewport` / `SetPan`**: the existing pan limit gives R3.3.
 
@@ -58,16 +60,45 @@ The shift comes from the measured position, so it needs no knowledge of the colu
 ## Components and Interfaces
 
 ### SideBarViewModel
-- **Purpose:** what the column shows, and whether it shows and is usable.
+- **Purpose:** what the column and the color buttons show, and whether they show and are usable.
 - **Interfaces:** as the bar today, plus `IsEnabled`: false while an image is cropped, a path simplified or the ring menu is
   open (R4.4). `IsVisible` depends only on having something to offer (R3.1) and no longer on drags, tasks or the panel (R4.3).
+- **Colors (R5):** `ShowFill`, `ShowStroke`, `ShowBrush` and `ShowSketchColor` say which color buttons show. They are set in
+  `Refresh`, so they hold still with the rest (R5.5), and follow the tool first and the content second:
+
+  | Tool or content, in this order | Buttons |
+  |---|---|
+  | brush | brush |
+  | sketch pencil, sketch fill; lasso or hand on a sketch layer | sketch color |
+  | sketch eraser | none |
+  | text | fill |
+  | anything else | fill and stroke |
+
+  Fill and stroke also need the selection to offer colors (`ShowAppearance` and `ShowFillAndStroke`), else none shows (R5.4).
+- **Hiding (R3.1):** `IsVisible` is false too when only "More" would be left: sketch fill, lasso and hand (no sketch size),
+  and a shape tool or selection whose column has no setting besides the colors.
 - **Dependencies:** `EditorState`, `PropertiesViewModel`, `TabletPanelViewModel` (More), `CanvasAreaViewModel`.
 
 ### SideBarView
 - **Purpose:** the column: a `Border.sideBar` of fixed width `SideBarWidth`, a vertical `ScrollViewer` (R2.7) and the buttons
   top to bottom. Node separators become horizontal lines.
-- **Layout:** toggle and choice buttons show their icon. A color button shows its icon above its swatch (the sketch color only
-  the swatch, as today). Flyouts and tooltips open to the right (R2.6). "More" is last.
+- **Layout:** toggle and choice buttons show their icon. Flyouts and tooltips open to the right (R2.6). "More" is last. The
+  color buttons move out (R2.4).
+
+### ToolColorsView (new, `Views/Tablet`)
+- **Purpose:** the color buttons at the bottom of the tool column, fill above stroke, `TouchTargetSize` each.
+- **Look:** the fill is a filled rounded square, the stroke a ring in the stroke color (R5.2), the brush a ring and the sketch
+  color a filled square. No color is an empty outline; a mixed selection adds "Mixed", as the column does today.
+- **Popups:** the `ColorPickerView` flyouts and their open and close code move here from `SideBarView`, unchanged, opening to
+  the right (R5.1).
+- **Data:** the `SideBarViewModel`. It closes these popups on `ContextChanged` too.
+
+### TabletToolColumnViewModel
+- `Colors` (the `SideBarViewModel`) replaces `ColorSwatch`. The shell creates the `SideBarViewModel` before the tool column.
+
+### Removed
+- `TabletColorSwatchViewModel`, `TabletColorSwatchView`, their tests, the text "Fill and stroke color" and the two swatch
+  sizes in the theme, replaced by the sizes the new buttons need.
 
 ### BarNumberView
 - Icon above a small value text, flyout to the right (R2.3). Same behavior.
@@ -101,12 +132,15 @@ No new or changed data. Nothing is saved.
 - `SideBarViewModel`: stays unchanged while the pointer is down or a drag runs, and updates after; stays with a panel open;
   greyed out during crop, Simplify and the ring; hidden without a setting.
 - `EditorState.SetViewport` with a shift: screen position of the artboard unchanged; limit applied for a far-left pan.
+- `SideBarViewModel`: the color buttons for each row of the table, and hidden when only "More" would be left.
 - `CanvasAreaViewModel`: `IsPointerDown` after press, release and cancel.
 
 ### Integration Testing (headless)
 - The existing bar tests, moved to the column.
+- A color button opens its picker and not the Properties panel; the right buttons show for brush, sketch and text.
 - The column takes width from the canvas and gives it back, and the artboard keeps its place on screen.
 
 ### End-to-End Testing (tablet)
 - Draw with brush and pencil: nothing blinks. Select and deselect: the drawing does not move.
+- Each color button opens its picker on screen, in landscape and portrait.
 - Popups open beside the column; scrolling with finger and pen while the keyboard is open; portrait and landscape.

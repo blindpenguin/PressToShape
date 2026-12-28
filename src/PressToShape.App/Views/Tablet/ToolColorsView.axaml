@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:editorVm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:editor="using:PressToShape.App.Views.Editor"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:controls="using:PressToShape.App.Controls"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.ToolColorsView"
+             x:DataType="vm:SideBarViewModel"
+             IsEnabled="{Binding IsEnabled, FallbackValue=True}">
+
+    <UserControl.Styles>
+        <StyleInclude Source="avares://PressToShape.App/Styles/ColorPicker.axaml" />
+        <Style Selector="Button.toolColor">
+            <Setter Property="Width" Value="{DynamicResource TouchTargetSize}" />
+            <Setter Property="Height" Value="{DynamicResource TouchTargetSize}" />
+            <Setter Property="MinWidth" Value="{DynamicResource TouchTargetSize}" />
+            <Setter Property="MinHeight" Value="{DynamicResource TouchTargetSize}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.toolColor:disabled Panel">
+            <Setter Property="Opacity" Value="0.4" />
+        </Style>
+        <!-- A color is a square: filled for a fill, a ring with a hole for a stroke. Without a color only the outline is left. -->
+        <Style Selector="Border.toolSwatch">
+            <Setter Property="Width" Value="{DynamicResource ToolColorSize}" />
+            <Setter Property="Height" Value="{DynamicResource ToolColorSize}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+        <Style Selector="Border.toolHole">
+            <Setter Property="Width" Value="{DynamicResource ToolColorHoleSize}" />
+            <Setter Property="Height" Value="{DynamicResource ToolColorHoleSize}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ToolColumnBackgroundBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- The pickers need the view model of the panel. -->
+    <StackPanel DataContext="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+        <Button x:Name="FillButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowFillColor}"
+                IsEnabled="{Binding Fill.IsEnabled}" ToolTip.Tip="{loc:T 'Fill color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Fill color'}">
+            <Button.Flyout>
+                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                    <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="FillPicker" Label="{loc:T 'Fill color'}" CloseRequested="OnColorCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Classes="toolSwatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Fill.HasColor}">
+                    <Border CornerRadius="5" Background="{Binding Fill.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                </Border>
+                <Border Classes="toolSwatch" IsVisible="{Binding !Fill.HasColor}">
+                    <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Fill.IsMixed}" />
+                </Border>
+            </Panel>
+        </Button>
+
+        <Button x:Name="StrokeButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowStrokeColor}"
+                IsEnabled="{Binding Stroke.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
+            <Button.Flyout>
+                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                    <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="StrokePicker" IsStroke="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Classes="toolSwatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding Stroke.HasColor}">
+                    <Border CornerRadius="5" Background="{Binding Stroke.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                </Border>
+                <Border Classes="toolSwatch" IsVisible="{Binding !Stroke.HasColor}" />
+                <Border Classes="toolHole" />
+                <TextBlock Classes="unit" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{loc:T 'Mixed'}" IsVisible="{Binding Stroke.IsMixed}" />
+            </Panel>
+        </Button>
+
+        <Button x:Name="BrushButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowBrushColor}"
+                IsEnabled="{Binding BrushColor.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
+            <Button.Flyout>
+                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                    <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="BrushPicker" IsStroke="True" IsBrush="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Classes="toolSwatch" Background="{DynamicResource CheckerboardBrush}" IsVisible="{Binding BrushColor.HasColor}">
+                    <Border CornerRadius="5" Background="{Binding BrushColor.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                </Border>
+                <Border Classes="toolSwatch" IsVisible="{Binding !BrushColor.HasColor}" />
+                <Border Classes="toolHole" />
+            </Panel>
+        </Button>
+
+        <Button x:Name="SketchButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SideBarViewModel)DataContext).ShowSketchColor}"
+                ToolTip.Tip="{loc:T 'Sketch color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Sketch color'}">
+            <Button.Flyout>
+                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                    <editor:ColorPickerView x:Name="SketchBarPicker" IsSketch="True" Label="{loc:T 'Sketch color'}" CloseRequested="OnColorCloseRequested" />
+                </Flyout>
+            </Button.Flyout>
+            <Panel>
+                <Border Classes="toolSwatch" Background="{DynamicResource CheckerboardBrush}">
+                    <Border CornerRadius="5" Background="{Binding SketchColor.Paint, Converter={x:Static editor:PaintBrushConverter.Instance}}" />
+                </Border>
+            </Panel>
+        </Button>
+    </StackPanel>
+
+</UserControl>

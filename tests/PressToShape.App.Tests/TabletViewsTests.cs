@@ -918,25 +918,24 @@ public class TabletViewsTests
 
         var lastButton = GroupButtons(view).Last();
         var bottom = lastButton.TranslatePoint(new Point(0, lastButton.Bounds.Height), window)!.Value.Y;
-        var swatch = view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single();
-        var swatchTop = swatch.TranslatePoint(new Point(0, 0), window)!.Value.Y;
+        var colors = view.GetVisualDescendants().OfType<ToolColorsView>().Single();
+        var colorsTop = colors.TranslatePoint(new Point(0, 0), window)!.Value.Y;
 
-        Assert.True(bottom <= swatchTop, $"The tools end at {bottom} but the swatch starts at {swatchTop}.");
+        Assert.True(bottom <= colorsTop, $"The tools end at {bottom} but the colors start at {colorsTop}.");
 
         window.Close();
     });
 
     [Fact]
-    public void ToolColumn_HasNoSwapOrResetButton_AndOneSwatchOfAtLeast48() => HeadlessUi.Run(() =>
+    public void ToolColumn_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
 
         Assert.Empty(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.SwatchesView>());
-        var swatch = view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single();
-        var button = swatch.GetVisualDescendants().OfType<Button>().Single();
-        Assert.True(button.Bounds.Width >= MinimumTouchTarget && button.Bounds.Height >= MinimumTouchTarget, Describe(button));
-        Assert.Equal("Fill and stroke color", AutomationProperties.GetName(button));
+        var buttons = ColorButtons(view);
+        Assert.Equal(["Fill color", "Stroke color"], buttons.Select(button => AutomationProperties.GetName(button)));
+        Assert.All(buttons, button => Assert.True(button.Bounds.Width >= MinimumTouchTarget && button.Bounds.Height >= MinimumTouchTarget, Describe(button)));
 
         window.Close();
     });
@@ -949,7 +948,7 @@ public class TabletViewsTests
 
         Assert.InRange(view.DesiredSize.Width, 56, 70);
         var centers = GroupButtons(view).Cast<Control>()
-            .Concat(view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single().GetVisualDescendants().OfType<Button>())
+            .Concat(ColorButtons(view))
             .Select(c => Math.Round(c.TranslatePoint(new Point(c.Bounds.Width / 2, 0), window)!.Value.X)).Distinct().ToList();
         Assert.Single(centers);
 
@@ -963,20 +962,20 @@ public class TabletViewsTests
         window.Close();
     });
 
-    private static (Avalonia.Controls.Border Ring, Avalonia.Controls.Border Fill) VisibleParts(TabletColorSwatchView swatch)
-    {
-        var borders = swatch.GetVisualDescendants().OfType<Avalonia.Controls.Border>().Where(b => b.IsVisible && b.CornerRadius.TopLeft > 0).ToList();
-        return (borders.First(b => b.CornerRadius.TopLeft == 6), borders.First(b => b.CornerRadius.TopLeft == 3));
-    }
+    private static System.Collections.Generic.List<Button> ColorButtons(TabletToolColumnView view) =>
+        view.GetVisualDescendants().OfType<ToolColorsView>().Single().GetVisualDescendants().OfType<Button>().Where(button => button.IsVisible).ToList();
 
-    private static Avalonia.Media.Color? BackgroundColor(Avalonia.Controls.Border b) => (b.Background as Avalonia.Media.ISolidColorBrush)?.Color;
+    // The color inside the square that a button shows.
+    private static Avalonia.Media.Color? ShownColor(Button button) => button.GetVisualDescendants().OfType<Avalonia.Controls.Border>()
+        .Where(border => border.IsVisible && border.Classes.Contains("toolSwatch"))
+        .Select(border => (border.Child as Avalonia.Controls.Border)?.Background as Avalonia.Media.ISolidColorBrush)
+        .FirstOrDefault()?.Color;
 
     [Fact]
-    public void ColorSwatch_ShowsTheFillInTheMiddleAndTheStrokeAsRing_AndFollowsChanges() => HeadlessUi.Run(() =>
+    public void ColorButtons_ShowTheirColor_AndFollowChanges() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var swatch = view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single();
         shell.State.DefaultAppearance = PressToShape.Core.Shapes.Appearance.Default with
         {
             Fill = PressToShape.Core.Shapes.Color.FromRgb(255, 0, 0),
@@ -984,52 +983,35 @@ public class TabletViewsTests
         };
         Dispatcher.UIThread.RunJobs();
 
-        var (ring, fill) = VisibleParts(swatch);
-        Assert.Equal(Avalonia.Media.Color.FromRgb(255, 0, 0), BackgroundColor(fill));
-        Assert.Equal(Avalonia.Media.Color.FromRgb(0, 0, 255), BackgroundColor(ring));
+        Assert.Equal(
+            [Avalonia.Media.Color.FromRgb(255, 0, 0), Avalonia.Media.Color.FromRgb(0, 0, 255)],
+            ColorButtons(view).Select(ShownColor).OfType<Avalonia.Media.Color>());
 
-        shell.State.DefaultAppearance = shell.State.DefaultAppearance with { Fill = PressToShape.Core.Shapes.Color.FromRgb(0, 255, 0) };
+        shell.State.DefaultAppearance = shell.State.DefaultAppearance with { Fill = null };
         Dispatcher.UIThread.RunJobs();
 
-        Assert.Equal(Avalonia.Media.Color.FromRgb(0, 255, 0), BackgroundColor(VisibleParts(swatch).Fill));
+        Assert.Null(ShownColor(ColorButtons(view)[0]));
 
         window.Close();
     });
 
     [Fact]
-    public void ColorSwatch_WithoutFillOrStroke_ShowsEmptyOutlinedParts() => HeadlessUi.Run(() =>
+    public void ColorButton_ATap_OpensItsPickerAndNotThePropertiesPanel() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var swatch = view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single();
-
-        shell.State.DefaultAppearance = PressToShape.Core.Shapes.Appearance.Default with { Fill = null, Stroke = null };
-        Dispatcher.UIThread.RunJobs();
-
-        var (ring, fill) = VisibleParts(swatch);
-        Assert.Null(BackgroundColor(ring));
-        Assert.NotNull(ring.BorderBrush);
-        Assert.NotNull(fill.BorderBrush);
-        Assert.True(fill.Bounds.Width > 0 && ring.Bounds.Width > 0);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ColorSwatch_ATap_OpensThePropertiesPanel() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var button = view.GetVisualDescendants().OfType<TabletColorSwatchView>().Single().GetVisualDescendants().OfType<Button>().Single();
+        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 500, 800);
+        var button = ColorButtons(view)[1];
         var center = button.TranslatePoint(new Point(24, 24), window)!.Value;
 
         window.MouseDown(center, Avalonia.Input.MouseButton.Left);
         window.MouseUp(center, Avalonia.Input.MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
-        Assert.True(shell.Panel.IsOpen);
-        Assert.Equal(PressToShape.App.Workspace.InspectorTab.Properties, shell.Panel.OpenTab);
+        Assert.True(button.Flyout!.IsOpen);
+        Assert.False(shell.Panel.IsOpen);
 
+        button.Flyout.Hide();
         window.Close();
     });
+
 }

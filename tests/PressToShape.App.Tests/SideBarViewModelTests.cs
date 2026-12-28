@@ -57,12 +57,12 @@ public sealed class SideBarViewModelTests
         var f = Create();
 
         f.State.SelectOnly(f.Box.Id);
-        var box = (f.Bar.Content, f.Bar.ShowFill, f.Bar.ShowStroke, f.Bar.ShowOpacity);
+        var box = (f.Bar.Content, f.Bar.ShowStrokeWidth, f.Bar.ShowOpacity);
         f.State.SelectOnly(f.Text.Id);
-        var text = (f.Bar.Content, f.Bar.ShowFill, f.Bar.ShowStroke, f.Bar.ShowOpacity);
+        var text = (f.Bar.Content, f.Bar.ShowStrokeWidth, f.Bar.ShowOpacity);
 
-        Assert.Equal((BarContentType.Object, true, true, true), box);
-        Assert.Equal((BarContentType.Text, true, false, false), text);
+        Assert.Equal((BarContentType.Object, true, true), box);
+        Assert.Equal((BarContentType.Text, false, false), text);
     }
 
     [Theory]
@@ -190,4 +190,76 @@ public sealed class SideBarViewModelTests
         Assert.Equal((40, "40 px"), (f.Bar.BrushWidth.SliderValue, f.Bar.BrushWidth.Display));
         Assert.Equal(40, f.State.Brush.Width);
     }
+
+    [Theory]
+    [InlineData(nameof(Tool.Select), true, true, false, false)]
+    [InlineData(nameof(Tool.Hand), true, true, false, false)]
+    [InlineData(nameof(Tool.Rectangle), true, true, false, false)]
+    [InlineData(nameof(Tool.Pen), true, true, false, false)]
+    [InlineData(nameof(Tool.Brush), false, false, true, false)]
+    [InlineData(nameof(Tool.Text), true, false, false, false)]
+    [InlineData(nameof(Tool.Pencil), false, false, false, true)]
+    [InlineData(nameof(Tool.Fill), false, false, false, true)]
+    [InlineData(nameof(Tool.SketchEraser), false, false, false, false)]
+    public void ColorButtons_WithNothingSelected_FollowTheTool(string tool, bool fill, bool stroke, bool brush, bool sketch)
+    {
+        var f = Create(tool);
+
+        Assert.Equal((fill, stroke, brush, sketch), Colors(f.Bar));
+    }
+
+    [Fact]
+    public void ColorButtons_WithASelection_FollowTheContent()
+    {
+        var f = Create();
+
+        f.State.SelectOnly(f.Box.Id);
+        var box = Colors(f.Bar);
+        f.State.SelectOnly(f.Text.Id);
+        var text = Colors(f.Bar);
+
+        Assert.Equal((true, true, false, false), box);
+        Assert.Equal((true, false, false, false), text);
+    }
+
+    [Theory]
+    [InlineData(nameof(Tool.Lasso))]
+    [InlineData(nameof(Tool.Hand))]
+    public void ColorButtons_OnASketchLayer_ShowTheSketchColorWithoutADrawingTool(string tool)
+    {
+        var f = Create();
+        new LayerEditor(f.State, FakeLocalizer.Create()).AddSketch();
+
+        f.State.ActiveTool = Enum.Parse<Tool>(tool);
+
+        Assert.Equal((false, false, false, true), Colors(f.Bar));
+    }
+
+    [Fact]
+    public void ColorButtons_DuringADrag_HoldStill()
+    {
+        var f = Create();
+        f.State.IsDragInProgress = true;
+
+        f.State.ActiveTool = Tool.Brush;
+        var during = Colors(f.Bar);
+        f.State.IsDragInProgress = false;
+
+        Assert.Equal((true, true, false, false), during);
+        Assert.Equal((false, false, true, false), Colors(f.Bar));
+    }
+
+    [Theory]
+    [InlineData(nameof(Tool.Pencil), true)]
+    [InlineData(nameof(Tool.SketchEraser), true)]
+    [InlineData(nameof(Tool.Fill), false)]
+    public void IsVisible_WithASketchTool_NeedsASettingBesidesMore(string tool, bool visible)
+    {
+        var f = Create(tool);
+
+        Assert.Equal(visible, f.Bar.IsVisible);
+    }
+
+    private static (bool Fill, bool Stroke, bool Brush, bool Sketch) Colors(SideBarViewModel bar) =>
+        (bar.ShowFillColor, bar.ShowStrokeColor, bar.ShowBrushColor, bar.ShowSketchColor);
 }

@@ -29,3 +29,23 @@
 - After scrolling the column by finger or pen, a tooltip stays on screen for a while.
 - With a sketch layer active, the Layers panel has a "Reference" row that moves the layer list down. A scripted tap
   aimed at "Layer 1" opened the system file picker instead. Nothing was imported.
+
+## Color buttons (tasks 7 to 10)
+
+2026-12-28, same tablet, Release build, after the color settings moved from the column to the bottom of the tool column.
+This replaces the column's color picker in the rows above.
+
+| Check | Requirement | Result |
+|---|---|---|
+| Fill (filled square) and stroke (ring) buttons with Select (nothing selected) and the shape tool | R5.1, R5.2 | OK |
+| Brush: one ring button | R5.3 | OK |
+| Sketch pencil, sketch fill, lasso: one button for the sketch color | R5.3 | OK |
+| Text: one fill button | R5.3 | OK |
+| Sketch eraser: no button | R5.4 | OK |
+| Fill, stroke and sketch pickers open beside their button and fit on screen | R5.1 | OK |
+| A picked color applies to the selected shape; the picker moves up to fit the recent colors | R5.1 | OK |
+| Buttons unchanged in the middle of a brush stroke and a shape drag | R5.5 | OK |
+| Portrait: buttons at the bottom, fill and stroke pickers fit | R5.1 | OK |
+
+Not checked on the device: the brush picker itself, the pen tool, a selection without colors, and the greyed-out
+buttons during crop, Simplify and the ring menu.

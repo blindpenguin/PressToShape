@@ -86,38 +86,17 @@ The dialog for the new name of a drawing.
 
 `public partial class SideBarView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/SideBarView.axaml.cs:17-77`
+Source: `src/PressToShape.App/Views/Tablet/SideBarView.axaml.cs:15-58`
 
-The side bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.SideBarViewModel.
+The side bar of the tablet. The code-behind closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.SideBarViewModel.
 
 **Members**
 
 - `internal StackPanel Items` _(generated)_ - _(no documentation)_
-- `internal Button FillButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
-- `internal Button StrokeButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
 - `public SideBarView()` - _(no documentation)_
-- `internal Button BrushButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
-- `internal Button SketchButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `internal HoldName Names { get; }` - Holding a button of the bar shows its name.
 - `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
-
-## TabletColorSwatchView (class)
-
-`public partial class TabletColorSwatchView : UserControl`
-
-Source: `src/PressToShape.App/Views/Tablet/TabletColorSwatchView.axaml.cs:6-12`
-
-The small fill and stroke swatch of the tablet tool column. All behavior is in PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel.
-
-**Members**
-
-- `public TabletColorSwatchView()` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## TabletNewDocumentView (class)
 
@@ -228,4 +207,27 @@ The compact toolbar of the tablet layout. All behavior is in PressToShape.App.Vi
 - `public TabletToolbarView()` - _(no documentation)_
 - `internal Button GalleryButton` _(generated)_ - _(no documentation)_
 - `internal ToolToggleButton ActionsButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
+## ToolColorsView (class)
+
+`public partial class ToolColorsView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/ToolColorsView.axaml.cs:15-67`
+
+The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel does. Which buttons show is decided in PressToShape.App.ViewModels.Tablet.SideBarViewModel.
+
+**Members**
+
+- `internal Button FillButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
+- `internal Button StrokeButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
+- `public ToolColorsView()` - _(no documentation)_
+- `internal Button BrushButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `internal Button SketchButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
+- `internal HoldName Names { get; }` - Holding a color button shows its name.
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

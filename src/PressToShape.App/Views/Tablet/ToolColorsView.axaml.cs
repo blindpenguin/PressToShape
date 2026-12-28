@@ -1,0 +1,67 @@
+using System;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.LogicalTree;
+using PressToShape.App.Controls;
+using PressToShape.App.ViewModels.Tablet;
+using PressToShape.App.Views.Editor;
+
+namespace PressToShape.App.Views.Tablet;
+
+/// <summary>
+/// The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel
+/// does. Which buttons show is decided in <see cref="SideBarViewModel"/>.
+/// </summary>
+public partial class ToolColorsView : UserControl
+{
+    private SideBarViewModel? _bar;
+
+    public ToolColorsView()
+    {
+        InitializeComponent();
+        Names = HoldName.Attach(this);
+    }
+
+    /// <summary>Holding a color button shows its name.</summary>
+    internal HoldName Names { get; }
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_bar is not null)
+        {
+            _bar.ContextChanged -= OnContextChanged;
+        }
+
+        _bar = DataContext as SideBarViewModel;
+        if (_bar is not null)
+        {
+            _bar.ContextChanged += OnContextChanged;
+        }
+    }
+
+    private void OnContextChanged(object? sender, EventArgs e)
+    {
+        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
+        {
+            button.Flyout?.Hide();
+        }
+    }
+
+    private static ColorPickerView? PickerOf(object? sender) => (sender as Flyout)?.Content as ColorPickerView;
+
+    private void OnColorFlyoutOpened(object? sender, EventArgs e) => PickerOf(sender)?.Open();
+
+    private void OnColorFlyoutClosed(object? sender, EventArgs e) => PickerOf(sender)?.Close();
+
+    private void OnColorCloseRequested(object? sender, EventArgs e)
+    {
+        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
+        {
+            if (button.Flyout is Flyout { Content: var content } && ReferenceEquals(content, sender))
+            {
+                button.Flyout.Hide();
+            }
+        }
+    }
+}

@@ -52,3 +52,32 @@
   - _Leverage: earlier device reports_
   - _Requirements: R1.1, R2.6, R2.7, R3.2, R4.1_
   - _Prompt: Implement the task for spec tablet-side-bar, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Tester | Task: Build the Android release, install it, check and write down what was and was not checked; mark item 7 of tablet-usability.md | Restrictions: No emulator; leave the owner's drawings alone | Success: The report lists every check with its result; dotnet test, format check and the code index check pass | Instructions: set this task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 7. Color button rules in the view model
+  - File: src/PressToShape.App/ViewModels/Tablet/SideBarViewModel.cs
+  - File: tests/PressToShape.App.Tests/SideBarViewModelTests.cs
+  - Flags ShowFill, ShowStroke, ShowBrush, ShowSketchColor after the table of the design; hidden when only More would be left
+  - _Leverage: the existing Fitting and Refresh_
+  - _Requirements: R3.1, R5.2, R5.3, R5.4, R5.5_
+  - _Prompt: Implement the task for spec tablet-side-bar, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Avalonia view model developer | Task: Set which color buttons show and hide the column when only More is left, with a test per row of the design table | Restrictions: No Avalonia types; reuse the values of PropertiesViewModel | Success: The tests pass for every row and for holding still | Instructions: set this task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 8. Color buttons at the bottom of the tool column
+  - File: src/PressToShape.App/Views/Tablet/ToolColorsView.axaml(.cs) (new)
+  - File: TabletToolColumnViewModel, TabletToolColumnView, TabletShellViewModel; remove TabletColorSwatchViewModel/View, their tests, text and theme sizes
+  - _Leverage: the color flyouts of SideBarView, ColorPickerView_
+  - _Requirements: R5.1, R5.2, R5.5_
+  - _Prompt: Implement the task for spec tablet-side-bar, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Avalonia developer | Task: Show the color buttons in place of the swatch, each opening its picker to the right, with headless tests | Restrictions: Colors and sizes only from Theme.axaml; keep texts translated | Success: A tap opens the picker and not the Properties panel; the build has no warnings | Instructions: set this task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 9. Take the colors out of the column
+  - File: src/PressToShape.App/Views/Tablet/SideBarView.axaml(.cs)
+  - File: tests/PressToShape.App.Tests/SideBarViewTests.cs
+  - _Leverage: task 8_
+  - _Requirements: R2.1, R2.4_
+  - _Prompt: Implement the task for spec tablet-side-bar, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Avalonia developer | Task: Remove the color buttons and their flyout code from the column and move their tests to the new view | Restrictions: Change nothing else in the column | Success: The column has no color setting and all tests pass | Instructions: set this task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._
+
+- [x] 10. Device check of the color buttons
+  - File: .spec-workflow/specs/tablet-side-bar/device-report.md
+  - On the tablet: each button opens its picker on screen in landscape and portrait, the right buttons per tool, nothing changes during a stroke; regenerate docs/index
+  - _Leverage: the earlier report_
+  - _Requirements: R5.1, R5.3, R5.5_
+  - _Prompt: Implement the task for spec tablet-side-bar, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Tester | Task: Build the Android release, install it, check and add the results to the report | Restrictions: No emulator; leave the owner's drawings alone; never tap the reference buttons of the Layers panel | Success: The report lists every check; dotnet test, format check and the code index check pass | Instructions: set this task to [-] in tasks.md before starting, record it with log-implementation (with artifacts) when done, then set it to [x]._

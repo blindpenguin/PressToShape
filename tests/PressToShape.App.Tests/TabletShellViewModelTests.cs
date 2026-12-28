@@ -110,7 +110,7 @@ public class TabletShellViewModelTests
         Assert.NotNull(f.Shell.Actions);
         Assert.NotNull(f.Shell.Panel);
         Assert.NotNull(f.Shell.Column);
-        Assert.NotNull(f.Shell.Column.ColorSwatch);
+        Assert.Same(f.Shell.SideBar, f.Shell.Column.Colors);
         Assert.NotNull(f.Shell.Dialogs);
         Assert.NotNull(f.Shell.Toolbox);
         Assert.NotNull(f.Shell.Canvas);
@@ -118,17 +118,6 @@ public class TabletShellViewModelTests
         Assert.Same(f.Shell.Actions, f.Shell.Toolbar.Actions);
         Assert.Same(f.Shell.Inspector, f.Shell.Panel.Inspector);
         Assert.Equal(3, f.Shell.Toolbar.PanelButtons.Count);
-    }
-
-    [Fact]
-    public void TheColorSwatch_OpensThePanelOfTheShell_OnTheSharedProperties()
-    {
-        var f = new Fixture();
-
-        f.Shell.Column.ColorSwatch.OpenCommand.Execute(null);
-
-        Assert.True(f.Shell.Panel.IsOpen);
-        Assert.Equal(InspectorTab.Properties, f.Shell.Panel.OpenTab);
     }
 
     [Fact]

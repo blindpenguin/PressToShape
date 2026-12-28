@@ -8113,7 +8113,7 @@ _(no documentation)_
 
 `public sealed class SideBarViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/SideBarViewModelTests.cs:15-193`
+Source: `tests/PressToShape.App.Tests/SideBarViewModelTests.cs:15-265`
 
 _(no documentation)_
 
@@ -8129,12 +8129,17 @@ _(no documentation)_
 - `public void IsEnabled_WhileCropping_IsFalse()` - _(no documentation)_
 - `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
 - `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
+- `public void ColorButtons_WithNothingSelected_FollowTheTool(string tool, bool fill, bool stroke, bool brush, bool sketch)` - _(no documentation)_
+- `public void ColorButtons_WithASelection_FollowTheContent()` - _(no documentation)_
+- `public void ColorButtons_OnASketchLayer_ShowTheSketchColorWithoutADrawingTool(string tool)` - _(no documentation)_
+- `public void ColorButtons_DuringADrag_HoldStill()` - _(no documentation)_
+- `public void IsVisible_WithASketchTool_NeedsASettingBesidesMore(string tool, bool visible)` - _(no documentation)_
 
 ## SideBarViewTests (class)
 
 `public sealed class SideBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/SideBarViewTests.cs:23-282`
+Source: `tests/PressToShape.App.Tests/SideBarViewTests.cs:23-298`
 
 _(no documentation)_
 
@@ -8150,6 +8155,7 @@ _(no documentation)_
 - `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
 - `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
 - `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
+- `public void Column_HasNoColorSetting()` - _(no documentation)_
 
 ## SimplifyBarTests (class)
 
@@ -8806,30 +8812,6 @@ A command whose CanExecute can be switched by the test.
 - `public bool CanExecute(object? parameter)` - _(no documentation)_
 - `public void Execute(object? parameter)` - _(no documentation)_
 
-## TabletColorSwatchViewModelTests (class)
-
-`public class TabletColorSwatchViewModelTests`
-
-Source: `tests/PressToShape.App.Tests/TabletColorSwatchViewModelTests.cs:10-192`
-
-_(no documentation)_
-
-**Members**
-
-- `public void NothingSelected_ShowsTheColorsOfTheNextShape()` - _(no documentation)_
-- `public void ASelectedShape_ShowsItsFillAndStroke()` - _(no documentation)_
-- `public void AShapeWithoutFillOrStroke_HasNone()` - _(no documentation)_
-- `public void ShapesWithDifferentFills_ShowNoFill_ButTheSameStrokeStays()` - _(no documentation)_
-- `public void AColorChangedInThePanel_IsShownAndNotified()` - _(no documentation)_
-- `public void Undo_ShowsTheOldColorAgain()` - _(no documentation)_
-- `public void ANewSelection_ShowsItsColors_AndNotifiesTheFlags()` - _(no documentation)_
-- `public void Open_FromClosed_OpensTheProperties()` - _(no documentation)_
-- `public void Open_WithAnotherTabOpen_SwitchesToTheProperties()` - _(no documentation)_
-- `public void Open_WhenAlreadyOnTheProperties_KeepsThePanelOpen()` - _(no documentation)_
-- `public void Open_ExpandsACollapsedAppearanceSection()` - _(no documentation)_
-- `public void Name_FollowsTheLanguage()` - _(no documentation)_
-- `public void Constructor_NullArguments_Throw()` - _(no documentation)_
-
 ## TabletPanelViewModelTests (class)
 
 `public class TabletPanelViewModelTests`
@@ -8880,7 +8862,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-634`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-623`
 
 _(no documentation)_
 
@@ -8888,7 +8870,6 @@ _(no documentation)_
 
 - `public void Canvas_HandlesFollowTheLayout()` - _(no documentation)_
 - `public void Shell_CreatesAllRegions()` - _(no documentation)_
-- `public void TheColorSwatch_OpensThePanelOfTheShell_OnTheSharedProperties()` - _(no documentation)_
 - `public void ATool_ChosenInTheToolColumn_IsTheActiveToolOfTheEditor()` - _(no documentation)_
 - `public void AnEdit_ShowsInTheToolbar_TheTitle_AndTheCanvas()` - _(no documentation)_
 - `public void ASelection_ShowsInThePropertiesTab()` - _(no documentation)_
@@ -8946,14 +8927,14 @@ _(no documentation)_
 
 `public class TabletToolColumnViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletToolColumnViewModelTests.cs:8-72`
+Source: `tests/PressToShape.App.Tests/TabletToolColumnViewModelTests.cs:9-73`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Groups_AreTheSixGroupsInOrder()` - _(no documentation)_
-- `public void ColorSwatch_IsGiven_AndNullIsRefused()` - _(no documentation)_
+- `public void Colors_AreGiven_AndNullIsRefused()` - _(no documentation)_
 - `public void OpeningAFlyout_ClosesTheOtherOne()` - _(no documentation)_
 - `public void HasOpenFlyout_FollowsTheGroups()` - _(no documentation)_
 - `public void CloseFlyouts_ClosesTheOpenOne()` - _(no documentation)_
@@ -8989,7 +8970,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1035`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-1017`
 
 _(no documentation)_
 
@@ -9040,11 +9021,10 @@ _(no documentation)_
 - `public void ToolColumn_ASingleToolGroup_OpensNoFlyout()` - _(no documentation)_
 - `public void ToolColumn_WithTheTouchSizes_EveryButtonIsAtLeast48_AlsoInTheFlyout()` - _(no documentation)_
 - `public void ToolColumn_FitsTheHeightOfATablet()` - _(no documentation)_
-- `public void ToolColumn_HasNoSwapOrResetButton_AndOneSwatchOfAtLeast48()` - _(no documentation)_
+- `public void ToolColumn_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48()` - _(no documentation)_
 - `public void ToolColumn_IsNarrow_AndEverythingIsCentered()` - _(no documentation)_
-- `public void ColorSwatch_ShowsTheFillInTheMiddleAndTheStrokeAsRing_AndFollowsChanges()` - _(no documentation)_
-- `public void ColorSwatch_WithoutFillOrStroke_ShowsEmptyOutlinedParts()` - _(no documentation)_
-- `public void ColorSwatch_ATap_OpensThePropertiesPanel()` - _(no documentation)_
+- `public void ColorButtons_ShowTheirColor_AndFollowChanges()` - _(no documentation)_
+- `public void ColorButton_ATap_OpensItsPickerAndNotThePropertiesPanel()` - _(no documentation)_
 
 ## TestFileServices (class)
 

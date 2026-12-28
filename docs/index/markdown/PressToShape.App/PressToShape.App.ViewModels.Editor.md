@@ -2001,6 +2001,7 @@ The Brush section: the settings of the tool, which never change the document.
 - `public MaskMenuCommands MaskCommands { get; }` - The mask commands behind the Mask button of the quick actions, shared with the menus.
 - `public bool ShowMask { get; }` - _(no documentation)_
 - `public bool ShowFillAndStroke { get; }` - A generator, a mirror or a mask group has its own opacity only: the fill and the stroke are those of the shapes in it. Images have neither.
+- `public bool ColorsApply { get; }` - Whether fill and stroke mean something for the selection, or for the next shape, whichever tool is active.
 - `public bool ShowTransform { get; }` - _(no documentation)_
 - `public bool ShowAppearance { get; }` - _(no documentation)_
 - `public bool ShowPath { get; }` - _(no documentation)_
@@ -2013,8 +2014,8 @@ The Brush section: the settings of the tool, which never change the document.
 - `public bool ShowCrop { get; }` - Whether the Crop button is shown: one image is selected.
 - `public AlignTargetViewModel AlignTo { get; }` - The "Align to" dropdown.
 - `public bool ShowHeader { get; }` - Whether the selection header is shown: any tool that has at least one section.
-- `public bool ShowNoPropertiesHint { get; }` - Whether the active tool has no properties, so a hint replaces the sections.
 - `protected void OnLanguageRefreshed()` - _(no documentation)_
+- `public bool ShowNoPropertiesHint { get; }` - Whether the active tool has no properties, so a hint replaces the sections.
 - `public string Header { get; }` - "Nothing selected", "1 selected" or "N selected".
 - `public double OpacitySliderValue { get; private set; }` - _(no documentation)_
 - `public bool KeepProportions { get; set; }` - _(no documentation)_
@@ -2054,7 +2055,6 @@ The Brush section: the settings of the tool, which never change the document.
 - Injected into `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.BarNumberViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 
 ## RecoveryCandidate (record)
 

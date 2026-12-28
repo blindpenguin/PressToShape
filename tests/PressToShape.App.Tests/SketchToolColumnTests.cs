@@ -111,8 +111,8 @@ public class SketchToolColumnTests
     {
         var shell = new TestShell(FakeLocalizer.Create());
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        var swatch = new TabletColorSwatchViewModel(shell.Inspector.Properties, panel, shell.LocalizerForTests);
-        var column = new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, swatch);
+        var colors = new SideBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State, localizer: FakeLocalizer.Create()));
+        var column = new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, colors);
         var shapeGroups = column.VisibleGroups.Count;
 
         new LayerEditor(shell.State, shell.LocalizerForTests).AddSketch();
