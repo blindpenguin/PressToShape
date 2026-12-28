@@ -11,14 +11,14 @@ using PressToShape.App.Views.Editor;
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// The floating bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when
-/// the bar is about something else. Every decision is in <see cref="FloatingBarViewModel"/>.
+/// The side bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when
+/// the bar is about something else. Every decision is in <see cref="SideBarViewModel"/>.
 /// </summary>
-public partial class FloatingBarView : UserControl
+public partial class SideBarView : UserControl
 {
-    private FloatingBarViewModel? _bar;
+    private SideBarViewModel? _bar;
 
-    public FloatingBarView()
+    public SideBarView()
     {
         InitializeComponent();
         Names = HoldName.Attach(this);
@@ -35,7 +35,7 @@ public partial class FloatingBarView : UserControl
             _bar.ContextChanged -= OnContextChanged;
         }
 
-        _bar = DataContext as FloatingBarViewModel;
+        _bar = DataContext as SideBarViewModel;
         if (_bar is not null)
         {
             _bar.ContextChanged += OnContextChanged;

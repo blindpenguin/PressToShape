@@ -8,9 +8,9 @@
              x:Name="Root"
              x:DataType="vm:BarNumberViewModel">
 
-    <Button x:Name="ValueButton" Classes="barValue" Focusable="False" ToolTip.Tip="{Binding #Root.Tag}" ToolTip.Placement="Bottom" AutomationProperties.Name="{Binding #Root.Tag}">
+    <Button x:Name="ValueButton" Classes="barValue" Focusable="False" ToolTip.Tip="{Binding #Root.Tag}" ToolTip.Placement="Right" AutomationProperties.Name="{Binding #Root.Tag}">
         <Button.Flyout>
-            <Flyout Placement="Bottom">
+            <Flyout Placement="Right">
                 <StackPanel x:Name="Popup" Spacing="8" controls:TextEditorControl.KeepsEditing="True">
                     <TextBlock Classes="label" Text="{Binding #Root.Tag}" />
                     <Slider x:Name="ValueSlider" Width="{DynamicResource BarSliderWidth}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
@@ -21,9 +21,9 @@
                 </StackPanel>
             </Flyout>
         </Button.Flyout>
-        <StackPanel Orientation="Horizontal" Spacing="6">
-            <materialIcons:MaterialIcon Kind="{Binding $parent[tablet:BarNumberView].Icon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
+        <StackPanel Spacing="2">
+            <materialIcons:MaterialIcon Kind="{Binding $parent[tablet:BarNumberView].Icon}" Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding Display}" HorizontalAlignment="Center" />
         </StackPanel>
     </Button>
 

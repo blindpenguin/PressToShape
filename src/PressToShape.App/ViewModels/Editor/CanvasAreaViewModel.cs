@@ -70,6 +70,15 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Height of the area that shows the artboard, in screen pixels. Set by the view.</summary>
     [ObservableProperty] public partial double ViewportHeight { get; set; }
 
+    /// <summary>Whether a press on the canvas is held, from before it changes anything until it has taken full effect.</summary>
+    [ObservableProperty] public partial bool IsPointerDown { get; private set; }
+
+    // How far the left edge of the canvas area has moved since the last width.
+    private double _leftShift;
+
+    /// <summary>Says that the left edge of the canvas area moved this far to the right, before its new width arrives.</summary>
+    public void ExpectLeftShift(double shift) => _leftShift += shift;
+
     /// <summary>
     /// Whether the Alt key is held. Set by the view from key events, and by the pointer methods from their <c>alt</c> argument. With
     /// the Zoom tool it turns the pointer into the zoom-out magnifier, because a click then zooms out.
@@ -337,6 +346,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
             return;
         }
 
+        IsPointerDown = true;
         WatchLongPress(screenX, screenY, inputType);
         SetBrushPointer(inputType == InputPointerType.Touch ? null : (screenX, screenY));
         if (_state.ColorPick != ColorPickTarget.None)
@@ -621,6 +631,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>The button went up. The position is in screen pixels of the canvas area.</summary>
     public void PointerReleased(double screenX, double screenY, bool shift = false, bool alt = false, bool suspendSnap = false)
     {
+        Release(screenX, screenY, shift, alt, suspendSnap);
+        IsPointerDown = false;
+    }
+
+    private void Release(double screenX, double screenY, bool shift, bool alt, bool suspendSnap)
+    {
         if (_pressClaimed)
         {
             _pressClaimed = false;
@@ -843,6 +859,12 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Ends a drag without a result, for example when the pointer capture is lost.</summary>
     public void Cancel()
     {
+        CancelPress();
+        IsPointerDown = false;
+    }
+
+    private void CancelPress()
+    {
         // A press that ends without a release (lost capture) must not open the ring menu later.
         _longPress.Cancel();
         if (_panning)
@@ -916,7 +938,9 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     partial void OnViewportWidthChanged(double value)
     {
-        _state.SetViewport(value, ViewportHeight);
+        var shift = _leftShift;
+        _leftShift = 0;
+        _state.SetViewport(value, ViewportHeight, shift);
         OnPropertyChanged(nameof(OriginX));
         NotifyOverlayChanged();
         NotifyScrollChanged();

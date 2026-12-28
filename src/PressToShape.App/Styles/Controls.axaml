@@ -330,6 +330,37 @@
         <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
     </Style>
 
+    <!-- The side bar of the tablet: the settings of the selection or the tool, one below the other. -->
+    <Style Selector="Border.sideBar">
+        <Setter Property="Width" Value="{DynamicResource SideBarWidth}" />
+        <Setter Property="Background" Value="{DynamicResource ToolColumnBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,1,0" />
+        <Setter Property="Padding" Value="{DynamicResource SideBarPadding}" />
+    </Style>
+    <Style Selector="Border.sideBar Button.choice, Border.sideBar Button.barValue">
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="Padding" Value="0,4" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.sideBar ToggleButton.tool">
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarButtonSize}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.sideBar Border.barSeparator">
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="2,4" />
+    </Style>
+    <!-- A swatch does not grey out by itself. -->
+    <Style Selector="Border.sideBar Button:disabled Border.swatch">
+        <Setter Property="Opacity" Value="0.4" />
+    </Style>
+
     <Style Selector="Border.countStepper">
         <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />

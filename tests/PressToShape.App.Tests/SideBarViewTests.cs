@@ -12,6 +12,7 @@ using Material.Icons;
 using Material.Icons.Avalonia;
 using PressToShape.App.Services;
 using PressToShape.App.ViewModels.Tablet;
+using PressToShape.App.Views.Editor;
 using PressToShape.App.Views.Tablet;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Shapes;
@@ -20,7 +21,7 @@ using Xunit;
 namespace PressToShape.App.Tests;
 
 [Collection(HeadlessUi.CollectionName)]
-public sealed class FloatingBarViewTests
+public sealed class SideBarViewTests
 {
     private static (TabletShellViewModel Shell, TabletShellView View, Window Window) Open()
     {
@@ -39,7 +40,29 @@ public sealed class FloatingBarViewTests
         return (shell, view, window);
     }
 
-    private static FloatingBarView Bar(TabletShellView view) => view.GetVisualDescendants().OfType<FloatingBarView>().Single();
+    private static SideBarView Bar(TabletShellView view) => view.GetVisualDescendants().OfType<SideBarView>().Single();
+
+    [Fact]
+    public void Column_AppearingAndGoing_TakesWidthFromTheCanvasAndKeepsTheArtboardInPlace() => HeadlessUi.Run(() =>
+    {
+        var (shell, view, window) = Open();
+        var viewport = view.GetVisualDescendants().OfType<CanvasAreaView>().Single().FindControl<Control>("Viewport")!;
+        (double Width, double Artboard) Measure() => (viewport.Bounds.Width, viewport.TranslatePoint(new Point(shell.Canvas.OriginX, 0), window)!.Value.X);
+        var without = Measure();
+
+        shell.State.ActiveTool = Tool.Brush;
+        Dispatcher.UIThread.RunJobs();
+        var with = Measure();
+        shell.State.ActiveTool = Tool.Select;
+        Dispatcher.UIThread.RunJobs();
+        var again = Measure();
+
+        Assert.Equal(without.Width - 64, with.Width, 3);
+        Assert.Equal(without.Width, again.Width, 3);
+        Assert.Equal(without.Artboard, with.Artboard, 3);
+        Assert.Equal(without.Artboard, again.Artboard, 3);
+        window.Close();
+    });
 
     [Fact]
     public void Bar_WithTheBrush_IsShown() => HeadlessUi.Run(() =>
@@ -69,7 +92,7 @@ public sealed class FloatingBarViewTests
         Dispatcher.UIThread.RunJobs();
         Assert.NotNull(shell.State.TextEdit);
         var inBar = new Button();
-        ((StackPanel)((Border)Bar(view).Content!).Child!).Children.Add(inBar);
+        ((StackPanel)((ScrollViewer)((Border)Bar(view).Content!).Child!).Content!).Children.Add(inBar);
         Dispatcher.UIThread.RunJobs();
 
         inBar.Focus();
@@ -91,7 +114,7 @@ public sealed class FloatingBarViewTests
         shell.State.ActiveTool = Tool.Brush;
         Dispatcher.UIThread.RunJobs();
 
-        shell.FloatingBar.MoreCommand.Execute(null);
+        shell.SideBar.MoreCommand.Execute(null);
         Dispatcher.UIThread.RunJobs();
 
         Assert.True(shell.Panel.IsOpen);
@@ -242,7 +265,7 @@ public sealed class FloatingBarViewTests
         button.Flyout!.ShowAt(button);
         Dispatcher.UIThread.RunJobs();
 
-        var picker = (PressToShape.App.Views.Editor.ColorPickerView)((Flyout)button.Flyout!).Content!;
+        var picker = (ColorPickerView)((Flyout)button.Flyout!).Content!;
         Assert.Same(shell.Inspector.Properties, picker.DataContext);
         Assert.False(picker.FindControl<Button>("NoneButton")!.IsVisible);
         window.Close();

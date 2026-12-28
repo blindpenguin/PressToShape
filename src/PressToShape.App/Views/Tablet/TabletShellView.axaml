@@ -20,13 +20,17 @@
 
             <tablet:TabletToolbarView x:Name="ToolbarView" Grid.Row="0" DataContext="{Binding Toolbar}" />
 
-            <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*">
                 <tablet:TabletToolColumnView Grid.Column="0" DataContext="{Binding Column}" />
 
-                <!-- The canvas takes everything that is left. The panel floats over its right edge while it is open, so the canvas never changes its size. -->
-                <Grid Grid.Column="1">
+                <!-- The settings of the selection or the tool. The cell is always laid out, just before the canvas, so its width says how far the canvas moves. -->
+                <Panel x:Name="SideBarCell" Grid.Column="1">
+                    <tablet:SideBarView DataContext="{Binding SideBar}" />
+                </Panel>
+
+                <!-- The canvas takes everything that is left. The panel floats over its right edge while it is open, so it does not change the size of the canvas. -->
+                <Grid Grid.Column="2">
                     <editor:CanvasAreaView x:Name="CanvasArea" DataContext="{Binding Canvas}" />
-                    <tablet:FloatingBarView HorizontalAlignment="Center" VerticalAlignment="Top" Margin="8" DataContext="{Binding FloatingBar}" />
                     <tablet:TabletPanelView HorizontalAlignment="Right" DataContext="{Binding Panel}" />
                 </Grid>
             </Grid>

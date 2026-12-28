@@ -5,12 +5,12 @@ Class: `PressToShape.App.Views.Tablet.BarNumberView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:180 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:180)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:184 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:184)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:185 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:185)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:75 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:75)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:76 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:76)
-- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:81 (src/PressToShape.App/Views/Tablet/FloatingBarView.axaml:81)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:182 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:182)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:186 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:186)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:187 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:187)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:77 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:77)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:78 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:78)
+- `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/SideBarView.axaml:83 (src/PressToShape.App/Views/Tablet/SideBarView.axaml:83)
 - `T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/BarNumberView.axaml:1)
 
 ## Bindings

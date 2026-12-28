@@ -4,7 +4,7 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Editor;
 
-/// <summary>The values the floating bar of the tablet changes with a slider.</summary>
+/// <summary>The values the side bar of the tablet changes with a slider.</summary>
 internal enum SliderTargetType
 {
     StrokeWidth,

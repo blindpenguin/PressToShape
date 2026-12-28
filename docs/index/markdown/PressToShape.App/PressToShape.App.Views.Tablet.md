@@ -23,7 +23,7 @@ The actions panel. The only thing it does itself is to scroll back to the top wh
 
 Source: `src/PressToShape.App/Views/Tablet/BarNumberView.axaml.cs:16-78`
 
-A number of the floating bar. Avalonia.Controls.Control.Tag is its translated name, shown in the popup and on holding. The code-behind only forwards the drag of the slider and attaches the behavior of the number fields to the popup.
+A number of the side bar. Avalonia.Controls.Control.Tag is its translated name, shown in the popup and on holding. The code-behind only forwards the drag of the slider and attaches the behavior of the number fields to the popup.
 
 **Members**
 
@@ -36,30 +36,6 @@ A number of the floating bar. Avalonia.Controls.Control.Tag is its translated na
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 - `public MaterialIconKind Icon { get; set; }` - What the bar shows in place of the name.
 - `public void CloseFlyout()` - Closes the popup. A running drag ends.
-
-## FloatingBarView (class)
-
-`public partial class FloatingBarView : UserControl`
-
-Source: `src/PressToShape.App/Views/Tablet/FloatingBarView.axaml.cs:17-77`
-
-The floating bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.FloatingBarViewModel.
-
-**Members**
-
-- `internal StackPanel Items` _(generated)_ - _(no documentation)_
-- `internal Button FillButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
-- `internal Button StrokeButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
-- `public FloatingBarView()` - _(no documentation)_
-- `internal Button BrushButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
-- `internal Button SketchButton` _(generated)_ - _(no documentation)_
-- `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
-- `internal HoldName Names { get; }` - Holding a button of the bar shows its name.
-- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## GalleryView (class)
 
@@ -104,6 +80,30 @@ The dialog for the new name of a drawing.
 
 - `public RenameView()` - _(no documentation)_
 - `internal TextBox NameBox` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
+## SideBarView (class)
+
+`public partial class SideBarView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/SideBarView.axaml.cs:17-77`
+
+The side bar of the tablet. The code-behind opens and closes the color pickers, as the panel does, and closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.SideBarViewModel.
+
+**Members**
+
+- `internal StackPanel Items` _(generated)_ - _(no documentation)_
+- `internal Button FillButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView FillPicker` _(generated)_ - _(no documentation)_
+- `internal Button StrokeButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView StrokePicker` _(generated)_ - _(no documentation)_
+- `public SideBarView()` - _(no documentation)_
+- `internal Button BrushButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView BrushPicker` _(generated)_ - _(no documentation)_
+- `internal Button SketchButton` _(generated)_ - _(no documentation)_
+- `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
+- `internal HoldName Names { get; }` - Holding a button of the bar shows its name.
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
 
 ## TabletColorSwatchView (class)
@@ -163,7 +163,7 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:22-219`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:22-230`
 
 The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the actions panel on a press outside it or on Escape, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 
@@ -171,6 +171,7 @@ The root of the tablet layout. The code-behind has view-only jobs that need the 
 
 - `internal Grid LayoutRoot` _(generated)_ - _(no documentation)_
 - `internal TabletToolbarView ToolbarView` _(generated)_ - _(no documentation)_
+- `internal Panel SideBarCell` _(generated)_ - _(no documentation)_
 - `internal CanvasAreaView CanvasArea` _(generated)_ - _(no documentation)_
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
 - `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_

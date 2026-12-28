@@ -1,15 +1,20 @@
 using System;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.Input;
+using Material.Icons;
 using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
+using PressToShape.Core.History;
+using PressToShape.Core.Images;
 using PressToShape.Core.Shapes;
 using Xunit;
 
 namespace PressToShape.App.Tests;
 
-public sealed class FloatingBarViewModelTests
+public sealed class SideBarViewModelTests
 {
-    private sealed record Fixture(EditorState State, FloatingBarViewModel Bar, TabletPanelViewModel Panel, PathShape Line, Shape Box, Shape Text);
+    private sealed record Fixture(EditorState State, SideBarViewModel Bar, TabletPanelViewModel Panel, PathShape Line, Shape Box, Shape Text, CanvasAreaViewModel Canvas, SimplifySession Simplify, RingMenuViewModel Ring);
 
     private static Fixture Create(string tool = nameof(Tool.Select))
     {
@@ -21,8 +26,14 @@ public sealed class FloatingBarViewModelTests
         shell.State.ReplaceDocument(shell.State.Document.AddShape(layer, line).AddShape(layer, box).AddShape(layer, text));
         shell.State.ActiveTool = Enum.Parse<Tool>(tool);
         var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        var bar = new FloatingBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State));
-        return new Fixture(shell.State, bar, panel, line, box, text);
+        var simplify = new SimplifySession(shell.State);
+        var ring = new RingMenuViewModel(FakeLocalizer.Create())
+        {
+            Content = _ => [RingSlotDefinition.WithCommand("One", MaterialIconKind.Layers, new RelayCommand(() => { }))],
+        };
+        var canvas = new CanvasAreaViewModel(shell.State, ring: ring, localizer: FakeLocalizer.Create(), simplify: simplify) { ViewportWidth = 2000, ViewportHeight = 1200 };
+        var bar = new SideBarViewModel(shell.State, shell.Inspector.Properties, panel, canvas);
+        return new Fixture(shell.State, bar, panel, line, box, text, canvas, simplify, ring);
     }
 
     [Theory]
@@ -73,20 +84,82 @@ public sealed class FloatingBarViewModelTests
     }
 
     [Fact]
-    public void IsVisible_WhileBusyOrThePropertiesPanelIsOpen_IsFalse()
+    public void IsVisible_WithAPanelOpenOrDuringADrag_Stays()
     {
         var f = Create(nameof(Tool.Brush));
 
-        f.State.IsDragInProgress = true;
-        var dragging = f.Bar.IsVisible;
-        f.State.IsDragInProgress = false;
-        f.Panel.Open(InspectorTab.Properties);
-        var properties = f.Bar.IsVisible;
-        f.Panel.Open(InspectorTab.Layers);
+        foreach (var tab in (InspectorTab[])[InspectorTab.Properties, InspectorTab.Layers, InspectorTab.History])
+        {
+            f.Panel.Open(tab);
+            Assert.True(f.Bar.IsVisible);
+        }
 
-        Assert.False(dragging);
-        Assert.False(properties);
+        f.State.IsDragInProgress = true;
         Assert.True(f.Bar.IsVisible);
+    }
+
+    [Fact]
+    public void Content_WhileThePointerIsDown_HoldsAndCatchesUpOnRelease()
+    {
+        var f = Create();
+        f.State.SelectOnly(f.Box.Id);
+
+        // A press on the empty canvas clears the selection at once.
+        f.Canvas.PointerPressed(5, 5);
+        f.State.ClearSelection();
+        var during = (f.Bar.Content, f.Bar.IsVisible);
+        f.Canvas.PointerReleased(5, 5);
+
+        Assert.Equal((BarContentType.Object, true), during);
+        Assert.Equal((BarContentType.None, false), (f.Bar.Content, f.Bar.IsVisible));
+    }
+
+    [Fact]
+    public void Content_DuringADrag_HoldsAndCatchesUpAfterwards()
+    {
+        var f = Create();
+        f.State.IsDragInProgress = true;
+
+        f.State.SelectOnly(f.Box.Id);
+        var during = f.Bar.IsVisible;
+        f.State.IsDragInProgress = false;
+
+        Assert.False(during);
+        Assert.True(f.Bar.IsVisible);
+    }
+
+    [Fact]
+    public async Task IsEnabled_WhileSimplifyingOrTheRingIsOpen_IsFalse()
+    {
+        var f = Create();
+        f.State.SelectOnly(f.Line.Id);
+
+        await f.Simplify.StartAsync();
+        var simplifying = (f.Bar.IsVisible, f.Bar.IsEnabled);
+        Assert.True(f.Canvas.KeyPressed(CanvasKey.Escape, shift: false));
+        f.Ring.Open(RingMenuMode.Selection, 100, 100);
+        var ring = (f.Bar.IsVisible, f.Bar.IsEnabled);
+        f.Ring.Close();
+
+        Assert.Equal((true, false), simplifying);
+        Assert.Equal((true, false), ring);
+        Assert.True(f.Bar.IsEnabled);
+    }
+
+    [Fact]
+    public void IsEnabled_WhileCropping_IsFalse()
+    {
+        var f = Create();
+        var image = new ImageShape { Picture = PictureData.TryCreate(ImageImportTests.Png(200, 100))!, Width = 200, Height = 100 };
+        f.State.Edit(HistoryStepType.ImportImage, document => document.AddShapes(f.State.ActiveLayerId, [image]));
+        f.State.SelectOnly(image.Id);
+
+        f.State.BeginCrop();
+        var cropping = (f.Bar.IsVisible, f.Bar.IsEnabled);
+        f.State.CancelCrop();
+
+        Assert.Equal((true, false), cropping);
+        Assert.True(f.Bar.IsEnabled);
     }
 
     [Theory]

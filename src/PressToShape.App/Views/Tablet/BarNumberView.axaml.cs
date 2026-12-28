@@ -10,7 +10,7 @@ using PressToShape.App.ViewModels.Tablet;
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// A number of the floating bar. <see cref="Control.Tag"/> is its translated name, shown in the popup and on holding. The code-behind only forwards the drag of the slider
+/// A number of the side bar. <see cref="Control.Tag"/> is its translated name, shown in the popup and on holding. The code-behind only forwards the drag of the slider
 /// and attaches the behavior of the number fields to the popup.
 /// </summary>
 public partial class BarNumberView : UserControl

@@ -82,7 +82,9 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public void BrushMoved(IReadOnlyList<(double X, double Y, double? Pressure)> positions)` - The pen or mouse of the Brush moved through these positions, in screen pixels, all reported by one event. The shown line is updated once, and the ring goes to the last position.
 - `public double ViewportWidth { get; set; }` - _(no documentation)_
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
+- `public bool IsPointerDown { get; private set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
+- `public void ExpectLeftShift(double shift)` - Says that the left edge of the canvas area moved this far to the right, before its new width arrives.
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
 - `internal LiveShapeResults LiveResults { get; }` - The results of the live shapes, which the canvas draws.
@@ -156,9 +158,10 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelDoubleTapTests.Fixture`
 - Injected into `PressToShape.App.Tests.CanvasAreaViewModelNodeTests.Fixture`
+- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.CountSteppersViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.GeneratorBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
 
 ## CanvasSettingsPageViewModel (class)
 
@@ -2050,7 +2053,7 @@ The Brush section: the settings of the tool, which never change the document.
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.BarNumberViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.FloatingBarViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.SideBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletColorSwatchViewModel`
 
 ## RecoveryCandidate (record)
@@ -2161,6 +2164,7 @@ The state of the ring menu: whether it is open, where, which level of slots it s
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.Tests.SideBarViewModelTests.Fixture`
 - Injected into `PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`
 
 ## RingSlotViewModel (class)
@@ -2313,7 +2317,7 @@ The bar over the canvas while Simplify is open: the strength, the node count, Ap
 
 Source: `src/PressToShape.App/ViewModels/Editor/PropertiesViewModel.Drag.cs:8-16`
 
-The values the floating bar of the tablet changes with a slider.
+The values the side bar of the tablet changes with a slider.
 
 **Members**
 

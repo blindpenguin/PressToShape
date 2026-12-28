@@ -631,6 +631,22 @@ _(no documentation)_
 - `public void DocumentChange_WhileOpen_ClosesTheRing()` - _(no documentation)_
 - `public void OpenContextMenu_AddsNoHistoryStep()` - _(no documentation)_
 
+## CanvasAreaViewModelSideShiftTests (class)
+
+`public class CanvasAreaViewModelSideShiftTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSideShiftTests.cs:8-80`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ExpectLeftShift_WithTheNewWidth_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
+- `public void ExpectLeftShift_IsUsedOnce()` - _(no documentation)_
+- `public void ExpectLeftShift_ArtboardPannedFarLeft_MovesItBackIntoView()` - _(no documentation)_
+- `public void Pointer_PressThenRelease_IsDownOnlyInBetween()` - _(no documentation)_
+- `public void Cancel_AfterAPress_IsNoLongerDown()` - _(no documentation)_
+
 ## CanvasAreaViewModelSnapNudgeTests (class)
 
 `public sealed class CanvasAreaViewModelSnapNudgeTests`
@@ -3808,43 +3824,6 @@ _(no documentation)_
 - `public Task Settings_RegisteringFails_TellsIt()` - _(no documentation)_
 - `public Task Settings_WithoutAssociation_DoesNotOfferTheSwitch()` - _(no documentation)_
 - `public Task Start_RefreshesTheRegistration()` - _(no documentation)_
-
-## FloatingBarViewModelTests (class)
-
-`public sealed class FloatingBarViewModelTests`
-
-Source: `tests/PressToShape.App.Tests/FloatingBarViewModelTests.cs:10-120`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)` - _(no documentation)_
-- `public void Content_WithASelection_IsItsSettings()` - _(no documentation)_
-- `public void Content_WithPickedNodes_OffersTheNodeButtons(string tool)` - _(no documentation)_
-- `public void IsVisible_WhileBusyOrThePropertiesPanelIsOpen_IsFalse()` - _(no documentation)_
-- `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
-- `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
-
-## FloatingBarViewTests (class)
-
-`public sealed class FloatingBarViewTests`
-
-Source: `tests/PressToShape.App.Tests/FloatingBarViewTests.cs:22-259`
-
-_(no documentation)_
-
-**Members**
-
-- `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
-- `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
-- `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
-- `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
-- `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
-- `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
-- `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
-- `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
-- `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
 
 ## GalleryImageImportTests (class)
 
@@ -8129,6 +8108,48 @@ _(no documentation)_
 
 - `public void MenuTable_HasExactlyTheMenuShortcuts()` - _(no documentation)_
 - `public void ToolTable_HasExactlyTheToolKeys()` - _(no documentation)_
+
+## SideBarViewModelTests (class)
+
+`public sealed class SideBarViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/SideBarViewModelTests.cs:15-193`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Content_WithNothingSelected_FollowsTheTool(string tool, string content)` - _(no documentation)_
+- `public void Content_WithASelection_IsItsSettings()` - _(no documentation)_
+- `public void Content_WithPickedNodes_OffersTheNodeButtons(string tool)` - _(no documentation)_
+- `public void IsVisible_WithAPanelOpenOrDuringADrag_Stays()` - _(no documentation)_
+- `public void Content_WhileThePointerIsDown_HoldsAndCatchesUpOnRelease()` - _(no documentation)_
+- `public void Content_DuringADrag_HoldsAndCatchesUpAfterwards()` - _(no documentation)_
+- `public Task IsEnabled_WhileSimplifyingOrTheRingIsOpen_IsFalse()` - _(no documentation)_
+- `public void IsEnabled_WhileCropping_IsFalse()` - _(no documentation)_
+- `public void More_OpensThePanelAtTheSection(string tool, string section)` - _(no documentation)_
+- `public void SliderValue_WhileDragging_ShowsTheDraggedValueAndKeepsItAfterwards()` - _(no documentation)_
+
+## SideBarViewTests (class)
+
+`public sealed class SideBarViewTests`
+
+Source: `tests/PressToShape.App.Tests/SideBarViewTests.cs:23-282`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Column_AppearingAndGoing_TakesWidthFromTheCanvasAndKeepsTheArtboardInPlace()` - _(no documentation)_
+- `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
+- `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
+- `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
+- `public void Press_OnABarButton_KeepsTheTextEditingAndFormatsTheText()` - _(no documentation)_
+- `public void Press_OutsideAnOpenBarPopup_KeepsTheTextEditing()` - _(no documentation)_
+- `public void Press_OnAMergeChoice_MergesAndClosesThePopup()` - _(no documentation)_
+- `public void Hold_OnAnIconButton_ShowsItsNameAndDoesNotRunIt(string name, bool greyedOut)` - _(no documentation)_
+- `public void Press_OnTheNodeTypeButtons_ChangesTheTypeEachTime()` - _(no documentation)_
+- `public void SketchColorButton_OpensThePickerForTheSketchColor()` - _(no documentation)_
 
 ## SimplifyBarTests (class)
 

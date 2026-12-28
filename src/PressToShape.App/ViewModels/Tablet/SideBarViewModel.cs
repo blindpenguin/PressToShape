@@ -9,7 +9,7 @@ using PressToShape.Core.Shapes;
 
 namespace PressToShape.App.ViewModels.Tablet;
 
-/// <summary>What the floating bar is about.</summary>
+/// <summary>What the side bar is about.</summary>
 internal enum BarContentType
 {
     None,
@@ -22,17 +22,17 @@ internal enum BarContentType
 }
 
 /// <summary>
-/// The floating bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the
+/// The side bar of the tablet: the few settings that fit what is selected or which tool is active. Values and rules are those of the
 /// <see cref="PropertiesViewModel"/> and the <see cref="NodeEditor"/>; this class only decides what is shown.
 /// </summary>
-internal sealed partial class FloatingBarViewModel : ViewModelBase
+internal sealed partial class SideBarViewModel : ViewModelBase
 {
     private readonly EditorState _state;
     private readonly TabletPanelViewModel _panel;
     private readonly CanvasAreaViewModel _canvas;
     private readonly NodeEditor _nodes;
 
-    public FloatingBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)
+    public SideBarViewModel(EditorState state, PropertiesViewModel properties, TabletPanelViewModel panel, CanvasAreaViewModel canvas)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
         Properties = properties ?? throw new ArgumentNullException(nameof(properties));
@@ -50,7 +50,7 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
 
         // The bar lives as long as the shell, so the subscriptions are never removed.
         _state.PropertyChanged += OnStateChanged;
-        _panel.PropertyChanged += (_, e) => RefreshOn(e, nameof(TabletPanelViewModel.OpenTab));
+        _canvas.PropertyChanged += (_, e) => RefreshOn(e, nameof(CanvasAreaViewModel.IsPointerDown));
         if (_canvas.Ring is { } ring)
         {
             ring.PropertyChanged += (_, e) => RefreshOn(e, nameof(RingMenuViewModel.IsOpen));
@@ -84,6 +84,9 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
     [ObservableProperty] public partial BarContentType Content { get; private set; }
 
     [ObservableProperty] public partial bool IsVisible { get; private set; }
+
+    /// <summary>Whether the buttons can be used: not while a task on the canvas runs.</summary>
+    [ObservableProperty] public partial bool IsEnabled { get; private set; }
 
     public bool ShowNode => Content == BarContentType.Node;
 
@@ -220,13 +223,18 @@ internal sealed partial class FloatingBarViewModel : ViewModelBase
 
     private void Refresh()
     {
-        Content = Fitting();
-        var busy = _state.IsDragInProgress || _state.Crop is not null || _canvas.SimplifyBar?.IsVisible == true
-            || _canvas.Ring?.IsOpen == true || _panel.OpenTab == InspectorTab.Properties;
+        IsEnabled = _state.Crop is null && _canvas.SimplifyBar?.IsVisible != true && _canvas.Ring?.IsOpen != true;
 
-        // Without any setting that applies, as for a child of a live shape, there is nothing to float.
-        var empty = Content == BarContentType.None || (Content is BarContentType.Object or BarContentType.NextShape && !Properties.ShowAppearance);
-        IsVisible = !busy && !empty;
+        // Nothing may blink or move while the user draws or drags, so the bar catches up afterwards.
+        if (_canvas.IsPointerDown || _state.IsDragInProgress)
+        {
+            return;
+        }
+
+        Content = Fitting();
+
+        // Without any setting that applies, as for a child of a live shape, there is nothing to show.
+        IsVisible = Content != BarContentType.None && !(Content is BarContentType.Object or BarContentType.NextShape && !Properties.ShowAppearance);
 
         foreach (var name in (string[])[nameof(ShowNode), nameof(ShowBrush), nameof(ShowSketch), nameof(ShowText), nameof(ShowFill), nameof(ShowStroke), nameof(ShowOpacity),
             nameof(IsCorner), nameof(IsSmooth), nameof(IsSymmetric), nameof(CanMerge)])

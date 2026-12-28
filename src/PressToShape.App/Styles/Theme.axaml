@@ -191,6 +191,9 @@
     <x:Double x:Key="SimplifySliderWidth">160</x:Double>
     <x:Double x:Key="BarSliderWidth">280</x:Double>
     <x:Double x:Key="BarSwatchSize">24</x:Double>
+    <!-- The column of settings of the tablet, beside the tool column. Its width is fixed, so the canvas does not move with a value. -->
+    <x:Double x:Key="SideBarWidth">64</x:Double>
+    <Thickness x:Key="SideBarPadding">4,6</Thickness>
     <x:Double x:Key="StatusBarHeight">28</x:Double>
     <x:Double x:Key="RulerSize">20</x:Double>
     <x:Double x:Key="FieldHeight">28</x:Double>

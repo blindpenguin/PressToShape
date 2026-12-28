@@ -20,7 +20,7 @@ Project file: `src/PressToShape.Android/PressToShape.Android.csproj`. 34 symbols
 
 ## PressToShape.App
 
-Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8373 symbols, 33236 relationships.
+Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8391 symbols, 33274 relationships.
 
 - [CommunityToolkit.Mvvm.ComponentModel.__Internals](PressToShape.App/CommunityToolkit.Mvvm.ComponentModel.__Internals.md) (2 types)
 - [PressToShape.App](PressToShape.App/PressToShape.App.md) (5 types)
@@ -87,9 +87,9 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8373 symbols, 3323
 - [MessageDialogWindow.axaml](PressToShape.App/xaml/Views.MessageDialogWindow.axaml.md) (XAML, 1 bindings)
 - [ActionsPanelView.axaml](PressToShape.App/xaml/Views.Tablet.ActionsPanelView.axaml.md) (XAML, 19 bindings)
 - [BarNumberView.axaml](PressToShape.App/xaml/Views.Tablet.BarNumberView.axaml.md) (XAML, 13 bindings)
-- [FloatingBarView.axaml](PressToShape.App/xaml/Views.Tablet.FloatingBarView.axaml.md) (XAML, 62 bindings)
 - [GalleryView.axaml](PressToShape.App/xaml/Views.Tablet.GalleryView.axaml.md) (XAML, 13 bindings)
 - [RenameView.axaml](PressToShape.App/xaml/Views.Tablet.RenameView.axaml.md) (XAML, 4 bindings)
+- [SideBarView.axaml](PressToShape.App/xaml/Views.Tablet.SideBarView.axaml.md) (XAML, 63 bindings)
 - [TabletColorSwatchView.axaml](PressToShape.App/xaml/Views.Tablet.TabletColorSwatchView.axaml.md) (XAML, 9 bindings)
 - [TabletNewDocumentView.axaml](PressToShape.App/xaml/Views.Tablet.TabletNewDocumentView.axaml.md) (XAML, 0 bindings)
 - [TabletPanelView.axaml](PressToShape.App/xaml/Views.Tablet.TabletPanelView.axaml.md) (XAML, 9 bindings)
@@ -101,10 +101,10 @@ Project file: `src/PressToShape.App/PressToShape.App.csproj`. 8373 symbols, 3323
 
 ## PressToShape.App.Tests
 
-Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6816 symbols, 60454 relationships.
+Project file: `tests/PressToShape.App.Tests/PressToShape.App.Tests.csproj`. 6831 symbols, 60596 relationships.
 
 - [<global namespace>](PressToShape.App.Tests/_global_namespace_.md) (1 types)
-- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (462 types)
+- [PressToShape.App.Tests](PressToShape.App.Tests/PressToShape.App.Tests.md) (463 types)
 - [PressToShape.Core.Tests](PressToShape.App.Tests/PressToShape.Core.Tests.md) (2 types)
 - [System.Text.RegularExpressions.Generated](PressToShape.App.Tests/System.Text.RegularExpressions.Generated.md) (2 types)
 

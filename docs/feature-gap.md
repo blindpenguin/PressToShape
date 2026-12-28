@@ -1,6 +1,6 @@
 # Feature gap: what a vector drawing app is expected to have, and where PressToShape is
 
-Last updated 2026-12-27 (first draft 2026-11-15, the changes since are in the git history). Based on the code and the steering docs, not on a user survey. A planning aid, not a commitment; scope decisions are in `.spec-workflow/steering/product.md`.
+Last updated 2026-12-28 (first draft 2026-11-15, the changes since are in the git history). Based on the code and the steering docs, not on a user survey. A planning aid, not a commitment; scope decisions are in `.spec-workflow/steering/product.md`.
 
 | Icon | Meaning |
 |:---:|---|
@@ -27,7 +27,7 @@ All MVP features are built; the tablet still has open device checks.
 | [Path operations](#6-path-operations) | 8 |  | 3 | Offset path, inset and outset; Path effects, trace bitmap; Blend and envelope distort |
 | [Text](#7-text) | 4 |  | 1 | Text on a path |
 | [History and files](#8-history-and-files) | 12 | 1 | 2 | Double-click registration on Windows; SVG import; Export of a selection or area |
-| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 5 | Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
+| [Touch and stylus (tablet)](#9-touch-and-stylus-tablet) | 6 | 1 | 6 | Left-handed mode; Checkboxes on Android; Pinch to resize the selected objects (quality of life); Pen tilt; Customizable ring slots; Other stylus-button actions, eraser end; On-screen modifier keys (shift, ctrl) |
 | [Standards and interoperability](#10-standards-and-interoperability) | 1 | 1 |  | Accessibility (keyboard navigation, screen reader names) |
 
 ## The base
@@ -187,11 +187,13 @@ The structural base is in place: **`PathShape`** (line and cubic bezier segments
 | ❌ | Other stylus-button actions, eraser end | Unplanned |  |
 | ❌ | On-screen modifier keys (shift, ctrl) | Unplanned |  |
 | 💤 | Palm rejection | Unplanned | Shelved, see [palm-detection.md](palm-detection.md) |
+| ❌ | Left-handed mode | Unplanned | The tool column and the settings column at the right, the panels at the left. To be looked at later (the owner, 2026-12-28) |
+| 💤 | Switch tools by voice | Unplanned | An idea of the owner (2026-12-28): say a tool name while the pen keeps drawing. Open: microphone permission, recognition without a network, false triggers |
 
 ## 10. Standards and interoperability
 
 | | Feature | Stage | Notes |
 |:---:|---|---|---|
 | ✅ | SVG 1.1 export of rect, ellipse and groups | MVP |  |
-| 🟡 | Accessibility (keyboard navigation, screen reader names) | Unplanned | Accessible names exist |
+| 🟡 | Accessibility (keyboard navigation, screen reader names) | Unplanned | Accessible names exist. To be looked at as a whole later (the owner, 2026-12-28), together with the left-handed mode of section 9 |
 | 💤 | W3C SVG conformity as a goal | Not decided | Idea, see [svg-conformity.md](svg-conformity.md) |

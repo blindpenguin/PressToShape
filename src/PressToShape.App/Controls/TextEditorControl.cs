@@ -38,7 +38,7 @@ internal sealed class TextEditorControl : Canvas
     public static readonly StyledProperty<ICommand?> CommitCommandProperty =
         AvaloniaProperty.Register<TextEditorControl, ICommand?>(nameof(CommitCommand));
 
-    /// <summary>Set on controls that format the edited text, such as the floating bar and its popups: focus there does not end the editing.</summary>
+    /// <summary>Set on controls that format the edited text, such as the side bar and its popups: focus there does not end the editing.</summary>
     public static readonly AttachedProperty<bool> KeepsEditingProperty =
         AvaloniaProperty.RegisterAttached<TextEditorControl, Control, bool>("KeepsEditing");
 

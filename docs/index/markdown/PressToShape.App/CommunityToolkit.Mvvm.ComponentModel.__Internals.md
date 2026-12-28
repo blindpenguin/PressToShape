@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal static class __KnownINotifyPropertyChangedArgs`
 
-Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-701` (generated)
+Source: `generated/__KnownINotifyPropertyChangedArgs.g.cs:10-705` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangedEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -14,6 +14,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 - `public PropertyChangedEventArgs ViewportWidth` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ViewportWidth" generated properties.
 - `public PropertyChangedEventArgs ViewportHeight` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ViewportHeight" generated properties.
+- `public PropertyChangedEventArgs IsPointerDown` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPointerDown" generated properties.
 - `public PropertyChangedEventArgs IsAltHeld` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsAltHeld" generated properties.
 - `public PropertyChangedEventArgs CursorType` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CursorType" generated properties.
 - `public PropertyChangedEventArgs HasColor` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "HasColor" generated properties.
@@ -133,10 +134,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 - `public PropertyChangedEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangedEventArgs VisibleTools` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "VisibleTools" generated properties.
 - `public PropertyChangedEventArgs CurrentTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "CurrentTab" generated properties.
-- `public PropertyChangedEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Content" generated properties.
 - `public PropertyChangedEventArgs Thumbnail` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Thumbnail" generated properties.
 - `public PropertyChangedEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangedEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Current" generated properties.
+- `public PropertyChangedEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "Content" generated properties.
 - `public PropertyChangedEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "OpenTab" generated properties.
 - `public PropertyChangedEventArgs IsShown` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "IsShown" generated properties.
 - `public PropertyChangedEventArgs ShowsProperties` _(generated)_ - The cached System.ComponentModel.PropertyChangedEventArgs instance for all "ShowsProperties" generated properties.
@@ -188,7 +189,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangedEv
 
 `internal static class __KnownINotifyPropertyChangingArgs`
 
-Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-701` (generated)
+Source: `generated/__KnownINotifyPropertyChangingArgs.g.cs:10-705` (generated)
 
 A helper type providing cached, reusable System.ComponentModel.PropertyChangingEventArgs instances for all properties generated with CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute.
 
@@ -196,6 +197,7 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 
 - `public PropertyChangingEventArgs ViewportWidth` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ViewportWidth" generated properties.
 - `public PropertyChangingEventArgs ViewportHeight` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ViewportHeight" generated properties.
+- `public PropertyChangingEventArgs IsPointerDown` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPointerDown" generated properties.
 - `public PropertyChangingEventArgs IsAltHeld` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsAltHeld" generated properties.
 - `public PropertyChangingEventArgs CursorType` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CursorType" generated properties.
 - `public PropertyChangingEventArgs HasColor` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "HasColor" generated properties.
@@ -315,10 +317,10 @@ A helper type providing cached, reusable System.ComponentModel.PropertyChangingE
 - `public PropertyChangingEventArgs IsPageOpen` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsPageOpen" generated properties.
 - `public PropertyChangingEventArgs VisibleTools` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "VisibleTools" generated properties.
 - `public PropertyChangingEventArgs CurrentTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "CurrentTab" generated properties.
-- `public PropertyChangingEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Content" generated properties.
 - `public PropertyChangingEventArgs Thumbnail` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Thumbnail" generated properties.
 - `public PropertyChangingEventArgs IsReadable` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsReadable" generated properties.
 - `public PropertyChangingEventArgs Current` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Current" generated properties.
+- `public PropertyChangingEventArgs Content` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "Content" generated properties.
 - `public PropertyChangingEventArgs OpenTab` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "OpenTab" generated properties.
 - `public PropertyChangingEventArgs IsShown` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "IsShown" generated properties.
 - `public PropertyChangingEventArgs ShowsProperties` _(generated)_ - The cached System.ComponentModel.PropertyChangingEventArgs instance for all "ShowsProperties" generated properties.

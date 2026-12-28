@@ -37,6 +37,7 @@ public partial class TabletShellView : UserControl
         _autosaveTimer.Tick += OnAutosaveTick;
 
         ActionsBackdrop.PointerPressed += OnActionsBackdropPressed;
+        SideBarCell.PropertyChanged += OnSideBarCellChanged;
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
         // A menu or a flyout that closed a moment ago was closed by the Escape half of a Back key press, see BackRequestGuard.
@@ -164,6 +165,16 @@ public partial class TabletShellView : UserControl
             }
 
             await shell.TryRequestBackAsync();
+        }
+    }
+
+    // The side bar appears or goes: the canvas keeps the artboard where it is. Before the canvas has a width, nothing moves.
+    private void OnSideBarCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == BoundsProperty && DataContext is TabletShellViewModel { Canvas.ViewportWidth: > 0 } shell)
+        {
+            var (before, after) = e.GetOldAndNewValue<Rect>();
+            shell.Canvas.ExpectLeftShift(after.Width - before.Width);
         }
     }
 

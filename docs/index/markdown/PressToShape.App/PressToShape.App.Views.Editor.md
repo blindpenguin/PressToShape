@@ -108,7 +108,7 @@ The content of a fill or stroke picker flyout. The host calls PressToShape.App.V
 - `public ColorPickerView()` - _(no documentation)_
 - `public EventHandler? CloseRequested` - Raised when the flyout must be hidden before the next action.
 - `public bool IsStroke { get; set; }` - Whether the picker edits the stroke. Otherwise it edits the fill.
-- `public bool IsBrush { get; set; }` - Whether the picker edits the color of the Brush, which the floating bar offers.
+- `public bool IsBrush { get; set; }` - Whether the picker edits the color of the Brush, which the side bar offers.
 - `public bool IsSketch { get; set; }` - Whether the picker edits the color of the sketch tools, which cannot be none.
 - `public string Label { get; set; }` - The accessible name of the color view.
 - `public void Open()` - The flyout opened: shows the color of the field and begins the edit.
