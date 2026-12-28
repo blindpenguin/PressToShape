@@ -109,8 +109,8 @@ public class TabletShellViewModelTests
         Assert.NotNull(f.Shell.Toolbar);
         Assert.NotNull(f.Shell.Actions);
         Assert.NotNull(f.Shell.Panel);
-        Assert.NotNull(f.Shell.Column);
-        Assert.Same(f.Shell.SettingsBar, f.Shell.Column.Colors);
+        Assert.NotNull(f.Shell.FavoriteTools);
+        Assert.Same(f.Shell.SettingsBar, f.Shell.ToolMenu.Colors);
         Assert.NotNull(f.Shell.Dialogs);
         Assert.NotNull(f.Shell.Toolbox);
         Assert.NotNull(f.Shell.Canvas);
@@ -121,7 +121,7 @@ public class TabletShellViewModelTests
     }
 
     [Fact]
-    public void ATool_ChosenInTheToolColumn_IsTheActiveToolOfTheEditor()
+    public void ATool_ChosenFromAToolItem_IsTheActiveToolOfTheEditor()
     {
         var f = new Fixture();
 
@@ -129,6 +129,17 @@ public class TabletShellViewModelTests
 
         Assert.Equal(Tool.Ellipse, f.Shell.State.ActiveTool);
         Assert.Equal(Tool.Ellipse, f.Shell.Toolbox.ActiveTool);
+    }
+
+    [Fact]
+    public async Task RequestBack_WithTheToolMenuOpen_OnlyClosesIt()
+    {
+        var f = new Fixture();
+        f.Shell.ToolMenu.ToggleOpenCommand.Execute(null);
+
+        Assert.False(await f.Shell.RequestBackAsync());
+
+        Assert.False(f.Shell.ToolMenu.IsOpen);
     }
 
     [Fact]

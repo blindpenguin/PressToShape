@@ -236,6 +236,26 @@ Shows the export dialog inside the layout. It is closed by Export, Cancel or the
 - Injected into `PressToShape.App.Services.OverlayExportDialogs`
 - Injected into `PressToShape.App.ViewModels.Tablet.TabletShellViewModel`
 
+## FavoriteToolsViewModel (class)
+
+`internal partial sealed class FavoriteToolsViewModel : ViewModelBase`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/FavoriteToolsViewModel.cs:12-47`
+
+The favorite tools that float over the left side of the tablet canvas: the set of the active layer type.
+
+**Members**
+
+- `public FavoriteToolsViewModel(ToolboxViewModel toolbox, EditorState state, ToolFavorites favorites)` - _(no documentation)_
+- `public IReadOnlyList<ToolItemViewModel> Items { get; private set; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
+- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
+- Depends on (constructor) `PressToShape.App.Workspace.ToolFavorites`
+- Inherits `PressToShape.App.ViewModels.ViewModelBase`
+
 ## GalleryItemViewModel (class)
 
 `internal partial sealed class GalleryItemViewModel : ViewModelBase`
@@ -489,7 +509,7 @@ The settings bar of the tablet: the few settings that fit what is selected or wh
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 - Injected into `PressToShape.App.Tests.SettingsBarViewModelTests.Fixture`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 
 ## SettingsDialogHost (class)
 
@@ -556,7 +576,7 @@ The panel of the tablet layout, which floats over the canvas and shows one of th
 
 Source: `src/PressToShape.App/ViewModels/Tablet/TabletShellViewModel.Images.cs:18-239`
 
-Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
+Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool menu and favorites, the floating panel and the in-layout message dialog to what every shell has (see PressToShape.App.ViewModels.Editor.EditorShellViewModel). The Back button goes through PressToShape.App.ViewModels.Tablet.TabletShellViewModel.RequestBackAsync.
 
 **Members**
 
@@ -568,7 +588,8 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - `public TabletPanelViewModel Panel { get; }` - _(no documentation)_
 - `public SettingsBarViewModel SettingsBar { get; }` - The bar at the top of the canvas with the settings that fit what is selected or the active tool.
 - `public ActionsPanelViewModel Actions { get; }` - The actions panel that the "..." button opens.
-- `public TabletToolColumnViewModel Column { get; }` - The tool column with its tool groups and the swatches.
+- `public ToolMenuViewModel ToolMenu { get; }` - The menu with every tool, which the button at the left end of the status bar opens.
+- `public FavoriteToolsViewModel FavoriteTools { get; }` - The favorite tools that float over the left side of the canvas.
 - `public MessageDialogHost Dialogs { get; }` - The message dialog that is shown over the layout, or nothing.
 - `public CrashReportDialogHost CrashHost { get; }` - The message about a crash that is shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlayCrashDialogs.
 - `public SettingsDialogHost SettingsHost { get; }` - The settings that are shown over the layout, or nothing. The same host is given to PressToShape.App.Services.OverlaySettingsDialogs.
@@ -606,31 +627,6 @@ Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsDialogHost`
 - Inherits `PressToShape.App.ViewModels.Editor.EditorShellViewModel`
 
-## TabletToolColumnViewModel (class)
-
-`internal partial sealed class TabletToolColumnViewModel : ViewModelBase`
-
-Source: `src/PressToShape.App/ViewModels/Tablet/TabletToolColumnViewModel.cs:16-71`
-
-The tool column of the tablet layout: one icon per tool group (see PressToShape.App.Workspace.ToolGroups), and the color buttons below. It also holds what the variants column beside it shows.
-
-**Members**
-
-- `public TabletToolColumnViewModel(ToolboxViewModel toolbox, EditorState state, ILocalizer localizer, SettingsBarViewModel colors)` - _(no documentation)_
-- `public IReadOnlyList<ToolGroupViewModel> Groups { get; }` - Every group of tools.
-- `public IReadOnlyList<ToolGroupViewModel> VisibleGroups { get; private set; }` - _(no documentation)_
-- `public IReadOnlyList<ToolItemViewModel> Variants { get; private set; }` - _(no documentation)_
-- `public bool HasVariants { get; private set; }` - _(no documentation)_
-- `public SettingsBarViewModel Colors { get; }` - What the color buttons below the icons show. It is the view model of the settings bar, which holds their rules.
-
-**Relationships**
-
-- Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
-- Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
-- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
-- Depends on (constructor) `PressToShape.App.Workspace.EditorState`
-- Inherits `PressToShape.App.ViewModels.ViewModelBase`
-
 ## TabletToolbarViewModel (class)
 
 `internal sealed class TabletToolbarViewModel : ViewModelBase`
@@ -659,30 +655,68 @@ The compact toolbar of the tablet layout: the gallery button, the name of the dr
 - Depends on (constructor) `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
-## ToolGroupViewModel (class)
+## ToolMenuEntry (record)
 
-`internal partial sealed class ToolGroupViewModel : LocalizedViewModel`
+`internal sealed record ToolMenuEntry : IEquatable<ToolMenuEntry>`
 
-Source: `src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19-87`
+Source: `src/PressToShape.App/ViewModels/Tablet/ToolMenuViewModel.cs:16-16`
 
-One icon of the tablet tool column. It shows the current tool of its group, and a tap uses that tool. The other tools of the group are chosen in the variants column. The active tool of PressToShape.App.Workspace.EditorState stays the only truth: this view model only remembers which member of the group was used last, and follows the active tool when it changes in any other way (shortcut, command).
+One tool in the tool menu. PressToShape.App.ViewModels.Tablet.ToolMenuEntry.IsPinned says whether it is a favorite.
 
 **Members**
 
-- `public IRelayCommand SelectCurrentCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectCurrent`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ToolGroupViewModel.SelectCurrent.
-- `public ToolGroupViewModel(ToolGroupDefinition definition, ToolboxViewModel toolbox, EditorState state, ILocalizer localizer)` - _(no documentation)_
-- `public IReadOnlyList<ToolItemViewModel> Members { get; }` - The tools of the group, in order. The variants column lists them.
-- `public bool IsGroup { get; }` - Whether the group has more than one tool, so it shows a mark and has variants.
-- `public ToolItemViewModel Current { get; private set; }` - The tool a tap uses: the last one chosen in this group.
-- `public bool IsActive { get; set; }` - _(no documentation)_
-- `public string Name { get; }` - The translated name of the current tool. It is also the accessible name of the icon.
-- `public string ToolTip { get; }` - _(no documentation)_
-- `public MaterialIconKind Icon { get; }` - _(no documentation)_
+- `public ToolMenuEntry(ToolItemViewModel Tool, bool IsPinned)` - One tool in the tool menu. PressToShape.App.ViewModels.Tablet.ToolMenuEntry.IsPinned says whether it is a favorite.
+- `public bool IsPinned { get; init; }` - _(no documentation)_
+- `public ToolItemViewModel Tool { get; init; }` - _(no documentation)_
+
+**Relationships**
+
+- Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolItemViewModel`
+
+## ToolMenuSection (record)
+
+`internal sealed record ToolMenuSection : IEquatable<ToolMenuSection>`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ToolMenuViewModel.cs:19-19`
+
+A titled group of the tool menu with the entries that the search left.
+
+**Members**
+
+- `public ToolMenuSection(string Title, IReadOnlyList<ToolMenuEntry> Entries)` - A titled group of the tool menu with the entries that the search left.
+- `public IReadOnlyList<ToolMenuEntry> Entries { get; init; }` - _(no documentation)_
+- `public string Title { get; init; }` - _(no documentation)_
+
+## ToolMenuViewModel (class)
+
+`internal partial sealed class ToolMenuViewModel : LocalizedViewModel`
+
+Source: `src/PressToShape.App/ViewModels/Tablet/ToolMenuViewModel.cs:25-150`
+
+The tool menu that the button at the left end of the tablet status bar opens: every tool of the active layer type, a search, and the edit mode for the favorites. It selects tools through PressToShape.App.ViewModels.Editor.ToolboxViewModel; the favorites are in PressToShape.App.Workspace.ToolFavorites.
+
+**Members**
+
+- `public IRelayCommand<ToolMenuEntry> PickCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.Pick(PressToShape.App.ViewModels.Tablet.ToolMenuEntry)`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand`1 instance wrapping PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.Pick.
+- `public IRelayCommand ToggleEditCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.ToggleEdit`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.ToggleEdit.
+- `public IRelayCommand ToggleOpenCommand { get; }` _(generated from `M:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.ToggleOpen`)_ - Gets an CommunityToolkit.Mvvm.Input.IRelayCommand instance wrapping PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.ToggleOpen.
+- `public ToolMenuViewModel(ToolboxViewModel toolbox, EditorState state, ToolFavorites favorites, ILocalizer localizer, SettingsBarViewModel colors)` - _(no documentation)_
+- `public SettingsBarViewModel Colors { get; }` - What the color buttons beside the menu button show. It is the view model of the settings bar, which holds their rules.
+- `public bool IsOpen { get; private set; }` - _(no documentation)_
+- `public string SearchText { get; set; }` - _(no documentation)_
+- `public bool IsEditing { get; private set; }` - _(no documentation)_
+- `public bool IsFull { get; private set; }` - _(no documentation)_
+- `public IReadOnlyList<ToolMenuSection> Groups { get; private set; }` - _(no documentation)_
+- `public bool HasNoMatch { get; }` - _(no documentation)_
+- `public MaterialIconKind ActiveIcon { get; }` - The icon of the active tool, which the menu button shows.
+- `public void Close()` - Ends the menu. The search, the edit mode and the message do not stay for the next time.
+- `protected void OnLanguageRefreshed()` - _(no documentation)_
 
 **Relationships**
 
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
+- Depends on (constructor) `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
-- Depends on (constructor) `PressToShape.App.Workspace.ToolGroupDefinition`
+- Depends on (constructor) `PressToShape.App.Workspace.ToolFavorites`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`

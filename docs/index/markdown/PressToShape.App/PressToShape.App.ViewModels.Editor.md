@@ -41,7 +41,7 @@ The "Align to" choice. The Properties view and the desktop toolbar show it, and 
 
 `internal partial sealed class CanvasAreaViewModel : ViewModelBase`
 
-Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-107`
+Source: `src/PressToShape.App/ViewModels/Editor/CanvasAreaViewModel.Brush.cs:9-108`
 
 What the canvas shows for the Brush: the ring at the pointer and the ends of the line it can carry on.
 
@@ -84,7 +84,7 @@ What the canvas shows for the Brush: the ring at the pointer and the ends of the
 - `public double ViewportHeight { get; set; }` - _(no documentation)_
 - `public bool IsPointerDown { get; private set; }` - _(no documentation)_
 - `public void GuidePointerReleased(double screenX, double screenY, bool canceled = false)` - The button went up after a drag from a ruler. The guide stays when the pointer is over the canvas, otherwise (on a ruler or outside) it is not made. With canceled (Escape, a lost pointer) nothing is made.
-- `public void ExpectLeftShift(double shift)` - Says that the left edge of the canvas area moved this far to the right, before its new width arrives.
+- `public (double X, double Y)? PressPosition { get; private set; }` - _(no documentation)_
 - `public void ExpectTopShift(double shift)` - Says that the top edge of the canvas area moved this far down, before its new height arrives.
 - `public bool IsAltHeld { get; set; }` - _(no documentation)_
 - `public ITextMeasurer? TextMeasurer { get; }` - Lays out the texts the canvas draws, or null when the canvas was made without one (texts are then not drawn).
@@ -2450,6 +2450,7 @@ One button of the tool column.
 - Depends on (constructor) `PressToShape.App.Localization.ILocalizer`
 - Depends on (constructor) `PressToShape.App.Workspace.ToolDefinition`
 - Inherits `PressToShape.App.ViewModels.LocalizedViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuEntry`
 
 ## ToolboxViewModel (class)
 
@@ -2475,8 +2476,8 @@ State of the tool column: tool list, active tool, shortcut lookup, and the color
 - Depends on (constructor) `PressToShape.App.ViewModels.Editor.SwatchesViewModel`
 - Depends on (constructor) `PressToShape.App.Workspace.EditorState`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 
 ## ZoomPresetViewModel (class)
 

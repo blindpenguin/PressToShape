@@ -17,7 +17,7 @@ Class: `PressToShape.App.Views.Editor.CanvasAreaView`.
 - `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/SimplifyBarTests.cs:64)
 - `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:330)
 - `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53)
-- `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:40 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:40)
+- `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:32 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:32)
 - `T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel` (verified): x:DataType (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:1)
 
 ## Bindings

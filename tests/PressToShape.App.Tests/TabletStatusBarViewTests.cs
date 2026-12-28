@@ -74,7 +74,7 @@ public class TabletStatusBarViewTests
     }
 
     [Fact]
-    public void Shell_TheStatusBar_IsUnderTheToolColumnAndTheCanvas_AcrossTheWholeWidth() => HeadlessUi.Run(() =>
+    public void Shell_TheStatusBar_IsUnderTheCanvas_RightOfTheLauncher() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var view = new TabletShellView { DataContext = shell };
@@ -83,14 +83,14 @@ public class TabletStatusBarViewTests
         Dispatcher.UIThread.RunJobs();
 
         var bar = view.GetVisualDescendants().OfType<TabletStatusBarView>().Single();
-        var column = view.GetVisualDescendants().OfType<TabletToolColumnView>().Single();
+        var launcher = view.GetVisualDescendants().OfType<ToolLauncherView>().Single();
         var canvas = view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.CanvasAreaView>().Single();
 
         Assert.Same(shell.StatusBar, bar.DataContext);
-        Assert.Equal(0, Origin(bar, window).X, 0.5);
-        Assert.Equal(1280, bar.Bounds.Width, 0.5);
+        Assert.Equal(launcher.Bounds.Width, Origin(bar, window).X, 0.5);
+        Assert.Equal(1280, launcher.Bounds.Width + bar.Bounds.Width, 0.5);
         Assert.Equal(48, bar.Bounds.Height, 0.5);
-        Assert.Equal(Origin(bar, window).Y, Origin(column, window).Y + column.Bounds.Height, 0.5);
+        Assert.Equal(Origin(bar, window).Y, Origin(launcher, window).Y, 0.5);
         Assert.Equal(Origin(bar, window).Y, Origin(canvas, window).Y + canvas.Bounds.Height, 0.5);
 
         window.Close();

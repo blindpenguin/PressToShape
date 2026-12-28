@@ -1,6 +1,5 @@
 using System.Linq;
 using PressToShape.App.ViewModels.Editor;
-using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 using PressToShape.Core.Documents;
 using PressToShape.Core.History;
@@ -104,20 +103,5 @@ public class SketchToolColumnTests
         editor.SelectAll();
 
         Assert.False(_state.HasSelection);
-    }
-
-    [Fact]
-    public void TabletColumn_ShowsTheGroupsOfTheActiveLayer()
-    {
-        var shell = new TestShell(FakeLocalizer.Create());
-        var panel = new TabletPanelViewModel(shell.Inspector, shell.LocalizerForTests);
-        var colors = new SettingsBarViewModel(shell.State, shell.Inspector.Properties, panel, new CanvasAreaViewModel(shell.State, localizer: FakeLocalizer.Create()));
-        var column = new TabletToolColumnViewModel(shell.Toolbox, shell.State, shell.LocalizerForTests, colors);
-        var shapeGroups = column.VisibleGroups.Count;
-
-        new LayerEditor(shell.State, shell.LocalizerForTests).AddSketch();
-
-        Assert.Equal(5, column.VisibleGroups.Count);
-        Assert.Equal(ToolGroups.All.Count - 4, shapeGroups);
     }
 }

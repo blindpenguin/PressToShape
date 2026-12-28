@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.SettingsBarView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:35 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:35)
+- `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:27 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:27)
 - `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:1)
 
 ## Bindings

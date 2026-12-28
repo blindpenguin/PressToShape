@@ -42,16 +42,16 @@
             <Setter Property="CornerRadius" Value="3" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-            <Setter Property="Background" Value="{DynamicResource ToolColumnBackgroundBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ToolbarBackgroundBrush}" />
         </Style>
     </UserControl.Styles>
 
     <!-- The pickers need the view model of the panel. -->
-    <StackPanel DataContext="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
+    <StackPanel Orientation="Horizontal" DataContext="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).Properties}" x:DataType="editorVm:PropertiesViewModel">
         <Button x:Name="FillButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowFillColor}"
-                IsEnabled="{Binding Fill.IsEnabled}" ToolTip.Tip="{loc:T 'Fill color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Fill color'}">
+                IsEnabled="{Binding Fill.IsEnabled}" ToolTip.Tip="{loc:T 'Fill color'}" ToolTip.Placement="Top" AutomationProperties.Name="{loc:T 'Fill color'}">
             <Button.Flyout>
-                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                <Flyout Placement="Top" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
                     <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="FillPicker" Label="{loc:T 'Fill color'}" CloseRequested="OnColorCloseRequested" />
                 </Flyout>
             </Button.Flyout>
@@ -66,9 +66,9 @@
         </Button>
 
         <Button x:Name="StrokeButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowStrokeColor}"
-                IsEnabled="{Binding Stroke.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
+                IsEnabled="{Binding Stroke.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Top" AutomationProperties.Name="{loc:T 'Stroke color'}">
             <Button.Flyout>
-                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                <Flyout Placement="Top" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
                     <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="StrokePicker" IsStroke="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
                 </Flyout>
             </Button.Flyout>
@@ -83,9 +83,9 @@
         </Button>
 
         <Button x:Name="BrushButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowBrushColor}"
-                IsEnabled="{Binding BrushColor.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Stroke color'}">
+                IsEnabled="{Binding BrushColor.IsEnabled}" ToolTip.Tip="{loc:T 'Stroke color'}" ToolTip.Placement="Top" AutomationProperties.Name="{loc:T 'Stroke color'}">
             <Button.Flyout>
-                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                <Flyout Placement="Top" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
                     <editor:ColorPickerView controls:TextEditorControl.KeepsEditing="True" x:Name="BrushPicker" IsStroke="True" IsBrush="True" Label="{loc:T 'Stroke color'}" CloseRequested="OnColorCloseRequested" />
                 </Flyout>
             </Button.Flyout>
@@ -99,9 +99,9 @@
         </Button>
 
         <Button x:Name="SketchButton" Classes="toolColor" Focusable="False" IsVisible="{Binding $parent[UserControl].((vm:SettingsBarViewModel)DataContext).ShowSketchColor}"
-                ToolTip.Tip="{loc:T 'Sketch color'}" ToolTip.Placement="Right" AutomationProperties.Name="{loc:T 'Sketch color'}">
+                ToolTip.Tip="{loc:T 'Sketch color'}" ToolTip.Placement="Top" AutomationProperties.Name="{loc:T 'Sketch color'}">
             <Button.Flyout>
-                <Flyout Placement="Right" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
+                <Flyout Placement="Top" Opened="OnColorFlyoutOpened" Closed="OnColorFlyoutClosed">
                     <editor:ColorPickerView x:Name="SketchBarPicker" IsSketch="True" Label="{loc:T 'Sketch color'}" CloseRequested="OnColorCloseRequested" />
                 </Flyout>
             </Button.Flyout>

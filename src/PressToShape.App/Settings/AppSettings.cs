@@ -88,6 +88,12 @@ internal sealed class AppSettings
     /// <summary>Whether a brush stroke carries on a line it starts at.</summary>
     public JsonElement? BrushExtend { get; set; }
 
+    /// <summary>The favorite tools of the tablet for layers of shapes: a JSON array of tool names (raw JSON value). Missing means the defaults.</summary>
+    public JsonElement? FavoriteTools { get; set; }
+
+    /// <summary>The favorite tools of the tablet for sketch layers, like <see cref="FavoriteTools"/> (raw JSON value).</summary>
+    public JsonElement? FavoriteSketchTools { get; set; }
+
     /// <summary>Entries this version does not know about.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraData { get; set; }

@@ -6,6 +6,7 @@
              xmlns:tablet="using:PressToShape.App.Views.Tablet"
              xmlns:editor="using:PressToShape.App.Views.Editor"
              xmlns:views="using:PressToShape.App.Views"
+             xmlns:loc="using:PressToShape.App.Localization"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
              x:Class="PressToShape.App.Views.Tablet.TabletShellView"
              x:DataType="vm:TabletShellViewModel"
@@ -20,31 +21,33 @@
 
             <tablet:TabletToolbarView x:Name="ToolbarView" Grid.Row="0" DataContext="{Binding Toolbar}" />
 
-            <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*">
-                <tablet:TabletToolColumnView Grid.Column="0" DataContext="{Binding Column}" />
-
-                <!-- The variants of the active tool. The cell is always laid out, just before the canvas, so its width says how far the canvas moves. -->
-                <Panel x:Name="VariantsCell" Grid.Column="1">
-                    <tablet:ToolVariantsView DataContext="{Binding Column}" />
+            <Grid Grid.Row="1" RowDefinitions="Auto,*">
+                <!-- The settings of the selection or the tool. The cell is always laid out, before the canvas, so its height says how far the canvas moves. -->
+                <Panel x:Name="SettingsBarCell" Grid.Row="0">
+                    <tablet:SettingsBarView DataContext="{Binding SettingsBar}" />
                 </Panel>
 
-                <!-- Right of the two columns, which keep the full height. -->
-                <Grid Grid.Column="2" RowDefinitions="Auto,*">
-                    <!-- The settings of the selection or the tool. The cell is always laid out, before the canvas, so its height says how far the canvas moves. -->
-                    <Panel x:Name="SettingsBarCell" Grid.Row="0">
-                        <tablet:SettingsBarView DataContext="{Binding SettingsBar}" />
-                    </Panel>
-
-                    <!-- The canvas takes everything that is left. The panel floats over its right edge while it is open, so it does not change the size of the canvas. -->
-                    <Grid Grid.Row="1">
-                        <editor:CanvasAreaView x:Name="CanvasArea" DataContext="{Binding Canvas}" />
-                        <tablet:TabletPanelView HorizontalAlignment="Right" DataContext="{Binding Panel}" />
-                    </Grid>
+                <!-- The canvas takes everything that is left. The panel floats over its right edge while it is open, so it does not change the size of the canvas. -->
+                <Grid Grid.Row="1">
+                    <editor:CanvasAreaView x:Name="CanvasArea" DataContext="{Binding Canvas}" />
+                    <tablet:TabletPanelView HorizontalAlignment="Right" DataContext="{Binding Panel}" />
                 </Grid>
+
+                <!-- Over the left side. It spans the settings bar too, with a margin of its height, so it stays put while the bar comes and goes. -->
+                <tablet:FavoriteToolsView x:Name="FavoritesView" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                          Margin="{DynamicResource FavoritesMargin}" DataContext="{Binding FavoriteTools}" />
             </Grid>
 
-            <!-- The status bar under the tool column and the canvas: selection summary, the busy text and the zoom controls. -->
-            <tablet:TabletStatusBarView x:Name="StatusBarView" Grid.Row="2" DataContext="{Binding StatusBar}" />
+            <!-- The status bar: the tool menu button and the colors, then the selection summary, the busy text and the zoom controls. -->
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+                <tablet:ToolLauncherView x:Name="LauncherView" Grid.Column="0" DataContext="{Binding ToolMenu}" />
+                <tablet:TabletStatusBarView x:Name="StatusBarView" Grid.Column="1" DataContext="{Binding StatusBar}" />
+            </Grid>
+
+            <!-- While the tool menu is open, a press anywhere outside it closes it and does nothing else. -->
+            <Border x:Name="ToolMenuBackdrop" Grid.Row="0" Grid.RowSpan="3" Background="Transparent" IsVisible="{Binding ToolMenu.IsOpen}" />
+            <tablet:ToolMenuView x:Name="MenuView" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                 Margin="8" DataContext="{Binding ToolMenu}" />
 
             <!-- While the actions panel is open, a press anywhere outside it closes it and does nothing else. -->
             <Border x:Name="ActionsBackdrop" Grid.Row="0" Grid.RowSpan="3" Background="Transparent" IsVisible="{Binding Actions.IsOpen}" />
@@ -105,6 +108,13 @@
                     <views:MessageDialogView DataContext="{Binding Dialogs.Current}" />
                 </StackPanel>
             </Border>
+        </Border>
+
+        <!-- The layout is for landscape only, and not every Android keeps the app there: held upright, this covers everything. -->
+        <Border x:Name="PortraitLayer" IsVisible="False" Background="{DynamicResource WindowBackgroundBrush}">
+            <TextBlock Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                       FontSize="{DynamicResource SectionHeaderFontSize}" Foreground="{DynamicResource TextPrimaryBrush}"
+                       Text="{loc:T 'Turn your tablet'}" />
         </Border>
 
     </Panel>

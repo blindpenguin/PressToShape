@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.ToolMenuView"
+             x:DataType="vm:ToolMenuViewModel"
+             IsVisible="{Binding IsOpen, FallbackValue=False}">
+
+    <UserControl.Styles>
+        <Style Selector="Button.menuTool">
+            <Setter Property="Height" Value="{DynamicResource ToolMenuEntryHeight}" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.menuTool.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentForegroundBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- The groups scroll; the search field stays at the bottom, near the thumb, also while the keyboard is open. -->
+    <Border Width="{DynamicResource ToolMenuWidth}" Padding="{DynamicResource PanelPadding}"
+            Background="{DynamicResource PanelBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+            CornerRadius="{StaticResource ControlCornerRadius}">
+        <DockPanel>
+            <TextBox x:Name="SearchBox" DockPanel.Dock="Bottom" Classes="field" Margin="2,8,2,2"
+                     Text="{Binding SearchText, Mode=TwoWay}"
+                     PlaceholderText="{loc:T 'Search tools'}" AutomationProperties.Name="{loc:T 'Search tools'}" />
+
+            <DockPanel DockPanel.Dock="Top" Margin="2,0,2,4">
+                <Button x:Name="EditButton" DockPanel.Dock="Right" Focusable="False" Command="{Binding ToggleEditCommand}">
+                    <Panel>
+                        <TextBlock Text="{loc:T 'Edit favorites'}" IsVisible="{Binding !IsEditing}" />
+                        <TextBlock Text="{loc:T 'Done'}" IsVisible="{Binding IsEditing}" />
+                    </Panel>
+                </Button>
+                <Panel VerticalAlignment="Center" Margin="0,0,8,0">
+                    <Panel IsVisible="{Binding IsEditing}">
+                        <TextBlock Classes="unit" Margin="0" TextWrapping="Wrap" Text="{loc:T 'Tap a tool to pin or unpin it'}" IsVisible="{Binding !IsFull}" />
+                        <TextBlock x:Name="FullMessage" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Text="{loc:T 'Six favorites is the most. Unpin one first.'}" IsVisible="{Binding IsFull}" />
+                    </Panel>
+                </Panel>
+            </DockPanel>
+
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <TextBlock x:Name="NoMatch" Margin="0,16" HorizontalAlignment="Center" Text="{loc:T 'No tool matches.'}"
+                               Foreground="{DynamicResource TextSecondaryBrush}" IsVisible="{Binding HasNoMatch}" />
+                    <ItemsControl ItemsSource="{Binding Groups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:ToolMenuSection">
+                                <StackPanel>
+                                    <TextBlock Classes="unit" Margin="2,6,2,2" Text="{Binding Title}" />
+                                    <ItemsControl ItemsSource="{Binding Entries}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="4" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="vm:ToolMenuEntry">
+                                                <Button Classes="menuTool" Classes.active="{Binding Tool.IsActive}" Focusable="False"
+                                                        Command="{Binding $parent[UserControl].((vm:ToolMenuViewModel)DataContext).PickCommand}"
+                                                        CommandParameter="{Binding}" AutomationProperties.Name="{Binding Tool.Name}">
+                                                    <Panel>
+                                                        <StackPanel Spacing="4">
+                                                            <materialIcons:MaterialIcon Kind="{Binding Tool.Icon}" HorizontalAlignment="Center"
+                                                                                        Width="{DynamicResource PanelIconSize}" Height="{DynamicResource PanelIconSize}" />
+                                                            <TextBlock Text="{Binding Tool.Name}" HorizontalAlignment="Center" TextAlignment="Center"
+                                                                       TextWrapping="Wrap" FontSize="{DynamicResource UiFontSize}" />
+                                                        </StackPanel>
+                                                        <materialIcons:MaterialIcon Kind="Star" IsVisible="{Binding IsPinned}"
+                                                                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                                                    Width="{DynamicResource RowIconSize}" Height="{DynamicResource RowIconSize}"
+                                                                                    Foreground="{DynamicResource FavoriteStarBrush}" />
+                                                    </Panel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+
+</UserControl>

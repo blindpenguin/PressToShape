@@ -37,6 +37,20 @@ A number of the settings bar. Avalonia.Controls.Control.Tag is its translated na
 - `public MaterialIconKind Icon { get; set; }` - What the bar shows in place of the name.
 - `public void CloseFlyout()` - Closes the popup. A running drag ends.
 
+## FavoriteToolsView (class)
+
+`public partial class FavoriteToolsView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml.cs:14-37`
+
+The favorite tools over the left side of the tablet canvas. The code-behind fades the buttons that a press or drag on the canvas comes near: only the view knows where they are.
+
+**Members**
+
+- `public FavoriteToolsView()` - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `internal void FadeNear((double X, double Y)? position, Visual area)` - Fades each button that is at most one button width away from position, given in the coordinates of area, and shows all others. Without a position all buttons show.
+
 ## GalleryView (class)
 
 `public partial class GalleryView : UserControl`
@@ -142,24 +156,29 @@ The settings for the tablet layout: the category list, then the page of a catego
 
 `public partial class TabletShellView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:21-214`
+Source: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:26-279`
 
-The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the actions panel on a press outside it or on Escape, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
+The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the tool menu and the actions panel on a press outside them or on Escape, it fades the favorite tools near a stroke, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 
 **Members**
 
 - `internal Grid LayoutRoot` _(generated)_ - _(no documentation)_
 - `internal TabletToolbarView ToolbarView` _(generated)_ - _(no documentation)_
-- `internal Panel VariantsCell` _(generated)_ - _(no documentation)_
 - `internal Panel SettingsBarCell` _(generated)_ - _(no documentation)_
 - `internal CanvasAreaView CanvasArea` _(generated)_ - _(no documentation)_
+- `internal FavoriteToolsView FavoritesView` _(generated)_ - _(no documentation)_
+- `internal ToolLauncherView LauncherView` _(generated)_ - _(no documentation)_
 - `internal TabletStatusBarView StatusBarView` _(generated)_ - _(no documentation)_
+- `internal Border ToolMenuBackdrop` _(generated)_ - _(no documentation)_
+- `internal ToolMenuView MenuView` _(generated)_ - _(no documentation)_
 - `internal Border ActionsBackdrop` _(generated)_ - _(no documentation)_
 - `internal Panel GalleryPanel` _(generated)_ - _(no documentation)_
 - `public TabletShellView()` - _(no documentation)_
 - `internal Panel CrashPanel` _(generated)_ - _(no documentation)_
 - `internal Border DialogScrim` _(generated)_ - _(no documentation)_
+- `internal Border PortraitLayer` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 - `protected void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)` - _(no documentation)_
 - `protected void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)` - _(no documentation)_
@@ -181,19 +200,6 @@ The status bar of the tablet layout. All behavior is in PressToShape.App.ViewMod
 - `public EventHandler? MenuClosed` - Raised when the zoom list closed, however it was closed.
 - `public bool TryCloseMenu()` - Closes the zoom list if it is open.
 
-## TabletToolColumnView (class)
-
-`public partial class TabletToolColumnView : UserControl`
-
-Source: `src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml.cs:5-11`
-
-_(no documentation)_
-
-**Members**
-
-- `public TabletToolColumnView()` - _(no documentation)_
-- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
-
 ## TabletToolbarView (class)
 
 `public partial class TabletToolbarView : UserControl`
@@ -213,9 +219,9 @@ The compact toolbar of the tablet layout. All behavior is in PressToShape.App.Vi
 
 `public partial class ToolColorsView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/ToolColorsView.axaml.cs:15-67`
+Source: `src/PressToShape.App/Views/Tablet/ToolColorsView.axaml.cs:15-70`
 
-The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel does. Which buttons show is decided in PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.
+The color buttons beside the tool menu button of the tablet. The code-behind opens and closes the color pickers, as the panel does. Which buttons show is decided in PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.
 
 **Members**
 
@@ -229,18 +235,37 @@ The color buttons at the bottom of the tablet tool column. The code-behind opens
 - `internal Button SketchButton` _(generated)_ - _(no documentation)_
 - `internal ColorPickerView SketchBarPicker` _(generated)_ - _(no documentation)_
 - `internal HoldName Names { get; }` - Holding a color button shows its name.
-- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
+- `public void ClosePickers()` - Closes an open color picker.
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+- `protected void OnDataContextChanged(EventArgs e)` - _(no documentation)_
 
-## ToolVariantsView (class)
+## ToolLauncherView (class)
 
-`public partial class ToolVariantsView : UserControl`
+`public partial class ToolLauncherView : UserControl`
 
-Source: `src/PressToShape.App/Views/Tablet/ToolVariantsView.axaml.cs:6-12`
+Source: `src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml.cs:6-12`
 
-The column with the tools of the active group, beside the tool column of the tablet.
+The left end of the status bar of the tablet layout: the tool menu button and the color buttons.
 
 **Members**
 
-- `public ToolVariantsView()` - _(no documentation)_
+- `public ToolLauncherView()` - _(no documentation)_
+- `internal ToolToggleButton ToolsButton` _(generated)_ - _(no documentation)_
+- `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+
+## ToolMenuView (class)
+
+`public partial class ToolMenuView : UserControl`
+
+Source: `src/PressToShape.App/Views/Tablet/ToolMenuView.axaml.cs:6-12`
+
+The tool menu of the tablet layout. All behavior is in PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.
+
+**Members**
+
+- `public ToolMenuView()` - _(no documentation)_
+- `internal TextBox SearchBox` _(generated)_ - _(no documentation)_
+- `internal Button EditButton` _(generated)_ - _(no documentation)_
+- `internal TextBlock FullMessage` _(generated)_ - _(no documentation)_
+- `internal TextBlock NoMatch` _(generated)_ - _(no documentation)_
 - `public void InitializeComponent(bool loadXaml = true)` _(generated)_ - Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).

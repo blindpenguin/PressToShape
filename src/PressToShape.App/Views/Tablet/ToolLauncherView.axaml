@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:local="using:PressToShape.App.Views.Tablet"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:loc="using:PressToShape.App.Localization"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.ToolLauncherView"
+             x:DataType="vm:ToolMenuViewModel">
+
+    <!-- The left end of the status bar: the button of the tool menu, with the icon of the active tool, and the color buttons. -->
+    <Border Background="{DynamicResource ToolbarBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+            Height="{DynamicResource StatusBarHeight}" Padding="8,0,0,0">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+            <controls:ToolToggleButton x:Name="ToolsButton" Classes="tool" Focusable="False" VerticalAlignment="Center"
+                                       IsChecked="True" Command="{Binding ToggleOpenCommand}"
+                                       ToolTip.Tip="{loc:T 'Tools'}" ToolTip.Placement="Top" AutomationProperties.Name="{loc:T 'Tools'}">
+                <materialIcons:MaterialIcon Kind="{Binding ActiveIcon}" Width="{DynamicResource ToolIconSize}" Height="{DynamicResource ToolIconSize}" />
+            </controls:ToolToggleButton>
+            <local:ToolColorsView VerticalAlignment="Center" DataContext="{Binding Colors}" />
+        </StackPanel>
+    </Border>
+
+</UserControl>

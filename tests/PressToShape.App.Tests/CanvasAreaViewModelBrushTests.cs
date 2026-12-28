@@ -65,7 +65,7 @@ public sealed class CanvasAreaViewModelBrushTests
     }
 
     [Fact]
-    public void BrushMoved_WhileDrawing_RaisesOnlyTheStrokeAndTheRing()
+    public void BrushMoved_WhileDrawing_RaisesOnlyThePositionTheRingAndTheStroke()
     {
         var (_, canvas) = Create();
         canvas.PointerPressed(100, 100);
@@ -75,7 +75,7 @@ public sealed class CanvasAreaViewModelBrushTests
 
         canvas.BrushMoved([(160, 100, null), (180, 110, null), (200, 120, null)]);
 
-        Assert.Equal([nameof(canvas.BrushRing), nameof(canvas.BrushStroke)], raised);
+        Assert.Equal([nameof(canvas.PressPosition), nameof(canvas.BrushRing), nameof(canvas.BrushStroke)], raised);
     }
 
     [Fact]

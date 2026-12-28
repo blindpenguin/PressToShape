@@ -348,16 +348,16 @@ internal sealed partial class EditorState : ObservableObject
 
     /// <summary>
     /// Tells the state how large the canvas area is. The view offset is limited again for the new size.
-    /// <paramref name="leftShift"/> is how far the left edge of the area moved to the right with this change: the offset makes up for it,
+    /// <paramref name="topShift"/> is how far the top edge of the area moved down with this change: the offset makes up for it,
     /// so the artboard stays where it is on the screen, as far as the limit allows.
     /// </summary>
-    public void SetViewport(double width, double height, double leftShift = 0, double topShift = 0)
+    public void SetViewport(double width, double height, double topShift = 0)
     {
         ViewportWidth = double.IsFinite(width) ? Math.Max(0, width) : 0;
         ViewportHeight = double.IsFinite(height) ? Math.Max(0, height) : 0;
 
-        // The artboard is centered, so half of the shift is made up for by the narrower area already.
-        SetPan(PanX - (double.IsFinite(leftShift) ? leftShift / 2 : 0), PanY - (double.IsFinite(topShift) ? topShift / 2 : 0));
+        // The artboard is centered, so half of the shift is made up for by the lower area already.
+        SetPan(PanX, PanY - (double.IsFinite(topShift) ? topShift / 2 : 0));
     }
 
     /// <summary>Moves the view to this offset, limited so that the artboard stays visible. A non-finite value leaves that axis unchanged.</summary>

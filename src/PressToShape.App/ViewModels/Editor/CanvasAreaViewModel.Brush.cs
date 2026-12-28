@@ -74,6 +74,7 @@ internal partial class CanvasAreaViewModel
 
         var (x, y, _) = positions[^1];
         _longPress.Move(x, y);
+        PressPosition = (x, y);
         if (_brushPointer is not null)
         {
             SetBrushPointer((x, y));

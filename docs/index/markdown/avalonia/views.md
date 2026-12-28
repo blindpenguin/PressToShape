@@ -134,7 +134,7 @@ _(no documentation)_
 
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:53); 1 commands, 55 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CanvasAreaView.axaml:1); 1 commands, 55 test classes
-- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:40 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:40); 1 commands, 55 test classes
+- view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:32 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:32); 1 commands, 55 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewBrushTests.cs:92); 1 commands, 55 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewGuideTests.cs:24); 1 commands, 55 test classes
 - view model `CanvasAreaViewModel` (`T:PressToShape.App.ViewModels.Editor.CanvasAreaViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:23); 1 commands, 55 test classes
@@ -185,7 +185,7 @@ A number with an arrow button on each side, centered on the point it is placed a
 _(no documentation)_
 
 - view model `CrashReportViewModel` (`T:PressToShape.App.ViewModels.Editor.CrashReportViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/CrashReportView.axaml:1); 4 commands, 2 test classes
-- view model `CrashReportViewModel` (`T:PressToShape.App.ViewModels.Editor.CrashReportViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:89 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:89); 4 commands, 2 test classes
+- view model `CrashReportViewModel` (`T:PressToShape.App.ViewModels.Editor.CrashReportViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:92 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:92); 4 commands, 2 test classes
 
 ### CropBarView
 
@@ -202,7 +202,7 @@ _(no documentation)_
 _(no documentation)_
 
 - view model `DocumentSettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/DocumentSettingsView.axaml:1); 3 commands, 3 test classes
-- view model `DocumentSettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:80 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:80); 3 commands, 3 test classes
+- view model `DocumentSettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:83 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:83); 3 commands, 3 test classes
 - view model `DocumentSettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.DocumentSettingsViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/DocumentSettingsViewTests.cs:20); 3 commands, 3 test classes
 
 ### ExportView
@@ -211,7 +211,7 @@ _(no documentation)_
 _(no documentation)_
 
 - view model `ExportViewModel` (`T:PressToShape.App.ViewModels.Editor.ExportViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/ExportView.axaml:1); 3 commands, 2 test classes
-- view model `ExportViewModel` (`T:PressToShape.App.ViewModels.Editor.ExportViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:75 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:75); 3 commands, 2 test classes
+- view model `ExportViewModel` (`T:PressToShape.App.ViewModels.Editor.ExportViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:78 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:78); 3 commands, 2 test classes
 
 ### GeneralSettingsPageView
 
@@ -259,9 +259,9 @@ _(no documentation)_
 `T:PressToShape.App.Views.Editor.InspectorView` at src/PressToShape.App/Views/Editor/InspectorView.axaml.cs:5. XAML: `src/PressToShape.App/Views/Editor/InspectorView.axaml`, 3 bindings.
 _(no documentation)_
 
-- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:57 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:57); 0 commands, 25 test classes
-- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/InspectorView.axaml:1); 0 commands, 25 test classes
-- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewTests.cs:143); 0 commands, 25 test classes
+- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:57 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:57); 0 commands, 24 test classes
+- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/InspectorView.axaml:1); 0 commands, 24 test classes
+- view model `InspectorViewModel` (`T:PressToShape.App.ViewModels.Editor.InspectorViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/LayersViewTests.cs:143); 0 commands, 24 test classes
 
 ### LayersView
 
@@ -384,9 +384,9 @@ The fill and stroke swatches with the swap and reset buttons. Used by the deskto
 `T:PressToShape.App.Views.Editor.ToolboxView` at src/PressToShape.App/Views/Editor/ToolboxView.axaml.cs:5. XAML: `src/PressToShape.App/Views/Editor/ToolboxView.axaml`, 7 bindings.
 _(no documentation)_
 
-- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46); 1 commands, 7 test classes
-- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/ToolboxView.axaml:1); 1 commands, 7 test classes
-- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:70); 1 commands, 7 test classes
+- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46 (src/PressToShape.App/Views/Desktop/DesktopShellView.axaml:46); 1 commands, 6 test classes
+- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: x:DataType (src/PressToShape.App/Views/Editor/ToolboxView.axaml:1); 1 commands, 6 test classes
+- view model `ToolboxViewModel` (`T:PressToShape.App.ViewModels.Editor.ToolboxViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TouchSizesTests.cs:70); 1 commands, 6 test classes
 
 ### MainWindow
 
@@ -406,7 +406,7 @@ _(no documentation)_
 The message and the buttons of a message dialog. Shown in a window on the desktop and over the layout on a platform without windows.
 
 - view model `MessageDialogViewModel` (`T:PressToShape.App.ViewModels.MessageDialogViewModel`), verified: x:DataType (src/PressToShape.App/Views/MessageDialogView.axaml:1); 0 commands, 9 test classes
-- view model `MessageDialogViewModel` (`T:PressToShape.App.ViewModels.MessageDialogViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:105 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:105); 0 commands, 9 test classes
+- view model `MessageDialogViewModel` (`T:PressToShape.App.ViewModels.MessageDialogViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:108 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:108); 0 commands, 9 test classes
 
 ### MessageDialogWindow
 
@@ -428,7 +428,7 @@ _(no documentation)_
 The actions panel. The only thing it does itself is to scroll back to the top when it is opened or another tab is chosen.
 
 - view model `ActionsPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ActionsPanelView.axaml:1); 2 commands, 10 test classes
-- view model `ActionsPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:51 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:51); 2 commands, 10 test classes
+- view model `ActionsPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:54 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:54); 2 commands, 10 test classes
 - view model `ActionsPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/ActionsPanelViewTests.cs:39); 2 commands, 10 test classes
 
 ### BarNumberView
@@ -444,13 +444,21 @@ A number of the settings bar. Avalonia.Controls.Control.Tag is its translated na
 - view model `BarNumberViewModel` (`T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:103 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:103); 0 commands, 1 test classes
 - view model `BarNumberViewModel` (`T:PressToShape.App.ViewModels.Tablet.BarNumberViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:104 (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:104); 0 commands, 1 test classes
 
+### FavoriteToolsView
+
+`T:PressToShape.App.Views.Tablet.FavoriteToolsView` at src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml.cs:14. XAML: `src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml`, 6 bindings.
+The favorite tools over the left side of the tablet canvas. The code-behind fades the buttons that a press or drag on the canvas comes near: only the view knows where they are.
+
+- view model `FavoriteToolsViewModel` (`T:PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml:1); 0 commands, 1 test classes
+- view model `FavoriteToolsViewModel` (`T:PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:37 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:37); 0 commands, 1 test classes
+
 ### GalleryView
 
 `T:PressToShape.App.Views.Tablet.GalleryView` at src/PressToShape.App/Views/Tablet/GalleryView.axaml.cs:11. XAML: `src/PressToShape.App/Views/Tablet/GalleryView.axaml`, 13 bindings.
 The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" button opens the menu that a long press opens too, and the release that ends a long press does not open the drawing.
 
 - view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/GalleryView.axaml:1); 2 commands, 12 test classes
-- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:56 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:56); 2 commands, 12 test classes
+- view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:59 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:59); 2 commands, 12 test classes
 - view model `GalleryViewModel` (`T:PressToShape.App.ViewModels.Tablet.GalleryViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/GalleryViewTests.cs:50); 2 commands, 12 test classes
 
 ### RenameView
@@ -459,15 +467,15 @@ The gallery of the tablet layout. The code-behind has view-only jobs: the "⋮" 
 The dialog for the new name of a drawing.
 
 - view model `RenameViewModel` (`T:PressToShape.App.ViewModels.Tablet.RenameViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/RenameView.axaml:1); 2 commands, 1 test classes
-- view model `RenameViewModel` (`T:PressToShape.App.ViewModels.Tablet.RenameViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:60 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:60); 2 commands, 1 test classes
+- view model `RenameViewModel` (`T:PressToShape.App.ViewModels.Tablet.RenameViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63); 2 commands, 1 test classes
 
 ### SettingsBarView
 
 `T:PressToShape.App.Views.Tablet.SettingsBarView` at src/PressToShape.App/Views/Tablet/SettingsBarView.axaml.cs:15. XAML: `src/PressToShape.App/Views/Tablet/SettingsBarView.axaml`, 41 bindings.
 The settings bar of the tablet, under the app bar. The code-behind closes every popup when the bar is about something else. Every decision is in PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.
 
-- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:1); 10 commands, 4 test classes
-- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:35 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:35); 10 commands, 4 test classes
+- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/SettingsBarView.axaml:1); 10 commands, 3 test classes
+- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:27 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:27); 10 commands, 3 test classes
 
 ### TabletNewDocumentView
 
@@ -475,7 +483,7 @@ The settings bar of the tablet, under the app bar. The code-behind closes every 
 The new document dialog for the tablet layout.
 
 - view model `NewDocumentViewModel` (`T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletNewDocumentView.axaml:1); 7 commands, 6 test classes
-- view model `NewDocumentViewModel` (`T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:70 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:70); 7 commands, 6 test classes
+- view model `NewDocumentViewModel` (`T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:73 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:73); 7 commands, 6 test classes
 - view model `NewDocumentViewModel` (`T:PressToShape.App.ViewModels.Editor.NewDocumentViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:142); 7 commands, 6 test classes
 
 ### TabletPanelView
@@ -483,10 +491,10 @@ The new document dialog for the tablet layout.
 `T:PressToShape.App.Views.Tablet.TabletPanelView` at src/PressToShape.App/Views/Tablet/TabletPanelView.axaml.cs:10. XAML: `src/PressToShape.App/Views/Tablet/TabletPanelView.axaml`, 9 bindings.
 The tabbed panel of the tablet layout, with an icon for each tab. All state is in the inspector view model.
 
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:1); 0 commands, 9 test classes
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:41 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:41); 0 commands, 9 test classes
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:299); 0 commands, 9 test classes
-- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:320); 0 commands, 9 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletPanelView.axaml:1); 0 commands, 8 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:33 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:33); 0 commands, 8 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:299); 0 commands, 8 test classes
+- view model `TabletPanelViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:320); 0 commands, 8 test classes
 
 ### TabletSettingsView
 
@@ -494,33 +502,34 @@ The tabbed panel of the tablet layout, with an icon for each tab. All state is i
 The settings for the tablet layout: the category list, then the page of a category.
 
 - view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletSettingsView.axaml:1); 5 commands, 10 test classes
-- view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:65 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:65); 5 commands, 10 test classes
+- view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:68 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:68); 5 commands, 10 test classes
 - view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:135); 5 commands, 10 test classes
 - view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:157); 5 commands, 10 test classes
 - view model `SettingsViewModel` (`T:PressToShape.App.ViewModels.Editor.SettingsViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/SettingsViewHeadlessTests.cs:174); 5 commands, 10 test classes
 
 ### TabletShellView
 
-`T:PressToShape.App.Views.Tablet.TabletShellView` at src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:21. XAML: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml`, 26 bindings.
-The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the actions panel on a press outside it or on Escape, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
+`T:PressToShape.App.Views.Tablet.TabletShellView` at src/PressToShape.App/Views/Tablet/TabletShellView.axaml.cs:26. XAML: `src/PressToShape.App/Views/Tablet/TabletShellView.axaml`, 28 bindings.
+The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched, it closes the tool menu and the actions panel on a press outside them or on Escape, it fades the favorite tools near a stroke, and it keeps the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (src/PressToShape.App/AppLayout.cs:138); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:1); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:101); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:163); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/SettingsBarViewTests.cs:32); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:80); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:168); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:184); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:202); 1 commands, 25 test classes
-- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:458); 1 commands, 25 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (src/PressToShape.App/AppLayout.cs:138); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:1); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/CanvasAreaViewSnapTests.cs:101); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/NewDocumentDialogHostTests.cs:163); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/SettingsBarViewTests.cs:32); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:80); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletToolMenuViewsTests.cs:29); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:168); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:184); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:202); 1 commands, 26 test classes
+- view model `TabletShellViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletShellViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:458); 1 commands, 26 test classes
 
 ### TabletStatusBarView
 
 `T:PressToShape.App.Views.Tablet.TabletStatusBarView` at src/PressToShape.App/Views/Tablet/TabletStatusBarView.axaml.cs:11. XAML: `src/PressToShape.App/Views/Tablet/TabletStatusBarView.axaml`, 19 bindings.
 The status bar of the tablet layout. All behavior is in PressToShape.App.ViewModels.Editor.StatusBarViewModel. The view only knows whether its zoom list is open, so the Back button can close it first: a menu is not part of the view model.
 
-- view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:47 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:47); 4 commands, 10 test classes
+- view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:44 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:44); 4 commands, 10 test classes
 - view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletStatusBarView.axaml:1); 4 commands, 10 test classes
 - view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/StatusBarSnapViewTests.cs:23); 4 commands, 10 test classes
 - view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:103); 4 commands, 10 test classes
@@ -530,32 +539,12 @@ The status bar of the tablet layout. All behavior is in PressToShape.App.ViewMod
 - view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:178); 4 commands, 10 test classes
 - view model `StatusBarViewModel` (`T:PressToShape.App.ViewModels.Editor.StatusBarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletStatusBarViewTests.cs:210); 4 commands, 10 test classes
 
-### TabletToolColumnView
-
-`T:PressToShape.App.Views.Tablet.TabletToolColumnView` at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml.cs:5. XAML: `src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml`, 8 bindings.
-_(no documentation)_
-
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:24); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:1); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:709); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:725); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:741); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:757); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:802); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:820); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:859); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:876); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:892); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:906); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:937); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:961); 0 commands, 3 test classes
-
 ### TabletToolbarView
 
 `T:PressToShape.App.Views.Tablet.TabletToolbarView` at src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml.cs:6. XAML: `src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml`, 33 bindings.
 The compact toolbar of the tablet layout. All behavior is in PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel.
 
-- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:21 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:21); 0 commands, 2 test classes
+- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:22 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:22); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/TabletToolbarView.axaml:1); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:74); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:87); 0 commands, 2 test classes
@@ -565,26 +554,34 @@ The compact toolbar of the tablet layout. All behavior is in PressToShape.App.Vi
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:219); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:240); 0 commands, 2 test classes
 - view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:264); 0 commands, 2 test classes
-- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:839); 0 commands, 2 test classes
+- view model `TabletToolbarViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:692); 0 commands, 2 test classes
 
 ### ToolColorsView
 
 `T:PressToShape.App.Views.Tablet.ToolColorsView` at src/PressToShape.App/Views/Tablet/ToolColorsView.axaml.cs:15. XAML: `src/PressToShape.App/Views/Tablet/ToolColorsView.axaml`, 21 bindings.
-The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel does. Which buttons show is decided in PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.
+The color buttons beside the tool menu button of the tablet. The code-behind opens and closes the color pickers, as the panel does. Which buttons show is decided in PressToShape.App.ViewModels.Tablet.SettingsBarViewModel.
 
-- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:43 (src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:43); 10 commands, 4 test classes
-- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:1); 10 commands, 4 test classes
+- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:1); 10 commands, 3 test classes
+- view model `SettingsBarViewModel` (`T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:22 (src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:22); 10 commands, 3 test classes
 
-### ToolVariantsView
+### ToolLauncherView
 
-`T:PressToShape.App.Views.Tablet.ToolVariantsView` at src/PressToShape.App/Views/Tablet/ToolVariantsView.axaml.cs:6. XAML: `src/PressToShape.App/Views/Tablet/ToolVariantsView.axaml`, 7 bindings.
-The column with the tools of the active group, beside the tool column of the tablet.
+`T:PressToShape.App.Views.Tablet.ToolLauncherView` at src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml.cs:6. XAML: `src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml`, 3 bindings.
+The left end of the status bar of the tablet layout: the tool menu button and the color buttons.
 
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:28); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ToolVariantsView.axaml:1); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:771); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:787); 0 commands, 3 test classes
-- view model `TabletToolColumnViewModel` (`T:PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:860); 0 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:43); 3 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:1); 3 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:712); 3 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:735); 3 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: DataContext assignment (tests/PressToShape.App.Tests/TabletViewsTests.cs:759); 3 commands, 3 test classes
+
+### ToolMenuView
+
+`T:PressToShape.App.Views.Tablet.ToolMenuView` at src/PressToShape.App/Views/Tablet/ToolMenuView.axaml.cs:6. XAML: `src/PressToShape.App/Views/Tablet/ToolMenuView.axaml`, 19 bindings.
+The tool menu of the tablet layout. All behavior is in PressToShape.App.ViewModels.Tablet.ToolMenuViewModel.
+
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:49 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:49); 3 commands, 3 test classes
+- view model `ToolMenuViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`), verified: x:DataType (src/PressToShape.App/Views/Tablet/ToolMenuView.axaml:1); 3 commands, 3 test classes
 
 ## View models without a view
 
@@ -620,7 +617,6 @@ Types that derive from a base class of a linked view model but that no view link
 - `MessageDialogHost` (`T:PressToShape.App.ViewModels.Tablet.MessageDialogHost`) at src/PressToShape.App/ViewModels/Tablet/MessageDialogHost.cs:13
 - `OverlayDialogHost` (`T:PressToShape.App.ViewModels.Tablet.OverlayDialogHost`1`) at src/PressToShape.App/ViewModels/Tablet/OverlayDialogHost.cs:13
 - `PanelButtonViewModel` (`T:PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`) at src/PressToShape.App/ViewModels/Tablet/PanelButtonViewModel.cs:12
-- `ToolGroupViewModel` (`T:PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`) at src/PressToShape.App/ViewModels/Tablet/ToolGroupViewModel.cs:19
 
 ## Views without a view model
 

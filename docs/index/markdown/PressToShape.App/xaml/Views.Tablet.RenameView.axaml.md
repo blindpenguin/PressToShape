@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.RenameView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.RenameViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:60 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:60)
+- `T:PressToShape.App.ViewModels.Tablet.RenameViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63 (src/PressToShape.App/Views/Tablet/TabletShellView.axaml:63)
 - `T:PressToShape.App.ViewModels.Tablet.RenameViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/RenameView.axaml:1)
 
 ## Bindings

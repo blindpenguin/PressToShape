@@ -54,7 +54,7 @@ Base class for view models that show translated text. When the language changes 
 - Inherited by `PressToShape.App.ViewModels.Tablet.GalleryViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.PanelButtonViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletPanelViewModel`
-- Inherited by `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 - Inherits `PressToShape.App.ViewModels.ViewModelBase`
 
 ## MessageDialogButtonViewModel (record)
@@ -134,11 +134,11 @@ _(no documentation)_
 - Inherited by `PressToShape.App.ViewModels.LocalizedViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.ActionsPanelViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.BarNumberViewModel`
+- Inherited by `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.GalleryItemViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.MessageDialogHost`
 - Inherited by `PressToShape.App.ViewModels.Tablet.OverlayDialogHost<TViewModel>`
 - Inherited by `PressToShape.App.ViewModels.Tablet.RenameViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
-- Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
 - Inherited by `PressToShape.App.ViewModels.Tablet.TabletToolbarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.SettingsCategoryViewModel`

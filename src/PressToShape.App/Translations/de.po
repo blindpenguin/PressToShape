@@ -2412,3 +2412,39 @@ msgstr "Deckkraft der Vorlage in Prozent"
 
 msgid "Include sketches"
 msgstr "Skizzen einbeziehen"
+
+msgid "Draw"
+msgstr "Zeichnen"
+
+msgid "Shapes and text"
+msgstr "Formen und Text"
+
+msgid "Color and view"
+msgstr "Farbe und Ansicht"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Tools"
+msgstr "Werkzeuge"
+
+msgid "Search tools"
+msgstr "Werkzeuge suchen"
+
+msgid "Edit favorites"
+msgstr "Favoriten bearbeiten"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Tap a tool to pin or unpin it"
+msgstr "Werkzeug antippen, um es anzuheften oder zu lösen"
+
+msgid "Six favorites is the most. Unpin one first."
+msgstr "Mehr als sechs Favoriten gehen nicht. Löse zuerst einen."
+
+msgid "No tool matches."
+msgstr "Kein Werkzeug passt."
+
+msgid "Turn your tablet"
+msgstr "Dreh dein Tablet"

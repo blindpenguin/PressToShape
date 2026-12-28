@@ -67,7 +67,7 @@ public sealed class SettingsBarViewTests
     });
 
     [Fact]
-    public void Bar_IsUnderTheAppBarRightOfTheColumns_WithItsSettingsFromTheLeft() => HeadlessUi.Run(() =>
+    public void Bar_IsUnderTheAppBarAcrossTheWidth_WithItsSettingsFromTheLeft() => HeadlessUi.Run(() =>
     {
         var (shell, view, window) = Open();
 
@@ -79,15 +79,10 @@ public sealed class SettingsBarViewTests
         var numbers = bar.GetVisualDescendants().OfType<BarNumberView>().Where(number => number.IsEffectivelyVisible)
             .Select(number => number.TranslatePoint(new Point(0, 0), window)!.Value).ToList();
         Assert.Equal(appBar.Bounds.Height, bar.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
-        var column = view.GetVisualDescendants().OfType<TabletToolColumnView>().Single();
-        Assert.Equal(appBar.Bounds.Height, column.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
-        var variants = view.GetVisualDescendants().OfType<ToolVariantsView>().Single();
-        var left = column.Bounds.Width + variants.Bounds.Width;
-        Assert.Equal(appBar.Bounds.Height, variants.TranslatePoint(new Point(0, 0), window)!.Value.Y, 0.5);
-        Assert.Equal(left, bar.TranslatePoint(new Point(0, 0), window)!.Value.X, 0.5);
-        Assert.Equal(window.Bounds.Width - left, bar.Bounds.Width, 0.5);
+        Assert.Equal(0, bar.TranslatePoint(new Point(0, 0), window)!.Value.X, 0.5);
+        Assert.Equal(window.Bounds.Width, bar.Bounds.Width, 0.5);
         Assert.Equal(numbers[0].Y, numbers[1].Y, 0.5);
-        Assert.True(numbers[0].X < left + 20);
+        Assert.True(numbers[0].X < 20);
         window.Close();
     });
 

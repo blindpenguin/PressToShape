@@ -471,7 +471,8 @@ public class TabletViewsTests
         var (view, window) = ShowShell(shell);
 
         Assert.Same(shell.Toolbar, Only<TabletToolbarView>(view).DataContext);
-        Assert.Same(shell.Column, Only<TabletToolColumnView>(view).DataContext);
+        Assert.Same(shell.ToolMenu, Only<ToolLauncherView>(view).DataContext);
+        Assert.Same(shell.FavoriteTools, Only<FavoriteToolsView>(view).DataContext);
         Assert.Same(shell.Canvas, Only<PressToShape.App.Views.Editor.CanvasAreaView>(view).DataContext);
         Assert.Same(shell.Panel, Only<TabletPanelView>(view).DataContext);
 
@@ -502,7 +503,7 @@ public class TabletViewsTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.Contains("touch", view.Classes);
-        Assert.All(GroupButtons(view), b => Assert.Equal(48, b.Bounds.Width));
+        Assert.All(Only<FavoriteToolsView>(view).GetVisualDescendants().OfType<ToolToggleButton>(), b => Assert.Equal(52, b.Bounds.Width));
         var toolbarControls = InteractiveControls(Only<TabletToolbarView>(view));
         Assert.All(toolbarControls, c => Assert.True(c.Bounds.Height >= MinimumTouchTarget, Describe(c)));
         var panelControls = InteractiveControls(Only<TabletPanelView>(view));
@@ -516,40 +517,24 @@ public class TabletViewsTests
     private static Point Origin(Visual c, Visual window) => c.TranslatePoint(new Point(0, 0), window)!.Value;
 
     [Fact]
-    public void Shell_Layout_ToolbarOnTop_ToolColumnLeft_CanvasFillsTheRest() => HeadlessUi.Run(() =>
+    public void Shell_Layout_ToolbarOnTop_CanvasAcrossTheWholeWidth_StatusBarBelow() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
         var (view, window) = ShowShell(shell, 1280, 720);
 
         var toolbar = Only<TabletToolbarView>(view);
-        var column = Only<TabletToolColumnView>(view);
         var canvas = Only<PressToShape.App.Views.Editor.CanvasAreaView>(view);
+        var launcher = Only<ToolLauncherView>(view);
+        var bar = Only<TabletStatusBarView>(view);
 
         Assert.Equal(0, Origin(toolbar, window).Y);
-        Assert.Equal(toolbar.Bounds.Height, Origin(column, window).Y, 0.5);
         Assert.Equal(toolbar.Bounds.Height, Origin(canvas, window).Y, 0.5);
-        var variants = Only<ToolVariantsView>(view);
-        Assert.Equal(column.Bounds.Width + variants.Bounds.Width, Origin(canvas, window).X, 0.5);
-        Assert.Equal(1280, column.Bounds.Width + variants.Bounds.Width + canvas.Bounds.Width, 0.5);
-        // The status bar is under the tool column and the canvas, so the canvas ends at the top of the bar.
-        var bar = Only<TabletStatusBarView>(view);
+        Assert.Equal(0, Origin(canvas, window).X, 0.5);
+        Assert.Equal(1280, canvas.Bounds.Width, 0.5);
+        Assert.Equal(0, Origin(launcher, window).X, 0.5);
+        Assert.Equal(launcher.Bounds.Width, Origin(bar, window).X, 0.5);
         Assert.Equal(Origin(bar, window).Y, Origin(canvas, window).Y + canvas.Bounds.Height, 0.5);
         Assert.Equal(720, Origin(bar, window).Y + bar.Bounds.Height, 0.5);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void Shell_TheCanvas_IsAsWideAsTheLayoutMinusTheNarrowColumn() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = ShowShell(shell, 1280, 720);
-
-        var column = Only<TabletToolColumnView>(view);
-        var canvas = Only<PressToShape.App.Views.Editor.CanvasAreaView>(view);
-
-        Assert.InRange(column.Bounds.Width, 56, 70);
-        Assert.Equal(1280 - column.Bounds.Width - Only<ToolVariantsView>(view).Bounds.Width, canvas.Bounds.Width, 0.5);
 
         window.Close();
     });
@@ -642,7 +627,7 @@ public class TabletViewsTests
         shell.Panel.Toggle(PressToShape.App.Workspace.InspectorTab.Properties);
         Dispatcher.UIThread.RunJobs();
 
-        var tool = GroupButtons(view)[3];
+        var tool = Only<FavoriteToolsView>(view).GetVisualDescendants().OfType<ToolToggleButton>().ElementAt(3);
         window.MouseDown(tool.TranslatePoint(new Point(24, 24), window)!.Value, Avalonia.Input.MouseButton.Left);
         window.MouseUp(tool.TranslatePoint(new Point(24, 24), window)!.Value, Avalonia.Input.MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
@@ -700,138 +685,6 @@ public class TabletViewsTests
 
     // ---- tool column ----
 
-    private static List<ToolToggleButton> GroupButtons(Visual view) => view.GetVisualDescendants().OfType<ToolToggleButton>().Where(b => b.Classes.Contains("toolGroup")).ToList();
-
-    [Fact]
-    public void ToolColumn_ShowsSixGroupButtonsInOrder_OnlyTheActiveOneChecked() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-
-        var buttons = GroupButtons(view);
-
-        Assert.Equal(["Select", "Pen", "Text", "Rectangle", "Eyedropper", "Hand"], buttons.Select(AutomationProperties.GetName));
-        Assert.Equal([true, false, false, false, false, false], buttons.Select(b => b.IsChecked == true));
-        var x = buttons.Select(b => Math.Round(b.TranslatePoint(new Point(0, 0), window)!.Value.X)).Distinct();
-        Assert.Single(x);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_MarksOnlyTheGroups() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-
-        // The icons are drawn with paths too: only the paths outside an icon are marks.
-        var marks = view.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>()
-            .Where(p => p.FindAncestorOfType<Material.Icons.Avalonia.MaterialIcon>() is null).ToList();
-
-        Assert.Equal(6, marks.Count);
-        Assert.Equal([true, true, false, true, true, true], marks.Select(m => m.IsVisible));
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_ChangingTheToolFromOutside_MovesTheHighlightAndTheIcon() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-
-        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Ellipse;
-        Dispatcher.UIThread.RunJobs();
-
-        var buttons = GroupButtons(view);
-        Assert.Equal([false, false, false, true, false, false], buttons.Select(b => b.IsChecked == true));
-        Assert.Equal("Ellipse", AutomationProperties.GetName(buttons[3]));
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_ATapOnAGroupSelectsItsCurrentTool() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-
-        GroupButtons(view)[3].Command!.Execute(null);
-
-        Assert.Equal(PressToShape.App.Workspace.Tool.Rectangle, shell.State.ActiveTool);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void Variants_ListTheToolsOfTheActiveGroup_AndATapSelectsOne() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Rectangle;
-        var (view, window) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
-        var entries = view.GetVisualDescendants().OfType<ToolToggleButton>().ToList();
-        Assert.Equal(["Rectangle", "Ellipse"], entries.Select(AutomationProperties.GetName));
-
-        entries[1].Command!.Execute(entries[1].CommandParameter);
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Equal(PressToShape.App.Workspace.Tool.Ellipse, shell.State.ActiveTool);
-        Assert.Equal([false, true], view.GetVisualDescendants().OfType<ToolToggleButton>().Select(b => b.IsChecked == true));
-        window.Close();
-    });
-
-    [Fact]
-    public void Variants_WithASingleTool_AreHidden() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
-        var withSelect = view.IsVisible;
-
-        shell.State.ActiveTool = PressToShape.App.Workspace.Tool.Text;
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.True(withSelect);
-        Assert.False(view.IsVisible);
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_TappingTheActiveToolAgain_KeepsItHighlighted() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var select = GroupButtons(view)[0];
-        var center = select.TranslatePoint(new Point(24, 24), window)!.Value;
-
-        window.MouseDown(center, Avalonia.Input.MouseButton.Left);
-        window.MouseUp(center, Avalonia.Input.MouseButton.Left);
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Equal(PressToShape.App.Workspace.Tool.Select, shell.State.ActiveTool);
-        Assert.True(select.IsChecked);
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_ATapOnAnotherTool_StillMovesTheHighlightBothWays() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var buttons = GroupButtons(view);
-        Point Center(Control c) => c.TranslatePoint(new Point(24, 24), window)!.Value;
-
-        window.MouseDown(Center(buttons[3]), Avalonia.Input.MouseButton.Left);
-        window.MouseUp(Center(buttons[3]), Avalonia.Input.MouseButton.Left);
-        window.MouseDown(Center(buttons[0]), Avalonia.Input.MouseButton.Left);
-        window.MouseUp(Center(buttons[0]), Avalonia.Input.MouseButton.Left);
-        Dispatcher.UIThread.RunJobs();
-
-        Assert.Equal([true, false, false, false, false, false], buttons.Select(b => b.IsChecked == true));
-
-        window.Close();
-    });
-
     [Fact]
     public void Toolbar_ThePanelIcon_FollowsThePanelAlsoWhenThePanelClosesByItself() => HeadlessUi.Run(() =>
     {
@@ -853,43 +706,10 @@ public class TabletViewsTests
     });
 
     [Fact]
-    public void ToolColumn_AndVariants_WithTheTouchSizes_EveryButtonIsAtLeast48() => HeadlessUi.Run(() =>
+    public void Launcher_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (column, first) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
-        var (variants, second) = Show(new ToolVariantsView { DataContext = shell.Column }, touch: true, 120, 800);
-
-        var controls = InteractiveControls(column).Concat(InteractiveControls(variants)).ToList();
-
-        Assert.NotEmpty(controls);
-        var small = controls.Where(c => c.Bounds.Width < MinimumTouchTarget || c.Bounds.Height < MinimumTouchTarget).Select(Describe).ToList();
-        Assert.True(small.Count == 0, "Too small: " + string.Join("; ", small));
-
-        first.Close();
-        second.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_FitsTheHeightOfATablet() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 700);
-
-        var lastButton = GroupButtons(view).Last();
-        var bottom = lastButton.TranslatePoint(new Point(0, lastButton.Bounds.Height), window)!.Value.Y;
-        var colors = view.GetVisualDescendants().OfType<ToolColorsView>().Single();
-        var colorsTop = colors.TranslatePoint(new Point(0, 0), window)!.Value.Y;
-
-        Assert.True(bottom <= colorsTop, $"The tools end at {bottom} but the colors start at {colorsTop}.");
-
-        window.Close();
-    });
-
-    [Fact]
-    public void ToolColumn_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
+        var (view, window) = Show(new ToolLauncherView { DataContext = shell.ToolMenu }, touch: true, 500, 800);
 
         Assert.Empty(view.GetVisualDescendants().OfType<PressToShape.App.Views.Editor.SwatchesView>());
         var buttons = ColorButtons(view);
@@ -899,29 +719,7 @@ public class TabletViewsTests
         window.Close();
     });
 
-    [Fact]
-    public void ToolColumn_IsNarrow_AndEverythingIsCentered() => HeadlessUi.Run(() =>
-    {
-        var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 200, 800);
-
-        Assert.InRange(view.DesiredSize.Width, 56, 70);
-        var centers = GroupButtons(view).Cast<Control>()
-            .Concat(ColorButtons(view))
-            .Select(c => Math.Round(c.TranslatePoint(new Point(c.Bounds.Width / 2, 0), window)!.Value.X)).Distinct().ToList();
-        Assert.Single(centers);
-
-        // The mark of a group is in the corner of its own button.
-        var button = GroupButtons(view)[0];
-        var mark = view.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First(p => p.FindAncestorOfType<Material.Icons.Avalonia.MaterialIcon>() is null);
-        var markRight = mark.TranslatePoint(new Point(mark.Bounds.Width, 0), window)!.Value.X;
-        var buttonRight = button.TranslatePoint(new Point(button.Bounds.Width, 0), window)!.Value.X;
-        Assert.InRange(buttonRight - markRight, 0, 16);
-
-        window.Close();
-    });
-
-    private static System.Collections.Generic.List<Button> ColorButtons(TabletToolColumnView view) =>
+    private static System.Collections.Generic.List<Button> ColorButtons(ToolLauncherView view) =>
         view.GetVisualDescendants().OfType<ToolColorsView>().Single().GetVisualDescendants().OfType<Button>().Where(button => button.IsVisible).ToList();
 
     // The color inside the square that a button shows.
@@ -934,7 +732,7 @@ public class TabletViewsTests
     public void ColorButtons_ShowTheirColor_AndFollowChanges() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 120, 800);
+        var (view, window) = Show(new ToolLauncherView { DataContext = shell.ToolMenu }, touch: true, 500, 800);
         shell.State.DefaultAppearance = PressToShape.Core.Shapes.Appearance.Default with
         {
             Fill = PressToShape.Core.Shapes.Color.FromRgb(255, 0, 0),
@@ -958,7 +756,7 @@ public class TabletViewsTests
     public void ColorButton_ATap_OpensItsPickerAndNotThePropertiesPanel() => HeadlessUi.Run(() =>
     {
         var shell = CreateShell();
-        var (view, window) = Show(new TabletToolColumnView { DataContext = shell.Column }, touch: true, 500, 800);
+        var (view, window) = Show(new ToolLauncherView { DataContext = shell.ToolMenu }, touch: true, 500, 800);
         var button = ColorButtons(view)[1];
         var center = button.TranslatePoint(new Point(24, 24), window)!.Value;
 

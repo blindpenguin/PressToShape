@@ -18,6 +18,8 @@ namespace PressToShape.Android;
     Exported = true,
     // One activity: a share goes to the drawing that is open, not to a second copy of the app.
     LaunchMode = LaunchMode.SingleTask,
+    // The tablet layout is for landscape only. Large screens of Android 16 and later ignore this; the layout then asks to turn the tablet.
+    ScreenOrientation = ScreenOrientation.SensorLandscape,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 [IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
 [IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]

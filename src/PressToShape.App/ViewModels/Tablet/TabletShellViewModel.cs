@@ -15,7 +15,7 @@ using PressToShape.Core.IO;
 namespace PressToShape.App.ViewModels.Tablet;
 
 /// <summary>
-/// Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool column, the floating panel and the
+/// Root of the tablet layout. Adds the compact toolbar, the actions panel, the tool menu and favorites, the floating panel and the
 /// in-layout message dialog to what every shell has (see <see cref="EditorShellViewModel"/>). The Back button goes through
 /// <see cref="RequestBackAsync"/>.
 /// </summary>
@@ -59,7 +59,9 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
 
         Panel = new TabletPanelViewModel(Inspector, localizer);
         SettingsBar = new SettingsBarViewModel(State, Inspector.Properties, Panel, Canvas);
-        Column = new TabletToolColumnViewModel(Toolbox, State, localizer, SettingsBar);
+        var favorites = new ToolFavorites(services.Settings);
+        ToolMenu = new ToolMenuViewModel(Toolbox, State, favorites, localizer, SettingsBar);
+        FavoriteTools = new FavoriteToolsViewModel(Toolbox, State, favorites);
         Actions = new ActionsPanelViewModel(localizer, FileCommands, EditCommands, ObjectCommands, PathCommands, OpenSettingsCommand, LiveShapeCommands, GeneratorCommands, BarPreferences, MirrorCommands, MaskCommands, LayerCommands,
             new AsyncRelayCommand(() => GuardAsync(async () =>
             {
@@ -109,8 +111,11 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
     /// <summary>The actions panel that the "..." button opens.</summary>
     public ActionsPanelViewModel Actions { get; }
 
-    /// <summary>The tool column with its tool groups and the swatches.</summary>
-    public TabletToolColumnViewModel Column { get; }
+    /// <summary>The menu with every tool, which the button at the left end of the status bar opens.</summary>
+    public ToolMenuViewModel ToolMenu { get; }
+
+    /// <summary>The favorite tools that float over the left side of the canvas.</summary>
+    public FavoriteToolsViewModel FavoriteTools { get; }
 
     /// <summary>The message dialog that is shown over the layout, or nothing.</summary>
     public MessageDialogHost Dialogs { get; }
@@ -385,6 +390,7 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         {
             if (await SaveAndStopAsync())
             {
+                ToolMenu.Close();
                 Actions.Close();
                 Panel.Close();
                 Gallery.IsOpen = true;
@@ -508,6 +514,12 @@ internal sealed partial class TabletShellViewModel : EditorShellViewModel
         if (Canvas.Ring is { IsOpen: true } ring)
         {
             ring.Close();
+            return Task.FromResult(false);
+        }
+
+        if (ToolMenu.IsOpen)
+        {
+            ToolMenu.Close();
             return Task.FromResult(false);
         }
 

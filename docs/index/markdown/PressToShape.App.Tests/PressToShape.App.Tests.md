@@ -392,7 +392,7 @@ _(no documentation)_
 - `public void PointerHover_ThinLine_ShowsTheCrosshair()` - _(no documentation)_
 - `public void PointerLeft_HidesTheRing()` - _(no documentation)_
 - `public void TouchDrag_ShowsTheStrokeButNoRing()` - _(no documentation)_
-- `public void BrushMoved_WhileDrawing_RaisesOnlyTheStrokeAndTheRing()` - _(no documentation)_
+- `public void BrushMoved_WhileDrawing_RaisesOnlyThePositionTheRingAndTheStroke()` - _(no documentation)_
 - `public void BrushEnds_WithALine_MarksBothEndsAndTheOneNearThePointer()` - _(no documentation)_
 
 ## CanvasAreaViewModelDoubleTapTests (class)
@@ -631,23 +631,6 @@ _(no documentation)_
 - `public void DocumentChange_WhileOpen_ClosesTheRing()` - _(no documentation)_
 - `public void OpenContextMenu_AddsNoHistoryStep()` - _(no documentation)_
 
-## CanvasAreaViewModelSideShiftTests (class)
-
-`public class CanvasAreaViewModelSideShiftTests`
-
-Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelSideShiftTests.cs:8-95`
-
-_(no documentation)_
-
-**Members**
-
-- `public void ExpectLeftShift_WithTheNewWidth_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
-- `public void ExpectTopShift_WithTheNewHeight_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
-- `public void ExpectLeftShift_IsUsedOnce()` - _(no documentation)_
-- `public void ExpectLeftShift_ArtboardPannedFarLeft_MovesItBackIntoView()` - _(no documentation)_
-- `public void Pointer_PressThenRelease_IsDownOnlyInBetween()` - _(no documentation)_
-- `public void Cancel_AfterAPress_IsNoLongerDown()` - _(no documentation)_
-
 ## CanvasAreaViewModelSnapNudgeTests (class)
 
 `public sealed class CanvasAreaViewModelSnapNudgeTests`
@@ -778,6 +761,21 @@ _(no documentation)_
 - `public void EditingAnExistingText_ShowsItsContentAndHidesItOnTheCanvas()` - _(no documentation)_
 - `public void WithoutAMeasurer_TheLineHeightIsLeftToTheEditor()` - _(no documentation)_
 - `public void LowerViewport_WhileTextIsEdited_KeepsTheTextVisibleOnTheTablet(bool tablet)` - _(no documentation)_
+
+## CanvasAreaViewModelTopShiftTests (class)
+
+`public class CanvasAreaViewModelTopShiftTests`
+
+Source: `tests/PressToShape.App.Tests/CanvasAreaViewModelTopShiftTests.cs:8-66`
+
+_(no documentation)_
+
+**Members**
+
+- `public void ExpectTopShift_WithTheNewHeight_KeepsTheArtboardOnScreen(double shift)` - _(no documentation)_
+- `public void ExpectTopShift_IsUsedOnce()` - _(no documentation)_
+- `public void Pointer_PressThenRelease_IsDownOnlyInBetween()` - _(no documentation)_
+- `public void Cancel_AfterAPress_IsNoLongerDown()` - _(no documentation)_
 
 ## CanvasAreaViewModelTouchTests (class)
 
@@ -6717,6 +6715,23 @@ _(no documentation)_
 - `public void Parse_IgnoresObsoleteEntries()` - _(no documentation)_
 - `public void Parse_EntryWithoutTranslation_HasAnEmptyTranslation()` - _(no documentation)_
 
+## PressPositionTests (class)
+
+`public class PressPositionTests`
+
+Source: `tests/PressToShape.App.Tests/PressPositionTests.cs:7-85`
+
+_(no documentation)_
+
+**Members**
+
+- `public void IsWithin_MeasuresFromTheEdge(double x, double y, bool expected)` - _(no documentation)_
+- `public void PressPosition_FollowsAPress_AndGoesOnRelease()` - _(no documentation)_
+- `public void PressPosition_FollowsTheBrush_WhosePositionsArriveTogether()` - _(no documentation)_
+- `public void PressPosition_AfterCancel_IsNone()` - _(no documentation)_
+- `public void PressPosition_WhenASecondFingerStartsAGesture_IsNone()` - _(no documentation)_
+- `public void PressPosition_WithoutAPress_IsNoneWhileThePointerMoves()` - _(no documentation)_
+
 ## PropertiesOpacitySliderTests (class)
 
 `public class PropertiesOpacitySliderTests`
@@ -8015,14 +8030,14 @@ _(no documentation)_
 
 `public sealed class SettingsBarViewTests`
 
-Source: `tests/PressToShape.App.Tests/SettingsBarViewTests.cs:23-325`
+Source: `tests/PressToShape.App.Tests/SettingsBarViewTests.cs:23-320`
 
 _(no documentation)_
 
 **Members**
 
 - `public void Bar_AppearingAndGoing_TakesHeightFromTheCanvasAndKeepsTheArtboardInPlace()` - _(no documentation)_
-- `public void Bar_IsUnderTheAppBarRightOfTheColumns_WithItsSettingsFromTheLeft()` - _(no documentation)_
+- `public void Bar_IsUnderTheAppBarAcrossTheWidth_WithItsSettingsFromTheLeft()` - _(no documentation)_
 - `public void Bar_WithTheBrush_IsShown()` - _(no documentation)_
 - `public void Focus_InTheBar_KeepsTheTextEditing()` - _(no documentation)_
 - `public void More_OpensThePanelAndUsesUpTheSection()` - _(no documentation)_
@@ -8348,7 +8363,7 @@ _(no documentation)_
 
 `public class SketchToolColumnTests`
 
-Source: `tests/PressToShape.App.Tests/SketchToolColumnTests.cs:12-123`
+Source: `tests/PressToShape.App.Tests/SketchToolColumnTests.cs:11-107`
 
 _(no documentation)_
 
@@ -8361,7 +8376,6 @@ _(no documentation)_
 - `public void TrySelectByKey_SharedKey_SelectsTheToolOfTheLayer(char key, string onSketch, string onShapes)` - _(no documentation)_
 - `public void TrySelectByKey_ToolOfTheOtherLayerType_DoesNothing()` - _(no documentation)_
 - `public void Selection_WhileASketchLayerIsActive_StaysEmpty()` - _(no documentation)_
-- `public void TabletColumn_ShowsTheGroupsOfTheActiveLayer()` - _(no documentation)_
 
 ## SmartSnapSizeTests (class)
 
@@ -8864,7 +8878,7 @@ _(no documentation)_
 
 `public class TabletShellViewModelTests`
 
-Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-590`
+Source: `tests/PressToShape.App.Tests/TabletShellViewModelTests.cs:18-601`
 
 _(no documentation)_
 
@@ -8872,7 +8886,8 @@ _(no documentation)_
 
 - `public void Canvas_HandlesFollowTheLayout()` - _(no documentation)_
 - `public void Shell_CreatesAllRegions()` - _(no documentation)_
-- `public void ATool_ChosenInTheToolColumn_IsTheActiveToolOfTheEditor()` - _(no documentation)_
+- `public void ATool_ChosenFromAToolItem_IsTheActiveToolOfTheEditor()` - _(no documentation)_
+- `public Task RequestBack_WithTheToolMenuOpen_OnlyClosesIt()` - _(no documentation)_
 - `public void AnEdit_ShowsInTheToolbar_TheTitle_AndTheCanvas()` - _(no documentation)_
 - `public void ASelection_ShowsInThePropertiesTab()` - _(no documentation)_
 - `public void TheZoomOfTheStatusBar_IsTheZoomOfTheEditor()` - _(no documentation)_
@@ -8915,7 +8930,7 @@ _(no documentation)_
 
 **Members**
 
-- `public void Shell_TheStatusBar_IsUnderTheToolColumnAndTheCanvas_AcrossTheWholeWidth()` - _(no documentation)_
+- `public void Shell_TheStatusBar_IsUnderTheCanvas_RightOfTheLauncher()` - _(no documentation)_
 - `public void Bar_ShowsTheSelectionSummaryAndTheZoom_AndTheZoomControlsWork()` - _(no documentation)_
 - `public void Bar_TheControlsHaveAccessibleNames()` - _(no documentation)_
 - `public void Bar_WithTheTouchSizes_EveryControlIsAtLeast48()` - _(no documentation)_
@@ -8923,20 +8938,23 @@ _(no documentation)_
 - `public void Bar_TheZoomList_IsClosedByTryCloseMenu_AndSaysSo()` - _(no documentation)_
 - `public void Bar_WhileAnOperationRuns_ShowsWorkingOnTheTabletAndOnTheDesktop()` - _(no documentation)_
 
-## TabletToolColumnViewModelTests (class)
+## TabletToolMenuViewsTests (class)
 
-`public class TabletToolColumnViewModelTests`
+`public class TabletToolMenuViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletToolColumnViewModelTests.cs:9-58`
+Source: `tests/PressToShape.App.Tests/TabletToolMenuViewsTests.cs:18-186`
 
 _(no documentation)_
 
 **Members**
 
-- `public void Groups_AreTheSixGroupsInOrder()` - _(no documentation)_
-- `public void Colors_AreGiven_AndNullIsRefused()` - _(no documentation)_
-- `public void Variants_WithAToolOfAGroup_AreItsTools()` - _(no documentation)_
-- `public void Variants_WithASingleTool_AreNone()` - _(no documentation)_
+- `public void ToolsButton_OpensTheMenuAboveTheStatusBar_AndASecondTapClosesIt()` - _(no documentation)_
+- `public void Menu_APressOnTheCanvas_OnlyClosesIt()` - _(no documentation)_
+- `public void Menu_Escape_ClosesIt()` - _(no documentation)_
+- `public void Favorites_ATapSelectsTheTool()` - _(no documentation)_
+- `public void Favorites_StayPut_WhileTheSettingsBarComesAndGoes()` - _(no documentation)_
+- `public void Favorites_FadeNearAStroke_AndReturnAfterIt()` - _(no documentation)_
+- `public void Portrait_CoversEverything_AndLandscapeBringsItBack()` - _(no documentation)_
 
 ## TabletToolbarViewModelTests (class)
 
@@ -8969,7 +8987,7 @@ _(no documentation)_
 
 `public class TabletViewsTests`
 
-Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-976`
+Source: `tests/PressToShape.App.Tests/TabletViewsTests.cs:21-774`
 
 _(no documentation)_
 
@@ -8999,27 +9017,15 @@ _(no documentation)_
 - `public void Shell_ShowsEveryRegion_WithItsViewModel()` - _(no documentation)_
 - `public void Shell_HasNoRulers_NoMenuBar_AndNoDesktopStatusBar()` - _(no documentation)_
 - `public void Shell_IsTouchSized_WithoutAnyHelp()` - _(no documentation)_
-- `public void Shell_Layout_ToolbarOnTop_ToolColumnLeft_CanvasFillsTheRest()` - _(no documentation)_
-- `public void Shell_TheCanvas_IsAsWideAsTheLayoutMinusTheNarrowColumn()` - _(no documentation)_
+- `public void Shell_Layout_ToolbarOnTop_CanvasAcrossTheWholeWidth_StatusBarBelow()` - _(no documentation)_
 - `public void Shell_OpeningAndClosingThePanel_DoesNotChangeTheCanvas()` - _(no documentation)_
 - `public void Shell_APressOnTheCanvas_WithADrawingTool_OnlyClosesThePanel_AndTheNextOneDraws()` - _(no documentation)_
 - `public void Shell_APressOnTheCanvas_WithTheSelectTool_KeepsThePanelOpen()` - _(no documentation)_
 - `public void Shell_APressOnAToolOrTheToolbar_KeepsThePanelOpen()` - _(no documentation)_
 - `public void Shell_TheDialogOverlay_IsHidden_UntilADialogIsOpen_AndShowsItsTitleAndMessage()` - _(no documentation)_
 - `public void Shell_TheDialogButtons_AreTouchSized()` - _(no documentation)_
-- `public void ToolColumn_ShowsSixGroupButtonsInOrder_OnlyTheActiveOneChecked()` - _(no documentation)_
-- `public void ToolColumn_MarksOnlyTheGroups()` - _(no documentation)_
-- `public void ToolColumn_ChangingTheToolFromOutside_MovesTheHighlightAndTheIcon()` - _(no documentation)_
-- `public void ToolColumn_ATapOnAGroupSelectsItsCurrentTool()` - _(no documentation)_
-- `public void Variants_ListTheToolsOfTheActiveGroup_AndATapSelectsOne()` - _(no documentation)_
-- `public void Variants_WithASingleTool_AreHidden()` - _(no documentation)_
-- `public void ToolColumn_TappingTheActiveToolAgain_KeepsItHighlighted()` - _(no documentation)_
-- `public void ToolColumn_ATapOnAnotherTool_StillMovesTheHighlightBothWays()` - _(no documentation)_
 - `public void Toolbar_ThePanelIcon_FollowsThePanelAlsoWhenThePanelClosesByItself()` - _(no documentation)_
-- `public void ToolColumn_AndVariants_WithTheTouchSizes_EveryButtonIsAtLeast48()` - _(no documentation)_
-- `public void ToolColumn_FitsTheHeightOfATablet()` - _(no documentation)_
-- `public void ToolColumn_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48()` - _(no documentation)_
-- `public void ToolColumn_IsNarrow_AndEverythingIsCentered()` - _(no documentation)_
+- `public void Launcher_HasNoSwapOrResetButton_AndAFillAndAStrokeButtonOfAtLeast48()` - _(no documentation)_
 - `public void ColorButtons_ShowTheirColor_AndFollowChanges()` - _(no documentation)_
 - `public void ColorButton_ATap_OpensItsPickerAndNotThePropertiesPanel()` - _(no documentation)_
 
@@ -9201,41 +9207,43 @@ _(no documentation)_
 - `public void FindByShortcut_UnknownKey_ReturnsNull(char key)` - _(no documentation)_
 - `public void ToolTip_ShowsShortcutWhenPresent()` - _(no documentation)_
 
-## ToolGroupViewModelTests (class)
+## ToolFavoritesTests (class)
 
-`public class ToolGroupViewModelTests`
+`public sealed class ToolFavoritesTests`
 
-Source: `tests/PressToShape.App.Tests/ToolGroupViewModelTests.cs:8-121`
-
-_(no documentation)_
-
-**Members**
-
-- `public void New_StartsWithTheFirstToolOfTheGroup()` - _(no documentation)_
-- `public void New_WhenTheActiveToolIsAMember_ShowsItAndIsActive()` - _(no documentation)_
-- `public void SelectCurrent_MakesTheCurrentToolActive()` - _(no documentation)_
-- `public void ActiveTool_ChangedFromOutsideToAMember_UpdatesCurrentAndTheIcon()` - _(no documentation)_
-- `public void ActiveTool_ChangedToAToolOfAnotherGroup_IsNotActiveAndKeepsCurrent()` - _(no documentation)_
-- `public void Name_FollowsTheLanguage()` - _(no documentation)_
-- `public void SelectCurrent_OnTheActiveGroup_ChangesNothing()` - _(no documentation)_
-- `public void SelectCurrent_AfterAnotherToolOfTheGroup_UsesThatTool()` - _(no documentation)_
-- `public void IsGroup_ForASingleTool_IsFalse()` - _(no documentation)_
-
-## ToolGroupsTests (class)
-
-`public class ToolGroupsTests`
-
-Source: `tests/PressToShape.App.Tests/ToolGroupsTests.cs:8-64`
+Source: `tests/PressToShape.App.Tests/ToolFavoritesTests.cs:9-109`
 
 _(no documentation)_
 
 **Members**
 
-- `public void All_HasTheGroupsInOrder()` - _(no documentation)_
-- `public void All_ContainsEveryToolExactlyOnce()` - _(no documentation)_
-- `public void Of_ForEveryTool_ReturnsTheGroupThatHoldsIt()` - _(no documentation)_
-- `public void DefaultTool_IsTheFirstToolOfTheGroup()` - _(no documentation)_
-- `public void IsGroup_IsFalseForTheSingleTools()` - _(no documentation)_
+- `public void Constructor_EmptyStore_GivesTheDefaultsOfBothSets()` - _(no documentation)_
+- `public void Constructor_NotAList_GivesTheDefaults(string stored)` - _(no documentation)_
+- `public void Constructor_EmptyList_StaysEmpty()` - _(no documentation)_
+- `public void Constructor_BadEntries_AreSkipped()` - _(no documentation)_
+- `public void Constructor_MoreThanSix_AreCut()` - _(no documentation)_
+- `public void TryToggle_PinsAtTheEndAndUnpins_AndIsRemembered()` - _(no documentation)_
+- `public void TryToggle_SeventhTool_ChangesNothing()` - _(no documentation)_
+- `public void TryToggle_ToolOfTheOtherLayerType_IsRefused()` - _(no documentation)_
+- `public void MenuGroups_HoldEachToolOfTheLayerTypeOnce(bool sketch)` - _(no documentation)_
+
+## ToolMenuViewModelTests (class)
+
+`public class ToolMenuViewModelTests`
+
+Source: `tests/PressToShape.App.Tests/ToolMenuViewModelTests.cs:9-118`
+
+_(no documentation)_
+
+**Members**
+
+- `public void Groups_AtFirst_AreTheFourGroupsWithTheFavoritesMarked()` - _(no documentation)_
+- `public void SearchText_KeepsOnlyMatchingNames_IgnoringCase()` - _(no documentation)_
+- `public void SearchText_WithoutAMatch_SaysSo()` - _(no documentation)_
+- `public void Pick_OutsideEditMode_SelectsTheToolAndCloses()` - _(no documentation)_
+- `public void Pick_InEditMode_PinsWithoutSelectingOrClosing()` - _(no documentation)_
+- `public void Pick_ASeventhFavorite_SaysThatSixIsTheMost_UntilTheMenuCloses()` - _(no documentation)_
+- `public void SketchLayer_ShowsItsGroupsAndItsFavorites()` - _(no documentation)_
 
 ## ToolbarOverflowTests (class)
 

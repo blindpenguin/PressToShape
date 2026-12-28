@@ -5,7 +5,7 @@ Class: `PressToShape.App.Views.Tablet.ToolColorsView`.
 
 ## View model links
 
-- `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:43 (src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml:43)
+- `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): DataContext binding at src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:22 (src/PressToShape.App/Views/Tablet/ToolLauncherView.axaml:22)
 - `T:PressToShape.App.ViewModels.Tablet.SettingsBarViewModel` (verified): x:DataType (src/PressToShape.App/Views/Tablet/ToolColorsView.axaml:1)
 
 ## Bindings
@@ -44,7 +44,7 @@ Class: `PressToShape.App.Views.Tablet.ToolColorsView`.
 - line 38: Setter.Width = DynamicResource `ToolColorHoleSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolColorHoleSize` (verified)
 - line 39: Setter.Height = DynamicResource `ToolColorHoleSize` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolColorHoleSize` (verified)
 - line 44: Setter.BorderBrush = DynamicResource `BorderStrongBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/BorderStrongBrush@Light` (verified)
-- line 45: Setter.Background = DynamicResource `ToolColumnBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolColumnBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolColumnBackgroundBrush@Light` (verified)
+- line 45: Setter.Background = DynamicResource `ToolbarBackgroundBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolbarBackgroundBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/ToolbarBackgroundBrush@Light` (verified)
 - line 59: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
 - line 76: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
 - line 93: Border.Background = DynamicResource `CheckerboardBrush` -> `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Dark`, `R:src/PressToShape.App/Styles/Theme.axaml#/ResourceDictionary/CheckerboardBrush@Light` (verified)
@@ -55,7 +55,7 @@ Class: `PressToShape.App.Views.Tablet.ToolColorsView`.
 - line 15: `Button.toolColor`, sets Background, BorderThickness, Height, HorizontalContentAlignment, MinHeight, MinWidth, Padding, VerticalContentAlignment, Width, uses TouchTargetSize
 - line 26: `Button.toolColor:disabled Panel`, sets Opacity
 - line 30: `Border.toolSwatch`, sets BorderBrush, BorderThickness, CornerRadius, Height, Width, uses BorderStrongBrush, ToolColorSize
-- line 37: `Border.toolHole`, sets Background, BorderBrush, BorderThickness, CornerRadius, Height, HorizontalAlignment, VerticalAlignment, Width, uses BorderStrongBrush, ToolColorHoleSize, ToolColumnBackgroundBrush
+- line 37: `Border.toolHole`, sets Background, BorderBrush, BorderThickness, CornerRadius, Height, HorizontalAlignment, VerticalAlignment, Width, uses BorderStrongBrush, ToolColorHoleSize, ToolbarBackgroundBrush
 
 ## Event handlers
 

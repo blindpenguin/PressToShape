@@ -9,7 +9,7 @@ using PressToShape.App.Views.Editor;
 namespace PressToShape.App.Views.Tablet;
 
 /// <summary>
-/// The color buttons at the bottom of the tablet tool column. The code-behind opens and closes the color pickers, as the panel
+/// The color buttons beside the tool menu button of the tablet. The code-behind opens and closes the color pickers, as the panel
 /// does. Which buttons show is decided in <see cref="SettingsBarViewModel"/>.
 /// </summary>
 public partial class ToolColorsView : UserControl
@@ -24,6 +24,15 @@ public partial class ToolColorsView : UserControl
 
     /// <summary>Holding a color button shows its name.</summary>
     internal HoldName Names { get; }
+
+    /// <summary>Closes an open color picker.</summary>
+    public void ClosePickers()
+    {
+        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
+        {
+            button.Flyout?.Hide();
+        }
+    }
 
     protected override void OnDataContextChanged(EventArgs e)
     {
@@ -40,13 +49,7 @@ public partial class ToolColorsView : UserControl
         }
     }
 
-    private void OnContextChanged(object? sender, EventArgs e)
-    {
-        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
-        {
-            button.Flyout?.Hide();
-        }
-    }
+    private void OnContextChanged(object? sender, EventArgs e) => ClosePickers();
 
     private static ColorPickerView? PickerOf(object? sender) => (sender as Flyout)?.Content as ColorPickerView;
 

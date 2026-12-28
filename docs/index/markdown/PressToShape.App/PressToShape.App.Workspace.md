@@ -914,7 +914,7 @@ Which line the next brush stroke can carry on.
 - `public double ViewportWidth { get; private set; }` - _(no documentation)_
 - `public double ViewportHeight { get; private set; }` - _(no documentation)_
 - `public double ZoomPercent { get; set; }` - Zoom in percent. Values outside the allowed range are clamped. Setting it keeps the middle of the canvas area where it is.
-- `public void SetViewport(double width, double height, double leftShift = 0, double topShift = 0)` - Tells the state how large the canvas area is. The view offset is limited again for the new size. leftShift is how far the left edge of the area moved to the right with this change: the offset makes up for it, so the artboard stays where it is on the screen, as far as the limit allows.
+- `public void SetViewport(double width, double height, double topShift = 0)` - Tells the state how large the canvas area is. The view offset is limited again for the new size. topShift is how far the top edge of the area moved down with this change: the offset makes up for it, so the artboard stays where it is on the screen, as far as the limit allows.
 - `public void SetPan(double x, double y)` - Moves the view to this offset, limited so that the artboard stays visible. A non-finite value leaves that axis unchanged.
 - `public void PanBy(double dx, double dy)` - Moves the view by this distance, see PressToShape.App.Workspace.EditorState.SetPan.
 - `public void ZoomAround(double percent, double anchorX, double anchorY)` - Changes the zoom so that the point of the drawing under the screen position (anchorX, anchorY) of the canvas area stays under it. The zoom stays in its range, and the view offset stays limited.
@@ -978,9 +978,9 @@ Which line the next brush stroke can carry on.
 - Injected into `PressToShape.App.ViewModels.Editor.StatusBarViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ToolboxViewModel`
 - Injected into `PressToShape.App.ViewModels.Editor.ZoomViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
 - Injected into `PressToShape.App.ViewModels.Tablet.SettingsBarViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.TabletToolColumnViewModel`
-- Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 - Injected into `PressToShape.App.Workspace.AppearanceEditor`
 - Injected into `PressToShape.App.Workspace.AutosaveController`
 - Injected into `PressToShape.App.Workspace.CanvasInteraction`
@@ -2375,6 +2375,18 @@ Which sections of the Properties tab are relevant for a tool.
 **Members**
 
 - `public PropertiesSection For(Tool tool)` - The sections to show for tool. A rule and not a table. The throwing arm only covers values outside the enum (the compiler asks for it). A test covers every PressToShape.App.Workspace.Tool value, so a new tool fails there until it is placed here.
+
+## Proximity (class)
+
+`internal static class Proximity`
+
+Source: `src/PressToShape.App/Workspace/Proximity.cs:6-15`
+
+Whether a point is close to a rectangle.
+
+**Members**
+
+- `public bool IsWithin(double x, double y, double left, double top, double width, double height, double distance)` - Whether the point is inside the rectangle or at most distance away from its edge.
 
 ## RadiusHandles (class)
 
@@ -4281,37 +4293,27 @@ The ordered list of tools, in the order shown in the mockup, with Illustrator-st
 - `public ToolDefinition Get(Tool tool)` - _(no documentation)_
 - `public ToolDefinition? FindByShortcut(char key, bool sketch = false)` - Finds the tool for a shortcut key, ignoring case, among the tools of a sketch layer or of a layer of shapes. Returns null for unknown keys.
 
-## ToolGroupDefinition (record)
+## ToolFavorites (class)
 
-`internal sealed record ToolGroupDefinition : IEquatable<ToolGroupDefinition>`
+`internal sealed class ToolFavorites`
 
-Source: `src/PressToShape.App/Workspace/ToolGroupDefinition.cs:6-13`
+Source: `src/PressToShape.App/Workspace/ToolFavorites.cs:14-93`
 
-Tools that share one icon in the tablet tool column. The first tool is the one the group starts with.
+The favorite tools of the tablet layout, one set for layers of shapes and one for sketch layers, in the order they were pinned and kept in the settings file. The stored values are untrusted: a missing or damaged value gives the defaults, and entries that are unknown, twice there, of the other layer type or beyond PressToShape.App.Workspace.ToolFavorites.Limit are skipped. An empty list stays empty. Every change is saved at once.
 
 **Members**
 
-- `public ToolGroupDefinition(IReadOnlyList<Tool> Tools)` - Tools that share one icon in the tablet tool column. The first tool is the one the group starts with.
-- `public IReadOnlyList<Tool> Tools { get; init; }` - _(no documentation)_
-- `public Tool DefaultTool { get; }` - The tool the group has before any other one was chosen.
-- `public bool IsGroup { get; }` - Whether the group has more than one tool, so it needs a mark and a flyout.
+- `public int Limit` - The most tools a set holds.
+- `public ToolFavorites(ISettingsStore store)` - _(no documentation)_
+- `public EventHandler? Changed` - Raised after a set changed.
+- `public IReadOnlyList<Tool> Get(bool sketch)` - The set for a sketch layer or for a layer of shapes.
+- `public bool TryToggle(Tool tool, bool sketch)` - Pins the tool at the end of the set, or unpins it.
 
 **Relationships**
 
-- Injected into `PressToShape.App.ViewModels.Tablet.ToolGroupViewModel`
-
-## ToolGroups (class)
-
-`internal static class ToolGroups`
-
-Source: `src/PressToShape.App/Workspace/ToolGroups.cs:7-25`
-
-The icons of the tablet tool column, in order. Text is a group of one tool.
-
-**Members**
-
-- `public IReadOnlyList<ToolGroupDefinition> All { get; }` - _(no documentation)_
-- `public ToolGroupDefinition Of(Tool tool)` - The group a tool belongs to.
+- Depends on (constructor) `PressToShape.App.Settings.ISettingsStore`
+- Injected into `PressToShape.App.ViewModels.Tablet.FavoriteToolsViewModel`
+- Injected into `PressToShape.App.ViewModels.Tablet.ToolMenuViewModel`
 
 ## ToolLayers (enum)
 
@@ -4326,6 +4328,32 @@ On which layers a tool works.
 - `public Shapes` - _(no documentation)_
 - `public Sketch` - _(no documentation)_
 - `public Both` - _(no documentation)_
+
+## ToolMenuGroup (record)
+
+`internal sealed record ToolMenuGroup : IEquatable<ToolMenuGroup>`
+
+Source: `src/PressToShape.App/Workspace/ToolMenuGroups.cs:7-7`
+
+A titled group of the tool menu. The title is English and translated when it is shown.
+
+**Members**
+
+- `public ToolMenuGroup(string Title, IReadOnlyList<Tool> Tools)` - A titled group of the tool menu. The title is English and translated when it is shown.
+- `public string Title { get; init; }` - _(no documentation)_
+- `public IReadOnlyList<Tool> Tools { get; init; }` - _(no documentation)_
+
+## ToolMenuGroups (class)
+
+`internal static class ToolMenuGroups`
+
+Source: `src/PressToShape.App/Workspace/ToolMenuGroups.cs:10-28`
+
+The groups of the tool menu of the tablet layout, in order.
+
+**Members**
+
+- `public IReadOnlyList<ToolMenuGroup> For(bool sketch)` - The groups for a sketch layer or for a layer of shapes.
 
 ## ToolSelection (class)
 

@@ -1,11 +1,15 @@
 using System;
+using System.ComponentModel;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using PressToShape.App.Controls;
+using PressToShape.App.ViewModels.Editor;
 using PressToShape.App.ViewModels.Tablet;
 using PressToShape.App.Workspace;
 
@@ -14,7 +18,8 @@ namespace PressToShape.App.Views.Tablet;
 /// <summary>
 /// The root of the tablet layout. The code-behind has view-only jobs that need the platform, the keyboard or the pointer: it hands the Back button to the
 /// view model (after closing an open menu of the status bar, which only the view knows about), it closes the side panel when the canvas is touched,
-/// it closes the actions panel on a press outside it or on Escape, and it keeps
+/// it closes the tool menu and the actions panel on a press outside them or on Escape,
+/// it fades the favorite tools near a stroke, and it keeps
 /// the layout above the on-screen keyboard. Avalonia already keeps the content out from under the system bars, and the keyboard
 /// does not resize the view but only reports the area it covers (found on the device), so the bottom margin is set here.
 /// </summary>
@@ -23,6 +28,7 @@ public partial class TabletShellView : UserControl
     private readonly BackRequestGuard _backGuard = new();
     private readonly DispatcherTimer _autosaveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private TopLevel? _topLevel;
+    private TabletShellViewModel? _shell;
 
     public TabletShellView()
     {
@@ -32,15 +38,68 @@ public partial class TabletShellView : UserControl
         TouchSizes.ApplyTo(this);
 
         Loaded += OnLoaded;
+        SizeChanged += OnSizeChanged;
         _autosaveTimer.Tick += OnAutosaveTick;
 
         ActionsBackdrop.PointerPressed += OnActionsBackdropPressed;
-        VariantsCell.PropertyChanged += OnVariantsCellChanged;
+        ToolMenuBackdrop.PointerPressed += OnToolMenuBackdropPressed;
         SettingsBarCell.PropertyChanged += OnSettingsBarCellChanged;
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
         // A menu or a flyout that closed a moment ago was closed by the Escape half of a Back key press, see BackRequestGuard.
         StatusBarView.MenuClosed += (_, _) => _backGuard.NoteClosed(Environment.TickCount64);
+    }
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_shell is not null)
+        {
+            _shell.Canvas.PropertyChanged -= OnCanvasChanged;
+            _shell.ToolMenu.PropertyChanged -= OnToolMenuChanged;
+        }
+
+        _shell = DataContext as TabletShellViewModel;
+        if (_shell is not null)
+        {
+            _shell.Canvas.PropertyChanged += OnCanvasChanged;
+            _shell.ToolMenu.PropertyChanged += OnToolMenuChanged;
+        }
+    }
+
+    // Upright, only the message shows. An open list or picker would float above it, so it closes.
+    private void OnSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        var upright = e.NewSize.Height > e.NewSize.Width;
+        if (upright && !PortraitLayer.IsVisible)
+        {
+            foreach (var button in this.GetVisualDescendants().OfType<Button>())
+            {
+                button.Flyout?.Hide();
+            }
+        }
+
+        PortraitLayer.IsVisible = upright;
+    }
+
+    // The favorite buttons make way for a stroke or a drag that comes near.
+    private void OnCanvasChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(CanvasAreaViewModel.PressPosition)
+            && CanvasArea.GetVisualDescendants().OfType<DocumentCanvasControl>().FirstOrDefault() is { } canvas)
+        {
+            FavoritesView.FadeNear(_shell?.Canvas.PressPosition, canvas);
+        }
+    }
+
+    // The keyboard of the search field must not stay when the menu goes.
+    private void OnToolMenuChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ToolMenuViewModel.IsOpen) && _shell?.ToolMenu.IsOpen == false
+            && MenuView.GetVisualDescendants().OfType<TextBox>().Any(box => box.IsFocused))
+        {
+            Focus();
+        }
     }
 
     // The gallery is shown once the layout is there. A failure is reported by the view model, so nothing escapes this handler.
@@ -143,22 +202,22 @@ public partial class TabletShellView : UserControl
         }
     }
 
-    // The variants column or the settings bar appears or goes: the canvas keeps the artboard where it is. Before the canvas has a size, nothing moves.
-    private void OnVariantsCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
-    {
-        if (e.Property == BoundsProperty && DataContext is TabletShellViewModel { Canvas.ViewportWidth: > 0 } shell)
-        {
-            var (before, after) = e.GetOldAndNewValue<Rect>();
-            shell.Canvas.ExpectLeftShift(after.Width - before.Width);
-        }
-    }
-
+    // The settings bar appears or goes: the canvas keeps the artboard where it is. Before the canvas has a size, nothing moves.
     private void OnSettingsBarCellChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == BoundsProperty && DataContext is TabletShellViewModel { Canvas.ViewportHeight: > 0 } shell)
         {
             var (before, after) = e.GetOldAndNewValue<Rect>();
             shell.Canvas.ExpectTopShift(after.Height - before.Height);
+        }
+    }
+
+    private void OnToolMenuBackdropPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (DataContext is TabletShellViewModel shell)
+        {
+            shell.ToolMenu.Close();
+            e.Handled = true;
         }
     }
 
@@ -174,7 +233,13 @@ public partial class TabletShellView : UserControl
     // Escape closes the actions panel, or ends crop mode, before the canvas sees the key.
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && DataContext is TabletShellViewModel { Actions.IsOpen: true } shell)
+        if (e.Key == Key.Escape && DataContext is TabletShellViewModel { ToolMenu.IsOpen: true } choosing)
+        {
+            choosing.ToolMenu.Close();
+            _backGuard.NoteClosed(Environment.TickCount64);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && DataContext is TabletShellViewModel { Actions.IsOpen: true } shell)
         {
             shell.Actions.Close();
             _backGuard.NoteClosed(Environment.TickCount64);

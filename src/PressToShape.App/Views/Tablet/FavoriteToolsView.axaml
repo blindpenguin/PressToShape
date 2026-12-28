@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PressToShape.App.ViewModels.Tablet"
+             xmlns:editorVm="using:PressToShape.App.ViewModels.Editor"
+             xmlns:controls="using:PressToShape.App.Controls"
+             xmlns:materialIcons="using:Material.Icons.Avalonia"
+             controls:TextEditorControl.KeepsEditing="True"
+             x:Class="PressToShape.App.Views.Tablet.FavoriteToolsView"
+             x:DataType="vm:FavoriteToolsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="ToggleButton.tool.favorite">
+            <Setter Property="Width" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="Height" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="MinWidth" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="MinHeight" Value="{DynamicResource FavoriteButtonSize}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FavoriteButtonCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="ToggleButton.tool.favorite.faded">
+            <Setter Property="Opacity" Value="{DynamicResource FavoriteFadedOpacity}" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+    </UserControl.Styles>
+
+    <ItemsControl ItemsSource="{Binding Items}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Spacing="{DynamicResource FavoriteSpacing}" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="editorVm:ToolItemViewModel">
+                <controls:ToolToggleButton Classes="tool favorite" Focusable="False"
+                                           IsChecked="{Binding IsActive, Mode=OneWay}"
+                                           Command="{Binding SelectCommand}"
+                                           ToolTip.Tip="{Binding ToolTip}" ToolTip.Placement="Right"
+                                           AutomationProperties.Name="{Binding Name}">
+                    <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="{DynamicResource ToolIconSize}" Height="{DynamicResource ToolIconSize}" />
+                </controls:ToolToggleButton>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+</UserControl>

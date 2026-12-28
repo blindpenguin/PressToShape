@@ -109,7 +109,7 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 
 ### src/PressToShape.App/Styles/Theme.axaml
 
-- 186 resources, 0 styles, variants Dark, Light
+- 192 resources, 0 styles, variants Dark, Light
 
 ### src/PressToShape.App/Views/Desktop/MenuBarView.axaml
 
@@ -199,6 +199,12 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `ToggleButton.action:checked /template/ ContentPresenter#PART_ContentPresenter` at line 51, 2 setters
 - style `Button.action:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.action:disabled /template/ ContentPresenter#PART_ContentPresenter` at line 55, 2 setters
 
+### src/PressToShape.App/Views/Tablet/FavoriteToolsView.axaml
+
+- 0 resources, 2 styles
+- style `ToggleButton.tool.favorite` at line 12, 8 setters
+- style `ToggleButton.tool.favorite.faded` at line 22, 2 setters
+
 ### src/PressToShape.App/Views/Tablet/GalleryView.axaml
 
 - 0 resources, 3 styles
@@ -216,10 +222,6 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - 0 resources, 1 styles
 - style `UserControl.preparing` at line 14, 2 setters
 
-### src/PressToShape.App/Views/Tablet/TabletToolColumnView.axaml
-
-- 1 resources, 0 styles
-
 ### src/PressToShape.App/Views/Tablet/ToolColorsView.axaml
 
 - 0 resources, 4 styles
@@ -228,6 +230,12 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - style `Button.toolColor:disabled Panel` at line 26, 1 setters
 - style `Border.toolSwatch` at line 30, 5 setters
 - style `Border.toolHole` at line 37, 8 setters
+
+### src/PressToShape.App/Views/Tablet/ToolMenuView.axaml
+
+- 0 resources, 2 styles
+- style `Button.menuTool` at line 13, 9 setters
+- style `Button.menuTool.active /template/ ContentPresenter#PART_ContentPresenter` at line 24, 2 setters
 
 ## Include graph from the application file
 
@@ -250,20 +258,20 @@ Only XAML files of this solution are read. Keys that the framework or a theme de
 - `SystemAccentColorDark1` (Color, Dark) at src/PressToShape.App/Styles/Theme.axaml:17
 - `SystemAccentColorDark2` (Color, Dark) at src/PressToShape.App/Styles/Theme.axaml:18
 - `SystemAccentColorDark3` (Color, Dark) at src/PressToShape.App/Styles/Theme.axaml:19
-- `RulerTickBrush` (SolidColorBrush, Dark) at src/PressToShape.App/Styles/Theme.axaml:54
-- `RulerTextBrush` (SolidColorBrush, Dark) at src/PressToShape.App/Styles/Theme.axaml:55
-- `SystemAccentColor` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:99
-- `SystemAccentColorLight1` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:100
-- `SystemAccentColorLight2` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:101
-- `SystemAccentColorLight3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:102
-- `SystemAccentColorDark1` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:103
-- `SystemAccentColorDark2` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:104
-- `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:105
-- `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:140
-- `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:141
-- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:250
-- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:258
-- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:297
+- `RulerTickBrush` (SolidColorBrush, Dark) at src/PressToShape.App/Styles/Theme.axaml:55
+- `RulerTextBrush` (SolidColorBrush, Dark) at src/PressToShape.App/Styles/Theme.axaml:56
+- `SystemAccentColor` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:100
+- `SystemAccentColorLight1` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:101
+- `SystemAccentColorLight2` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:102
+- `SystemAccentColorLight3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:103
+- `SystemAccentColorDark1` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:104
+- `SystemAccentColorDark2` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:105
+- `SystemAccentColorDark3` (Color, Light) at src/PressToShape.App/Styles/Theme.axaml:106
+- `RulerTickBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:142
+- `RulerTextBrush` (SolidColorBrush, Light) at src/PressToShape.App/Styles/Theme.axaml:143
+- `RowIndentSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:256
+- `TouchHandleGrabSize` (x:Double) at src/PressToShape.App/Styles/Theme.axaml:264
+- `TouchSizes` (ResourceDictionary) at src/PressToShape.App/Styles/Theme.axaml:303
 - `GestureTextConverter` (views:GestureTextConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:12
 - `CheckableToggleTypeConverter` (views:CheckableToggleTypeConverter) at src/PressToShape.App/Views/Desktop/MenuBarView.axaml:13
 - `IndentConverter` (views:ObjectIndentConverter) at src/PressToShape.App/Views/Editor/LayersView.axaml:14

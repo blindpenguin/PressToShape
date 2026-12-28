@@ -25,6 +25,7 @@
             <SolidColorBrush x:Key="WindowBackgroundBrush">#1B1B20</SolidColorBrush>
             <SolidColorBrush x:Key="PanelBackgroundBrush">#25252C</SolidColorBrush>
             <SolidColorBrush x:Key="ToolbarBackgroundBrush">#202026</SolidColorBrush>
+            <SolidColorBrush x:Key="FavoriteStarBrush">#FFD166</SolidColorBrush>
             <SolidColorBrush x:Key="ToolColumnBackgroundBrush">#202026</SolidColorBrush>
             <SolidColorBrush x:Key="CanvasBackgroundBrush">#17171C</SolidColorBrush>
             <SolidColorBrush x:Key="ArtboardFillBrush">#FFFFFF</SolidColorBrush>
@@ -111,6 +112,7 @@
             <SolidColorBrush x:Key="WindowBackgroundBrush">#F3F3F6</SolidColorBrush>
             <SolidColorBrush x:Key="PanelBackgroundBrush">#F7F7FA</SolidColorBrush>
             <SolidColorBrush x:Key="ToolbarBackgroundBrush">#FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="FavoriteStarBrush">#9A6B00</SolidColorBrush>
             <SolidColorBrush x:Key="ToolColumnBackgroundBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="CanvasBackgroundBrush">#D9D9E0</SolidColorBrush>
             <SolidColorBrush x:Key="ArtboardFillBrush">#FFFFFF</SolidColorBrush>
@@ -191,9 +193,6 @@
     <x:Double x:Key="SimplifySliderWidth">160</x:Double>
     <x:Double x:Key="BarSliderWidth">280</x:Double>
     <Thickness x:Key="SettingsBarPadding">8,4</Thickness>
-    <!-- The column of tool variants of the tablet, beside the tool column. -->
-    <x:Double x:Key="ToolVariantsWidth">64</x:Double>
-    <Thickness x:Key="ToolVariantsPadding">4,6</Thickness>
     <x:Double x:Key="StatusBarHeight">28</x:Double>
     <x:Double x:Key="RulerSize">20</x:Double>
     <x:Double x:Key="FieldHeight">28</x:Double>
@@ -227,9 +226,16 @@
     <x:Double x:Key="SwatchButtonSize">20</x:Double>
     <x:Double x:Key="SwatchIconSize">12</x:Double>
 
-    <!-- The tablet tool column: the corner mark of a tool group, and the height of an entry in a group's flyout. -->
-    <x:Double x:Key="ToolGroupMarkSize">7</x:Double>
-    <!-- The tablet color buttons at the bottom of the tool column: the square of a color, and the hole that makes a stroke color a ring. -->
+    <!-- The tablet tool menu, and the favorite tools that float over the left side of the canvas. The margin of the favorites starts below the
+         settings toolbar (its buttons, padding and line), so they stay where they are while it comes and goes. -->
+    <x:Double x:Key="ToolMenuWidth">432</x:Double>
+    <x:Double x:Key="ToolMenuEntryHeight">68</x:Double>
+    <x:Double x:Key="FavoriteButtonSize">52</x:Double>
+    <CornerRadius x:Key="FavoriteButtonCornerRadius">26</CornerRadius>
+    <Thickness x:Key="FavoritesMargin">12,69,0,0</Thickness>
+    <x:Double x:Key="FavoriteSpacing">12</x:Double>
+    <x:Double x:Key="FavoriteFadedOpacity">0.2</x:Double>
+    <!-- The tablet color buttons beside the tool menu button: the square of a color, and the hole that makes a stroke color a ring. -->
     <x:Double x:Key="ToolColorSize">32</x:Double>
     <x:Double x:Key="ToolColorHoleSize">16</x:Double>
 

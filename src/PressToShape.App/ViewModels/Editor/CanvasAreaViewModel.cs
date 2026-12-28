@@ -73,12 +73,10 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     /// <summary>Whether a press on the canvas is held, from before it changes anything until it has taken full effect.</summary>
     [ObservableProperty] public partial bool IsPointerDown { get; private set; }
 
-    // How far the left edge of the canvas area has moved since the last width.
-    private double _leftShift;
-    private double _topShift;
+    /// <summary>Where the running press or drag is, in screen pixels of the canvas area; <c>null</c> without one.</summary>
+    [ObservableProperty] public partial (double X, double Y)? PressPosition { get; private set; }
 
-    /// <summary>Says that the left edge of the canvas area moved this far to the right, before its new width arrives.</summary>
-    public void ExpectLeftShift(double shift) => _leftShift += shift;
+    private double _topShift;
 
     /// <summary>Says that the top edge of the canvas area moved this far down, before its new height arrives.</summary>
     public void ExpectTopShift(double shift) => _topShift += shift;
@@ -351,6 +349,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
         }
 
         IsPointerDown = true;
+        PressPosition = (screenX, screenY);
         WatchLongPress(screenX, screenY, inputType);
         SetBrushPointer(inputType == InputPointerType.Touch ? null : (screenX, screenY));
         if (_state.ColorPick != ColorPickTarget.None)
@@ -585,6 +584,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     // The action of the first finger was a mistake: a drag of the view just ends, any other action is undone.
     private void AbortAction()
     {
+        PressPosition = null;
         if (_panning)
         {
             EndPan();
@@ -613,6 +613,11 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
         IsAltHeld = alt;
         _longPress.Move(screenX, screenY);
+        if (PressPosition is not null)
+        {
+            PressPosition = (screenX, screenY);
+        }
+
         if (_panning)
         {
             // Absolute from the press, so the point under the pointer stays under it however often the pointer moved.
@@ -637,6 +642,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     {
         Release(screenX, screenY, shift, alt, suspendSnap);
         IsPointerDown = false;
+        PressPosition = null;
     }
 
     private void Release(double screenX, double screenY, bool shift, bool alt, bool suspendSnap)
@@ -865,6 +871,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
     {
         CancelPress();
         IsPointerDown = false;
+        PressPosition = null;
     }
 
     private void CancelPress()
@@ -942,9 +949,7 @@ internal sealed partial class CanvasAreaViewModel : ViewModelBase
 
     partial void OnViewportWidthChanged(double value)
     {
-        var shift = _leftShift;
-        _leftShift = 0;
-        _state.SetViewport(value, ViewportHeight, shift);
+        _state.SetViewport(value, ViewportHeight);
         OnPropertyChanged(nameof(OriginX));
         NotifyOverlayChanged();
         NotifyScrollChanged();

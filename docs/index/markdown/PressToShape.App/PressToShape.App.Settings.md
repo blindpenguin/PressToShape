@@ -6,7 +6,7 @@ Project: PressToShape.App
 
 `internal sealed class AppSettings`
 
-Source: `src/PressToShape.App/Settings/AppSettings.cs:8-94`
+Source: `src/PressToShape.App/Settings/AppSettings.cs:8-100`
 
 User settings stored in settings.json. Unknown entries are kept, so newer settings survive a save by an older version.
 
@@ -38,6 +38,8 @@ User settings stored in settings.json. Unknown entries are kept, so newer settin
 - `public JsonElement? PencilSize { get; set; }` - The width of the sketch pencil in document units (raw JSON value).
 - `public JsonElement? EraserSize { get; set; }` - The width of the sketch eraser in document units (raw JSON value).
 - `public JsonElement? BrushExtend { get; set; }` - Whether a brush stroke carries on a line it starts at.
+- `public JsonElement? FavoriteTools { get; set; }` - The favorite tools of the tablet for layers of shapes: a JSON array of tool names (raw JSON value). Missing means the defaults.
+- `public JsonElement? FavoriteSketchTools { get; set; }` - The favorite tools of the tablet for sketch layers, like PressToShape.App.Settings.AppSettings.FavoriteTools (raw JSON value).
 - `public Dictionary<string, JsonElement>? ExtraData { get; set; }` - Entries this version does not know about.
 
 ## IPaletteStore (interface)
@@ -102,6 +104,7 @@ Loads and saves PressToShape.App.Settings.AppSettings. Neither operation throws.
 - Injected into `PressToShape.App.Workspace.RecentFiles`
 - Injected into `PressToShape.App.Workspace.SketchPreferences`
 - Injected into `PressToShape.App.Workspace.SnapPreferences`
+- Injected into `PressToShape.App.Workspace.ToolFavorites`
 
 ## JsonFileSettingsStore (class)
 
